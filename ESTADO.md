@@ -7,6 +7,27 @@
 
 **Última actualización:** 2026-11-16
 
+> ## 🎟️ LA SALIDA DE LAS CUENTAS: EL FICHÍN SE PRESENTA (2026-11-16) — `DIF-03`, `D-81`
+>
+> **Sin integrar**: rama `difusion/salida`, sobre `main` en `bea8712`. Pedido del usuario: *"Diseña los reels, historias y todo lo
+> que es mkt de salida, vamos a armar las cuentas de instagra y tw y sus primeros reels y posteos de presentacion. Lo que saque yo
+> por tw fue en el mio personal ahora hay que presentarse como cuenta tambien"*.
+>
+> - **`DIF-03`** (`Docs/DIFUSION/DIF-03-salida.md`): el plan del día de salida (jueves 19/11), en qué orden se publica cada cosa en
+>   cada red, qué se fija, y las dos semanas siguientes. Todo gira sobre el lema del portal, *Entrá, que los molinetes van abiertos*.
+> - **`DIF-18`, reel El molinete** (`public/redes/DIF-18.mp4`, 17 s, `npm run reels -- molinete DIF-18`): un molinete de cancha en
+>   tinta gira solo; en cada vuelta pasa un juego (títulos y arte salen de `JUEGOS`/`LADO_B` del portal) y el contador sube a 0012.
+>   Sin música: el clac lo hace ffmpeg. En el calendario, solo Instagram; en X va pegado al primer tuit del hilo.
+> - **`DIF-19` … `DIF-23`** en `Docs/DIFUSION/salida.json` (forma y topes en `src/lib/difusion/salida.ts`, con test; `voz.test.ts`
+>   lo lee): carrusel de 9 láminas, 4 historias con el hueco de la pegatina (encuesta, `QZ-045` y enlace), 4 tapas de destacadas,
+>   el hilo fijado de X (7 tuits) y el relevo desde la cuenta personal. `npm run redes -- salida` imprime todo en
+>   `public/redes/salida/` y escribe `Docs/DIFUSION/salida-textos.md`, la hoja para copiar y pegar.
+> - **Calendario**: los borradores `DIF-10` … `DIF-17`, que nunca salieron y tenían fechas pasadas, se corrieron a la rueda del
+>   19/11 al 5/12, sin reescribirlos. La bio de `DIF-01` abre ahora con el lema.
+> - **Verde:** `npm test` 2475, `npm run check` 0 errores, `redes validar` OK. No corrí `npm run build` (no toca páginas).
+> - **Falta**: el visto bueno del usuario a piezas y textos; que abra las cuentas (`DIF-01`, paso a paso); subir la salida a mano
+>   (Buffer no fija ni arma historias ni carruseles).
+
 > ## 🧨 DOS REELS DE TÍTERES QUE JUEGAN (2026-11-16) — `D-81`
 >
 > **Sin integrar**: rama `difusion/reels-titeres`, sobre `main` en `57bdae8`. Pedido del usuario: *"videos de difusion que utilicen

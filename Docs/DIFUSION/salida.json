@@ -1,0 +1,182 @@
+{
+  "dia": "2026-11-19T19:00:00-03:00",
+  "enlace": "https://fichinricotero.com.ar/",
+  "perfil": {
+    "instagram": {
+      "usuario": "fichinricotero",
+      "nombre": "Fichín Ricotero",
+      "bio": "Entrá, que los molinetes van abiertos. Juegos sobre Patricio Rey y sus Redonditos de Ricota: gratis, sin cuenta, desde el teléfono. Sitio de fans."
+    },
+    "x": {
+      "usuario": "fichinricotero",
+      "nombre": "Fichín Ricotero",
+      "bio": "Entrá, que los molinetes van abiertos. Juegos sobre Patricio Rey y sus Redonditos de Ricota: gratis, sin cuenta, desde el teléfono. Sitio de fans."
+    }
+  },
+  "carrusel": {
+    "id": "DIF-19",
+    "laminas": [
+      {
+        "disco": "oktubre",
+        "titulo": "Entrá, que los molinetes van abiertos",
+        "bajada": "Juegos sobre Patricio Rey y sus Redonditos de Ricota. Gratis, sin cuenta, desde el teléfono.",
+        "arte": "marca/fr.svg"
+      },
+      {
+        "disco": "lobo-suelto",
+        "titulo": "Con una décima te tiene que alcanzar",
+        "bajada": "Adiviná el tema. Suena un pedacito y, si no sale, suena un poco más.",
+        "arte": "arte/lobo.svg"
+      },
+      {
+        "disco": "luzbelito",
+        "titulo": "Nadie te toma examen",
+        "bajada": "¿Qué tipo de ricotero sos? Una noche de recital, sin puntaje y sin saber nada de la banda.",
+        "arte": "arte/luzbelito-vela.png"
+      },
+      {
+        "disco": "momo-sampler",
+        "titulo": "Un verso te tiene que alcanzar",
+        "bajada": "Sacalo por la letra. Si no sale, te damos más: dos, cuatro, ocho.",
+        "arte": "arte/momo-medallon.png"
+      },
+      {
+        "disco": "ultimo-bondi-a-finisterre",
+        "titulo": "Rocambole dibujó, vos ponés el disco",
+        "bajada": "Adiviná la tapa. La tapa entera en pantalla y cuatro discos para elegir.",
+        "arte": "arte/bondi-interplanetario.png"
+      },
+      {
+        "disco": "oktubre",
+        "titulo": "Ocho preguntas y ninguna piadosa",
+        "bajada": "Preguntas ricoteras. Historia, discos, letras y mitología, en dos minutos.",
+        "arte": "tapas/oktubre.jpg"
+      },
+      {
+        "disco": "bang-bang-estas-liquidado",
+        "titulo": "Diez juegos, y ninguno te pide entrada",
+        "bajada": "También Completá la letra, Más o menos, Ponelos en fila, Armá tu recital y Skayboy y Poligirl.",
+        "arte": "tapas/bang-bang-estas-liquidado.jpg"
+      },
+      {
+        "disco": "gulp",
+        "titulo": "El hecho como hecho, la leyenda como leyenda",
+        "bajada": "La Redondopedia, para leer. Y el Bestiario redondo: los bichos de las letras, cada uno en su recinto.",
+        "arte": "arte/cordero-rulo.png"
+      },
+      {
+        "disco": "la-mosca-y-la-sopa",
+        "titulo": "Una partida en lo que dura un tema",
+        "bajada": "fichinricotero.com.ar. El enlace está en la bio.",
+        "arte": "tapas/detalle/mosca-olla.jpg"
+      }
+    ],
+    "instagram": "Esta es la cuenta del Fichín Ricotero.\n\nJuegos sobre Patricio Rey y sus Redonditos de Ricota, para jugar desde el teléfono en lo que dura un tema. Diez juegos, la Redondopedia y un bestiario con los bichos de las letras.\n\nSin cuenta, sin pagar la entrada, sepas lo que sepas: los molinetes van abiertos. Por acá va saliendo lo nuevo del sitio, martes, jueves y sábado.\n\nEl enlace está en la bio.\n\n#redondos #patriciorey #ricoteros",
+    "alt": "Nueve láminas del Fichín Ricotero, cada una vestida con el color de un disco: la portada con la FR coronada, Adiviná el tema con el lobo, ¿Qué tipo de ricotero sos? con la vela de Luzbelito, Sacalo por la letra con el medallón de Momo, Adiviná la tapa con el bondi, Preguntas ricoteras con la tapa de Oktubre, los otros cinco juegos con la tapa de Bang Bang, la Redondopedia y el bestiario con el cordero, y el cierre con la olla de La mosca y la sopa."
+  },
+  "historias": {
+    "id": "DIF-20",
+    "cuadros": [
+      {
+        "disco": "oktubre",
+        "titulo": "Los molinetes van abiertos",
+        "bajada": "El Fichín Ricotero ahora también está acá. Juegos sobre los Redondos, desde el teléfono.",
+        "arte": "marca/fr.svg"
+      },
+      {
+        "disco": "lobo-suelto",
+        "titulo": "¿Con cuál arrancás?",
+        "bajada": "Cuatro de los diez juegos del sitio.",
+        "arte": "arte/lobo-recortado.png",
+        "pegatina": "encuesta",
+        "opciones": [
+          "Adiviná el tema",
+          "Sacalo por la letra",
+          "Adiviná la tapa",
+          "Qué ricotero sos"
+        ]
+      },
+      {
+        "disco": "gulp",
+        "titulo": "¿Te la sabés?",
+        "bajada": "Es una de las Preguntas ricoteras. Las otras están en el sitio.",
+        "arte": "tapas/gulp.jpg",
+        "pegatina": "pregunta",
+        "quiz": "QZ-045"
+      },
+      {
+        "disco": "la-mosca-y-la-sopa",
+        "titulo": "Tocá acá abajo y entrá",
+        "bajada": "Gratis, sin cuenta, desde el teléfono. Sepas lo que sepas.",
+        "arte": "arte/mosca.png",
+        "pegatina": "enlace",
+        "enlace": "https://fichinricotero.com.ar/"
+      }
+    ]
+  },
+  "destacadas": {
+    "id": "DIF-21",
+    "tapas": [
+      {
+        "nombre": "Jugá",
+        "palabra": "JUGÁ",
+        "disco": "oktubre",
+        "guarda": "Una historia por juego, con el enlace directo. Arranca con las cuatro de la salida."
+      },
+      {
+        "nombre": "Bestiario",
+        "palabra": "BICHOS",
+        "disco": "lobo-suelto",
+        "guarda": "Cada bestia nueva que entra al bestiario, con su verso."
+      },
+      {
+        "nombre": "Redondopedia",
+        "palabra": "LEÉ",
+        "disco": "gulp",
+        "guarda": "Un artículo por historia, con su primera línea. Si es leyenda, la historia lo dice."
+      },
+      {
+        "nombre": "Lo nuevo",
+        "palabra": "NUEVO",
+        "disco": "la-mosca-y-la-sopa",
+        "guarda": "Lo último que entró al sitio: un juego, una pantalla, un arreglo que se nota."
+      }
+    ]
+  },
+  "hilo": {
+    "id": "DIF-22",
+    "tuits": [
+      {
+        "texto": "Esta es la cuenta del Fichín Ricotero: juegos sobre Patricio Rey y sus Redonditos de Ricota, gratis, sin cuenta y desde el teléfono.\n\nLos molinetes van abiertos.\n\nhttps://fichinricotero.com.ar/",
+        "pieza": "redes/DIF-18.mp4"
+      },
+      {
+        "texto": "Adiviná el tema: suena una décima de segundo. Si no sale, suena un poco más. Cuanto antes la pegás, más vale.\n\nhttps://fichinricotero.com.ar/juegos/adivinar-el-tema/",
+        "pieza": "redes/salida/carrusel-2.jpg"
+      },
+      {
+        "texto": "Sacalo por la letra: un verso te tiene que alcanzar. Si no, dos, cuatro, ocho.\n\nhttps://fichinricotero.com.ar/juegos/adivinar-por-la-letra/",
+        "pieza": "redes/salida/carrusel-4.jpg"
+      },
+      {
+        "texto": "¿Qué tipo de ricotero sos? Nadie te toma examen: una noche de recital contada en preguntas, sin puntaje y sin saber nada de la banda.\n\nhttps://fichinricotero.com.ar/juegos/dos-ejes/",
+        "pieza": "redes/salida/carrusel-3.jpg"
+      },
+      {
+        "texto": "Y siete más: Adiviná la tapa, Preguntas ricoteras, Completá la letra, Más o menos, Ponelos en fila, Armá tu recital y Skayboy y Poligirl.\n\nhttps://fichinricotero.com.ar/",
+        "pieza": "redes/salida/carrusel-7.jpg"
+      },
+      {
+        "texto": "Para leer, la Redondopedia: el hecho como hecho y la leyenda como leyenda, con la ficha de dónde salió cada dato. Y un bestiario con los bichos de las letras.\n\nhttps://fichinricotero.com.ar/redondopedia/",
+        "pieza": "redes/salida/carrusel-8.jpg"
+      },
+      {
+        "texto": "Por acá va saliendo lo nuevo del sitio: martes, jueves y sábado, a la noche."
+      }
+    ]
+  },
+  "relevo": {
+    "id": "DIF-23",
+    "texto": "El Fichín Ricotero ya tiene cuenta propia: @fichinricotero. Lo nuevo del sitio sale por allá."
+  }
+}

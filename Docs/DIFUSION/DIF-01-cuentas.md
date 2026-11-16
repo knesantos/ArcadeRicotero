@@ -19,13 +19,14 @@ Es el dominio sin el punto, así alcanza con acordarse de uno.
 Entra en el círculo de las dos redes. **Banner de X:** `public/redes/banner-x.jpg`, la marca con el
 nombre abajo. Las dos se vuelven a imprimir con `npm run redes -- perfil` si cambia la marca.
 
-**Bio de Instagram** (tope 150):
+**Bio de Instagram y de X** (topes 150 y 160): desde `DIF-03` la manda
+`Docs/DIFUSION/salida.json`, que la valida contra los topes. Abre con el lema del portal:
 
 ```
-Juegos sobre Patricio Rey y sus Redonditos de Ricota. Gratis, sin cuenta, desde el teléfono. Sitio de fans.
+Entrá, que los molinetes van abiertos. Juegos sobre Patricio Rey y sus Redonditos de Ricota: gratis, sin cuenta, desde el teléfono. Sitio de fans.
 ```
 
-**Bio de X** (tope 160): la misma.
+El día que salen las cuentas y en qué orden se publica todo está en `DIF-03`.
 
 **Enlace:** `https://fichinricotero.com.ar` en los dos.
 

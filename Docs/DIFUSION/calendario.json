@@ -1,120 +1,8 @@
 {
   "posteos": [
     {
-      "id": "DIF-10",
-      "fecha": "2026-10-27T19:00:00-03:00",
-      "redes": [
-        "instagram",
-        "x"
-      ],
-      "estado": "borrador",
-      "x": "¿Te alcanza una décima de segundo para sacar el tema?\n\nAdiviná el tema: suena un pedacito y, si no sale, suena un poco más. Gratis, sin cuenta, desde el teléfono.\n\nhttps://fichinricotero.com.ar/juegos/adivinar-el-tema/",
-      "instagram": "¿Te alcanza una décima de segundo para sacar el tema?\n\nAdiviná el tema, en el Fichín Ricotero: suena un pedacito y, si no sale, suena un poco más. Cuanto antes la pegás, más puntos.\n\nGratis y sin cuenta. El enlace está en la bio.\n\n#redondos #patriciorey",
-      "enlace": "https://fichinricotero.com.ar/juegos/adivinar-el-tema/",
-      "pieza": {
-        "disco": "oktubre",
-        "titulo": "Te alcanza una décima de segundo",
-        "bajada": "Adiviná el tema. Gratis y sin cuenta.",
-        "imagen": "tapas/oktubre.jpg"
-      },
-      "alt": "Cartel del Fichín Ricotero con la tapa de Oktubre pegada con cinta y el título «Te alcanza una décima de segundo»."
-    },
-    {
-      "id": "DIF-11",
-      "fecha": "2026-10-29T19:00:00-03:00",
-      "redes": [
-        "instagram",
-        "x"
-      ],
-      "estado": "borrador",
-      "x": "Barro, amigos, el pogo, la vuelta a casa.\n\n¿Qué tipo de ricotero sos? Una noche de recital contada en preguntas y, al final, tu lugar en el plano.\n\nhttps://fichinricotero.com.ar/juegos/dos-ejes/",
-      "instagram": "Barro, amigos, el pogo, la vuelta a casa.\n\n¿Qué tipo de ricotero sos? Una noche de recital contada en preguntas y, al final, tu lugar en el plano. Después lo compartís.\n\nGratis y sin cuenta. El enlace está en la bio.\n\n#redondos #ricoteros",
-      "enlace": "https://fichinricotero.com.ar/juegos/dos-ejes/",
-      "pieza": {
-        "disco": "lobo-suelto",
-        "titulo": "Contá tu noche de recital",
-        "bajada": "¿Qué tipo de ricotero sos? Una noche en preguntas y tu lugar en el plano."
-      },
-      "alt": "Cartel del Fichín Ricotero en naranja de Lobo suelto con el título «Contá tu noche de recital»."
-    },
-    {
-      "id": "DIF-12",
-      "fecha": "2026-10-31T19:00:00-03:00",
-      "redes": [
-        "instagram",
-        "x"
-      ],
-      "estado": "borrador",
-      "x": "Rocambole dibujó. Vos ponés el disco.\n\nAdiviná la tapa: arranca fácil y se pone bravo.\n\nhttps://fichinricotero.com.ar/juegos/adivinar-la-tapa/",
-      "instagram": "Rocambole dibujó. Vos ponés el disco.\n\nAdiviná la tapa, en el Fichín Ricotero: arranca fácil y se pone bravo. Gratis y sin cuenta. El enlace está en la bio.\n\n#redondos #rocambole",
-      "enlace": "https://fichinricotero.com.ar/juegos/adivinar-la-tapa/",
-      "pieza": {
-        "disco": "gulp",
-        "titulo": "Rocambole dibujó, vos ponés el disco",
-        "bajada": "Adiviná la tapa. Gratis y sin cuenta."
-      },
-      "alt": "Cartel del Fichín Ricotero en el rojo de Gulp! con el título «Rocambole dibujó, vos ponés el disco»."
-    },
-    {
-      "id": "DIF-13",
-      "fecha": "2026-11-03T19:00:00-03:00",
-      "redes": [
-        "instagram",
-        "x"
-      ],
-      "estado": "borrador",
-      "x": "Una décima de segundo, medio, dos, cuatro. ¿En cuál la sacaste?\n\nAdiviná el tema: suena un pedacito y, si no sale, suena un poco más. Gratis y sin cuenta.\n\nhttps://fichinricotero.com.ar/juegos/adivinar-el-tema/",
-      "instagram": "Una décima de segundo, medio, dos, cuatro. ¿En cuál la sacaste?\n\nAdiviná el tema: suena un pedacito y, si no sale, suena un poco más. Gratis y sin cuenta. El enlace está en la bio.\n\n#redondos #patriciorey",
-      "enlace": "https://fichinricotero.com.ar/juegos/adivinar-el-tema/",
-      "pieza": {
-        "disco": "lobo-suelto",
-        "titulo": "Una décima te tiene que alcanzar",
-        "bajada": "Adiviná el tema. Gratis y sin cuenta.",
-        "video": "redes/DIF-13.mp4"
-      },
-      "alt": "Reel vertical: un surco que se prende de a poco mientras suena un tema en 0,1, 0,5, 2 y 4 segundos, sin decir cuál es; el tema sigue sonando bajo el cartel de Adiviná el tema."
-    },
-    {
-      "id": "DIF-14",
-      "fecha": "2026-11-05T19:00:00-03:00",
-      "redes": [
-        "instagram",
-        "x"
-      ],
-      "estado": "borrador",
-      "x": "Ocho versos tachados. De cada uno, una palabra.\n\nSacalo por la letra: un verso te tiene que alcanzar; si no, te damos más. Gratis y sin cuenta.\n\nhttps://fichinricotero.com.ar/juegos/adivinar-por-la-letra/",
-      "instagram": "Ocho versos tachados. De cada uno, una palabra.\n\nSacalo por la letra: un verso te tiene que alcanzar; si no, te damos más. Gratis y sin cuenta. El enlace está en la bio.\n\n#redondos #ricoteros",
-      "enlace": "https://fichinricotero.com.ar/juegos/adivinar-por-la-letra/",
-      "pieza": {
-        "disco": "la-mosca",
-        "titulo": "Un verso te tiene que alcanzar",
-        "bajada": "Sacalo por la letra. Gratis y sin cuenta.",
-        "video": "redes/DIF-14.mp4"
-      },
-      "alt": "Reel vertical: un papel con renglones donde los versos llegan tachados con fibra, de a uno, dos, cuatro y ocho, y de cada uno queda una palabra a la vista. Cierra con el cartel de Sacalo por la letra."
-    },
-    {
-      "id": "DIF-15",
-      "fecha": "2026-11-07T19:00:00-03:00",
-      "redes": [
-        "instagram",
-        "x"
-      ],
-      "estado": "borrador",
-      "x": "Una barba azul detrás de las rejas. Un lobo, un cordero y una vaca en la pastura.\n\nEl bestiario redondo: 121 bichos y personajes de las letras, cada uno en su rincón de un mundo que se camina. En la Redondopedia, gratis y sin cuenta.\n\nhttps://fichinricotero.com.ar/redondopedia/bestiario/",
-      "instagram": "Una barba azul detrás de las rejas. Un lobo, un cordero y una vaca en la pastura.\n\nEl bestiario redondo: 121 bichos y personajes de las letras, cada uno en su rincón de un mundo que se camina. En la Redondopedia, gratis y sin cuenta. El enlace está en la bio.\n\n#redondos #ricoteros",
-      "enlace": "https://fichinricotero.com.ar/redondopedia/bestiario/",
-      "pieza": {
-        "disco": "lobo-suelto",
-        "titulo": "Una barba azul detrás de las rejas",
-        "bajada": "Bestiario redondo, en la Redondopedia.",
-        "video": "redes/DIF-15.mp4"
-      },
-      "alt": "Reel vertical: se camina de costado la prisión de Barbazul, con su barba azul y la gente detrás de las rejas, y después la pastura del cordero, donde andan un lobo, un cordero azul y una vaca. Cierra con el cartel de Bestiario redondo."
-    },
-    {
       "id": "DIF-16",
-      "fecha": "2026-11-19T19:00:00-03:00",
+      "fecha": "2026-11-19T18:50:00-03:00",
       "redes": [
         "instagram",
         "x"
@@ -130,6 +18,23 @@
         "video": "redes/DIF-16.mp4"
       },
       "alt": "Reel vertical armado con los títeres del sitio: un perro hecho de cartuchos, con la cola de mecha, juega a adivinar un tema en un baldío. Erra dos veces y la mecha se quema; acierta a los dos segundos y explota de contento, vuelve tiznado y aúlla. Cierra el cartel de Adiviná el tema."
+    },
+    {
+      "id": "DIF-18",
+      "fecha": "2026-11-19T19:00:00-03:00",
+      "redes": [
+        "instagram"
+      ],
+      "estado": "borrador",
+      "instagram": "Los molinetes van abiertos.\n\nDiez juegos sobre Patricio Rey y sus Redonditos de Ricota, la Redondopedia y un bestiario con los bichos de las letras. Cada vuelta del molinete, uno.\n\nGratis, sin cuenta, sepas lo que sepas. El enlace está en la bio.\n\n#redondos #patriciorey #ricoteros",
+      "enlace": "https://fichinricotero.com.ar/",
+      "pieza": {
+        "disco": "oktubre",
+        "titulo": "Pasá, que el molinete está abierto",
+        "bajada": "Diez juegos, la Redondopedia y el bestiario. Gratis y sin cuenta.",
+        "video": "redes/DIF-18.mp4"
+      },
+      "alt": "Reel vertical: un molinete de cancha dibujado en tinta gira y en cada vuelta pasa un juego del Fichín Ricotero, con su título y un pedazo de tapa; cierra con la FR coronada y la dirección del sitio."
     },
     {
       "id": "DIF-17",
@@ -149,6 +54,118 @@
         "video": "redes/DIF-17.mp4"
       },
       "alt": "Reel vertical armado con los títeres del sitio: un lobo se asoma detrás del monte y un cordero azul pasta atado a un palo, y los dos juegan a adivinar el mismo tema. El lobo arriesga rápido y erra dos veces; el cordero escucha con los ojos cerrados, acierta a los dos segundos, se le corta la soga y se va saltando. Cierra el cartel de Adiviná el tema."
+    },
+    {
+      "id": "DIF-14",
+      "fecha": "2026-11-24T19:00:00-03:00",
+      "redes": [
+        "instagram",
+        "x"
+      ],
+      "estado": "borrador",
+      "x": "Ocho versos tachados. De cada uno, una palabra.\n\nSacalo por la letra: un verso te tiene que alcanzar; si no, te damos más. Gratis y sin cuenta.\n\nhttps://fichinricotero.com.ar/juegos/adivinar-por-la-letra/",
+      "instagram": "Ocho versos tachados. De cada uno, una palabra.\n\nSacalo por la letra: un verso te tiene que alcanzar; si no, te damos más. Gratis y sin cuenta. El enlace está en la bio.\n\n#redondos #ricoteros",
+      "enlace": "https://fichinricotero.com.ar/juegos/adivinar-por-la-letra/",
+      "pieza": {
+        "disco": "la-mosca",
+        "titulo": "Un verso te tiene que alcanzar",
+        "bajada": "Sacalo por la letra. Gratis y sin cuenta.",
+        "video": "redes/DIF-14.mp4"
+      },
+      "alt": "Reel vertical: un papel con renglones donde los versos llegan tachados con fibra, de a uno, dos, cuatro y ocho, y de cada uno queda una palabra a la vista. Cierra con el cartel de Sacalo por la letra."
+    },
+    {
+      "id": "DIF-12",
+      "fecha": "2026-11-26T19:00:00-03:00",
+      "redes": [
+        "instagram",
+        "x"
+      ],
+      "estado": "borrador",
+      "x": "Rocambole dibujó. Vos ponés el disco.\n\nAdiviná la tapa: arranca fácil y se pone bravo.\n\nhttps://fichinricotero.com.ar/juegos/adivinar-la-tapa/",
+      "instagram": "Rocambole dibujó. Vos ponés el disco.\n\nAdiviná la tapa, en el Fichín Ricotero: arranca fácil y se pone bravo. Gratis y sin cuenta. El enlace está en la bio.\n\n#redondos #rocambole",
+      "enlace": "https://fichinricotero.com.ar/juegos/adivinar-la-tapa/",
+      "pieza": {
+        "disco": "gulp",
+        "titulo": "Rocambole dibujó, vos ponés el disco",
+        "bajada": "Adiviná la tapa. Gratis y sin cuenta."
+      },
+      "alt": "Cartel del Fichín Ricotero en el rojo de Gulp! con el título «Rocambole dibujó, vos ponés el disco»."
+    },
+    {
+      "id": "DIF-11",
+      "fecha": "2026-11-28T19:00:00-03:00",
+      "redes": [
+        "instagram",
+        "x"
+      ],
+      "estado": "borrador",
+      "x": "Barro, amigos, el pogo, la vuelta a casa.\n\n¿Qué tipo de ricotero sos? Una noche de recital contada en preguntas y, al final, tu lugar en el plano.\n\nhttps://fichinricotero.com.ar/juegos/dos-ejes/",
+      "instagram": "Barro, amigos, el pogo, la vuelta a casa.\n\n¿Qué tipo de ricotero sos? Una noche de recital contada en preguntas y, al final, tu lugar en el plano. Después lo compartís.\n\nGratis y sin cuenta. El enlace está en la bio.\n\n#redondos #ricoteros",
+      "enlace": "https://fichinricotero.com.ar/juegos/dos-ejes/",
+      "pieza": {
+        "disco": "lobo-suelto",
+        "titulo": "Contá tu noche de recital",
+        "bajada": "¿Qué tipo de ricotero sos? Una noche en preguntas y tu lugar en el plano."
+      },
+      "alt": "Cartel del Fichín Ricotero en naranja de Lobo suelto con el título «Contá tu noche de recital»."
+    },
+    {
+      "id": "DIF-13",
+      "fecha": "2026-12-01T19:00:00-03:00",
+      "redes": [
+        "instagram",
+        "x"
+      ],
+      "estado": "borrador",
+      "x": "Una décima de segundo, medio, dos, cuatro. ¿En cuál la sacaste?\n\nAdiviná el tema: suena un pedacito y, si no sale, suena un poco más. Gratis y sin cuenta.\n\nhttps://fichinricotero.com.ar/juegos/adivinar-el-tema/",
+      "instagram": "Una décima de segundo, medio, dos, cuatro. ¿En cuál la sacaste?\n\nAdiviná el tema: suena un pedacito y, si no sale, suena un poco más. Gratis y sin cuenta. El enlace está en la bio.\n\n#redondos #patriciorey",
+      "enlace": "https://fichinricotero.com.ar/juegos/adivinar-el-tema/",
+      "pieza": {
+        "disco": "lobo-suelto",
+        "titulo": "Una décima te tiene que alcanzar",
+        "bajada": "Adiviná el tema. Gratis y sin cuenta.",
+        "video": "redes/DIF-13.mp4"
+      },
+      "alt": "Reel vertical: un surco que se prende de a poco mientras suena un tema en 0,1, 0,5, 2 y 4 segundos, sin decir cuál es; el tema sigue sonando bajo el cartel de Adiviná el tema."
+    },
+    {
+      "id": "DIF-15",
+      "fecha": "2026-12-03T19:00:00-03:00",
+      "redes": [
+        "instagram",
+        "x"
+      ],
+      "estado": "borrador",
+      "x": "Una barba azul detrás de las rejas. Un lobo, un cordero y una vaca en la pastura.\n\nEl bestiario redondo: 121 bichos y personajes de las letras, cada uno en su rincón de un mundo que se camina. En la Redondopedia, gratis y sin cuenta.\n\nhttps://fichinricotero.com.ar/redondopedia/bestiario/",
+      "instagram": "Una barba azul detrás de las rejas. Un lobo, un cordero y una vaca en la pastura.\n\nEl bestiario redondo: 121 bichos y personajes de las letras, cada uno en su rincón de un mundo que se camina. En la Redondopedia, gratis y sin cuenta. El enlace está en la bio.\n\n#redondos #ricoteros",
+      "enlace": "https://fichinricotero.com.ar/redondopedia/bestiario/",
+      "pieza": {
+        "disco": "lobo-suelto",
+        "titulo": "Una barba azul detrás de las rejas",
+        "bajada": "Bestiario redondo, en la Redondopedia.",
+        "video": "redes/DIF-15.mp4"
+      },
+      "alt": "Reel vertical: se camina de costado la prisión de Barbazul, con su barba azul y la gente detrás de las rejas, y después la pastura del cordero, donde andan un lobo, un cordero azul y una vaca. Cierra con el cartel de Bestiario redondo."
+    },
+    {
+      "id": "DIF-10",
+      "fecha": "2026-12-05T19:00:00-03:00",
+      "redes": [
+        "instagram",
+        "x"
+      ],
+      "estado": "borrador",
+      "x": "¿Te alcanza una décima de segundo para sacar el tema?\n\nAdiviná el tema: suena un pedacito y, si no sale, suena un poco más. Gratis, sin cuenta, desde el teléfono.\n\nhttps://fichinricotero.com.ar/juegos/adivinar-el-tema/",
+      "instagram": "¿Te alcanza una décima de segundo para sacar el tema?\n\nAdiviná el tema, en el Fichín Ricotero: suena un pedacito y, si no sale, suena un poco más. Cuanto antes la pegás, más puntos.\n\nGratis y sin cuenta. El enlace está en la bio.\n\n#redondos #patriciorey",
+      "enlace": "https://fichinricotero.com.ar/juegos/adivinar-el-tema/",
+      "pieza": {
+        "disco": "oktubre",
+        "titulo": "Te alcanza una décima de segundo",
+        "bajada": "Adiviná el tema. Gratis y sin cuenta.",
+        "imagen": "tapas/oktubre.jpg"
+      },
+      "alt": "Cartel del Fichín Ricotero con la tapa de Oktubre pegada con cinta y el título «Te alcanza una décima de segundo»."
     }
   ]
 }

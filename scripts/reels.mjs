@@ -6,15 +6,16 @@
  *   npm run reels -- bestiario DIF-15   Bestiario redondo: se camina el infierno y se apaga antes
  *   npm run reels -- mecha DIF-16       La mecha corta: el perro de la mecha juega, erra dos veces y estalla de contento
  *   npm run reels -- duelo DIF-17       El duelo: el lobo muerde rápido y erra, el cordero escucha y la saca
+ *   npm run reels -- molinete DIF-18    El molinete: gira solo y en cada vuelta pasa un juego (la salida de las cuentas, DIF-03)
  *
  * Deja `public/redes/<DIF-XX>.mp4`, que se publica con el sitio como las piezas de `redes.mjs`.
- * tema, letra y bestiario graban con `astro dev` corriendo; mecha y duelo se arman de cero y no lo necesitan.
+ * tema, letra y bestiario graban con `astro dev` corriendo; mecha, duelo y molinete se arman de cero y no lo necesitan.
  * Lo que hace falta afuera del repo está en `scripts/reels/motor.mjs`.
  * Con FOTOS=1,4.5 saca esas fotos sueltas en vez del video, para mirar antes de grabar.
  */
 import { mkdirSync } from 'node:fs';
 
-const REELS = ['tema', 'letra', 'bestiario', 'mecha', 'duelo'];
+const REELS = ['tema', 'letra', 'bestiario', 'mecha', 'duelo', 'molinete'];
 const [cual, id, ...resto] = process.argv.slice(2);
 if (!REELS.includes(cual) || !/^DIF-\d{2,}$/.test(id ?? '')) {
   console.error(`Uso: npm run reels -- <${REELS.join('|')}> DIF-XX`);
