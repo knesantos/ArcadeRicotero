@@ -3,11 +3,12 @@
 // Es el lema del sitio vuelto cosa: "Entrá, que los molinetes van abiertos" (`D-14`, los molinetes).
 //
 // No se graba el sitio: se compone de cero con lo que ya está en `public/` (el arte de cada casete del portal) y
-// los títulos salen del catálogo del portal (`JUEGOS`, `LADO_B` de `src/lib/sitio/copy.ts`), no se escriben acá.
+// el arte pasa por `conRecorteReal`, como en el portal (si no, sale el dibujo de repuesto). Los títulos salen del catálogo del portal (`JUEGOS`, `LADO_B` de `src/lib/sitio/copy.ts`), no se escriben acá.
 // Sin música: el sonido es el clac del molinete, hecho con ffmpeg.
 import { CSS_BASE, JS_BASE, cartel } from './comun.mjs';
 import { FFMPEG, correr, grabar, trabajo } from './motor.mjs';
 import { JUEGOS, LADO_B } from '../../src/lib/sitio/copy.ts';
+import { conRecorteReal } from '../../src/lib/sitio/arte.ts';
 
 const DESTINO = process.argv[2];
 if (!DESTINO) throw new Error('Uso: npm run reels -- molinete <destino.mp4>');
@@ -27,7 +28,7 @@ const TINTA = {
 };
 
 const lectura = LADO_B.filter((c) => /Redondopedia|Bestiario/.test(c.titulo));
-const PASAN = [...JUEGOS, ...lectura].map((c, i) => ({ titulo: c.titulo, arte: c.arte, tinta: TINTA[c.variante] ?? '--marca-rojo', lee: i >= JUEGOS.length }));
+const PASAN = [...JUEGOS, ...lectura].map((c, i) => ({ titulo: c.titulo, arte: conRecorteReal(c.arte), tinta: TINTA[c.variante] ?? '--marca-rojo', lee: i >= JUEGOS.length }));
 
 // El reloj: la primera vuelta al segundo y medio, los juegos de a 0,85 s, lo que se lee con más aire.
 const VUELTA = 0.32;

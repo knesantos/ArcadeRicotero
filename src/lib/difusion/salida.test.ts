@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 
 import type { Calendario } from './calendario.ts';
+import { conRecorteReal } from '../sitio/arte.ts';
 import { validarSalida, textosDeLaSalida, type Salida } from './salida.ts';
 
 const salida = JSON.parse(readFileSync('Docs/DIFUSION/salida.json', 'utf-8')) as Salida;
@@ -18,6 +19,12 @@ test('DIF-03: la salida valida contra los topes de cada red y la voz', () => {
 test('DIF-03: lo que la salida pega existe en public/', () => {
   const arte = [...salida.carrusel.laminas, ...salida.historias.cuadros].flatMap((l) => (l.arte ? [`public/${l.arte}`] : []));
   assert.deepEqual(arte.filter((f) => !existsSync(f)), []);
+});
+
+test('DIF-03: ninguna pieza usa un dibujo de repuesto que ya tiene recorte real', () => {
+  // El portal cambia, por ejemplo, el lobo dibujado por el recortado (`conRecorteReal`); la salida tiene que mostrar el mismo.
+  const arte = [...salida.carrusel.laminas, ...salida.historias.cuadros].flatMap((l) => (l.arte ? [`/${l.arte}`] : []));
+  assert.deepEqual(arte.filter((r) => conRecorteReal(r) !== r), []);
 });
 
 test('DIF-03: el hilo pega piezas de la salida o reels del calendario', () => {
