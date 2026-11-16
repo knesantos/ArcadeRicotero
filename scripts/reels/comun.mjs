@@ -52,8 +52,8 @@ export function cartel({ titulo, fuente, color, canta, nombra, url }) {
   return `<section class="cartel" id="cartel" style="color:${color}">
   <img class="logo" src="/marca/fr.svg" alt="">
   <h1 style="font-family:${fuente};font-size:${titulo.length > 16 ? 2.7 : 3.1}rem">${titulo}</h1>
-  <p class="canta" style="color:var(--texto)">— ${canta}</p>
-  <p class="nombra">${nombra}</p>
+  ${canta ? `<p class="canta" style="color:var(--texto)">— ${canta}</p>` : ''}
+  ${nombra ? `<p class="nombra">${nombra}</p>` : ''}
   <div class="url">${url}</div>
 </section>`;
 }

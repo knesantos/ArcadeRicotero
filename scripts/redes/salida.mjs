@@ -1,35 +1,54 @@
 /**
- * Las piezas de la salida de las cuentas (`DIF-03`, `Docs/DIFUSION/salida.json`): el carrusel de
- * presentación (1080x1350, que también ilustra el hilo de X), las historias (1080x1920) y las tapas
- * de las destacadas (1080x1920, de las que Instagram muestra el círculo del medio).
+ * Las piezas de la salida de las cuentas en clave fichín (`DIF-03`, `DIF-04`, `Docs/DIFUSION/salida.json`):
  *
- * Mismo idioma que los carteles de `redes.mjs`: tinta plana de `tokens.css`, borde grueso del color
- * del disco, recorte pegado con cinta y torcido, sello de goma. Sin sombras ni degradados.
+ *   adelanto-feed.jpg / adelanto-historia.jpg   el mueble apagado con el cartón (`DIF-24`)
+ *   jugadores-1..6.jpg                          el carrusel del elegí jugador, 1080x1350 (`DIF-25`)
+ *   jugador-historia-1..6.jpg                   las mismas en historias, 1080x1920, con el hueco de la pegatina (`DIF-26`)
+ *   destacada-*.jpg                             las fichas de las destacadas (`DIF-21`)
  *
- * Las historias le dejan el lugar a la pegatina de Instagram (encuesta, pregunta, enlace) y no la
- * dibujan: la pegatina de verdad es la que se toca. Arriba y abajo quedan libres los 250 y 340 px
- * que Instagram tapa con el nombre de la cuenta y la caja de respuesta.
+ * Afuera del tubo todo es imprenta (`D-41`): los títeres van con sus recortes reales (`retrato()` de
+ * `titeres.ts`), no pixelados; las barras de oído, apuro y paciencia son cuadros de sello. Tinta plana de
+ * `tokens.css`, borde grueso, cinta y giro. Sin sombras ni degradados.
+ *
+ * Las historias le dejan el lugar a la pegatina (encuesta o enlace) y no la dibujan. Arriba y abajo quedan
+ * libres los 250 y 340 px que Instagram tapa.
  */
-import { pathToFileURL } from 'node:url';
+import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+
+import { JUEGOS } from '../../src/lib/sitio/copy.ts';
+import { retrato } from '../../src/lib/bestiario/titeres.ts';
+import { estilosDeTiteres } from '../reels/comun.mjs';
+import { ficha, mueble, PANTALLA } from '../reels/mueble.mjs';
 
 const raiz = () => pathToFileURL(resolve('.')).href;
 const escapar = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
-/** El nombre que va en el sello de cada disco. */
-export const NOMBRE_DISCO = {
-  gulp: 'GULP!',
-  oktubre: 'OKTUBRE',
-  'un-baion-para-el-ojo-idiota': 'UN BAIÓN PARA EL OJO IDIOTA',
-  'bang-bang-estas-liquidado': '¡BANG! ¡BANG! ESTÁS LIQUIDADO',
-  'la-mosca-y-la-sopa': 'LA MOSCA Y LA SOPA',
-  'lobo-suelto': 'LOBO SUELTO',
-  luzbelito: 'LUZBELITO',
-  'ultimo-bondi-a-finisterre': 'ÚLTIMO BONDI A FINISTERRE',
-  'momo-sampler': 'MOMO SAMPLER',
+/** La tinta de cada variante del portal: la del juego que juega cada jugador. Solo nombres de token. */
+export const TINTA = {
+  marca: '--marca-rojo',
+  historia: '--cat-historia',
+  discos: '--cat-discos',
+  letras: '--cat-letras',
+  mitologia: '--cat-mitologia',
+  momo: '--disco-momo-sampler-tinta',
+  bang: '--disco-bang-bang-estas-liquidado-tinta',
+  baion: '--disco-un-baion-para-el-ojo-idiota-tinta',
+  luzbelito: '--disco-luzbelito-tinta',
 };
 
-const tinta = (disco) => `var(--disco-${disco}-tinta)`;
+const BESTIAS = new Map(JSON.parse(readFileSync('src/data/bestiario.json', 'utf-8')).bestias.map((b) => [b.id, b]));
+
+/** El jugador con todo lo que hace falta para dibujarlo. */
+export function armarJugador(p) {
+  const juego = JUEGOS.find((j) => j.href === p.juego);
+  const bestia = BESTIAS.get(p.bestia);
+  const r = retrato(p.bestia);
+  // Las piezas se piden desde la raíz del sitio; al imprimir desde el disco, se apuntan a `public/`.
+  const svg = r.svg.replace(/href="\//g, `href="${raiz()}/public/`);
+  return { ...p, nombre: bestia.nombre, titulo: juego.titulo, tinta: `var(${TINTA[juego.variante] ?? '--marca-rojo'})`, retrato: { caja: r.caja, svg } };
+}
 
 function cabeza(ancho, alto, css) {
   const r = raiz();
@@ -43,119 +62,168 @@ ${fuente('Patricio Rey Fan', 'patricio-rey.woff')}
 html,body{width:${ancho}px;height:${alto}px;overflow:hidden}
 body{background:var(--fondo);color:var(--texto);font-family:var(--fuente);position:relative}
 body::after{content:'';position:absolute;inset:0;background-image:var(--textura-grano);background-size:140px;opacity:.2;pointer-events:none}
-.sello{font-family:var(--fuente-rotulada);letter-spacing:.12em;border:3px solid currentColor;border-radius:3px;
-  padding:6px 14px;display:inline-block;transform:rotate(-2deg)}
-.recorte{margin:0;transform:rotate(2.5deg);border:10px solid var(--papel);position:relative;background:var(--papel);line-height:0}
-.recorte::before{content:'';position:absolute;top:-26px;left:50%;width:180px;height:44px;
-  transform:translateX(-50%) rotate(-4deg);background:var(--papel-borde);opacity:.85}
-.recorte img{display:block;max-width:100%;object-fit:contain}
-.suelto{display:block;object-fit:contain}
-h1{font-family:var(--fuente-rotulada);font-weight:400;line-height:1.02;text-wrap:balance}
+${estilosDeTiteres()}
+.sello{font-family:var(--fuente-rotulada);letter-spacing:.12em;border:3px solid currentColor;border-radius:3px;padding:6px 14px;display:inline-block;transform:rotate(-2deg)}
+h1{font-family:var(--fuente-rotulada);font-weight:400;line-height:1;text-wrap:balance}
 .firma{font-family:var(--fuente-marca-firma);white-space:nowrap;transform:rotate(-3deg);transform-origin:left bottom}
 .url{font-family:var(--fuente-rotulada);letter-spacing:.06em}
+.cuadro{position:relative;border:6px solid currentColor;border-radius:3px;background:var(--fondo)}
+.cuadro svg{display:block;width:100%;height:100%}
+.cuadro::before{content:'';position:absolute;top:-22px;left:50%;width:150px;height:38px;transform:translateX(-50%) rotate(-4deg);background:var(--papel-borde);opacity:.85;z-index:2}
+.barras{display:grid;grid-template-columns:auto 1fr;gap:14px 28px;align-items:center}
+.barras dt{font-family:var(--fuente-rotulada);letter-spacing:.1em;color:var(--texto-tenue)}
+.barras dd{display:flex;gap:10px}
+.barras i{display:block;border:4px solid currentColor;border-radius:3px}
+.barras i.si{background:currentColor}
 ${css}
 </style></head><body>`;
 }
 
-/** El arte: una tapa o un detalle va recortado con cinta; un dibujo con fondo transparente, suelto. */
-function arte(ruta, alto) {
-  if (!ruta) return '';
-  const src = `${raiz()}/public/${ruta}`;
-  const recortado = /\.jpe?g$/.test(ruta);
-  return recortado
-    ? `<figure class="recorte"><img src="${src}" alt="" style="height:min(${alto}px, calc(100cqh - 70px));width:auto;max-width:100%"></figure>`
-    : `<img class="suelto" src="${src}" alt="" style="height:min(${alto}px, calc(100cqh - 20px));width:auto;max-width:100%">`;
+const pantallaDeRetrato = (j) => `<svg viewBox="${j.retrato.caja}" preserveAspectRatio="xMidYMid meet">${j.retrato.svg}</svg>`;
+
+const barras = (j, lado) => {
+  const fila = (nombre, v) => `<dt>${nombre}</dt><dd>${Array.from({ length: 5 }, (_, i) => `<i class="${i < v ? 'si' : ''}" style="width:${lado}px;height:${lado}px"></i>`).join('')}</dd>`;
+  return `<dl class="barras" style="color:${j.tinta}">${fila('OÍDO', j.oido)}${fila('APURO', j.apuro)}${fila('PACIENCIA', j.paciencia)}</dl>`;
+};
+
+/**
+ * Las piezas del elegí jugador. `alto` 1350 (carrusel) o 1920 (historia). En la historia, `hueco` deja el
+ * lugar de la pegatina.
+ */
+function lienzo(alto, css, cuerpo) {
+  const historia = alto > 1350;
+  return `${cabeza(1080, alto, `
+body{border:14px solid var(--marca-rojo);padding:${historia ? '250px 84px 340px' : '72px 84px'};display:flex;flex-direction:column;gap:${historia ? 34 : 30}px}
+.arriba{display:flex;justify-content:space-between;align-items:center;font-family:var(--fuente-rotulada);letter-spacing:.1em}
+.arriba .sello{font-size:26px;color:var(--marca-rojo)}
+.arriba .libre{font-size:24px;color:var(--acento-2)}
+.pie{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-top:auto}
+.pie .firma{font-size:52px;color:var(--marca-rojo)}
+.pie .url{font-size:22px}
+.hueco{flex:none}
+${css}`)}${cuerpo}</body></html>`;
 }
 
-/** Una lámina del carrusel. La primera es la portada: la FR grande y sin cinta. */
-export function lamina(l, i, total) {
-  const portada = i === 0;
-  const c = tinta(l.disco);
-  return `${cabeza(1080, 1350, `
-body{border:14px solid ${c};padding:76px 84px;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto ${portada ? '1fr auto' : 'auto 1fr'} auto;gap:40px}
-.arriba{display:flex;justify-content:space-between;align-items:flex-start}
-.sello{font-size:26px;color:${c}}
-.cuenta{font-family:var(--fuente-rotulada);font-size:26px;color:var(--texto-tenue);letter-spacing:.08em}
-.medio{display:grid;place-items:center;min-height:0;container-type:size}
-h1{font-size:${portada ? 104 : 88}px}
-p{font-size:40px;line-height:1.3;color:var(--texto-tenue);max-width:24ch;margin-top:26px}
-.pie{display:flex;justify-content:space-between;align-items:flex-end}
-.pie{gap:24px}
-.firma{font-size:52px;color:${c}}
-.url{font-size:22px}
-`)}
-<div class="arriba"><span class="sello">${escapar(NOMBRE_DISCO[l.disco])}</span><span class="cuenta">${i + 1} / ${total}</span></div>
-${portada
-    ? `<div class="medio">${arte(l.arte, 420)}</div><div><h1>${escapar(l.titulo)}</h1><p>${escapar(l.bajada)}</p></div>`
-    : `<div><h1>${escapar(l.titulo)}</h1><p>${escapar(l.bajada)}</p></div><div class="medio">${arte(l.arte, /\.jpe?g$/.test(l.arte ?? '') ? 430 : 470)}</div>`}
-<div class="pie"><span class="firma">FICHÍN RICOTERO</span><span class="url">FICHINRICOTERO.COM.AR</span></div>
-</body></html>`;
+const arriba = (izq) => `<div class="arriba"><span class="sello">${izq}</span><span class="libre">JUEGO LIBRE</span></div>`;
+const pie = () => `<div class="pie"><span class="firma">FICHÍN RICOTERO</span><span class="url">FICHINRICOTERO.COM.AR</span></div>`;
+
+/** La pantalla de elegir: los cuatro en cuadros, el primero con el cursor del jugador uno. */
+export function elegir(js, alto, hueco = 0) {
+  const historia = alto > 1350;
+  const lado = historia ? 400 : 380;
+  return lienzo(alto, `
+h1{font-size:${historia ? 140 : 120}px}
+.grilla{display:grid;grid-template-columns:repeat(2,${lado}px);gap:${historia ? 46 : 40}px 52px;justify-content:center;margin-top:10px}
+.celda{display:flex;flex-direction:column;align-items:center;gap:16px}
+.celda .cuadro{width:${lado}px;height:${Math.round(lado * (historia ? 0.62 : 0.66))}px;padding:10px}
+.celda:nth-child(odd) .cuadro{transform:rotate(-1.5deg)} .celda:nth-child(even) .cuadro{transform:rotate(1.2deg)}
+.celda .nombre{font-family:var(--fuente-rotulada);font-size:30px;text-align:center}
+.cursor{outline:8px solid var(--acento-2);outline-offset:10px}
+.uno{position:absolute;top:-34px;right:-26px;z-index:3;font-family:var(--fuente-rotulada);font-size:24px;color:var(--fondo);background:var(--acento-2);padding:4px 10px;border-radius:3px;transform:rotate(6deg)}
+`, `${arriba('1 JUGADOR')}
+<h1>ELEGÍ JUGADOR</h1>
+<div class="grilla">${js.map((j, i) => `<div class="celda" style="color:${j.tinta}">
+  <div class="cuadro${i === 0 ? ' cursor' : ''}">${i === 0 ? '<span class="uno">1P</span>' : ''}${pantallaDeRetrato(j)}</div>
+  <span class="nombre">${escapar(j.nombre)}</span></div>`).join('')}</div>
+${hueco ? `<div class="hueco" style="height:${hueco}px"></div>` : ''}
+${pie()}`);
 }
 
-/** Una historia. La pegatina tiene su lugar vacío en el tercio de abajo, sobre la zona libre. */
-export function historia(h) {
-  const c = tinta(h.disco);
-  const conPegatina = Boolean(h.pegatina);
-  const alto = conPegatina ? 340 : 560;
-  return `${cabeza(1080, 1920, `
-body{border:14px solid ${c};padding:250px 90px 340px;display:flex;flex-direction:column;gap:30px}
-.sello{font-size:28px;color:${c};align-self:flex-start}
-h1{font-size:${[...h.titulo].length > 22 ? 120 : 144}px}
-p{font-size:50px;line-height:1.28;color:var(--texto-tenue);max-width:22ch}
-.arte{display:grid;place-items:center;min-height:0;container-type:size;${conPegatina ? `flex:none;height:${alto + 40}px` : 'flex:1'}}
-.lugar{flex:1;min-height:${h.pegatina === 'enlace' ? 200 : 320}px}
-.firma{font-size:62px;color:${c};align-self:flex-start;flex:none}
-`)}
-<span class="sello">${escapar(NOMBRE_DISCO[h.disco])}</span>
-<h1>${escapar(h.titulo)}</h1>
-<p>${escapar(h.bajada)}</p>
-${h.arte ? `<div class="arte">${arte(h.arte, alto)}</div>` : '<div class="arte"></div>'}
-${conPegatina ? '<div class="lugar"></div>' : ''}
-<span class="firma">FICHÍN RICOTERO</span>
-</body></html>`;
+/** La ficha de un jugador: el recorte grande, lo que dice, las barras y el juego que juega. */
+export function jugador(j, i, total, alto, hueco = 0) {
+  const historia = alto > 1350;
+  return lienzo(alto, `
+body{border-color:${j.tinta}}
+.arriba .sello{color:${j.tinta}}
+.cuadro{color:${j.tinta};height:${historia ? 420 : 380}px;flex:none;padding:16px;transform:rotate(-1.4deg)}
+h1{font-size:${historia ? 100 : 80}px}
+.dice{font-family:var(--fuente-marca-firma);font-size:${historia ? 50 : 40}px;color:${j.tinta};transform:rotate(-2deg);transform-origin:left}
+.barras dt{font-size:26px}
+.juega{display:flex;flex-direction:column;gap:8px}
+.juega b{font-family:var(--fuente-rotulada);font-weight:400;font-size:24px;letter-spacing:.12em;color:var(--texto-tenue)}
+.juega span{font-family:var(--fuente-rotulada);font-size:${historia ? 48 : 40}px;color:${j.tinta}}
+.juega p{font-size:30px;line-height:1.3;color:var(--texto-tenue)}
+`, `${arriba(`JUGADOR ${i} DE ${total}`)}
+<div class="cuadro">${pantallaDeRetrato(j)}</div>
+<h1>${escapar(j.nombre)}</h1>
+<p class="dice">${escapar(j.dice)}</p>
+${barras(j, historia ? 50 : 38)}
+<div class="juega"><b>JUEGA</b><span>${escapar(j.titulo)}</span></div>
+${hueco ? `<div class="hueco" style="height:${hueco}px"></div>` : ''}
+${pie()}`);
 }
 
-/** La tapa de una destacada: Instagram recorta un círculo del medio, así que todo vive ahí. */
-export function destacada(d) {
-  const c = tinta(d.disco);
-  const largo = [...d.palabra].length;
-  return `${cabeza(1080, 1920, `
+/** El cierre: juego libre y la ficha que no hace falta. */
+export function cierre(c, alto, hueco = 0) {
+  const historia = alto > 1350;
+  return lienzo(alto, `
+.medio{display:grid;place-items:center;flex:1}
+.medio .ficha{transform:rotate(-8deg)}
+h1{font-size:${historia ? 170 : 150}px;color:var(--acento-2)}
+.coin{position:relative;align-self:flex-start;font-family:var(--fuente-rotulada);font-size:${historia ? 112 : 100}px;line-height:1;color:var(--papel);white-space:nowrap}
+.coin svg{position:absolute;left:-20px;top:6px;width:calc(100% + 40px);height:calc(100% + 28px);overflow:visible}
+.coin path{fill:none;stroke:var(--marca-rojo);stroke-width:14;stroke-linecap:round}
+h1.libre{font-size:${historia ? 92 : 104}px;white-space:nowrap;border:8px solid currentColor;border-radius:3px;padding:10px 26px;align-self:flex-start;transform:rotate(-4deg)}
+p{font-size:42px;line-height:1.3;color:var(--texto-tenue);max-width:24ch}
+`, `<div class="coin">INSERT COIN<svg viewBox="0 0 300 70" preserveAspectRatio="none"><path d="M4 52 C 70 40, 150 30, 296 14"/></svg></div>
+<h1 class="libre">${escapar(c.titulo.toUpperCase())}</h1>
+<div class="medio">${ficha({ tam: historia ? 420 : 380 })}</div>
+${hueco ? `<div class="hueco" style="height:${hueco}px"></div>` : ''}
+${pie()}`);
+}
+
+/** El adelanto: el mueble apagado, con el cartón pegado sobre el tubo. */
+export function adelanto(a, alto) {
+  const escala = (alto * 0.9) / 640;
+  const P = PANTALLA;
+  return `${cabeza(1080, alto, `
 body{display:grid;place-items:center}
-.aro{width:760px;height:760px;border-radius:50%;border:22px solid ${c};display:grid;place-items:center;transform:rotate(-4deg)}
-.palabra{font-family:var(--fuente-marca-firma);font-size:${largo > 5 ? 150 : 200}px;color:${c};line-height:1}
-`)}
-<div class="aro"><span class="palabra">${escapar(d.palabra)}</span></div>
-</body></html>`;
+.caja{position:relative;width:${360 * escala}px;height:${640 * escala}px}
+.caja .mueble{width:100%;height:100%;display:block}
+.carton{position:absolute;left:${(P.x - 10) * escala}px;top:${(P.y + 52) * escala}px;width:${(P.ancho + 20) * escala}px;
+  background:var(--papel);color:var(--fondo);font-family:var(--fuente-rotulada);font-size:${38 * escala / 2}px;line-height:1.05;
+  text-align:center;padding:${14 * escala}px ${10 * escala}px;transform:rotate(-5deg);border:3px solid var(--papel-borde)}
+.carton::before,.carton::after{content:'';position:absolute;top:-${12 * escala}px;width:${46 * escala}px;height:${18 * escala}px;background:var(--papel-borde);opacity:.9}
+.carton::before{left:-${8 * escala}px;transform:rotate(-30deg)} .carton::after{right:-${8 * escala}px;transform:rotate(28deg)}
+`)}<div class="caja">${mueble({ marca: `${raiz()}/public/marca/fr.svg` })}<div class="carton">${escapar(a.carton.toUpperCase())}</div></div></body></html>`;
 }
 
-/** Todo lo que imprime `npm run redes -- salida`: [html, ancho, alto, archivo]. */
-export function piezasDeLaSalida(salida, quiz) {
-  const dir = 'public/redes/salida';
-  const ls = salida.carrusel.laminas;
-  return [
-    ...ls.map((l, i) => [lamina(l, i, ls.length), 1080, 1350, `${dir}/carrusel-${i + 1}.jpg`]),
-    ...salida.historias.cuadros.map((h, i) => [historia(h), 1080, 1920, `${dir}/historia-${i + 1}.jpg`]),
-    ...salida.destacadas.tapas.map((d) => [destacada(d), 1080, 1920, `${dir}/destacada-${slug(d.nombre)}.jpg`]),
-  ];
+/** La tapa de una destacada: una ficha acuñada con la palabra, en el círculo que muestra Instagram. */
+export function destacada(d) {
+  return `${cabeza(1080, 1920, 'body{display:grid;place-items:center}')}${ficha({ palabra: escapar(d.palabra), tam: 800, fuente: 'var(--fuente-marca-firma)' })}</body></html>`;
 }
 
 export const slug = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
-/** La hoja para copiar y pegar el día de la salida: bios, epígrafes, hilo, encuesta, pregunta y relevo. */
-export function hojaDeTextos(salida, quiz, calendario) {
+/** Todo lo que imprime `npm run redes -- salida`: [html, ancho, alto, archivo]. */
+export function piezasDeLaSalida(salida) {
+  const dir = 'public/redes/salida';
+  const js = salida.jugadores.lista.map(armarJugador);
+  const n = js.length;
+  const feed = [elegir(js, 1350), ...js.map((j, i) => jugador(j, i + 1, n, 1350)), cierre(salida.jugadores.cierre, 1350)];
+  const historias = [elegir(js, 1920, 300), ...js.map((j, i) => jugador(j, i + 1, n, 1920, 170)), cierre(salida.jugadores.cierre, 1920, 230)];
+  return [
+    [adelanto(salida.adelanto, 1350), 1080, 1350, `${dir}/adelanto-feed.jpg`],
+    [adelanto(salida.adelanto, 1920), 1080, 1920, `${dir}/adelanto-historia.jpg`],
+    ...feed.map((h, i) => [h, 1080, 1350, `${dir}/jugadores-${i + 1}.jpg`]),
+    ...historias.map((h, i) => [h, 1080, 1920, `${dir}/jugador-historia-${i + 1}.jpg`]),
+    ...salida.destacadas.fichas.map((d) => [destacada(d), 1080, 1920, `${dir}/destacada-${slug(d.nombre)}.jpg`]),
+  ];
+}
+
+/** La hoja para copiar y pegar el día de la salida. */
+export function hojaDeTextos(salida, calendario) {
   const { instagram, x } = salida.perfil;
   const bloque = (t) => `\`\`\`\n${t}\n\`\`\``;
-  const reel = calendario.posteos.find((p) => p.id === 'DIF-18');
-  const h = salida.historias.cuadros;
-  const encuesta = h.find((c) => c.pegatina === 'encuesta');
-  const pq = h.find((c) => c.pegatina === 'pregunta');
-  const q = pq && quiz.get(pq.quiz);
-  const enlace = h.find((c) => c.pegatina === 'enlace');
-  const destacadas = salida.destacadas.tapas;
+  const reel = calendario.posteos.find((p) => p.id === 'DIF-27');
+  const a = salida.adelanto;
+  const j = salida.jugadores;
+  const js = j.lista.map(armarJugador);
+  const total = js.length + 2;
   return `# La salida: textos para copiar
 
 > Lo genera \`npm run redes -- salida\` desde \`Docs/DIFUSION/salida.json\` y el calendario. No se edita a mano:
-> se cambia el JSON y se vuelve a correr. El orden y el porqué están en \`DIF-03\`.
+> se cambia el JSON y se vuelve a correr. El orden y el porqué están en \`DIF-03\` y \`DIF-04\`.
 
 ## Perfil
 
@@ -169,38 +237,52 @@ ${bloque(x.bio)}
 
 Foto: \`public/redes/perfil.jpg\` en las dos. Banner de X: \`public/redes/banner-x.jpg\`.
 
-## Instagram
+## La víspera · ${a.id} · el adelanto
 
-### ${reel?.id ?? 'DIF-18'} · reel de presentación
+Instagram, al muro: \`public/redes/salida/adelanto-feed.jpg\`; y a historias: \`adelanto-historia.jpg\`.
 
-Video: \`public/redes/DIF-18.mp4\`. Fijalo.
+${bloque(a.instagram)}
+
+X, con \`adelanto-feed.jpg\`:
+
+${bloque(a.x)}
+
+Descripción: ${a.alt}
+
+## El día · Instagram
+
+### ${reel?.id ?? 'DIF-27'} · el reel *Sin ficha*
+
+Video: \`public/redes/DIF-27.mp4\`. Fijalo.
 
 ${reel ? bloque(reel.instagram) : '(falta en el calendario)'}
 
 Descripción: ${reel?.alt ?? ''}
 
-### ${salida.carrusel.id} · carrusel de presentación
+### ${j.id} · el carrusel del elegí jugador
 
-Láminas: \`public/redes/salida/carrusel-1.jpg\` … \`carrusel-${salida.carrusel.laminas.length}.jpg\`, en orden. Fijalo.
+Láminas: \`public/redes/salida/jugadores-1.jpg\` … \`jugadores-${total}.jpg\`, en orden. Fijalo.
 
-${bloque(salida.carrusel.instagram)}
+${bloque(j.instagram)}
 
-Descripción: ${salida.carrusel.alt}
+Descripción: ${j.alt}
 
-### ${salida.historias.id} · historias
+### ${j.historias} · las historias
 
-${h.map((c, i) => `${i + 1}. \`public/redes/salida/historia-${i + 1}.jpg\` · «${c.titulo}»${c.pegatina ? ` · pegatina de **${c.pegatina}**` : ''}`).join('\n')}
+1. \`jugador-historia-1.jpg\` · elegí jugador · pegatina de **encuesta**, «${j.encuesta}»:
+${js.map((p) => `   - ${p.nombre}`).join('\n')}
+${js.map((p, i) => `${i + 2}. \`jugador-historia-${i + 2}.jpg\` · ${p.nombre} · pegatina de **enlace** a \`${salida.enlace.replace(/\/$/, '')}${p.juego}\`, con el texto «Jugá»`).join('\n')}
+${total}. \`jugador-historia-${total}.jpg\` · juego libre · pegatina de **enlace** a \`${salida.enlace}\`, con el texto «Entrá»
 
-${encuesta ? `**Encuesta** (historia ${h.indexOf(encuesta) + 1}), pregunta «${encuesta.titulo}»:\n\n${encuesta.opciones.map((o) => `- ${o}`).join('\n')}\n` : ''}
-${q ? `**Pregunta** (historia ${h.indexOf(pq) + 1}), pegatina de cuestionario, ${pq.quiz}:\n\n«${q.enunciado}»\n\n${q.opciones.map((o) => `- ${o.texto}${o.correcta ? '  ← la correcta' : ''}`).join('\n')}\n\nCuando alguien conteste, la explicación del banco: ${q.explicacion}\n` : ''}
-${enlace ? `**Enlace** (historia ${h.indexOf(enlace) + 1}): \`${enlace.enlace}\`, con el texto «Entrá».\n` : ''}
-### ${salida.destacadas.id} · destacadas
+Todas en \`public/redes/salida/\`. Guardalas en la destacada **Jugá**.
 
-${destacadas.map((d) => `- **${d.nombre}**: tapa \`public/redes/salida/destacada-${slug(d.nombre)}.jpg\`. Guarda: ${d.guarda}`).join('\n')}
+### ${salida.destacadas.id} · las destacadas
 
-## X
+${salida.destacadas.fichas.map((d) => `- **${d.nombre}**: tapa \`public/redes/salida/destacada-${slug(d.nombre)}.jpg\`. Guarda: ${d.guarda}`).join('\n')}
 
-### ${salida.hilo.id} · el hilo de presentación (se fija el primero)
+## El día · X
+
+### ${salida.hilo.id} · el hilo (se fija el primero)
 
 ${salida.hilo.tuits.map((t, i) => `**${i + 1}.**${t.pieza ? ` Con \`public/${t.pieza}\`.` : ''}\n\n${bloque(t.texto)}`).join('\n\n')}
 

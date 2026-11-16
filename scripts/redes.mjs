@@ -5,7 +5,7 @@
  *   npm run redes -- piezas [DIF-XX]  imprime las piezas de lo aprobado (o de un posteo); los reels los graba `npm run reels`
  *   npm run redes -- lote             arma lote.json + lote.md con lo aprobado, para cargarlo a mano
  *   npm run redes -- perfil           imprime la foto de perfil (1080) y el banner de X (1500x500)
- *   npm run redes -- salida [filtro]  la salida de las cuentas (DIF-03): carrusel, historias, destacadas y la hoja de textos
+ *   npm run redes -- salida [filtro]  la salida de las cuentas (DIF-03, DIF-04): adelanto, elegí jugador, destacadas y la hoja de textos
  *   npm run redes -- canales          lista los canales conectados en Buffer
  *   npm run redes -- cola [--prueba]  manda lo aprobado a la cola de Buffer, cada uno a su hora
  *
@@ -27,6 +27,7 @@ import sharp from 'sharp';
 
 import { SITIO, validar } from '../src/lib/difusion/calendario.ts';
 import { validarSalida } from '../src/lib/difusion/salida.ts';
+import { contextoDeLaSalida } from '../src/lib/difusion/salida-contexto.ts';
 import { hojaDeTextos, piezasDeLaSalida } from './redes/salida.mjs';
 
 const CALENDARIO = 'Docs/DIFUSION/calendario.json';
@@ -243,22 +244,20 @@ if (orden === 'validar') {
   await fotografiar(paginaPerfil(1080, 1080), 1080, 1080, `${SALIDA}/perfil.jpg`);
   await fotografiar(paginaPerfil(1500, 500), 1500, 500, `${SALIDA}/banner-x.jpg`);
 } else if (orden === 'salida') {
-  // La salida de las cuentas (`DIF-03`): carrusel, historias, destacadas y la hoja de textos.
+  // La salida de las cuentas en clave fichín (`DIF-03`, `DIF-04`): adelanto, elegí jugador, destacadas y la hoja de textos.
   const salida = JSON.parse(readFileSync('Docs/DIFUSION/salida.json', 'utf-8'));
-  const banco = JSON.parse(readFileSync('src/data/quiz.json', 'utf-8')).items.filter((q) => q.estado === 'listo');
-  const malos = validarSalida(salida, new Set(banco.map((q) => q.id)), new Set(cal.posteos.map((p) => p.id)));
+  const malos = validarSalida(salida, contextoDeLaSalida(cal));
   if (malos.length) {
     console.error(`La salida tiene ${malos.length} problema(s):\n- ${malos.join('\n- ')}`);
     process.exit(1);
   }
-  const quiz = new Map(banco.map((q) => [q.id, q]));
   mkdirSync(`${SALIDA}/salida`, { recursive: true });
   const solo = resto.length ? resto : null;
-  for (const [html, ancho, alto, destino] of piezasDeLaSalida(salida, quiz)) {
+  for (const [html, ancho, alto, destino] of piezasDeLaSalida(salida)) {
     if (solo && !solo.some((s) => destino.includes(s))) continue;
     await fotografiar(html, ancho, alto, destino);
   }
-  writeFileSync('Docs/DIFUSION/salida-textos.md', hojaDeTextos(salida, quiz, cal));
+  writeFileSync('Docs/DIFUSION/salida-textos.md', hojaDeTextos(salida, cal));
   console.log('  Docs/DIFUSION/salida-textos.md');
 } else if (orden === 'canales') {
   const canales = await canalesDeBuffer();

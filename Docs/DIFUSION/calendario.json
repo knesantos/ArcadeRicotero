@@ -25,7 +25,7 @@
       "redes": [
         "instagram"
       ],
-      "estado": "borrador",
+      "estado": "descartado",
       "instagram": "Los molinetes van abiertos.\n\nDiez juegos sobre Patricio Rey y sus Redonditos de Ricota, la Redondopedia y un bestiario con los bichos de las letras. Cada vuelta del molinete, uno.\n\nGratis, sin cuenta, sepas lo que sepas. El enlace está en la bio.\n\n#redondos #patriciorey #ricoteros",
       "enlace": "https://fichinricotero.com.ar/",
       "pieza": {
@@ -35,6 +35,23 @@
         "video": "redes/DIF-18.mp4"
       },
       "alt": "Reel vertical: un molinete de cancha dibujado en tinta gira y en cada vuelta pasa un juego del Fichín Ricotero, con su título y un pedazo de tapa; cierra con la FR coronada y la dirección del sitio."
+    },
+    {
+      "id": "DIF-27",
+      "fecha": "2026-11-19T19:00:00-03:00",
+      "redes": [
+        "instagram"
+      ],
+      "estado": "borrador",
+      "instagram": "Sin ficha.\n\nEl enlace está en la bio.\n\n#redondos #patriciorey #ricoteros",
+      "enlace": "https://fichinricotero.com.ar/",
+      "pieza": {
+        "disco": "oktubre",
+        "titulo": "Acá la ficha no hace falta",
+        "bajada": "Juego libre.",
+        "video": "redes/DIF-27.mp4"
+      },
+      "alt": "Reel vertical: un fichín de salón serigrafiado, con la pantalla en pixel en modo demo. Una ficha entra por la ranura y la máquina la devuelve; la pantalla dice que no hace falta, se pone en juego libre y aparece la pantalla de elegir jugador con el lobo, el cordero, el perro de la mecha y la rana rubia. Elige al cordero y cierra con la dirección del sitio."
     },
     {
       "id": "DIF-17",

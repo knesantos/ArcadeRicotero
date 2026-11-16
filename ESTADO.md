@@ -7,9 +7,35 @@
 
 **Última actualización:** 2026-11-16
 
+> ## 🕹️ LA SALIDA ES UN FICHÍN: SIN FICHA Y ELEGÍ JUGADOR (2026-11-16) — `DIF-04`, `D-41`
+>
+> **Sin integrar**, misma rama `difusion/salida`. Reemplaza a la de abajo: el usuario descartó el molinete y el carrusel-catálogo
+> (*"no me gusta, pensá otras 5 ideas"*) y eligió la 1: *"Me encanta la 1 como concepto siempre ser un fichín, lo de elegir jugador
+> con los títeres buenísimos también. Que varias cosas usen este concepto de fichín. Y extenderlo también a la página."*
+>
+> - **`DIF-04`** (`Docs/DIFUSION/DIF-04-fichin.md`): el concepto para todas las redes, sus reglas (pixel adentro en las quince
+>   `--px-*`, imprenta afuera; títeres recortados afuera y pixelados adentro; **poco texto: la máquina nombra**) y las **ideas
+>   guardadas**: el casete con casetes reales, la grilla que se juega en niveles, el que se quedó afuera.
+> - **`DIF-27`, reel *Sin ficha*** (`public/redes/DIF-27.mp4`, 19,5 s, `npm run reels -- fichin DIF-27`): el mueble
+>   (`scripts/reels/mueble.mjs`) en demo con los sprites de Skayboy y Poligirl y INSERT COIN titilando; la ficha entra y la escupe,
+>   NO HACE FALTA, JUEGO LIBRE, elegí jugador con el lobo, el cordero, el perro dinamita y la rana rubia pixelados de sus recortes;
+>   elige al cordero. Cierra con INSERT COIN tachado en rojo y el sello JUEGO LIBRE (pedido del usuario; es el único anglicismo,
+>   el intruso de la voz 4.5). Sonido de salón con ffmpeg.
+> - **`DIF-24` la víspera** (la idea 5, corta: un día, un cartón «Mañana se enchufa»), **`DIF-25` carrusel y `DIF-26` historias
+>   de elegí jugador** (nombre, lo que dice, barras de oído, apuro y paciencia, su juego), **`DIF-21` fichas** de destacadas,
+>   **`DIF-22` hilo**. Todo en `salida.json`; `npm run redes -- salida` imprime en `public/redes/salida/`.
+> - **Textos recortados** a pedido del usuario (*"demasiado texto muy default al pedo, es una marca de AI slop"*): fuera las
+>   bajadas que explicaban el sitio; la bio lo dice una vez. `DIF-18` (el molinete) queda `descartado` y se sacó su mp4;
+>   `DIF-19`/`DIF-20`, cancelados.
+> - **El fichín en el sitio**: no se tocó. Propuesta en `Docs/SUGERENCIAS/fichin-en-el-sitio.md` (JUEGO LIBRE en el portal,
+>   ¿OTRA FICHA? en los resultados, elegí jugador opcional, modo demo), para su ronda con el circuito del lienzo.
+> - **Visto**: piezas en hojas de contacto y cuadros del video. **No visto**: en un teléfono ni subido. El perro, pixelado, se
+>   pierde en su cuadrito (el recorte trae su fondo de noche).
+> - **Verde:** `npm test` 2477, `npm run check` 0 errores, `redes validar` OK.
+
 > ## 🎟️ LA SALIDA DE LAS CUENTAS: EL FICHÍN SE PRESENTA (2026-11-16) — `DIF-03`, `D-81`
 >
-> **Sin integrar**: rama `difusion/salida`, sobre `main` en `bea8712`. Pedido del usuario: *"Diseña los reels, historias y todo lo
+> **Reemplazada por la de arriba** (el molinete y el carrusel se descartaron; quedan el plan de `DIF-03` y el calendario corrido). **Sin integrar**: rama `difusion/salida`, sobre `main` en `bea8712`. Pedido del usuario: *"Diseña los reels, historias y todo lo
 > que es mkt de salida, vamos a armar las cuentas de instagra y tw y sus primeros reels y posteos de presentacion. Lo que saque yo
 > por tw fue en el mio personal ahora hay que presentarse como cuenta tambien"*.
 >

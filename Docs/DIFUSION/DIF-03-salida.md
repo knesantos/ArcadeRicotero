@@ -2,62 +2,52 @@
 
 > Consume: `D-81`, `D-82` (la marca), `D-14` (los molinetes), `DIF-01` (cuentas y perfil),
 > `DIF-02` (la rueda), `.claude/rules/voz-ricotera.md`. Dueño: `difusion`.
-> Datos: `Docs/DIFUSION/salida.json`. Textos para copiar: `Docs/DIFUSION/salida-textos.md`
+> Concepto y piezas: `DIF-04`. Datos: `Docs/DIFUSION/salida.json`. Textos para copiar: `Docs/DIFUSION/salida-textos.md`
 > (lo genera `npm run redes -- salida`, no se edita a mano).
 
 ## Qué cambia
 
 Hasta acá el sitio salió a X desde la cuenta personal del usuario. Desde la salida, el
 Fichín habla con la suya, en Instagram y en X, y la cuenta personal **pasa la posta una vez**
-y vuelve a ser personal. La cuenta del sitio no dice "yo" ni "nosotros" de más: se presenta,
-muestra lo que hay y se calla, como el resto del sitio.
+y vuelve a ser personal.
 
-**La idea que sostiene todo es el lema del portal:** *Entrá, que los molinetes van abiertos.*
-Está en la bio, en la primera lámina, en la primera historia y es el reel de presentación
-entero: un molinete de cancha que gira solo y en cada vuelta deja pasar un juego.
+**La salida es un fichín** (`DIF-04`, que tiene el concepto, el vocabulario y las ideas
+guardadas). La primera versión, el molinete (`DIF-18`) con un carrusel de un juego por lámina
+(`DIF-19`, `DIF-20`), la descartó el usuario antes de que saliera; esos números no se reusan.
 
 ## Las piezas
 
-| ID | Qué | Dónde | Archivo |
-|---|---|---|---|
-| `DIF-18` | Reel **El molinete**, 17 s: gira, pasa un juego por vuelta, el contador sube de 0000 a 0012, cierra con «Pasá, que está abierto». Sin música: el clac del molinete | Instagram (y pegado al primer tuit del hilo) | `public/redes/DIF-18.mp4` (`npm run reels -- molinete DIF-18`) |
-| `DIF-19` | Carrusel de presentación, 9 láminas 4:5: portada, un juego por lámina para los cuatro de entrada, Preguntas ricoteras, «Diez juegos, y ninguno te pide entrada», la Redondopedia y el bestiario, y el cierre | Instagram; las láminas 2, 3, 4, 7 y 8 ilustran el hilo de X | `public/redes/salida/carrusel-1..9.jpg` |
-| `DIF-20` | Cuatro historias 9:16: «Los molinetes van abiertos», encuesta «¿Con cuál arrancás?», pregunta del quiz (`QZ-045`, los buñuelos del debut) y enlace | Instagram | `public/redes/salida/historia-1..4.jpg` |
-| `DIF-21` | Tapas de las destacadas: Jugá, Bestiario, Redondopedia, Lo nuevo | Instagram | `public/redes/salida/destacada-*.jpg` |
-| `DIF-22` | Hilo de presentación, siete tuits. El primero se fija | X | textos en `salida-textos.md` |
-| `DIF-23` | El relevo: una cita desde la cuenta personal al primer tuit | X, cuenta personal | ídem |
+Están en `DIF-04`: la víspera `DIF-24`, el reel `DIF-27`, el carrusel `DIF-25`, las historias
+`DIF-26`, las destacadas `DIF-21`, el hilo `DIF-22` y el relevo `DIF-23`.
 
-Cada pieza viste un disco (`D-19`) con la tinta de `tokens.css`, borde grueso, recorte con
-cinta y sello de goma: el mismo idioma que los carteles de `DIF-10` … `DIF-12`, así el
-perfil se ve como una sola cosa. Las historias **no dibujan la pegatina**: le dejan el
-hueco, y la pegatina de verdad es la que se toca. Arriba y abajo quedan libres los 250 y
-340 px que Instagram tapa.
+## La víspera: miércoles 18 de noviembre, a la noche
+
+19:00 · `DIF-24` en las dos cuentas: el mueble apagado con el cartón «Mañana se enchufa». En
+Instagram, también a historias. Es lo único que sale antes; dice qué es y no hace misterio.
 
 ## El día de la salida: jueves 19 de noviembre, a la noche
 
-El orden importa porque Instagram muestra lo último primero. Que el perfil no se vea vacío
-a nadie que entre por el enlace: **se publican tres seguidos**, y la primera fila de la
-grilla queda completa.
+Instagram muestra lo último primero, así que el orden importa: la primera fila de la grilla
+queda **reel · carrusel · víspera**, de izquierda a derecha, y abajo *La mecha*.
 
 **Instagram**
 
-1. 18:50 · `DIF-16`, *La mecha corta* (el reel que ya estaba). Queda a la derecha de la fila.
-2. 18:55 · `DIF-19`, el carrusel. Al medio.
-3. 19:00 · `DIF-18`, el molinete. A la izquierda, arriba de todo.
-4. **Fijá** `DIF-18` y `DIF-19` (en cada uno: ··· → Fijar en el perfil).
-5. 19:05 · las cuatro historias, en orden. En la 2 poné la pegatina de **encuesta** en el
-   hueco, con las cuatro opciones; en la 3 la de **cuestionario**, con la pregunta y las
-   opciones de `salida-textos.md` (marcá la correcta); en la 4 la de **enlace**, al sitio.
-6. Guardá las cuatro en la destacada **Jugá**, con su tapa. Creá las otras tres con sus tapas
-   aunque arranquen con una sola historia: la 1, que dice qué es esto.
+1. 18:50 · `DIF-16`, *La mecha corta* (el reel que ya estaba).
+2. 18:55 · `DIF-25`, el carrusel *Elegí jugador*.
+3. 19:00 · `DIF-27`, el reel *Sin ficha*.
+4. **Fijá** `DIF-27` y `DIF-25` (··· → Fijar en el perfil).
+5. 19:05 · las seis historias `DIF-26`, en orden. En la 1 poné la pegatina de **encuesta** en el
+   hueco, con los cuatro nombres; en las otras cinco, la de **enlace** (los enlaces están en
+   `salida-textos.md`).
+6. Guardá las seis en la destacada **Jugá**, con su ficha. Creá **Bichos**, **Redondopedia** y
+   **Lo nuevo** con sus fichas, aunque arranquen con una historia sola: la 1.
 
 **X**
 
-1. 19:00 · el hilo `DIF-22`: el primer tuit con el video `DIF-18`, y cada respuesta con su
-   lámina. **Fijá el primero.**
-2. 19:10 · desde **tu cuenta personal**, citá el primer tuit con el texto de `DIF-23`.
-   Es la única vez que la cuenta personal habla del sitio en nombre del sitio; desde ahí,
-   lo nuevo sale por la cuenta propia.
+1. 19:00 · el hilo `DIF-22`: el primer tuit con el video `DIF-27` y cada respuesta con la ficha de
+   su jugador. **Fijá el primero.**
+2. 19:10 · desde **tu cuenta personal**, citá el primer tuit con el texto de `DIF-23`. Es la única
+   vez que la cuenta personal habla del sitio en nombre del sitio.
 3. `DIF-16` sale también en X ese día, suelto, después del hilo (está en el calendario).
 
 ## Después: las dos primeras semanas
@@ -81,26 +71,23 @@ y la historia se guarda en la destacada que le toca: un juego en **Jugá**, una 
 
 ## Por qué así
 
-- **Tres de entrada y no uno.** Un perfil con un solo posteo parece abandonado antes de
-  empezar. Tres completan la primera fila de la grilla.
-- **El molinete y no un resumen de capturas.** Una sucesión de pantallas del sitio es el
-  reel que hace cualquier aplicación. El molinete es el lema hecho objeto, y es una imagen
-  física (`voz-ricotera.md` 4.3): hierro, caja, contador.
-- **Sin música en el molinete.** Los reels con temas de la banda (`DIF-13`, `DIF-14`) ya
-  corren el riesgo de que Instagram silencie el audio. El de la salida no depende de eso.
-- **La pregunta del quiz es la de los buñuelos** (`QZ-045`, `listo`): se contesta sin saber
-  casi nada, la respuesta sorprende y lleva directo al resto del banco. No es la primera
-  pregunta que se le haría a un fan: es la que deja pasar al que no lo es.
-- **Nada pide nada.** Ni "seguinos", ni "compartí", ni "etiquetá" (`DIF-02`). La encuesta y
-  la pregunta no piden: juegan.
+- **Un día de víspera, no tres.** El usuario pidió la expectativa más corta: un cartón, un día, y
+  el nombre a la vista.
+- **El fichín y no un catálogo.** El sitio ya es un fichín (`D-41`); la salida lo muestra en vez
+  de enumerar juegos.
+- **Sin temas de la banda en el reel de salida.** Los reels con temas (`DIF-13`, `DIF-14`) corren
+  el riesgo de que Instagram silencie el audio; el de la salida suena a salón.
+- **Nada pide nada.** La encuesta no pide: juega.
 
 ## Si cambia algo
 
 Se cambia `salida.json` y se corre `npm run redes -- salida` (reimprime todo y rehace la
-hoja de textos; `npm run redes -- salida historia` reimprime solo las historias). El reel,
-con `npm run reels -- molinete DIF-18` (necesita `NAVEGADOR` y `FFMPEG`, ver `motor.mjs`).
-`src/lib/difusion/salida.test.ts` mira los topes de cada red, los ids y que el arte exista;
+hoja de textos; con un filtro, por ejemplo `npm run redes -- salida jugador-historia`, solo
+esas piezas). El reel, con `npm run reels -- fichin DIF-27` (necesita `NAVEGADOR` y `FFMPEG`,
+ver `motor.mjs`); lee los jugadores del mismo `salida.json`.
+`src/lib/difusion/salida.test.ts` mira los topes de cada red, los ids, que cada jugador sea una
+bestia con retrato y que su juego exista;
 `voz.test.ts` lee todos los textos.
 
-Si el día se corre, se corre todo junto: `dia` en `salida.json` y las fechas de `DIF-16` y
-`DIF-18` en el calendario.
+Si el día se corre, se corre todo junto: `dia` y la fecha del adelanto en `salida.json`, y las fechas de
+`DIF-16` y `DIF-27` en el calendario.

@@ -20,10 +20,10 @@ Entra en el círculo de las dos redes. **Banner de X:** `public/redes/banner-x.j
 nombre abajo. Las dos se vuelven a imprimir con `npm run redes -- perfil` si cambia la marca.
 
 **Bio de Instagram y de X** (topes 150 y 160): desde `DIF-03` la manda
-`Docs/DIFUSION/salida.json`, que la valida contra los topes. Abre con el lema del portal:
+`Docs/DIFUSION/salida.json`, que la valida contra los topes. Habla como la máquina (`DIF-04`):
 
 ```
-Entrá, que los molinetes van abiertos. Juegos sobre Patricio Rey y sus Redonditos de Ricota: gratis, sin cuenta, desde el teléfono. Sitio de fans.
+Juego libre: sin ficha y sin cuenta. Juegos sobre Patricio Rey y sus Redonditos de Ricota, desde el teléfono. Sitio de fans.
 ```
 
 El día que salen las cuentas y en qué orden se publica todo está en `DIF-03`.
