@@ -7,6 +7,24 @@
 
 **Última actualización:** 2026-11-16
 
+> ## 🎵 EL FICHÍN, SEGUNDA VUELTA: CADA JUGADOR CON SU TEMA (2026-11-16) — `DIF-04`
+>
+> **Sin integrar**, misma rama `difusion/salida`, sobre la entrada de abajo. Pedidos del usuario: *"No me gusta que haga tanto
+> énfasis en el juego libre, no es tan importante. Los personajes no salieron bien."* y *"Metamos temas de los Redondos en cada
+> personaje."*
+>
+> - **Los personajes**: van solos, sin la escena de su recinto (`titereSolo()` en `scripts/redes/salida.mjs` saca las capas del
+>   ancho del recinto), en las fichas impresas y en el tubo. En el tubo son sprites: silueta cortada a pelo, contorno de luz de un
+>   pixel y la luz levantada solo en lo oscuro. Antes el cordero y el perro eran ruido y la rana venía con su fondo.
+> - **Los temas**: cada jugador con el del bestiario (*Invocación*, *Yo caníbal*, *Mi perro dinamita*, *El pibe de los
+>   astilleros*), con el recorte de `public/audio/bestiario/<id>.mp3`. En el reel suenan dos segundos de cada uno con el cursor
+>   encima; elige al perro y su tema sigue hasta el cierre (21,6 s). En la ficha, el tema es la línea que canta.
+> - **Menos juego libre**: fuera la pantalla JUEGO LIBRE y CRÉDITOS, el sello del cierre, el rótulo de cada lámina y la frase de la
+>   bio. Queda la ficha escupida una vez y el INSERT COIN tachado.
+> - **Visto**: cuadros del reel y hojas de contacto de las piezas. **No visto**: en un teléfono ni subido. El audio de los temas puede
+>   hacer que Instagram silencie el reel (`D-14`: si hay reclamo, se baja).
+> - **Verde:** `npm test` 2477, `npm run check` 0 errores, `redes validar` OK.
+
 > ## 🕹️ LA SALIDA ES UN FICHÍN: SIN FICHA Y ELEGÍ JUGADOR (2026-11-16) — `DIF-04`, `D-41`
 >
 > **Sin integrar**, misma rama `difusion/salida`. Reemplaza a la de abajo: el usuario descartó el molinete y el carrusel-catálogo

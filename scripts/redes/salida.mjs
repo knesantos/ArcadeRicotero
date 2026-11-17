@@ -39,6 +39,17 @@ export const TINTA = {
 };
 
 const BESTIAS = new Map(JSON.parse(readFileSync('src/data/bestiario.json', 'utf-8')).bestias.map((b) => [b.id, b]));
+const TEMAS = new Map(JSON.parse(readFileSync('src/data/cancionero.json', 'utf-8')).temas.map((t) => [t.slug, t]));
+
+/**
+ * El títere solo, sin su escena: los retratos del elenco traen el fondo del recinto (`*-lejos`, `*-piso`),
+ * pegado en (0, 0) con el ancho entero del recinto. Afuera del bestiario el jugador va recortado, como
+ * el lobo y el cordero, que no traen escena.
+ */
+export function titereSolo(svg) {
+  const attr = (tag, n) => Number((new RegExp(`\\s${n}="(-?[\\d.]+)"`).exec(tag) ?? [])[1]);
+  return svg.replace(/<image\b[^>]*\/>/g, (tag) => (attr(tag, 'x') === 0 && attr(tag, 'y') === 0 && attr(tag, 'width') >= 600 ? '' : tag));
+}
 
 /** El jugador con todo lo que hace falta para dibujarlo. */
 export function armarJugador(p) {
@@ -46,8 +57,10 @@ export function armarJugador(p) {
   const bestia = BESTIAS.get(p.bestia);
   const r = retrato(p.bestia);
   // Las piezas se piden desde la raíz del sitio; al imprimir desde el disco, se apuntan a `public/`.
-  const svg = r.svg.replace(/href="\//g, `href="${raiz()}/public/`);
-  return { ...p, nombre: bestia.nombre, titulo: juego.titulo, tinta: `var(${TINTA[juego.variante] ?? '--marca-rojo'})`, retrato: { caja: r.caja, svg } };
+  const svg = titereSolo(r.svg).replace(/href="\//g, `href="${raiz()}/public/`);
+  // Su tema: el de la bestia en el bestiario, con el recorte que arranca en el verso que la nombra.
+  const tema = { slug: bestia.tema, titulo: TEMAS.get(bestia.tema).titulo, audio: `/audio/bestiario/${p.bestia}.mp3` };
+  return { ...p, nombre: bestia.nombre, tema, titulo: juego.titulo, tinta: `var(${TINTA[juego.variante] ?? '--marca-rojo'})`, retrato: { caja: r.caja, svg } };
 }
 
 function cabeza(ancho, alto, css) {
@@ -104,7 +117,7 @@ body{border:14px solid var(--marca-rojo);padding:${historia ? '250px 84px 340px'
 ${css}`)}${cuerpo}</body></html>`;
 }
 
-const arriba = (izq) => `<div class="arriba"><span class="sello">${izq}</span><span class="libre">JUEGO LIBRE</span></div>`;
+const arriba = (izq) => `<div class="arriba"><span class="sello">${izq}</span></div>`;
 const pie = () => `<div class="pie"><span class="firma">FICHÍN RICOTERO</span><span class="url">FICHINRICOTERO.COM.AR</span></div>`;
 
 /** La pantalla de elegir: los cuatro en cuadros, el primero con el cursor del jugador uno. */
@@ -137,7 +150,7 @@ body{border-color:${j.tinta}}
 .arriba .sello{color:${j.tinta}}
 .cuadro{color:${j.tinta};height:${historia ? 420 : 380}px;flex:none;padding:16px;transform:rotate(-1.4deg)}
 h1{font-size:${historia ? 100 : 80}px}
-.dice{font-family:var(--fuente-marca-firma);font-size:${historia ? 50 : 40}px;color:${j.tinta};transform:rotate(-2deg);transform-origin:left}
+.juega .dice{font-family:var(--fuente-marca-firma);line-height:1.1;font-size:${historia ? 60 : 52}px;color:${j.tinta};transform:rotate(-2deg);transform-origin:left}
 .barras dt{font-size:26px}
 .juega{display:flex;flex-direction:column;gap:8px}
 .juega b{font-family:var(--fuente-rotulada);font-weight:400;font-size:24px;letter-spacing:.12em;color:var(--texto-tenue)}
@@ -146,15 +159,15 @@ h1{font-size:${historia ? 100 : 80}px}
 `, `${arriba(`JUGADOR ${i} DE ${total}`)}
 <div class="cuadro">${pantallaDeRetrato(j)}</div>
 <h1>${escapar(j.nombre)}</h1>
-<p class="dice">${escapar(j.dice)}</p>
+<div class="juega"><b>SU TEMA</b><p class="dice">${escapar(j.tema.titulo)}</p></div>
 ${barras(j, historia ? 50 : 38)}
 <div class="juega"><b>JUEGA</b><span>${escapar(j.titulo)}</span></div>
 ${hueco ? `<div class="hueco" style="height:${hueco}px"></div>` : ''}
 ${pie()}`);
 }
 
-/** El cierre: juego libre y la ficha que no hace falta. */
-export function cierre(c, alto, hueco = 0) {
+/** El cierre: INSERT COIN tachado y la ficha que no hace falta. */
+export function cierre(alto, hueco = 0) {
   const historia = alto > 1350;
   return lienzo(alto, `
 .medio{display:grid;place-items:center;flex:1}
@@ -166,7 +179,6 @@ h1{font-size:${historia ? 170 : 150}px;color:var(--acento-2)}
 h1.libre{font-size:${historia ? 92 : 104}px;white-space:nowrap;border:8px solid currentColor;border-radius:3px;padding:10px 26px;align-self:flex-start;transform:rotate(-4deg)}
 p{font-size:42px;line-height:1.3;color:var(--texto-tenue);max-width:24ch}
 `, `<div class="coin">INSERT COIN<svg viewBox="0 0 300 70" preserveAspectRatio="none"><path d="M4 52 C 70 40, 150 30, 296 14"/></svg></div>
-<h1 class="libre">${escapar(c.titulo.toUpperCase())}</h1>
 <div class="medio">${ficha({ tam: historia ? 420 : 380 })}</div>
 ${hueco ? `<div class="hueco" style="height:${hueco}px"></div>` : ''}
 ${pie()}`);
@@ -200,8 +212,8 @@ export function piezasDeLaSalida(salida) {
   const dir = 'public/redes/salida';
   const js = salida.jugadores.lista.map(armarJugador);
   const n = js.length;
-  const feed = [elegir(js, 1350), ...js.map((j, i) => jugador(j, i + 1, n, 1350)), cierre(salida.jugadores.cierre, 1350)];
-  const historias = [elegir(js, 1920, 300), ...js.map((j, i) => jugador(j, i + 1, n, 1920, 170)), cierre(salida.jugadores.cierre, 1920, 230)];
+  const feed = [elegir(js, 1350), ...js.map((j, i) => jugador(j, i + 1, n, 1350)), cierre(1350)];
+  const historias = [elegir(js, 1920, 300), ...js.map((j, i) => jugador(j, i + 1, n, 1920, 170)), cierre(1920, 230)];
   return [
     [adelanto(salida.adelanto, 1350), 1080, 1350, `${dir}/adelanto-feed.jpg`],
     [adelanto(salida.adelanto, 1920), 1080, 1920, `${dir}/adelanto-historia.jpg`],
@@ -271,8 +283,8 @@ Descripción: ${j.alt}
 
 1. \`jugador-historia-1.jpg\` · elegí jugador · pegatina de **encuesta**, «${j.encuesta}»:
 ${js.map((p) => `   - ${p.nombre}`).join('\n')}
-${js.map((p, i) => `${i + 2}. \`jugador-historia-${i + 2}.jpg\` · ${p.nombre} · pegatina de **enlace** a \`${salida.enlace.replace(/\/$/, '')}${p.juego}\`, con el texto «Jugá»`).join('\n')}
-${total}. \`jugador-historia-${total}.jpg\` · juego libre · pegatina de **enlace** a \`${salida.enlace}\`, con el texto «Entrá»
+${js.map((p, i) => `${i + 2}. \`jugador-historia-${i + 2}.jpg\` · ${p.nombre} (su tema: ${p.tema.titulo}) · pegatina de **enlace** a \`${salida.enlace.replace(/\/$/, '')}${p.juego}\`, con el texto «Jugá»`).join('\n')}
+${total}. \`jugador-historia-${total}.jpg\` · insert coin · pegatina de **enlace** a \`${salida.enlace}\`, con el texto «Entrá»
 
 Todas en \`public/redes/salida/\`. Guardalas en la destacada **Jugá**.
 

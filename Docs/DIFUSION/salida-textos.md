@@ -8,13 +8,13 @@
 **Instagram** · usuario `fichinricotero` · nombre «Fichín Ricotero» · enlace `https://fichinricotero.com.ar/`
 
 ```
-Juegos de Patricio Rey y sus Redonditos de Ricota. Sin ficha, sin cuenta. Sitio de fans.
+Juegos de Patricio Rey y sus Redonditos de Ricota, desde el teléfono. Sitio de fans.
 ```
 
 **X** · usuario `fichinricotero` · nombre «Fichín Ricotero» · enlace `https://fichinricotero.com.ar/`
 
 ```
-Juegos de Patricio Rey y sus Redonditos de Ricota. Sin ficha, sin cuenta. Sitio de fans.
+Juegos de Patricio Rey y sus Redonditos de Ricota, desde el teléfono. Sitio de fans.
 ```
 
 Foto: `public/redes/perfil.jpg` en las dos. Banner de X: `public/redes/banner-x.jpg`.
@@ -46,14 +46,14 @@ Descripción: El mueble de un fichín, serigrafiado, con la pantalla apagada y u
 Video: `public/redes/DIF-27.mp4`. Fijalo.
 
 ```
-Sin ficha.
+Elegí jugador.
 
 El enlace está en la bio.
 
 #redondos #patriciorey #ricoteros
 ```
 
-Descripción: Reel vertical: un fichín de salón serigrafiado, con la pantalla en pixel en modo demo. Una ficha entra por la ranura y la máquina la devuelve; la pantalla dice que no hace falta, se pone en juego libre y aparece la pantalla de elegir jugador con el lobo, el cordero, el perro de la mecha y la rana rubia. Elige al cordero y cierra con la dirección del sitio.
+Descripción: Reel vertical: un fichín de salón serigrafiado, con la pantalla en pixel en modo demo. Una ficha entra por la ranura y la máquina la devuelve. En la pantalla de elegir jugador el cursor pasa por el lobo, el cordero, el perro de la mecha y la rana rubia, y con cada uno suena un pedazo de su tema. Elige al perro mientras suena Mi perro dinamita, y cierra con INSERT COIN tachado y la dirección del sitio.
 
 ### DIF-25 · el carrusel del elegí jugador
 
@@ -67,7 +67,7 @@ El enlace está en la bio.
 #redondos #patriciorey #ricoteros
 ```
 
-Descripción: Seis láminas impresas como la tarjeta de un fichín. La primera es la pantalla de elegir jugador, con el lobo, el cordero, el perro de la mecha y la rana rubia recortados en cuatro cuadros. Después, una ficha por cada uno, con sus barras de oído, apuro y paciencia y el juego que juega. La última dice «Juego libre».
+Descripción: Seis láminas impresas como la tarjeta de un fichín. La primera es la pantalla de elegir jugador, con el lobo, el cordero, el perro de la mecha y la rana rubia recortados en cuatro cuadros. Después, una ficha por cada uno, con su tema, sus barras de oído, apuro y paciencia y el juego que juega. La última es INSERT COIN tachado en rojo.
 
 ### DIF-26 · las historias
 
@@ -76,11 +76,11 @@ Descripción: Seis láminas impresas como la tarjeta de un fichín. La primera e
    - El cordero atado
    - Mi perro dinamita
    - La rana rubia
-2. `jugador-historia-2.jpg` · El lobo suelto · pegatina de **enlace** a `https://fichinricotero.com.ar/juegos/adivinar-el-tema/`, con el texto «Jugá»
-3. `jugador-historia-3.jpg` · El cordero atado · pegatina de **enlace** a `https://fichinricotero.com.ar/juegos/adivinar-por-la-letra/`, con el texto «Jugá»
-4. `jugador-historia-4.jpg` · Mi perro dinamita · pegatina de **enlace** a `https://fichinricotero.com.ar/quiz/`, con el texto «Jugá»
-5. `jugador-historia-5.jpg` · La rana rubia · pegatina de **enlace** a `https://fichinricotero.com.ar/juegos/dos-ejes/`, con el texto «Jugá»
-6. `jugador-historia-6.jpg` · juego libre · pegatina de **enlace** a `https://fichinricotero.com.ar/`, con el texto «Entrá»
+2. `jugador-historia-2.jpg` · El lobo suelto (su tema: Invocación) · pegatina de **enlace** a `https://fichinricotero.com.ar/juegos/adivinar-el-tema/`, con el texto «Jugá»
+3. `jugador-historia-3.jpg` · El cordero atado (su tema: Yo caníbal) · pegatina de **enlace** a `https://fichinricotero.com.ar/juegos/adivinar-por-la-letra/`, con el texto «Jugá»
+4. `jugador-historia-4.jpg` · Mi perro dinamita (su tema: Mi perro dinamita) · pegatina de **enlace** a `https://fichinricotero.com.ar/quiz/`, con el texto «Jugá»
+5. `jugador-historia-5.jpg` · La rana rubia (su tema: El pibe de los astilleros) · pegatina de **enlace** a `https://fichinricotero.com.ar/juegos/dos-ejes/`, con el texto «Jugá»
+6. `jugador-historia-6.jpg` · insert coin · pegatina de **enlace** a `https://fichinricotero.com.ar/`, con el texto «Entrá»
 
 Todas en `public/redes/salida/`. Guardalas en la destacada **Jugá**.
 
@@ -98,7 +98,7 @@ Todas en `public/redes/salida/`. Guardalas en la destacada **Jugá**.
 **1.** Con `public/redes/DIF-27.mp4`.
 
 ```
-Juego libre. Elegí jugador.
+Elegí jugador.
 
 https://fichinricotero.com.ar/
 ```

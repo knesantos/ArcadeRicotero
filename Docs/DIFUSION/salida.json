@@ -5,12 +5,12 @@
     "instagram": {
       "usuario": "fichinricotero",
       "nombre": "Fichín Ricotero",
-      "bio": "Juegos de Patricio Rey y sus Redonditos de Ricota. Sin ficha, sin cuenta. Sitio de fans."
+      "bio": "Juegos de Patricio Rey y sus Redonditos de Ricota, desde el teléfono. Sitio de fans."
     },
     "x": {
       "usuario": "fichinricotero",
       "nombre": "Fichín Ricotero",
-      "bio": "Juegos de Patricio Rey y sus Redonditos de Ricota. Sin ficha, sin cuenta. Sitio de fans."
+      "bio": "Juegos de Patricio Rey y sus Redonditos de Ricota, desde el teléfono. Sitio de fans."
     }
   },
   "adelanto": {
@@ -59,11 +59,8 @@
         "juego": "/juegos/dos-ejes/"
       }
     ],
-    "cierre": {
-      "titulo": "Juego libre"
-    },
     "instagram": "Elegí jugador.\n\nEl enlace está en la bio.\n\n#redondos #patriciorey #ricoteros",
-    "alt": "Seis láminas impresas como la tarjeta de un fichín. La primera es la pantalla de elegir jugador, con el lobo, el cordero, el perro de la mecha y la rana rubia recortados en cuatro cuadros. Después, una ficha por cada uno, con sus barras de oído, apuro y paciencia y el juego que juega. La última dice «Juego libre»."
+    "alt": "Seis láminas impresas como la tarjeta de un fichín. La primera es la pantalla de elegir jugador, con el lobo, el cordero, el perro de la mecha y la rana rubia recortados en cuatro cuadros. Después, una ficha por cada uno, con su tema, sus barras de oído, apuro y paciencia y el juego que juega. La última es INSERT COIN tachado en rojo."
   },
   "destacadas": {
     "id": "DIF-21",
@@ -94,7 +91,7 @@
     "id": "DIF-22",
     "tuits": [
       {
-        "texto": "Juego libre. Elegí jugador.\n\nhttps://fichinricotero.com.ar/",
+        "texto": "Elegí jugador.\n\nhttps://fichinricotero.com.ar/",
         "pieza": "redes/DIF-27.mp4"
       },
       {

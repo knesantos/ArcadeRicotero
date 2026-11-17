@@ -24,7 +24,7 @@ export interface Perfil {
 export interface Jugador {
   /** El id de la bestia en `bestiario.json`; tiene que tener retrato (`retrato()` de `titeres.ts`). */
   readonly bestia: string;
-  /** Lo que canta de él, en la ficha. Ocho palabras como techo. */
+  /** Lo que canta de él, en el epígrafe y el hilo (en la ficha canta su tema). Ocho palabras como techo. */
   readonly dice: string;
   /** De 0 a 5, como en la tarjeta de un fichín. */
   readonly oido: number;
@@ -70,8 +70,6 @@ export interface Salida {
     /** Las mismas piezas en historias, con la encuesta y los enlaces. */
     readonly historias: string;
     readonly lista: readonly Jugador[];
-    /** Solo el título: la ficha y la dirección dicen el resto. */
-    readonly cierre: { readonly titulo: string };
     readonly encuesta: string;
     readonly instagram: string;
     readonly alt: string;
@@ -135,7 +133,6 @@ export function validarSalida(s: Salida, c: Contexto): string[] {
     for (const [k, v] of [['oído', p.oido], ['apuro', p.apuro], ['paciencia', p.paciencia]] as const)
       if (!Number.isInteger(v) || v < 0 || v > 5) en(donde, `${k} va de 0 a 5`);
   }
-  if (palabras(j.cierre.titulo) > 8) en(j.id, 'el título del cierre pasa de ocho palabras');
   if (/https?:\/\//.test(j.instagram)) en(j.id, 'en Instagram el enlace no va en el texto (va en la bio)');
   if ((j.instagram.match(/(^|\s)#\w/g) ?? []).length > 3) en(j.id, 'en Instagram van hasta tres hashtags');
   if (!j.alt.trim()) en(j.id, 'falta la descripción (alt)');
@@ -171,7 +168,6 @@ export function textosDeLaSalida(s: Salida): string[] {
     s.adelanto.instagram,
     s.adelanto.x,
     ...s.jugadores.lista.map((p) => p.dice),
-    s.jugadores.cierre.titulo,
     s.jugadores.encuesta,
     s.jugadores.instagram,
     ...s.destacadas.fichas.flatMap((d) => [d.nombre, d.palabra]),

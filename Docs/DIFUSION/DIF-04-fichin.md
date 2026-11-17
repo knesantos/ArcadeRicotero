@@ -12,8 +12,9 @@ también. Que varias cosas usen este concepto de fichín."*
 
 El sitio se llama Fichín Ricotero y `D-41` ya había dicho que **es** un fichín: un tubo que muestra
 pixel y un mueble serigrafiado alrededor. Las redes lo toman al pie de la letra. Cada pieza es parte
-de la máquina, o algo que pasa en ella. Y el principio de los molinetes se dice en idioma de salón:
-**acá la ficha no hace falta.** La máquina está en juego libre.
+de la máquina, o algo que pasa en ella. Que la ficha no haga falta es **un detalle, no el tema**
+(pedido del usuario: *"no me gusta que haga tanto énfasis en el juego libre, no es tan importante"*):
+la máquina escupe la ficha una vez y sigue. Lo que importa es elegir jugador.
 
 ## El vocabulario
 
@@ -26,9 +27,8 @@ puerta a *press start* ni a *game over*, que siguen afuera:
 |---|---|---|
 | Modo demo | La máquina sola, esperando: corren Skayboy y Poligirl, titila INSERT COIN | El arranque del reel |
 | La ficha | Entra y la máquina la escupe: NO HACE FALTA | El reel; la ficha acuñada es la tapa de las destacadas |
-| El cierre | INSERT COIN titila, una raya roja lo tacha y cae el sello JUEGO LIBRE | El final del reel, la última lámina |
-| Juego libre | CRÉDITOS 99 | El tubo; la bio dice el resto una sola vez |
-| Elegí jugador | Cuatro bestias del bestiario, cada una con su manera de jugar y su juego | El carrusel, las historias, el hilo |
+| El cierre | INSERT COIN titila y una raya roja lo tacha | El final del reel, la última lámina |
+| Elegí jugador | Cuatro bestias del bestiario, cada una con **su tema de los Redondos**, sus barras y su juego. En el reel, con el cursor encima suena su tema | El carrusel, las historias, el hilo |
 | Jugador 1 · Listo | Lo que se eligió | El final del reel |
 | La tarjeta | Lo impreso del tablero: nombre, lo que dice, el juego | Abajo del tubo, en el reel; las fichas de jugador |
 
@@ -37,6 +37,11 @@ puerta a *press start* ni a *game over*, que siguen afuera:
 - **Pixel adentro, imprenta afuera** (`D-41`). Lo que pasa en el tubo es pixel de verdad: un lienzo
   chico agrandado sin suavizar, llevado a las **quince tintas** de la hoja 14 en cada cuadro. El mueble,
   la ficha, la tarjeta y las piezas fijas son impresos: tinta plana de `tokens.css`, borde grueso, cinta.
+- **Cada jugador con su tema** (pedido del usuario: *"metamos temas de los Redondos en cada personaje"*): el
+  que le da el bestiario (`tema` en `bestiario.json`), con el recorte que arranca en el verso que lo nombra
+  (`public/audio/bestiario/<id>.mp3`). En la ficha impresa el tema es la línea que canta.
+- **Los títeres van solos**, sin la escena de su recinto (`titereSolo()`), recortados afuera y pixelados
+  adentro: silueta cortada a pelo, contorno de luz de un pixel y la luz levantada solo en lo oscuro.
 - **Los títeres van recortados afuera y pixelados adentro.** En las fichas impresas se ve el recorte
   real (`retrato()` de `titeres.ts`). En el tubo, el mismo recorte achicado y pasado a la paleta. Ningún
   títere se dibuja de nuevo.
