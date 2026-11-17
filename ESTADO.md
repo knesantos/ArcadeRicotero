@@ -21,6 +21,8 @@
 > - **Calendario**: salen el 21, 24, 26 y 28/11; los borradores viejos (`DIF-10` … `DIF-17`) se corrieron al 1–15/12.
 > - **Visto**: fotos de cada tramo y cuadros de los cuatro videos. **No visto**: los videos enteros con sonido, ni en un teléfono.
 >   `fichin.mjs` (el de presentación) todavía trae su propia copia de lo que ahora está en `tubo.mjs`.
+> - **Las fotos de perfil** (pedido: *"hacé también las fotos de perfil"*): `perfil.jpg` es la ficha acuñada con la FR coronada y
+>   `banner-x.jpg` la marquesina del mueble (`npm run redes -- perfil`). Reemplazan a la FR redonda sola; vistas a 80 px.
 > - **Verde:** `npm test` 2477, `npm run check` 0 errores, `redes validar` OK.
 
 > ## 🎵 EL FICHÍN, SEGUNDA VUELTA: CADA JUGADOR CON SU TEMA (2026-11-16) — `DIF-04`

@@ -15,9 +15,12 @@ Es el dominio sin el punto, así alcanza con acordarse de uno.
 
 ## El perfil
 
-**Foto:** `public/redes/perfil.jpg`, la FR coronada en el disco de tinta (`fr-redondo`, `D-82`).
-Entra en el círculo de las dos redes. **Banner de X:** `public/redes/banner-x.jpg`, la marca con el
-nombre abajo. Las dos se vuelven a imprimir con `npm run redes -- perfil` si cambia la marca.
+**Foto:** `public/redes/perfil.jpg`, la ficha del fichín (`DIF-04`): un canto de bronce acuñado con la
+FR coronada (`D-82`). Las dos redes la recortan en círculo y la ficha es un círculo. **Banner de X:**
+`public/redes/banner-x.jpg`, la marquesina del mueble con el nombre y el INSERT COIN tachado; abajo a la
+izquierda queda libre, que ahí X pone la foto. Las dos se vuelven a imprimir con `npm run redes -- perfil`
+si cambia la marca. (Hasta el 2026-11-17 eran la FR redonda sola y la marca con el nombre; están en el
+historial de git.)
 
 **Bio de Instagram y de X** (topes 150 y 160): desde `DIF-03` la manda
 `Docs/DIFUSION/salida.json`, que la valida contra los topes. Habla como la máquina (`DIF-04`):
