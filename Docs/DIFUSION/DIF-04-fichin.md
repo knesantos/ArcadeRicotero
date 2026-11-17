@@ -46,7 +46,7 @@ puerta a *press start* ni a *game over*, que siguen afuera:
   real (`retrato()` de `titeres.ts`). En el tubo, el mismo recorte achicado y pasado a la paleta. Ningún
   títere se dibuja de nuevo.
 - **Lo de la gente va en barras de sello**: oído, apuro y paciencia, de 0 a 5. Es un chiste, no una
-  nota: la rana tiene cero de apuro y juega igual.
+  nota: al perro no le queda nada de paciencia.
 - **El mueble es uno solo** (`scripts/reels/mueble.mjs`). Lo usan el reel y el adelanto; si cambia,
   cambia en todos.
 - **Poco texto: la máquina nombra.** Pedido del usuario, sobre el primer cierre del reel: *"Estas bajadas
@@ -68,10 +68,11 @@ puerta a *press start* ni a *game over*, que siguen afuera:
 | `DIF-21` | **Destacadas**: fichas acuñadas con JUGÁ, BICHOS, LEÉ y NUEVO | `public/redes/salida/destacada-*.jpg` |
 | `DIF-22` | **Hilo de X**: el reel fijado y un tuit por jugador, con su ficha | textos en `salida-textos.md` |
 
-Los jugadores: **el lobo suelto** (muerde rápido y erra rápido; Adiviná el tema), **el cordero atado**
-(cierra los ojos y escucha; Sacalo por la letra), **mi perro dinamita** (mecha corta; Preguntas
-ricoteras) y **la rana rubia** (no sabe nada y juega igual; ¿Qué tipo de ricotero sos?). La rana es
-el molinete: el jugador que no sabe nada también tiene su juego.
+Los jugadores (el usuario cambió al lobo por Barbazul y a la rana por la drácula): **Barbazul**
+(*Barbazul versus el amor letal*; Adiviná el tema), **el cordero atado** (*Yo caníbal*; Sacalo por la
+letra), **mi perro dinamita** (*Mi perro dinamita*; Preguntas ricoteras) y **la drácula con tacones**
+(*Preso en mi ciudad*; ¿Qué tipo de ricotero sos?). La drácula todavía no tiene recorte propio en
+`public/audio/bestiario/`: en el reel suena el fragmento del tema (`public/audio/fragmentos/`).
 
 Quedan atrás, sin publicar: `DIF-18` (el molinete, `descartado` en el calendario) y `DIF-19`/`DIF-20`
 (el carrusel-catálogo y sus historias), que se cancelaron antes de salir. Sus números no se reusan.

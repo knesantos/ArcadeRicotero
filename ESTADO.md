@@ -5,7 +5,7 @@
 >
 > Regla: un estado **nunca baja por inferencia**. Solo el usuario degrada un estado.
 
-**Última actualización:** 2026-11-16
+**Última actualización:** 2026-11-17
 
 > ## 🎵 EL FICHÍN, SEGUNDA VUELTA: CADA JUGADOR CON SU TEMA (2026-11-16) — `DIF-04`
 >
@@ -16,8 +16,10 @@
 > - **Los personajes**: van solos, sin la escena de su recinto (`titereSolo()` en `scripts/redes/salida.mjs` saca las capas del
 >   ancho del recinto), en las fichas impresas y en el tubo. En el tubo son sprites: silueta cortada a pelo, contorno de luz de un
 >   pixel y la luz levantada solo en lo oscuro. Antes el cordero y el perro eran ruido y la rana venía con su fondo.
-> - **Los temas**: cada jugador con el del bestiario (*Invocación*, *Yo caníbal*, *Mi perro dinamita*, *El pibe de los
->   astilleros*), con el recorte de `public/audio/bestiario/<id>.mp3`. En el reel suenan dos segundos de cada uno con el cursor
+> - **Tercera vuelta (2026-11-17)**: el usuario cambió al lobo por **Barbazul** y a la rana por **la drácula con tacones**. La
+>   drácula no tiene recorte en `audio/bestiario/`: en el reel suena el fragmento de *Preso en mi ciudad*.
+> - **Los temas**: cada jugador con el del bestiario (*Barbazul versus el amor letal*, *Yo caníbal*, *Mi perro dinamita*, *Preso
+>   en mi ciudad*), con el recorte de `public/audio/bestiario/<id>.mp3`. En el reel suenan dos segundos de cada uno con el cursor
 >   encima; elige al perro y su tema sigue hasta el cierre (21,6 s). En la ficha, el tema es la línea que canta.
 > - **Menos juego libre**: fuera la pantalla JUEGO LIBRE y CRÉDITOS, el sello del cierre, el rótulo de cada lámina y la frase de la
 >   bio. Queda la ficha escupida una vez y el INSERT COIN tachado.

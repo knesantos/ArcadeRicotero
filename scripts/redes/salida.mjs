@@ -59,7 +59,7 @@ export function armarJugador(p) {
   // Las piezas se piden desde la raíz del sitio; al imprimir desde el disco, se apuntan a `public/`.
   const svg = titereSolo(r.svg).replace(/href="\//g, `href="${raiz()}/public/`);
   // Su tema: el de la bestia en el bestiario, con el recorte que arranca en el verso que la nombra.
-  const tema = { slug: bestia.tema, titulo: TEMAS.get(bestia.tema).titulo, audio: `/audio/bestiario/${p.bestia}.mp3` };
+  const tema = { slug: bestia.tema, titulo: TEMAS.get(bestia.tema).titulo };
   return { ...p, nombre: bestia.nombre, tema, titulo: juego.titulo, tinta: `var(${TINTA[juego.variante] ?? '--marca-rojo'})`, retrato: { caja: r.caja, svg } };
 }
 

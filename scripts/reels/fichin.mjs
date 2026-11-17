@@ -10,7 +10,7 @@
 // los títeres se pixelan de sus recortes, solos (sin la escena del recinto), con la silueta cortada a pelo y un contorno
 // claro, como un sprite. La ficha, la tarjeta y el mueble son impresos.
 // Los jugadores y su juego salen de `Docs/DIFUSION/salida.json`; los temas, del bestiario y del cancionero.
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { CSS_BASE, JS_BASE, estilosDeTiteres } from './comun.mjs';
 import { FFMPEG, REPO, correr, grabar, trabajo } from './motor.mjs';
 import { DEVOLUCION, PANTALLA, RANURA, TARJETA, ficha, mueble } from './mueble.mjs';
@@ -25,11 +25,13 @@ const T = trabajo();
 const salida = JSON.parse(readFileSync('Docs/DIFUSION/salida.json', 'utf-8'));
 const bestias = new Map(JSON.parse(readFileSync('src/data/bestiario.json', 'utf-8')).bestias.map((b) => [b.id, b]));
 const temas = new Map(JSON.parse(readFileSync('src/data/cancionero.json', 'utf-8')).temas.map((t) => [t.slug, t]));
+// El recorte del bestiario arranca en el verso que nombra a la bestia; si todavía no lo tiene, va el fragmento del tema.
+const audioDe = (bestia, tema) => [`bestiario/${bestia}`, `fragmentos/${tema}`].map((r) => `${REPO}/public/audio/${r}.mp3`).find(existsSync);
 const JUG = salida.jugadores.lista.map((p) => {
   const juego = JUEGOS.find((j) => j.href === p.juego);
   const b = bestias.get(p.bestia);
   const r = retrato(p.bestia);
-  return { ...p, nombre: b.nombre, tema: temas.get(b.tema).titulo, audio: `${REPO}/public/audio/bestiario/${p.bestia}.mp3`, titulo: juego.titulo, tinta: TINTA[juego.variante] ?? '--marca-rojo', caja: r.caja, svg: titereSolo(r.svg) };
+  return { ...p, nombre: b.nombre, tema: temas.get(b.tema).titulo, audio: audioDe(p.bestia, b.tema), titulo: juego.titulo, tinta: TINTA[juego.variante] ?? '--marca-rojo', caja: r.caja, svg: titereSolo(r.svg) };
 });
 const ELEGIDO = JUG.findIndex((j) => j.bestia === 'mi-perro-dinamita');
 

@@ -53,7 +53,7 @@ El enlace está en la bio.
 #redondos #patriciorey #ricoteros
 ```
 
-Descripción: Reel vertical: un fichín de salón serigrafiado, con la pantalla en pixel en modo demo. Una ficha entra por la ranura y la máquina la devuelve. En la pantalla de elegir jugador el cursor pasa por el lobo, el cordero, el perro de la mecha y la rana rubia, y con cada uno suena un pedazo de su tema. Elige al perro mientras suena Mi perro dinamita, y cierra con INSERT COIN tachado y la dirección del sitio.
+Descripción: Reel vertical: un fichín de salón serigrafiado, con la pantalla en pixel en modo demo. Una ficha entra por la ranura y la máquina la devuelve. En la pantalla de elegir jugador el cursor pasa por Barbazul, el cordero, el perro de la mecha y la drácula con tacones, y con cada uno suena un pedazo de su tema. Elige al perro mientras suena Mi perro dinamita, y cierra con INSERT COIN tachado y la dirección del sitio.
 
 ### DIF-25 · el carrusel del elegí jugador
 
@@ -67,19 +67,19 @@ El enlace está en la bio.
 #redondos #patriciorey #ricoteros
 ```
 
-Descripción: Seis láminas impresas como la tarjeta de un fichín. La primera es la pantalla de elegir jugador, con el lobo, el cordero, el perro de la mecha y la rana rubia recortados en cuatro cuadros. Después, una ficha por cada uno, con su tema, sus barras de oído, apuro y paciencia y el juego que juega. La última es INSERT COIN tachado en rojo.
+Descripción: Seis láminas impresas como la tarjeta de un fichín. La primera es la pantalla de elegir jugador, con Barbazul, el cordero, el perro de la mecha y la drácula con tacones recortados en cuatro cuadros. Después, una ficha por cada uno, con su tema, sus barras de oído, apuro y paciencia y el juego que juega. La última es INSERT COIN tachado en rojo.
 
 ### DIF-26 · las historias
 
 1. `jugador-historia-1.jpg` · elegí jugador · pegatina de **encuesta**, «¿Con quién jugás?»:
-   - El lobo suelto
+   - Barbazul
    - El cordero atado
    - Mi perro dinamita
-   - La rana rubia
-2. `jugador-historia-2.jpg` · El lobo suelto (su tema: Invocación) · pegatina de **enlace** a `https://fichinricotero.com.ar/juegos/adivinar-el-tema/`, con el texto «Jugá»
+   - La drácula con tacones
+2. `jugador-historia-2.jpg` · Barbazul (su tema: Barbazul versus el amor letal) · pegatina de **enlace** a `https://fichinricotero.com.ar/juegos/adivinar-el-tema/`, con el texto «Jugá»
 3. `jugador-historia-3.jpg` · El cordero atado (su tema: Yo caníbal) · pegatina de **enlace** a `https://fichinricotero.com.ar/juegos/adivinar-por-la-letra/`, con el texto «Jugá»
 4. `jugador-historia-4.jpg` · Mi perro dinamita (su tema: Mi perro dinamita) · pegatina de **enlace** a `https://fichinricotero.com.ar/quiz/`, con el texto «Jugá»
-5. `jugador-historia-5.jpg` · La rana rubia (su tema: El pibe de los astilleros) · pegatina de **enlace** a `https://fichinricotero.com.ar/juegos/dos-ejes/`, con el texto «Jugá»
+5. `jugador-historia-5.jpg` · La drácula con tacones (su tema: Preso en mi ciudad) · pegatina de **enlace** a `https://fichinricotero.com.ar/juegos/dos-ejes/`, con el texto «Jugá»
 6. `jugador-historia-6.jpg` · insert coin · pegatina de **enlace** a `https://fichinricotero.com.ar/`, con el texto «Entrá»
 
 Todas en `public/redes/salida/`. Guardalas en la destacada **Jugá**.
@@ -106,7 +106,7 @@ https://fichinricotero.com.ar/
 **2.** Con `public/redes/salida/jugadores-2.jpg`.
 
 ```
-El lobo muerde rápido y erra rápido. Adiviná el tema.
+Barbazul te recibe como a un invitado. Adiviná el tema.
 
 https://fichinricotero.com.ar/juegos/adivinar-el-tema/
 ```
@@ -130,7 +130,7 @@ https://fichinricotero.com.ar/quiz/
 **5.** Con `public/redes/salida/jugadores-5.jpg`.
 
 ```
-La rana no sabe nada y juega igual. ¿Qué tipo de ricotero sos?
+La drácula taconea por el pasillo. ¿Qué tipo de ricotero sos?
 
 https://fichinricotero.com.ar/juegos/dos-ejes/
 ```

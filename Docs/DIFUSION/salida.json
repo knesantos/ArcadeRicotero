@@ -27,11 +27,11 @@
     "encuesta": "¿Con quién jugás?",
     "lista": [
       {
-        "bestia": "el-lobo-suelto",
-        "dice": "Muerde rápido y erra rápido",
-        "oido": 1,
-        "apuro": 5,
-        "paciencia": 1,
+        "bestia": "barbazul",
+        "dice": "Te recibe como a un invitado",
+        "oido": 2,
+        "apuro": 3,
+        "paciencia": 4,
         "juego": "/juegos/adivinar-el-tema/"
       },
       {
@@ -51,16 +51,16 @@
         "juego": "/quiz/"
       },
       {
-        "bestia": "la-rana-rubia",
-        "dice": "No sabe nada y juega igual",
-        "oido": 2,
-        "apuro": 0,
-        "paciencia": 5,
+        "bestia": "la-dracula-con-tacones",
+        "dice": "Taconea por el pasillo",
+        "oido": 3,
+        "apuro": 2,
+        "paciencia": 3,
         "juego": "/juegos/dos-ejes/"
       }
     ],
     "instagram": "Elegí jugador.\n\nEl enlace está en la bio.\n\n#redondos #patriciorey #ricoteros",
-    "alt": "Seis láminas impresas como la tarjeta de un fichín. La primera es la pantalla de elegir jugador, con el lobo, el cordero, el perro de la mecha y la rana rubia recortados en cuatro cuadros. Después, una ficha por cada uno, con su tema, sus barras de oído, apuro y paciencia y el juego que juega. La última es INSERT COIN tachado en rojo."
+    "alt": "Seis láminas impresas como la tarjeta de un fichín. La primera es la pantalla de elegir jugador, con Barbazul, el cordero, el perro de la mecha y la drácula con tacones recortados en cuatro cuadros. Después, una ficha por cada uno, con su tema, sus barras de oído, apuro y paciencia y el juego que juega. La última es INSERT COIN tachado en rojo."
   },
   "destacadas": {
     "id": "DIF-21",
@@ -95,7 +95,7 @@
         "pieza": "redes/DIF-27.mp4"
       },
       {
-        "texto": "El lobo muerde rápido y erra rápido. Adiviná el tema.\n\nhttps://fichinricotero.com.ar/juegos/adivinar-el-tema/",
+        "texto": "Barbazul te recibe como a un invitado. Adiviná el tema.\n\nhttps://fichinricotero.com.ar/juegos/adivinar-el-tema/",
         "pieza": "redes/salida/jugadores-2.jpg"
       },
       {
@@ -107,7 +107,7 @@
         "pieza": "redes/salida/jugadores-4.jpg"
       },
       {
-        "texto": "La rana no sabe nada y juega igual. ¿Qué tipo de ricotero sos?\n\nhttps://fichinricotero.com.ar/juegos/dos-ejes/",
+        "texto": "La drácula taconea por el pasillo. ¿Qué tipo de ricotero sos?\n\nhttps://fichinricotero.com.ar/juegos/dos-ejes/",
         "pieza": "redes/salida/jugadores-5.jpg"
       },
       {
