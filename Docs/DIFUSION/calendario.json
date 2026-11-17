@@ -54,8 +54,84 @@
       "alt": "Reel vertical: un fichín de salón serigrafiado, con la pantalla en pixel en modo demo. Una ficha entra por la ranura y la máquina la devuelve. En la pantalla de elegir jugador el cursor pasa por Barbazul, el cordero, el perro de la mecha y la drácula con tacones, y con cada uno suena un pedazo de su tema. Elige al perro mientras suena Mi perro dinamita, y cierra con INSERT COIN tachado y la dirección del sitio."
     },
     {
-      "id": "DIF-17",
+      "id": "DIF-28",
       "fecha": "2026-11-21T19:00:00-03:00",
+      "redes": [
+        "instagram",
+        "x"
+      ],
+      "estado": "borrador",
+      "x": "Barbazul juega a Adiviná el tema.\n\nhttps://fichinricotero.com.ar/juegos/adivinar-el-tema/",
+      "instagram": "Barbazul juega a Adiviná el tema.\n\nEl enlace está en la bio.\n\n#redondos #patriciorey",
+      "enlace": "https://fichinricotero.com.ar/juegos/adivinar-el-tema/",
+      "pieza": {
+        "disco": "lobo-suelto",
+        "titulo": "Barbazul arriesga a los dos segundos",
+        "bajada": "Adiviná el tema.",
+        "video": "redes/DIF-28.mp4"
+      },
+      "alt": "Reel vertical: en el fichín, Barbazul pixelado juega a Adiviná el tema. Suena una décima, medio segundo y dos segundos de un tema; erra dos veces, se sacude, y a los dos segundos la saca: es Barbazul versus el amor letal, que sigue sonando. Cierra con INSERT COIN tachado y el nombre del juego."
+    },
+    {
+      "id": "DIF-29",
+      "fecha": "2026-11-24T19:00:00-03:00",
+      "redes": [
+        "instagram",
+        "x"
+      ],
+      "estado": "borrador",
+      "x": "El cordero juega a Sacalo por la letra.\n\nhttps://fichinricotero.com.ar/juegos/adivinar-por-la-letra/",
+      "instagram": "El cordero juega a Sacalo por la letra.\n\nEl enlace está en la bio.\n\n#redondos #patriciorey",
+      "enlace": "https://fichinricotero.com.ar/juegos/adivinar-por-la-letra/",
+      "pieza": {
+        "disco": "la-mosca",
+        "titulo": "El cordero la saca con dos versos",
+        "bajada": "Sacalo por la letra.",
+        "video": "redes/DIF-29.mp4"
+      },
+      "alt": "Reel vertical: en el fichín, el cordero pixelado juega a Sacalo por la letra. En la tarjeta, un verso tachado con una sola palabra a la vista; erra, aparece el segundo verso y la saca: es Yo caníbal, que empieza a sonar. Cierra con INSERT COIN tachado y el nombre del juego."
+    },
+    {
+      "id": "DIF-30",
+      "fecha": "2026-11-26T19:00:00-03:00",
+      "redes": [
+        "instagram",
+        "x"
+      ],
+      "estado": "borrador",
+      "x": "El perro juega a Preguntas ricoteras.\n\nhttps://fichinricotero.com.ar/quiz/",
+      "instagram": "El perro juega a Preguntas ricoteras.\n\nEl enlace está en la bio.\n\n#redondos #patriciorey",
+      "enlace": "https://fichinricotero.com.ar/quiz/",
+      "pieza": {
+        "disco": "oktubre",
+        "titulo": "Al perro le sobra mecha",
+        "bajada": "Preguntas ricoteras.",
+        "video": "redes/DIF-30.mp4"
+      },
+      "alt": "Reel vertical: en el fichín, el perro de la mecha pixelado contesta una de las Preguntas ricoteras, con una mecha que se quema arriba como reloj. El cursor pasa por las cuatro opciones y elige la correcta; suena Mi perro dinamita. Cierra con INSERT COIN tachado y el nombre del juego."
+    },
+    {
+      "id": "DIF-31",
+      "fecha": "2026-11-28T19:00:00-03:00",
+      "redes": [
+        "instagram",
+        "x"
+      ],
+      "estado": "borrador",
+      "x": "La drácula juega a ¿Qué tipo de ricotero sos?\n\nhttps://fichinricotero.com.ar/juegos/dos-ejes/",
+      "instagram": "La drácula juega a ¿Qué tipo de ricotero sos?\n\nEl enlace está en la bio.\n\n#redondos #patriciorey",
+      "enlace": "https://fichinricotero.com.ar/juegos/dos-ejes/",
+      "pieza": {
+        "disco": "gulp",
+        "titulo": "A la drácula nadie le toma examen",
+        "bajada": "¿Qué tipo de ricotero sos?",
+        "video": "redes/DIF-31.mp4"
+      },
+      "alt": "Reel vertical: en el fichín, la drácula con tacones pixelada juega a ¿Qué tipo de ricotero sos?. Elige en dos escenas de la vereda de un recital y queda parada en su cuadrante del plano, entre oscuridad y caos: Mochila liviana, sin mapa. Suena Preso en mi ciudad. Cierra con INSERT COIN tachado y el nombre del juego."
+    },
+    {
+      "id": "DIF-17",
+      "fecha": "2026-12-01T19:00:00-03:00",
       "redes": [
         "instagram",
         "x"
@@ -74,7 +150,7 @@
     },
     {
       "id": "DIF-14",
-      "fecha": "2026-11-24T19:00:00-03:00",
+      "fecha": "2026-12-03T19:00:00-03:00",
       "redes": [
         "instagram",
         "x"
@@ -93,7 +169,7 @@
     },
     {
       "id": "DIF-12",
-      "fecha": "2026-11-26T19:00:00-03:00",
+      "fecha": "2026-12-05T19:00:00-03:00",
       "redes": [
         "instagram",
         "x"
@@ -111,7 +187,7 @@
     },
     {
       "id": "DIF-11",
-      "fecha": "2026-11-28T19:00:00-03:00",
+      "fecha": "2026-12-08T19:00:00-03:00",
       "redes": [
         "instagram",
         "x"
@@ -129,7 +205,7 @@
     },
     {
       "id": "DIF-13",
-      "fecha": "2026-12-01T19:00:00-03:00",
+      "fecha": "2026-12-10T19:00:00-03:00",
       "redes": [
         "instagram",
         "x"
@@ -148,7 +224,7 @@
     },
     {
       "id": "DIF-15",
-      "fecha": "2026-12-03T19:00:00-03:00",
+      "fecha": "2026-12-12T19:00:00-03:00",
       "redes": [
         "instagram",
         "x"
@@ -167,7 +243,7 @@
     },
     {
       "id": "DIF-10",
-      "fecha": "2026-12-05T19:00:00-03:00",
+      "fecha": "2026-12-15T19:00:00-03:00",
       "redes": [
         "instagram",
         "x"

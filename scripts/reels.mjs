@@ -8,6 +8,7 @@
  *   npm run reels -- duelo DIF-17       El duelo: el lobo muerde rápido y erra, el cordero escucha y la saca
  *   npm run reels -- molinete DIF-18    El molinete: gira solo y en cada vuelta pasa un juego (la salida de las cuentas, DIF-03)
  *   npm run reels -- fichin DIF-27      Sin ficha: el fichín en modo demo escupe la ficha y deja elegir jugador (la salida, DIF-04)
+ *   npm run reels -- jugador DIF-28 barbazul   Un jugador juega su juego en el fichín (los cuatro, en la cabecera de jugador.mjs)
  *
  * Deja `public/redes/<DIF-XX>.mp4`, que se publica con el sitio como las piezas de `redes.mjs`.
  * tema, letra y bestiario graban con `astro dev` corriendo; mecha, duelo, molinete y fichin se arman de cero y no lo necesitan.
@@ -16,10 +17,10 @@
  */
 import { mkdirSync } from 'node:fs';
 
-const REELS = ['tema', 'letra', 'bestiario', 'mecha', 'duelo', 'molinete', 'fichin'];
+const REELS = ['tema', 'letra', 'bestiario', 'mecha', 'duelo', 'molinete', 'fichin', 'jugador'];
 const [cual, id, ...resto] = process.argv.slice(2);
 if (!REELS.includes(cual) || !/^DIF-\d{2,}$/.test(id ?? '')) {
-  console.error(`Uso: npm run reels -- <${REELS.join('|')}> DIF-XX`);
+  console.error(`Uso: npm run reels -- <${REELS.join('|')}> DIF-XX [quién]`);
   process.exit(1);
 }
 mkdirSync('public/redes', { recursive: true });

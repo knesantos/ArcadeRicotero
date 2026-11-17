@@ -77,6 +77,24 @@ letra), **mi perro dinamita** (*Mi perro dinamita*; Preguntas ricoteras) y **la 
 Quedan atrás, sin publicar: `DIF-18` (el molinete, `descartado` en el calendario) y `DIF-19`/`DIF-20`
 (el carrusel-catálogo y sus historias), que se cancelaron antes de salir. Sus números no se reusan.
 
+## Cada jugador juega su juego (`DIF-28` … `DIF-31`)
+
+Pedido del usuario: *"a cada personaje jugando su juego en el arcade"*. Un guion para los cuatro
+(`scripts/reels/jugador.mjs`, sobre la base común `tubo.mjs`): JUGADOR 1 · LISTO, la partida en el tubo
+con el títere al lado (se sacude cuando erra, salta cuando acierta), su tema cuando la saca y el cierre
+con INSERT COIN tachado y el nombre del juego. Lo largo va impreso en la tarjeta, que se lee; en el tubo,
+lo corto, en mayúscula y de 10 pixeles para arriba (a 9 se empasta).
+
+| ID | Quién | La partida | Sale |
+|---|---|---|---|
+| `DIF-28` | Barbazul | *Adiviná el tema* con su propio tema: erra en 0,1 y en 0,5, la saca a los 2 segundos | sáb 21/11 |
+| `DIF-29` | El cordero | *Sacalo por la letra* con *Yo caníbal*: versos tachados con una palabra a la vista; erra con uno, la saca con dos | mar 24/11 |
+| `DIF-30` | El perro | *Preguntas ricoteras*: la pregunta que lo nombra (`QZ-050`), con la mecha de reloj | jue 26/11 |
+| `DIF-31` | La drácula | *¿Qué tipo de ricotero sos?*: dos escenas de la vereda (`EJ-046`, `EJ-042`) y su cuadrante, sin puntaje | sáb 28/11 |
+
+Se graban con `npm run reels -- jugador DIF-XX <id de la bestia>`. Si cambia un jugador en `salida.json`,
+el reel toma solo su títere, su tema y su juego; la partida de cada juego está escrita en `jugador.mjs`.
+
 ## Lo que sigue usando la máquina
 
 - **El jugador de la semana.** Cada bestia nueva del bestiario entra a las redes como jugador nuevo:

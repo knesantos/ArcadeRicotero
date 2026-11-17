@@ -50,20 +50,24 @@ queda **reel · carrusel · víspera**, de izquierda a derecha, y abajo *La mech
    vez que la cuenta personal habla del sitio en nombre del sitio.
 3. `DIF-16` sale también en X ese día, suelto, después del hilo (está en el calendario).
 
-## Después: las dos primeras semanas
+## Después: las primeras semanas
 
-Vuelve la rueda de `DIF-02`, tres por semana, con los borradores que ya estaban (ninguno
-se había publicado: se corrieron de fecha, no se reescribieron).
+Primero, los cuatro jugadores jugando su juego (`DIF-04`); después vuelve la rueda de `DIF-02` con los
+borradores que ya estaban (ninguno se había publicado: se corrieron de fecha, no se reescribieron).
 
 | Fecha | ID | Qué |
 |---|---|---|
-| sáb 21/11 | `DIF-17` | Reel *El duelo* (lobo y cordero) |
-| mar 24/11 | `DIF-14` | Reel *Sacalo por la letra* |
-| jue 26/11 | `DIF-12` | Cartel *Adiviná la tapa* |
-| sáb 28/11 | `DIF-11` | Cartel *¿Qué tipo de ricotero sos?* |
-| mar 01/12 | `DIF-13` | Reel *La escalera* (Adiviná el tema) |
-| jue 03/12 | `DIF-15` | Reel *Bestiario redondo* |
-| sáb 05/12 | `DIF-10` | Cartel *Te alcanza una décima* |
+| sáb 21/11 | `DIF-28` | Barbazul juega a *Adiviná el tema* |
+| mar 24/11 | `DIF-29` | El cordero juega a *Sacalo por la letra* |
+| jue 26/11 | `DIF-30` | El perro juega a *Preguntas ricoteras* |
+| sáb 28/11 | `DIF-31` | La drácula juega a *¿Qué tipo de ricotero sos?* |
+| mar 01/12 | `DIF-17` | Reel *El duelo* (lobo y cordero) |
+| jue 03/12 | `DIF-14` | Reel *Sacalo por la letra* |
+| sáb 05/12 | `DIF-12` | Cartel *Adiviná la tapa* |
+| mar 08/12 | `DIF-11` | Cartel *¿Qué tipo de ricotero sos?* |
+| jue 10/12 | `DIF-13` | Reel *La escalera* (Adiviná el tema) |
+| sáb 12/12 | `DIF-15` | Reel *Bestiario redondo* |
+| mar 15/12 | `DIF-10` | Cartel *Te alcanza una décima* |
 
 Cada reel que sale en el muro va también a historias el mismo día (compartir al historial),
 y la historia se guarda en la destacada que le toca: un juego en **Jugá**, una bestia en

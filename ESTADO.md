@@ -7,6 +7,22 @@
 
 **Última actualización:** 2026-11-17
 
+> ## 🎮 CADA JUGADOR JUEGA SU JUEGO EN EL FICHÍN (2026-11-17) — `DIF-28` … `DIF-31`, `DIF-04`
+>
+> **Sin integrar**, misma rama `difusion/salida`. Pedido del usuario: *"continuá haciendo los demás, es decir a cada personaje
+> jugando su juego en el arcade"*.
+>
+> - Cuatro reels, un guion (`scripts/reels/jugador.mjs`, sobre la base común `scripts/reels/tubo.mjs`): JUGADOR 1 · LISTO, la
+>   partida en el tubo con el títere que se sacude si erra y salta si acierta, su tema cuando la saca, y el cierre con INSERT COIN
+>   tachado y el nombre del juego. `npm run reels -- jugador DIF-XX <bestia>`.
+> - **`DIF-28`** Barbazul, *Adiviná el tema* con su propio tema (15,6 s) · **`DIF-29`** el cordero, *Sacalo por la letra* con los
+>   versos tachados (14,2 s) · **`DIF-30`** el perro, *Preguntas ricoteras* con `QZ-050` y la mecha de reloj (11,8 s) ·
+>   **`DIF-31`** la drácula, *¿Qué tipo de ricotero sos?* con `EJ-046` y `EJ-042` y su cuadrante (15,5 s).
+> - **Calendario**: salen el 21, 24, 26 y 28/11; los borradores viejos (`DIF-10` … `DIF-17`) se corrieron al 1–15/12.
+> - **Visto**: fotos de cada tramo y cuadros de los cuatro videos. **No visto**: los videos enteros con sonido, ni en un teléfono.
+>   `fichin.mjs` (el de presentación) todavía trae su propia copia de lo que ahora está en `tubo.mjs`.
+> - **Verde:** `npm test` 2477, `npm run check` 0 errores, `redes validar` OK.
+
 > ## 🎵 EL FICHÍN, SEGUNDA VUELTA: CADA JUGADOR CON SU TEMA (2026-11-16) — `DIF-04`
 >
 > **Sin integrar**, misma rama `difusion/salida`, sobre la entrada de abajo. Pedidos del usuario: *"No me gusta que haga tanto
