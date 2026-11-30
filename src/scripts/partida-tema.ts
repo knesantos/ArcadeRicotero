@@ -42,7 +42,7 @@ import { PARTIDA, REVELACION, RESULTADO, TARJETA, TRAMOS, PANTALLA_0, SIN_SONIDO
 import { estampaDe } from '../lib/tapa/pasadas.ts';
 import { armarCasete } from '../lib/tema/casete.ts';
 import { esIOS, esMovil, navegadorIncrustado } from '../lib/sitio/aparato.ts';
-import { tramoDeLaVuelta, titularDeLaVuelta, puertaDeLaVuelta } from '../lib/tema/veredicto.ts';
+import { tramoDeLaVuelta, puertaDeLaVuelta } from '../lib/tema/veredicto.ts';
 import { armarLink, leerDesafio } from '../lib/desafio.ts';
 import { Cronometro, duracion, total as sumarTiempos } from '../lib/tema/reloj.ts';
 import { claseDisco } from '../lib/tema/paleta.ts';
@@ -757,19 +757,6 @@ function abrirAyudaDeSonido(ancla: HTMLElement): void {
   diag.href = '/diagnostico-audio/';
   panel.append(diag);
 
-  // La salida del que no puede poner sonido ahora (`T-533`): un juego que se juega
-  // mirando. Cuál es lo dice la página, que lo saca del portal.
-  const { sinSonidoHref, sinSonidoTitulo } = zonaPartida.dataset;
-  if (sinSonidoHref && sinSonidoTitulo) {
-    // El enlace viste la clase del otro enlace del panel (`.sin-sonido-diagnostico`): la
-    // tinta del sistema y el alto de `--toque-min`. Suelto adentro del renglón salía en el
-    // azul del navegador y no se podía tocar.
-    panel.append(el('p', 'sin-sonido-punto', SIN_SONIDO.sinSonidoAhora));
-    const va = el('a', 'sin-sonido-diagnostico', sinSonidoTitulo);
-    va.href = sinSonidoHref;
-    panel.append(va);
-  }
-
   const cerrar = el('button', 'sin-sonido-cerrar', SIN_SONIDO.cerrar);
   cerrar.type = 'button';
   cerrar.addEventListener('click', () => {
@@ -1327,12 +1314,13 @@ function pintarResultado(): void {
 
   // El reloj: el dato que el jugador cuenta cuando sale de la partida.
   const reloj = el('div', 'cifra');
-  // `T-535`: que numero es el grande lo decide `veredicto.ts`. El tiempo, si sacaste al menos
-  // la mitad; si no, cuantos sacaste, y el reloj baja al renglon de abajo.
-  const titular = titularDeLaVuelta(marcador, ronda.length, duracion(sumarTiempos(tiempos)));
-  reloj.append(el('p', 'cifra-rotulo', titular.rotulo));
-  reloj.append(el('p', 'cifra-numero', titular.numero));
-  reloj.append(el('p', 'cifra-pie', titular.pie));
+  reloj.append(el('p', 'cifra-rotulo', RESULTADO.rotuloTiempo));
+  reloj.append(el('p', 'cifra-numero', duracion(sumarTiempos(tiempos))));
+  // Abajo del tiempo, las dos cuentas que se dicen en la previa: cuantos sacaste y cuanto
+  // sumaste. El punto medio las separa sin sumarlas, igual que en la revelacion.
+  reloj.append(
+    el('p', 'cifra-pie', `${RESULTADO.sacaste(aciertos, ronda.length)} · ${RESULTADO.puntos(puntaje, maximo)}`),
+  );
   zonaResultado.append(reloj);
 
   // La linea que canta del afiche (`CNT-14` §2.6): la vuelta se pega en la pared. La que
@@ -1470,8 +1458,8 @@ async function compartirResultado(boton: HTMLButtonElement): Promise<void> {
         pie: pieDeTema(i),
         disco: tema.disco,
       })),
-      rotuloHero: titularDeLaVuelta(marcador, ronda.length, tiempoTotal).rotuloTarjeta,
-      hero: titularDeLaVuelta(marcador, ronda.length, tiempoTotal).numero,
+      rotuloHero: TARJETA.rotuloTiempo,
+      hero: tiempoTotal,
       puntaje: RESULTADO.puntos(puntaje, maximo),
       sitio: location.host + location.pathname,
     });
