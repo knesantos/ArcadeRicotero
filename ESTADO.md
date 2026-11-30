@@ -22,7 +22,7 @@
 >   la tarjeta del tema de #119 calculaba el tramo con `tramo()` por su cuenta: ahora pasa por `veredicto.ts`, como la pantalla.
 >   Probado en la vista previa: en la tapa y el quiz nuevos, un clic a los 60 ms de la pregunta no contesta y a los 680 ms sí.
 >
-> **Sin integrar**: rama `worktree-pulida-jugabilidad`, sobre `main` en `7d0a22d`. Pedido del usuario del 2026-11-19 (la idea está
+> **Integrado** en `main` por el PR #118 (rama `worktree-pulida-jugabilidad`, a pedido del usuario el 2026-11-30: *"integra todo"*). Pedido del usuario del 2026-11-19 (la idea está
 > anotada en "Ideas guardadas" del `ESTADO.md` del checkout principal, todavía sin commitear ahí): siete perfiles critican los cuatro juegos; Opus orquesta y audita, Fable construye, un crítico fresco
 > juega cada ronda.
 >
