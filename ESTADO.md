@@ -5,18 +5,20 @@
 >
 > Regla: un estado **nunca baja por inferencia**. Solo el usuario degrada un estado.
 
-**Última actualización:** 2026-11-21
+**Última actualización:** 2026-11-30
 
 > ## 🎯 LA PULIDA DE JUGABILIDAD, RONDAS 0 A 4 (2026-11-19/21) — `REV-24`, `T-531`..`T-535`
 >
 > **Criterio nuevo del usuario (2026-11-21), manda sobre todo lo de abajo:** *"no me gustaría que por querer integrar a los que
 > no saben nada empeoremos los juegos, prefiero que sea más de nicho, si entrás es porque te gustan los Redondos"*. El molinete
-> es acceso (sin cuenta, sin login), **no dificultad**. `T-535` se construyó antes de ese criterio: **está commiteado en
-> commits separados y pendiente de que el usuario elija qué se queda** (`bbb867e`..`fbba020`). Va hacia el novato, y por eso
-> está en duda: la frase "Te falta escuchar disco" sacada de los errores del quiz (`0e0eecc`), el titular del resultado del
-> tema que cambia el tiempo por la cuenta cuando sacaste poco (`b24c1c0`), y las puertas a la Redondopedia en la derrota.
-> Neutro (dice la verdad): las 8 dificultades del quiz reclasificadas (5 suben a media, 3 bajan a fácil) y el casete del quiz,
-> que prometía "ocho preguntas". Sin crítico fresco de esta ronda: se frenó por el criterio nuevo. Sale en el artifact de revisión.
+> es acceso (sin cuenta, sin login), **no dificultad**. El usuario revisó cada cambio en el artifact
+> https://claude.ai/artifact/JuTNtKDVYWwrj9Wt2wDke9 (2026-11-30) y **revirtió tres**: vuelve "Te falta escuchar disco." a los
+> errores del quiz (`271c4f6`), el titular del resultado del tema vuelve a ser siempre el tiempo, y sale la salida a otro juego
+> para el que no puede poner sonido (`1ec722a`). **Todo lo demás queda**, incluidas las puertas a la Redondopedia en la
+> derrota, las 8 dificultades reclasificadas, el casete del quiz que ya no promete "ocho preguntas", y en el tema el veredicto
+> por tramos (con "Sacaste pocos, pero de oído."). `T-535` no tuvo crítico fresco.
+> - **`origin/main` avanzó mucho** desde la base de esta rama (`7d0a22d`): antes de integrar el PR #118 hay que fusionar `main`
+>   adentro y volver a correr todo (`.claude/rules/integrar.md`).
 >
 > **Sin integrar**: rama `worktree-pulida-jugabilidad`, sobre `main` en `7d0a22d`. Pedido del usuario del 2026-11-19 (la idea está
 > anotada en "Ideas guardadas" del `ESTADO.md` del checkout principal, todavía sin commitear ahí): siete perfiles critican los cuatro juegos; Opus orquesta y audita, Fable construye, un crítico fresco
@@ -45,7 +47,7 @@
 >   se llama `listaEl` allá) y en el `append` de `partida.ts`; los tests de enganche fallan si se pierde alguna línea.
 > - **Descartado, con el porqué**: los distractores sinónimos (*toalla* por *esponja*, *aguantar* por *soportar*) **se quedan**:
 >   engañan al que no sabe y nunca al que sabe. Medido: ningún distractor se canta en el mismo tema después de las mismas palabras.
-> - **Verde:** `npm test` 2689 con **1 rojo ajeno** (`D-91/t6` de `aire.test.ts`, del bestiario: falla igual en `main`), `astro
+> - **Verde:** `npm test` 2686 con **1 rojo ajeno** (`D-91/t6` de `aire.test.ts`, del bestiario: falla igual en `main`), `astro
 >   check` 0 errores, `astro build` 200 páginas. Visto a 375 px en la vista previa; **no oído en un teléfono**.
 > - **Para sus dueños**: Montevideo 1989/1990 (`TP-005` contra `QZ-066`), `TP-010` y `QZ-053` en
 >   `Docs/SUGERENCIAS/HILO-para-investigador-y-contenido-pulida-jugabilidad.md`; CTR-03 v3 y la curaduría de letra, en sus
