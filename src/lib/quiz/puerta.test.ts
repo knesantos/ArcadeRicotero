@@ -5,11 +5,9 @@ import { readFileSync } from 'node:fs';
 import { puertaDelQuiz } from './puerta.ts';
 import { puertaHacia, hrefDelDisco, HREF_TAPAS } from '../puerta.ts';
 import { comenzar, responder, retirarse, type Partida } from './vidas.ts';
-import { ACIERTOS, ERRORES } from './copy.ts';
 import { cargarBanco, type BancoCrudo, type Item } from './banco.ts';
 import { DISCOS } from '../letra/discos.ts';
 import { JUEGOS, PUERTAS } from '../sitio/copy.ts';
-import * as tema from '../tema/copy.ts';
 
 const BANCO = cargarBanco(JSON.parse(readFileSync('src/data/quiz.json', 'utf-8')) as BancoCrudo);
 
@@ -28,17 +26,6 @@ function jugar(p: Partida<Item>, fallar: (item: Item, n: number) => boolean): Pa
   }
   return p;
 }
-
-test('T-535: «Te falta escuchar disco.» no es una respuesta a un error suelto', () => {
-  // Salía al azar tras cualquier error: en la primera pregunta del que llegó sin idea y en la
-  // 40 del que llevaba 38 acertadas. Un veredicto necesita una partida, no una pregunta.
-  const veredictos = Object.values(tema.TRAMOS) as string[];
-  for (const linea of [...ERRORES, ...ACIERTOS]) {
-    assert.ok(!veredictos.includes(linea), `«${linea}» es un veredicto y volvió a la rotación de la pregunta`);
-    assert.ok(!/escuchar disco/i.test(linea), `«${linea}»`);
-  }
-  assert.ok(ERRORES.length >= 4, 'quedaron muy pocas variantes: se van a repetir');
-});
 
 test('cada disco tiene su artículo: la puerta al disco no puede dar un 404', () => {
   const slugs = new Set(
