@@ -83,6 +83,9 @@ import {
   textoParaCompartir,
   variante,
 } from '../lib/quiz/copy.ts';
+import { PORTAL } from '../lib/sitio/copy.ts';
+import { puertaDelQuiz } from '../lib/quiz/puerta.ts';
+import { protegerDeRebote } from '../lib/sitio/rebote.ts';
 import { botonCorreccion } from './correccion.ts';
 import { botonCompartir } from './compartir.ts';
 import { nombreArchivo } from '../lib/tarjeta/plan.ts';
@@ -514,6 +517,7 @@ function pintarPregunta(): void {
     );
     lista.append(b);
   });
+  protegerDeRebote(lista); // T-534: el doble toque sobre "Seguí" no contesta esta pregunta
   zonaPartida.append(lista);
 
   enfocar(enunciado);
@@ -1131,6 +1135,15 @@ function pintarResultado(): void {
   alArcade.href = '/';
   salidaAlArcade.append(alArcade);
   zonaResultado.append(salidaAlArcade);
+
+  // `T-535`: la derrota no es un callejon. La puerta al disco de lo que se escapo
+  // (`lib/quiz/puerta.ts`), al lado de la vuelta al fichin.
+  const puerta = puertaDelQuiz(partida);
+  if (puerta) {
+    const va = el('a', 'volver', `${puerta.texto} →`);
+    va.href = puerta.href;
+    salida.append(va);
+  }
 
   mostrar(zonaResultado);
   window.scrollTo({ top: 0 });

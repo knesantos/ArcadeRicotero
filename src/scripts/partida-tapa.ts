@@ -23,6 +23,7 @@ import type { Item } from '../lib/tapa/banco.ts';
 import { IMPRENTA, PANTALLA_0, PARTIDA, RESULTADO } from '../lib/tapa/copy.ts';
 import { armarLink, leerDesafio } from '../lib/desafio.ts';
 import { botonCompartir } from './compartir.ts';
+import { protegerDeRebote } from '../lib/sitio/rebote.ts';
 import { botonCorreccion } from './correccion.ts';
 import { estampaDe, slugDeRecorte, type Estampa } from '../lib/tapa/pasadas.ts';
 import { recorteDe } from '../lib/tapa/recorte.ts';
@@ -345,7 +346,7 @@ function pintarPregunta(): void {
   const papel = el('span', 'estampa-papel estampa-papel--abre');
   const img = el('img', 'tapa-juego');
   img.src = item.imagen.ruta;
-  img.alt = PARTIDA.altImagen;
+  img.alt = PARTIDA.altRecorte(item.imagen.descripcion); // T-534: se puede jugar sin ver
   img.loading = 'eager';
   papel.append(img);
   papelEl.replaceWith(papel);
@@ -381,6 +382,7 @@ function pintarPregunta(): void {
     li.append(b);
     listaEl.append(li);
   });
+  protegerDeRebote(listaEl); // T-534: el doble toque sobre "Seguí" no contesta esta pregunta
   zonaPartida.append(listaEl);
 
   // Las cuatro teclas también son el 1, el 2, el 3 y el 4 del teclado.
