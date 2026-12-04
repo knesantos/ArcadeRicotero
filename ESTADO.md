@@ -5,7 +5,14 @@
 >
 > Regla: un estado **nunca baja por inferencia**. Solo el usuario degrada un estado.
 
-**Última actualización:** 2026-11-30
+**Última actualización:** 2026-12-03
+
+> ## ✂️ LA PODA DE TEXTO (2026-12-03) — `D-93`, `T-538`
+>
+> Pedido del usuario: *"tiene mucho texto al pedo, las bajadas son muy largas"*. Salieron los renglones de lugar de todas las
+> pantallas, las tablas de puntos, los contadores sueltos, la línea que cuenta del afiche y la segunda frase de cada bajada;
+> el home dice *"Entrá, que los molinetes están abiertos."* y el quiz se llama *Preguntas ricoteras*. El pie de homenaje de
+> Skayboy se quedó a la vista por `BR-26`. Detalle en `D-93`. Rama `worktree-poda-textos`, **sin integrar**.
 
 > ## 🎯 LA PULIDA DE JUGABILIDAD, RONDAS 0 A 4 (2026-11-19/21) — `REV-24`, `T-531`..`T-535`
 >
