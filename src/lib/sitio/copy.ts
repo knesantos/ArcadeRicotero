@@ -21,8 +21,10 @@ export const PORTAL = {
   /** El nombre, como se escribe cuando lo lee otro sistema: la pestaña, la tarjeta al
    *  compartir, el titulo de la pagina. La versacal es del logo, no del nombre. */
   nombre: 'Fichín Ricotero',
-  bajada:
-    'Entrá, que los molinetes van abiertos. ' +
+  /** La que se lee en la puerta: una frase (`D-93`). */
+  bajada: 'Entrá, que los molinetes están abiertos.',
+  /** Lo que lee otro sistema —la pestaña, la tarjeta al compartir—, que no ve la portada. */
+  descripcion:
     'Juegos y enciclopedia sobre Patricio Rey y sus Redonditos de Ricota: sin cuenta, ' +
     'sin pagar la entrada, sepas lo que sepas.',
   ladoA: 'Lado A · Para jugar',
@@ -96,56 +98,12 @@ export const PORTAL = {
     'en baja resolución.',
 } as const;
 
-/**
- * Los nombres del lugar (`CNT-13`, `T-184`/`T-188` del ciclo 11).
- *
- * Un renglón por lugar del sitio, y hace un trabajo que ningún degradado hace: **decir
- * dónde estás parado**. El título ya dice qué es la pantalla; esto dice en qué lugar te
- * deja. Es la línea que canta de la regla de las dos líneas
- * (`.claude/rules/voz-ricotera.md` §5), y por eso todos cumplen lo mismo: ocho palabras o
- * menos, segunda persona, una imagen física y barata —moneda, aguja, papel, diente,
- * tinta, guitarra, archivo, puerta— y ninguno explica lo que acaba de decir.
- *
- * **La prueba que los once tienen que pasar, y `CNT-13` §5 y §8 la corrieron uno por uno:**
- * tapá el renglón. Si el que llegó por un enlace todavía sabe qué es esto y qué botón tocar,
- * está bien escrito. Ninguno de los once es la única fuente de nada: si se borraran todos,
- * el sitio seguiría siendo jugable y entendible. Eso es lo que los deja ser atmósfera.
- *
- * **`dos-ejes` no tuvo renglón hasta el 2026-10-01, y fue a propósito:** no tenía puerta en
- * el portal, y un lugar sin nombre es mejor que un nombre de relleno (`CNT-13` §1). Ese día
- * consiguió casete y `contenido` le escribió el undécimo (`CNT-26`, `CNT-13` §8).
+/*
+ * Los renglones del lugar (`CNT-13`) vivieron acá hasta `D-93`: un renglón por pantalla que decía
+ * dónde estabas parado ("La aguja te tiembla sobre el surco."). Se sacaron todos a pedido del
+ * usuario, en la poda de texto del 2026-12-03: eran una segunda línea que canta al lado de la
+ * bajada, y `CNT-13` mismo decía que el sitio se entendía igual sin ellos.
  */
-export const LUGARES = {
-  portal: 'Estás en la puerta, con las dos cintas.',
-  quiz: 'Se te cae una moneda en la ranura.',
-  tema: 'La aguja te tiembla sobre el surco.',
-  porLaLetra: 'Un papel arrugado te pesa en el bolsillo.',
-  letra: 'Te falta un diente en la sonrisa.',
-  tapa: 'Tenés tinta fresca pegada en los dedos.',
-  cancionero: 'Tenés la guitarra cruzada en las piernas.',
-  redondopedia: 'Tenés todo el archivo tirado en el piso.',
-  /* `US-08`. **No nombra ninguna de las cuatro filas**, y es a proposito: nombrar una le
-     daria a esa el lugar de la imagen, y las cuatro tienen que pesar lo mismo (`BR-22`).
-     Lo que nombra es el desorden previo, que es de donde sale el impulso de ordenar. */
-  ponelos: 'Se te desordenó la pila de discos.',
-  /* `US-10` (`CNT-25` §3.1): el juego es decidir antes de dar vuelta algo. */
-  masOMenos: 'Tenés una ficha boca abajo en la mano.',
-  /* `US-06` (`CNT-26`, `CNT-13` §8): viste *Luzbelito*, la cabeza con la vela. Una vela que
-     alumbra **media** cara: luz y oscuridad a la vez, sin decir cuál de las dos es la buena. */
-  // `CNT-30` §6.4: la vela salió de lo nuevo del juego (`D-57` punto 9), el micro con la vuelta
-  // 1 de arreglos (un pasaje pago es el veto 3 de `BR-36`), y "nadie te pide nada en la
-  // puerta" con la vuelta 2: era la cuarta vez que la pantalla decía "nada", y la puerta de un
-  // recital es donde se pide la entrada. "Con las manos vacías" se leía como llegar sin regalo
-  // (vuelta 3): queda la imagen de la previa, sin plata y sin puerta.
-  // `CNT-31` §10 (`D-62`): la imagen pasa a ser la de la vuelta (el barro en las zapatillas),
-  // porque la línea que canta de la previa dejó de ser la campera; el portal y la última hoja
-  // comparten objeto. A 320 px el renglón no puede pasar de 30 caracteres: con «seco» (35)
-  // partía en dos y dejaba «Empezá la noche» bajo el pliegue (`REV-20`, `FIND-111` de `REV-19`).
-  dosEjes: 'Traés barro en las zapatillas.',
-  /* `D-72`: "Armá tu recital". La hoja de la lista va pegada con cinta al piso del escenario,
-     al lado del pie del micrófono: la imagen es el papel en blanco y la cinta en la mano. */
-  recital: 'Tenés cinta y una lista en blanco.',
-} as const;
 
 /**
  * Los cinco casetes del portal.
@@ -387,10 +345,6 @@ export const CASETE_BESTIARIO: Casete = {
  */
 export const LADO_B: readonly Casete[] = [CASETE_CANCIONERO, CASETE_REDONDOPEDIA, CASETE_BESTIARIO];
 
-/** Los números chicos en letra: en una frase que se lee, "seis" y no "6". */
-const EN_LETRAS = ['cero', 'uno', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve', 'diez'];
-const enLetras = (n: number): string => EN_LETRAS[n] ?? String(n);
-
 /**
  * El almanaque del portal (`D-84`): un mes, un afiche.
  *
@@ -406,8 +360,8 @@ const enLetras = (n: number): string => EN_LETRAS[n] ?? String(n);
  * escrita acá: si una fecha se corrige, el afiche se corrige solo.
  *
  * Las dos líneas de `voz-ricotera.md` §5 en cada afiche: nombra el sello con la estampa del
- * cumpleaños (registro 3); canta una línea con un objeto adentro (registro 1); cuenta en
- * registro 2 solo lo que la ficha respalda. Tapada la que canta, el afiche sigue diciendo qué
+ * cumpleaños (registro 3) y canta una línea con un objeto adentro (registro 1). La línea que
+ * contaba en registro 2 salió con `D-93`: repetía lo que dicen los tacos. Tapada la que canta, el afiche sigue diciendo qué
  * es y qué botón tocar. `contenido` leyó las de noviembre y diciembre el 2026-10-29.
  */
 export interface AficheDelMes {
@@ -419,8 +373,6 @@ export interface AficheDelMes {
   readonly cumple: { readonly slug: string; readonly rotulo: RotuloDeTaco };
   /** La que canta (registro 1). */
   readonly canta: string;
-  /** La que cuenta (registro 2), con los números que el almanaque saca de las fichas. */
-  readonly cuenta: (cuentas: { readonly discosDelMes: number; readonly totalDiscos: number }) => string;
   /** El nombre de la lista de tacos, para quien no ve la grilla. */
   readonly calendario: string;
   /** El botón: imperativo, y adónde lleva. */
@@ -454,8 +406,6 @@ export const ALMANAQUE: readonly AficheDelMes[] = [
     cumple: { slug: 'oktubre', rotulo: 'hecho' },
     /** Un objeto de la casa, un gesto, y nada que explicar. */
     canta: 'Sacá el disco del sobre, soplale el polvo.',
-    cuenta: ({ discosDelMes, totalDiscos }) =>
-      `De los ${enLetras(totalDiscos)} discos, ${enLetras(discosDelMes)} salieron en octubre.`,
     calendario: 'Los discos que salieron en octubre',
     /** El juego de adivinar el tema, con el disco ya elegido. */
     boton: { texto: 'ADIVINÁ TEMAS DE OKTUBRE', href: '/juegos/adivinar-el-tema/?disco=oktubre' },
@@ -472,8 +422,6 @@ export const ALMANAQUE: readonly AficheDelMes[] = [
     cumple: { slug: 'ultimo-bondi-a-finisterre', rotulo: 'hecho' },
     /** Un objeto del colectivo, un gesto, y nada que explicar: la portada es el viaje. */
     canta: 'Agarrate del pasamanos, que arranca.',
-    /** Lo que la ficha tiene en `hecho`: la fecha, los diez temas y el sello. */
-    cuenta: () => 'Salió el 18 de noviembre del 98. Diez temas, y sello nuevo: Patricio Rey Discos.',
     /** Los tacos del mes son las paradas del bondi. */
     calendario: 'Las paradas de noviembre',
     /** El juego de adivinar el tema, con el disco ya elegido, como el de octubre. */
@@ -503,9 +451,6 @@ export const ALMANAQUE: readonly AficheDelMes[] = [
     cumple: { slug: 'la-formacion', rotulo: 'leyenda' },
     /** Un objeto, un gesto, y la duda adentro. */
     canta: 'Soplá las velitas, por las dudas.',
-    /** La prosa de la ficha, acortada. El rótulo ya dice qué es; esta línea no lo repite. */
-    cuenta: () =>
-      'Circula que la banda nació el 28 de diciembre de 1976, Día de los Inocentes. Nadie lo confirmó ni lo desmintió del todo.',
     calendario: 'Las fechas de diciembre',
     boton: { texto: 'LEÉ CÓMO EMPEZÓ', href: '/redondopedia/la-formacion/' },
     nombres: { 'debut-en-obras': 'Obras', 'huracan-93-94': 'Huracán', 'la-formacion': 'La formación' },

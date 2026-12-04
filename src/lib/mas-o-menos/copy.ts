@@ -18,12 +18,10 @@ export const PANTALLA_0 = {
   titulo: 'Más o menos',
   /**
    * Regla de las dos líneas: el título ya nombra el juego, así que el subtítulo es el que
-   * canta. Primera frase, ocho palabras.
+   * canta. Una frase sola desde `D-93`.
    */
-  subtitulo:
-    'Tirás una ficha y no sabés cuál sale. Un número contra otro: decís más o menos, ' +
-    'y seguís hasta la primera que erres.',
-  /** Registro 3: de dónde salen los números, seco y corto (`UX-34` §3.1). */
+  subtitulo: 'Más o menos, hasta que le erres una.',
+  /** Registro 3: de dónde salen los números (`UX-34` §3.1). Desde `D-93` va en los créditos del pie. */
   fuentes: 'Los números salen de fichas de investigación, del cancionero del sitio y de setlist.fm.',
   boton: 'Jugá',
   /**

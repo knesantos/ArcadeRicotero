@@ -22,7 +22,7 @@
  * El casete del portal (`CNT-19`).
  *
  * La regla de las dos líneas, acá: **nombra el título** y **canta la primera frase de la
- * bajada**. Tapando "Agarrás tu lado del teléfono.", el que llega por un enlace todavía
+ * bajada**. Desde `D-93` la bajada es esa frase sola. Tapando "Cielo para uno, infierno para el otro.", el que llega por un enlace todavía
  * sabe qué es esto — que es la prueba que pide `voz-ricotera.md` §5.
  *
  * **El nombre lo confirmó el usuario el 2026-09-20**, y `T-234` quedó cumplida. Estuvo
@@ -33,9 +33,7 @@
  */
 export const CASETE = {
   titulo: 'Skayboy y Poligirl',
-  baja:
-    'Agarrás tu lado del teléfono. Cielo para uno, infierno para el otro: las dos ' +
-    'puertas se abren juntas, o las cruzás solo, una por vez.',
+  baja: 'Cielo para uno, infierno para el otro.',
 } as const;
 
 /**
@@ -200,7 +198,7 @@ export const MENU = {
   seguirJugando: 'Seguí jugando',
   repetir: 'Empezá el nivel de nuevo',
   cualToca: (numero: number, nombre: string) => (nombre === '' ? `Nivel ${numero}` : `Nivel ${numero}: ${nombre}`),
-  niveles: 'Los niveles, todos abiertos',
+  niveles: 'Los niveles',
   /**
    * Cuántos de la fila están pasados, debajo del título de la lista (`D-86`): un hecho y nada más,
    * en registro 3. Sin ninguno pasado no dice nada —"cero de doce" es un reproche, no un dato—.

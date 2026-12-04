@@ -9,9 +9,7 @@
 
 export const PANTALLA_0 = {
   titulo: 'Completá la letra',
-  subtitulo:
-    'Lo tenés en la punta de la lengua. Falta una palabra del verso, y cuanto más ' +
-    'difícil, menos letra ves alrededor.',
+  subtitulo: 'Lo tenés en la punta de la lengua.',
   boton: 'Empezá',
   /** El que llega por el enlace de un amigo (`ADR-02`, forma `marcador`). */
   desafio: (aciertos: number, total: number, nombre?: string) =>

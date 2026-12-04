@@ -350,10 +350,6 @@ test('voz 4.1: la linea grande no pasa de ocho palabras', () => {
     ['redondopedia.tambienAnda', sitio.REDONDOPEDIA.tambienAnda],
     ...sitio.JUEGOS.map((c) => [`casete "${c.titulo}"`, c.titulo] as [string, string]),
     ...sitio.LADO_B.map((c) => [`casete "${c.titulo}"`, c.titulo] as [string, string]),
-    // Los renglones del lugar (`CNT-13`) son la línea que canta de cada pantalla, y `CNT-13`
-    // los midió contra el techo de ocho a mano. Hasta el 2026-10-01 este test no los miraba:
-    // lo notó `contenido` al escribir el undécimo (`CNT-26`).
-    ...Object.entries(sitio.LUGARES).map(([k, v]) => [`lugar ${k}`, v] as [string, string]),
     ...Object.entries(quiz.TRAMOS).map(([k, v]) => [`quiz tramo ${k}`, v.titulo] as [string, string]),
     // `T-535`: la línea que canta del resultado de "Adiviná el tema" (con la nueva, `oido`) y
     // las puertas del que sacó poco. Las dos son registro 1 y no estaban en esta lista.
@@ -377,9 +373,9 @@ test('voz 4.1: la linea grande no pasa de ocho palabras', () => {
     ['h1 armá tu recital', recital.PANTALLA_0.titulo],
     ['noche.titulo', recital.NOCHE.titulo],
     ['h1 en vivo', recital.EN_VIVO.titulo],
-    // `D-73`: el título, el renglón del lugar, y el nombre y la línea que canta de cada región.
+    // `D-73`: el título, y el nombre y la línea que canta de cada región (el renglón del lugar
+    // salió con `D-93`).
     ['h1 bestiario', bestiario.BESTIARIO.titulo],
-    ['bestiario.dondeEstas', bestiario.BESTIARIO.dondeEstas],
     ...(JSON.parse(readFileSync('src/data/bestiario.json', 'utf-8')) as { regiones: Array<{ id: string; nombre: string; canta: string }> }).regiones.flatMap(
       (r) => [[`región ${r.id}`, r.nombre], [`región ${r.id} canta`, r.canta]] as Array<[string, string]>,
     ),

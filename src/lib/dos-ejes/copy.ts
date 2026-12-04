@@ -33,6 +33,8 @@ export const PANTALLA_0 = {
    * Registro 3, y también la `og:description`. Dice el mecanismo y lo que no se pide: es el
    * molinete más abierto del sitio y conviene decirlo, no solo que sea cierto (`UX-06` §2).
    */
+  /** Lo que se lee en la portada (`D-93`): la lista de los momentos ya dice que es una noche. */
+  bajada: 'Nadie te toma examen.',
   subtitulo: (momentos: number, preguntas: number) =>
     `Una noche de recital en ${enLetras(momentos)} momentos y ${enLetras(preguntas)} preguntas de cómo la pasás. No hace falta saber nada ni haber ido.`,
   /**
