@@ -1042,13 +1042,6 @@ html.incrustado #plano .portal .bestiario-marco {
   text-wrap: balance;
 }
 
-.afiche-cuenta {
-  margin: 0 0 var(--espacio-1);
-  font-size: 0.85rem;
-  line-height: 1.4;
-  color: var(--texto-tenue);
-}
-
 /* Las fechas: un taco de almanaque por día, cada uno con el borde y el número en la tinta de
    su disco (todas tienen su par AA sobre `--fondo` en `contraste.test.ts`). Tres por renglón
    entran a 320 px. */
@@ -3255,17 +3248,6 @@ body:has(> .lugar) .marca-chica {
   .casete-baja {
     font-size: 0.86rem;
     line-height: 1.4;
-  }
-}
-
-/* La segunda mitad de la bajada: impresa siempre, a la vista solo desde 80 rem. */
-.casete-baja-resto {
-  display: none;
-}
-
-@media (min-width: 80rem) {
-  .casete-baja-resto {
-    display: inline;
   }
 }
 

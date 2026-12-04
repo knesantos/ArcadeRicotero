@@ -877,14 +877,13 @@ function etiquetaDelAmigo(c: Cuadrante): HTMLElement {
 
 /*
  * Si alguien llegó por un enlace viejo (`?g=dos-ejes&r=CU-n`, sin postal), la tapa le pega la
- * etiqueta del amigo en lugar del índice, como en la postal, y se va el renglón del lugar
- * (`UX-36` §3.3). **No se redirige** a la postal: `ADR-02` punto 6 dice que los enlaces viejos
+ * etiqueta del amigo en lugar del índice, como en la postal (`UX-36` §3.3; el renglón del lugar
+ * ya no existe desde `D-93`). **No se redirige** a la postal: `ADR-02` punto 6 dice que los enlaces viejos
  * se leen donde están. Y **no se pisa el subtítulo**: ahí está lo que no se pide —saber nada,
  * haber ido—, que es lo que más necesita leer el que llega por el enlace de otro.
  */
 if (suyo && !app.dataset['desafio']) {
   zonaInicio.querySelector('.ejes-tapa-etiqueta')?.replaceWith(etiquetaDelAmigo(suyo));
-  zonaInicio.querySelector<HTMLElement>('.donde-estas')?.setAttribute('hidden', '');
 }
 
 $('#empezar').addEventListener('click', empezar);

@@ -60,9 +60,15 @@ interface Props {
    * Si el disco no tiene multitud recortada, la franja sale como siempre.
    */
   multitud?: boolean;
+  /**
+   * Un renglón propio de la pantalla, adentro de los créditos (`D-93`): lo que antes iba a la
+   * vista en la portada —de dónde salen los números de "Más o menos", el aviso de homenaje de
+   * "Skayboy y Poligirl"— y no hace falta leer para jugar. Registro 3.
+   */
+  nota?: string;
 }
 
-const { disco, sinPasada = false, tapas = [], multitud: conMultitud = false } = Astro.props;
+const { disco, sinPasada = false, tapas = [], multitud: conMultitud = false, nota } = Astro.props;
 
 const multitud = disco && conMultitud ? multitudDeDisco(disco) : null;
 const medidaMultitud = multitud ? medidas(multitud) : null;
@@ -139,6 +145,7 @@ const acreditados = [...tapas, ...(delPie && !tapas.includes(delPie) ? [delPie] 
             </span>
           )
         }
+        {nota && <span class="pie-nota">{nota}</span>}
         <span class="pie-legal">{PORTAL.creditosCuerpo}</span>
       </div>
     </details>

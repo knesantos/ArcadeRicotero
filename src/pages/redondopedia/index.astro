@@ -17,7 +17,7 @@
 import Base from '../../layouts/Base.astro';
 import TarjetaArticulo from '../../components/TarjetaArticulo.astro';
 import { ENTRADA as ENTRADA_BESTIARIO } from '../../lib/bestiario/camino.ts';
-import { PORTAL, LUGARES, REDONDOPEDIA } from '../../lib/sitio/copy.ts';
+import { PORTAL, REDONDOPEDIA } from '../../lib/sitio/copy.ts';
 import { EN_VIVO } from '../../lib/recital/copy.ts';
 import { BESTIARIO } from '../../lib/bestiario/copy.ts';
 import { porTipo, rumores, anioDe, type Articulo, type TipoArticulo } from '../../lib/redondopedia.ts';
@@ -82,7 +82,6 @@ const ancla = (tipo: TipoArticulo): string => `parte-${tipo}`;
 >
   <header class="umbral-redondopedia">
     <h1 class="titulo-seccion en-la-banda">{REDONDOPEDIA.titulo}</h1>
-    <p class="donde-estas">{LUGARES.redondopedia}</p>
     <p class="bajada-portal">{REDONDOPEDIA.bajada}</p>
   </header>
 

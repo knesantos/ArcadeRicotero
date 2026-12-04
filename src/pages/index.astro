@@ -10,11 +10,11 @@
  * Molinetes abiertos (`D-14`): esta pantalla no pide nada — ni cuenta ni saber.
  */
 import Base from '../layouts/Base.astro';
-import { PORTAL, LUGARES, JUEGOS, LADO_B, ALMANAQUE, REDONDOPEDIA, type Casete } from '../lib/sitio/copy.ts';
+import { PORTAL, JUEGOS, LADO_B, ALMANAQUE, REDONDOPEDIA, type Casete } from '../lib/sitio/copy.ts';
 import { arteDeCasete, conRecorteReal, discoDeRecorte, materialDeCasete, medidas, recorte } from '../lib/sitio/arte.ts';
 import { segunLaPartida } from '../lib/sitio/portal.ts';
 import { cumpleDelDia, cumpleDelMes, fechasDelMes, MESES, type FichaCruda } from '../lib/sitio/almanaque.ts';
-import { pistaDe, primeraOracion, restoDeLaBajada } from '../lib/sitio/caratula.ts';
+import { pistaDe, primeraOracion } from '../lib/sitio/caratula.ts';
 import { cargarBanco, type BancoCrudo } from '../lib/letra/banco.ts';
 import crudoLetra from '../data/letra.json';
 import redondopedia from '../data/redondopedia.json';
@@ -34,7 +34,7 @@ import redondopedia from '../data/redondopedia.json';
  */
 const fichas = (redondopedia as unknown as { articulos: FichaCruda[] }).articulos;
 const afiches = ALMANAQUE.flatMap((afiche) => {
-  const { tacos, discosDelMes, totalDiscos } = fechasDelMes(fichas, afiche.mes, {
+  const { tacos } = fechasDelMes(fichas, afiche.mes, {
     leyendas: afiche.leyendas,
     fuera: afiche.fuera,
   });
@@ -45,7 +45,6 @@ const afiches = ALMANAQUE.flatMap((afiche) => {
       ...afiche,
       cumple,
       estampaDelBuild: cumpleDelDia(new Date(), cumple),
-      cuenta: afiche.cuenta({ discosDelMes, totalDiscos }),
       // El nombre corto, cuando el título no entra en un taco de cien píxeles.
       tacos: tacos.map((t) => ({ ...t, nombre: afiche.nombres?.[t.slug] ?? t.titulo })),
     },
@@ -154,10 +153,9 @@ const conArte = lados.map((lado, l) => ({
       // Un detalle mucho más ancho que alto (el "Gulp." del sobre, 213×111) recortado al
       // cuadrado pierde las puntas: se leía "ɡulh". Ese conserva su proporción (`sitio.css`).
       apaisada: medidaArte !== null && medidaArte.ancho / medidaArte.alto > 1.4,
+      // La primera oración, en el teléfono y en la computadora: el resto que el escritorio
+      // sumaba (`UX-35` §2) salió con `D-93`.
       baja: primeraOracion(c.baja),
-      // `UX-35` §2: en el escritorio sobra alto para la bajada entera. El resto se imprime
-      // siempre y se muestra desde 80 rem; en el teléfono sigue la primera oración sola.
-      resto: restoDeLaBajada(c.baja),
       pista: pistaDe(l === 0 ? 'A' : 'B', i),
     };
   }),
@@ -179,7 +177,7 @@ const tapasUsadas = [
 ];
 ---
 
-<Base titulo={PORTAL.nombre} descripcion={PORTAL.bajada} conBanderas conMosca tapas={tapasUsadas} discoDelPie="oktubre">
+<Base titulo={PORTAL.nombre} descripcion={PORTAL.descripcion} conBanderas conMosca tapas={tapasUsadas} discoDelPie="oktubre">
   <script is:inline slot="cabeza" define:vars={{ meses: MESES, conAfiche: mesesConAfiche }}>
     // El quiz vivia en la raiz: los links de desafio viejos (`?g=quiz&p=...`) siguen
     // valiendo — se redirigen a /quiz/ con la query intacta (ADR-02 no cambia).
@@ -243,7 +241,6 @@ const tapasUsadas = [
       height={medidaPortada?.alto}
     />
     <h1 class="marca-grande"><img src="/marca/fichin-ricotero.svg" alt="Fichín Ricotero" width="1540" height="1450" /></h1>
-    <p class="donde-estas">{LUGARES.portal}</p>
     <p class="bajada-portal">{PORTAL.bajada}</p>
     {/* Las dos cintas (2026-11-04): la bajada las nombra, y acá se tocan. Dos tiras de cinta
         adhesiva que llevan a cada lado de la casetera sin pasar por el afiche del mes —medido
@@ -294,7 +291,6 @@ const tapasUsadas = [
           )}
         </div>
         <p class="afiche-canta">{a.canta}</p>
-        <p class="afiche-cuenta">{a.cuenta}</p>
         <ul class="afiche-calendario" aria-label={a.calendario}>
           {a.tacos.map((t) => (
             <li
@@ -378,7 +374,6 @@ const tapasUsadas = [
                   <strong class="casete-titulo">{c.titulo}</strong>
                   <span class="casete-baja">
                     {c.baja}
-                    {c.resto && <span class="casete-baja-resto"> {c.resto}</span>}
                   </span>
                   <span class="casete-pie">
                     {c.accion ? (

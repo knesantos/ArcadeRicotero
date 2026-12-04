@@ -1675,95 +1675,9 @@ html.incrustado .juego-tema #partida .cabina {
   margin-top: var(--espacio-1);
 }
 
-/* ---- La chapa de puntajes de la portada ----
- *
- * Lo que vale cada escalon, impreso en papel y pegado con cinta: la tabla de puntos que
- * trae el mueble de un fichin. Reemplaza la mitad de la bajada que contaba la escalera en
- * prosa. Tinta del fondo sobre papel, que es el par testeado; el rotulo de cada fila en la
- * tinta apagada del papel, que tambien lo es. */
-
-.premios {
-  position: relative;
-  width: 100%;
-  margin: var(--espacio-3) 0 var(--espacio-3);
-  border-collapse: collapse;
-  table-layout: fixed;
-  background: var(--papel);
-  color: var(--fondo);
-  border: 2px solid var(--papel-borde);
-  rotate: -0.8deg;
-  font-family: var(--fuente-rotulada);
-  text-align: center;
-}
-
-/* La cinta que la sostiene, cruzando el borde de arriba: la misma de los casetes. */
-.premios::before {
-  content: '';
-  position: absolute;
-  top: -12px;
-  left: 42%;
-  width: 70px;
-  height: 22px;
-  background: color-mix(in srgb, var(--papel) 35%, transparent);
-  rotate: 3deg;
-  border-radius: 2px;
-}
-
-/* El titulo de la chapa, impreso en ella: una franja de tinta con la letra en papel, como el
-   encabezado de una planilla. Antes solo lo leia el lector de pantalla, y la tabla quedaba
-   sin decir que era. */
-.premios caption {
-  padding: 0.3rem 0.5rem;
-  background: var(--fondo);
-  color: var(--papel);
-  border: 2px solid var(--papel-borde);
-  border-bottom: 0;
-  font-size: 0.66rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  text-align: left;
-}
-
-.premios th,
-.premios td {
-  padding: 0.55rem 0;
-}
-
-/* El primer escalon es el premio grande: la decima vale cien. Va invertido —papel sobre
-   tinta—, que es forma ademas de color. */
-.premios tr + tr td:first-of-type {
-  background: var(--fondo);
-  color: var(--papel);
-}
-
-.premios th {
-  width: 3.4rem;
-  padding-inline: 0.45rem;
-  text-align: left;
-  font-weight: 400;
-  font-size: 0.58rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--papel-tenue);
-}
-
-.premios td {
-  font-size: 0.78rem;
-  white-space: nowrap;
-}
-
-.premios th,
-.premios td:not(:last-child) {
-  border-right: 1px dashed var(--papel-borde);
-}
-
-.premios tr + tr > * {
-  border-top: 2px solid var(--papel-borde);
-}
-
-/* Lo que vale va mas grande que el audio: es el incentivo, y se lee de lejos. */
-.premios tr + tr td {
-  font-size: 1.2rem;
+/* El hueco de la bajada que solo llena un desafío (el quiz desde `D-93`): vacío, no ocupa lugar. */
+#subtitulo:empty {
+  display: none;
 }
 
 /* ---- La revelacion ----
@@ -13445,7 +13359,6 @@ body:has(.juego-completar > #partida:not([hidden])) {
     grid-column: 1 / -1;
   }
 
-  .juego-tapa #portada > .donde-estas,
   .juego-tapa #portada > #subtitulo {
     grid-column: 1;
   }
@@ -16989,10 +16902,6 @@ html.incrustado body > main > .pantalla > h1 {
   font-size: clamp(1.45rem, 8vw, 2rem);
 }
 
-html.incrustado .pantalla > .donde-estas {
-  margin-top: 0.25rem;
-}
-
 /* El botón de cada pantalla, abajo de todo. */
 html.incrustado :is(#portada .arranque, #jugar, .ejes-empezar) {
   margin-top: auto;
@@ -17337,10 +17246,6 @@ html.incrustado .ejes-acciones > :not(.primario, .secundario) {
 
   html.incrustado body > main > .pantalla > h1 {
     margin-top: 0.25rem;
-  }
-
-  html.incrustado .pantalla > .donde-estas {
-    margin-bottom: 0.25rem;
   }
 
   html.incrustado .juego-tema #portada > .tenue,
