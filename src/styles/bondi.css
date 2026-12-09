@@ -293,6 +293,7 @@
 
 .juego-bondi .bondi-sellos {
   display: flex;
+  flex-wrap: wrap;
   justify-content: flex-end;
   gap: var(--espacio-1);
 }
@@ -518,5 +519,303 @@
 
   .juego-bondi .bondi-tecla {
     min-height: 96px;
+  }
+}
+
+/* ==========================================================================
+   La pantalla completa (`D-94`, `T-541`)
+
+   **Un modo de la página, no otra página**, como el de Skayboy (`ADR-10`): la isla pone
+   `data-bondi-pantalla="completa"` en `<html>` y lo saca (`bondi/pantalla.ts`), y esta hoja
+   es la única que lo lee. Afuera del modo, el mueble de arriba sigue igual.
+
+   Adentro:
+
+   1. **El mueble se clava a la ventana y la página no se mueve.** Ni desplaza, ni rebota, ni
+      recarga al tirar para abajo, y ningún gesto que arranque en el mueble es del navegador.
+   2. **El área ocupa la caja que le dejan.** La cuenta la hace `medidaEnPantalla()`, que lee
+      lo que mide `.bondi-tubo`; por eso acá el tubo no crece con su contenido.
+   3. **Parado**, el mueble es una columna: el marcador, el área, los sellos y las teclas
+      abajo, donde cae el pulgar. Sobra alto, así que nada tapa nada.
+   4. **De costado**, el área es la ventana entera y todo lo demás va **encima**: el marcador
+      y los sellos arriba, las teclas abajo en las dos esquinas, la línea de la cinemática al
+      pie. Medio transparentes: tinta plana de `--fondo` con el alfa bajado, nunca desenfoque.
+   ========================================================================== */
+
+html[data-bondi-pantalla='completa'],
+[data-bondi-pantalla='completa'] body {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+[data-bondi-pantalla='completa'] .juego-bondi .bondi-fichin {
+  /* El relleno de lo que va encima del área. Los dos porcentajes los vigila `estilos.test.ts`
+     contra la tinta más clara que el área puede tener (el rayo): las teclas son figura y
+     piden 3:1; los sellos, el marcador y la línea de la cinemática llevan palabra y piden
+     4,5. Por eso las teclas son más transparentes que el resto, y no al revés. */
+  --mando-relleno: color-mix(in srgb, var(--fondo) 56%, transparent);
+  --sello-relleno: color-mix(in srgb, var(--fondo) 70%, transparent);
+  /* Los dos anillos de registro, opacos siempre: el claro afuera, el oscuro adentro. */
+  --anillo: 2px;
+  --aire: 10px;
+
+  position: fixed;
+  inset: 0;
+  z-index: 42;
+  grid-template-columns: minmax(0, 1fr);
+  /* `minmax(0, ...)`: la fila del área es la ventana menos lo demás, y nunca lo que mida el
+     canvas. Si creciera con él, el área se mediría a sí misma. */
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  gap: var(--espacio-1);
+  margin: 0;
+  padding: 0;
+  background: var(--fondo);
+  border: 0;
+  border-radius: 0;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+[data-bondi-pantalla='completa'] .juego-bondi .bondi-tubo {
+  align-items: flex-start;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* El bisel era la línea entre la imprenta y el pixel; acá el borde es el de la ventana. */
+[data-bondi-pantalla='completa'] .juego-bondi .bondi-recorte {
+  border: 0;
+}
+
+[data-bondi-pantalla='completa'] .juego-bondi .bondi-marcador {
+  padding: var(--espacio-1) var(--espacio-2) 0;
+}
+
+[data-bondi-pantalla='completa'] .juego-bondi .bondi-sellos {
+  padding: 0 var(--espacio-1);
+}
+
+[data-bondi-pantalla='completa'] .juego-bondi .bondi-mando,
+[data-bondi-pantalla='completa'] .juego-bondi .bondi-cine-mando {
+  padding: 0 var(--espacio-1) max(var(--espacio-2), env(safe-area-inset-bottom));
+}
+
+/* Parado sobra alto: las teclas crecen con la ventana, hasta donde un pulgar las cubre. */
+[data-bondi-pantalla='completa'] .juego-bondi .bondi-tecla {
+  min-height: clamp(76px, 15vh, 128px);
+}
+
+/* Fuera de la partida no hay nada que correr. Las teclas se van de la vista y no del lugar:
+   si se fueran del lugar, parado el mueble saltaría entre una cuadra y su tarjeta. */
+[data-bondi-pantalla='completa'] .juego-bondi:not([data-bondi='jugando']):not([data-bondi='pausa']) .bondi-mando {
+  visibility: hidden;
+}
+
+/* Corriendo, dos sellos y nada más: parar y achicar. El del sonido y el de agrandar vuelven
+   con la pausa, que es cuando hay una mano libre para tocarlos. En una cinemática el de
+   agrandar tampoco está: ahí se mira, y el del sonido es el único que hace falta. */
+[data-bondi-pantalla='completa'] .juego-bondi[data-bondi='jugando'] #sonido,
+[data-bondi-pantalla='completa'] .juego-bondi[data-bondi='jugando'] #agrandar,
+[data-bondi-pantalla='completa'] .juego-bondi[data-bondi='cine'] #agrandar {
+  display: none;
+}
+
+/* El pie dice de dónde sale la letra, y ya se leyó en la página antes de entrar. */
+[data-bondi-pantalla='completa'] .juego-bondi .bondi-pie {
+  display: none;
+}
+
+/* La tarjeta es lo único que desplaza adentro del modo, y por dentro. */
+[data-bondi-pantalla='completa'] .juego-bondi .bondi-tarjeta {
+  touch-action: pan-y;
+  overscroll-behavior: contain;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+/* ---- De costado: el área es la ventana, y todo lo demás va encima ---- */
+
+@media (orientation: landscape) {
+  /* Una sola celda: el tubo la ocupa entera y cada pieza se apoya en su esquina. */
+  [data-bondi-pantalla='completa'] .juego-bondi .bondi-fichin {
+    grid-template-rows: minmax(0, 1fr);
+    grid-template-areas: 'sala';
+    gap: 0;
+  }
+
+  [data-bondi-pantalla='completa'] .juego-bondi .bondi-tubo,
+  [data-bondi-pantalla='completa'] .juego-bondi .bondi-marcador,
+  [data-bondi-pantalla='completa'] .juego-bondi .bondi-sellos,
+  [data-bondi-pantalla='completa'] .juego-bondi .bondi-cine-mando,
+  [data-bondi-pantalla='completa'] .juego-bondi .bondi-mando-caminar,
+  [data-bondi-pantalla='completa'] .juego-bondi .bondi-tecla--salto {
+    grid-area: sala;
+  }
+
+  [data-bondi-pantalla='completa'] .juego-bondi .bondi-tubo {
+    align-items: center;
+  }
+
+  /* El marcador, arriba a la izquierda: una chapa con el relleno de los sellos. */
+  [data-bondi-pantalla='completa'] .juego-bondi .bondi-marcador {
+    z-index: 1;
+    justify-self: start;
+    align-self: start;
+    width: max-content;
+    max-width: calc(100% - 2 * var(--aire));
+    margin: var(--aire);
+    padding: 5px 10px;
+    background: var(--sello-relleno);
+    border: var(--anillo) solid var(--papel);
+    border-radius: 3px;
+    box-shadow: inset 0 0 0 var(--anillo) var(--fondo);
+    pointer-events: none;
+  }
+
+  /* Sobre el relleno, todo lo escrito va en `--papel`, opaco: es el par que se mide. */
+  [data-bondi-pantalla='completa'] .juego-bondi .bondi-marcador .bondi-rotulo,
+  [data-bondi-pantalla='completa'] .juego-bondi .bondi-marcador .bondi-valor {
+    color: var(--papel);
+  }
+
+  [data-bondi-pantalla='completa'] .juego-bondi .bondi-marcador .bondi-naipe {
+    border-color: var(--papel);
+  }
+
+  [data-bondi-pantalla='completa'] .juego-bondi .bondi-marcador .bondi-naipe--tenido {
+    background: var(--papel);
+  }
+
+  /* Solo mientras se juega: una tarjeta ya dice los puntos, y una cinemática no lleva cuenta. */
+  [data-bondi-pantalla='completa'] .juego-bondi:not([data-bondi='jugando']):not([data-bondi='pausa']) .bondi-marcador {
+    visibility: hidden;
+  }
+
+  /* Los sellos, arriba a la derecha. Si no entran en un renglón, bajan contra el borde. */
+  [data-bondi-pantalla='completa'] .juego-bondi .bondi-sellos {
+    z-index: 2;
+    justify-self: end;
+    align-self: start;
+    max-width: 46%;
+    margin: var(--aire);
+    padding: 0;
+  }
+
+  /* Con una tarjeta en el medio del área, en columna contra el borde: en un renglón le
+     tapaban el título. Medido a 740 x 360 y a 667 x 375. */
+  [data-bondi-pantalla='completa'] .juego-bondi:not([data-bondi='jugando']):not([data-bondi='pausa']):not([data-bondi='cine']) .bondi-sellos {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: flex-end;
+  }
+
+  [data-bondi-pantalla='completa'] .juego-bondi .bondi-sello {
+    padding: 0 10px;
+    color: var(--papel);
+    background: var(--sello-relleno);
+    border: var(--anillo) solid var(--papel);
+    box-shadow: inset 0 0 0 var(--anillo) var(--fondo);
+  }
+
+  [data-bondi-pantalla='completa'] .juego-bondi .bondi-sello:active {
+    color: var(--fondo);
+    background: var(--papel);
+  }
+
+  /* El aviso baja un renglón: arriba está el marcador. */
+  [data-bondi-pantalla='completa'] .juego-bondi .bondi-aviso {
+    top: 68px;
+  }
+
+  /* ---- Las teclas, encima del área: caminar en una esquina y saltar en la otra ---- */
+
+  [data-bondi-pantalla='completa'] .juego-bondi .bondi-mando {
+    display: contents;
+  }
+
+  [data-bondi-pantalla='completa'] .juego-bondi .bondi-mando-caminar,
+  [data-bondi-pantalla='completa'] .juego-bondi .bondi-tecla--salto {
+    z-index: 1;
+    align-self: end;
+    margin: var(--aire) var(--aire) max(var(--aire), env(safe-area-inset-bottom));
+  }
+
+  [data-bondi-pantalla='completa'] .juego-bondi .bondi-mando-caminar {
+    justify-self: start;
+    width: clamp(9.5rem, 24vw, 12.5rem);
+  }
+
+  [data-bondi-pantalla='completa'] .juego-bondi .bondi-tecla--salto {
+    justify-self: end;
+    width: clamp(5.5rem, 14vw, 7.5rem);
+  }
+
+  /* **Medio transparentes, y se ven sobre la noche y sobre el rayo.** El relleno lleva alfa;
+     el borde y la figura no, nunca. Dos anillos opacos: uno de `--papel` afuera y uno de
+     `--fondo` adentro, que es un `inset` sin difuminar: una línea, no una sombra. */
+  [data-bondi-pantalla='completa'] .juego-bondi .bondi-tecla {
+    min-height: clamp(4.5rem, 20vh, 6rem);
+    color: var(--papel);
+    background: var(--mando-relleno);
+    border: var(--anillo) solid var(--papel);
+    box-shadow: inset 0 0 0 var(--anillo) var(--fondo);
+  }
+
+  /* Apretada, el relleno se vuelve opaco y la figura queda en hueco: cambio de tinta. */
+  [data-bondi-pantalla='completa'] .juego-bondi .bondi-tecla--apretada {
+    color: var(--fondo);
+    background: var(--papel);
+  }
+
+  /* ---- La cinemática: un renglón al pie, con un botón a cada lado ---- */
+
+  [data-bondi-pantalla='completa'] .juego-bondi .bondi-cine-mando {
+    z-index: 1;
+    align-self: end;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--espacio-2);
+    padding: 6px var(--aire) max(6px, env(safe-area-inset-bottom));
+    background: var(--sello-relleno);
+  }
+
+  [data-bondi-pantalla='completa'] .juego-bondi .bondi-cine-texto {
+    grid-column: 2;
+    grid-row: 1;
+    min-height: 0;
+    color: var(--papel);
+  }
+
+  [data-bondi-pantalla='completa'] .juego-bondi #cine-pasar {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  [data-bondi-pantalla='completa'] .juego-bondi #cine-seguir {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  [data-bondi-pantalla='completa'] .juego-bondi .bondi-cine-mando .primario,
+  [data-bondi-pantalla='completa'] .juego-bondi .bondi-cine-mando .secundario {
+    width: auto;
+    padding-inline: var(--espacio-2);
+    font-size: 0.95rem;
+    white-space: nowrap;
+  }
+
+  /* El secundario del sitio es tinta sobre fondo; acá va sobre el relleno, en su par. */
+  [data-bondi-pantalla='completa'] .juego-bondi .bondi-cine-mando .secundario {
+    color: var(--papel);
+    border-color: var(--papel);
+  }
+}
+
+/* Donde hay mouse hay teclado, también en el modo: las teclas dibujadas sobran. */
+@media (hover: hover) and (pointer: fine) {
+  [data-bondi-pantalla='completa'] .juego-bondi .bondi-mando {
+    display: none;
   }
 }

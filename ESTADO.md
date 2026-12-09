@@ -7,7 +7,15 @@
 
 **Última actualización:** 2026-12-09
 
-> ## 🚌 ÚLTIMO BONDI A FINISTERRE, EL PLATAFORMAS (2026-12-09) — `D-94`, `T-539`, `T-540`
+> ## 🚌 ÚLTIMO BONDI A FINISTERRE, EL PLATAFORMAS (2026-12-09) — `D-94`, `T-539`, `T-540`, `T-541`
+>
+> **La pantalla completa (`T-541`, 2026-12-09) — SIN INTEGRAR.** En la misma rama, después del PR #120: en un teléfono
+> "Jugá" clava el juego a la ventana, y de costado el marcador, los sellos y las teclas van encima del área, medio
+> transparentes. Sello `Pantalla completa` en cualquier lado (pide la del sistema), `Achicá` para salir. Es un modo de la
+> página como el de Skayboy (`ADR-10`), con atributo propio: `src/lib/bondi/pantalla.ts`, el bloque final de `bondi.css`,
+> y la segunda enmienda de `D-94`. Verificado con teléfono emulado (375 × 812, 740 × 360, 667 × 375) y en `npm test` (2791),
+> `check` y `build`. **Falta:** jugarlo con el dedo en un teléfono de verdad (la pantalla del sistema, el giro, la barra de
+> Safari), el visto de `experiencia`, y subir y armar el PR: está commiteado en la rama, sin subir.
 >
 > **Sin la banda de rodillo (2026-12-09).** En la misma rama, el usuario sacó de todo el sitio la banda de rodillo (*"no me
 > gusta esa banda en ningún lado del sitio"*): la costura que abría el pie de imprenta de cada pantalla y el separador
