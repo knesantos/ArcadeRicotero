@@ -14,7 +14,7 @@
 > `.rodillo` de la portada, la Redondopedia, el bestiario y «en vivo». La regla quedó en la tabla de `diseno-marca.md`.
 > Falta sacarla también del lienzo de marca (hoja 07), que todavía la muestra.
 >
-> **Subido a `origin`, sin PR y sin integrar**, en el worktree `.claude/worktrees/ultimo-bondi` (rama `worktree-ultimo-bondi`,
+> **Entra a `main` por el PR #120** (2026-12-09), desde el worktree `.claude/worktrees/ultimo-bondi` (rama `worktree-ultimo-bondi`,
 > sobre `main` en `7f9dc01`). Pedido del usuario: un plataformas sobre la letra de «Gualicho», en una vereda argentina, con
 > puntos y vidas; criterio de fin: *"que el juego se pueda jugar entero y se vea lindo"*.
 >
