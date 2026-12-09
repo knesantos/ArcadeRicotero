@@ -329,11 +329,6 @@ const tapasUsadas = [
       más lento que la hoja: vas adentro del bondi y el bondi avanza. */}
   {conModo.map((a) => <div class:list={['casco', `casco--${a.mes}`]} aria-hidden="true" />)}
 
-  {/* El rodillo separa la franja de marca de la casetera (`UX-22` §9): la veta que deja
-      un rodillo entintado, no una linea. Es decoracion sin contenido, y por eso se
-      esconde del lector de pantalla. */}
-  <hr class="rodillo" aria-hidden="true" />
-
   {
     conArte.map((lado) => (
       <section>

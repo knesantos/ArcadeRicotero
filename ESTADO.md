@@ -5,7 +5,44 @@
 >
 > Regla: un estado **nunca baja por inferencia**. Solo el usuario degrada un estado.
 
-**Última actualización:** 2026-11-30
+**Última actualización:** 2026-12-09
+
+> ## 🚌 ÚLTIMO BONDI A FINISTERRE, EL PLATAFORMAS (2026-12-09) — `D-94`, `T-539`, `T-540`
+>
+> **Sin la banda de rodillo (2026-12-09).** En la misma rama, el usuario sacó de todo el sitio la banda de rodillo (*"no me
+> gusta esa banda en ningún lado del sitio"*): la costura que abría el pie de imprenta de cada pantalla y el separador
+> `.rodillo` de la portada, la Redondopedia, el bestiario y «en vivo». La regla quedó en la tabla de `diseno-marca.md`.
+> Falta sacarla también del lienzo de marca (hoja 07), que todavía la muestra.
+>
+> **Entra a `main` por el PR #120** (2026-12-09), desde el worktree `.claude/worktrees/ultimo-bondi` (rama `worktree-ultimo-bondi`,
+> sobre `main` en `7f9dc01`). Pedido del usuario: un plataformas sobre la letra de «Gualicho», en una vereda argentina, con
+> puntos y vidas; criterio de fin: *"que el juego se pueda jugar entero y se vea lindo"*.
+>
+> - **Qué hay:** `/juegos/ultimo-bondi/`, casete quinto del portal. Tres cuadras (`BON-01` noche, `BON-02` chaparrón, `BON-03`
+>   tormenta) que terminan colgándose del bondi; tres vidas, naipes que arman un full, birra, faso, gualicho, linyeras con
+>   fueguito como punto de vuelta. Código en `src/lib/bondi/` (mundo puro, niveles, piloto, figuras, pintor, sonido, textos),
+>   la isla `src/scripts/partida-bondi.ts`, la hoja `src/styles/bondi.css`, los niveles en `src/data/bondi.json` y 85 tintas
+>   `--bn-*` en `tokens.css`.
+> - **Verificado:** el piloto pasa las tres cuadras y alcanza los quince naipes (`src/lib/bondi/mundo.test.ts`); jugado de punta
+>   a punta por el piloto en el navegador a 375 × 812, y mirado a 1280 × 800. `npm test` (2752), `check` y `build` en verde.
+> - **Falta:** jugarlo con el dedo en un teléfono y escucharlo (nadie lo hizo); calibrar la dificultad con gente; pasar las
+>   tintas por el lienzo; el visto de `contenido` a los textos y el de `producto` a `IDEA-04`
+>   (`Docs/SUGERENCIAS/ultimo-bondi-para-producto.md`). Y subirlo, armar el PR y quitar el worktree.
+> - **Para mirarlo sin jugar:** en `npm run dev`, `window.bondi.pilotar(4)` en la consola juega la cuadra sola.
+> - **Extendido el mismo día (`T-540`, enmienda de `D-94`)**, pedido: *"extendelo y armale unas cinematicas con el tema que
+>   expliqeun el juego y la historia. Que tenga un final con su nuevo amor pero no pudiendo olvidar"*. Ahora son **cinco
+>   cuadras** (`BON-04` madrugada, `BON-05` amanecer) y **seis cinemáticas de catorce planos** (`src/lib/bondi/cine.ts`): la
+>   entrada que explica la historia y el juego, una antes de cada cuadra y el final en Finisterre, con la nueva al lado y el
+>   corazón viejo sentado en el murallón. **Suena el tema entero, por tramos** (`public/audio/temas/gualicho.mp3`, el mp3 que
+>   trajo el usuario, tal cual: 320 kbps y 11 MB, sin pasar por `generar-fragmentos` porque acá no hay `ffmpeg`): el arranque
+>   en el menú y un tramo distinto en cada cinemática, con los tiempos en `partes` de `bondi.json`. Si el archivo no está,
+>   suenan los dos pedazos de diez segundos de siempre. Una línea por plano, "Seguí" y "Pasá de largo"; la entrada sale
+>   sola la primera vez y después queda "Mirá la historia". `npm test` (2768), `check` y `build` en verde; los catorce
+>   planos mirados a 375 × 812 y el recorrido real probado. **Falta:** escucharlo (los cortes del tema están puestos por medición, no por oído; el
+>   volumen es `NIVEL_ENTERO` en `sonido.ts`), pasar el mp3 a 128 kbps, verlo
+>   corrido en un teléfono, y el visto de `contenido` a los textos
+>   (`Docs/SUGERENCIAS/ultimo-bondi-cinematicas-para-contenido.md`). En desarrollo, `window.bondi.cine('final')` abre una
+>   cinemática suelta, `window.bondi.plano(n, cuadro)` la deja en un plano y `window.bondi.parte('menu')` hace sonar un tramo.
 
 > ## 🎯 LA PULIDA DE JUGABILIDAD, RONDAS 0 A 4 (2026-11-19/21) — `REV-24`, `T-531`..`T-535`
 >

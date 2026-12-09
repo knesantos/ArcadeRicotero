@@ -8247,3 +8247,152 @@ lo hizo protagonista: está en la portada, viaja a la partida, y el resultado se
 - **Textos nuevos sin el visto de `contenido`.** `UX-` y `CNT-` describen las pantallas de antes.
 - **La rama `worktree-pulida-jugabilidad`** (`T-531` a `T-536`) toca los mismos archivos de cuatro
   juegos. La que se integre segunda va a tener choques.
+
+## D-94 — Último bondi a Finisterre: un plataformas de vereda sobre «Gualicho»
+
+- **Fecha:** 2026-12-09
+- **Estado:** activa. Pedido del usuario, textual: *"diseñar y construir el juego "Ultimo bondi a
+  finisterre" basado en la letra de gualicho, el zumba recorre plataformas con el objetivo de llegar al
+  final del nivel para "colgarse del bondi" como en el tema. El juego transcurre en una vereda argentina,
+  paradas de bondi, linyeras, birra, faso, todo eso presente, puntos y vidas."*, y el criterio de fin:
+  *"que el juego se pueda jugar entero y se vea lindo"*. La escribe el hilo principal en la rama
+  `worktree-ultimo-bondi`, sobre `main` en `7f9dc01`. La tarea es `T-539`. Antes de numerar se miraron
+  las ramas remotas: `D-93` y `T-538` son de `worktree-poda-textos`, sin integrar.
+- **Consume:** `IDEA-04` (el backlog de producto), `D-41` (pixel adentro del canvas, imprenta afuera),
+  `D-54` (la carátula), `D-19` (la mezcla: viste *Último bondi*), `diseno-marca.md`, `voz-ricotera.md`
+  y el criterio del usuario del 2026-11-21 (juegos de nicho: no se ablandan por el novato).
+
+### La idea
+
+El tema cuenta a alguien que raja del amor y se cuelga del último bondi. El juego es eso y nada más:
+el Zumba corre una cuadra de noche, de izquierda a derecha, y al final hay una parada. El bondi arranca
+apenas lo ve, así que no se lo espera: se lo corre. Colgarse de la baranda de atrás pasa la cuadra;
+caerle al techo desde un toldo o un balcón vale el triple.
+
+### Lo que se decide
+
+1. **Tres cuadras, una por clima**, con el nombre sacado de la letra: `BON-01` «Rajando del amor»
+   (noche), `BON-02` «Puede ser chaparrón» (charcos que patinan) y `BON-03` «Pero también tormenta»
+   (rayos que avisan antes de caer). Relojes: `BON-01` 120 s, `BON-02` 130 s, `BON-03` 140 s.
+2. **Lo que hay en la vereda**, que es lo que pidió el usuario: paradas con refugio, linyeras con su
+   fueguito (son el punto de vuelta), birra (puntos), faso (cae despacio siete segundos), el gualicho
+   (ocho segundos sin que lo toquen), ratas y palomas que se pisan, perros que solo se asustan, macetas
+   que se caen de los balcones, vidrios, pozos con caballetes, cajones, volquetes, autos, toldos que
+   rebotan y balcones.
+3. **Puntos y vidas.** Tres vidas, tope de cinco. Cinco naipes por cuadra arman un full: 2000 puntos y
+   una vida. Colgarse 1000, el techo 3000, y 10 por cada segundo que sobró. Si el reloj llega a cero no
+   se pierde: aparece el amor (un corazón) y lo corre. La mejor marca queda en `localStorage`.
+4. **Motor propio y chico, no un genérico vestido.** `BR-15` pide adoptar un motor hecho; acá se hizo
+   lo mismo que en Skayboy: un mundo puro de paso fijo (`src/lib/bondi/mundo.ts`, sin DOM y sin azar)
+   que se juega solo en los tests. Es original en sus niveles, sus personajes y su dibujo: no copia
+   ningún juego existente.
+5. **El dibujo es código, no archivos.** Las figuras son grillas de caracteres (`figuras.ts`) y la
+   cuadra la pinta `pintor.ts` con rectángulos. Las tintas son 85 `--bn-*` nuevas en `tokens.css`; la
+   baldosa es la plata de la tapa. Ni un hex fuera de la hoja: `dibujo.test.ts` pinta las tres cuadras
+   con un pincel de mentira y falla si aparece una tinta ajena.
+6. **Excepción declarada al degradado:** adentro del tubo, el cono de luz de los faroles y el del faro
+   del bondi son tinta plana con alfa. Afuera del tubo no hay sombra ni degradado.
+7. **El sonido es sintetizado** (`sonido.ts`), por el contexto compartido del sitio: efectos y una
+   rueda de acordes propia. No usa ninguna grabación de la banda, y se puede apagar.
+8. **Se juega con tres teclas en pantalla o con el teclado** (flechas o A/D, y arriba, W o la barra;
+   P o Escape pausa). Las dos de caminar son una sola zona, para correr el pulgar sin levantarlo.
+9. **Casete nuevo en el portal**, quinto, pegado a Skayboy, con el detalle ampliado de la tapa
+   (`/tapas/detalle/ultimo-bondi-a-finisterre-zoom.jpg`), que no usaba nadie (`D-49`).
+
+### Verificado
+
+- `src/lib/bondi/mundo.test.ts`: el piloto (`piloto.ts`) pasa las tres cuadras y alcanza los quince
+  naipes, con las mismas tres teclas que la gente.
+- En el navegador, a 375 × 812: las tres cuadras jugadas por el piloto de punta a punta, la colgada, la
+  tarjeta de cuadra pasada, la del final y la de la vereda. A 1280 × 800, con la carátula.
+- `npm test` (2752), `npm run check` y `npm run build`, en verde.
+
+### Lo que queda
+
+- **Nadie lo jugó con el dedo en un teléfono** ni escuchó el sonido: todo lo visto fueron capturas, y
+  lo que jugó fue el piloto. La dificultad está sin calibrar con gente.
+- **Las tintas `--bn-*` no pasaron por el lienzo** de marca, y la pantalla no tiene `UX-` ni los
+  textos el visto de `contenido` (`src/lib/bondi/copy.ts`; `voz.test.ts` sí los audita).
+- **`IDEA-04` sigue en el backlog de `producto`** sin historia `US-`: la nota está en
+  `Docs/SUGERENCIAS/ultimo-bondi-para-producto.md`.
+- Sin probar con lector de pantalla ni adentro de `?incrustado`.
+
+### Enmienda del 2026-12-09 (`T-540`): cinco cuadras, la historia contada y un final
+
+Pedido del usuario, textual: *"extendelo y armale unas cinematicas con el tema que expliqeun el juego
+y la historia. Que tenga un final con su nuevo amor pero no pudiendo olvidar"*. No toma un `D-`
+nuevo: cambia tres puntos de esta decisión y le suma uno. Antes de tomar `T-540` se volvieron a mirar
+las ramas remotas (`main` sigue en `7f9dc01`; `worktree-poda-textos` llega hasta `T-538`).
+
+1. **El punto 1 pasa a cinco cuadras.** Se suman `BON-04` «Atrás del beso nuevo» (clima `madrugada`:
+   paró de llover, luna baja y niebla; 140 s) y `BON-05` «Antes de que aclare» (clima `amanecer`: el
+   cielo en bandas y el sol asomando; 150 s). Son más largas y el bondi avisa antes y empuja más. Los
+   dos climas nuevos solo cambian el dibujo: ni charcos ni rayos.
+2. **El punto 5 pasa a 95 tintas**: diez `--bn-*` nuevas para el alba y el mar.
+3. **El punto 7 deja de ser cierto entero.** Los efectos y la música de la partida siguen
+   sintetizados. El menú y las cinemáticas, en cambio, tocan **el tema entero, por tramos**. El
+   usuario lo trajo el mismo día (*"estoy descargando el tema entero"*) y pidió: *"usemos varias
+   partes del tema en diferentes partes, que el menú tenga solo el inicio por ejemplo"*.
+   - **El archivo** es `public/audio/temas/gualicho.mp3` (`D-22`), y el manifiesto lo marca
+     (`entero: true` en `adivinar-tema.json`). Es el mp3 del usuario **tal cual**: 320 kbps, 11 MB,
+     4:48. No pasó por `generar-fragmentos` porque en esta PC no hay `ffmpeg`; la carpeta pide
+     128 kbps y volumen emparejado, y eso queda como deuda.
+   - **Los tramos** están en `bondi.json` (`partes`), en segundos, para poder correrlos sin tocar
+     código. Cada uno arranca en el primer tiempo de un compás, medido sobre el audio (un compás
+     son 2,46 s) y cruzado con los tiempos de los versos de LRCLIB (la ficha `20878050`, la misma
+     de `bestiario-sincro.json`; se usaron los tiempos, no la letra).
+     | Momento | Tramo | Qué es |
+     |---|---|---|
+     | menú | 0:02 → 0:29, en bucle | el arranque: ambiente, casi sin volumen, por eso va levantado 3,5 veces |
+     | entrada | 0:32,6 → 1:03 | el riff; la banda entra justo con el plano del bondi y la voz un segundo después |
+     | antes de la 2.ª | 2:11,5 → 2:16,5 | el arranque del solo |
+     | antes de la 3.ª | 2:21,5 → 2:27 | el solo |
+     | antes de la 4.ª | 2:46 → 2:56 | el puente bajo para el beso, y la banda vuelve cuando ella se va |
+     | antes de la 5.ª | 2:31,4 → 2:37 | el solo |
+     | final | 3:53 → el fin | el último verso; el cierre entra con el último plano y el tema termina atrás de la tarjeta |
+   - **El menú** es la portada (desde el primer toque adentro del juego: antes ningún navegador
+     deja sonar) y las tarjetas de cuadra pasada y de vereda.
+   - **Cómo suena:** un `<audio>` que baja lo que toca y nada más (pide por rangos; no se precarga),
+     enchufado al volumen maestro del juego, así que el sello de sonido lo calla y no abre otra
+     sesión. Con la pestaña escondida se corta.
+   - **El repuesto:** si el tema entero no está, suenan los dos pedazos de diez segundos que el
+     sitio ya servía (el riff de `/audio/fragmentos/gualicho.mp3` y el verso de
+     `/audio/bestiario/el-zumba.mp3`), como en la primera versión de esta enmienda.
+4. **Punto nuevo, las cinemáticas** (`src/lib/bondi/cine.ts`). Seis funciones, catorce planos: la
+   entrada (cinco planos, que dicen de qué se raja y qué son el reloj, el gualicho, los naipes y el
+   bondi), una antes de cada cuadra desde la segunda (por qué está otra vez a pie: el frenazo; mira
+   para atrás y se suelta; el beso nuevo bajo el refugio; bajó por un alfajor y el bondi arrancó con
+   ella) y el final en Finisterre: llegan, ella apoya la cabeza, él abre la mano con el gualicho que
+   no hizo nada, y el corazón que lo corrió todo el juego queda sentado al lado en el murallón.
+   - **Están hechas con el juego**: las de la calle arman el mundo a mano y lo pinta el mismo pintor
+     de la partida. Solo la pieza, la costa y la gente nueva tienen dibujo propio.
+   - **Cada plano lleva una sola línea**, abajo del área, en la letra del sistema, y el lector la oye
+     por la región viva. Los textos son propios (`CINE` en `copy.ts`): no citan la letra, y el sitio
+     no habla por la banda. El amor viejo es el rosa del corazón; el nuevo, celeste y ámbar.
+   - **Se pasan** de a un plano ("Seguí", Enter, la barra o la flecha) o enteras ("Pasá de largo",
+     Escape). La entrada se ve sola la primera vez; después "Jugá" va derecho a la vereda y queda el
+     botón "Mirá la historia" (`localStorage`, clave `fichin.bondi.historia`).
+   - **Con movimiento reducido** cada plano es un cuadro quieto y no pasa solo.
+   - **Excepción de `D-73`/`D-92`, declarada:** adentro del tubo las cinemáticas se mueven solas,
+     porque ahí el movimiento es el contenido. Afuera del tubo no se anima nada.
+
+**Verificado:** `cine.test.ts` (el guion: una función por cuadra, cada plano con su línea, que se lea
+en lo que dura, que la función se juegue sola), `dibujo.test.ts` (los catorce planos pintados a tres
+anchos, en movimiento y quietos, solo con tintas de la paleta) y `mundo.test.ts` (el piloto pasa las
+cinco cuadras y alcanza los veinticinco naipes). En el navegador, a 375 × 812: los catorce planos
+mirados uno por uno, y el recorrido real de la primera cuadra a su cinemática y a la segunda, y de la
+quinta al final y a la tarjeta. `npm test` (2768), `npm run check` y `npm run build`, en verde.
+
+**Verificado del tema por tramos:** en el navegador, cada tramo arranca en su segundo, el de un
+intermedio se para solo donde termina, el del menú vuelve a empezar, y el del final sigue sonando
+atrás de la tarjeta (se leyó por dónde iba el `<audio>`, que pedía por rangos). `cine.test.ts`
+comprueba que ningún tramo se termine antes que su cinemática, que no se pisen, y que en la entrada
+la voz llegue con el plano del bondi.
+
+**Queda:** **nadie escuchó nada de esto.** Los cortes están puestos por medición, no por oído: hay
+que oír si cada tramo entra y sale bien, si el menú levantado no sopla, y si el volumen del tema
+contra los efectos es el justo (`NIVEL_ENTERO` en `sonido.ts`). El archivo pesa 11 MB a 320 kbps:
+falta pasarlo a 128 kbps con el volumen emparejado. El panel del navegador estaba oculto, así que el
+ritmo de los planos se vio cuadro por cuadro y no corrido; sin probar con el teléfono acostado, con lector de pantalla ni con movimiento reducido de
+verdad. Los textos no tienen el visto de `contenido`
+(`Docs/SUGERENCIAS/ultimo-bondi-cinematicas-para-contenido.md`).

@@ -2331,6 +2331,114 @@
   --px-poli-2: #feb471;
   --px-poli-3: #dcc4f0; /* la camisa, con trama */
   --px-tesoro: var(--acento-2);
+
+  /* ------------------------------------------------------------------
+     La noche de "Último bondi a Finisterre" (`D-94`): las tintas del área de juego del
+     plataformas del Zumba. Prefijo `--bn-`, y son de ese juego y de nadie más: lo que pasa
+     adentro del tubo es pixel (`D-41`), y el pixel de esta vereda es de noche.
+
+     La vereda y el bondi salen de la tapa: la baldosa es la plata vieja de *Último bondi* y
+     su sombra el acero (`RES-37`), por alias, sin duplicar el hex. El resto se eligió a ojo
+     alrededor de esas dos y de la luz de sodio del farol; no está medido en ninguna tapa y
+     no dice estarlo. La isla las lee con `getComputedStyle` y `bondi/tintas.ts` lleva la
+     lista: una tinta que el dibujo nombra y acá no está rompe `tintas.test.ts`.
+     ------------------------------------------------------------------ */
+  --bn-noche-1: #0b0d21; /* el cielo, arriba de todo */
+  --bn-noche-2: #14183a;
+  --bn-noche-3: #1f2552;
+  --bn-noche-4: #2c3168; /* el resplandor del horizonte */
+  --bn-nube: #262a4d; /* la tormenta */
+  --bn-nube-luz: #3a3f6b;
+  --bn-estrella: #d5dbee;
+  --bn-luna: #efe9c8;
+  --bn-luna-sombra: #c9c19a;
+  --bn-lejos-1: #10132c; /* los edificios del fondo */
+  --bn-lejos-2: #191d40;
+  --bn-ventana: #e9b949; /* una ventana prendida */
+  --bn-ventana-fria: #6fc3d6; /* la tele encendida */
+  --bn-muro-1: #2b2941; /* las fachadas de noche */
+  --bn-muro-2: #3a3757;
+  --bn-muro-3: #4c4870;
+  --bn-muro-luz: #6a6590;
+  --bn-ladrillo: #6e3b32;
+  --bn-ladrillo-luz: #91503f;
+  --bn-ladrillo-sombra: #4a2a2a;
+  --bn-revoque: #9c8f78;
+  --bn-revoque-luz: #c2b497;
+  --bn-revoque-sombra: #6f6656;
+  --bn-persiana: #4f5a63;
+  --bn-persiana-luz: #6d7a84;
+  --bn-persiana-sombra: #353d45;
+  --bn-madera: #5b3b2a;
+  --bn-madera-luz: #7d5438;
+  --bn-baldosa: var(--disco-ultimo-bondi-a-finisterre-tinta); /* la vereda es la plata vieja de la tapa */
+  --bn-baldosa-luz: #b3afa6;
+  --bn-baldosa-sombra: var(--disco-ultimo-bondi-a-finisterre-apoyo); /* y su acero */
+  --bn-junta: #4f4d4b;
+  --bn-cordon: #c9c5b8;
+  --bn-amarillo: #e0a91b; /* el cordón de la parada, el volquete */
+  --bn-amarillo-sombra: #a87412;
+  --bn-asfalto: #23242d;
+  --bn-asfalto-luz: #343640;
+  --bn-sodio: #f0a23c; /* la luz del farol */
+  --bn-sodio-luz: #ffd98a;
+  --bn-hoja: #1d4a3b;
+  --bn-hoja-luz: #2f7050;
+  --bn-hoja-sombra: #12302a;
+  --bn-tronco: #4a382e;
+  --bn-cal: #d9d5c6; /* el tronco pintado a la cal */
+  --bn-piel: #e9b58c;
+  --bn-piel-sombra: #b97d5c;
+  --bn-pelo: #201826;
+  --bn-pelo-luz: #3f3049;
+  --bn-jean: #3d5c8e; /* la campera del Zumba */
+  --bn-jean-luz: #6088bd;
+  --bn-jean-sombra: #293f66;
+  --bn-rojo: #d9432f;
+  --bn-rojo-sombra: #8e2a24;
+  --bn-rojo-luz: #f07a5a;
+  --bn-blanco: #f3f0e6;
+  --bn-gris: #a9a79f;
+  --bn-gris-sombra: #6f6d68;
+  --bn-tinta: #0a0912; /* el contorno */
+  --bn-ambar: #c98a2b; /* la birra */
+  --bn-ambar-luz: #eab85a;
+  --bn-espuma: #f5edd2;
+  --bn-botella: #2f7d50;
+  --bn-botella-luz: #58b07a;
+  --bn-chapa: #a5a199; /* el bondi: chapa remachada */
+  --bn-chapa-luz: #cfcbc1;
+  --bn-chapa-sombra: #6b6964;
+  --bn-interior: #f4d98c; /* la luz de adentro del bondi */
+  --bn-celeste: #59c8da;
+  --bn-rosa: #ea6aa8; /* el amor */
+  --bn-rosa-luz: #f7a9cc;
+  --bn-lluvia: #8fa5cc;
+  --bn-rayo: #fff7c9;
+  --bn-perro: #b58a58;
+  --bn-perro-sombra: #7b5b3a;
+  --bn-rata: #6c6573;
+  --bn-rata-luz: #8d8695;
+  --bn-paloma: #9aa1ae;
+  --bn-paloma-sombra: #6b7280;
+  --bn-frazada: #7b6a48;
+  --bn-fuego: #f26d21;
+  --bn-fuego-luz: #ffc24a;
+  --bn-violeta: #8a4fd0; /* el gualicho */
+  --bn-violeta-luz: #b98af0;
+  --bn-yerba: #7fae5a; /* el faso */
+  --bn-humo: #b9bdc9;
+  /* El amanecer de la quinta cuadra y la costa de Finisterre, la de las cinemáticas (`T-540`). */
+  --bn-alba-1: #1c1f4f; /* arriba todavía es de noche */
+  --bn-alba-2: #4b2f6b;
+  --bn-alba-3: #a64a6c;
+  --bn-alba-4: #ef8f58; /* la raya del horizonte */
+  --bn-sol: #ffd46b;
+  --bn-sol-luz: #fff1b8;
+  --bn-mar: #1d3a66;
+  --bn-mar-sombra: #142a4d;
+  --bn-mar-luz: #6fa3c9;
+  --bn-niebla: #4a5088; /* la madrugada, después de la tormenta */
 }
 
 * {

@@ -1,0 +1,522 @@
+/*
+ * La hoja de "Último bondi a Finisterre" (`D-94`).
+ *
+ * Es la imprenta alrededor del tubo: el mueble, el marcador, los avisos, las tarjetas y las
+ * teclas. Lo que pasa adentro del `<canvas>` no es de esta hoja: son las tintas `--bn-*`, que
+ * la isla lee de `tokens.css`.
+ *
+ * Todo va prefijado con `.juego-bondi`: una hoja de un solo juego que pinta fuera de su juego
+ * es un defecto que tarda ciclos en aparecer. Y acá no hay ni un hex, ni una sombra, ni una
+ * duración: borde grueso, tinta plana y los pares que `contraste.test.ts` ya midió —texto sobre
+ * fondo, tinta sobre papel—.
+ */
+
+/* ---- La hoja: el mueble no entra en la medida de línea ---- */
+
+/* Hasta la mesa de escritorio (64 rem, `UX-35`), donde la grilla de la carátula pone los anchos. */
+@media (max-width: 63.99rem) {
+  .juego-bondi #app,
+  .juego-bondi .pantalla {
+    max-width: 46rem;
+  }
+}
+
+.juego-bondi .bondi-como {
+  max-width: 34rem;
+  margin: var(--espacio-1) 0 0;
+  color: var(--texto-tenue);
+}
+
+/* ---- El mueble ---- */
+
+.juego-bondi .bondi-fichin {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--espacio-1);
+  margin-top: var(--espacio-2);
+  padding: var(--espacio-1);
+  background: var(--fondo);
+  border: var(--linea) solid var(--cat-discos);
+  border-radius: var(--radio);
+}
+
+/* ---- El marcador: cuatro datos, rótulo chico y valor grande ---- */
+
+.juego-bondi .bondi-marcador {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  gap: var(--espacio-1) var(--espacio-2);
+  align-items: end;
+  padding: 0 2px;
+}
+
+.juego-bondi .bondi-dato {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+}
+
+.juego-bondi .bondi-rotulo {
+  font-family: var(--fuente-rotulada);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--texto-tenue);
+}
+
+.juego-bondi .bondi-valor {
+  font-family: var(--fuente-rotulada);
+  font-size: 1.15rem;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--texto);
+}
+
+.juego-bondi .bondi-valor--naipes {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+}
+
+.juego-bondi .bondi-naipes {
+  display: flex;
+  gap: 3px;
+}
+
+/* Un naipe por juntar es un recuadro vacío; juntado, se llena. La cuenta va escrita al lado:
+   el estado no se dice solo con tinta. */
+.juego-bondi .bondi-naipe {
+  display: block;
+  width: 10px;
+  height: 14px;
+  border: 2px solid var(--texto-tenue);
+  border-radius: 2px;
+}
+
+.juego-bondi .bondi-naipe--tenido {
+  background: var(--texto);
+  border-color: var(--texto);
+}
+
+/* Los últimos segundos: el reloj se subraya y pasa al oro del destaque. */
+.juego-bondi .bondi-valor--apura {
+  color: var(--acento-2);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+/* ---- El tubo ---- */
+
+.juego-bondi .bondi-tubo {
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+}
+
+/* El bisel: la línea entre la imprenta y el pixel. */
+.juego-bondi .bondi-recorte {
+  position: relative;
+  line-height: 0;
+  border: var(--linea) solid var(--borde);
+  background: var(--fondo);
+  overflow: hidden;
+}
+
+.juego-bondi #juego {
+  display: block;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  image-rendering: pixelated;
+  outline: none;
+}
+
+/* ---- El aviso y el rótulo de la cuadra: encima del área, sin toques ---- */
+
+.juego-bondi .bondi-aviso,
+.juego-bondi .bondi-rotulo-cuadra {
+  position: absolute;
+  left: 50%;
+  margin: 0;
+  translate: -50% 0;
+  line-height: 1.2;
+  text-align: center;
+  pointer-events: none;
+  background: var(--fondo);
+  color: var(--texto);
+  border: 2px solid var(--texto);
+  border-radius: 3px;
+}
+
+.juego-bondi .bondi-aviso {
+  top: 8px;
+  max-width: calc(100% - 16px);
+  padding: 4px 10px;
+  font-family: var(--fuente-rotulada);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  rotate: -1deg;
+}
+
+.juego-bondi .bondi-rotulo-cuadra {
+  top: 26%;
+  display: grid;
+  gap: 4px;
+  width: max-content;
+  max-width: calc(100% - 24px);
+  padding: 8px 14px;
+  rotate: -2deg;
+}
+
+.juego-bondi .bondi-aviso[hidden],
+.juego-bondi .bondi-rotulo-cuadra[hidden] {
+  display: none;
+}
+
+.juego-bondi .bondi-rotulo-cuadra-numero {
+  font-family: var(--fuente-rotulada);
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--texto-tenue);
+}
+
+.juego-bondi .bondi-rotulo-cuadra-nombre {
+  font-family: var(--fuente-rotulada);
+  font-size: 1.15rem;
+}
+
+/* ---- La tarjeta: un papel pegado encima del área ---- */
+
+.juego-bondi .bondi-tarjeta {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  rotate: -1.5deg;
+  width: min(19rem, calc(100% - 20px));
+  max-height: calc(100% - 12px);
+  overflow-y: auto;
+  padding: 12px 14px 14px;
+  line-height: 1.35;
+  background: var(--papel);
+  color: var(--fondo);
+  border: var(--linea) solid var(--fondo);
+  border-radius: 3px;
+}
+
+.juego-bondi .bondi-tarjeta[hidden] {
+  display: none;
+}
+
+.juego-bondi .bondi-tarjeta-titulo {
+  margin: 0 0 6px;
+  font-family: var(--fuente-rotulada);
+  font-size: 1.12rem;
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--fondo);
+}
+
+.juego-bondi .bondi-tarjeta-linea {
+  margin: 0;
+  font-family: var(--fuente);
+  font-size: 0.92rem;
+  color: var(--fondo);
+}
+
+/* Un botón solo ocupa el ancho; con tres, el primero arriba y los otros dos a la par: así la
+   tarjeta del final entra en el tubo de un teléfono sin tener que correrla. */
+.juego-bondi .bondi-tarjeta-botones {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.juego-bondi .bondi-tarjeta-botones > :first-child {
+  grid-column: 1 / -1;
+}
+
+/* Con dos, el segundo también va de lado a lado: es la portada del que ya vio la historia. */
+.juego-bondi .bondi-tarjeta-botones > :nth-child(2):last-child {
+  grid-column: 1 / -1;
+}
+
+.juego-bondi .bondi-tarjeta-botones > [hidden] {
+  display: none;
+}
+
+.juego-bondi .bondi-tarjeta-botones > :not(:first-child) {
+  padding-inline: 6px;
+  font-size: 0.85rem;
+}
+
+.juego-bondi .bondi-tarjeta .primario,
+.juego-bondi .bondi-tarjeta .secundario {
+  margin-top: 0;
+  padding: 8px var(--espacio-2);
+  min-height: var(--toque-min);
+}
+
+/* Sobre el papel, el botón es un sello lleno: la tinta del fondo, y la letra del papel. El tinte
+   de la sección es un gris, y un botón gris sobre papel se lee apagado. */
+.juego-bondi .bondi-tarjeta .primario {
+  font-size: 1.1rem;
+  background: var(--fondo);
+  color: var(--papel);
+}
+
+/* El secundario del sitio es tinta clara sobre fondo oscuro; acá va sobre papel. */
+.juego-bondi .bondi-tarjeta .secundario {
+  color: var(--fondo);
+  border-color: var(--fondo);
+  font-size: 0.95rem;
+}
+
+.juego-bondi .bondi-salir {
+  display: grid;
+  place-items: center;
+}
+
+.juego-bondi .bondi-tarjeta .compartir-salida,
+.juego-bondi .bondi-tarjeta .compartir-aviso,
+.juego-bondi .bondi-tarjeta .link {
+  margin: 6px 0 0;
+  font-size: 0.85rem;
+  color: var(--fondo);
+}
+
+/* ---- Los sellos: pausa y sonido ---- */
+
+.juego-bondi .bondi-sellos {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--espacio-1);
+}
+
+.juego-bondi .bondi-sellos[hidden] {
+  display: none;
+}
+
+.juego-bondi .bondi-sello {
+  min-height: var(--toque-min);
+  padding: 0 12px;
+  font-family: var(--fuente-rotulada);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--texto);
+  background: var(--fondo);
+  border: 2px solid var(--texto-tenue);
+  border-radius: 3px;
+  rotate: -1deg;
+}
+
+.juego-bondi .bondi-sello[hidden] {
+  display: none;
+}
+
+.juego-bondi .bondi-sello:active {
+  background: var(--texto);
+  color: var(--fondo);
+}
+
+/* ---- Una cinemática: la línea del plano y sus dos botones, abajo del área ---- */
+
+.juego-bondi .bondi-cine-mando {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--espacio-1) var(--espacio-2);
+}
+
+/* La línea reserva dos renglones: pasar de un plano a otro no mueve los botones. */
+.juego-bondi .bondi-cine-texto {
+  grid-column: 1 / -1;
+  display: grid;
+  place-items: center;
+  min-height: 2.9em;
+  margin: 0;
+  font-family: var(--fuente);
+  font-size: 1rem;
+  line-height: 1.3;
+  text-align: center;
+  text-wrap: balance;
+  color: var(--texto);
+}
+
+.juego-bondi .bondi-cine-mando[hidden] {
+  display: none;
+}
+
+.juego-bondi .bondi-cine-mando .primario,
+.juego-bondi .bondi-cine-mando .secundario {
+  margin-top: 0;
+  min-height: var(--toque-min);
+  font-size: 1.05rem;
+}
+
+/* Mientras dura, las teclas no están: no hay nada que correr ni que saltar. */
+.juego-bondi[data-bondi='cine'] .bondi-mando {
+  display: none;
+}
+
+/* ---- Las teclas ---- */
+
+.juego-bondi .bondi-mando {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--espacio-2);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.juego-bondi .bondi-mando-caminar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  touch-action: none;
+}
+
+.juego-bondi .bondi-tecla {
+  display: grid;
+  place-items: center;
+  min-height: 76px;
+  padding: 0;
+  color: var(--texto);
+  background: var(--fondo);
+  border: var(--linea) solid currentColor;
+  border-radius: var(--radio);
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Las dos de caminar no reciben el toque: lo recibe la zona entera, que mira de qué lado cayó
+   el dedo. Así correr el pulgar de una a la otra no suelta ninguna. */
+.juego-bondi .bondi-mando-caminar .bondi-tecla {
+  pointer-events: none;
+}
+
+/* La pone la isla: `:active` no alcanza con dos dedos, y acá el mando responde en el cuadro. */
+.juego-bondi .bondi-tecla--apretada {
+  background: var(--texto);
+  color: var(--fondo);
+}
+
+.juego-bondi .bondi-tecla-figura {
+  display: block;
+  background: currentColor;
+}
+
+.juego-bondi .bondi-tecla--izquierda .bondi-tecla-figura {
+  width: 22px;
+  height: 28px;
+  clip-path: polygon(100% 0, 100% 100%, 0 50%);
+}
+
+.juego-bondi .bondi-tecla--derecha .bondi-tecla-figura {
+  width: 22px;
+  height: 28px;
+  clip-path: polygon(0 0, 0 100%, 100% 50%);
+}
+
+.juego-bondi .bondi-tecla--salto .bondi-tecla-figura {
+  width: 30px;
+  height: 24px;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+/* ---- El pie del mueble y la línea de la computadora ---- */
+
+.juego-bondi .bondi-pie {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--texto-tenue);
+  text-align: center;
+}
+
+.juego-bondi .bondi-teclas-compu {
+  display: none;
+  max-width: 34rem;
+  margin: var(--espacio-2) auto 0;
+  font-size: 0.9rem;
+  color: var(--texto-tenue);
+}
+
+/* Donde hay mouse hay teclado: las teclas dibujadas sobran, y la línea dice cuáles son. */
+@media (hover: hover) and (pointer: fine) {
+  .juego-bondi .bondi-mando {
+    display: none;
+  }
+
+  .juego-bondi .bondi-teclas-compu {
+    display: block;
+  }
+}
+
+/* ---- El teléfono de costado: las teclas a los lados del tubo ---- */
+
+@media (orientation: landscape) and (max-height: 32rem) and (pointer: coarse) {
+  .juego-bondi .pantalla > .marca,
+  .juego-bondi .bondi-como {
+    display: none;
+  }
+
+  .juego-bondi .pantalla > h1 {
+    margin: 0;
+    font-size: 1.1rem;
+  }
+
+  .juego-bondi .bondi-fichin {
+    grid-template-columns: 5.5rem minmax(0, 1fr) 5.5rem;
+    grid-template-areas:
+      'marcador marcador marcador'
+      'caminar tubo salto'
+      'cine cine cine'
+      'sellos sellos sellos'
+      'pie pie pie';
+    margin-top: var(--espacio-1);
+  }
+
+  .juego-bondi .bondi-marcador {
+    grid-area: marcador;
+  }
+
+  .juego-bondi .bondi-tubo {
+    grid-area: tubo;
+  }
+
+  .juego-bondi .bondi-sellos {
+    grid-area: sellos;
+  }
+
+  .juego-bondi .bondi-pie {
+    grid-area: pie;
+  }
+
+  .juego-bondi .bondi-cine-mando {
+    grid-area: cine;
+  }
+
+  .juego-bondi .bondi-mando {
+    display: contents;
+  }
+
+  .juego-bondi .bondi-mando-caminar {
+    grid-area: caminar;
+    grid-template-columns: 1fr 1fr;
+    align-self: end;
+    gap: 4px;
+  }
+
+  .juego-bondi .bondi-tecla--salto {
+    grid-area: salto;
+    align-self: end;
+  }
+
+  .juego-bondi .bondi-tecla {
+    min-height: 96px;
+  }
+}

@@ -1,0 +1,181 @@
+---
+/**
+ * "Último bondi a Finisterre" (`IDEA-04`, `D-94`): un plataformas de vereda sobre la letra de
+ * «Gualicho». El Zumba corre cinco cuadras de noche y cada una termina colgándose del bondi.
+ * Antes de cada cuadra y al final, una cinemática corta cuenta la historia (`bondi/cine.ts`).
+ *
+ * **Los dos idiomas de `D-41`:** lo que pasa adentro del `<canvas>` es pixel (lo pinta
+ * `bondi/pintor.ts`, con las tintas `--bn-*`); todo lo que lo rodea —el marcador, los avisos,
+ * las tarjetas, las teclas— es la imprenta del sitio, en HTML, y es lo único que se lee.
+ *
+ * Arquitectura de islas (`D-02`): HTML estático y una isla, `partida-bondi.ts`. Las reglas del
+ * juego no están en la isla: están en `bondi/mundo.ts`, que se juega solo en los tests.
+ *
+ * **Molinetes abiertos (`D-14`):** no pide nada. Se toca "Jugá" y se juega; con teclado o con
+ * tres teclas en pantalla; con sonido o sin él.
+ *
+ * Un banco que no pasa `problemasDelBanco()` rompe el build con el renglón exacto, en vez de
+ * dibujar un pozo que nadie escribió.
+ */
+import '../../styles/tokens.css';
+import '../../styles/juego.css';
+import '../../styles/sitio.css';
+import '../../styles/bondi.css';
+import Cabeza from '../../components/Cabeza.astro';
+import Caratula from '../../components/Caratula.astro';
+import PieImprenta from '../../components/PieImprenta.astro';
+import { caratulaDe, tapasConCaratula } from '../../lib/sitio/caratula.ts';
+import { PORTAL } from '../../lib/sitio/copy.ts';
+import { AREA, CASETE, CINE, MARCADOR, PIE, PORTADA, SELLOS, TECLAS } from '../../lib/bondi/copy.ts';
+import { problemasDelBanco, type Banco } from '../../lib/bondi/niveles.ts';
+import { urlDeTema } from '../../lib/audio/rutas-de-audio.ts';
+import datos from '../../data/bondi.json';
+import manifiesto from '../../data/adivinar-tema.json';
+
+const BANCO = datos as unknown as Banco;
+const problemas = problemasDelBanco(BANCO);
+if (problemas.length > 0) throw new Error(`bondi.json está mal escrito: ${problemas.join(' · ')}`);
+
+/**
+ * Si el sitio tiene el tema entero (lo dice el manifiesto del audio, `D-22`), el menú y las
+ * cinemáticas lo tocan por tramos. Si no, suenan los dos pedazos de diez segundos de siempre.
+ */
+const tieneEntero = manifiesto.fragmentos.some((f) => f.slug === BANCO.tema && f.entero);
+
+/** A la isla le llegan los niveles y los tramos del tema: la leyenda es para el que lee el mapa. */
+const SEMBRADO = {
+  juego: BANCO.juego,
+  version: BANCO.version,
+  tema: BANCO.tema,
+  partes: BANCO.partes,
+  entero: tieneEntero ? urlDeTema(BANCO.tema) : null,
+  leyenda: {},
+  niveles: BANCO.niveles,
+};
+
+// El casete del portal, en la mano (`D-54`): la carátula y la tinta de la página.
+const caratula = caratulaDe('/juegos/ultimo-bondi/');
+
+const TITULO = `${CASETE.titulo} — Fichín Ricotero`;
+---
+
+<!doctype html>
+<html lang="es-AR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={CASETE.baja} />
+    <title>{TITULO}</title>
+    <Cabeza titulo={TITULO} descripcion={CASETE.baja} />
+  </head>
+  <body class="con-grano juego-bondi">
+    <main id="app" class:list={['disco--ultimo-bondi-a-finisterre', `juego--${caratula.casete.variante}`]}>
+      <section id="portada" class="pantalla">
+        <header class="cabecera-sitio">
+          <a class="volver" href="/">← {PORTAL.volverAlArcade}</a>
+        </header>
+
+        <p class="marca"><img src="/marca/fichin-ricotero.svg" alt="Fichín Ricotero" width="1540" height="1450" /></p>
+        <h1>{CASETE.titulo}</h1>
+        <p class="bondi-como">{PORTADA.como}</p>
+
+        {/*
+          El fichín: el marcador arriba, el tubo en el medio, los sellos y las teclas abajo. El
+          orden del documento es ese —primero lo que se mira, después lo que se toca— y la hoja
+          lo reacomoda cuando el teléfono va de costado.
+        */}
+        <div class="bondi-fichin">
+          {/* El marcador es para el ojo; el lector de pantalla lo oye entero en su `aria-label`. */}
+          <div id="marcador" class="bondi-marcador" role="img" aria-label={MARCADOR.dicho(3, 0, 0, 0)}>
+            <p class="bondi-dato" aria-hidden="true">
+              <span class="bondi-rotulo">{MARCADOR.vidas}</span>
+              <span id="hud-vidas" class="bondi-valor">3</span>
+            </p>
+            <p class="bondi-dato" aria-hidden="true">
+              <span class="bondi-rotulo">{MARCADOR.puntos}</span>
+              <span id="hud-puntos" class="bondi-valor">00000</span>
+            </p>
+            <p class="bondi-dato" aria-hidden="true">
+              <span class="bondi-rotulo">{MARCADOR.naipes}</span>
+              <span class="bondi-valor bondi-valor--naipes">
+                <span id="hud-naipes" class="bondi-naipes">
+                  {[0, 1, 2, 3, 4].map(() => <i class="bondi-naipe" />)}
+                </span>
+                <span id="hud-naipes-cuenta">0/5</span>
+              </span>
+            </p>
+            <p class="bondi-dato" aria-hidden="true">
+              <span class="bondi-rotulo">{MARCADOR.reloj}</span>
+              <span id="hud-reloj" class="bondi-valor">0:00</span>
+            </p>
+          </div>
+
+          <div id="tubo" class="bondi-tubo">
+            <div class="bondi-recorte">
+              <canvas id="juego" width="232" height="176" tabindex="-1" role="img" aria-label={AREA}></canvas>
+              {/* El rótulo de cada cuadra y el aviso de lo que pasa: se ven un par de segundos y
+                  se van solos. No toman toques, y el lector los oye por `#aviso-juego`. */}
+              <p id="rotulo-cuadra" class="bondi-rotulo-cuadra" hidden aria-hidden="true"></p>
+              <p id="aviso-visible" class="bondi-aviso" hidden aria-hidden="true"></p>
+              {/* La tarjeta: la portada primero, y después lo que la isla le escriba (cuadra
+                  pasada, vereda, final). Una sola pieza de papel encima del área. */}
+              <section id="tarjeta" class="bondi-tarjeta" aria-labelledby="tarjeta-titulo">
+                <h2 id="tarjeta-titulo" class="bondi-tarjeta-titulo">{PORTADA.acotacion}</h2>
+                <p class="bondi-tarjeta-linea">{PORTADA.junta}</p>
+                <div class="bondi-tarjeta-botones">
+                  <button type="button" id="jugar" class="primario">{PORTADA.boton}</button>
+                  {/* Aparece cuando la entrada ya se vio una vez: ahí "Jugá" va derecho a la vereda. */}
+                  <button type="button" id="historia" class="secundario" hidden>{PORTADA.historia}</button>
+                </div>
+              </section>
+            </div>
+          </div>
+
+          <div id="sellos" class="bondi-sellos" hidden>
+            <button type="button" id="pausa" class="bondi-sello" hidden>{SELLOS.pausa}</button>
+            <button type="button" id="sonido" class="bondi-sello" aria-pressed="false">{SELLOS.sinSonido}</button>
+          </div>
+
+          {/* Una cinemática: la línea del plano y sus dos botones. Ocupan el lugar de las teclas
+              mientras dura, así el dibujo queda entero. El lector oye la línea por `#aviso-juego`. */}
+          <div id="cine-mando" class="bondi-cine-mando" hidden>
+            <p id="cine-texto" class="bondi-cine-texto" aria-hidden="true"></p>
+            <button type="button" id="cine-pasar" class="secundario">{CINE.pasar}</button>
+            <button type="button" id="cine-seguir" class="primario">{CINE.seguir}</button>
+          </div>
+
+          {/* Las tres teclas. Las dos de caminar son una sola zona: el pulgar se corre de una a
+              la otra sin levantarse. En la computadora no se ven (se juega con el teclado). */}
+          <div class="bondi-mando" role="group" aria-label={TECLAS.grupo}>
+            <div id="mando-caminar" class="bondi-mando-caminar">
+              <button type="button" class="bondi-tecla bondi-tecla--izquierda" tabindex="-1" aria-label={TECLAS.izquierda}>
+                <span class="bondi-tecla-figura" aria-hidden="true"></span>
+              </button>
+              <button type="button" class="bondi-tecla bondi-tecla--derecha" tabindex="-1" aria-label={TECLAS.derecha}>
+                <span class="bondi-tecla-figura" aria-hidden="true"></span>
+              </button>
+            </div>
+            <button type="button" id="tecla-salto" class="bondi-tecla bondi-tecla--salto" tabindex="-1" aria-label={TECLAS.salto}>
+              <span class="bondi-tecla-figura" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <p id="aviso-juego" class="solo-lector" role="status" aria-live="polite"></p>
+          <p class="bondi-pie">{PIE}</p>
+        </div>
+
+        <p class="bondi-teclas-compu">{PORTADA.teclas}</p>
+      </section>
+      <Caratula caratula={caratula} />
+    </main>
+
+    <PieImprenta disco="ultimo-bondi-a-finisterre" tapas={tapasConCaratula([], caratula)} />
+
+    <script type="application/json" id="banco-bondi" set:html={JSON.stringify(SEMBRADO)} />
+
+    <script>
+      // La isla del juego: escucha el mando, le pasa el tiempo al mundo y dibuja.
+      import '../../scripts/partida-bondi.ts';
+    </script>
+  </body>
+</html>

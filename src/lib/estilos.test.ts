@@ -934,6 +934,12 @@ const ISLAS: Readonly<Record<string, Tablero | SinTablero>> = {
     estados: ['.tecla--apretada'],
     hoja: 'src/styles/skayboy.css',
   },
+  'partida-bondi.ts': {
+    juego: 'D-94, último bondi a Finisterre',
+    fuente: leer('src/scripts/partida-bondi.ts'),
+    estados: ['.bondi-tecla--apretada', '.bondi-naipe--tenido', '.bondi-valor--apura'],
+    hoja: 'src/styles/bondi.css',
+  },
 
   // Lo que comparten los dos juegos de sacar temas (`US-02` y `US-07`): la columna arriba
   // del teclado, las casillas de la vuelta y la escalerita del resultado. Sus estados viven

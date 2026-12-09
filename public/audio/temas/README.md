@@ -36,8 +36,24 @@ producción. En silencio, que es la peor forma de fallar.
   aparece el reproductor para escucharlo entero. Si no está, no se promete nada — la
   pantalla simplemente no lo muestra.
 
+- **"Último bondi a Finisterre"** (`D-94`, enmienda del 2026-12-09): si está `gualicho.mp3`, el
+  menú y las cinemáticas lo tocan por tramos. Qué tramo va dónde está en `src/data/bondi.json`.
+
 Hasta el 2026-10-01 los usaba también la rocola de la cinta (`ADR-07`), que se sacó del
 sitio.
+
+## El que no salió del script
+
+`gualicho.mp3` es, desde el 2026-12-09, el mp3 que trajo el usuario **tal cual**: 320 kbps y 11 MB,
+sin emparejar el volumen. No pasó por `generar-fragmentos` porque en esa PC no había `ffmpeg`, y el
+manifiesto se marcó a mano. Queda pendiente rehacerlo a 128 kbps:
+
+```
+ffmpeg -i <el original> -af loudnorm=I=-14:TP=-1:LRA=11 -codec:a libmp3lame -b:a 128k -ar 44100 -ac 2 -map_metadata -1 public/audio/temas/gualicho.mp3
+```
+
+**Ojo con correr el script sobre una carpeta con un solo tema:** reescribe el manifiesto entero con
+lo que encontró, y los otros 94 fragmentos dejan de figurar.
 
 ## El peso
 
