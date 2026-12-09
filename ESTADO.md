@@ -9,7 +9,12 @@
 
 > ## 🚌 ÚLTIMO BONDI A FINISTERRE, EL PLATAFORMAS (2026-12-09) — `D-94`, `T-539`, `T-540`
 >
-> **Guardado en la rama, sin subir y sin integrar**, en el worktree `.claude/worktrees/ultimo-bondi` (rama `worktree-ultimo-bondi`,
+> **Sin la banda de rodillo (2026-12-09).** En la misma rama, el usuario sacó de todo el sitio la banda de rodillo (*"no me
+> gusta esa banda en ningún lado del sitio"*): la costura que abría el pie de imprenta de cada pantalla y el separador
+> `.rodillo` de la portada, la Redondopedia, el bestiario y «en vivo». La regla quedó en la tabla de `diseno-marca.md`.
+> Falta sacarla también del lienzo de marca (hoja 07), que todavía la muestra.
+>
+> **Subido a `origin`, sin PR y sin integrar**, en el worktree `.claude/worktrees/ultimo-bondi` (rama `worktree-ultimo-bondi`,
 > sobre `main` en `7f9dc01`). Pedido del usuario: un plataformas sobre la letra de «Gualicho», en una vereda argentina, con
 > puntos y vidas; criterio de fin: *"que el juego se pueda jugar entero y se vea lindo"*.
 >
@@ -28,13 +33,16 @@
 >   expliqeun el juego y la historia. Que tenga un final con su nuevo amor pero no pudiendo olvidar"*. Ahora son **cinco
 >   cuadras** (`BON-04` madrugada, `BON-05` amanecer) y **seis cinemáticas de catorce planos** (`src/lib/bondi/cine.ts`): la
 >   entrada que explica la historia y el juego, una antes de cada cuadra y el final en Finisterre, con la nueva al lado y el
->   corazón viejo sentado en el murallón. Suenan los dos pedazos de «Gualicho» que el sitio ya servía (el riff de "Adiviná el
->   tema" y el verso del bestiario); no hay audio nuevo. Una línea por plano, "Seguí" y "Pasá de largo"; la entrada sale
->   sola la primera vez y después queda "Mirá la historia". `npm test` (2762), `check` y `build` en verde; los catorce
->   planos mirados a 375 × 812 y el recorrido real probado. **Falta:** escucharlo (nadie oyó cómo entra el tema), verlo
+>   corazón viejo sentado en el murallón. **Suena el tema entero, por tramos** (`public/audio/temas/gualicho.mp3`, el mp3 que
+>   trajo el usuario, tal cual: 320 kbps y 11 MB, sin pasar por `generar-fragmentos` porque acá no hay `ffmpeg`): el arranque
+>   en el menú y un tramo distinto en cada cinemática, con los tiempos en `partes` de `bondi.json`. Si el archivo no está,
+>   suenan los dos pedazos de diez segundos de siempre. Una línea por plano, "Seguí" y "Pasá de largo"; la entrada sale
+>   sola la primera vez y después queda "Mirá la historia". `npm test` (2768), `check` y `build` en verde; los catorce
+>   planos mirados a 375 × 812 y el recorrido real probado. **Falta:** escucharlo (los cortes del tema están puestos por medición, no por oído; el
+>   volumen es `NIVEL_ENTERO` en `sonido.ts`), pasar el mp3 a 128 kbps, verlo
 >   corrido en un teléfono, y el visto de `contenido` a los textos
 >   (`Docs/SUGERENCIAS/ultimo-bondi-cinematicas-para-contenido.md`). En desarrollo, `window.bondi.cine('final')` abre una
->   cinemática suelta y `window.bondi.plano(n, cuadro)` la deja en un plano.
+>   cinemática suelta, `window.bondi.plano(n, cuadro)` la deja en un plano y `window.bondi.parte('menu')` hace sonar un tramo.
 
 > ## 🎯 LA PULIDA DE JUGABILIDAD, RONDAS 0 A 4 (2026-11-19/21) — `REV-24`, `T-531`..`T-535`
 >

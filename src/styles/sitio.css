@@ -2091,31 +2091,13 @@ html.incrustado #plano .portal .bestiario-marco {
   rotate: -1.6deg;
 }
 
-/* ---- El rodillo (`UX-22` §9) ----
+/* ---- El rodillo (`UX-22` §9): retirado ----
 
-   El separador de seccion de las paginas largas: la veta que deja un rodillo entintado
-   al pasar. Es una TEXTURA enmascarando `currentColor`, nunca una linea lisa ni un
-   degradado —las dos cosas que la tabla anti-slop veta por nombre—, asi que toma la
-   tinta del lugar donde vive y no trae una propia. Estatico: no se anima nada. */
-.rodillo {
-  height: 10px;
-
-  /* `UX-25` §1: de `--espacio-3` a `--espacio-2` de los dos lados. */
-  margin: var(--espacio-2) 0;
-  border: 0;
-  /* El navegador le pone gris propio a un `hr`, y un gris propio es justo lo que este
-     separador NO tiene: la tinta la pone el lugar donde vive. */
-  color: inherit;
-
-  background: currentColor;
-  -webkit-mask-image: var(--textura-rodillo);
-  mask-image: var(--textura-rodillo);
-  -webkit-mask-size: 240px 10px;
-  mask-size: 240px 10px;
-
-  -webkit-mask-repeat: repeat-x;
-  mask-repeat: repeat-x;
-}
+   Acá vivía `.rodillo`, el separador de sección de las páginas largas: una banda de 10 px con
+   la veta de un rodillo entintado, de borde a borde. Era la misma banda que la costura del pie
+   de imprenta, y el usuario las sacó a las dos de todo el sitio el 2026-12-09 (*"no me gusta
+   esa banda en ningún lado del sitio"*). Una sección se separa de la otra con el aire de su
+   rótulo (`.lado`). La textura `--textura-rodillo` sigue: es el borde gastado de las máscaras. */
 
 /* ==========================================================================
    El pie de imprenta: cómo termina una hoja impresa (ciclo 13)
@@ -2157,30 +2139,16 @@ html.incrustado #plano .portal .bestiario-marco {
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  padding: calc(var(--espacio-4) + 10px) var(--espacio-2) var(--espacio-2);
-  /* La tinta de la costura, rebajada. A tinta plena, el rojo de Oktubre cruzando el pie de
-     cada pantalla le pelea el grito al acierto, y `D-33` dice que el acierto es el único
-     grito del sitio. Un rodillo que ya pasó deja menos tinta que uno recién cargado. */
+  padding: var(--espacio-4) var(--espacio-2) var(--espacio-2);
+  /* La tinta de la franja, rebajada. A tinta plena, el rojo de Oktubre al pie de cada
+     pantalla le pelea el grito al acierto, y `D-33` dice que el acierto es el único grito
+     del sitio. */
   color: color-mix(in srgb, var(--tinte) 62%, var(--fondo));
 }
 
-/* La costura: una pasada de rodillo, no una línea. Misma técnica que `.rodillo` —textura
-   enmascarando `currentColor`— a escala de página. Va en `::before` y encima de la foto:
-   un borde recto deja de leerse como un corte cuando algo lo cruza. */
-.pie-imprenta::before {
-  content: '';
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 10px;
-  z-index: 2;
-  background: currentColor;
-  -webkit-mask-image: var(--textura-rodillo);
-  mask-image: var(--textura-rodillo);
-  -webkit-mask-size: 240px 10px;
-  mask-size: 240px 10px;
-  -webkit-mask-repeat: repeat-x;
-  mask-repeat: repeat-x;
-}
+/* Acá arriba iba la costura: una banda de rodillo de borde a borde, en el canto de arriba de
+   la franja. El usuario la sacó de todo el sitio el 2026-12-09 (*"no me gusta esa banda en
+   ningún lado del sitio"*). No vuelve con otro nombre: la franja empieza sin raya. */
 
 /* La pasada: la segunda tinta de esa serigrafía, subiendo desde el pie.
 
