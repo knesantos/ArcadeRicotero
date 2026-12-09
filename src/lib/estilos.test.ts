@@ -1639,3 +1639,149 @@ test('ese control sabe encontrar: se prueba contra una letra de 11 px', () => {
   assert.deepEqual(letrasChicasDeEjes('.ejes-plano-nombre { font-size: 0.7rem; } .otra { font-size: 0.5rem; }'), ['.ejes-plano-nombre']);
   assert.deepEqual(letrasChicasDeEjes('.ejes-plano-polo, .x { font-size: 11px; }'), ['.ejes-plano-polo, .x']);
 });
+
+/* ------------------------------------------------------------------
+   La pantalla completa del último bondi (`D-94`, `T-541`)
+
+   El mismo camino que la de Skayboy, con su propio atributo: `ADR-10.6` deja `data-pantalla`
+   para `skayboy.css` y para nadie más.
+   ------------------------------------------------------------------ */
+
+const BONDI = leer('src/styles/bondi.css');
+const MODO_BONDI = "[data-bondi-pantalla='completa']";
+
+/** Lo que el modo del bondi le pide a su hoja, en castellano. Vacío es sano. */
+function problemasDelModoBondi(css: string): string[] {
+  const todas = reglas(css);
+  const problemas: string[] = [];
+  const contenedor = todas
+    .filter((r) => r.selector === `${MODO_BONDI} .juego-bondi .bondi-fichin`)
+    .map((r) => r.cuerpo)
+    .join(' ');
+  for (const [decl, porque] of [
+    [/position:\s*fixed/, 'position: fixed: el mueble no queda clavado a la ventana'],
+    [/inset:\s*0/, 'inset: 0: el mueble no ocupa la ventana entera'],
+    [/touch-action:\s*none/, 'touch-action: none: un gesto de juego desplaza o hace zoom'],
+    [/(?<!-)user-select:\s*none/, 'user-select: none: el dedo que se corre selecciona texto'],
+    [/-webkit-touch-callout:\s*none/, '-webkit-touch-callout: none: el toque largo abre la lupa de Safari'],
+  ] as const) {
+    if (!decl.test(contenedor)) problemas.push(`el contenedor del modo sin ${porque}`);
+  }
+  // Parado y de costado, las dos: cada vez que el modo reparte las filas, la del área baja a cero.
+  const filas = [...contenedor.matchAll(/grid-template-rows:([^;]*)/g)].map((m) => m[1]!);
+  if (filas.length === 0 || !filas.every((f) => /minmax\(\s*0\s*,/.test(f))) {
+    problemas.push('la fila del área sin minmax(0, ...): crece con el canvas y el área se mide a sí misma');
+  }
+  for (const [nombre, selector] of [
+    ['html', `html${MODO_BONDI}`],
+    ['body', `${MODO_BONDI} body`],
+  ] as const) {
+    const texto = todas
+      .filter((r) => r.selector.split(',').some((s) => s.trim() === selector))
+      .map((r) => r.cuerpo)
+      .join(' ');
+    if (!/overflow:\s*hidden/.test(texto)) problemas.push(`${nombre} sin overflow: hidden en el modo: la página se desplaza abajo del juego`);
+    if (!/overscroll-behavior:\s*none/.test(texto)) problemas.push(`${nombre} sin overscroll-behavior: none: tirar para abajo recarga en medio de la cuadra`);
+  }
+  // Los rellenos con alfa se leen solo adentro del modo: el mueble de afuera no es transparente.
+  for (const r of todas) {
+    if (/var\(--(?:mando|sello)-relleno\)/.test(r.cuerpo) && !r.selector.split(',').every((s) => s.includes(MODO_BONDI))) {
+      problemas.push(`«${r.selector}» usa un relleno transparente afuera del modo`);
+    }
+  }
+  return problemas;
+}
+
+test('T-541: en la pantalla completa del bondi la página no se mueve y ningún gesto es del navegador', () => {
+  assert.deepEqual(problemasDelModoBondi(BONDI), []);
+});
+
+for (const [caso, roto, espera] of [
+  ['🔴 sin clavar el mueble', BONDI.replace(/(\.bondi-fichin \{[^}]*?)position: fixed;/, '$1'), 'position: fixed'],
+  ['🔴 con gestos del navegador', BONDI.replace(/(\.bondi-fichin \{[^}]*?)touch-action: none;/, '$1'), 'touch-action'],
+  ['🔴 con la página que rebota', BONDI.replace(/overflow: hidden;\n  overscroll-behavior: none;/, 'overflow: hidden;'), 'overscroll-behavior'],
+  ['🔴 con la fila del área en 1fr a secas', BONDI.replace('grid-template-rows: auto minmax(0, 1fr) auto auto;', 'grid-template-rows: auto 1fr auto auto;'), 'minmax'],
+  ['🔴 con una tecla transparente en el mueble', BONDI + '\n.juego-bondi .bondi-tecla { background: var(--mando-relleno); }', 'afuera del modo'],
+] as const) {
+  test(`ese control sabe encontrar (bondi): ${caso}`, () => {
+    assert.notEqual(roto, BONDI, 'el caso no rompió nada: el reemplazo no encontró lo que buscaba');
+    const problemas = problemasDelModoBondi(roto);
+    assert.ok(problemas.some((p) => p.includes(espera)), `tenía que caer por «${espera}» y dijo:\n${problemas.join('\n') || '(nada)'}`);
+  });
+}
+
+/** Las tintas del área del bondi (`--bn-*`), resueltas: sobre cualquiera de ellas puede caer una tecla. */
+function tintasDelBondi(tokens: string): Map<string, string> {
+  const { valores } = leerDeclaraciones(tokens);
+  const tintas = new Map<string, string>();
+  for (const nombre of valores.keys()) {
+    if (!nombre.startsWith('--bn-')) continue;
+    const r = resolverToken(valores, nombre);
+    if (!('error' in r)) tintas.set(nombre, r.hex);
+  }
+  return tintas;
+}
+
+/** El peor contraste de `--papel` sobre un relleno del bondi, y sobre qué tinta del área. */
+function peorLecturaDelBondi(css: string, relleno: string): { razon: number; sobre: string } | string {
+  const alfa = alfaDelRelleno(css, relleno);
+  if (alfa === undefined) return 'el relleno no es color-mix(in srgb, var(--fondo) N%, transparent): tinta plana con alfa, y nada más';
+  const { valores } = leerDeclaraciones(TOKENS);
+  const fondo = resolverToken(valores, '--fondo');
+  const papel = resolverToken(valores, '--papel');
+  if ('error' in fondo || 'error' in papel) return 'no se resuelven --fondo y --papel en tokens.css';
+  const tintas = tintasDelBondi(TOKENS);
+  if (tintas.size < 40) return `solo se encontraron ${tintas.size} tintas --bn-*: la paleta del área no se leyó entera`;
+  let peor = { razon: Infinity, sobre: '' };
+  for (const [nombre, hex] of tintas) {
+    const f = rgbDeHex(fondo.hex);
+    const debajo = rgbDeHex(hex);
+    const mezcla = hexDeRgb(...([0, 1, 2].map((i) => Math.round(alfa * f[i]! + (1 - alfa) * debajo[i]!)) as [number, number, number]));
+    const razon = contraste(papel.hex, mezcla);
+    if (razon < peor.razon) peor = { razon, sobre: nombre };
+  }
+  return peor;
+}
+
+/** La palabra pide 4,5 y la figura 3 (WCAG 1.4.11), como en Skayboy. */
+const RELLENOS_BONDI = [
+  ['--sello-relleno', 'lo escrito en los sellos, el marcador y la cinemática', 4.5],
+  ['--mando-relleno', 'la figura de las teclas', 3],
+] as const;
+
+test('T-541: lo medio transparente del bondi se lee sobre la tinta más clara de su área', () => {
+  for (const [relleno, que, pide] of RELLENOS_BONDI) {
+    const peor = peorLecturaDelBondi(BONDI, relleno);
+    assert.ok(typeof peor !== 'string', `${relleno}: ${peor as string}`);
+    assert.ok(peor.razon >= pide, `${que} sobre ${peor.sobre} da ${peor.razon.toFixed(2)}:1, y pide ${pide}`);
+  }
+});
+
+test('T-541: en las teclas del bondi el borde y la figura no llevan alfa', () => {
+  const tecla = reglas(BONDI).find((r) => r.selector === `${MODO_BONDI} .juego-bondi .bondi-tecla` && r.cuerpo.includes('--mando-relleno'));
+  assert.ok(tecla, 'no hay regla del modo que le ponga el relleno a las teclas');
+  assert.match(tecla.cuerpo, /border:\s*var\(--anillo\) solid var\(--papel\)/, 'el anillo de afuera no es --papel opaco');
+  assert.match(tecla.cuerpo, /box-shadow:\s*inset 0 0 0 var\(--anillo\) var\(--fondo\)/, 'el anillo de adentro no es --fondo opaco y sin difuminar');
+  assert.match(tecla.cuerpo, /(?<![\w-])color:\s*var\(--papel\)/, 'la figura no es --papel');
+  // Y lo escrito encima del relleno de los sellos va en --papel, que es el par que se mide.
+  for (const pieza of ['.bondi-sello', '.bondi-cine-texto', '.bondi-marcador .bondi-valor']) {
+    const regla = reglas(BONDI).find((r) => r.selector.split(',').some((s) => s.trim() === `${MODO_BONDI} .juego-bondi ${pieza}`) && /(?<![\w-])color:/.test(r.cuerpo));
+    assert.match(regla?.cuerpo ?? '', /(?<![\w-])color:\s*var\(--papel\)/, `${pieza}: lo escrito sobre el relleno no es --papel`);
+  }
+});
+
+for (const [caso, css, relleno, pide] of [
+  ['🔴 con las teclas casi transparentes', BONDI.replace(/(--mando-relleno: color-mix\(in srgb, var\(--fondo\) )[\d.]+%/, '$130%'), '--mando-relleno', 3],
+  ['🔴 con los sellos tan transparentes como las teclas', BONDI.replace(/(--sello-relleno: color-mix\(in srgb, var\(--fondo\) )[\d.]+%/, '$156%'), '--sello-relleno', 4.5],
+] as const) {
+  test(`ese control sabe encontrar (bondi): ${caso}`, () => {
+    assert.notEqual(css, BONDI, 'el caso no rompió nada');
+    const peor = peorLecturaDelBondi(css, relleno);
+    assert.ok(typeof peor !== 'string' && peor.razon < pide, `tenía que dar menos de ${pide}:1 y dio ${typeof peor === 'string' ? peor : peor.razon.toFixed(2)}`);
+  });
+}
+
+test('T-541: el modo del bondi lo lee solo bondi.css', () => {
+  const otras = HOJAS.filter((h) => h !== 'src/styles/bondi.css' && leer(h).includes('data-bondi-pantalla'));
+  assert.deepEqual(otras, []);
+});

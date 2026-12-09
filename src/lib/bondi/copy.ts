@@ -74,6 +74,24 @@ export const SELLOS = {
   enPausa: 'En pausa.',
 } as const;
 
+/**
+ * Los dos sellos de la pantalla completa (`T-541`). Dicen lo que hace el toque, y cada estampa
+ * está contenida en su `aria-label`, que trae el verbo entero. El que achica no dice "Salí":
+ * al lado de "Pará" se leería como irse del juego.
+ *
+ * El que agranda tiene dos estampas. Afuera del modo dice `Pantalla completa`, que es como se
+ * la busca. Adentro —en un teléfono se entra con "Jugá", y ahí el sello pide la del sistema—
+ * dice `Agrandá`: va encima del área, al lado de `Achicá`, y la estampa larga tapaba la tarjeta.
+ */
+export const PANTALLA_COMPLETA = {
+  ventana: 'Pantalla completa',
+  entrar: 'Entrá a pantalla completa',
+  masGrande: 'Agrandá',
+  agrandar: 'Agrandá a pantalla completa',
+  completa: 'Achicá',
+  salir: 'Achicá la pantalla',
+} as const;
+
 /** Lo que el juego avisa mientras se juega: una línea, y se va sola. */
 export const AVISOS = {
   full: 'Full. Una vida más.',
