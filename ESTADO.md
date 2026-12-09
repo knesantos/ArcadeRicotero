@@ -5,7 +5,36 @@
 >
 > Regla: un estado **nunca baja por inferencia**. Solo el usuario degrada un estado.
 
-**Última actualización:** 2026-11-30
+**Última actualización:** 2026-12-09
+
+> ## 🚌 ÚLTIMO BONDI A FINISTERRE, EL PLATAFORMAS (2026-12-09) — `D-94`, `T-539`, `T-540`
+>
+> **Guardado en la rama, sin subir y sin integrar**, en el worktree `.claude/worktrees/ultimo-bondi` (rama `worktree-ultimo-bondi`,
+> sobre `main` en `7f9dc01`). Pedido del usuario: un plataformas sobre la letra de «Gualicho», en una vereda argentina, con
+> puntos y vidas; criterio de fin: *"que el juego se pueda jugar entero y se vea lindo"*.
+>
+> - **Qué hay:** `/juegos/ultimo-bondi/`, casete quinto del portal. Tres cuadras (`BON-01` noche, `BON-02` chaparrón, `BON-03`
+>   tormenta) que terminan colgándose del bondi; tres vidas, naipes que arman un full, birra, faso, gualicho, linyeras con
+>   fueguito como punto de vuelta. Código en `src/lib/bondi/` (mundo puro, niveles, piloto, figuras, pintor, sonido, textos),
+>   la isla `src/scripts/partida-bondi.ts`, la hoja `src/styles/bondi.css`, los niveles en `src/data/bondi.json` y 85 tintas
+>   `--bn-*` en `tokens.css`.
+> - **Verificado:** el piloto pasa las tres cuadras y alcanza los quince naipes (`src/lib/bondi/mundo.test.ts`); jugado de punta
+>   a punta por el piloto en el navegador a 375 × 812, y mirado a 1280 × 800. `npm test` (2752), `check` y `build` en verde.
+> - **Falta:** jugarlo con el dedo en un teléfono y escucharlo (nadie lo hizo); calibrar la dificultad con gente; pasar las
+>   tintas por el lienzo; el visto de `contenido` a los textos y el de `producto` a `IDEA-04`
+>   (`Docs/SUGERENCIAS/ultimo-bondi-para-producto.md`). Y subirlo, armar el PR y quitar el worktree.
+> - **Para mirarlo sin jugar:** en `npm run dev`, `window.bondi.pilotar(4)` en la consola juega la cuadra sola.
+> - **Extendido el mismo día (`T-540`, enmienda de `D-94`)**, pedido: *"extendelo y armale unas cinematicas con el tema que
+>   expliqeun el juego y la historia. Que tenga un final con su nuevo amor pero no pudiendo olvidar"*. Ahora son **cinco
+>   cuadras** (`BON-04` madrugada, `BON-05` amanecer) y **seis cinemáticas de catorce planos** (`src/lib/bondi/cine.ts`): la
+>   entrada que explica la historia y el juego, una antes de cada cuadra y el final en Finisterre, con la nueva al lado y el
+>   corazón viejo sentado en el murallón. Suenan los dos pedazos de «Gualicho» que el sitio ya servía (el riff de "Adiviná el
+>   tema" y el verso del bestiario); no hay audio nuevo. Una línea por plano, "Seguí" y "Pasá de largo"; la entrada sale
+>   sola la primera vez y después queda "Mirá la historia". `npm test` (2762), `check` y `build` en verde; los catorce
+>   planos mirados a 375 × 812 y el recorrido real probado. **Falta:** escucharlo (nadie oyó cómo entra el tema), verlo
+>   corrido en un teléfono, y el visto de `contenido` a los textos
+>   (`Docs/SUGERENCIAS/ultimo-bondi-cinematicas-para-contenido.md`). En desarrollo, `window.bondi.cine('final')` abre una
+>   cinemática suelta y `window.bondi.plano(n, cuadro)` la deja en un plano.
 
 > ## 🎯 LA PULIDA DE JUGABILIDAD, RONDAS 0 A 4 (2026-11-19/21) — `REV-24`, `T-531`..`T-535`
 >

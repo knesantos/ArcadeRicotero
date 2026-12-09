@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ricotaarcade.local/schema/bondi/1",
+  "title": "D-94 — Los niveles de Último bondi a Finisterre",
+  "comment": "Lo que este schema NO hace: no sabe si un caracter del mapa está en la leyenda, ni cuenta el arranque, la parada y los cinco naipes de cada nivel, ni mide la pista que le queda al bondi. Eso vive en `src/lib/bondi/niveles.ts` (`problemasDelBanco`). Y si el nivel se puede pasar lo contesta el piloto (`src/lib/bondi/piloto.ts`), jugándolo.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["juego", "version", "tema", "leyenda", "niveles"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "juego": { "const": "bondi" },
+    "version": { "const": 1 },
+    "tema": {
+      "comment": "El slug del tema del cancionero del que sale el juego.",
+      "const": "gualicho"
+    },
+    "leyenda": {
+      "comment": "Un caracter, una explicación. Es para el que lee el mapa: el código tiene su propia tabla y `problemasDelBanco` comprueba que las dos digan lo mismo.",
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": { "minLength": 1, "maxLength": 1 },
+      "additionalProperties": { "type": "string", "minLength": 3 }
+    },
+    "niveles": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/nivel" }
+    }
+  },
+  "$defs": {
+    "nivel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "clima", "segundos", "aviso", "empuje", "fachadas", "tramos"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^BON-\\d{2}$" },
+        "clima": { "enum": ["noche", "chaparron", "tormenta", "madrugada", "amanecer"] },
+        "segundos": {
+          "comment": "Lo que dura la huida antes de que el amor lo alcance.",
+          "type": "integer",
+          "minimum": 45,
+          "maximum": 300
+        },
+        "aviso": {
+          "comment": "A cuántas baldosas de la parada el chofer lo ve y arranca.",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20
+        },
+        "empuje": {
+          "comment": "La aceleración del bondi, en px nativos por segundo al cuadrado.",
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 60
+        },
+        "fachadas": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "enum": ["casa", "kiosco", "persiana", "edificio", "bar", "baldio", "verduleria", "obra"] }
+        },
+        "tramos": {
+          "comment": "Cada tramo son once renglones de texto, un caracter por baldosa. Los tramos se pegan uno al lado del otro.",
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "array",
+            "minItems": 11,
+            "maxItems": 11,
+            "items": { "type": "string", "minLength": 1, "maxLength": 80 }
+          }
+        }
+      }
+    }
+  }
+}

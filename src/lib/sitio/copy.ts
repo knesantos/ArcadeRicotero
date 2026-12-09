@@ -12,6 +12,7 @@
 
 import type { Disco } from '../letra/discos.ts';
 import type { Mes, RotuloDeTaco } from './almanaque.ts';
+import { CASETE as CASETE_BONDI } from '../bondi/copy.ts';
 import { CASETE as CASETE_SKAYBOY } from '../skayboy/copy.ts';
 import { ENTRADA as ENTRADA_BESTIARIO } from '../bestiario/camino.ts';
 
@@ -248,6 +249,20 @@ export const JUEGOS: readonly Casete[] = [
     // verde de la Redondopedia, y `D-49` no deja repetir.
     arte: '/tapas/detalle/gulp-logo.jpg',
     href: '/juegos/skayboy-y-poligirl/',
+    accion: 'JUGÁ',
+  },
+  {
+    // `IDEA-04`, `D-94`: el plataformas de vereda sobre la letra de «Gualicho». La copia vive
+    // en `bondi/copy.ts`, como la de Skayboy: acá se reusa. Va pegado al otro juego de saltar.
+    titulo: CASETE_BONDI.titulo,
+    baja: CASETE_BONDI.baja,
+    // Viste *Último bondi a Finisterre*, que es de donde sale el tema y hasta el nombre: la
+    // variante `discos` es esa tinta (`--cat-discos`).
+    variante: 'discos',
+    // El detalle ampliado de la tapa. El bondi interplanetario ya es de "Adiviná la tapa" y
+    // `D-49` no deja repetir una pieza en el portal.
+    arte: '/tapas/detalle/ultimo-bondi-a-finisterre-zoom.jpg',
+    href: '/juegos/ultimo-bondi/',
     accion: 'JUGÁ',
   },
   {
