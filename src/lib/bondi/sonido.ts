@@ -5,12 +5,18 @@
  * `skayboy/sonido.ts` (`CTR-17`): un efecto son dos o tres osciladores que duran un cuarto de
  * segundo, y no hay nada que bajar ni que decodificar.
  *
- * **Las cinemáticas sí traen el tema** (`T-540`, pedido del usuario: *"cinemáticas con el
- * tema"*). Son los dos pedazos de «Gualicho» que el sitio ya servía para otros juegos —el riff
- * de entrada de "Adiviná el tema" y el verso del Zumba del bestiario, diez segundos cada uno—:
- * acá no se sube ni un byte de audio nuevo. Se piden recién adentro del toque de "Jugá", se
- * decodifican una vez y salen por el mismo volumen maestro, así que el sello de sonido los
- * calla igual que a todo lo demás. Si no llegan, la cinemática se ve con la música de siempre.
+ * **El menú y las cinemáticas sí traen el tema** (`T-540`, pedido del usuario: *"cinemáticas con
+ * el tema"* y *"usemos varias partes del tema en diferentes partes, que el menú tenga solo el
+ * inicio"*). Hay dos caminos, y la isla elige según lo que el sitio tenga:
+ *
+ * - **El tema entero, por tramos** (`prepararEntero`, `tocarParte`). Es un `<audio>` que va
+ *   bajando lo que suena —nunca los 11 MB de una— enchufado al mismo volumen maestro, así que
+ *   el sello de sonido lo calla igual que a todo lo demás. Qué tramo va en qué momento está en
+ *   `bondi.json`, en segundos, para poder correrlo sin tocar código.
+ * - **Los dos pedazos de diez segundos** que el sitio ya servía para otros juegos (`cargarTema`,
+ *   `tocarTema`): el repuesto para cuando el tema entero no está.
+ *
+ * Nada de esto se pide antes del primer toque. Si no llega, se ve todo con la música de siempre.
  *
  * **El contexto de audio no se construye acá.** Es el del sitio (`audio/contexto.ts`), se pide
  * prestado con `contextoVivo()`, y lo despierta la isla adentro del toque de "Jugá". Sin
@@ -150,6 +156,8 @@ export function callar(si: boolean): void {
   callado = si;
   const ctx = contextoVivo();
   if (maestro && ctx) maestro.gain.setTargetAtTime(si ? 0 : GANANCIA, ctx.currentTime, 0.02);
+  // El tema entero, si no se lo pudo enchufar al maestro, se calla por su cuenta.
+  if (disco && !volumenDisco) disco.muted = si;
 }
 
 export function estaCallado(): boolean {
@@ -301,6 +309,7 @@ export function cargarTema(url: string): Promise<boolean> {
 
 /** Corta lo que esté sonando del tema, bajando el volumen en `seg` para que no haga clic. */
 export function cortarTema(seg = 0.3): void {
+  cortarParte(seg);
   const ctx = contextoVivo();
   const vieja = fuente;
   const volumen = volumenTema;
@@ -347,16 +356,200 @@ export function tocarTema(url: string): boolean {
   }
 }
 
-/** Si en este momento suena un pedazo del tema. Mientras suena, la música de fondo espera. */
+/** Si en este momento suena algo del tema. Mientras suena, la música de fondo espera. */
 export function suenaElTema(): boolean {
+  if (disco && parte && !disco.paused) return true;
   const ctx = contextoVivo();
   return !!ctx && !!fuente && ctx.currentTime < finDelTema - 0.2;
+}
+
+// ---- El tema entero, por tramos --------------------------------------------------------
+
+/** Un tramo del tema, en segundos del archivo. Es la forma de `ParteDelTema` de `niveles.ts`. */
+export interface Tramo {
+  readonly desdeSeg: number;
+  readonly hastaSeg: number;
+  readonly entraSeg?: number;
+  readonly nivel?: number;
+  readonly vuelve?: boolean;
+}
+
+/**
+ * Cuánto más fuerte que un oscilador va el tema entero. Menos que los pedazos: el archivo es el
+ * máster tal cual, sin emparejar, y viene más alto que un recorte normalizado.
+ */
+export const NIVEL_ENTERO = 2.6;
+/** Lo que tarda en irse un tramo que se corta antes de que termine el tema. */
+export const SALE_SEG = 0.7;
+/** Un tramo que no pide otra cosa entra casi de golpe: el corte cae en el primer tiempo. */
+const ENTRA_SEG = 0.04;
+
+let disco: HTMLAudioElement | null = null;
+let volumenDisco: GainNode | null = null;
+let enchufado = false;
+let parte: Tramo | null = null;
+let saliendo = false;
+let apagar: ReturnType<typeof setTimeout> | null = null;
+
+/**
+ * Deja listo el tema entero. **Desde adentro de un toque, y antes de cualquier espera**: en un
+ * iPhone un `<audio>` solo queda habilitado si su primer `play()` sale de un gesto, y eso no
+ * sobrevive a una promesa. Por eso acá se lo hace sonar mudo un instante.
+ *
+ * No baja el tema: pide la cabecera y nada más (`preload = 'metadata'`).
+ */
+export function prepararEntero(url: string): boolean {
+  if (disco) return true;
+  if (typeof Audio === 'undefined') return false;
+  try {
+    const nuevo = new Audio();
+    nuevo.preload = 'metadata';
+    nuevo.src = url;
+    nuevo.muted = true;
+    nuevo.addEventListener('timeupdate', latirTema);
+    nuevo.addEventListener('ended', () => {
+      parte = null;
+    });
+    disco = nuevo;
+    void nuevo
+      .play()
+      .then(() => {
+        // Si en el medio ya le pidieron un tramo, ese tramo manda y esto no toca nada.
+        if (!parte) nuevo.pause();
+      })
+      .catch(() => {
+        /* sin gesto no suena: se vuelve a probar con el próximo tramo */
+      });
+    return true;
+  } catch {
+    disco = null;
+    return false;
+  }
+}
+
+/** Enchufa el `<audio>` al volumen maestro. Una sola vez: un elemento admite un solo nodo. */
+function enchufar(ctx: AudioContext): void {
+  if (enchufado || !disco || !maestro) return;
+  enchufado = true;
+  try {
+    const nodo = ctx.createMediaElementSource(disco);
+    const volumen = ctx.createGain();
+    volumen.gain.value = SILENCIO;
+    nodo.connect(volumen);
+    volumen.connect(maestro);
+    volumenDisco = volumen;
+  } catch {
+    // Sin nodo, el elemento suena por su cuenta: sin rampas, y callado a mano.
+    volumenDisco = null;
+  }
+}
+
+/**
+ * Toca un tramo del tema entero. Devuelve `false` si todavía no hay con qué (la isla vuelve a
+ * probar en el cuadro que sigue). Pedir el tramo que ya está sonando no lo vuelve a arrancar.
+ */
+export function tocarParte(tramo: Tramo): boolean {
+  const ctx = contextoVivo();
+  const el = disco;
+  if (!el || !ctx || !maestro) return false;
+  if (parte === tramo && !el.paused && !saliendo) return true;
+  enchufar(ctx);
+  if (apagar) clearTimeout(apagar);
+  apagar = null;
+  parte = tramo;
+  saliendo = false;
+  const nivel = NIVEL_ENTERO * (tramo.nivel ?? 1);
+  try {
+    volumenDisco?.gain.cancelScheduledValues(ctx.currentTime);
+    volumenDisco?.gain.setValueAtTime(SILENCIO, ctx.currentTime);
+    el.muted = volumenDisco ? false : callado;
+    if (!volumenDisco) el.volume = Math.min(1, nivel * GANANCIA);
+    el.currentTime = tramo.desdeSeg;
+    void el
+      .play()
+      .then(() => {
+        // La rampa arranca cuando de verdad empezó a sonar, no cuando se lo pidió.
+        if (parte !== tramo || !volumenDisco) return;
+        const ahora = ctx.currentTime;
+        volumenDisco.gain.cancelScheduledValues(ahora);
+        volumenDisco.gain.setValueAtTime(SILENCIO, ahora);
+        volumenDisco.gain.exponentialRampToValueAtTime(nivel, ahora + Math.max(ENTRA_SEG, tramo.entraSeg ?? 0));
+      })
+      .catch(() => {
+        if (parte === tramo) parte = null;
+      });
+    return true;
+  } catch {
+    parte = null;
+    return false;
+  }
+}
+
+/**
+ * Mira por dónde va el tramo: lo baja cuando está por terminar y lo para (o lo vuelve a empezar)
+ * cuando termina. Lo llama el propio `<audio>` unas cuatro veces por segundo, y la isla en cada
+ * cuadro, para que el corte caiga donde tiene que caer.
+ */
+export function latirTema(): void {
+  const el = disco;
+  const tramo = parte;
+  const ctx = contextoVivo();
+  if (!el || !tramo || !ctx || el.paused) return;
+  // Si el tramo llega hasta el final del tema, se deja terminar solo.
+  const hastaElFinal = Number.isFinite(el.duration) && tramo.hastaSeg >= el.duration - 0.5;
+  if (hastaElFinal) return;
+  const falta = tramo.hastaSeg - el.currentTime;
+  if (falta <= SALE_SEG && !saliendo) {
+    saliendo = true;
+    volumenDisco?.gain.setTargetAtTime(SILENCIO, ctx.currentTime, Math.max(0.02, falta) / 4);
+  }
+  if (falta > 0) return;
+  if (tramo.vuelve) {
+    saliendo = false;
+    parte = null;
+    tocarParte(tramo);
+  } else {
+    el.pause();
+    parte = null;
+  }
+}
+
+/** Corta el tramo que suena, bajándolo en `seg`. */
+function cortarParte(seg: number): void {
+  const el = disco;
+  if (!el || !parte) return;
+  parte = null;
+  saliendo = false;
+  const ctx = contextoVivo();
+  if (ctx && volumenDisco) {
+    volumenDisco.gain.cancelScheduledValues(ctx.currentTime);
+    volumenDisco.gain.setTargetAtTime(SILENCIO, ctx.currentTime, seg / 4);
+  }
+  if (apagar) clearTimeout(apagar);
+  // Se lo para recién cuando ya no se oye; si en el medio entró otro tramo, no se toca.
+  apagar = setTimeout(() => {
+    apagar = null;
+    if (!parte) el.pause();
+  }, volumenDisco ? seg * 1000 + 60 : 0);
+}
+
+/** El tramo que está sonando y por qué segundo del tema va, o `null`. Para mirarlo en desarrollo. */
+export function parteQueSuena(): { tramo: Tramo; vaPor: number; enchufado: boolean } | null {
+  return disco && parte && !disco.paused ? { tramo: parte, vaPor: disco.currentTime, enchufado: !!volumenDisco } : null;
 }
 
 /** Deja el módulo como recién cargado. **Solo para las pruebas.** */
 export function reiniciarSonidoParaPruebas(): void {
   pedazos.clear();
   pedidos.clear();
+  if (apagar) clearTimeout(apagar);
+  apagar = null;
+  disco?.pause();
+  disco = null;
+  volumenDisco = null;
+  enchufado = false;
+  parte = null;
+  saliendo = false;
   fuente = null;
   volumenTema = null;
   finDelTema = 0;

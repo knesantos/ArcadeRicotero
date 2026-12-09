@@ -28,14 +28,30 @@ import { caratulaDe, tapasConCaratula } from '../../lib/sitio/caratula.ts';
 import { PORTAL } from '../../lib/sitio/copy.ts';
 import { AREA, CASETE, CINE, MARCADOR, PIE, PORTADA, SELLOS, TECLAS } from '../../lib/bondi/copy.ts';
 import { problemasDelBanco, type Banco } from '../../lib/bondi/niveles.ts';
+import { urlDeTema } from '../../lib/audio/rutas-de-audio.ts';
 import datos from '../../data/bondi.json';
+import manifiesto from '../../data/adivinar-tema.json';
 
 const BANCO = datos as unknown as Banco;
 const problemas = problemasDelBanco(BANCO);
 if (problemas.length > 0) throw new Error(`bondi.json está mal escrito: ${problemas.join(' · ')}`);
 
-/** A la isla le llegan los niveles y nada más: la leyenda es para el que lee el mapa. */
-const SEMBRADO = { juego: BANCO.juego, version: BANCO.version, tema: BANCO.tema, leyenda: {}, niveles: BANCO.niveles };
+/**
+ * Si el sitio tiene el tema entero (lo dice el manifiesto del audio, `D-22`), el menú y las
+ * cinemáticas lo tocan por tramos. Si no, suenan los dos pedazos de diez segundos de siempre.
+ */
+const tieneEntero = manifiesto.fragmentos.some((f) => f.slug === BANCO.tema && f.entero);
+
+/** A la isla le llegan los niveles y los tramos del tema: la leyenda es para el que lee el mapa. */
+const SEMBRADO = {
+  juego: BANCO.juego,
+  version: BANCO.version,
+  tema: BANCO.tema,
+  partes: BANCO.partes,
+  entero: tieneEntero ? urlDeTema(BANCO.tema) : null,
+  leyenda: {},
+  niveles: BANCO.niveles,
+};
 
 // El casete del portal, en la mano (`D-54`): la carátula y la tinta de la página.
 const caratula = caratulaDe('/juegos/ultimo-bondi/');

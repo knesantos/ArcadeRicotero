@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 
 import { CINES, POSE, abrirFuncion, cineAntesDe, pasarCuadro, pasarPlano, planoDe, type CualCine, type IdPlano } from './cine.ts';
 import { CINE, CUADRAS } from './copy.ts';
+import { MOMENTOS, problemasDelBanco, type Banco } from './niveles.ts';
 
 /**
  * Las cinemáticas de "Último bondi a Finisterre" (`T-540`), sin navegador.
@@ -14,7 +15,7 @@ import { CINE, CUADRAS } from './copy.ts';
  */
 
 const TODAS = Object.keys(CINES) as CualCine[];
-const banco = JSON.parse(readFileSync('src/data/bondi.json', 'utf-8')) as { niveles: unknown[] };
+const banco = JSON.parse(readFileSync('src/data/bondi.json', 'utf-8')) as Banco;
 
 test('hay una cinemática antes de cada cuadra, y una más para el final', () => {
   assert.equal(cineAntesDe(0), 'intro', 'la primera cuadra la abre la historia');
@@ -68,6 +69,63 @@ test('el tema suena en la entrada y en el final, y nunca en dos planos seguidos'
       assert.equal(!!suenan[i] && !!suenan[i - 1], false, `${cual}: dos pedazos pegados se pisan`);
     }
   }
+});
+
+// ---- El tema entero, por tramos --------------------------------------------------------
+
+/** Lo que el repo ya sabe del máster de «Gualicho»: cuánto dura y dónde entra el verso del Zumba. */
+const sincro = JSON.parse(readFileSync('src/data/bestiario-sincro.json', 'utf-8')) as {
+  recortes: { id: string; desdeSeg: number; duracionMasterSeg: number }[];
+};
+const zumba = sincro.recortes.find((b) => b.id === 'el-zumba')!;
+const duraCine = (cual: CualCine): number => CINES[cual].reduce((n, p) => n + p.cuadros, 0) / 60;
+
+test('cada momento tiene su tramo del tema, y cae adentro del tema', () => {
+  assert.deepEqual(problemasDelBanco(banco), []);
+  assert.deepEqual(Object.keys(banco.partes).sort(), [...MOMENTOS].sort(), 'un tramo de más o de menos');
+  for (const cual of TODAS) assert.ok((MOMENTOS as readonly string[]).includes(cual), `${cual} no es un momento del tema`);
+  for (const momento of MOMENTOS) {
+    const parte = banco.partes[momento];
+    assert.ok(parte.hastaSeg <= zumba.duracionMasterSeg + 0.3, `${momento} se pasa del final del tema`);
+  }
+});
+
+test('ningún tramo se termina antes que su cinemática', () => {
+  for (const cual of TODAS) {
+    const parte = banco.partes[cual];
+    const dura = parte.hastaSeg - parte.desdeSeg;
+    assert.ok(dura >= duraCine(cual), `${cual}: la cinemática dura ${duraCine(cual).toFixed(1)} s y su tramo ${dura.toFixed(1)}`);
+  }
+});
+
+test('ningún tramo de cinemática repite música de otro', () => {
+  const tramos = TODAS.map((cual) => ({ cual, ...banco.partes[cual] })).sort((a, b) => a.desdeSeg - b.desdeSeg);
+  for (let i = 1; i < tramos.length; i++) {
+    assert.ok(tramos[i]!.desdeSeg >= tramos[i - 1]!.hastaSeg, `${tramos[i - 1]!.cual} y ${tramos[i]!.cual} se pisan`);
+  }
+});
+
+test('el menú es el arranque del tema, vuelve a empezar y no llega a donde entra la banda', () => {
+  const { menu, intro } = banco.partes;
+  assert.equal(menu.vuelve, true);
+  assert.ok(menu.desdeSeg < 5, 'el menú es el inicio');
+  assert.ok(menu.hastaSeg < intro.desdeSeg, 'el menú se corta antes del tramo de la entrada');
+  assert.ok((menu.nivel ?? 1) > 1, 'el arranque del tema es ambiente y casi no se oye: va levantado');
+  assert.ok((menu.entraSeg ?? 0) >= 1, 'y entra de a poco');
+});
+
+test('en la entrada, la voz llega con el último plano: el del bondi', () => {
+  const planos = CINES.intro;
+  const antes = planos.slice(0, -1).reduce((n, p) => n + p.cuadros, 0) / 60;
+  const entraLaVoz = zumba.desdeSeg - banco.partes.intro.desdeSeg;
+  assert.equal(planos[planos.length - 1]!.id, 'ultimo');
+  assert.ok(entraLaVoz >= antes, `la voz entra a los ${entraLaVoz.toFixed(1)} s y el plano recién a los ${antes.toFixed(1)}`);
+  assert.ok(entraLaVoz <= antes + 3, 'y no lo hace esperar');
+});
+
+test('el tramo del final llega hasta donde termina el tema', () => {
+  assert.ok(banco.partes.final.hastaSeg >= zumba.duracionMasterSeg - 0.5);
+  assert.equal(banco.partes.final.vuelve ?? false, false, 'el final no vuelve a empezar: termina');
 });
 
 test('una función se juega sola hasta el final, plano por plano', () => {

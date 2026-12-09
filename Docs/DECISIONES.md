@@ -8330,13 +8330,34 @@ las ramas remotas (`main` sigue en `7f9dc01`; `worktree-poda-textos` llega hasta
    dos climas nuevos solo cambian el dibujo: ni charcos ni rayos.
 2. **El punto 5 pasa a 95 tintas**: diez `--bn-*` nuevas para el alba y el mar.
 3. **El punto 7 deja de ser cierto entero.** Los efectos y la música de la partida siguen
-   sintetizados. Las cinemáticas, en cambio, hacen sonar los dos pedazos de «Gualicho» que el sitio
-   ya servía para otros juegos, de diez segundos cada uno: el riff de entrada
-   (`/audio/fragmentos/gualicho.mp3`) y el verso del Zumba (`/audio/bestiario/el-zumba.mp3`). No se
-   sube audio nuevo. Se piden recién adentro del toque de "Jugá", salen por el volumen maestro del
-   juego (el sello de sonido los calla) y no abren sesión de reproducción. Si no llegan, la cinemática
-   se ve con la música de siempre. El tema entero no está en el repo (`entero: false` en
-   `adivinar-tema.json`): si algún día está, el final lo puede tocar completo.
+   sintetizados. El menú y las cinemáticas, en cambio, tocan **el tema entero, por tramos**. El
+   usuario lo trajo el mismo día (*"estoy descargando el tema entero"*) y pidió: *"usemos varias
+   partes del tema en diferentes partes, que el menú tenga solo el inicio por ejemplo"*.
+   - **El archivo** es `public/audio/temas/gualicho.mp3` (`D-22`), y el manifiesto lo marca
+     (`entero: true` en `adivinar-tema.json`). Es el mp3 del usuario **tal cual**: 320 kbps, 11 MB,
+     4:48. No pasó por `generar-fragmentos` porque en esta PC no hay `ffmpeg`; la carpeta pide
+     128 kbps y volumen emparejado, y eso queda como deuda.
+   - **Los tramos** están en `bondi.json` (`partes`), en segundos, para poder correrlos sin tocar
+     código. Cada uno arranca en el primer tiempo de un compás, medido sobre el audio (un compás
+     son 2,46 s) y cruzado con los tiempos de los versos de LRCLIB (la ficha `20878050`, la misma
+     de `bestiario-sincro.json`; se usaron los tiempos, no la letra).
+     | Momento | Tramo | Qué es |
+     |---|---|---|
+     | menú | 0:02 → 0:29, en bucle | el arranque: ambiente, casi sin volumen, por eso va levantado 3,5 veces |
+     | entrada | 0:32,6 → 1:03 | el riff; la banda entra justo con el plano del bondi y la voz un segundo después |
+     | antes de la 2.ª | 2:11,5 → 2:16,5 | el arranque del solo |
+     | antes de la 3.ª | 2:21,5 → 2:27 | el solo |
+     | antes de la 4.ª | 2:46 → 2:56 | el puente bajo para el beso, y la banda vuelve cuando ella se va |
+     | antes de la 5.ª | 2:31,4 → 2:37 | el solo |
+     | final | 3:53 → el fin | el último verso; el cierre entra con el último plano y el tema termina atrás de la tarjeta |
+   - **El menú** es la portada (desde el primer toque adentro del juego: antes ningún navegador
+     deja sonar) y las tarjetas de cuadra pasada y de vereda.
+   - **Cómo suena:** un `<audio>` que baja lo que toca y nada más (pide por rangos; no se precarga),
+     enchufado al volumen maestro del juego, así que el sello de sonido lo calla y no abre otra
+     sesión. Con la pestaña escondida se corta.
+   - **El repuesto:** si el tema entero no está, suenan los dos pedazos de diez segundos que el
+     sitio ya servía (el riff de `/audio/fragmentos/gualicho.mp3` y el verso de
+     `/audio/bestiario/el-zumba.mp3`), como en la primera versión de esta enmienda.
 4. **Punto nuevo, las cinemáticas** (`src/lib/bondi/cine.ts`). Seis funciones, catorce planos: la
    entrada (cinco planos, que dicen de qué se raja y qué son el reloj, el gualicho, los naipes y el
    bondi), una antes de cada cuadra desde la segunda (por qué está otra vez a pie: el frenazo; mira
@@ -8360,10 +8381,18 @@ en lo que dura, que la función se juegue sola), `dibujo.test.ts` (los catorce p
 anchos, en movimiento y quietos, solo con tintas de la paleta) y `mundo.test.ts` (el piloto pasa las
 cinco cuadras y alcanza los veinticinco naipes). En el navegador, a 375 × 812: los catorce planos
 mirados uno por uno, y el recorrido real de la primera cuadra a su cinemática y a la segunda, y de la
-quinta al final y a la tarjeta. `npm test` (2762), `npm run check` y `npm run build`, en verde.
+quinta al final y a la tarjeta. `npm test` (2768), `npm run check` y `npm run build`, en verde.
 
-**Queda:** nadie escuchó cómo entran los dos pedazos del tema ni cómo empalman con la música; el
-panel del navegador estaba oculto, así que el ritmo de los planos se vio cuadro por cuadro y no
-corrido; sin probar con el teléfono acostado, con lector de pantalla ni con movimiento reducido de
+**Verificado del tema por tramos:** en el navegador, cada tramo arranca en su segundo, el de un
+intermedio se para solo donde termina, el del menú vuelve a empezar, y el del final sigue sonando
+atrás de la tarjeta (se leyó por dónde iba el `<audio>`, que pedía por rangos). `cine.test.ts`
+comprueba que ningún tramo se termine antes que su cinemática, que no se pisen, y que en la entrada
+la voz llegue con el plano del bondi.
+
+**Queda:** **nadie escuchó nada de esto.** Los cortes están puestos por medición, no por oído: hay
+que oír si cada tramo entra y sale bien, si el menú levantado no sopla, y si el volumen del tema
+contra los efectos es el justo (`NIVEL_ENTERO` en `sonido.ts`). El archivo pesa 11 MB a 320 kbps:
+falta pasarlo a 128 kbps con el volumen emparejado. El panel del navegador estaba oculto, así que el
+ritmo de los planos se vio cuadro por cuadro y no corrido; sin probar con el teléfono acostado, con lector de pantalla ni con movimiento reducido de
 verdad. Los textos no tienen el visto de `contenido`
 (`Docs/SUGERENCIAS/ultimo-bondi-cinematicas-para-contenido.md`).

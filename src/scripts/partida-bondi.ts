@@ -15,6 +15,11 @@
  * entrada se ve sola la primera vez; después "Jugá" va derecho a la vereda y la historia queda
  * en su botón. Con movimiento reducido cada plano se queda quieto hasta que se lo pasa.
  *
+ * **El tema** suena por tramos, si el sitio lo tiene entero: el arranque en el menú (la portada,
+ * después del primer toque, y las tarjetas de cuadra pasada y de vereda) y un tramo distinto en
+ * cada cinemática; el del final sigue hasta que el tema termina, atrás de la tarjeta. Qué tramo
+ * va dónde está en `bondi.json`. Durante la partida suena la música sintetizada, no el tema.
+ *
  * No se escribe nada con `innerHTML`, como en el resto de las islas.
  */
 
@@ -47,7 +52,7 @@ import {
   type Mundo,
   type Nivel,
 } from '../lib/bondi/mundo.ts';
-import { armarNivel, type Banco } from '../lib/bondi/niveles.ts';
+import { armarNivel, type Banco, type Momento, type ParteDelTema } from '../lib/bondi/niveles.ts';
 import { armarEscena, armarTaller, camaraDe, pintarCuadro, type Chispa, type Escena, type Hoja, type Taller } from '../lib/bondi/pintor.ts';
 import {
   alimentarMusica,
@@ -57,8 +62,12 @@ import {
   cargarTema,
   cortarTema,
   estaCallado,
+  latirTema,
+  parteQueSuena,
+  prepararEntero,
   sonar,
   suenaElTema,
+  tocarParte,
   tocarTema,
 } from '../lib/bondi/sonido.ts';
 import { leerPaleta, type Tinta } from '../lib/bondi/tintas.ts';
@@ -129,7 +138,15 @@ function arrancar(): void {
   }
   pincel.imageSmoothingEnabled = false;
 
-  const banco = JSON.parse(sembrado.textContent ?? '{}') as Banco;
+  const banco = JSON.parse(sembrado.textContent ?? '{}') as Banco & { entero?: string | null };
+  /** Dónde está el tema entero, o `null` si el sitio no lo tiene: ahí suenan los dos pedazos. */
+  const ENTERO: string | null = banco.entero ?? null;
+  /** El tramo del tema que se pidió y todavía no arrancó (falta el audio, o el primer toque). */
+  let partePendiente: ParteDelTema | null = null;
+
+  function pedirParte(momento: Momento): void {
+    if (ENTERO && banco.partes?.[momento]) partePendiente = banco.partes[momento];
+  }
   const niveles: Nivel[] = banco.niveles.map(armarNivel);
   if (niveles.length === 0) return;
 
@@ -293,6 +310,7 @@ function arrancar(): void {
   }
 
   function tarjetaDeCuadraPasada(): void {
+    pedirParte('menu');
     const premio = mundo.enTecho ? PUNTOS.techo : PUNTOS.colgado;
     mostrarTarjeta(
       mundo.enTecho ? PASASTE.techo : PASASTE.colgado,
@@ -331,6 +349,7 @@ function arrancar(): void {
   }
 
   function tarjetaDeVereda(): void {
+    pedirParte('menu');
     const puntos = mundo.puntos;
     const cuadra = indice + 1;
     const marcaVieja = Number(guardado(CLAVE_MARCA) ?? '0') || 0;
@@ -377,6 +396,7 @@ function arrancar(): void {
     funcion = null;
     fondo = null;
     pedazoPendiente = null;
+    partePendiente = null;
     cortarTema();
     tarjeta!.hidden = true;
     ponerEstado('jugando');
@@ -394,7 +414,8 @@ function arrancar(): void {
     const linea = CINE.planos[plano.id];
     if (cineTexto) cineTexto.textContent = linea;
     if (avisoLector) avisoLector.textContent = linea;
-    if (plano.suena) pedazoPendiente = PEDAZOS[plano.suena];
+    // Con el tema entero, la función ya trae su tramo: los pedazos sueltos son el repuesto.
+    if (plano.suena && !ENTERO) pedazoPendiente = PEDAZOS[plano.suena];
   }
 
   function abrirCine(cual: CualCine, alTerminar: () => void): void {
@@ -403,6 +424,7 @@ function arrancar(): void {
     fondo = null;
     sobraCine = 0;
     pedazoPendiente = null;
+    pedirParte(cual);
     tarjeta!.hidden = true;
     if (avisoVisible) avisoVisible.hidden = true;
     if (rotuloCuadra) rotuloCuadra.hidden = true;
@@ -425,7 +447,10 @@ function arrancar(): void {
       // El último plano se queda atrás de la tarjeta, y el tema termina de sonar solo.
       const ultimo = vista.planos.length - 1;
       fondo = { ...vista, plano: ultimo, cuadro: vista.planos[ultimo]!.cuadros - 1, terminada: false };
-    } else cortarTema();
+    } else {
+      partePendiente = null;
+      cortarTema(0.6);
+    }
     if (avisoLector) avisoLector.textContent = CINE.fin;
     sigue?.();
   }
@@ -463,7 +488,7 @@ function arrancar(): void {
       // El pedazo puede estar bajando todavía: se prueba cada cuadro, y si tarda mucho, pasa.
       if (tocarTema(pedazoPendiente) || funcion.cuadro > ESPERA_DEL_PEDAZO) pedazoPendiente = null;
     }
-    if (!suenaElTema()) alimentarMusica(false);
+    if (!suenaElTema() && !partePendiente) alimentarMusica(false);
     pintarPlano(pincel!, taller, telon, funcion, quietud.matches);
   }
 
@@ -591,6 +616,10 @@ function arrancar(): void {
     if (!escena) return;
     const dt = antes === 0 ? 0 : Math.min(0.1, (ahora - antes) / 1000);
     antes = ahora;
+
+    // El tramo pedido arranca apenas hay con qué; y el que suena se corta donde termina.
+    if (partePendiente && tocarParte(partePendiente)) partePendiente = null;
+    latirTema();
 
     if (estado === 'cine') {
       cuadroDeCine(dt);
@@ -791,20 +820,44 @@ function arrancar(): void {
   botonPausa?.addEventListener('click', () => pausar(estado === 'jugando'));
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) pausar(true);
+    // Un `<audio>` sigue sonando con la pestaña escondida: el tema se corta, no se queda atrás.
+    if (document.hidden) {
+      partePendiente = null;
+      cortarTema();
+    }
   });
 
   // ---- La portada ------------------------------------------------------------------------
 
   /** El audio se despierta adentro del toque, que es el único lugar donde se puede. */
+  let despierto = false;
   function despertar(): void {
+    if (despierto) return;
+    despierto = true;
+    // El `<audio>` del tema se habilita acá, antes de cualquier espera: en un iPhone el permiso
+    // del toque no pasa a través de una promesa.
+    if (ENTERO) prepararEntero(ENTERO);
     void despertarSalida().then(() => {
       armarSonido();
       arrancarMusica();
-      // Los dos pedazos del tema se piden recién acá: nadie los baja sin haber tocado "Jugá".
-      void cargarTema(PEDAZOS.riff);
-      void cargarTema(PEDAZOS.verso);
+      // Sin el tema entero, los dos pedazos se piden recién acá: nadie los baja sin tocar.
+      if (!ENTERO) {
+        void cargarTema(PEDAZOS.riff);
+        void cargarTema(PEDAZOS.verso);
+      }
     });
   }
+
+  // El menú: el arranque del tema, desde el primer toque adentro del juego. Antes no se puede
+  // (ningún navegador deja sonar sin un toque) y afuera del juego nadie pidió música.
+  const fichin = document.querySelector('.bondi-fichin');
+  const alPrimerToque = (): void => {
+    fichin?.removeEventListener('pointerup', alPrimerToque);
+    if (estado !== 'portada') return;
+    despertar();
+    pedirParte('menu');
+  };
+  fichin?.addEventListener('pointerup', alPrimerToque);
 
   function contarLaHistoria(): void {
     despertar();
@@ -866,6 +919,14 @@ function arrancar(): void {
         return planoDe(funcion).id;
       },
       funcion: () => funcion,
+      /** Qué tramo del tema suena y por qué segundo va. */
+      tema: () => parteQueSuena(),
+      /** Pide un tramo del tema suelto, para oírlo sin llegar hasta su momento. */
+      parte: (momento: Momento) => {
+        despertar();
+        pedirParte(momento);
+        return banco.partes?.[momento] ?? null;
+      },
     };
   }
 }

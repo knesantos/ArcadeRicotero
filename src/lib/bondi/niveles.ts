@@ -21,10 +21,27 @@ export interface NivelCrudo {
   readonly tramos: readonly (readonly string[])[];
 }
 
+/** Los momentos del juego que tienen su tramo del tema: el menú y cada cinemática. */
+export const MOMENTOS = ['menu', 'intro', 'entre-1', 'entre-2', 'entre-3', 'entre-4', 'final'] as const;
+export type Momento = (typeof MOMENTOS)[number];
+
+/** Un tramo del tema entero, en segundos del archivo. */
+export interface ParteDelTema {
+  readonly desdeSeg: number;
+  readonly hastaSeg: number;
+  /** Cuánto tarda en entrar. Sin esto entra de golpe: el corte cae en el primer tiempo del compás. */
+  readonly entraSeg?: number;
+  /** Por cuánto se multiplica el volumen: el arranque del tema suena mucho más bajo que el resto. */
+  readonly nivel?: number;
+  /** Si al terminar vuelve a empezar. */
+  readonly vuelve?: boolean;
+}
+
 export interface Banco {
   readonly juego: string;
   readonly version: number;
   readonly tema: string;
+  readonly partes: Readonly<Record<Momento, ParteDelTema>>;
   readonly leyenda: Readonly<Record<string, string>>;
   readonly niveles: readonly NivelCrudo[];
 }
@@ -138,6 +155,12 @@ export function problemasDelBanco(banco: Banco): string[] {
   const vistos = new Set<string>();
   for (const ch of CARACTERES) if (!(ch in banco.leyenda)) problemas.push(`la leyenda no explica «${ch}»`);
   for (const ch of Object.keys(banco.leyenda)) if (!CARACTERES.includes(ch)) problemas.push(`la leyenda explica «${ch}», que ningún mapa puede traer`);
+
+  for (const momento of MOMENTOS) {
+    const parte = banco.partes?.[momento];
+    if (!parte) problemas.push(`el tema no tiene tramo para «${momento}»`);
+    else if (!(parte.desdeSeg >= 0 && parte.hastaSeg > parte.desdeSeg + 1)) problemas.push(`el tramo de «${momento}» no dura ni un segundo`);
+  }
 
   for (const nivel of banco.niveles) {
     const donde = nivel.id;

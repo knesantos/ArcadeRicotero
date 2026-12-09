@@ -23,6 +23,11 @@ pase de dos renglones de celular (66 letras).
 3. **El final.** La última línea es la que carga el pedido del usuario (*"con su nuevo amor pero no
    pudiendo olvidar"*). Si hay una mejor, es esa la que vale la pena cambiar.
 
+4. **Anotarlo en el mapa de derechos (`CNT-01`).** El juego ahora sirve «Gualicho» entero
+   (`public/audio/temas/gualicho.mp3`): el mp3 lo trajo el usuario, bajado del audio oficial
+   publicado por la banda. Es el mismo caso que el nivel 2 de `D-22`/`D-23`, pero es el primer tema
+   entero que de verdad está en el sitio.
+
 ## Lo que no es de `contenido`
 
 Qué pasa en cada plano y cuánto dura está en `src/lib/bondi/cine.ts` y lo decidió el hilo principal

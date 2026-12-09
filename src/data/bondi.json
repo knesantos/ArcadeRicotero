@@ -3,6 +3,15 @@
   "juego": "bondi",
   "version": 1,
   "tema": "gualicho",
+  "partes": {
+    "menu": { "desdeSeg": 2, "hastaSeg": 29.4, "entraSeg": 1.5, "nivel": 3.5, "vuelve": true },
+    "intro": { "desdeSeg": 32.58, "hastaSeg": 63.4 },
+    "entre-1": { "desdeSeg": 131.54, "hastaSeg": 136.5 },
+    "entre-2": { "desdeSeg": 141.46, "hastaSeg": 147.3 },
+    "entre-3": { "desdeSeg": 166.2, "hastaSeg": 176 },
+    "entre-4": { "desdeSeg": 151.38, "hastaSeg": 156.9 },
+    "final": { "desdeSeg": 233.03, "hastaSeg": 287.9 }
+  },
   "leyenda": {
     ".": "aire",
     "#": "vereda",

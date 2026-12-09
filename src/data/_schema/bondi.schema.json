@@ -5,7 +5,7 @@
   "comment": "Lo que este schema NO hace: no sabe si un caracter del mapa está en la leyenda, ni cuenta el arranque, la parada y los cinco naipes de cada nivel, ni mide la pista que le queda al bondi. Eso vive en `src/lib/bondi/niveles.ts` (`problemasDelBanco`). Y si el nivel se puede pasar lo contesta el piloto (`src/lib/bondi/piloto.ts`), jugándolo.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["juego", "version", "tema", "leyenda", "niveles"],
+  "required": ["juego", "version", "tema", "partes", "leyenda", "niveles"],
   "properties": {
     "$schema": { "type": "string" },
     "juego": { "const": "bondi" },
@@ -13,6 +13,21 @@
     "tema": {
       "comment": "El slug del tema del cancionero del que sale el juego.",
       "const": "gualicho"
+    },
+    "partes": {
+      "comment": "Qué tramo del tema entero suena en cada momento, en segundos del archivo (`/audio/temas/gualicho.mp3`). Cada tramo arranca en el primer tiempo de un compás, medido sobre el audio. El menú es el arranque del tema, que es ambiente y casi no se oye: por eso trae `nivel`. Si el archivo no está, el juego no usa nada de esto.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["menu", "intro", "entre-1", "entre-2", "entre-3", "entre-4", "final"],
+      "properties": {
+        "menu": { "$ref": "#/$defs/parte" },
+        "intro": { "$ref": "#/$defs/parte" },
+        "entre-1": { "$ref": "#/$defs/parte" },
+        "entre-2": { "$ref": "#/$defs/parte" },
+        "entre-3": { "$ref": "#/$defs/parte" },
+        "entre-4": { "$ref": "#/$defs/parte" },
+        "final": { "$ref": "#/$defs/parte" }
+      }
     },
     "leyenda": {
       "comment": "Un caracter, una explicación. Es para el que lee el mapa: el código tiene su propia tabla y `problemasDelBanco` comprueba que las dos digan lo mismo.",
@@ -28,6 +43,18 @@
     }
   },
   "$defs": {
+    "parte": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["desdeSeg", "hastaSeg"],
+      "properties": {
+        "desdeSeg": { "type": "number", "minimum": 0 },
+        "hastaSeg": { "type": "number", "exclusiveMinimum": 0, "maximum": 288 },
+        "entraSeg": { "comment": "Cuánto tarda en entrar. Sin esto entra de golpe, que es lo que pide un corte en el primer tiempo.", "type": "number", "minimum": 0, "maximum": 4 },
+        "nivel": { "comment": "Por cuánto se multiplica el volumen del tramo.", "type": "number", "exclusiveMinimum": 0, "maximum": 4 },
+        "vuelve": { "comment": "Si al terminar vuelve a empezar.", "type": "boolean" }
+      }
+    },
     "nivel": {
       "type": "object",
       "additionalProperties": false,
