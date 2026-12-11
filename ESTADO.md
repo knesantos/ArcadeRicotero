@@ -9,8 +9,8 @@
 
 > ## 🚕 TOXI TAXI, EL FICHÍN DE TAXI (2026-12-10) — `D-95`, `T-542`, `T-543`
 >
-> **Sin commitear y sin integrar**, en el worktree `.claude/worktrees/toxi-taxi` (rama `worktree-toxi-taxi`, sobre `main` en
-> `dc3813b`). Pedido del usuario: *"arma diseña y construi crazy toxi taxi el juego de la cancion toxi taxi una parodia del
+> **Subido y con PR abierto, sin integrar**: rama `worktree-toxi-taxi`, sobre `main` en `dc3813b` (worktree
+> `.claude/worktrees/toxi-taxi`). Pedido del usuario: *"arma diseña y construi crazy toxi taxi el juego de la cancion toxi taxi una parodia del
 > juego crazy taxi."*
 >
 > - **Qué hay:** `/juegos/toxi-taxi/`, casete sexto del portal, vestido de *La mosca y la sopa*. Un taxi visto de arriba por
