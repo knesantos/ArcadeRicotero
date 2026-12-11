@@ -5,7 +5,36 @@
 >
 > Regla: un estado **nunca baja por inferencia**. Solo el usuario degrada un estado.
 
-**Última actualización:** 2026-12-09
+**Última actualización:** 2026-12-10
+
+> ## 🚕 TOXI TAXI, EL FICHÍN DE TAXI (2026-12-10) — `D-95`, `T-542`, `T-543`
+>
+> **Subido y con PR abierto, sin integrar**: rama `worktree-toxi-taxi`, sobre `main` en `dc3813b` (worktree
+> `.claude/worktrees/toxi-taxi`). Pedido del usuario: *"arma diseña y construi crazy toxi taxi el juego de la cancion toxi taxi una parodia del
+> juego crazy taxi."*
+>
+> - **Qué hay:** `/juegos/toxi-taxi/`, casete sexto del portal, vestido de *La mosca y la sopa*. Un taxi visto de arriba por
+>   una ciudad de manzanas: levantás pasaje, lo llevás y cobrás contra reloj. Las reglas salen del tema: la sombra que repite
+>   tu camino y te alcanza si frenás, las moscas que enredan, el toque (bocina) que las espanta y clava a la sombra, la noche
+>   que cada tres viajes deja ver menos, y la fiera, que paga triple. **Es un juego propio que se llama «Toxi Taxi»**: toma el
+>   género, no el nombre ni el aspecto del juego de las maquinitas, y no copia la letra.
+> - **Mejorado el mismo día (`T-543`, enmienda de `D-95`)**, pedido: *"megjoralo mucho"*. Ahora **esperan tres pasajes a la
+>   vez y hay que elegir**: llevan una, dos o tres monedas según lo lejos que van, y se cansan y se van. **La racha**: cada
+>   viaje cobrado sin que alcance la sombra hace valer más el siguiente, hasta el doble. Y el jugo (`src/lib/taxi/jugo.ts`):
+>   monedas, números que suben, el que se baja caminando, el anillo del bocinazo, el sacudón, faroles y carteles prendidos
+>   en lo oscuro, y un pulso de bajo sintetizado que acelera cada noche. El final sella una chapa según la plata.
+> - **Dónde:** `src/lib/taxi/` (ciudad, mundo puro, piloto, pintor, jugo, tintas, sonido, textos y sus tests), la isla
+>   `src/scripts/partida-taxi.ts`, la hoja `src/styles/taxi.css`, la página `src/pages/juegos/toxi-taxi.astro`, la ciudad en
+>   `src/data/taxi.json` con su schema, y 31 tintas `--tx-*` en `tokens.css`.
+> - **Verificado:** `mundo.test.ts` (19) y `dibujo.test.ts` (10); en el navegador a 375 × 812, la partida jugada por el
+>   piloto hasta la noche 5, el final con la chapa, teclado y bocina; antes de la mejora, también «Jugá de nuevo», la cruz, la
+>   pausa, el casete en la portada y el escritorio. `npm test` (2798), `check` y `build` en verde.
+> - **Falta:** jugarlo con el dedo en un teléfono y escucharlo (nadie lo hizo, y el pulso de fondo puede cansar: el nivel es
+>   `NIVEL_PULSO` en `sonido.ts`); calibrar con gente la dificultad, la paciencia de los pasajes y la racha; pasar las
+>   tintas por el lienzo; `UX-`, el visto de `contenido` a `src/lib/taxi/copy.ts` y una `IDEA-`/`US-` de `producto`. Y
+>   commitear, armar el PR y quitar el worktree.
+> - **Para mirarlo sin jugar:** en `npm run dev`, `window.taxi.pilotar(5)` en la consola maneja solo.
+> - **Ojo con los números:** `T-541` es de `worktree-ultimo-bondi` (pantalla completa del bondi), sin integrar.
 
 > ## 🚌 ÚLTIMO BONDI A FINISTERRE, EL PLATAFORMAS (2026-12-09) — `D-94`, `T-539`, `T-540`
 >
@@ -25,7 +54,8 @@
 >   `--bn-*` en `tokens.css`.
 > - **Verificado:** el piloto pasa las tres cuadras y alcanza los quince naipes (`src/lib/bondi/mundo.test.ts`); jugado de punta
 >   a punta por el piloto en el navegador a 375 × 812, y mirado a 1280 × 800. `npm test` (2752), `check` y `build` en verde.
-> - **Falta:** jugarlo con el dedo en un teléfono y escucharlo (nadie lo hizo); calibrar la dificultad con gente; pasar las
+> - **Falta:** jugarlo con el dedo en un teléfono y escucharlo (nadie lo hizo, y el pulso de fondo puede cansar: el nivel es
+>   `NIVEL_PULSO` en `sonido.ts`); calibrar con gente la dificultad, la paciencia de los pasajes y la racha; pasar las
 >   tintas por el lienzo; el visto de `contenido` a los textos y el de `producto` a `IDEA-04`
 >   (`Docs/SUGERENCIAS/ultimo-bondi-para-producto.md`). Y subirlo, armar el PR y quitar el worktree.
 > - **Para mirarlo sin jugar:** en `npm run dev`, `window.bondi.pilotar(4)` en la consola juega la cuadra sola.
