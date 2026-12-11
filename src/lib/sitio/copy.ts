@@ -13,6 +13,7 @@
 import type { Disco } from '../letra/discos.ts';
 import type { Mes, RotuloDeTaco } from './almanaque.ts';
 import { CASETE as CASETE_BONDI } from '../bondi/copy.ts';
+import { CASETE as CASETE_TAXI } from '../taxi/copy.ts';
 import { CASETE as CASETE_SKAYBOY } from '../skayboy/copy.ts';
 import { ENTRADA as ENTRADA_BESTIARIO } from '../bestiario/camino.ts';
 
@@ -263,6 +264,20 @@ export const JUEGOS: readonly Casete[] = [
     // `D-49` no deja repetir una pieza en el portal.
     arte: '/tapas/detalle/ultimo-bondi-a-finisterre-zoom.jpg',
     href: '/juegos/ultimo-bondi/',
+    accion: 'JUGÁ',
+  },
+  {
+    // `D-95`: el fichín de manejar sobre la letra de «Toxi-Taxi». La copia vive en
+    // `taxi/copy.ts`, como la del bondi: acá se reusa. Va pegado a los otros dos de fichín.
+    titulo: CASETE_TAXI.titulo,
+    baja: CASETE_TAXI.baja,
+    // Viste *La mosca y la sopa*, que es el disco del tema: la variante `letras` es esa tinta
+    // (`--cat-letras`).
+    variante: 'letras',
+    // El detalle ampliado de la tapa. La olla es de "Completá la letra" y la tapa entera del
+    // cancionero, y `D-49` no deja repetir una pieza en el portal.
+    arte: '/tapas/detalle/la-mosca-y-la-sopa-zoom.jpg',
+    href: '/juegos/toxi-taxi/',
     accion: 'JUGÁ',
   },
   {

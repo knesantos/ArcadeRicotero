@@ -1,0 +1,167 @@
+---
+/**
+ * "Toxi Taxi" (`D-95`): un fichín de manejar sobre la letra de «Toxi-Taxi». Un taxi por una
+ * ciudad vista desde arriba, de noche: se busca al pasaje, se lo lleva, se cobra, y el reloj no
+ * para. Atrás viene la sombra, en la calle hay moscas, y cada noche se ve menos.
+ *
+ * **Los dos idiomas de `D-41`:** lo que pasa adentro del `<canvas>` es pixel (lo pinta
+ * `taxi/pintor.ts`, con las tintas `--tx-*`); todo lo que lo rodea —el marcador, el rumbo, los
+ * avisos, las tarjetas, las teclas— es la imprenta del sitio, en HTML, y es lo único que se lee.
+ *
+ * Arquitectura de islas (`D-02`): HTML estático y una isla, `partida-taxi.ts`. Las reglas del
+ * juego no están en la isla: están en `taxi/mundo.ts`, que se juega solo en los tests.
+ *
+ * **Molinetes abiertos (`D-14`):** no pide nada. Se toca "Jugá" y se juega; con teclado, con la
+ * cruz en pantalla o deslizando el dedo; con sonido o sin él.
+ *
+ * Un mapa que no pasa `problemasDeLaCiudad()` rompe el build con el renglón exacto, en vez de
+ * dibujar una calle sin salida que nadie escribió.
+ */
+import '../../styles/tokens.css';
+import '../../styles/juego.css';
+import '../../styles/sitio.css';
+import '../../styles/taxi.css';
+import Cabeza from '../../components/Cabeza.astro';
+import Caratula from '../../components/Caratula.astro';
+import PieImprenta from '../../components/PieImprenta.astro';
+import { caratulaDe, tapasConCaratula } from '../../lib/sitio/caratula.ts';
+import { PORTAL } from '../../lib/sitio/copy.ts';
+import { AREA, CASETE, MARCADOR, PIE, PORTADA, SELLOS, TECLAS } from '../../lib/taxi/copy.ts';
+import { problemasDeLaCiudad, type Banco } from '../../lib/taxi/ciudad.ts';
+import { RELOJ_INICIAL_SEG, TOQUES_INICIALES, TOQUES_TOPE } from '../../lib/taxi/mundo.ts';
+import { urlDeFragmento } from '../../lib/audio/rutas-de-audio.ts';
+import datos from '../../data/taxi.json';
+import manifiesto from '../../data/adivinar-tema.json';
+
+const BANCO = datos as unknown as Banco;
+const problemas = problemasDeLaCiudad(BANCO);
+if (problemas.length > 0) throw new Error(`taxi.json está mal escrito: ${problemas.join(' · ')}`);
+
+/** El recorte del tema, si el sitio lo tiene (lo dice el manifiesto del audio): suena al final. */
+const tieneRecorte = manifiesto.fragmentos.some((f) => f.slug === BANCO.tema);
+
+/** A la isla le llega la ciudad; la leyenda es para el que lee el mapa. */
+const SEMBRADO = { ...BANCO, leyenda: {}, recorte: tieneRecorte ? urlDeFragmento(BANCO.tema) : null };
+
+// El casete del portal, en la mano (`D-54`): la carátula y la tinta de la página.
+const caratula = caratulaDe('/juegos/toxi-taxi/');
+
+const TITULO = `${CASETE.titulo} — Fichín Ricotero`;
+const TOQUES = Array.from({ length: TOQUES_TOPE }, (_, i) => i < TOQUES_INICIALES);
+const DOBLAR = [
+  { dir: 0, clase: 'arriba', dicho: TECLAS.arriba },
+  { dir: 3, clase: 'izquierda', dicho: TECLAS.izquierda },
+  { dir: 1, clase: 'derecha', dicho: TECLAS.derecha },
+  { dir: 2, clase: 'abajo', dicho: TECLAS.abajo },
+];
+---
+
+<!doctype html>
+<html lang="es-AR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={CASETE.baja} />
+    <title>{TITULO}</title>
+    <Cabeza titulo={TITULO} descripcion={CASETE.baja} />
+  </head>
+  <body class="con-grano juego-taxi">
+    <main id="app" class:list={['disco--la-mosca-y-la-sopa', `juego--${caratula.casete.variante}`]}>
+      <section id="portada" class="pantalla">
+        <header class="cabecera-sitio">
+          <a class="volver" href="/">← {PORTAL.volverAlArcade}</a>
+        </header>
+
+        <p class="marca"><img src="/marca/fichin-ricotero.svg" alt="Fichín Ricotero" width="1540" height="1450" /></p>
+        <h1>{CASETE.titulo}</h1>
+        <p class="taxi-como">{PORTADA.como}</p>
+
+        {/*
+          El fichín: el marcador y el rumbo arriba, el tubo en el medio, los sellos y las teclas
+          abajo. El orden del documento es ese —primero lo que se mira, después lo que se toca— y
+          la hoja lo reacomoda cuando el teléfono va de costado.
+        */}
+        <div class="taxi-fichin">
+          {/* El marcador es para el ojo; el lector de pantalla lo oye entero en su `aria-label`. */}
+          <div id="marcador" class="taxi-marcador" role="img" aria-label={MARCADOR.dicho(RELOJ_INICIAL_SEG, 0, TOQUES_INICIALES, 1)}>
+            <p class="taxi-dato" aria-hidden="true">
+              <span class="taxi-rotulo">{MARCADOR.reloj}</span>
+              <span id="hud-reloj" class="taxi-valor">{RELOJ_INICIAL_SEG}</span>
+            </p>
+            <p class="taxi-dato" aria-hidden="true">
+              <span class="taxi-rotulo">{MARCADOR.guita}</span>
+              <span id="hud-guita" class="taxi-valor">0</span>
+            </p>
+            <p class="taxi-dato" aria-hidden="true">
+              <span class="taxi-rotulo">{MARCADOR.toques}</span>
+              <span id="hud-toques" class="taxi-valor taxi-toques">
+                {TOQUES.map((tenido) => <i class:list={['taxi-toque', { 'taxi-toque--tenido': tenido }]} />)}
+              </span>
+            </p>
+            <p class="taxi-dato" aria-hidden="true">
+              <span class="taxi-rotulo">{MARCADOR.noche}</span>
+              <span id="hud-noche" class="taxi-valor">1</span>
+            </p>
+          </div>
+
+          {/* El rumbo: adónde hay que ir ahora. Es lo que más se lee mientras se juega. */}
+          <p id="rumbo" class="taxi-rumbo" aria-live="polite"></p>
+
+          <div id="tubo" class="taxi-tubo">
+            <div class="taxi-recorte">
+              <canvas id="juego" width="232" height="192" tabindex="-1" role="img" aria-label={AREA}></canvas>
+              {/* El aviso de lo que pasa: se ve un par de segundos y se va solo. No toma toques,
+                  y el lector lo oye por `#aviso-juego`. */}
+              <p id="aviso-visible" class="taxi-aviso" hidden aria-hidden="true"></p>
+              {/* La tarjeta: la portada primero, y al final lo que la isla le escriba. */}
+              <section id="tarjeta" class="taxi-tarjeta" aria-labelledby="tarjeta-titulo">
+                <h2 id="tarjeta-titulo" class="taxi-tarjeta-titulo">{PORTADA.acotacion}</h2>
+                <p class="taxi-tarjeta-linea">{PORTADA.sombra}</p>
+                <div class="taxi-tarjeta-botones">
+                  <button type="button" id="jugar" class="primario">{PORTADA.boton}</button>
+                </div>
+              </section>
+            </div>
+          </div>
+
+          <div id="sellos" class="taxi-sellos" hidden>
+            {/* La racha: aparece desde el segundo viaje seguido. El lector la oye en el marcador. */}
+            <p id="racha" class="taxi-racha" hidden aria-hidden="true"></p>
+            <button type="button" id="pausa" class="taxi-sello" hidden>{SELLOS.pausa}</button>
+            <button type="button" id="sonido" class="taxi-sello" aria-pressed="false">{SELLOS.sinSonido}</button>
+          </div>
+
+          {/* La cruz es una sola zona: el pulgar se corre de una punta a la otra sin levantarse.
+              En la computadora no se ve (se juega con el teclado). */}
+          <div class="taxi-mando" role="group" aria-label={TECLAS.grupo}>
+            <div id="mando-cruz" class="taxi-cruz">
+              {DOBLAR.map((t) => (
+                <button type="button" class:list={['taxi-tecla', `taxi-tecla--${t.clase}`]} data-dir={t.dir} tabindex="-1" aria-label={t.dicho}>
+                  <span class="taxi-tecla-figura" aria-hidden="true"></span>
+                </button>
+              ))}
+            </div>
+            <button type="button" id="tecla-toque" class="taxi-tecla taxi-tecla--toque" tabindex="-1" aria-label={TECLAS.toque}>
+              <span aria-hidden="true">{TECLAS.toqueVisible}</span>
+            </button>
+          </div>
+
+          <p id="aviso-juego" class="solo-lector" role="status" aria-live="polite"></p>
+          <p class="taxi-pie">{PIE}</p>
+        </div>
+
+        <p class="taxi-teclas-compu">{PORTADA.teclas}</p>
+      </section>
+      <Caratula caratula={caratula} />
+    </main>
+
+    <PieImprenta disco="la-mosca-y-la-sopa" tapas={tapasConCaratula([], caratula)} />
+
+    <script type="application/json" id="banco-taxi" set:html={JSON.stringify(SEMBRADO)} />
+
+    <script>
+      // La isla del juego: escucha el mando, le pasa el tiempo al mundo y dibuja.
+      import '../../scripts/partida-taxi.ts';
+    </script>
+  </body>
+</html>

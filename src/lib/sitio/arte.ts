@@ -73,6 +73,8 @@ const DISCO_DE: Record<string, string> = {
   'bondi-engranajes': 'Último bondi a Finisterre',
   /* `D-94`: la pieza del casete de "Último bondi a Finisterre", el plataformas. */
   'ultimo-bondi-a-finisterre-zoom': 'Último bondi a Finisterre',
+  /* `D-95`: la pieza del casete de "Toxi Taxi". */
+  'la-mosca-y-la-sopa-zoom': 'La mosca y la sopa',
   'gulp-pincelada': 'Gulp!',
   'gulp-logo': 'Gulp!',
   /* Va junto con el derivado, no despues: un derivado que llega a pantalla sin su fila

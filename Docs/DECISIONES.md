@@ -8396,3 +8396,122 @@ falta pasarlo a 128 kbps con el volumen emparejado. El panel del navegador estab
 ritmo de los planos se vio cuadro por cuadro y no corrido; sin probar con el teléfono acostado, con lector de pantalla ni con movimiento reducido de
 verdad. Los textos no tienen el visto de `contenido`
 (`Docs/SUGERENCIAS/ultimo-bondi-cinematicas-para-contenido.md`).
+
+## D-95 — Toxi Taxi: un fichín de taxi visto de arriba, sobre «Toxi-Taxi»
+
+- **Fecha:** 2026-12-10
+- **Estado:** activa. Pedido del usuario, textual: *"arma diseña y construi crazy toxi taxi el juego de
+  la cancion toxi taxi una parodia del juego crazy taxi."* La escribe el hilo principal en la rama
+  `worktree-toxi-taxi`, sobre `main` en `dc3813b`. La tarea es `T-542`. Antes de numerar se miraron las
+  ramas remotas: `D-93` y `T-538` son de `worktree-poda-textos`, y `T-541` lo tomó
+  `worktree-ultimo-bondi` (la pantalla completa del bondi), las dos sin integrar.
+- **Consume:** `D-94` (el molde: mundo puro, piloto, pintor con tintas de la hoja), `D-41` (pixel
+  adentro del canvas, imprenta afuera), `D-54` (la carátula), `D-19` (la mezcla: viste *La mosca y la
+  sopa*), `D-17`, `D-49`, `diseno-marca.md`, `voz-ricotera.md` y el criterio del 2026-11-21 (juegos de
+  nicho: no se ablandan por el novato).
+
+### La idea
+
+Un taxi de noche por una ciudad chica, vista de arriba. Se levanta pasaje, se lo lleva y se cobra, con
+el reloj corriendo; cada viaje cobrado le suma segundos. Es el género del taxi contra reloj, y nada más
+que el género.
+
+### Lo que se decide
+
+1. **Se llama «Toxi Taxi», y es un juego propio.** Del pedido toma el género (levantar, llevar, cobrar,
+   contra reloj) y la broma del título, que ya es de la banda. No toma el nombre del juego de las
+   maquinitas, ni su vista, ni sus personajes, ni su ciudad: acá la ciudad es una grilla de manzanas
+   vista de arriba y las reglas salen del tema. `D-17` además no deja un título en inglés.
+2. **La letra no se copia.** Las mecánicas salen de sus imágenes y los textos están escritos de nuevo;
+   el pie dice de qué tema viene. Al terminar suena el recorte de diez segundos que el sitio ya tenía
+   (`/audio/fragmentos/toxi-taxi.mp3`), no el tema entero.
+3. **Las cinco reglas**, una por imagen del tema:
+   - **La sombra.** Un taxi oscuro repite tu camino unos metros atrás. Si frenás contra una pared, te
+     enredás o volvés sobre tus pasos, te alcanza: ocho segundos menos.
+   - **Las moscas.** Enjambres que vagan por las calles; adentro de uno el taxi anda a menos de la mitad.
+   - **El toque.** La bocina: clava a la sombra un rato y espanta a las moscas cercanas. Hay tres, tope
+     cinco, y cada viaje cobrado devuelve una.
+   - **Cada noche se ve menos.** Cada tres viajes cae una noche: el círculo de luz se achica, la sombra
+     viene más pegada, cada viaje suma menos segundos y hay un enjambre más.
+   - **La fiera.** Uno de cada cuatro pasajes: paga el triple, el taxi va más rápido, y nunca sube ni
+     baja en el zoológico.
+4. **Reloj y plata.** Arranca en 60 segundos con el primer movimiento y termina cuando llega a cero. La
+   tarifa es la distancia por la calle; llegar antes del par deja propina de la mitad. La mejor marca
+   queda en `localStorage`. No hay vidas.
+5. **Motor propio y chico**, como en `D-94`: `src/lib/taxi/mundo.ts` es puro, de paso fijo y con azar de
+   semilla, y `piloto.ts` lo juega solo en los tests. La ciudad es dato: `src/data/taxi.json`, con su
+   schema; `problemasDeLaCiudad` falla el build si hay un callejón sin salida o un lugar sin vereda.
+   **El JSON y el schema los escribió el hilo principal**, por el precedente de `D-94`.
+6. **El dibujo es código.** `pintor.ts` pinta con rectángulos y 31 tintas `--tx-*` nuevas en
+   `tokens.css`; `dibujo.test.ts` falla si aparece una tinta ajena. **Excepción declarada, adentro del
+   tubo:** la noche es un círculo de luz con el borde tramado en damero, no un degradado.
+7. **Sonido sintetizado**, por el contexto compartido del sitio, y se puede apagar.
+8. **Se juega con una cruz y un botón en pantalla, deslizando el dedo sobre el área, o con el teclado**
+   (flechas o WASD, barra o X para el toque, P o Escape pausa). El giro se pide antes de la esquina y el
+   taxi dobla cuando puede.
+9. **Casete nuevo en el portal**, sexto, pegado al del bondi, con el detalle ampliado de la tapa de
+   *La mosca y la sopa* (`/tapas/detalle/la-mosca-y-la-sopa-zoom.jpg`), que no usaba nadie (`D-49`).
+
+### Verificado
+
+- `src/lib/taxi/mundo.test.ts` (15) y `dibujo.test.ts` (7): la ciudad es válida, el piloto juega
+  partidas enteras y cobra viajes, y cada regla de arriba tiene su test.
+- En el navegador, a 375 × 812: portada, partida jugada por el piloto hasta la noche 4, la tarjeta del
+  final, «Jugá de nuevo», el teclado, la cruz, el toque y la pausa. El casete en la portada del sitio,
+  y la pantalla a ancho de escritorio. Sin errores en la consola.
+- `npm test` (2791), `npm run check` y `npm run build`, en verde.
+
+### Lo que queda
+
+- **Nadie lo jugó con el dedo en un teléfono ni escuchó el sonido.** Las partidas enteras las jugó el
+  piloto; a mano se probó cada control, no una partida. La dificultad está sin calibrar con gente.
+- **Las tintas `--tx-*` no pasaron por el lienzo**, la pantalla no tiene `UX-`, los textos
+  (`src/lib/taxi/copy.ts`) no tienen el visto de `contenido` y no hay `IDEA-` ni `US-` en `producto`.
+- Sin probar con el teléfono acostado, con lector de pantalla, con movimiento reducido de verdad ni
+  adentro de `?incrustado`.
+
+### Enmienda del 2026-12-10 (`T-543`): elegir pasaje, la racha y el jugo
+
+Pedido del usuario, textual: *"megjoralo mucho"*. No toma un `D-` nuevo: cambia los puntos 3 y 4 de
+esta decisión y le suma tres. Primera ronda, hecha por el hilo principal en la misma rama.
+
+1. **Hay que elegir.** Ya no espera un pasaje sino **tres a la vez**, cada uno en su parada. Sobre la
+   cabeza llevan una, dos o tres monedas según lo lejos que van (menos de 16 cuadras, de 16 a 23, 24 o
+   más). El que va lejos paga más y suma más segundos; el reloj ya no suma lo mismo por cualquier viaje
+   (`bono(noche, cuadras)`). Si al bajar uno hay otro esperando en esa parada, sube de una.
+2. **Nadie espera toda la noche.** Cada pasaje aguanta 24 segundos (la fiera, 16); los últimos 6
+   titila, él y su flecha. Si se va, a un segundo y medio aparece otro en otra parada.
+3. **La fiera cambia** (punto 3 de arriba): es uno de cada cinco pasajes que *aparecen*, no el cuarto
+   viaje. Se la ve esperando y hay que decidir si se va por ella antes de que se canse.
+4. **La racha.** Cada viaje cobrado sin que alcance la sombra hace valer un 20 % más el siguiente,
+   hasta el doble. La sombra la corta. Se ve como un sello al lado de los sellos del mueble.
+5. **La propina se gana**: el par bajó de 1,4 a 1,2 veces el viaje derecho, y una barrita sobre el taxi
+   muestra cuánto queda.
+6. **El jugo** (`src/lib/taxi/jugo.ts`, aparte del mundo y sin reglas): monedas que saltan al cobrar,
+   el número cobrado y los segundos subiendo en una letra propia de 3 × 5, el pasaje que se baja y
+   camina a su puerta, humo del caño (fuego con la fiera), el anillo del bocinazo, el sacudón cuando
+   alcanza la sombra (y la vibración del teléfono), la luz adelantada hacia donde va el taxi y la noche
+   que baja de a poco en vez de saltar. Con movimiento reducido no se pinta nada de eso salvo los
+   números, quietos.
+7. **La ciudad de noche**: sendas peatonales en las bocas de cada esquina, un farol por esquina y los
+   carteles de los lugares prendidos, que se ven aunque esté oscuro. El taxi tiene ruedas y luz de
+   freno; las luces de la sombra se ponen azules cuando un toque la clava.
+8. **Un pulso de fondo** (`latir()` en `sonido.ts`): un bajo propio de ocho notas, sintetizado, que
+   acelera cada noche, sube una quinta con la fiera y suma un tic en los últimos diez segundos.
+9. **El final dice más en menos**: una chapa según la plata (de «Peón de una noche» a «El que no
+   frena»), la cuenta en una línea y la mejor racha. Entra en el área sin correrla.
+
+Sin tintas nuevas: todo se pinta con las 31 que había.
+
+**Calibrado con el piloto** (30 semillas): entre 2 y 3 minutos por partida y de 8.000 a 18.000 de
+guita. El piloto no frena nunca, así que una persona va a quedar bastante abajo.
+
+**Verificado.** `mundo.test.ts` (19) y `dibujo.test.ts` (10). En el navegador a 375 × 812: los tres
+pasajes con sus monedas, las flechas, la racha, los números, la noche 5 con faroles y carteles, el
+final con la chapa, teclado y bocina. `npm test` (2798), `check` y `build` en verde.
+
+**Queda.** Lo mismo de arriba, y más fuerte: **el pulso de fondo no lo escuchó nadie** (puede cansar o
+tapar los efectos; el nivel es `NIVEL_PULSO`), y elegir pasaje, la paciencia y la racha están
+calibrados con el piloto, no con gente. Para la próxima ronda, en orden: probarlo con el dedo y ajustar
+dificultad y volumen; tránsito o cortes de calle que obliguen a cambiar de camino; una pantalla de
+arranque que muestre las reglas dibujadas en vez de escritas; y una segunda ciudad.

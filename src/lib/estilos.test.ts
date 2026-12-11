@@ -940,6 +940,14 @@ const ISLAS: Readonly<Record<string, Tablero | SinTablero>> = {
     estados: ['.bondi-tecla--apretada', '.bondi-naipe--tenido', '.bondi-valor--apura'],
     hoja: 'src/styles/bondi.css',
   },
+  // `D-95`: el área es un canvas; en el DOM la isla pinta la tecla apretada, los toques de
+  // bocina que quedan (forma llena contra hueca) y el reloj que apura (subrayado).
+  'partida-taxi.ts': {
+    juego: 'D-95, toxi taxi',
+    fuente: leer('src/scripts/partida-taxi.ts'),
+    estados: ['.taxi-tecla--apretada', '.taxi-toque--tenido', '.taxi-valor--apura'],
+    hoja: 'src/styles/taxi.css',
+  },
 
   // Lo que comparten los dos juegos de sacar temas (`US-02` y `US-07`): la columna arriba
   // del teclado, las casillas de la vuelta y la escalerita del resultado. Sus estados viven
