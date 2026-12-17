@@ -5,7 +5,24 @@
 >
 > Regla: un estado **nunca baja por inferencia**. Solo el usuario degrada un estado.
 
-**Última actualización:** 2026-12-09
+**Última actualización:** 2026-12-17
+
+> ## 👾 EL MATAMARCIANOS DEL BONDI, FASE 0 (2026-12-17) — `IDEA-17`, `D-96`
+>
+> Rama `worktree-matamarcianos`, sobre `main` en `dc3813b`. Pedido del usuario: *"Agrega una idea de juego con bastante
+> prioridad, un space invaders con la nave de bondi a finisterre"*. `producto` la guardó como `IDEA-17` en
+> `PRD-backlog-ideas.md`, con **prioridad alta**: es la primera de las guardadas para pasar a `US-XX`.
+>
+> - **Fase 0 hecha, `D-96`:** los invasores son los 17 bichos del bestiario que salen de temas de *Último bondi*, una oleada
+>   por tema. Suenan efectos en 8 bits y *Alien Duce* durante la partida, como excepción declarada a `D-37` punto 4. Tres
+>   vidas y récord local.
+> - **Falta el mp3 entero de *Alien Duce*** (`public/audio/temas/alien-duce.mp3`): lo trae el usuario, como trajo *Gualicho*.
+> - **La ficha de `IDEA-17` quedó vieja en dos puntos:** se escribió en una rama atrasada. Trata a `IDEA-04` como guardada
+>   (es el plataformas de `D-94`) y nombra Kaplay como motor. Lo corrige `producto` al promoverla.
+> - **Próximo paso, fase 1:** pasar la idea a `US-`, definir controles y pantalla con `experiencia`, y el nombre con
+>   `contenido` (*Último bondi a Finisterre* ya es el plataformas). El molde es el de `D-94` (`src/lib/bondi/`).
+> - **Presupuesto** (medido contra la sesión de `D-94`): 3 a 5 M de tokens nuevos, 100 a 180 M leídos de caché, 0,6 a 1 M
+>   de salida, en 2 sesiones y 1 a 3 días.
 
 > ## 🚌 ÚLTIMO BONDI A FINISTERRE, EL PLATAFORMAS (2026-12-09) — `D-94`, `T-539`, `T-540`
 >
