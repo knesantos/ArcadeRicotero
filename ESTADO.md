@@ -7,7 +7,7 @@
 
 **Última actualización:** 2026-12-17
 
-> ## 👾 EL MATAMARCIANOS DEL BONDI, FASE 0 (2026-12-17) — `IDEA-17`, `D-96`
+> ## 👾 ALIEN DUCE INVADERS, FASES 0 Y 1 (2026-12-17) — `IDEA-17`, `D-96`, `US-13`
 >
 > Rama `worktree-matamarcianos`, sobre `main` en `dc3813b`. Pedido del usuario: *"Agrega una idea de juego con bastante
 > prioridad, un space invaders con la nave de bondi a finisterre"*. `producto` la guardó como `IDEA-17` en
@@ -16,11 +16,13 @@
 > - **Fase 0 hecha, `D-96`:** los invasores son los 17 bichos del bestiario que salen de temas de *Último bondi*, una oleada
 >   por tema. Suenan efectos en 8 bits y *Alien Duce* durante la partida, como excepción declarada a `D-37` punto 4. Tres
 >   vidas y récord local.
-> - **Falta el mp3 entero de *Alien Duce*** (`public/audio/temas/alien-duce.mp3`): lo trae el usuario, como trajo *Gualicho*.
-> - **La ficha de `IDEA-17` quedó vieja en dos puntos:** se escribió en una rama atrasada. Trata a `IDEA-04` como guardada
->   (es el plataformas de `D-94`) y nombra Kaplay como motor. Lo corrige `producto` al promoverla.
-> - **Próximo paso, fase 1:** pasar la idea a `US-`, definir controles y pantalla con `experiencia`, y el nombre con
->   `contenido` (*Último bondi a Finisterre* ya es el plataformas). El molde es el de `D-94` (`src/lib/bondi/`).
+> - **El mp3 entero de *Alien Duce* ya está** (`public/audio/temas/alien-duce.mp3`, 128 kbps, 3,1 MB, 3:14), convertido con los
+>   parámetros de `generar-fragmentos.mjs` y marcado `entero: true`: «Adiviná el tema» ahora también lo ofrece entero al revelar.
+> - **Nombre provisorio, del usuario: *Alien Duce invaders*** (`D-96`; *invaders* es anglicismo, excepción declarada).
+> - **Fase 1 hecha:** `US-13` y `BR-41`..`BR-45` (`PRD-matamarcianos.md`: 7 oleadas, una por tema, ~2:35), `UX-41` (tira de
+>   mando de 144 px: el dedo que se corre mueve, el apoyado dispara; área 160×208 a escala entera) y `CNT-43` (títulos de oleada
+>   con versos del cancionero, casete «Estás frito, angelito.»). `IDEA-17` marcada promovida, con la ficha corregida (`IDEA-04` ya es `D-94`; el motor es el de `D-94`, no Kaplay).
+> - **Próximo paso, fase 2:** el pixel de la nave y de los 17 bichos, sobre el molde de `src/lib/bondi/`.
 > - **Presupuesto** (medido contra la sesión de `D-94`): 3 a 5 M de tokens nuevos, 100 a 180 M leídos de caché, 0,6 a 1 M
 >   de salida, en 2 sesiones y 1 a 3 días.
 

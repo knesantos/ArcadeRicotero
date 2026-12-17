@@ -8453,11 +8453,15 @@ verdad. Los textos no tienen el visto de `contenido`
 
 ### Lo que queda
 
-- **El nombre del juego.** *Último bondi a Finisterre* ya es el título del plataformas de `D-94`:
-  este necesita otro. Es de `contenido`.
+- **El nombre, provisorio: *Alien Duce invaders*.** Lo puso el usuario el mismo día, textual: *"Por
+  ahora el nombre es Alien Duce invaders"*. *Último bondi a Finisterre* ya era el plataformas de
+  `D-94`. *Invaders* es un anglicismo, y `D-17` los veta en lo que se lee: queda como excepción
+  declarada y provisoria, elegida por el usuario. `voz.test.ts` no lo atrapa porque la palabra
+  no está en su glosario, y no se agrega. Las alternativas de `contenido` están en `CNT-43`.
 - **La ficha de `IDEA-17` quedó vieja en dos puntos** porque se escribió sobre una rama atrasada
   respecto de `main`: trata a `IDEA-04` como guardada (en `main` ya es el juego de `D-94`) y da
   Kaplay como motor, cuando `D-94` eligió un mundo propio de paso fijo con figuras en grilla y
   sonido sintetizado, que es el molde que conviene reusar acá. Lo corrige `producto` al promoverla.
 - Promover `IDEA-17` a `US-XX` con su piso de oleadas (`BR-16`).
-- **El mp3 entero de *Alien Duce***, que lo trae el usuario.
+- **El mp3 entero de *Alien Duce***: el usuario lo bajó el mismo día. Entra a `public/audio/temas/` con
+  los parámetros del tema entero de `generar-fragmentos.mjs` (128 kbps estéreo, `loudnorm` a −14 LUFS).
