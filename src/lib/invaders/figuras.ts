@@ -772,82 +772,40 @@ export const TIRO_BICHO: Figura = {
   ],
 };
 
-// ---- Las oleadas -------------------------------------------------------------------------
-
-export interface Especie {
-  readonly id: string;
-  readonly figura: Figura;
-}
-
-export interface Formacion {
-  /** El slug del tema, el de `cancionero.json`. */
-  readonly tema: string;
-  /** Una fila por especie, de arriba abajo. */
-  readonly filas: readonly Especie[];
-  readonly columnas: number;
-}
-
-const e = (id: string, figura: Figura): Especie => ({ id, figura });
+// ---- Qué figura tiene cada bicho --------------------------------------------------------
 
 /**
- * El orden y el reparto son los de `US-13` (`PRD-matamarcianos.md`): una oleada por tema, y en
- * las de un solo bicho la fila de arriba lleva la variante.
+ * Las figuras por nombre, como las pide `src/data/invaders.json` en cada fila de una oleada. El
+ * nombre es el `id` del bicho en el bestiario; la variante de la fila de arriba de una oleada de
+ * un solo bicho (`UX-41` §4) lleva `:arriba`.
  */
-export const OLEADAS: readonly Formacion[] = [
-  {
-    tema: 'alien-duce',
-    columnas: 8,
-    filas: [e('el-alien-duce', ALIEN_DUCE), e('el-gavilan', GAVILAN), e('porco-rex', PORCO_REX)],
-  },
-  {
-    tema: 'estas-frito-angelito',
-    columnas: 8,
-    filas: [
-      e('el-angelito-frito', ANGELITO_FRITO),
-      e('los-buitres-de-la-tele', BUITRE),
-      e('los-camellos-prestigiosos', CAMELLO),
-    ],
-  },
-  {
-    tema: 'el-arbol-del-gran-bonete',
-    columnas: 8,
-    filas: [
-      e('el-senor-de-los-cielos', SENOR_DE_LOS_CIELOS),
-      e('el-jocker-burlon', JOCKER),
-      e('el-bicho-del-gran-bonete', BICHO_DEL_BONETE),
-    ],
-  },
-  {
-    tema: 'drogocop',
-    columnas: 8,
-    filas: [e('drogocop', DROGOCOP_SIRENA), e('drogocop', DROGOCOP), e('drogocop', DROGOCOP)],
-  },
-  {
-    tema: 'la-pequena-novia-del-carioca',
-    columnas: 8,
-    filas: [
-      e('la-pequena-novia-del-carioca', NOVIA_FLOR),
-      e('la-pequena-novia-del-carioca', NOVIA),
-      e('la-pequena-novia-del-carioca', NOVIA),
-    ],
-  },
-  {
-    tema: 'las-increibles-andanzas-del-capitan-buscapina-en-cybersiberia',
-    columnas: 6,
-    filas: [
-      e('super-walter', WALTER),
-      e('el-rey-garufa', GARUFA),
-      e('el-capitan-buscapina', BUSCAPINA),
-      e('comboman', COMBOMAN),
-      e('la-princesita-sapito', SAPITO),
-    ],
-  },
-  {
-    tema: 'gualicho',
-    columnas: 5,
-    filas: [e('el-zumba', ZUMBA_GUALICHO), e('el-zumba', ZUMBA), e('el-zumba', ZUMBA)],
-  },
-];
+export const FIGURAS: Readonly<Record<string, Figura>> = {
+  'el-alien-duce': ALIEN_DUCE,
+  'porco-rex': PORCO_REX,
+  'el-gavilan': GAVILAN,
+  'el-angelito-frito': ANGELITO_FRITO,
+  'los-buitres-de-la-tele': BUITRE,
+  'los-camellos-prestigiosos': CAMELLO,
+  'el-senor-de-los-cielos': SENOR_DE_LOS_CIELOS,
+  'el-bicho-del-gran-bonete': BICHO_DEL_BONETE,
+  'el-jocker-burlon': JOCKER,
+  drogocop: DROGOCOP,
+  'drogocop:arriba': DROGOCOP_SIRENA,
+  'la-pequena-novia-del-carioca': NOVIA,
+  'la-pequena-novia-del-carioca:arriba': NOVIA_FLOR,
+  'el-capitan-buscapina': BUSCAPINA,
+  'el-rey-garufa': GARUFA,
+  'super-walter': WALTER,
+  comboman: COMBOMAN,
+  'la-princesita-sapito': SAPITO,
+  'el-zumba': ZUMBA,
+  'el-zumba:arriba': ZUMBA_GUALICHO,
+};
+
+/** El bicho del bestiario que dibuja una figura: el nombre sin la variante. */
+export function bichoDe(figura: string): string {
+  return figura.split(':')[0]!;
+}
 
 // ---- La explosión, sacada de la silueta --------------------------------------------------
 

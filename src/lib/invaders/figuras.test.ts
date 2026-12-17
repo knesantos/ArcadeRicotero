@@ -4,7 +4,11 @@ import { readFileSync } from 'node:fs';
 
 import { TINTAS } from '../bondi/tintas.ts';
 import * as F from './figuras.ts';
-import { ALTO_BICHO, ANCHO_BICHO, LEYENDA, NAVE, OLEADAS, estallido, type Figura } from './figuras.ts';
+import { ALTO_BICHO, ANCHO_BICHO, FIGURAS as POR_NOMBRE, LEYENDA, NAVE, bichoDe, estallido, type Figura } from './figuras.ts';
+import type { Curva } from './mundo.ts';
+
+const CURVA = JSON.parse(readFileSync('src/data/invaders.json', 'utf-8')) as Curva;
+const OLEADAS = CURVA.oleadas;
 
 /**
  * El pixel de "Alien Duce invaders" (`D-96`, `UX-41` §4), auditado sin navegador: medidas,
@@ -55,21 +59,20 @@ test('los 17 bichos de Último bondi están todos, cada uno en la oleada de su t
   const temas = new Set(OLEADAS.map((o) => o.tema));
   const delDisco = BICHOS.filter((b) => temas.has(b.tema));
   assert.equal(delDisco.length, 17);
-  const enJuego = new Set(OLEADAS.flatMap((o) => o.filas.map((e) => e.id)));
+  const enJuego = new Set(OLEADAS.flatMap((o) => o.filas.map((f) => bichoDe(f.figura))));
   assert.deepEqual([...enJuego].sort(), delDisco.map((b) => b.id).sort());
   for (const o of OLEADAS)
-    for (const e of o.filas) assert.equal(BICHOS.find((b) => b.id === e.id)?.tema, o.tema, e.id);
+    for (const f of o.filas) assert.equal(BICHOS.find((b) => b.id === bichoDe(f.figura))?.tema, o.tema, f.figura);
 });
 
-test('la formación entra en el área de 160 nativos, con aire para marchar (UX-41 §4)', () => {
-  for (const o of OLEADAS) {
-    assert.ok(o.filas.length >= 1 && o.filas.length <= 5, `${o.tema}: de 1 a 5 filas`);
-    assert.ok(o.columnas * 16 <= 160 - 32, `${o.tema}: ${o.columnas} columnas no dejan recorrido`);
-  }
+test('cada figura que pide la curva está dibujada, y no sobra ninguna', () => {
+  const pedidas = new Set(OLEADAS.flatMap((o) => o.filas.map((f) => f.figura)));
+  assert.deepEqual([...pedidas].filter((p) => !(p in POR_NOMBRE)), []);
+  assert.deepEqual(Object.keys(POR_NOMBRE).filter((n) => !pedidas.has(n)), []);
 });
 
 test('cada bicho: 12 a 14 nativos, dos cuadros de marcha y contorno en la tinta', () => {
-  const bichos = new Set(OLEADAS.flatMap((o) => o.filas.map((e) => e.figura)));
+  const bichos = new Set(Object.values(POR_NOMBRE));
   for (const f of bichos) {
     assert.equal(f.ancho, ANCHO_BICHO);
     assert.equal(f.alto, ALTO_BICHO);
@@ -99,9 +102,10 @@ test('cada bicho: 12 a 14 nativos, dos cuadros de marcha y contorno en la tinta'
 
 test('en las oleadas de un solo bicho la fila de arriba es otra silueta (UX-41 §4)', () => {
   for (const o of OLEADAS) {
-    const ids = new Set(o.filas.map((e) => e.id));
+    const ids = new Set(o.filas.map((f) => bichoDe(f.figura)));
     if (ids.size !== 1) continue;
-    assert.notEqual(o.filas[0]!.figura, o.filas[1]!.figura, o.tema);
+    assert.ok(o.filas[0]!.figura.endsWith(':arriba'), o.tema);
+    assert.notEqual(POR_NOMBRE[o.filas[0]!.figura], POR_NOMBRE[o.filas[1]!.figura], o.tema);
   }
 });
 
