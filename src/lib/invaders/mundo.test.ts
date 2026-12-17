@@ -100,7 +100,7 @@ test('si te pegan perdés una nave, el juego se congela y volvés parpadeando', 
   jugar(m, ESPERA.golpe);
   assert.equal(m.fase, 'jugando');
   assert.ok(m.nave.gracia > 0, 'vuelve con su rato de gracia');
-  assert.deepEqual(m.tirosBichos, [], 'se limpian las balas');
+  assert.equal(m.tirosBichos.length, 0, 'se limpian las balas');
   // Con gracia, ni tira ni lo tocan.
   m.tirosBichos.push({ x: m.nave.x + 8, y: NAVE_Y, vel: 2, clase: 'recto' });
   avanzar(m, TIRANDO);

@@ -1,0 +1,462 @@
+/**
+ * La isla de "Alien Duce invaders" (`D-96`, `UX-41`).
+ *
+ * Tres trabajos y ninguno más, como la del plataformas: **escuchar** el mando (la tira o el
+ * teclado), **pasarle el tiempo** al mundo (`invaders/mundo.ts`, que decide todo) y
+ * **mostrar** lo que quedó: el área la pinta `invaders/pintor.ts`, y lo que se lee —el
+ * marcador, el rótulo de oleada, los avisos, la tarjeta— va en HTML, con el texto de
+ * `invaders/copy.ts`.
+ *
+ * **La tira** (`UX-41` §1) es relativa: el dedo que se corre lleva la nave tanto como se
+ * corrió (el ancho de la tira es el ancho del campo), y mientras está apoyado, dispara. La
+ * nave va a su velocidad, aunque el dedo vaya más rápido.
+ *
+ * El sonido (los efectos en 8 bits, la marcha y *Alien Duce*) es la fase 4 (`D-96` punto 2).
+ *
+ * No se escribe nada con `innerHTML`, como en el resto de las islas.
+ */
+
+import { leerPaleta } from '../lib/bondi/tintas.ts';
+import { AVISOS, CAMBIO, GANASTE, MARCA, MARCADOR, OLEADAS, PERDISTE, PORTADA, RESULTADO, SELLOS } from '../lib/invaders/copy.ts';
+import {
+  ANCHO,
+  ANCHO_NAVE,
+  ALTO,
+  ESPERA,
+  crearMundo,
+  jugarTiempo,
+  type Curva,
+  type Evento,
+  type Mando,
+  type Mundo,
+} from '../lib/invaders/mundo.ts';
+import { armarTaller, pintarCuadro, pintarNaveSuelta, type Hoja, type Taller } from '../lib/invaders/pintor.ts';
+import { botonCompartir } from './compartir.ts';
+
+type Estado = 'portada' | 'jugando' | 'pausa' | 'fin';
+
+const CLAVE_MARCA = 'fichin.invaders.marca';
+
+function $(id: string): HTMLElement | null {
+  return document.getElementById(id);
+}
+
+function el<K extends keyof HTMLElementTagNameMap>(tag: K, clase: string, texto?: string): HTMLElementTagNameMap[K] {
+  const n = document.createElement(tag);
+  n.className = clase;
+  if (texto !== undefined) n.textContent = texto;
+  return n;
+}
+
+function guardado(clave: string): string | null {
+  try {
+    return localStorage.getItem(clave);
+  } catch {
+    return null;
+  }
+}
+
+function guardar(clave: string, valor: string): void {
+  try {
+    localStorage.setItem(clave, valor);
+  } catch {
+    /* sin lugar donde guardar, se juega igual */
+  }
+}
+
+function arrancar(): void {
+  const canvas = $('juego') as HTMLCanvasElement | null;
+  const tubo = $('tubo');
+  const sembrado = $('curva-invaders');
+  const tarjeta = $('tarjeta');
+  if (!canvas || !tubo || !sembrado || !tarjeta) return;
+
+  const pincel = canvas.getContext('2d', { alpha: false });
+  const paleta = leerPaleta((nombre) => getComputedStyle(document.documentElement).getPropertyValue(nombre));
+  if (!pincel || !paleta) {
+    tarjeta.replaceChildren(el('p', 'bondi-tarjeta-linea', PORTADA.sinDibujo));
+    return;
+  }
+  pincel.imageSmoothingEnabled = false;
+
+  const curva = JSON.parse(sembrado.textContent ?? '{}') as Curva;
+  const TOTAL = curva.oleadas.length;
+
+  const fabrica = (ancho: number, alto: number): Hoja => {
+    const lienzo = document.createElement('canvas');
+    lienzo.width = ancho;
+    lienzo.height = alto;
+    const p = lienzo.getContext('2d')!;
+    p.imageSmoothingEnabled = false;
+    return { lienzo, pincel: p, ancho, alto };
+  };
+  const taller: Taller = armarTaller(paleta, fabrica);
+  const quietud = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  // ---- Lo que cambia ---------------------------------------------------------------------
+
+  let estado: Estado = 'portada';
+  let mundo: Mundo = crearMundo(curva, semillaNueva());
+  let sobra = 0;
+  let antes = 0;
+  const mando: Mando = { izquierda: false, derecha: false, disparo: false, hacia: null };
+  const teclado = { izquierda: false, derecha: false, disparo: false };
+  /** Adónde lleva el dedo a la nave, en píxeles del área; `null` sin dedo apoyado. */
+  let objetivo: number | null = null;
+  let dedoX = 0;
+  let dedo: number | null = null;
+
+  /** Cada partida, una semilla: el mundo es puro, pero dos partidas no tienen por qué ser iguales. */
+  function semillaNueva(): number {
+    return (Date.now() & 0x7fffffff) | 1;
+  }
+
+  // ---- El tamaño del área (`UX-41` §2: escalas enteras) ---------------------------------
+
+  function medir(): void {
+    const disponible = Math.max(160, tubo!.clientWidth - 8);
+    const tope = window.innerHeight >= 800 ? 3 : 2;
+    const entera = Math.min(tope, Math.floor(disponible / ANCHO));
+    const escala = entera >= 2 ? entera : Math.max(1, disponible / ANCHO);
+    canvas!.style.width = `${ANCHO * escala}px`;
+    canvas!.style.height = `${ALTO * escala}px`;
+  }
+
+  // ---- El marcador -----------------------------------------------------------------------
+
+  const hudPuntos = $('hud-puntos');
+  const hudVidas = $('hud-vidas');
+  const hudNaves = $('hud-naves');
+  const hudMarca = $('hud-marca');
+  const hudOleada = $('hud-oleada');
+  const marcador = $('marcador');
+  let pintado = '';
+
+  function marcaGuardada(): number {
+    return Number(guardado(CLAVE_MARCA) ?? '0') || 0;
+  }
+
+  function actualizarMarcador(): void {
+    const firma = `${mundo.vidas}|${mundo.puntos}|${mundo.indice}`;
+    if (firma === pintado) return;
+    pintado = firma;
+    if (hudPuntos) hudPuntos.textContent = String(mundo.puntos).padStart(5, '0');
+    if (hudVidas) hudVidas.textContent = String(mundo.vidas);
+    if (hudOleada) hudOleada.textContent = `${mundo.indice + 1}/${TOTAL}`;
+    if (hudMarca) hudMarca.textContent = String(Math.max(marcaGuardada(), 0));
+    if (hudNaves) {
+      const naves = Array.from({ length: Math.max(0, mundo.vidas) }, () => {
+        const c = document.createElement('canvas');
+        c.width = ANCHO_NAVE;
+        c.height = 12;
+        const p = c.getContext('2d');
+        if (p) pintarNaveSuelta(p, taller);
+        return c;
+      });
+      hudNaves.replaceChildren(...naves);
+    }
+    marcador?.setAttribute('aria-label', MARCADOR.dicho(mundo.vidas, mundo.puntos, mundo.indice + 1, TOTAL));
+  }
+
+  // ---- Los avisos y el rótulo de la oleada ----------------------------------------------
+
+  const avisoVisible = $('aviso-visible');
+  const avisoLector = $('aviso-juego');
+  const rotulo = $('rotulo-oleada');
+  let relojAviso = 0;
+  let relojRotulo = 0;
+
+  function avisar(texto: string): void {
+    if (avisoLector) avisoLector.textContent = texto;
+    if (!avisoVisible) return;
+    avisoVisible.textContent = texto;
+    avisoVisible.hidden = false;
+    window.clearTimeout(relojAviso);
+    relojAviso = window.setTimeout(() => {
+      avisoVisible.hidden = true;
+    }, 2000);
+  }
+
+  /** El número y el verso de la oleada que entra (`UX-41` §3.3): aparece y se va, sin fundido. */
+  function rotular(indice: number): void {
+    const tema = curva.oleadas[indice]?.tema ?? '';
+    const numero = CAMBIO.entra(indice + 1, TOTAL);
+    const verso = OLEADAS[tema] ?? '';
+    if (avisoLector) avisoLector.textContent = `${numero}: ${verso}.`;
+    if (!rotulo) return;
+    rotulo.replaceChildren(el('span', 'bondi-rotulo-cuadra-numero', numero), el('span', 'bondi-rotulo-cuadra-nombre', verso));
+    rotulo.hidden = false;
+    window.clearTimeout(relojRotulo);
+    relojRotulo = window.setTimeout(() => {
+      rotulo.hidden = true;
+    }, (ESPERA.cambio / 60) * 1000 + 300);
+  }
+
+  // ---- La tarjeta ------------------------------------------------------------------------
+
+  const sellos = $('sellos');
+  const botonPausa = $('pausa') as HTMLButtonElement | null;
+
+  function boton(texto: string, clase: string, alTocar: () => void): HTMLButtonElement {
+    const b = el('button', clase, texto);
+    b.type = 'button';
+    b.addEventListener('click', alTocar);
+    return b;
+  }
+
+  function tarjetaFinal(): void {
+    const ganada = mundo.fase === 'ganado';
+    const puntos = mundo.puntos;
+    const oleada = mundo.indice + 1;
+    const bichos = mundo.abatidos;
+    // La marca se guarda en el momento del fin, no en el toque de un botón (`UX-41` §3.7).
+    const vieja = marcaGuardada();
+    const esMarca = puntos > vieja;
+    if (esMarca) guardar(CLAVE_MARCA, String(puntos));
+    pintado = '';
+
+    const { boton: compartir, salida } = botonCompartir(RESULTADO, () => ({
+      texto: ganada ? RESULTADO.paraCompartirCompleta(puntos) : RESULTADO.paraCompartirCorta(bichos, oleada),
+      url: new URL(window.location.pathname, window.location.origin).href,
+    }));
+    compartir.className = 'secundario firma';
+
+    const titulo = el('h2', 'bondi-tarjeta-titulo', ganada ? GANASTE.titulo : PERDISTE.titulo);
+    titulo.id = 'tarjeta-titulo';
+    const tema = curva.oleadas[mundo.indice]?.tema ?? '';
+    const lineas = ganada
+      ? [GANASTE.puntos(puntos), PERDISTE.bichos(bichos)]
+      : [
+          ...(mundo.motivo === 'invasion' ? [AVISOS.bajaron] : []),
+          PERDISTE.hasta(oleada, OLEADAS[tema] ?? ''),
+          PERDISTE.bichos(bichos),
+          PERDISTE.puntos(puntos),
+        ];
+    lineas.push(esMarca ? MARCA.marcaNueva : MARCA.marca(vieja));
+
+    const fila = el('div', 'bondi-tarjeta-botones');
+    const otra = boton(RESULTADO.deNuevo, 'primario', empezar);
+    const volver = el('a', 'secundario bondi-salir', RESULTADO.volver);
+    volver.href = '/';
+    fila.append(otra, compartir, volver);
+
+    const piezas: HTMLElement[] = [titulo];
+    if (esMarca) piezas.push(el('p', 'invaders-sello', MARCA.sello));
+    piezas.push(...lineas.map((l) => el('p', 'bondi-tarjeta-linea', l)), fila, salida);
+    tarjeta!.replaceChildren(...piezas);
+    tarjeta!.hidden = false;
+    otra.focus({ preventScroll: true });
+    if (avisoLector) avisoLector.textContent = lineas.join(' ');
+  }
+
+  // ---- Empezar, parar, seguir ------------------------------------------------------------
+
+  function ponerEstado(nuevo: Estado): void {
+    estado = nuevo;
+    document.body.dataset.invaders = nuevo;
+    if (sellos) sellos.hidden = nuevo === 'portada' || nuevo === 'fin';
+    if (botonPausa) {
+      botonPausa.hidden = !(nuevo === 'jugando' || nuevo === 'pausa');
+      botonPausa.textContent = nuevo === 'pausa' ? SELLOS.seguir : SELLOS.pausa;
+    }
+  }
+
+  function empezar(): void {
+    mundo = crearMundo(curva, semillaNueva());
+    sobra = 0;
+    antes = 0;
+    pintado = '';
+    tarjeta!.hidden = true;
+    ponerEstado('jugando');
+    rotular(0);
+    canvas!.focus({ preventScroll: true });
+    // El área y la tira a la vista: en un teléfono es lo que se mira y lo que se toca.
+    document.querySelector('.bondi-fichin')?.scrollIntoView({ block: 'start', behavior: 'auto' });
+  }
+
+  function pausar(si: boolean): void {
+    if (si && estado === 'jugando') {
+      ponerEstado('pausa');
+      avisar(SELLOS.enPausa);
+      soltarDedo();
+    } else if (!si && estado === 'pausa') {
+      ponerEstado('jugando');
+      antes = 0;
+      if (avisoVisible) avisoVisible.hidden = true;
+    }
+  }
+
+  // ---- Lo que pasó en el cuadro ----------------------------------------------------------
+
+  function atender(eventos: readonly Evento[]): void {
+    for (const e of eventos) {
+      switch (e) {
+        case 'golpe':
+          if (mundo.vidas > 0) avisar(AVISOS.tocaron(mundo.vidas));
+          break;
+        case 'invasion':
+          avisar(AVISOS.bajaron);
+          break;
+        case 'limpia':
+          if (mundo.fase === 'cambio') rotular(mundo.indice + 1);
+          else if (avisoLector) avisoLector.textContent = CAMBIO.limpia;
+          break;
+        default:
+          break;
+      }
+    }
+  }
+
+  // ---- El cuadro -------------------------------------------------------------------------
+
+  const tiraNave = $('tira-nave') as HTMLCanvasElement | null;
+  const tira = $('tira');
+  const pincelTira = tiraNave?.getContext('2d') ?? null;
+  if (pincelTira) {
+    pincelTira.imageSmoothingEnabled = false;
+    pintarNaveSuelta(pincelTira, taller);
+  }
+
+  function correrEstampa(): void {
+    if (!tiraNave || !tira) return;
+    const util = tira.clientWidth - 48;
+    const fraccion = (mundo.nave.x + ANCHO_NAVE / 2 - ANCHO / 2) / (ANCHO - ANCHO_NAVE);
+    tiraNave.style.transform = `translateX(${Math.round(fraccion * util)}px)`;
+  }
+
+  function cuadro(ahora: number): void {
+    window.requestAnimationFrame(cuadro);
+    const dt = antes === 0 ? 0 : Math.min(0.1, (ahora - antes) / 1000);
+    antes = ahora;
+
+    if (estado === 'jugando') {
+      mando.izquierda = teclado.izquierda;
+      mando.derecha = teclado.derecha;
+      mando.disparo = teclado.disparo || dedo !== null;
+      mando.hacia = objetivo;
+      const jugado = jugarTiempo(mundo, mando, sobra, dt);
+      sobra = jugado.sobra;
+      atender(jugado.eventos);
+      if (mundo.fase === 'terminado' || mundo.fase === 'ganado') {
+        ponerEstado('fin');
+        soltarDedo();
+        tarjetaFinal();
+      }
+    }
+
+    pintarCuadro(pincel!, taller, mundo, { quieto: quietud.matches });
+    actualizarMarcador();
+    correrEstampa();
+  }
+
+  // ---- El teclado ------------------------------------------------------------------------
+
+  const TECLAS: Readonly<Record<string, 'izquierda' | 'derecha' | 'disparo'>> = {
+    ArrowLeft: 'izquierda',
+    KeyA: 'izquierda',
+    ArrowRight: 'derecha',
+    KeyD: 'derecha',
+    Space: 'disparo',
+  };
+
+  window.addEventListener('keydown', (e) => {
+    if (e.code === 'KeyP' || e.code === 'Escape') {
+      if (estado === 'jugando') pausar(true);
+      else if (estado === 'pausa') pausar(false);
+      return;
+    }
+    const cual = TECLAS[e.code];
+    if (!cual) return;
+    if (estado === 'pausa') {
+      pausar(false);
+      return;
+    }
+    if (estado !== 'jugando') return;
+    // Un botón enfocado toma su espacio: la barra dispara solo con el foco en el juego.
+    if (e.code === 'Space' && e.target instanceof HTMLButtonElement) return;
+    e.preventDefault();
+    teclado[cual] = true;
+  });
+  window.addEventListener('keyup', (e) => {
+    const cual = TECLAS[e.code];
+    if (cual) teclado[cual] = false;
+  });
+  window.addEventListener('blur', () => {
+    teclado.izquierda = teclado.derecha = teclado.disparo = false;
+    soltarDedo();
+  });
+
+  // ---- La tira: el dedo que se corre mueve, el apoyado dispara ---------------------------
+
+  function soltarDedo(): void {
+    dedo = null;
+    objetivo = null;
+    tira?.classList.remove('invaders-tira--apoyada');
+  }
+
+  if (tira) {
+    tira.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      if (estado === 'pausa') pausar(false);
+      if (estado !== 'jugando' || dedo !== null) return;
+      try {
+        tira.setPointerCapture(e.pointerId);
+      } catch {
+        /* un puntero que ya se fue */
+      }
+      dedo = e.pointerId;
+      dedoX = e.clientX;
+      objetivo = mundo.nave.x + ANCHO_NAVE / 2;
+      tira.classList.add('invaders-tira--apoyada');
+    });
+    tira.addEventListener('pointermove', (e) => {
+      if (e.pointerId !== dedo || objetivo === null) return;
+      // Ganancia 1 : 1: el ancho de la tira es el ancho del campo (`UX-41` §1).
+      const ganancia = ANCHO / Math.max(1, tira.clientWidth);
+      objetivo = Math.max(ANCHO_NAVE / 2, Math.min(ANCHO - ANCHO_NAVE / 2, objetivo + (e.clientX - dedoX) * ganancia));
+      dedoX = e.clientX;
+    });
+    for (const fin of ['pointerup', 'pointercancel', 'lostpointercapture'] as const) {
+      tira.addEventListener(fin, (e) => {
+        if (e.pointerId === dedo) soltarDedo();
+      });
+    }
+    tira.addEventListener('contextmenu', (e) => e.preventDefault());
+  }
+
+  // Volvé a jugar tocando el área cuando la tarjeta está arriba (`UX-41` §3.9).
+  canvas.addEventListener('pointerup', () => {
+    if (estado === 'fin') empezar();
+  });
+
+  // ---- Los sellos ------------------------------------------------------------------------
+
+  botonPausa?.addEventListener('click', () => pausar(estado === 'jugando'));
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) pausar(true);
+  });
+
+  $('jugar')?.addEventListener('click', empezar);
+
+  window.addEventListener('resize', medir);
+  window.addEventListener('orientationchange', medir);
+  medir();
+  ponerEstado('portada');
+  actualizarMarcador();
+  window.requestAnimationFrame(cuadro);
+
+  if (import.meta.env.DEV) {
+    // Para mirar el juego sin jugarlo entero: solo en desarrollo, no llega a lo publicado.
+    (window as unknown as { invaders: unknown }).invaders = {
+      mundo: () => mundo,
+      estado: () => estado,
+      empezar,
+      oleada: (i: number) => {
+        mundo.indice = Math.max(0, i - 1);
+        for (const b of mundo.bichos) b.vivo = false;
+      },
+    };
+  }
+}
+
+arrancar();

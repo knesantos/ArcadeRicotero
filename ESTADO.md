@@ -7,7 +7,7 @@
 
 **Última actualización:** 2026-12-17
 
-> ## 👾 ALIEN DUCE INVADERS, FASES 0 A 2 (2026-12-17) — `IDEA-17`, `D-96`, `US-13`
+> ## 👾 ALIEN DUCE INVADERS, FASES 0 A 3 (2026-12-17) — `IDEA-17`, `D-96`, `US-13`
 >
 > Rama `worktree-matamarcianos`, sobre `main` en `dc3813b`. Pedido del usuario: *"Agrega una idea de juego con bastante
 > prioridad, un space invaders con la nave de bondi a finisterre"*. `producto` la guardó como `IDEA-17` en
@@ -29,8 +29,26 @@
 >   frente con él colgado al costado. **No suma ni una tinta:** usa las `--bn-*` de `D-94`, así que no
 >   hubo paso por el lienzo. `figuras.test.ts` cuida medidas, tintas, contorno, las siete oleadas y
 >   que estén los 17. Las vistas previas se arman con un script del scratchpad, no del repo.
-> - **Próximo paso, fase 3:** el juego en sí. Va `mundo.ts` (oleadas, marcha, tiros, vidas) con su
->   piloto, el pintor, la página, la tarjeta, el casete del portal y `copy.ts` desde `CNT-43`.
+> - **Fase 3, hecha: el juego se juega**, en `/juegos/alien-duce-invaders/`.
+>   - **Motor.** El mundo puro va en `invaders/mundo.ts`, con el molde de `D-94`.
+>   - **Curva.** Está en `src/data/invaders.json`, con schema y guardas en `curva.ts`.
+>   - **Piloto y calibración.** El piloto limpia las 7 oleadas con tres semillas, en ~1:50. Un torpe pierde las tres naves
+>     en la primera. Uno que apunta y no esquiva cae entre la 2 y la 6. **Falta calibrar con gente:** las oleadas de una
+>     persona van a durar más que los ~15 s del piloto.
+>   - **Dibujo.** El pintor (`invaders/pintor.ts`) dibuja el cielo en bandas, la ciudad lejos y la vereda.
+>     `pintor.test.ts` comprueba que no se cuela una tinta.
+>   - **Isla.** `partida-invaders.ts` maneja la tira de mando, el teclado, la pausa, el rótulo de oleada, la tarjeta con
+>     sello de marca nueva y el compartir con texto y enlace.
+>   - **Copy.** `invaders/copy.ts` sale de `CNT-43` y lo audita `voz.test.ts`.
+>   - **Página.** Reusa el mueble de `bondi.css`; `invaders.css` suma la tira.
+>   - **Portal.** El casete va pegado al del plataformas, con un detalle nuevo de la contratapa: la lista «Niveles de
+>     estación» (`bondi-niveles`).
+> - **Verificado:** `npm test` (2795), `npm run check` y `npm run build` en verde. Una partida jugada en la vista previa, con
+>   teclado: la oleada forma, se dispara, se pierden las naves, la tarjeta guarda la marca.
+> - **Próximo paso, fase 4:**
+>   - **Sonido.** Efectos en 8 bits, la marcha que se apura y *Alien Duce* durante la partida, como pide `D-96` punto 2.
+>   - **Tarjeta con imagen.** `US-13` criterio 8; hoy compartir manda solo texto y enlace.
+>   - **Prueba y PR.** Revisor, prueba en un teléfono de verdad (la tira solo se ve con dedo) y el PR.
 > - **Presupuesto** (medido contra la sesión de `D-94`): 3 a 5 M de tokens nuevos, 100 a 180 M leídos de caché, 0,6 a 1 M
 >   de salida, en 2 sesiones y 1 a 3 días.
 

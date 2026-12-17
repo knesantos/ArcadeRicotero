@@ -940,6 +940,14 @@ const ISLAS: Readonly<Record<string, Tablero | SinTablero>> = {
     estados: ['.bondi-tecla--apretada', '.bondi-naipe--tenido', '.bondi-valor--apura'],
     hoja: 'src/styles/bondi.css',
   },
+  // `D-96`: "Alien Duce invaders". Su único estado es el dedo apoyado en la tira de mando, y no
+  // es solo color: es el borde entero el que cambia de tinta.
+  'partida-invaders.ts': {
+    juego: 'D-96, alien duce invaders',
+    fuente: leer('src/scripts/partida-invaders.ts'),
+    estados: ['.invaders-tira--apoyada'],
+    hoja: 'src/styles/invaders.css',
+  },
 
   // Lo que comparten los dos juegos de sacar temas (`US-02` y `US-07`): la columna arriba
   // del teclado, las casillas de la vuelta y la escalerita del resultado. Sus estados viven
