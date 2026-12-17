@@ -7,7 +7,7 @@
 
 **Última actualización:** 2026-12-17
 
-> ## 👾 ALIEN DUCE INVADERS, FASES 0 Y 1 (2026-12-17) — `IDEA-17`, `D-96`, `US-13`
+> ## 👾 ALIEN DUCE INVADERS, FASES 0 A 2 (2026-12-17) — `IDEA-17`, `D-96`, `US-13`
 >
 > Rama `worktree-matamarcianos`, sobre `main` en `dc3813b`. Pedido del usuario: *"Agrega una idea de juego con bastante
 > prioridad, un space invaders con la nave de bondi a finisterre"*. `producto` la guardó como `IDEA-17` en
@@ -22,7 +22,15 @@
 > - **Fase 1 hecha:** `US-13` y `BR-41`..`BR-45` (`PRD-matamarcianos.md`: 7 oleadas, una por tema, ~2:35), `UX-41` (tira de
 >   mando de 144 px: el dedo que se corre mueve, el apoyado dispara; área 160×208 a escala entera) y `CNT-43` (títulos de oleada
 >   con versos del cancionero, casete «Estás frito, angelito.»). `IDEA-17` marcada promovida, con la ficha corregida (`IDEA-04` ya es `D-94`; el motor es el de `D-94`, no Kaplay).
-> - **Próximo paso, fase 2:** el pixel de la nave y de los 17 bichos, sobre el molde de `src/lib/bondi/`.
+> - **Fase 2, hecha:** el pixel, en `src/lib/invaders/figuras.ts`. Tiene la nave (el casco remachado
+>   de la tapa con el ojo de buey prendido, de 16 × 12), los 17 bichos en 14 × 12 con dos cuadros de
+>   marcha, las variantes de la fila de arriba (sirena de Drogocop, flores de la novia, techo violeta
+>   del Zumba), los dos tiros y el estallido, que se saca de la silueta. El Zumba va como el bondi de
+>   frente con él colgado al costado. **No suma ni una tinta:** usa las `--bn-*` de `D-94`, así que no
+>   hubo paso por el lienzo. `figuras.test.ts` cuida medidas, tintas, contorno, las siete oleadas y
+>   que estén los 17. Las vistas previas se arman con un script del scratchpad, no del repo.
+> - **Próximo paso, fase 3:** el juego en sí. Va `mundo.ts` (oleadas, marcha, tiros, vidas) con su
+>   piloto, el pintor, la página, la tarjeta, el casete del portal y `copy.ts` desde `CNT-43`.
 > - **Presupuesto** (medido contra la sesión de `D-94`): 3 a 5 M de tokens nuevos, 100 a 180 M leídos de caché, 0,6 a 1 M
 >   de salida, en 2 sesiones y 1 a 3 días.
 
