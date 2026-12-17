@@ -2439,6 +2439,49 @@
   --bn-mar-sombra: #142a4d;
   --bn-mar-luz: #6fa3c9;
   --bn-niebla: #4a5088; /* la madrugada, después de la tormenta */
+
+  /* ------------------------------------------------------------------
+     La noche de "Toxi Taxi" (`D-95`): las tintas del área de juego del taxi. Prefijo `--tx-`,
+     y son de ese juego y de nadie más: lo que pasa adentro del tubo es pixel (`D-41`).
+
+     El tema es de *La mosca y la sopa*, así que lo que guía es de esa tapa (`RES-37`), por
+     alias y sin duplicar el hex: el naranja quemado marca adónde hay que ir y el petróleo
+     techa los lugares. El taxi es negro y amarillo, como los de la calle. El resto se eligió
+     a ojo alrededor de eso; no está medido en ninguna tapa y no dice estarlo. La isla las
+     lee con `getComputedStyle` y `taxi/tintas.ts` lleva la lista: una tinta que el dibujo
+     nombra y acá no está rompe `taxi/dibujo.test.ts`.
+     ------------------------------------------------------------------ */
+  --tx-noche: #07080f; /* lo que no se ve */
+  --tx-asfalto: #25262f;
+  --tx-asfalto-luz: #4a4c5a; /* la raya del medio */
+  --tx-vereda: #8d8a84;
+  --tx-vereda-sombra: #5f5d5a;
+  --tx-techo-1: #5b4a52; /* los techos de las manzanas */
+  --tx-techo-2: #4a5560;
+  --tx-techo-3: #6a5a44;
+  --tx-techo-sombra: #2e2a33;
+  --tx-tanque: #b9b4a6; /* el tanque de agua, la claraboya */
+  --tx-pasto: #2f6b45;
+  --tx-pasto-luz: #4d9460;
+  --tx-arbol: #1b4530;
+  --tx-arbol-luz: #2c6a47;
+  --tx-cal: #e8e4d6; /* las rayas de la cancha, el monumento */
+  --tx-jaula: #a9a79f; /* los barrotes */
+  --tx-lugar: var(--disco-la-mosca-y-la-sopa-apoyo); /* el techo de un lugar: el petróleo de la tapa */
+  --tx-lugar-luz: #2a7f92;
+  --tx-toldo: #c63d2c;
+  --tx-amarillo: #f2c230; /* el techo del taxi, el cordón de la parada */
+  --tx-amarillo-sombra: #a87f16;
+  --tx-tinta: #0a0912; /* la chapa negra, el contorno */
+  --tx-vidrio: #7fb7c9;
+  --tx-faro: #fff3c4;
+  --tx-sombra: #3b2a55; /* el otro taxi */
+  --tx-ojo: #e8503a; /* sus dos luces */
+  --tx-mosca: #14121a;
+  --tx-mosca-ala: #b8c2d0;
+  --tx-destino: var(--disco-la-mosca-y-la-sopa-tinta); /* adónde hay que ir: el naranja de la tapa */
+  --tx-piel: #e9b58c; /* el pasaje que espera */
+  --tx-fiera: #d9432f;
 }
 
 * {

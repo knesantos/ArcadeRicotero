@@ -17,6 +17,7 @@ import * as masOMenos from './mas-o-menos/copy.ts';
 import * as recital from './recital/copy.ts';
 import * as bestiario from './bestiario/copy.ts';
 import * as bondi from './bondi/copy.ts';
+import * as taxi from './taxi/copy.ts';
 import { FILAS } from './ponelos/filas.ts';
 import { textosVisibles as textosDeLasRedes, type Calendario } from './difusion/calendario.ts';
 
@@ -77,6 +78,8 @@ const MODULOS: ReadonlyArray<readonly [string, Record<string, unknown>]> = [
   ['skayboy', skayboy],
   // `D-94`, "Último bondi a Finisterre". Entra con el juego, por la misma lección.
   ['bondi', bondi],
+  // `D-95`, "Toxi Taxi". Entra con el juego, por la misma lección.
+  ['taxi', taxi],
   // `US-10`, el del 2026-09-25. Entra con el juego, por la misma lección. Las cadenas son
   // de `CNT-25`; las preguntas de los datos a mano viven en el JSON y las mira el recolector
   // del banco, más abajo.
