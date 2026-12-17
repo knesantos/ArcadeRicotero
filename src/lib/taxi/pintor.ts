@@ -294,19 +294,38 @@ function pintarNoche(p: Pincel, tinta: string, cx: number, cy: number, radio: nu
   }
 }
 
-const PUNTA_GRANDE = [[-5, 7], [-1, 5], [3, 3], [6, 1]] as const;
-const PUNTA_CHICA = [[-3, 5], [0, 3], [3, 1]] as const;
+/**
+ * La flecha, dibujada a mano en dos poses: derecho (al este) y en diagonal (al noreste). Las
+ * otras seis salen de girarlas de a cuarto de vuelta. Una cuenta de triángulos a esta escala
+ * daba manchas que no apuntaban a ningún lado.
+ */
+const FLECHA_DERECHA = ['...#...', '...##..', '######.', '#######', '######.', '...##..', '...#...'] as const;
+const FLECHA_DIAGONAL = ['..#####', '....###', '...####', '..###.#', '.###...', '###....', '.#.....'] as const;
 
-/** Una cuña que apunta: cuadrados cada vez más chicos hacia donde hay que ir. */
+/** Gira un dibujo cuadrado un cuarto de vuelta en el sentido del reloj. */
+function girar(filas: readonly string[]): string[] {
+  const n = filas.length;
+  return Array.from({ length: n }, (_, r) => Array.from({ length: n }, (_, c) => filas[n - 1 - c]![r]).join(''));
+}
+
+/** Las ocho flechas, en el orden de los ángulos de pantalla: este, sureste, sur… noreste. */
+const FLECHAS: readonly (readonly string[])[] = (() => {
+  const vueltas = (f: readonly string[], k: number): readonly string[] => (k === 0 ? f : vueltas(girar(f), k - 1));
+  return Array.from({ length: 8 }, (_, i) => (i % 2 === 0 ? vueltas(FLECHA_DERECHA, i / 2) : vueltas(FLECHA_DIAGONAL, ((i + 1) / 2) % 4)));
+})();
+
+/** Una flecha centrada en `(x, y)` que apunta a `(ux, uy)`, con borde de tinta. La grande va de a dos pixeles. */
 function pintarFlecha(p: Pincel, paleta: Paleta, tinta: Tinta, x: number, y: number, ux: number, uy: number, chica: boolean): void {
-  const pasos = chica ? PUNTA_CHICA : PUNTA_GRANDE;
-  for (const [lejos, lado] of pasos) {
-    const px = Math.round(x + ux * lejos - lado / 2);
-    const py = Math.round(y + uy * lejos - lado / 2);
-    rect(p, paleta.tinta, px - 1, py - 1, lado + 2, lado + 2);
-  }
-  for (const [lejos, lado] of pasos) {
-    rect(p, paleta[tinta], Math.round(x + ux * lejos - lado / 2), Math.round(y + uy * lejos - lado / 2), lado, lado);
+  const filas = FLECHAS[(Math.round(Math.atan2(uy, ux) / (Math.PI / 4)) + 8) % 8]!;
+  const g = chica ? 1 : 2;
+  const x0 = Math.round(x - (filas.length * g) / 2);
+  const y0 = Math.round(y - (filas.length * g) / 2);
+  for (const [borde, color] of [[1, paleta.tinta], [0, paleta[tinta]]] as const) {
+    filas.forEach((fila, r) => {
+      for (let c = 0; c < fila.length; c++) {
+        if (fila[c] === '#') rect(p, color, x0 + c * g - borde, y0 + r * g - borde, g + 2 * borde, g + 2 * borde);
+      }
+    });
   }
 }
 
@@ -343,17 +362,36 @@ function pintarTexto(p: Pincel, paleta: Paleta, tinta: Tinta, texto: string, x: 
 /** De qué viste el que espera: lo sortea el mundo (`pinta`). */
 const ROPAS: readonly Tinta[] = ['cal', 'toldo', 'vidrio', 'pasto-luz'];
 
-function pintarPasajero(p: Pincel, paleta: Paleta, hx: number, hy: number, pinta: number, fiera: boolean): void {
+/**
+ * Uno de a pie. El que espera (`mano` ≥ 0) para el taxi con el brazo en alto, y lo agita: con
+ * `mano` par lo tiene arriba, impar al costado. El que camina (`mano` < 0) va con los brazos abajo.
+ */
+function pintarPasajero(p: Pincel, paleta: Paleta, hx: number, hy: number, pinta: number, fiera: boolean, mano = -1): void {
   if (fiera) {
-    rect(p, paleta.tinta, hx - 3, hy - 3, 6, 6);
-    rect(p, paleta.fiera, hx - 2, hy - 2, 4, 4);
-    rect(p, paleta.cal, hx - 1, hy - 1, 1, 1);
-    rect(p, paleta.cal, hx + 1, hy - 1, 1, 1);
+    rect(p, paleta.tinta, hx - 4, hy - 4, 8, 8);
+    rect(p, paleta.fiera, hx - 3, hy - 3, 6, 6);
+    rect(p, paleta.cal, hx - 2, hy - 2, 1, 2);
+    rect(p, paleta.cal, hx + 1, hy - 2, 1, 2);
+    if (mano >= 0) {
+      // Las orejas, que se paran y se bajan.
+      const alta = mano % 2 === 0 ? 2 : 1;
+      rect(p, paleta.tinta, hx - 4, hy - 4 - alta, 3, alta);
+      rect(p, paleta.tinta, hx + 1, hy - 4 - alta, 3, alta);
+    }
     return;
   }
-  rect(p, paleta.tinta, hx - 2, hy - 3, 4, 6);
-  rect(p, paleta[ROPAS[pinta % ROPAS.length]!], hx - 1, hy - 1, 2, 3);
-  rect(p, paleta.piel, hx - 1, hy - 2, 2, 1);
+  rect(p, paleta.tinta, hx - 3, hy - 4, 6, 8);
+  rect(p, paleta.piel, hx - 1, hy - 3, 2, 2);
+  rect(p, paleta[ROPAS[pinta % ROPAS.length]!], hx - 2, hy - 1, 4, 4);
+  if (mano < 0) return;
+  // El brazo que para el taxi.
+  if (mano % 2 === 0) {
+    rect(p, paleta.tinta, hx + 2, hy - 8, 3, 6);
+    rect(p, paleta.piel, hx + 3, hy - 7, 1, 2);
+  } else {
+    rect(p, paleta.tinta, hx + 2, hy - 6, 5, 3);
+    rect(p, paleta.piel, hx + 5, hy - 5, 1, 1);
+  }
 }
 
 /** Cuánto paga, a la vista: una, dos o tres monedas en fila, centradas en `x`. */
@@ -448,10 +486,12 @@ export function pintarCuadro(p: Pincel, plano: Hoja, m: Mundo, paleta: Paleta, a
       if (!aLaVista(meta.x, meta.y, 20)) continue;
       if (m.fase === 'busca') pintarMarca(p, paleta[e.fiera ? 'fiera' : 'amarillo'], meta.x, meta.y, abre);
       if (!seVe(e)) continue;
-      const hx = meta.x + (q.ex - q.px) * 9;
-      const hy = meta.y + (q.ey - q.py) * 9;
-      pintarPasajero(p, paleta, hx, hy, e.pinta, e.fiera);
-      pintarMonedas(p, paleta, hx, hy - 8, pagaDe(c, e));
+      const hx = meta.x + (q.ex - q.px) * 8;
+      const hy = meta.y + (q.ey - q.py) * 8;
+      // Agita el brazo; apurado, más ligero.
+      pintarPasajero(p, paleta, hx, hy, e.pinta, e.fiera, Math.floor(t / (apurado(e) ? 7 : 14)));
+      // Lo que paga, adentro de la marca, donde frena el taxi: arriba del pasajero pisaba el cartel del lugar.
+      pintarMonedas(p, paleta, meta.x, meta.y - (q.ey - q.py) * 2, pagaDe(c, e));
     }
   }
 

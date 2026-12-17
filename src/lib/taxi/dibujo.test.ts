@@ -144,8 +144,10 @@ test('la cámara no muestra nada de afuera de la ciudad', () => {
   }
 });
 
-test('la primera noche se ve casi toda el área; después, la luz deja ver la esquina que viene', () => {
-  assert.ok(radioDeLuz(1) >= ALTO / 2);
+test('la primera noche se ve el área entera, aun con el taxi en una punta; después, la esquina que viene', () => {
+  // El área más ancha mide 320: del taxi en un rincón al rincón de enfrente no puede haber negro.
+  assert.ok(radioDeLuz(1) >= Math.hypot(320, ALTO), 'la primera noche no oscurece nada');
+  assert.ok(radioDeLuz(2) < Math.hypot(320, ALTO), 'la segunda ya cae');
   assert.ok(radioDeLuz(99) >= LADO * 2.5);
 });
 

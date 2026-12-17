@@ -8515,3 +8515,31 @@ tapar los efectos; el nivel es `NIVEL_PULSO`), y elegir pasaje, la paciencia y l
 calibrados con el piloto, no con gente. Para la próxima ronda, en orden: probarlo con el dedo y ajustar
 dificultad y volumen; tránsito o cortes de calle que obliguen a cambiar de camino; una pantalla de
 arranque que muestre las reglas dibujadas en vez de escritas; y una segunda ciudad.
+
+### Enmienda del 2026-12-17 (T-544): la pasada antes de integrar
+
+Pedido del usuario: *"en que estado quedo el juego? Ahora ya tiene mas costo subir juegos que no esten muy
+bien pulidos. Exploto de gente"*. No se integra hasta pasar una vuelta de pulido: se jugó en el navegador
+a 375 × 812, acostado y en la computadora, y un revisor en frío (subagente) leyó el código buscando lo que
+sufre un teléfono.
+
+1. **Se lee lo que hay que hacer.** El que espera para el taxi con el brazo en alto y lo agita (más
+   ligero si se está por ir); la fiera para las orejas. Las monedas de lo que paga van adentro de la
+   marca, donde frena el taxi: arriba del pasajero pisaban el cartel del lugar. Las flechas, dibujadas a
+   mano en ocho poses: la cuenta de triángulos daba manchas que no apuntaban a ningún lado.
+2. **La primera noche se ve la ciudad entera** (`LUZ_ENTERA`). Con el taxi contra un borde, media
+   pantalla negra parecía un juego roto. Desde la segunda noche oscurece como antes, corrido una noche, y
+   baja en unos tres segundos en vez de diecisiete.
+3. **El sonido vuelve** después de bloquear el teléfono: «Seguí» y «Jugá de nuevo» vuelven a despertar
+   la salida, que iOS suspende y no devuelve sola.
+4. **Acostado, el área se queda con el alto que dejan** el marcador, el rumbo, los sellos y el pie, en
+   vez de un porcentaje fijo que tiraba los sellos bajo el pliegue.
+5. **Las animaciones van por el reloj**, no por la cuenta de cuadros: a 120 Hz titilaban al doble. Fuera
+   de la partida se pinta a 15 cuadros por segundo, no a 60.
+6. Detalles: una notebook con pantalla táctil conserva la cruz y la bocina; el pulgar apoyado no
+   selecciona ni abre la lupa; P o Escape apretadas no alternan la pausa; el dedo que se suelta afuera
+   del área no queda armado; el sello de racha se va en la tarjeta final; el botón de sonido no dice
+   además "pulsado"; el piloto de desarrollo maneja una sola partida.
+
+**Queda, y es lo que importa:** jugarlo con el dedo en un teléfono de verdad y escucharlo. Eso no lo
+puede hacer el hilo principal.

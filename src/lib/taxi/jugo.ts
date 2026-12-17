@@ -164,7 +164,8 @@ export function animarJugo(j: Jugo, m: Mundo): void {
   j.luzX += (quiereX - j.luzX) * 0.07;
   j.luzY += (quiereY - j.luzY) * 0.07;
   const radio = radioDeLuz(m.noche);
-  j.radio = j.radio > radio ? Math.max(radio, j.radio - 0.25) : radio;
+  // Cae la noche: rápido mientras queda mucho por bajar, y despacio al final, en unos tres segundos.
+  j.radio = j.radio > radio ? Math.max(radio, j.radio - Math.max(0.25, (j.radio - radio) * 0.03)) : radio;
 }
 
 /** Cuánto corre la pantalla el sacudón, en pixeles enteros. */

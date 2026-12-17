@@ -126,7 +126,9 @@ function arrancar(): void {
   let ancho = 0;
   let sobra = 0;
   let antes = 0;
+  /** El reloj en sexagésimos de segundo: mueve titileos y moscas igual a 60 que a 120 Hz. */
   let cuadros = 0;
+  let pintado = -Infinity;
   /** Para dónde pidió doblar el mando desde el último paso, y si tocó bocina. */
   let pedida: Dir | null = null;
   let toquePendiente = false;
@@ -142,7 +144,11 @@ function arrancar(): void {
     const dpr = Math.min(3, window.devicePixelRatio || 1);
     const anchoCss = Math.max(160, tubo!.clientWidth);
     const apaisado = window.innerWidth > window.innerHeight;
-    const altoCss = Math.max(150, window.innerHeight * (apaisado ? 0.78 : 0.5));
+    // Acostado, el área se queda con lo que dejan el marcador, el rumbo, los sellos y el pie:
+    // con un porcentaje fijo los sellos caían bajo el pliegue, y ahí el dedo no corre la página.
+    const fichin = canvas!.closest<HTMLElement>('.taxi-fichin');
+    const resto = fichin ? fichin.getBoundingClientRect().height - canvas!.getBoundingClientRect().height : 0;
+    const altoCss = Math.max(150, apaisado ? window.innerHeight - resto - 12 : window.innerHeight * 0.5);
     let grano = Math.max(1, Math.ceil((anchoCss * dpr) / ANCHO_COMODO));
     const granoPorAlto = Math.max(1, Math.floor((altoCss * dpr) / ALTO));
     if (grano > granoPorAlto) grano = granoPorAlto;
@@ -243,8 +249,18 @@ function arrancar(): void {
 
   // ---- La partida ------------------------------------------------------------------------
 
+  /**
+   * iOS suspende la salida cuando el teléfono se bloquea o se cambia de app, y no la devuelve
+   * sola: se la vuelve a pedir en cada toque que retoma el juego (Seguí, Jugá de nuevo).
+   */
+  function redespertar(): void {
+    if (despierto) void despertarSalida();
+  }
+
   function empezar(): void {
+    redespertar();
     cortarTema();
+    desde = null;
     mundo = crearMundo(ciudad, (Date.now() ^ (Math.random() * 0x7fffffff)) | 0);
     jugo = crearJugo();
     rachaCortada = 0;
@@ -263,10 +279,13 @@ function arrancar(): void {
   function pausar(si: boolean): void {
     if (si && estado === 'jugando') {
       ponerEstado('pausa');
+      desde = null;
       pararLatido();
       avisar(SELLOS.enPausa, true);
     } else if (!si && estado === 'pausa') {
+      redespertar();
       ponerEstado('jugando');
+      desde = null;
       callarAviso();
       sobra = 0;
     }
@@ -279,6 +298,8 @@ function arrancar(): void {
     // Ya no hay a dónde ir: el rumbo se calla, y la próxima partida lo vuelve a decir.
     rumboDicho = '';
     if (rumbo) rumbo.textContent = '';
+    // La racha ya está en la tarjeta como la mejor de la noche: el sello de abajo se va.
+    if (sello) sello.hidden = true;
     const guita = mundo.guita;
     const viajes = mundo.viajes;
     const marcaVieja = Number(guardado(CLAVE_MARCA) ?? 0) || 0;
@@ -331,7 +352,10 @@ function arrancar(): void {
       else if (mundo.arranco) latir(mundo.noche, llevaALaFiera(mundo), segundosQueQuedan(mundo) <= APURA_SEG);
     }
     if (finDelAviso !== 0 && ahora > finDelAviso) callarAviso();
-    cuadros++;
+    // Fuera de la partida no se mueve nada que importe: se pinta a 15 cuadros, no a 60.
+    if (estado !== 'jugando' && ahora - pintado < 66) return;
+    pintado = ahora;
+    cuadros = Math.floor(ahora / (1000 / 60));
     pintarCuadro(pincel!, plano, mundo, paleta!, ancho, cuadros, quietud.matches, jugo);
   }
 
@@ -352,6 +376,7 @@ function arrancar(): void {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     const tecla = e.key.length === 1 ? e.key.toLowerCase() : e.key;
     if (tecla === 'p' || tecla === 'Escape') {
+      if (e.repeat) return;
       if (estado === 'jugando' || estado === 'pausa') pausar(estado === 'jugando');
       return;
     }
@@ -421,7 +446,7 @@ function arrancar(): void {
     pedida = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 1 : 3) : dy > 0 ? 2 : 0;
     desde = { id: e.pointerId, x: e.clientX, y: e.clientY };
   });
-  for (const fin of ['pointerup', 'pointercancel'] as const) {
+  for (const fin of ['pointerup', 'pointercancel', 'pointerleave'] as const) {
     canvas.addEventListener(fin, () => {
       desde = null;
     });
@@ -432,7 +457,6 @@ function arrancar(): void {
   function pintarSonido(): void {
     if (!botonSonido) return;
     botonSonido.textContent = estaCallado() ? SELLOS.conSonido : SELLOS.sinSonido;
-    botonSonido.setAttribute('aria-pressed', String(estaCallado()));
   }
 
   callar(guardado(CLAVE_SONIDO) === 'no');
@@ -484,6 +508,11 @@ function arrancar(): void {
         const { mandoDelPiloto } = await import('../lib/taxi/piloto.ts');
         if (piloto !== null) window.clearInterval(piloto);
         piloto = window.setInterval(() => {
+          // Maneja una partida sola: la que sigue la juega quien la empiece.
+          if (estado === 'final' && piloto !== null) {
+            window.clearInterval(piloto);
+            piloto = null;
+          }
           if (estado !== 'jugando') return;
           for (let i = 0; i < pasos && !mundo.terminado; i++) {
             avanzar(mundo, mandoDelPiloto(mundo));

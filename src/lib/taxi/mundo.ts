@@ -91,8 +91,13 @@ export const bono = (noche: number, cuadrasDelViaje: number = VIAJE_MINIMO): num
   Math.max(1, 5 - noche) + Math.round(cuadrasDelViaje * 0.14);
 /** A cuántos pixeles de camino viene la sombra: cada noche, más pegada. */
 export const largoDeSombra = (noche: number): number => Math.max(56, 104 - 8 * noche);
-/** El radio de lo que se ve alrededor del taxi, en pixeles: cada noche, menos. */
-export const radioDeLuz = (noche: number): number => Math.max(46, 150 - 16 * (noche - 1));
+/**
+ * El radio de lo que se ve alrededor del taxi, en pixeles. La primera noche se ve la ciudad
+ * entera: con el taxi contra un borde, media pantalla negra parecía un juego roto, y el que
+ * recién llega todavía está aprendiendo para dónde queda cada cosa. Desde la segunda, cada noche menos.
+ */
+export const LUZ_ENTERA = 400;
+export const radioDeLuz = (noche: number): number => (noche <= 1 ? LUZ_ENTERA : Math.max(46, 150 - 16 * (noche - 2)));
 /** Por cuánto se multiplica lo cobrado con esa racha encima. */
 export const vecesDeRacha = (racha: number): number => 1 + RACHA_SUMA * Math.min(RACHA_TOPE, Math.max(0, racha));
 

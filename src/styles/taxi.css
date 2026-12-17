@@ -170,6 +170,10 @@
 
 .juego-taxi #juego {
   display: block;
+  /* El pulgar apoyado no selecciona ni abre la lupa de iOS. */
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
   image-rendering: crisp-edges;
   image-rendering: pixelated;
   outline: none;
@@ -451,8 +455,9 @@
   color: var(--texto-tenue);
 }
 
-/* Donde hay mouse hay teclado: las teclas dibujadas sobran, y la línea dice cuáles son. */
-@media (hover: hover) and (pointer: fine) {
+/* Donde hay mouse y no hay pantalla táctil, hay teclado: las teclas dibujadas sobran, y la línea
+   dice cuáles son. Una notebook con pantalla táctil se queda con la cruz y la bocina. */
+@media (hover: hover) and (pointer: fine) and (not (any-pointer: coarse)) {
   .juego-taxi .taxi-mando {
     display: none;
   }
