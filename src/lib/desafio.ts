@@ -738,3 +738,112 @@ export function leerRecital(
   if (lugar === LUGAR_DESCAMPADO) return { lugar, ciudad, lista, bises };
   return { lugar, lista, bises };
 }
+
+// =========================================================================================
+// El reto de "Adiviná el tema" (`D-97`)
+// =========================================================================================
+
+/**
+ * El reto: **los mismos temas, en el mismo orden, y la marca del que retó.**
+ *
+ * El desafío de la forma `marcador` manda un número y el amigo juega otra vuelta, sorteada
+ * de nuevo: se comparan dos partidas distintas. El usuario pidió otra cosa (2026-12-17):
+ * *"te reto a adivinar las mismas que yo a ver quién es más rápido"*. Para eso el link tiene
+ * que llevar la vuelta entera, y lo que hizo el que retó en cada tema.
+ *
+ * Forma: `https://<sitio>/juegos/adivinar-el-tema/?g=tema#t=1.<temas>.<pasos>.<decimas>&n=Santi`
+ *
+ *   t  version 1, los slugs separados por `~`, un dígito por tema con el paso en que lo
+ *      sacó (0 = no salió, 1 a 6 = el escalón), y los tiempos en décimas separados por `~`
+ *   n  nombre del que retó, opcional, con la misma limpieza que el de `ADR-02`
+ *
+ * **Viaja por slug y no por índice**, a diferencia del recital: el pozo crece cada vez que
+ * aparece un fragmento nuevo, y un índice corrido haría que el amigo juegue otros temas que
+ * los que dice el link. Un slug que ya no existe vuelve `null` del lado de la isla.
+ *
+ * Va en el fragmento por la misma razón que el reparto (`ADR-06`): es carga, no dirección.
+ * Y queda **fuera de la unión `Desafio`**, como el recital (`D-72`): no es un puntaje que
+ * se lee en la portada, es una partida entera que se vuelve a jugar.
+ *
+ * Las marcas no se pueden confiar, igual que el puntaje de `ADR-02`: cualquiera edita la
+ * URL. Se muestran como lo que dice el otro que hizo.
+ */
+export const VERSION_RETO = 1;
+/** Una vuelta son 4 (`LARGO_VUELTA`); el techo deja aire sin abrir la puerta a cualquier cosa. */
+export const MAX_TEMAS_RETO = 8;
+/** El tope del reloj (`reloj.ts`, 99 minutos) en décimas: arriba de eso no es una marca. */
+export const MAX_DECIMAS_RETO = 99 * 60 * 10;
+/** Los pasos de la escalera (`escalera.ts`): 0 es "no salió". */
+export const MAX_PASO_RETO = 6;
+
+const SLUG_TEMA = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const LARGO_MAX_SLUG = 60;
+
+export interface RetoDelLink {
+  readonly temas: readonly string[];
+  /** Uno por tema: el escalón en que lo sacó, o 0. */
+  readonly pasos: readonly number[];
+  /** Uno por tema: cuánto tardó, en décimas de segundo. */
+  readonly decimas: readonly number[];
+  readonly nombre?: string;
+}
+
+function retoValido(r: RetoDelLink): boolean {
+  const n = r.temas.length;
+  if (n === 0 || n > MAX_TEMAS_RETO) return false;
+  if (r.pasos.length !== n || r.decimas.length !== n) return false;
+  if (new Set(r.temas).size !== n) return false;
+  if (!r.temas.every((s) => s.length <= LARGO_MAX_SLUG && SLUG_TEMA.test(s))) return false;
+  if (!r.pasos.every((p) => Number.isInteger(p) && p >= 0 && p <= MAX_PASO_RETO)) return false;
+  return r.decimas.every((d) => Number.isInteger(d) && d >= 0 && d <= MAX_DECIMAS_RETO);
+}
+
+/** Pasa milisegundos a décimas para el link, topeado: un reloj olvidado no rompe el reto. */
+export function aDecimas(ms: number): number {
+  return Math.min(MAX_DECIMAS_RETO, Math.max(0, Math.round(ms / 100)));
+}
+
+/** Arma el link del reto. Un reto imposible tira `RangeError`: no se genera. */
+export function armarLinkReto(base: string, juego: string, r: RetoDelLink): string {
+  if (!retoValido(r)) throw new RangeError('reto invalido');
+  const url = new URL(base);
+  url.search = '';
+  url.searchParams.set('g', juego);
+  const valor = [VERSION_RETO, r.temas.join('~'), r.pasos.join(''), r.decimas.join('~')].join('.');
+  const frag = new URLSearchParams({ t: valor });
+  const nombre = limpiarNombre(r.nombre ?? '');
+  if (nombre) frag.set('n', nombre);
+  url.hash = frag.toString();
+  return url.toString();
+}
+
+/**
+ * Lee el link de un reto. `null` es "entraste normal": un link roto abre el juego de cero,
+ * nunca deja a nadie en la puerta (`D-14`). Que los slugs existan lo mira la isla contra el
+ * catálogo, que este módulo no conoce.
+ */
+export function leerReto(direccion: string, juegoPropio: string): RetoDelLink | null {
+  let url: URL;
+  try {
+    url = new URL(direccion);
+  } catch {
+    return null;
+  }
+  if (url.searchParams.get('g') !== juegoPropio) return null;
+  const crudo = url.hash.startsWith('#') ? url.hash.slice(1) : url.hash;
+  if (!crudo || crudo.length > 1200) return null;
+  const frag = new URLSearchParams(crudo);
+  const valor = frag.get('t');
+  if (!valor) return null;
+  const partes = valor.split('.');
+  if (partes.length !== 4) return null;
+  const [version, cargaTemas, cargaPasos, cargaDecimas] = partes as [string, string, string, string];
+  if (version !== String(VERSION_RETO)) return null;
+  if (!/^[0-9]+$/.test(cargaPasos) || !/^[0-9]+(?:~[0-9]+)*$/.test(cargaDecimas)) return null;
+  const temas = cargaTemas.split('~');
+  const pasos = Array.from(cargaPasos, Number);
+  const decimas = cargaDecimas.split('~').map(Number);
+  const nombre = limpiarNombre(frag.get('n') ?? '');
+  const reto: RetoDelLink = nombre ? { temas, pasos, decimas, nombre } : { temas, pasos, decimas };
+  return retoValido(reto) ? reto : null;
+}

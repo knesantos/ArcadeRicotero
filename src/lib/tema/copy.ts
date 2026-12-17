@@ -315,3 +315,59 @@ export const TRAMOS = {
   medio: 'Los conocés, tardaste un poco.',
   alto: 'Los tenés de memoria.',
 } as const;
+
+/**
+ * El reto (`D-97`): los mismos temas, en el mismo orden, contra la marca de otro.
+ *
+ * Pedido del usuario (2026-12-17): *"te reto a adivinar las mismas que yo a ver quién es más
+ * rápido [...] que haya como una largada"*. Los tres registros de `voz-ricotera.md` §5: canta
+ * el que reta y el veredicto; nombra la marca; rotula la regla del desempate, seca.
+ *
+ * Las marcas del otro vienen de la URL y se dicen como **lo que dice que hizo**, igual que el
+ * desafío de `ADR-02`: cualquiera la edita.
+ */
+export const RETO = {
+  /** La línea que canta de la portada, en lugar del título de la bajada. */
+  teReta: (nombre?: string) => (nombre ? `${nombre} te reta` : 'Te retaron'),
+  /** La que nombra: qué hay que hacer y contra qué. */
+  marca: (temas: number, tiempo: string, puntos: number) =>
+    `Los mismos ${temas} temas, en el mismo orden. Dice que hizo ${tiempo} y ${puntos} puntos.`,
+  /** El botón de la portada del reto. Arranca la cuenta, no la partida. */
+  largar: 'Largá',
+  /** La cuenta de la largada. La última no lleva signo: grita sola por el tamaño. */
+  cuenta: ['3', '2', '1', 'Ya'] as readonly string[],
+  /** Para el lector de pantalla, antes de la cuenta. */
+  cuentaAnuncio: 'Largada en tres segundos.',
+  /** La salida del reto en la portada: jugar una vuelta sorteada como siempre. */
+  propia: 'Jugá una vuelta tuya',
+  /** El link trae temas que el sitio ya no tiene: registro 3, y el juego abre igual. */
+  roto: 'Ese reto trae temas que ya no están. Jugá una vuelta tuya.',
+  /** El reloj a la vista durante el reto: vos, y la marca del otro. */
+  relojVos: 'Vos',
+  relojRival: (nombre?: string) => nombre ?? 'La marca',
+  /** El veredicto: la línea que canta del duelo. */
+  ganaste: (nombre?: string) => (nombre ? `Le ganaste a ${nombre}.` : 'Ganaste el reto.'),
+  perdiste: (nombre?: string) => (nombre ? `Te ganó ${nombre}.` : 'Perdiste el reto.'),
+  empate: 'Empate clavado.',
+  /** Por qué ganó quien ganó. Registro 3. */
+  porPuntos: 'Gana el que suma más puntos.',
+  porReloj: 'Mismos puntos: decidió el reloj.',
+  /** La regla entera, en el pie del duelo. */
+  regla: 'Gana el que suma más puntos. Si empatan, el más rápido.',
+  vos: 'Vos',
+  rival: (nombre?: string) => nombre ?? 'El otro',
+  /** Un renglón de un lado del duelo: tiempo y puntos. */
+  lado: (tiempo: string, puntos: number) => `${tiempo} · ${puntos} puntos`,
+  /** Un tema del duelo, de un lado: cuánto audio necesitó (o que no salió) y cuánto tardó. */
+  temaLado: (deAudio: string | null, tiempo: string) => (deAudio ? `${deAudio} · ${tiempo}` : `no salió · ${tiempo}`),
+  /** Quién se llevó el tema, al costado. Símbolo y palabra: nunca solo color. */
+  seLoLlevo: { vos: 'tuyo', rival: 'suyo', empate: 'parejo' } as const,
+  /** Los botones para mandar el reto. */
+  retar: 'Retá a alguien',
+  devolver: 'Devolvele el reto',
+  /** El nombre que va en el link, opcional. */
+  nombreRotulo: 'Tu nombre, si querés que figure',
+  /** El texto que acompaña el link al compartir. */
+  textoReto: (temas: number, tiempo: string, puntos: number) =>
+    `Te reto: los mismos ${temas} temas de Adiviná el tema. Yo hice ${tiempo} y ${puntos} puntos.`,
+} as const;
