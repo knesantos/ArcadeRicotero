@@ -200,8 +200,17 @@ function arrancar(): void {
   let relojAviso = 0;
   let relojRotulo = 0;
 
+  /** Dice algo por el lector. Vacía antes: un `aria-live` no vuelve a leer un texto idéntico. */
+  function decir(texto: string): void {
+    if (!avisoLector) return;
+    avisoLector.textContent = '';
+    window.setTimeout(() => {
+      avisoLector.textContent = texto;
+    }, 60);
+  }
+
   function avisar(texto: string): void {
-    if (avisoLector) avisoLector.textContent = texto;
+    decir(texto);
     if (!avisoVisible) return;
     avisoVisible.textContent = texto;
     avisoVisible.hidden = false;
@@ -253,6 +262,8 @@ function arrancar(): void {
     // el archivo tiene que estar en la mano (`compartir.ts`).
     const temaFinal = curva.oleadas[mundo.indice]?.tema ?? '';
     let archivo: File | null = null;
+    // El último cuadro se pinta antes de copiarlo: la tarjeta muestra cómo terminó, no el anterior.
+    pintarCuadro(pincel!, taller, mundo, { quieto: quietud.matches });
     const pantalla = document.createElement('canvas');
     pantalla.width = ANCHO;
     pantalla.height = ALTO;
@@ -263,7 +274,10 @@ function arrancar(): void {
       puntos,
       rotuloPuntos: MARCADOR.puntos,
       oleada: MARCADOR.oleada(oleada, TOTAL),
-      verso: OLEADAS[temaFinal] ?? '',
+      // La línea que canta (`CNT-43` §4): la bajada del casete si llegó a la séptima o la limpió;
+      // si no, el verso de la oleada donde cayó.
+      canta: ganada || oleada === TOTAL ? CASETE.baja : `«${OLEADAS[temaFinal] ?? ''}»`,
+      marca: MARCA.marca(Math.max(vieja, puntos)),
       bichos: PERDISTE.bichos(bichos),
       marcaNueva: esMarca ? MARCA.sello : null,
       pantalla,
@@ -325,20 +339,36 @@ function arrancar(): void {
     });
   }
 
+  /**
+   * Si el tema entero no arrancó a los cinco segundos de pedido (no bajó, o el navegador no lo
+   * quiso), la partida sigue con el pedazo de diez segundos en vuelta: no se queda muda.
+   */
+  const ESPERA_DEL_ENTERO = 300;
+  let repuesto = !ENTERO;
+  let esperandoTema = 0;
+  const conPedazo = (): boolean => repuesto && !!PEDAZO;
+
   /** Arranca el tema desde el principio del tramo; si todavía no puede, lo prueba cada cuadro. */
   function arrancarTema(): void {
     cortarTema(0.1);
     temaPendiente = true;
+    esperandoTema = 0;
   }
 
   /** Lo llama cada cuadro de juego: arranca lo pendiente y sostiene el tramo o el pedazo. */
   function sostenerTema(): void {
-    if (ENTERO) {
+    if (!repuesto) {
       if (temaPendiente && tocarParte(curva.suena)) temaPendiente = false;
       latirTema();
-    } else if (PEDAZO && temaPendiente && !suenaElTema()) {
+      esperandoTema++;
+      if (esperandoTema > ESPERA_DEL_ENTERO && !suenaElTema() && PEDAZO) {
+        repuesto = true;
+        temaPendiente = true;
+        void cargarTema(PEDAZO);
+      }
+    } else if (conPedazo() && temaPendiente && !suenaElTema()) {
       // Sin el tema entero, el pedazo de diez segundos va en vuelta.
-      tocarTema(PEDAZO);
+      tocarTema(PEDAZO!);
     }
   }
 
@@ -351,7 +381,6 @@ function arrancar(): void {
   function pintarSonido(): void {
     if (!botonSonido) return;
     botonSonido.textContent = estaCallado() ? SELLOS.conSonido : SELLOS.sinSonido;
-    botonSonido.setAttribute('aria-pressed', String(estaCallado()));
   }
   callar(guardado(CLAVE_SONIDO) === 'no');
   pintarSonido();
@@ -366,7 +395,9 @@ function arrancar(): void {
   function ponerEstado(nuevo: Estado): void {
     estado = nuevo;
     document.body.dataset.invaders = nuevo;
-    if (sellos) sellos.hidden = nuevo === 'portada' || nuevo === 'fin';
+    // El sello de sonido se ve siempre, también antes de jugar y en la tarjeta (`US-13` criterio 6);
+    // el de pausa, solo mientras se juega.
+    if (sellos) sellos.hidden = false;
     if (botonPausa) {
       botonPausa.hidden = !(nuevo === 'jugando' || nuevo === 'pausa');
       botonPausa.textContent = nuevo === 'pausa' ? SELLOS.seguir : SELLOS.pausa;
@@ -394,14 +425,15 @@ function arrancar(): void {
       avisar(SELLOS.enPausa);
       soltarDedo();
       // El tema entero se para donde iba; el pedazo, que dura diez segundos, vuelve a empezar.
-      if (ENTERO) suspenderTema(true);
-      else callarTema(0.1);
+      if (conPedazo()) callarTema(0.1);
+      else suspenderTema(true);
     } else if (!si && estado === 'pausa') {
       ponerEstado('jugando');
       antes = 0;
-      if (ENTERO) suspenderTema(false);
-      else temaPendiente = true;
+      if (conPedazo()) temaPendiente = true;
+      else suspenderTema(false);
       if (avisoVisible) avisoVisible.hidden = true;
+      decir(SELLOS.sigue);
     }
   }
 
@@ -493,10 +525,7 @@ function arrancar(): void {
     }
     const cual = TECLAS[e.code];
     if (!cual) return;
-    if (estado === 'pausa') {
-      pausar(false);
-      return;
-    }
+    if (estado === 'pausa') pausar(false);
     if (estado !== 'jugando') return;
     // Un botón enfocado toma su espacio: la barra dispara solo con el foco en el juego.
     if (e.code === 'Space' && e.target instanceof HTMLButtonElement) return;

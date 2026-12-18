@@ -177,8 +177,10 @@ for (const semilla of [1996, 7, 42]) {
     const corrida = pilotear(m, decidir);
     assert.equal(m.fase, 'ganado', `quedó en la oleada ${m.indice + 1}, ${m.fase}, ${m.motivo}`);
     assert.equal(corrida.porOleada.length, 7);
-    // Dos o tres minutos de juego con un jugador que no erra un tiro: unos dos minutos.
-    assert.ok(corrida.cuadros / 60 > 80 && corrida.cuadros / 60 < 180, `${corrida.cuadros / 60} s`);
+    // `US-13` criterio 3 pide dos o tres minutos para una persona. El piloto no erra un tiro y no
+    // duda, así que es el piso: si él tarda menos de minuto y medio, la partida quedó corta para
+    // cualquiera (`FIND-169`). El techo es el de la sesión: tres minutos.
+    assert.ok(corrida.cuadros / 60 >= 95 && corrida.cuadros / 60 <= 180, `${corrida.cuadros / 60} s`);
   });
 }
 

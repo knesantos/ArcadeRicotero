@@ -8,7 +8,7 @@
  * - **A la derecha:** la última pantalla de la partida, tal cual quedó, en pixel y a escala entera.
  *   Es la pieza que viste el disco: son los bichos y la nave de *Último bondi a Finisterre*,
  *   dibujados para este juego (`D-96`), con las tintas `--bn-*` del plataformas.
- * - **Al pie:** el verso de la oleada, cuántos bichos cayeron y dónde se juega.
+ * - **Al pie:** la línea que canta (`CNT-43` §4), cuántos bichos cayeron y dónde se juega.
  *
  * Mismas reglas que `tarjeta.ts`, de donde salen el grano, la espera de las letras y la lectura
  * de tokens: **ni un hex acá**, ninguna sombra, ningún degradado. Nunca tira: si el canvas no
@@ -30,8 +30,10 @@ export interface DatosDeInvaders {
   readonly rotuloPuntos: string;
   /** "Oleada 3 de 7". */
   readonly oleada: string;
-  /** El verso que titula esa oleada. */
-  readonly verso: string;
+  /** La línea que canta: el verso de la oleada donde cayó, o la bajada del casete (`CNT-43` §4). */
+  readonly canta: string;
+  /** "Tu marca en este aparato: 1234." */
+  readonly marca: string;
   /** "12 bichos abajo." */
   readonly bichos: string;
   /** El texto del sello de marca nueva, o `null` si no la hubo. */
@@ -131,11 +133,12 @@ export async function dibujarInvaders(datos: DatosDeInvaders): Promise<Blob | nu
   escribir(String(datos.puntos), MARGEN, 420, 190, ROTULADA, c.destaque, COLUMNA);
   escribir(datos.rotuloPuntos.toUpperCase(), MARGEN, 624, 30, ROTULADA, c.tenue, COLUMNA);
   escribir(datos.oleada.toUpperCase(), MARGEN, 720, 40, ROTULADA, c.texto, COLUMNA);
-  if (datos.marcaNueva) sello(datos.marcaNueva.toUpperCase(), MARGEN + 10, 810, 30, -0.07, c.destaque, COLUMNA);
+  escribir(datos.marca, MARGEN, 778, 26, ROTULADA, c.tenue, COLUMNA);
+  if (datos.marcaNueva) sello(datos.marcaNueva.toUpperCase(), MARGEN + 10, 836, 28, -0.07, c.destaque, COLUMNA);
 
   // ---- Abajo: el verso de la oleada, y cuántos cayeron.
   const yAbajo = yPantalla + altoPantalla + 56;
-  escribir(`«${datos.verso}»`, MARGEN, yAbajo, 44, ROTULADA, c.texto, UTIL);
+  escribir(datos.canta, MARGEN, yAbajo, 44, ROTULADA, c.texto, UTIL);
   escribir(datos.bichos, MARGEN, yAbajo + 66, 32, ROTULADA, c.tenue, UTIL);
 
   // ---- Al pie: dónde se juega, y la franja roja que ancla la composición.

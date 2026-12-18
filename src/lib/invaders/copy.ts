@@ -75,6 +75,8 @@ export const SELLOS = {
   pausa: 'Pará',
   seguir: 'Seguí',
   enPausa: 'En pausa.',
+  /** Lo que oye el lector cuando la partida sigue después de una pausa. */
+  sigue: 'Sigue la partida.',
   sinSonido: 'Sacá el sonido',
   conSonido: 'Poné el sonido',
   /** El `aria-label` de la tira de mando. */

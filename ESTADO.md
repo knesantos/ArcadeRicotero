@@ -7,7 +7,7 @@
 
 **Última actualización:** 2026-12-17
 
-> ## 👾 ALIEN DUCE INVADERS, FASES 0 A 3 (2026-12-17) — `IDEA-17`, `D-96`, `US-13`
+> ## 👾 ALIEN DUCE INVADERS, FASES 0 A 4 (2026-12-17 Y 18) — `IDEA-17`, `D-96`, `US-13`
 >
 > Rama `worktree-matamarcianos`, sobre `main` en `dc3813b`. Pedido del usuario: *"Agrega una idea de juego con bastante
 > prioridad, un space invaders con la nave de bondi a finisterre"*. `producto` la guardó como `IDEA-17` en
@@ -45,10 +45,24 @@
 >     estación» (`bondi-niveles`).
 > - **Verificado:** `npm test` (2795), `npm run check` y `npm run build` en verde. Una partida jugada en la vista previa, con
 >   teclado: la oleada forma, se dispara, se pierden las naves, la tarjeta guarda la marca.
-> - **Próximo paso, fase 4:**
->   - **Sonido.** Efectos en 8 bits, la marcha que se apura y *Alien Duce* durante la partida, como pide `D-96` punto 2.
->   - **Tarjeta con imagen.** `US-13` criterio 8; hoy compartir manda solo texto y enlace.
->   - **Prueba y PR.** Revisor, prueba en un teléfono de verdad (la tira solo se ve con dedo) y el PR.
+> - **Fase 4, hecha (2026-12-18): sonido, tarjeta y revisión.**
+>   - **Sonido** (`invaders/sonido.ts`, sobre el motor de `bondi/sonido.ts`):
+>     - Efectos en 8 bits y una marcha de cuatro notas graves que se apura con el paso de los bichos.
+>     - *Alien Duce* suena de fondo desde el mp3 entero, por el tramo de `invaders.json`, y vuelve a empezar.
+>     - Si el entero no arranca en cinco segundos, cae al pedazo de diez segundos en vuelta.
+>     - La pausa deja el tema donde iba. El sello de sonido se ve siempre y queda guardado.
+>   - **Tarjeta para compartir** (`tarjeta-invaders.ts`):
+>     - Lleva la última pantalla en pixel, los puntos, la oleada y la marca.
+>     - La línea que canta es la de `CNT-43` §4.
+>   - **`REV-25`:** sin hallazgos que bloqueen.
+>     - Del `FIND-169` al `FIND-176`, cerrados en código el 169 al 173 y el 176.
+>     - **Quedan dos abiertos:** `FIND-174`, para que `contenido` ratifique los textos de copy que no estaban en `CNT-43`, y
+>       `FIND-175`, para que `experiencia` dé por buena la pantalla en pixel en la tarjeta en vez del recorte de la tapa
+>       (`UX-41` §3.8).
+> - **Pendiente:**
+>   - La prueba en un teléfono de verdad: la tira de mando con el dedo y el tema sonando.
+>   - Calibrar con gente cuánto dura cada oleada.
+>   - Integrar el PR.
 > - **Presupuesto** (medido contra la sesión de `D-94`): 3 a 5 M de tokens nuevos, 100 a 180 M leídos de caché, 0,6 a 1 M
 >   de salida, en 2 sesiones y 1 a 3 días.
 
