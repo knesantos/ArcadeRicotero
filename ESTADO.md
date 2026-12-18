@@ -5,7 +5,27 @@
 >
 > Regla: un estado **nunca baja por inferencia**. Solo el usuario degrada un estado.
 
-**Última actualización:** 2026-12-09
+**Última actualización:** 2026-12-18
+
+
+> ## ♾️ «JUGÁ SIN FIN» EN ADIVINÁ EL TEMA (`D-98`, `T-546`, 2026-12-18)
+>
+> **Sin integrar**, rama `worktree-tema-infinito`. Pedido del usuario: *"un modo infinito, que te siga tirando
+> temas para adivinar hasta que erres 5 veces [...] la gracia es más que nada ver qué tan lejos llegan"*.
+>
+> - Segundo botón en la portada, **«Jugá sin fin»**: el pozo entero sin repetir, de lo fácil a lo difícil, hasta
+>   gastar **cinco fichas**. Arriesgar mal se come una; pedir más audio no, solo baja lo que vale el tema; pasar en
+>   el último escalón también se come una. La cifra grande del resultado es cuántos temas sacaste, y la mejor
+>   corrida queda en el aparato (`localStorage`). Lógica en `src/lib/tema/sin-fin.ts` con su test.
+> - **Choca con `worktree-reto-tema`** (`D-97`, WIP sin integrar): los dos tocan `src/scripts/partida-tema.ts` y
+>   `tema/copy.ts`. El que integre segundo resuelve.
+> - Textos del hilo principal (`SIN_FIN` en `tema/copy.ts`), sin el visto de `contenido`.
+> - **Verificado:** `sin-fin.test.ts` (14), `npm test`, `npm run check` y `npm run build` en verde; en el navegador a
+>   375 × 812 (build + vista previa): pasar no cuesta, errar sí, pasar en el último escalón cuesta una sola, la quinta
+>   cierra el tema en el acto, dos aciertos suman 100 + 80, el resultado y la marca guardada. Revisión independiente
+>   (`revisor`, Sonnet): sin bugs de estado; se arreglaron el doble aviso al lector y el texto de compartir con 0 temas.
+> - **Queda:** nadie lo jugó con sonido ni en un teléfono de verdad (el panel estaba oculto: las animaciones no se
+>   vieron correr); la banda pegada de la portada quedó más alta con el segundo botón, sin medir si molesta.
 
 > ## 🚌 ÚLTIMO BONDI A FINISTERRE, EL PLATAFORMAS (2026-12-09) — `D-94`, `T-539`, `T-540`
 >
