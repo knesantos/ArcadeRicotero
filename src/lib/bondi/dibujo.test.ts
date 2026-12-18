@@ -1,4 +1,5 @@
 import { test } from 'node:test';
+import { ANCHO_TOPE_COMPLETA } from './pantalla.ts';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
@@ -131,7 +132,7 @@ const niveles = banco.niveles.map(armarNivel);
 test('las cinco cuadras se pintan enteras, y con tintas de la paleta y de ninguna otra', () => {
   const { taller, pincelNuevo, ajenas, cuenta } = tallerDePrueba();
   for (const nivel of niveles) {
-    for (const ancho of [168, 232, 320]) {
+    for (const ancho of [168, 232, 320, ANCHO_TOPE_COMPLETA]) {
       const escena = armarEscena(taller, nivel, ancho);
       assert.ok(pintarTodaLaCuadra(taller, escena) >= 10, `${nivel.id}: una cuadra son más de diez tramos`);
 
@@ -166,7 +167,7 @@ test('las cinco cuadras se pintan enteras, y con tintas de la paleta y de ningun
 
 test('las cinemáticas se pintan enteras, quietas y en movimiento, con tintas de la paleta', () => {
   const { taller, pincelNuevo, ajenas, cuenta } = tallerDePrueba();
-  for (const ancho of [168, 232, 320]) {
+  for (const ancho of [168, 232, 320, ANCHO_TOPE_COMPLETA]) {
     const telon = armarTelon(niveles, ancho);
     const pantalla = pincelNuevo(ancho, ALTO);
     for (const cual of Object.keys(CINES) as CualCine[]) {

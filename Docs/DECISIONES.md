@@ -8396,3 +8396,59 @@ falta pasarlo a 128 kbps con el volumen emparejado. El panel del navegador estab
 ritmo de los planos se vio cuadro por cuadro y no corrido; sin probar con el teléfono acostado, con lector de pantalla ni con movimiento reducido de
 verdad. Los textos no tienen el visto de `contenido`
 (`Docs/SUGERENCIAS/ultimo-bondi-cinematicas-para-contenido.md`).
+
+### Enmienda del 2026-12-09 (`T-541`): la pantalla completa, y el mando encima del área
+
+Pedido del usuario, textual: *"agrega tambien que en mobile ocupe toda la pantalla y tenga para poder
+jugar en pantalla completa con el control integrado en la pantalla medio translucido para poder jugar
+bien en mobile"*.
+
+**Qué se decidió.** El mismo camino que ya abrió Skayboy (`ADR-10`, `UX-33 §1`), con atributo propio
+porque `ADR-10.6` deja `data-pantalla` para `skayboy.css`:
+
+1. **Es un modo de la página, no otra página.** La isla pone `data-bondi-pantalla="completa"` en
+   `<html>` (`src/lib/bondi/pantalla.ts`) y `bondi.css` es la única hoja que lo lee: clava el mueble a
+   la ventana, corta los gestos del navegador y la página deja de desplazar.
+2. **En un teléfono se entra con "Jugá"** (y con "Mirá la historia"): donde el puntero es un dedo, el
+   juego ocupa la ventana sin pedirle nada al sistema. En cualquier lado se entra con el sello
+   `Pantalla completa`, que además le pide al sistema la suya **sobre el mueble, nunca sobre el canvas**,
+   y la orientación de costado si el sistema la dio. En un iPhone no existe ninguna de las dos: queda el
+   modo, que alcanza. Adentro del modo ese sello dice `Agrandá` (pide la del sistema) y a su lado está
+   `Achicá`, que sale. Las otras dos puertas de salida: `Escape` sin sistema, y el sistema cuando termina
+   la suya.
+3. **Parado**, el mueble es una columna: marcador, área de borde a borde, sellos, y las teclas abajo,
+   más altas. Sobra alto, así que ahí nada tapa nada y las teclas no son transparentes.
+4. **De costado**, el área es la ventana entera y todo va encima: el marcador arriba a la izquierda, los
+   sellos arriba a la derecha, caminar abajo a la izquierda, saltar abajo a la derecha, y la línea de la
+   cinemática al pie con un botón a cada lado. **Medio transparentes** como en Skayboy: `--fondo` con el
+   alfa bajado por `color-mix`, nunca desenfoque; el borde y la figura, opacos, con dos anillos
+   (`--papel` afuera, `--fondo` adentro). Las teclas van al 56 % y lo que lleva palabra al 70 %: son los
+   mínimos que dejan 3:1 y 4,5:1 sobre la tinta más clara del área, que es el rayo.
+5. **El área llena su caja.** `medidaEnPantalla()` manda por el alto y estira el ancho hasta 400 pixeles
+   propios (el mueble topea en 320, y un teléfono 20:9 de costado pide 391). El pixel cae entero en el
+   aparato solo si cuesta menos del 6 % del alto; si no, se llena la caja. Afuera del modo la medida es
+   la de siempre.
+6. **Mientras se corre, dos sellos**: `Pará` y `Achicá`. El del sonido y el de agrandar vuelven con la
+   pausa. El marcador, de costado, solo se ve jugando. Con una tarjeta en el medio, los sellos van en
+   columna contra el borde: en un renglón le tapaban el título (visto a 740 × 360).
+7. **Entrar, salir o girar el teléfono frena la partida** y suelta las teclas: el mando cambia de lugar
+   abajo de los dedos.
+
+**Descartado.** Pedirle al sistema la pantalla completa en el "Jugá" de un teléfono: gira el aparato de
+prepo y muestra el cartel del navegador sin que nadie lo haya pedido; queda a un toque, en el sello.
+Girar el área con CSS cuando el teléfono está parado: los dedos quedarían cruzados con lo que ven.
+Subir la transparencia de las teclas por debajo del 56 %: la figura deja de dar 3:1 sobre el rayo.
+
+**Verificado.** `src/lib/bondi/pantalla.test.ts` (las medidas en ocho ventanas y el modo jugado con
+utilería: las tres puertas, el pedido sobre el mueble, el iPhone sin API), los controles nuevos de
+`estilos.test.ts` (la página quieta, el relleno medido contra las 85 tintas `--bn-*`, los anillos
+opacos, el modo leído solo por `bondi.css`) y `dibujo.test.ts` a 400 de ancho. En el navegador, con
+teléfono emulado: 375 × 812 parado, 740 × 360 y 667 × 375 de costado —el área ocupa 740 × 352 y
+667 × 375—, la pausa, la tarjeta de vereda, la del final, una cinemática en cada orientación, la salida
+con `Achicá`, y el escritorio a 1024 × 768. `npm test` (2791), `check` y `build` en verde.
+
+**Queda.** **Nadie lo jugó con el dedo en un teléfono de verdad**: ni la pantalla del sistema ni el giro
+de Android, ni la barra de Safari en iPhone, ni si las teclas de costado quedan cómodas. Al arrancar
+cada cuadra el Zumba queda un momento atrás de la tecla de caminar, que es transparente pero lo tapa a
+medias. A 568 × 320 (un iPhone SE viejo de costado) los sellos en columna pisan el borde de la tarjeta.
+Y falta el visto de `experiencia` al modo, y pasar por el lienzo las dos medidas del relleno.
