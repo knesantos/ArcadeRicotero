@@ -1,0 +1,9 @@
+{
+  "contrato": "CTR-03",
+  "contratoVersion": 3,
+  "juego": "adivinar-tema-por-fuera",
+  "modoRespuesta": "buscador",
+  "actualizado": "2026-12-18",
+  "nota": "El audio del nivel 'Por fuera de la banda' (D-98): los Fundamentalistas, Skay y los ineditos. Lista de archivos que EXISTEN, igual que adivinar-tema.json, y separada de el para que las pantallas que leen los 105 nunca vean un tema que no es de la banda. Los mp3 van en las mismas carpetas (public/audio/fragmentos y public/audio/temas). La escribe scripts/ingerir-fragmentos.mjs. Vacia: el nivel se ve en la portada, sin audio todavia, y no se puede elegir.",
+  "fragmentos": []
+}

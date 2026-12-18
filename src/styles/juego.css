@@ -1902,6 +1902,24 @@ html.incrustado .juego-tema #partida .cabina {
   font-size: 0.9rem;
 }
 
+/* `D-98`: de quién es un tema de "Por fuera de la banda". Registro 3, en la rotulada y en
+   mayúsculas, como un sello de catálogo: dice el nombre y se calla. */
+.revelacion-banda {
+  margin: 0.25rem 0 0;
+  font-family: var(--fuente-rotulada);
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--texto);
+}
+
+/* Lo que se sabe de un inédito. Con leyenda, además, el sello de `.sello--leyenda`. */
+.revelacion-nota {
+  margin: var(--espacio-2) 0 0;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
 .revelacion-puntos {
   margin: var(--espacio-2) 0 0;
   font-family: var(--fuente-rotulada);
