@@ -7,10 +7,16 @@
 
 **Última actualización:** 2026-12-18
 
+> ## 🔒 TOXI TAXI (#122) Y ALIEN DUCE INVADERS (#124): NO SE INTEGRAN TODAVÍA (2026-12-18)
+>
+> Decisión del usuario, textual: *"el toxi taxi y el space invader que todavia no sean accesibles al publico, no los probe
+> bien aun"*. Los dos PR quedan abiertos y no se fusionan hasta que él los pruebe y lo pida. También siguen sin integrar el
+> #123 (el reto, `D-97`: lo aprueba el usuario) y el #126 (por fuera de la banda: falta el audio, y tiene que cambiar su
+> `D-98`, que ya es de «Jugá sin fin»).
 
 > ## ♾️ «JUGÁ SIN FIN» EN ADIVINÁ EL TEMA (`D-98`, `T-546`, 2026-12-18)
 >
-> **Sin integrar**, rama `worktree-tema-infinito`. Pedido del usuario: *"un modo infinito, que te siga tirando
+> **Entra a `main` por el PR #125** (2026-12-18), rama `worktree-tema-infinito`. Pedido del usuario: *"un modo infinito, que te siga tirando
 > temas para adivinar hasta que erres 5 veces [...] la gracia es más que nada ver qué tan lejos llegan"*.
 >
 > - Segundo botón en la portada, **«Jugá sin fin»**: el pozo entero sin repetir, de lo fácil a lo difícil, hasta
@@ -27,7 +33,15 @@
 > - **Queda:** nadie lo jugó con sonido ni en un teléfono de verdad (el panel estaba oculto: las animaciones no se
 >   vieron correr); la banda pegada de la portada quedó más alta con el segundo botón, sin medir si molesta.
 
-> ## 🚌 ÚLTIMO BONDI A FINISTERRE, EL PLATAFORMAS (2026-12-09) — `D-94`, `T-539`, `T-540`
+> ## 🚌 ÚLTIMO BONDI A FINISTERRE, EL PLATAFORMAS (2026-12-09) — `D-94`, `T-539`, `T-540`, `T-541`
+>
+> **La pantalla completa (`T-541`, 2026-12-09) — entra a `main` por el PR #121 (2026-12-18).** En la misma rama, después del PR #120: en un teléfono
+> "Jugá" clava el juego a la ventana, y de costado el marcador, los sellos y las teclas van encima del área, medio
+> transparentes. Sello `Pantalla completa` en cualquier lado (pide la del sistema), `Achicá` para salir. Es un modo de la
+> página como el de Skayboy (`ADR-10`), con atributo propio: `src/lib/bondi/pantalla.ts`, el bloque final de `bondi.css`,
+> y la segunda enmienda de `D-94`. Verificado con teléfono emulado (375 × 812, 740 × 360, 667 × 375) y en `npm test` (2791),
+> `check` y `build`. **Falta:** jugarlo con el dedo en un teléfono de verdad (la pantalla del sistema, el giro, la barra de
+> Safari), y el visto de `experiencia`.
 >
 > **Sin la banda de rodillo (2026-12-09).** En la misma rama, el usuario sacó de todo el sitio la banda de rodillo (*"no me
 > gusta esa banda en ningún lado del sitio"*): la costura que abría el pie de imprenta de cada pantalla y el separador
