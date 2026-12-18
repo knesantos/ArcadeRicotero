@@ -14,6 +14,10 @@
  * **Molinetes abiertos (`D-14`):** no pide nada. Se toca "Jugá" y se juega; con teclado o con
  * tres teclas en pantalla; con sonido o sin él.
  *
+ * **La pantalla completa (`T-541`):** en un teléfono, "Jugá" clava el mueble a la ventana; de
+ * costado, el marcador, los sellos y las teclas van encima del área, medio transparentes. Es un
+ * modo de la página (`bondi/pantalla.ts`), no otra página, y se sale con su sello.
+ *
  * Un banco que no pasa `problemasDelBanco()` rompe el build con el renglón exacto, en vez de
  * dibujar un pozo que nadie escribió.
  */
@@ -26,7 +30,7 @@ import Caratula from '../../components/Caratula.astro';
 import PieImprenta from '../../components/PieImprenta.astro';
 import { caratulaDe, tapasConCaratula } from '../../lib/sitio/caratula.ts';
 import { PORTAL } from '../../lib/sitio/copy.ts';
-import { AREA, CASETE, CINE, MARCADOR, PIE, PORTADA, SELLOS, TECLAS } from '../../lib/bondi/copy.ts';
+import { AREA, CASETE, CINE, MARCADOR, PANTALLA_COMPLETA, PIE, PORTADA, SELLOS, TECLAS } from '../../lib/bondi/copy.ts';
 import { problemasDelBanco, type Banco } from '../../lib/bondi/niveles.ts';
 import { urlDeTema } from '../../lib/audio/rutas-de-audio.ts';
 import datos from '../../data/bondi.json';
@@ -131,9 +135,12 @@ const TITULO = `${CASETE.titulo} — Fichín Ricotero`;
             </div>
           </div>
 
-          <div id="sellos" class="bondi-sellos" hidden>
+          <div id="sellos" class="bondi-sellos">
             <button type="button" id="pausa" class="bondi-sello" hidden>{SELLOS.pausa}</button>
             <button type="button" id="sonido" class="bondi-sello" aria-pressed="false">{SELLOS.sinSonido}</button>
+            {/* La pantalla completa: uno agranda y el otro achica. Cuál se ve lo decide la isla. */}
+            <button type="button" id="agrandar" class="bondi-sello" aria-label={PANTALLA_COMPLETA.entrar}>{PANTALLA_COMPLETA.ventana}</button>
+            <button type="button" id="achicar" class="bondi-sello" aria-label={PANTALLA_COMPLETA.salir} hidden>{PANTALLA_COMPLETA.completa}</button>
           </div>
 
           {/* Una cinemática: la línea del plano y sus dos botones. Ocupan el lugar de las teclas

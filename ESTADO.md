@@ -5,11 +5,11 @@
 >
 > Regla: un estado **nunca baja por inferencia**. Solo el usuario degrada un estado.
 
-**Última actualización:** 2026-12-17
+**Última actualización:** 2026-12-18
 
 > ## 👾 ALIEN DUCE INVADERS, FASES 0 A 4 (2026-12-17 Y 18) — `IDEA-17`, `D-96`, `US-13`
 >
-> Rama `worktree-matamarcianos`, sobre `main` en `dc3813b`. Pedido del usuario: *"Agrega una idea de juego con bastante
+> Rama `worktree-matamarcianos`, PR #124, con `main` adentro hasta `86dec34`. Pedido del usuario: *"Agrega una idea de juego con bastante
 > prioridad, un space invaders con la nave de bondi a finisterre"*. `producto` la guardó como `IDEA-17` en
 > `PRD-backlog-ideas.md`, con **prioridad alta**: es la primera de las guardadas para pasar a `US-XX`.
 >
@@ -56,17 +56,67 @@
 >     - La línea que canta es la de `CNT-43` §4.
 >   - **`REV-25`:** sin hallazgos que bloqueen.
 >     - Del `FIND-169` al `FIND-176`, cerrados en código el 169 al 173 y el 176.
->     - **Quedan dos abiertos:** `FIND-174`, para que `contenido` ratifique los textos de copy que no estaban en `CNT-43`, y
->       `FIND-175`, para que `experiencia` dé por buena la pantalla en pixel en la tarjeta en vez del recorte de la tapa
->       (`UX-41` §3.8).
+>     - Los dos que quedaban se cerraron sin tocar código (2026-12-18). `contenido` ratificó los textos en `CNT-43` §7
+>       (`FIND-174`), y `experiencia` dio por buena la pantalla en pixel de la tarjeta en `UX-41` §3 punto 8 (`FIND-175`).
 > - **Pendiente:**
 >   - La prueba en un teléfono de verdad: la tira de mando con el dedo y el tema sonando.
 >   - Calibrar con gente cuánto dura cada oleada.
->   - Integrar el PR.
+>   - Integrar el PR, cuando lo pruebes y lo pidas (ver la entrada 🔒 de más abajo).
 > - **Presupuesto** (medido contra la sesión de `D-94`): 3 a 5 M de tokens nuevos, 100 a 180 M leídos de caché, 0,6 a 1 M
 >   de salida, en 2 sesiones y 1 a 3 días.
 
-> ## 🚌 ÚLTIMO BONDI A FINISTERRE, EL PLATAFORMAS (2026-12-09) — `D-94`, `T-539`, `T-540`
+> ## 🏁 EL RETO DE «ADIVINÁ EL TEMA» (2026-12-17) — `D-97`, `T-545`
+>
+> **Entra a `main` por el PR #123** (2026-12-18), rama `worktree-reto-tema`, a pedido del usuario (*"Probalo e integralo"*).
+> Al juntarlo con «Jugá sin fin» (`D-98`): la portada del reto no ofrece ese modo, y la corrida sin fin no ofrece "Retá".
+> Pedido del usuario: *"te reto a adivinar las mismas que yo a ver quién es más rápido"*, con una largada.
+>
+> - **Qué hay:** al terminar una vuelta, "Retá a alguien" arma un link con los mismos temas, en orden, el escalón y el
+>   tiempo en décimas de cada uno, y el nombre opcional. Quien lo abre ve "Santi te reta", toca "Largá" (3, 2, 1, Ya),
+>   juega con los dos relojes a la vista y termina en el duelo: gana el que suma más puntos y, si empatan, el más rápido.
+>   Después, "Devolvele el reto". Código en `src/lib/desafio.ts` (el link), `src/lib/tema/reto.ts` (el duelo),
+>   `RETO` en `src/lib/tema/copy.ts`, la isla `src/scripts/partida-tema.ts` y `src/styles/juego.css`.
+> - **Verificado:** `reto.test.ts`; el recorrido entero en Edge sin ventana a 430 × 860 (link roto, portada, cuenta,
+>   relojes, duelo, link de vuelta copiado). Ahí apareció la tarjeta que asoma tapando el rótulo del nombre, y se arregló.
+>   `npm test` (2782), `check` y `build` en verde.
+> - **Al integrar (2026-12-18):** ida y vuelta entera a 375 × 812 en Chromium sin ventana, con aciertos de los dos lados:
+>   ganar, perder, desempatar por reloj, devolver el reto, links rotos y "Otra vuelta". `npm test` (2819), `check` y `build`.
+> - **Falta:** probarlo en un teléfono con sonido y con `navigator.share` de verdad, y el visto de `contenido` a los
+>   textos de `RETO`.
+
+> ## 🔒 TOXI TAXI (#122) Y ALIEN DUCE INVADERS (#124): NO SE INTEGRAN TODAVÍA (2026-12-18)
+>
+> Decisión del usuario, textual: *"el toxi taxi y el space invader que todavia no sean accesibles al publico, no los probe
+> bien aun"*. Los dos PR quedan abiertos y no se fusionan hasta que él los pruebe y lo pida. También sigue sin integrar
+> el #126 (por fuera de la banda: falta el audio, y tiene que cambiar su
+> `D-98`, que ya es de «Jugá sin fin»).
+
+> ## ♾️ «JUGÁ SIN FIN» EN ADIVINÁ EL TEMA (`D-98`, `T-546`, 2026-12-18)
+>
+> **Entra a `main` por el PR #125** (2026-12-18), rama `worktree-tema-infinito`. Pedido del usuario: *"un modo infinito, que te siga tirando
+> temas para adivinar hasta que erres 5 veces [...] la gracia es más que nada ver qué tan lejos llegan"*.
+>
+> - Segundo botón en la portada, **«Jugá sin fin»**: el pozo entero sin repetir, de lo fácil a lo difícil, hasta
+>   gastar **cinco fichas**. Arriesgar mal se come una; pedir más audio no, solo baja lo que vale el tema; pasar en
+>   el último escalón también se come una. La cifra grande del resultado es cuántos temas sacaste, y la mejor
+>   corrida queda en el aparato (`localStorage`). Lógica en `src/lib/tema/sin-fin.ts` con su test.
+> - Textos del hilo principal (`SIN_FIN` en `tema/copy.ts`), sin el visto de `contenido`.
+> - **Verificado:** `sin-fin.test.ts` (14), `npm test`, `npm run check` y `npm run build` en verde; en el navegador a
+>   375 × 812 (build + vista previa): pasar no cuesta, errar sí, pasar en el último escalón cuesta una sola, la quinta
+>   cierra el tema en el acto, dos aciertos suman 100 + 80, el resultado y la marca guardada. Revisión independiente
+>   (`revisor`, Sonnet): sin bugs de estado; se arreglaron el doble aviso al lector y el texto de compartir con 0 temas.
+> - **Queda:** nadie lo jugó con sonido ni en un teléfono de verdad (el panel estaba oculto: las animaciones no se
+>   vieron correr); la banda pegada de la portada quedó más alta con el segundo botón, sin medir si molesta.
+
+> ## 🚌 ÚLTIMO BONDI A FINISTERRE, EL PLATAFORMAS (2026-12-09) — `D-94`, `T-539`, `T-540`, `T-541`
+>
+> **La pantalla completa (`T-541`, 2026-12-09) — entra a `main` por el PR #121 (2026-12-18).** En la misma rama, después del PR #120: en un teléfono
+> "Jugá" clava el juego a la ventana, y de costado el marcador, los sellos y las teclas van encima del área, medio
+> transparentes. Sello `Pantalla completa` en cualquier lado (pide la del sistema), `Achicá` para salir. Es un modo de la
+> página como el de Skayboy (`ADR-10`), con atributo propio: `src/lib/bondi/pantalla.ts`, el bloque final de `bondi.css`,
+> y la segunda enmienda de `D-94`. Verificado con teléfono emulado (375 × 812, 740 × 360, 667 × 375) y en `npm test` (2791),
+> `check` y `build`. **Falta:** jugarlo con el dedo en un teléfono de verdad (la pantalla del sistema, el giro, la barra de
+> Safari), y el visto de `experiencia`.
 >
 > **Sin la banda de rodillo (2026-12-09).** En la misma rama, el usuario sacó de todo el sitio la banda de rodillo (*"no me
 > gusta esa banda en ningún lado del sitio"*): la costura que abría el pie de imprenta de cada pantalla y el separador
