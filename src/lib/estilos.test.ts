@@ -1027,6 +1027,7 @@ const ISLAS: Readonly<Record<string, Tablero | SinTablero>> = {
   'tarjeta-pared.ts': { sinTablero: 'pincel de canvas de la tarjeta de US-03 (el muro de la vuelta); dibuja pixeles, no crea nodos con clase' },
   'tarjeta-tirada.ts': { sinTablero: 'pincel de canvas de la tarjeta de US-04 (la tirada colgada a secar); dibuja pixeles, no crea nodos con clase' },
   'tarjeta-fichin.ts': { sinTablero: 'pincel de canvas de la tarjeta de US-01 (la chapa del fichin con la planilla); dibuja pixeles, no crea nodos con clase' },
+  'tarjeta-invaders.ts': { sinTablero: 'pincel de canvas de la tarjeta de US-13 (la chapa con la ultima pantalla de la partida); dibuja pixeles, no crea nodos con clase' },
   'tarjeta-fichas.ts': { sinTablero: 'pincel de canvas de la tarjeta de US-10 (la racha, la ficha boca abajo y la pila); dibuja pixeles, no crea nodos con clase' },
 };
 

@@ -11,13 +11,16 @@
  * corrió (el ancho de la tira es el ancho del campo), y mientras está apoyado, dispara. La
  * nave va a su velocidad, aunque el dedo vaya más rápido.
  *
- * El sonido (los efectos en 8 bits, la marcha y *Alien Duce*) es la fase 4 (`D-96` punto 2).
+ * **El sonido** (`invaders/sonido.ts`) se despierta en el toque de `Jugá`, que es el único lugar
+ * donde un navegador deja sonar algo: los efectos en 8 bits, la marcha y *Alien Duce* de fondo
+ * (`D-96` punto 2). Nada de eso es un aviso único: todo tiene su par a la vista.
  *
  * No se escribe nada con `innerHTML`, como en el resto de las islas.
  */
 
+import { despertarSalida } from '../lib/audio/contexto.ts';
 import { leerPaleta } from '../lib/bondi/tintas.ts';
-import { AVISOS, CAMBIO, GANASTE, MARCA, MARCADOR, OLEADAS, PERDISTE, PORTADA, RESULTADO, SELLOS } from '../lib/invaders/copy.ts';
+import { AVISOS, CAMBIO, CASETE, GANASTE, MARCA, MARCADOR, OLEADAS, PERDISTE, PORTADA, RESULTADO, SELLOS } from '../lib/invaders/copy.ts';
 import {
   ANCHO,
   ANCHO_NAVE,
@@ -31,11 +34,36 @@ import {
   type Mundo,
 } from '../lib/invaders/mundo.ts';
 import { armarTaller, pintarCuadro, pintarNaveSuelta, type Hoja, type Taller } from '../lib/invaders/pintor.ts';
+import {
+  armarSonido,
+  callar,
+  cargarTema,
+  cortarTema,
+  estaCallado,
+  latirTema,
+  marchar,
+  prepararEntero,
+  sonar,
+  suenaElTema,
+  suspenderTema,
+  tocarParte,
+  tocarTema,
+} from '../lib/invaders/sonido.ts';
+import { nombreArchivo } from '../lib/tarjeta/plan.ts';
 import { botonCompartir } from './compartir.ts';
+import { dibujarInvaders } from './tarjeta-invaders.ts';
 
 type Estado = 'portada' | 'jugando' | 'pausa' | 'fin';
 
 const CLAVE_MARCA = 'fichin.invaders.marca';
+const CLAVE_SONIDO = 'fichin.invaders.sonido';
+
+interface AudioDelJuego {
+  /** El tema entero, si el sitio lo tiene. */
+  readonly entero: string | null;
+  /** El pedazo de diez segundos, el repuesto. */
+  readonly pedazo: string;
+}
 
 function $(id: string): HTMLElement | null {
   return document.getElementById(id);
@@ -80,6 +108,9 @@ function arrancar(): void {
   pincel.imageSmoothingEnabled = false;
 
   const curva = JSON.parse(sembrado.textContent ?? '{}') as Curva;
+  const audio = JSON.parse($('audio-invaders')?.textContent ?? '{}') as Partial<AudioDelJuego>;
+  const ENTERO = audio.entero ?? null;
+  const PEDAZO = audio.pedazo ?? null;
   const TOTAL = curva.oleadas.length;
 
   const fabrica = (ancho: number, alto: number): Hoja => {
@@ -105,6 +136,9 @@ function arrancar(): void {
   let objetivo: number | null = null;
   let dedoX = 0;
   let dedo: number | null = null;
+
+  /** El tema está pedido y todavía no arrancó (el `<audio>` tarda en tener con qué). */
+  let temaPendiente = false;
 
   /** Cada partida, una semilla: el mundo es puro, pero dos partidas no tienen por qué ser iguales. */
   function semillaNueva(): number {
@@ -215,15 +249,41 @@ function arrancar(): void {
     if (esMarca) guardar(CLAVE_MARCA, String(puntos));
     pintado = '';
 
+    // La tarjeta se dibuja ya, con la última pantalla tal cual quedó: cuando toquen "Compartí",
+    // el archivo tiene que estar en la mano (`compartir.ts`).
+    const temaFinal = curva.oleadas[mundo.indice]?.tema ?? '';
+    let archivo: File | null = null;
+    const pantalla = document.createElement('canvas');
+    pantalla.width = ANCHO;
+    pantalla.height = ALTO;
+    pantalla.getContext('2d')?.drawImage(canvas!, 0, 0);
+    void dibujarInvaders({
+      juego: CASETE.titulo,
+      titulo: ganada ? GANASTE.titulo : PERDISTE.titulo,
+      puntos,
+      rotuloPuntos: MARCADOR.puntos,
+      oleada: MARCADOR.oleada(oleada, TOTAL),
+      verso: OLEADAS[temaFinal] ?? '',
+      bichos: PERDISTE.bichos(bichos),
+      marcaNueva: esMarca ? MARCA.sello : null,
+      pantalla,
+      sitio: location.host + location.pathname,
+    })
+      .then((b) => {
+        if (b) archivo = new File([b], nombreArchivo('alien-duce-invaders'), { type: 'image/png' });
+      })
+      .catch(() => undefined);
+
     const { boton: compartir, salida } = botonCompartir(RESULTADO, () => ({
       texto: ganada ? RESULTADO.paraCompartirCompleta(puntos) : RESULTADO.paraCompartirCorta(bichos, oleada),
       url: new URL(window.location.pathname, window.location.origin).href,
+      archivo,
     }));
     compartir.className = 'secundario firma';
 
     const titulo = el('h2', 'bondi-tarjeta-titulo', ganada ? GANASTE.titulo : PERDISTE.titulo);
     titulo.id = 'tarjeta-titulo';
-    const tema = curva.oleadas[mundo.indice]?.tema ?? '';
+    const tema = temaFinal;
     const lineas = ganada
       ? [GANASTE.puntos(puntos), PERDISTE.bichos(bichos)]
       : [
@@ -249,6 +309,58 @@ function arrancar(): void {
     if (avisoLector) avisoLector.textContent = lineas.join(' ');
   }
 
+  // ---- El sonido -------------------------------------------------------------------------
+
+  /** El audio se despierta adentro del toque de `Jugá`, que es el único lugar donde se puede. */
+  let despierto = false;
+  function despertar(): void {
+    if (despierto) return;
+    despierto = true;
+    // El `<audio>` del tema se habilita acá, antes de cualquier espera: en un iPhone el permiso
+    // del toque no pasa a través de una promesa.
+    if (ENTERO) prepararEntero(ENTERO);
+    void despertarSalida().then(() => {
+      armarSonido();
+      if (!ENTERO && PEDAZO) void cargarTema(PEDAZO);
+    });
+  }
+
+  /** Arranca el tema desde el principio del tramo; si todavía no puede, lo prueba cada cuadro. */
+  function arrancarTema(): void {
+    cortarTema(0.1);
+    temaPendiente = true;
+  }
+
+  /** Lo llama cada cuadro de juego: arranca lo pendiente y sostiene el tramo o el pedazo. */
+  function sostenerTema(): void {
+    if (ENTERO) {
+      if (temaPendiente && tocarParte(curva.suena)) temaPendiente = false;
+      latirTema();
+    } else if (PEDAZO && temaPendiente && !suenaElTema()) {
+      // Sin el tema entero, el pedazo de diez segundos va en vuelta.
+      tocarTema(PEDAZO);
+    }
+  }
+
+  function callarTema(seg: number): void {
+    temaPendiente = false;
+    cortarTema(seg);
+  }
+
+  const botonSonido = $('sonido') as HTMLButtonElement | null;
+  function pintarSonido(): void {
+    if (!botonSonido) return;
+    botonSonido.textContent = estaCallado() ? SELLOS.conSonido : SELLOS.sinSonido;
+    botonSonido.setAttribute('aria-pressed', String(estaCallado()));
+  }
+  callar(guardado(CLAVE_SONIDO) === 'no');
+  pintarSonido();
+  botonSonido?.addEventListener('click', () => {
+    callar(!estaCallado());
+    guardar(CLAVE_SONIDO, estaCallado() ? 'no' : 'si');
+    pintarSonido();
+  });
+
   // ---- Empezar, parar, seguir ------------------------------------------------------------
 
   function ponerEstado(nuevo: Estado): void {
@@ -262,6 +374,7 @@ function arrancar(): void {
   }
 
   function empezar(): void {
+    despertar();
     mundo = crearMundo(curva, semillaNueva());
     sobra = 0;
     antes = 0;
@@ -269,6 +382,7 @@ function arrancar(): void {
     tarjeta!.hidden = true;
     ponerEstado('jugando');
     rotular(0);
+    arrancarTema();
     canvas!.focus({ preventScroll: true });
     // El área y la tira a la vista: en un teléfono es lo que se mira y lo que se toca.
     document.querySelector('.bondi-fichin')?.scrollIntoView({ block: 'start', behavior: 'auto' });
@@ -279,9 +393,14 @@ function arrancar(): void {
       ponerEstado('pausa');
       avisar(SELLOS.enPausa);
       soltarDedo();
+      // El tema entero se para donde iba; el pedazo, que dura diez segundos, vuelve a empezar.
+      if (ENTERO) suspenderTema(true);
+      else callarTema(0.1);
     } else if (!si && estado === 'pausa') {
       ponerEstado('jugando');
       antes = 0;
+      if (ENTERO) suspenderTema(false);
+      else temaPendiente = true;
       if (avisoVisible) avisoVisible.hidden = true;
     }
   }
@@ -290,6 +409,8 @@ function arrancar(): void {
 
   function atender(eventos: readonly Evento[]): void {
     for (const e of eventos) {
+      if (e === 'marcha') marchar(mundo.formacion.pasos, suenaElTema());
+      else sonar(e);
       switch (e) {
         case 'golpe':
           if (mundo.vidas > 0) avisar(AVISOS.tocaron(mundo.vidas));
@@ -337,7 +458,12 @@ function arrancar(): void {
       const jugado = jugarTiempo(mundo, mando, sobra, dt);
       sobra = jugado.sobra;
       atender(jugado.eventos);
+      sostenerTema();
+      // Al perder, la música se corta en el golpe; al ganar, se va cuando cae el último (`UX-41` §3.5).
+      if (jugado.eventos.includes('invasion') || (jugado.eventos.includes('golpe') && mundo.vidas === 0)) callarTema(0.15);
+      if (jugado.eventos.includes('limpia') && mundo.fase === 'cierre') callarTema(0.4);
       if (mundo.fase === 'terminado' || mundo.fase === 'ganado') {
+        callarTema(0.15);
         ponerEstado('fin');
         soltarDedo();
         tarjetaFinal();

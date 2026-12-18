@@ -85,7 +85,7 @@ export const SELLOS = {
 export const PERDISTE = {
   titulo: 'Se acabó la función.',
   hasta: (n: number, titulo: string) => `Llegaste a la oleada ${n}: ${titulo}.`,
-  bichos: (b: number) => (b === 1 ? 'Un bicho abajo.' : `${b} bichos abajo.`),
+  bichos: (b: number) => (b === 0 ? 'Ningún bicho abajo.' : b === 1 ? 'Un bicho abajo.' : `${b} bichos abajo.`),
   puntos: (p: number) => `${p} puntos.`,
 } as const;
 

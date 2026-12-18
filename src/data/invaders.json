@@ -4,6 +4,7 @@
   "version": 1,
   "historia": "US-13",
   "tema": "alien-duce",
+  "suena": { "desdeSeg": 0, "hastaSeg": 193.5, "vuelve": true },
   "tiros": { "zigzag": 1.2, "recto": 1.9, "lento": 0.85 },
   "oleadas": [
     {

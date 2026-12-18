@@ -5,7 +5,7 @@
   "comment": "Una oleada por tema de Último bondi a Finisterre, en el orden de US-13, y lo que sube de una a otra (BR-42). Lo que este schema NO hace: no sabe si una figura está dibujada, si la formación entra en el área ni si una oleada se puede limpiar. Lo primero y lo segundo los mira `src/lib/invaders/curva.ts` (`problemasDeLaCurva`); lo último lo contesta el piloto (`src/lib/invaders/piloto.ts`), jugándola.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["juego", "version", "historia", "tema", "tiros", "oleadas"],
+  "required": ["juego", "version", "historia", "tema", "suena", "tiros", "oleadas"],
   "properties": {
     "$schema": { "type": "string" },
     "juego": { "const": "invaders" },
@@ -14,6 +14,17 @@
     "tema": {
       "comment": "El tema que suena durante la partida (D-96 punto 2).",
       "const": "alien-duce"
+    },
+    "suena": {
+      "comment": "El tramo del tema entero que suena de fondo, en segundos del archivo. Con `vuelve`, al llegar a `hastaSeg` arranca de nuevo: se corta medio segundo antes del final para que el reproductor no lo dé por terminado.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["desdeSeg", "hastaSeg", "vuelve"],
+      "properties": {
+        "desdeSeg": { "type": "number", "minimum": 0 },
+        "hastaSeg": { "type": "number", "exclusiveMinimum": 0 },
+        "vuelve": { "type": "boolean" }
+      }
     },
     "tiros": {
       "comment": "Píxeles por cuadro de cada clase de tiro de los bichos, en la primera oleada. Cada oleada los multiplica por su `apuro`.",

@@ -31,6 +31,8 @@ import { problemasDeLaCurva } from '../../lib/invaders/curva.ts';
 import { FIGURAS } from '../../lib/invaders/figuras.ts';
 import { ALTO, ANCHO, VIDAS, type Curva } from '../../lib/invaders/mundo.ts';
 import datos from '../../data/invaders.json';
+import temas from '../../data/adivinar-tema.json';
+import { urlDeFragmento, urlDeTema } from '../../lib/audio/rutas-de-audio.ts';
 
 const CURVA = datos as unknown as Curva;
 const problemas = problemasDeLaCurva(CURVA, new Set(Object.keys(FIGURAS)));
@@ -39,6 +41,14 @@ if (problemas.length > 0) throw new Error(`invaders.json está mal escrito: ${pr
 const caratula = caratulaDe('/juegos/alien-duce-invaders/');
 const TITULO = `${CASETE.titulo} — Fichín Ricotero`;
 const TOTAL = CURVA.oleadas.length;
+
+// El tema que suena de fondo (`D-96` punto 2): entero si el sitio lo tiene (`D-22`), y si no, el
+// pedazo de diez segundos en vuelta. Lo dice el manifiesto, no el código.
+const ficha = (temas as { fragmentos: { slug: string; entero?: boolean }[] }).fragmentos.find((t) => t.slug === CURVA.tema);
+const AUDIO = {
+  entero: ficha?.entero ? urlDeTema(CURVA.tema) : null,
+  pedazo: urlDeFragmento(CURVA.tema),
+};
 ---
 
 <!doctype html>
@@ -104,6 +114,7 @@ const TOTAL = CURVA.oleadas.length;
 
           <div id="sellos" class="bondi-sellos" hidden>
             <button type="button" id="pausa" class="bondi-sello" hidden>{SELLOS.pausa}</button>
+            <button type="button" id="sonido" class="bondi-sello" aria-pressed="false">{SELLOS.sinSonido}</button>
           </div>
 
           {/* La tira de mando (`UX-41` §1): el dedo que se corre mueve la nave, el que está
@@ -125,6 +136,7 @@ const TOTAL = CURVA.oleadas.length;
     <PieImprenta disco="ultimo-bondi-a-finisterre" tapas={tapasConCaratula([], caratula)} />
 
     <script type="application/json" id="curva-invaders" set:html={JSON.stringify(CURVA)} />
+    <script type="application/json" id="audio-invaders" set:html={JSON.stringify(AUDIO)} />
 
     <script>
       // La isla del juego: escucha la tira y el teclado, le pasa el tiempo al mundo y dibuja.

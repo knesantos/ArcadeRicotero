@@ -98,6 +98,8 @@ export interface Curva {
   readonly juego: 'invaders';
   readonly version: number;
   readonly tema: string;
+  /** Qué tramo del tema entero suena durante la partida, en segundos del archivo (`D-96` punto 2). */
+  readonly suena: { readonly desdeSeg: number; readonly hastaSeg: number; readonly vuelve: boolean };
   readonly tiros: Readonly<Record<Tiro, number>>;
   readonly oleadas: readonly Oleada[];
 }
