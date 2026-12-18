@@ -54,6 +54,7 @@ import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { versosDelTema, vecinos } from '../src/lib/letra/versos.ts';
 import { CONTEXTO_POR_NIVEL } from '../src/lib/letra/banco.ts';
 import { repartirEnTercios } from '../src/lib/en-vivo.ts';
+import { combinarConteos } from '../src/lib/escuchas.ts';
 import {
   acento, generoPorTerminacion, parecePlural, pareceInfinitivo, pareceGerundio, rimaAsonante, rimaConsonante,
   silabas, MARGEN_SILABAS,
@@ -64,6 +65,11 @@ const CANCIONERO = 'src/data/cancionero.json';
 const CONFIRMACIONES = 'src/data/letra-confirmaciones.json';
 const SALIDA = 'src/data/letra.json';
 const CONTEO = 'src/data/setlistfm.json';
+// `D-98`: las reproducciones de Spotify que cita kworb (`CTR-21`), combinadas por puesto
+// con el conteo en vivo. Si el archivo falta, se reparte con el conteo solo.
+const ESCUCHAS = 'src/data/spotify.json';
+const escuchas = existsSync(ESCUCHAS) ? JSON.parse(readFileSync(ESCUCHAS, 'utf-8')).escuchas : null;
+
 /**
  * Los distractores que eligió una persona (`T-532`). Este script los **aplica**; no los
  * sortea ni los pisa. Y un verso sin entrada ahí no se promueve a `listo`: ver `curar()`.
@@ -686,7 +692,7 @@ function main() {
   let tercios;
   let armado;
   for (;;) {
-    tercios = repartirEnTercios(pozo, conteo);
+    tercios = repartirEnTercios(pozo, combinarConteos(pozo, conteo, escuchas));
     armado = armarItems(temas, pozo, tercios, vocabulario);
     const quedaron = new Set(armado.items.map((i) => i.tema.slug));
     if (quedaron.size === pozo.size) break;

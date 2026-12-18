@@ -94,6 +94,10 @@ Consultado: 2026-08-24 · **verificado — misma cita que `RES-26`, fecha renova
 
 ### Un tracker de terceros, y por qué no sirve para esto
 
+> **Corregido por `RES-420` (`INV-420`, 2026-12-18).** Lo de abajo vale para la página principal del
+> artista en kworb, que solo suma el paso por el top 200. La página `_songs` publica los totales
+> completos y cubre 104 de los 105 temas. Con ella se armó `src/data/spotify.json` (`D-98`).
+
 Existe **kworb.net**, que estima streams a partir de apariciones en el chart Top 200.
 **No cubre el catálogo completo**: casi con seguridad deja afuera a la mayoría de los temas
 oscuros — que son exactamente los que este pedido quiere poder identificar. Rotulado como

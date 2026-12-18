@@ -8396,3 +8396,61 @@ falta pasarlo a 128 kbps con el volumen emparejado. El panel del navegador estab
 ritmo de los planos se vio cuadro por cuadro y no corrido; sin probar con el teléfono acostado, con lector de pantalla ni con movimiento reducido de
 verdad. Los textos no tienen el visto de `contenido`
 (`Docs/SUGERENCIAS/ultimo-bondi-cinematicas-para-contenido.md`).
+
+## D-98 — La dificultad de los juegos con canciones combina lo tocado en vivo y lo escuchado en Spotify
+
+- **Fecha:** 2026-12-18
+- **Estado:** aceptada — decisión directa del usuario. Textual: *"Quiero que marquemos la
+  'dificultad' o que tan conocidos son los temas de los redondos por las cantidades de escuchas
+  en spotify"*. Puesto a elegir entre reemplazar el conteo en vivo, combinarlo o solo mostrar las
+  escuchas como sello, contestó: *"Se combina"*. **Enmienda `D-46`**, que sigue vigente en su
+  principio.
+- **Consume:** `D-27`, `D-46`, `RES-51`, `RES-420` (`INV-420`), `CTR-19`. **Crea:** `CTR-21`
+  (`src/data/_schema/spotify.schema.json`).
+
+- **Contexto.** `D-46` llevó la dificultad de todo juego con canciones al conteo citado de
+  setlist.fm. Spotify estaba cerrado por `RES-51`: la API nunca publicó reproducciones y desde
+  febrero de 2026 tampoco el índice `popularity`. `RES-420` encontró la vía que faltaba, que es la
+  misma de `D-45`: la página de canciones de kworb.net publica las reproducciones acumuladas en
+  Spotify de cada tema, y se citan a mano con URL y fecha. Cubre 104 de los 105 temas; falta
+  `pianito-jam`. Y corrige a `RES-51`, que había mirado la página equivocada de kworb.
+
+- **Decisión.** La dificultad de "Adiviná el tema", "Sacalo por la letra" y "Completá la letra"
+  sale de **las dos medidas a la vez, por puesto**:
+  1. En cada fuente, cada tema del pozo tiene un **alcance**: cuántos temas del pozo tienen al
+     menos tanto como él (la misma medida que ya usaban los tercios de `CTR-19.15`).
+  2. El tema vale la suma de sus dos alcances. **Las dos fuentes pesan igual.** Los números
+     crudos no se suman nunca: 101 veces en setlist.fm y 97 millones de reproducciones no son
+     cosas que se puedan sumar (`CTR-07.7`, `CTR-19`).
+  3. Un tema que una fuente no lista toma ahí el **peor puesto** (*"sin escucha por ahora es
+     difícil"*, `D-27`, aplicado a cada mitad). Uno que no figura en ninguna queda `dificil`.
+  4. Con ese puntaje se reparte con las reglas de siempre, sin cambiarles una línea: el corte de
+     8 Fáciles de `US-02` y los tercios de `US-07` y `US-03`, con empates que bajan enteros.
+
+- **Dónde vive.** `src/lib/escuchas.ts` (`combinarConteos()`, pura, con sus tests en
+  `escuchas.test.ts`) arma un conteo combinado para cada pozo, y lo reciben `catalogo()`,
+  `scripts/generar-por-la-letra.mjs` y `scripts/generar-letra.mjs`. `en-vivo.ts` no cambió. Los
+  datos están en `src/data/spotify.json` (`CTR-21`), escrito a mano desde la ficha. Ningún script
+  lee kworb.
+
+- **Por qué combinar y no reemplazar.** Las dos miden lo conocido desde lados distintos. El
+  recital es donde la gente aprendió los temas (`D-46`), y Spotify es donde los escucha hoy el que
+  llegó después. Y no dicen lo mismo: *Un poco de amor francés* es el más escuchado en Spotify y
+  queda 32.º de 99 en los setlists; *Ñam fri fruli fali fru* es el segundo de los setlists y queda
+  31.º de 104 en Spotify. Cada una sola deja afuera algo que la gente sabe.
+
+- **Lo que movió.** "Sacalo por la letra": 22 temas cambiaron de nivel y los Fáciles pasaron de
+  15 a 30. "Completá la letra": se regeneró con `--reanclar`. Las confirmaciones a mano siguen
+  apuntando al mismo verso que se eligió; lo que se corrió fue el id.
+
+- **Consecuencias.**
+  1. **`D-46` consecuencia 3 sigue en pie**: las vistas de YouTube (`CTR-07`) no entran.
+  2. **El campo `dificultadSegun` de los bancos sigue diciendo `en-vivo`** aunque ahora mida las
+     dos cosas. Cambiarle el nombre es un cambio de contrato (`CTR-09`, `CTR-04`) y es de
+     `arquitectura`. Hoy no se lee en ninguna pantalla.
+  3. **El rótulo de `D-46` consecuencia 4** ("lo más tocado en vivo según los setlists") no llegó
+     nunca a una pantalla. Si se escribe, tiene que nombrar las dos fuentes y decir que el número
+     de Spotify es de kworb y no de Spotify. Registro 3, sin "el más popular".
+  4. **Falta una pasada de ojo** de los números contra la página en vivo de kworb (`RES-420`
+     salvedad 3: la lectura llegó resumida), sobre todo en los temas que quedan en el borde de un
+     tercio. La vigencia es de 180 días, como la del conteo.

@@ -77,6 +77,8 @@ for (const archivo of [
   'bestiario',
   // `D-78`, el 2026-10-20: el segundo del verso de cada bestia y su recorte.
   'bestiario-sincro',
+  // `D-98`, el 2026-12-18: las reproducciones de Spotify citadas de kworb.net (`CTR-21`).
+  'spotify',
 ] as const) {
   test(`${archivo}.json valida contra su schema`, () => {
     const errores = erroresDe(archivo, archivo);

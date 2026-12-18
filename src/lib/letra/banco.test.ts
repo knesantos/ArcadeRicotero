@@ -33,6 +33,7 @@ import {
 import { DISCOS, indiceDeTemas, leerTemas, normalizar } from './temas.ts';
 import { versosDelTema, vecinos, type TemaConSecciones } from './versos.ts';
 import { repartirEnTercios, type ConteoCitado } from '../en-vivo.ts';
+import { combinarConteos, type EscuchasCitadas } from '../escuchas.ts';
 import { ORDEN_DIFICULTAD } from '../escalonar.ts';
 import { armarRonda, RondaImposible, type Jugable } from '../quiz/ronda.ts';
 
@@ -358,6 +359,11 @@ type ConteoDelArchivo = ConteoCitado & { readonly ficha: string };
 type BancoV3 = BancoCrudo;
 
 const CONTEO = (JSON.parse(readFileSync('src/data/setlistfm.json', 'utf-8')) as { conteo: ConteoDelArchivo }).conteo;
+/** `D-98`: las escuchas de Spotify que cita kworb, combinadas por puesto con el conteo. */
+const ESCUCHAS = (JSON.parse(readFileSync('src/data/spotify.json', 'utf-8')) as { escuchas: EscuchasCitadas }).escuchas;
+/** Las escuchas sin la línea de un tema, para los casos en que un tema pierde su número en las dos fuentes. */
+const escuchasSin = (slug: string): EscuchasCitadas => ({ ...ESCUCHAS, temas: ESCUCHAS.temas.filter((t) => t.slug !== slug) });
+
 const CANCIONERO = JSON.parse(readFileSync('src/data/cancionero.json', 'utf-8')) as {
   temas: (TemaConSecciones & { slug: string })[];
 };
@@ -376,7 +382,7 @@ const tocable = (it: ItemCrudo): Mutable<ItemCrudo> => it as Mutable<ItemCrudo>;
  * exactamente lo que da la regla con el conteo vigente. Es la misma forma que `t14` de
  * `US-07` (`CTR-19.13`): la regla no se reescribe acá, se **llama**.
  */
-function problemasDelBanco(banco: BancoV3, conteo: ConteoDelArchivo): string[] {
+function problemasDelBanco(banco: BancoV3, conteo: ConteoDelArchivo, escuchas: EscuchasCitadas = ESCUCHAS): string[] {
   const problemas: string[] = [];
   const correr = ' Corré `npm run generar-letra`.';
 
@@ -388,7 +394,8 @@ function problemasDelBanco(banco: BancoV3, conteo: ConteoDelArchivo): string[] {
   }
 
   const vivos = banco.items.filter((i) => i.estado !== 'retirado');
-  const regla = repartirEnTercios(new Set(vivos.map((i) => i.tema.slug)), conteo);
+  const pozo = new Set(vivos.map((i) => i.tema.slug));
+  const regla = repartirEnTercios(pozo, combinarConteos(pozo, conteo, escuchas));
   const sinConteo = new Set(regla.sinConteo);
   for (const i of vivos) {
     const debe = regla.porSlug.get(i.tema.slug);
@@ -439,7 +446,7 @@ test('n1 en rojo (b): un nivel tocado a mano en un solo ítem da un problema, y 
 test('n1 en rojo (c): un tema Fácil que pierde su línea en el conteo pasa a dificil y sin-conteo', () => {
   const facil = BANCO.items.find((i) => i.dificultad === 'facil')!;
   const sinLinea = { ...CONTEO, temas: CONTEO.temas.filter((l) => l.slug !== facil.tema.slug) };
-  const dice = problemasDelBanco(BANCO, sinLinea).join('\n');
+  const dice = problemasDelBanco(BANCO, sinLinea, escuchasSin(facil.tema.slug)).join('\n');
   assert.match(dice, new RegExp(`${facil.id} .* está en facil y la regla de CTR-19.15 dice dificil`));
   assert.match(dice, new RegExp(`${facil.id} .* dice en-vivo y tendría que decir sin-conteo`));
 });

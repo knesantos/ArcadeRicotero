@@ -40,6 +40,7 @@ import {
   VERSION_FILTRO,
 } from '../src/lib/por-la-letra/filtro.ts';
 import { repartirEnTercios } from '../src/lib/en-vivo.ts';
+import { combinarConteos } from '../src/lib/escuchas.ts';
 
 const CANCIONERO = join('src', 'data', 'cancionero.json');
 const CONTEO = join('src', 'data', 'setlistfm.json');
@@ -67,6 +68,11 @@ if (!conteo || !Array.isArray(conteo.temas)) {
 `);
   process.exit(1);
 }
+
+// `D-98`: las reproducciones de Spotify que cita kworb (`CTR-21`), combinadas por puesto
+// con el conteo en vivo. Si el archivo falta, se reparte con el conteo solo.
+const ESCUCHAS = 'src/data/spotify.json';
+const escuchas = existsSync(ESCUCHAS) ? JSON.parse(readFileSync(ESCUCHAS, 'utf-8')).escuchas : null;
 
 const items = [];
 const descartes = new Map(); // motivo -> cuantos
@@ -128,7 +134,8 @@ for (const tema of cancionero.temas) {
 }
 
 // Paso 4: el pozo son los temas que quedaron, no el catalogo entero (`BR-30`, `CTR-07.8` p. 2).
-const tercios = repartirEnTercios(new Set(items.map((i) => i.slug)), conteo);
+const pozoDeItems = new Set(items.map((i) => i.slug));
+const tercios = repartirEnTercios(pozoDeItems, combinarConteos(pozoDeItems, conteo, escuchas));
 const sinConteo = new Set(tercios.sinConteo);
 
 // Paso 5.
