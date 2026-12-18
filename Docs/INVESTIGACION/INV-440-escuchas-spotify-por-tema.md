@@ -1,12 +1,12 @@
-# INV-420 — escuchas de Spotify por tema (kworb, página "songs")
+# INV-440 — escuchas de Spotify por tema (kworb, página "songs")
 
-> Ficha pedida por el hilo principal para `D-98` (la dificultad combina recitales y escuchas).
+> Ficha pedida por el hilo principal para `D-99` (la dificultad combina recitales y escuchas).
 > Consume: `RES-51` (INV-25), `RES-20` (los 105 temas), `D-45` (el mismo método con setlist.fm).
 > **Escrita por `investigador`; pegada por el hilo principal**, porque el rol es de solo lectura.
 
 ---
 
-## RES-420 — kworb sí publica streams totales por tema, y cubre 104 de los 105
+## RES-440 — kworb sí publica streams totales por tema, y cubre 104 de los 105
 
 Consultado el **2026-12-18**. Rótulo: **dato citado de tercero** (no oficial de Spotify, no
 verificable contra Spotify). No es leyenda: es un número con fuente y fecha, pero es de kworb y

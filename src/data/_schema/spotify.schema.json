@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://ricotaarcade.local/schema/spotify/1",
   "title": "CTR-21 — Las reproducciones de Spotify que el sitio cita de kworb.net",
-  "description": "Citado, como el conteo de setlist.fm (D-45): un numero por tema con su pagina y su fecha. Dato de un tercero, no de Spotify (RES-420; la API no publica reproducciones, RES-51). Se escribe a mano desde una ficha RES; ningun script lee kworb. Alimenta la dificultad de los juegos con canciones junto con el conteo de setlist.fm, combinando puestos y nunca numeros (D-98).",
+  "description": "Citado, como el conteo de setlist.fm (D-45): un numero por tema con su pagina y su fecha. Dato de un tercero, no de Spotify (RES-440; la API no publica reproducciones, RES-51). Se escribe a mano desde una ficha RES; ningun script lee kworb. Alimenta la dificultad de los juegos con canciones junto con el conteo de setlist.fm, combinando puestos y nunca numeros (D-99).",
   "type": "object",
   "additionalProperties": false,
   "required": ["contrato", "contratoVersion", "fuente", "escuchas"],

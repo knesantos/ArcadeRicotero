@@ -1,5 +1,5 @@
 /**
- * La combinación de `D-98`: el conteo en vivo y las escuchas de Spotify, por puesto.
+ * La combinación de `D-99`: el conteo en vivo y las escuchas de Spotify, por puesto.
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';

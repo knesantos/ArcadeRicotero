@@ -359,7 +359,7 @@ type ConteoDelArchivo = ConteoCitado & { readonly ficha: string };
 type BancoV3 = BancoCrudo;
 
 const CONTEO = (JSON.parse(readFileSync('src/data/setlistfm.json', 'utf-8')) as { conteo: ConteoDelArchivo }).conteo;
-/** `D-98`: las escuchas de Spotify que cita kworb, combinadas por puesto con el conteo. */
+/** `D-99`: las escuchas de Spotify que cita kworb, combinadas por puesto con el conteo. */
 const ESCUCHAS = (JSON.parse(readFileSync('src/data/spotify.json', 'utf-8')) as { escuchas: EscuchasCitadas }).escuchas;
 /** Las escuchas sin la línea de un tema, para los casos en que un tema pierde su número en las dos fuentes. */
 const escuchasSin = (slug: string): EscuchasCitadas => ({ ...ESCUCHAS, temas: ESCUCHAS.temas.filter((t) => t.slug !== slug) });

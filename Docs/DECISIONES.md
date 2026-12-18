@@ -8397,7 +8397,7 @@ ritmo de los planos se vio cuadro por cuadro y no corrido; sin probar con el tel
 verdad. Los textos no tienen el visto de `contenido`
 (`Docs/SUGERENCIAS/ultimo-bondi-cinematicas-para-contenido.md`).
 
-## D-98 — La dificultad de los juegos con canciones combina lo tocado en vivo y lo escuchado en Spotify
+## D-99 — La dificultad de los juegos con canciones combina lo tocado en vivo y lo escuchado en Spotify
 
 - **Fecha:** 2026-12-18
 - **Estado:** aceptada — decisión directa del usuario. Textual: *"Quiero que marquemos la
@@ -8405,12 +8405,15 @@ verdad. Los textos no tienen el visto de `contenido`
   en spotify"*. Puesto a elegir entre reemplazar el conteo en vivo, combinarlo o solo mostrar las
   escuchas como sello, contestó: *"Se combina"*. **Enmienda `D-46`**, que sigue vigente en su
   principio.
-- **Consume:** `D-27`, `D-46`, `RES-51`, `RES-420` (`INV-420`), `CTR-19`. **Crea:** `CTR-21`
+- **Consume:** `D-27`, `D-46`, `RES-51`, `RES-440` (`INV-440`), `CTR-19`. **Crea:** `CTR-21`
   (`src/data/_schema/spotify.schema.json`).
+- **Números:** `D-99` y no `D-98`, que lo usan dos PR abiertos (#125, el modo sin fin, y #126,
+  por fuera de la banda). `RES-440` … `RES-459` (`INV-440`) porque `RES-420` … `RES-439` los
+  reservó #126. Nació como `D-98`/`RES-420` y se renumeró antes de subir.
 
 - **Contexto.** `D-46` llevó la dificultad de todo juego con canciones al conteo citado de
   setlist.fm. Spotify estaba cerrado por `RES-51`: la API nunca publicó reproducciones y desde
-  febrero de 2026 tampoco el índice `popularity`. `RES-420` encontró la vía que faltaba, que es la
+  febrero de 2026 tampoco el índice `popularity`. `RES-440` encontró la vía que faltaba, que es la
   misma de `D-45`: la página de canciones de kworb.net publica las reproducciones acumuladas en
   Spotify de cada tema, y se citan a mano con URL y fecha. Cubre 104 de los 105 temas; falta
   `pianito-jam`. Y corrige a `RES-51`, que había mirado la página equivocada de kworb.
@@ -8451,6 +8454,6 @@ verdad. Los textos no tienen el visto de `contenido`
   3. **El rótulo de `D-46` consecuencia 4** ("lo más tocado en vivo según los setlists") no llegó
      nunca a una pantalla. Si se escribe, tiene que nombrar las dos fuentes y decir que el número
      de Spotify es de kworb y no de Spotify. Registro 3, sin "el más popular".
-  4. **Falta una pasada de ojo** de los números contra la página en vivo de kworb (`RES-420`
+  4. **Falta una pasada de ojo** de los números contra la página en vivo de kworb (`RES-440`
      salvedad 3: la lectura llegó resumida), sobre todo en los temas que quedan en el borde de un
      tercio. La vigencia es de 180 días, como la del conteo.

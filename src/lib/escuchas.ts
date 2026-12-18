@@ -1,5 +1,5 @@
 /**
- * La dificultad combinada de `D-98`: el conteo en vivo de setlist.fm y las reproducciones de
+ * La dificultad combinada de `D-99`: el conteo en vivo de setlist.fm y las reproducciones de
  * Spotify citadas de kworb.net, **por puesto y nunca por número**.
  *
  * ## Por qué por puesto
@@ -51,7 +51,7 @@ function valoresDelConteo(conteo: ConteoCitado): Map<string, number> {
 }
 
 /**
- * El conteo combinado para un pozo (`D-98`). Con una sola fuente presente, la usa sola; con
+ * El conteo combinado para un pozo (`D-99`). Con una sola fuente presente, la usa sola; con
  * ninguna, devuelve `null` y los repartos dejan todo en `dificil`, como hasta ahora.
  */
 export function combinarConteos(

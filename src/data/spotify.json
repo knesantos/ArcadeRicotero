@@ -2,11 +2,11 @@
   "contrato": "CTR-21",
   "contratoVersion": 1,
   "fuente": "kworb.net",
-  "nota": "Reproducciones acumuladas en Spotify de la copia de estudio de cada tema, citadas de la pagina de canciones de kworb.net. Dato de un tercero, no de Spotify: la API no publica reproducciones (RES-51). No se suman las versiones en vivo, y no se suma con el conteo en vivo: lo que se combina es el puesto (D-98).",
+  "nota": "Reproducciones acumuladas en Spotify de la copia de estudio de cada tema, citadas de la pagina de canciones de kworb.net. Dato de un tercero, no de Spotify: la API no publica reproducciones (RES-51). No se suman las versiones en vivo, y no se suma con el conteo en vivo: lo que se combina es el puesto (D-99).",
   "escuchas": {
     "pagina": "https://kworb.net/spotify/artist/6byQKddO1b34lXC2ZEjehQ_songs.html",
     "consultado": "2026-12-18",
-    "ficha": "RES-420",
+    "ficha": "RES-440",
     "vigenciaDias": 180,
     "temas": [
       {

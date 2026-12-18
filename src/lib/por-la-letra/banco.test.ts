@@ -44,7 +44,7 @@ const leerJson = <T>(ruta: string): T => JSON.parse(readFileSync(ruta, 'utf-8'))
 
 const BANCO = leerJson<Banco>('src/data/por-la-letra.json');
 const CONTEO = leerJson<{ conteo: ConteoDelArchivo }>('src/data/setlistfm.json').conteo;
-/** `D-98`: las escuchas de Spotify que cita kworb, combinadas por puesto con el conteo. */
+/** `D-99`: las escuchas de Spotify que cita kworb, combinadas por puesto con el conteo. */
 const ESCUCHAS = leerJson<{ escuchas: EscuchasCitadas }>('src/data/spotify.json').escuchas;
 /** Las escuchas sin la línea de un tema, para los casos en que un tema pierde su número en las dos fuentes. */
 const escuchasSin = (slug: string): EscuchasCitadas => ({ ...ESCUCHAS, temas: ESCUCHAS.temas.filter((t) => t.slug !== slug) });

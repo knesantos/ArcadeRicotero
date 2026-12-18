@@ -65,7 +65,7 @@ const CANCIONERO = 'src/data/cancionero.json';
 const CONFIRMACIONES = 'src/data/letra-confirmaciones.json';
 const SALIDA = 'src/data/letra.json';
 const CONTEO = 'src/data/setlistfm.json';
-// `D-98`: las reproducciones de Spotify que cita kworb (`CTR-21`), combinadas por puesto
+// `D-99`: las reproducciones de Spotify que cita kworb (`CTR-21`), combinadas por puesto
 // con el conteo en vivo. Si el archivo falta, se reparte con el conteo solo.
 const ESCUCHAS = 'src/data/spotify.json';
 const escuchas = existsSync(ESCUCHAS) ? JSON.parse(readFileSync(ESCUCHAS, 'utf-8')).escuchas : null;

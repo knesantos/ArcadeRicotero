@@ -7,18 +7,18 @@
 
 **Última actualización:** 2026-12-18
 
-> ## 🎧 LA DIFICULTAD SUMA LAS ESCUCHAS DE SPOTIFY (2026-12-18) — `D-98`, `CTR-21`, `RES-420`
+> ## 🎧 LA DIFICULTAD SUMA LAS ESCUCHAS DE SPOTIFY (2026-12-18) — `D-99`, `CTR-21`, `RES-440`
 >
 > Pedido del usuario: marcar qué tan conocido es cada tema por las escuchas de Spotify, **combinado** con el conteo en vivo.
 > Worktree `.claude/worktrees/dificultad-spotify`, rama `worktree-dificultad-spotify`, sobre `origin/main`.
 >
 > - **Qué hay:** `src/data/spotify.json` (`CTR-21`) con las reproducciones de 104 de los 105 temas, citadas de kworb.net
->   (`RES-420`, `INV-420`; falta `pianito-jam`). `src/lib/escuchas.ts` combina por puesto las dos fuentes, con el mismo
+>   (`RES-440`, `INV-440`; falta `pianito-jam`). `src/lib/escuchas.ts` combina por puesto las dos fuentes, con el mismo
 >   peso, y alimenta el corte y los tercios de siempre en "Adiviná el tema", "Sacalo por la letra" y "Completá la letra".
 >   Los dos bancos de letra se regeneraron ("Sacalo por la letra" pasó de 15 a 30 Fáciles).
 > - **Verificado:** `npm test` (2774), `check` y `build` en verde.
-> - **Falta:** una pasada de ojo de los números contra kworb, que llegaron resumidos por la herramienta (`RES-420` salvedad 3);
->   el rótulo visible de qué mide la dificultad, que no existe en ninguna pantalla (`D-98` consecuencia 3); y subirlo, armar
+> - **Falta:** una pasada de ojo de los números contra kworb, que llegaron resumidos por la herramienta (`RES-440` salvedad 3);
+>   el rótulo visible de qué mide la dificultad, que no existe en ninguna pantalla (`D-99` consecuencia 3); y subirlo, armar
 >   el PR y quitar el worktree.
 
 > ## 🚌 ÚLTIMO BONDI A FINISTERRE, EL PLATAFORMAS (2026-12-09) — `D-94`, `T-539`, `T-540`
