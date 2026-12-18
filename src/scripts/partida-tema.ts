@@ -88,7 +88,20 @@ interface Tema extends TemaBuscable {
    * disco y ninguna isla puede tocar un modulo de Node (`D-29`).
    */
   readonly dificultad: string;
+  /**
+   * `D-98`: solo los temas del nivel "Por fuera de la banda" lo traen (`fundamentalistas`,
+   * `skay`, `inedito`). Los 105 de Patricio Rey no: su ausencia es lo que los distingue.
+   */
+  readonly origen?: string;
+  readonly banda?: string;
+  readonly rotulo?: 'hecho' | 'leyenda' | null;
+  readonly nota?: string | null;
 }
+
+/** El `data-disco` del pozo de la subida. Espejo de `POZO_POR_FUERA` (`por-fuera.ts`). */
+const POR_FUERA = 'por-fuera';
+
+const esDeLaBanda = (t: Tema): boolean => t.origen === undefined;
 
 /** Cuántos temas se precargan por delante del que suena (`CTR-01.5`: el actual + 2). */
 const VENTANA_PRECARGA = 2;
@@ -327,12 +340,23 @@ $('jugar').addEventListener('click', () => {
 
 /** Los temas que pueden salir sorteados con lo que el jugador eligió. */
 function pozo(): Tema[] {
-  return catalogo.filter((t) => t.jugable && (discoElegido === null || t.disco === discoElegido));
+  // `D-98`: la subida sortea solo lo de afuera; todo lo demás, solo lo de la banda.
+  if (discoElegido === POR_FUERA) return catalogo.filter((t) => t.jugable && !esDeLaBanda(t));
+  return catalogo.filter(
+    (t) => t.jugable && esDeLaBanda(t) && (discoElegido === null || t.disco === discoElegido),
+  );
 }
 
-/** Los temas que ofrece el buscador: los del disco elegido, tengan audio o no. */
+/**
+ * Los temas que ofrece el buscador: los del disco elegido, tengan audio o no.
+ *
+ * En la subida (`D-98`) ofrece **todo**: los 105 y los de afuera. Esa es la gracia —y la
+ * protección de `BR-41`—: el que cree que suena a *Oktubre* lo puede arriesgar, y si era del
+ * Indio solista el juego le dice que no con la verdad, no con una lista que ya lo delataba.
+ */
 function buscables(): Tema[] {
-  return catalogo.filter((t) => discoElegido === null || t.disco === discoElegido);
+  if (discoElegido === POR_FUERA) return catalogo;
+  return catalogo.filter((t) => esDeLaBanda(t) && (discoElegido === null || t.disco === discoElegido));
 }
 
 // ---------------------------------------------------------------- la vuelta
@@ -1566,17 +1590,32 @@ function pintarRevelacion(tema: Tema, acerto: boolean, ganados: number): void {
     acreditarTapas([tema.discoTitulo]);
   }
   revelacion.append(el('h2', 'revelacion-titulo', `${REVELACION.eraEl} ${tema.titulo}`));
+  // `D-98`: un tema de afuera dice primero de quién es. Es lo que tiene que saber el que lo
+  // arriesgó como de los Redondos, y es registro 3: el nombre entero y nada más.
+  if (!esDeLaBanda(tema) && tema.banda) {
+    revelacion.append(el('p', 'revelacion-banda', tema.banda));
+  }
   // Con la estampa a la vista el disco ya esta nombrado en su pie, en su letra: el renglon
   // de la ficha no lo repite. Sin estampa (un disco fuera de los diez) lo dice entero.
   revelacion.append(
     el(
       'p',
       'revelacion-ficha',
-      estampa
-        ? REVELACION.fichaCorta(tema.anio, tema.pista)
-        : REVELACION.ficha(tema.discoTitulo, tema.anio, tema.pista),
+      tema.origen === 'inedito'
+        ? REVELACION.fichaInedito(tema.anio)
+        : estampa
+          ? REVELACION.fichaCorta(tema.anio, tema.pista)
+          : REVELACION.ficha(tema.discoTitulo, tema.anio, tema.pista),
     ),
   );
+  // Un inédito cuenta qué se sabe. Sin fuente, con el sello de leyenda (`D-14`): el rótulo
+  // dice la verdad sobre lo que hay adentro, y eso basta para que entre.
+  if (tema.origen === 'inedito' && tema.nota) {
+    const nota = el('p', tema.rotulo === 'leyenda' ? 'revelacion-nota sello sello--leyenda' : 'revelacion-nota');
+    if (tema.rotulo === 'leyenda') nota.append(el('strong', '', `◆ ${REVELACION.leyenda}`), ' ');
+    nota.append(tema.nota);
+    revelacion.append(nota);
+  }
 
   /*
    * Lo que costo el tema, en las dos monedas del juego.

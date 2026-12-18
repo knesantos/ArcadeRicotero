@@ -5,8 +5,32 @@
 >
 > Regla: un estado **nunca baja por inferencia**. Solo el usuario degrada un estado.
 
-**Última actualización:** 2026-12-09
+**Última actualización:** 2026-12-18
 
+> ## 🎚️ "ADIVINÁ EL TEMA" POR FUERA DE LA BANDA (`D-98`, 2026-12-18) — armado, **falta el audio**
+>
+> Rama `worktree-tema-por-fuera` (worktree `.claude/worktrees/tema-por-fuera`), sobre `main` en `dc3813b`, **sin
+> PR**. Pedido del usuario: *"meter temas del indio solari y los fundamentalistas, skay y los ineditos al adivina el
+> tema como una subida de dificultad"*, y después *"Armá lo demás"*.
+>
+> - **Un pozo más en la portada, "Por fuera de la banda"**, abajo de "Todos los discos": sortea solo temas de
+>   afuera, y en ese nivel el buscador ofrece los 105 y los de afuera juntos. Al revelar, el tema dice de quién es;
+>   un inédito cuenta qué se sabe, con `◆ LEYENDA` si no tiene fuente. Todo el nivel es Difícil.
+> - **La lista**: 160 temas en `src/data/por-fuera.json`, que sale de `INV-420` (`RES-420`…`RES-433`): los 5 discos
+>   de los Fundamentalistas (66), los 8 de Skay (86) y 8 inéditos. `src/lib/tema/por-fuera.ts` tira el build si un
+>   título pisa uno de los 105.
+> - **El audio va aparte**: el manifiesto es `src/data/adivinar-tema-por-fuera.json` (vacío) y los mp3 van en las
+>   carpetas de siempre. Sin audio, el pozo se ve deshabilitado con "Sin audio todavía".
+> - **Del usuario:** los mp3. Se copian con el slug del título a `public/audio/fragmentos/` (y a `temas/` si va el
+>   tema entero), y después se corre `npm run ingerir-fragmentos` y `npm run medir-fragmentos -- --por-fuera`.
+> - **Antes de cargar audio:** `revisor` coteja los títulos contra las carátulas (duda 2 de `INV-420`: los títulos
+>   salen de Wikipedia). `producto` pega `BR-41` y la enmienda de `PRD-redondopedia.md` §3
+>   (`Docs/SUGERENCIAS/HILO-para-producto-br-41-por-fuera-de-la-banda.md`).
+> - **Choque previsto con `worktree-reto-tema`** (`D-97`, el reto de este mismo juego, sin integrar): las dos
+>   ramas tocan `src/scripts/partida-tema.ts`.
+> - **Verificado:** `npm test` (2779), `npm run check` y `npm run build` en verde, y el HTML generado con el pozo
+>   deshabilitado y 265 temas en el catálogo. **No se probó en el navegador**: el panel de vista previa usa el
+>   `launch.json` del checkout principal, y sin audio no hay vuelta que jugar.
 > ## 🚌 ÚLTIMO BONDI A FINISTERRE, EL PLATAFORMAS (2026-12-09) — `D-94`, `T-539`, `T-540`
 >
 > **Sin la banda de rodillo (2026-12-09).** En la misma rama, el usuario sacó de todo el sitio la banda de rodillo (*"no me

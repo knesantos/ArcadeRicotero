@@ -139,14 +139,16 @@ export interface TemaConLetra {
 export function indexarFragmentos(
   manifiesto: Manifiesto,
   slugsValidos: ReadonlySet<string>,
+  /** Contra qué lista se valida, para el mensaje. Por defecto, los 105 (`D-98` suma otra). */
+  lista = 'ninguno de los 105 temas de RES-20 (D-13)',
 ): ReadonlyMap<string, Fragmento> {
   const indice = new Map<string, Fragmento>();
 
   for (const f of manifiesto.fragmentos) {
     if (!slugsValidos.has(f.slug)) {
       throw new CatalogoInvalido(
-        `el fragmento "${f.slug}.mp3" no corresponde a ninguno de los 105 temas de RES-20 ` +
-          `(D-13). Revisá el nombre del archivo o el alias en letra/temas.ts.`,
+        `el fragmento "${f.slug}.mp3" no corresponde a ${lista}. ` +
+          `Revisá el nombre del archivo o el alias en letra/temas.ts.`,
       );
     }
     if (indice.has(f.slug)) {

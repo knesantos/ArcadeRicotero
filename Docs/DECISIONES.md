@@ -8396,3 +8396,60 @@ falta pasarlo a 128 kbps con el volumen emparejado. El panel del navegador estab
 ritmo de los planos se vio cuadro por cuadro y no corrido; sin probar con el teléfono acostado, con lector de pantalla ni con movimiento reducido de
 verdad. Los textos no tienen el visto de `contenido`
 (`Docs/SUGERENCIAS/ultimo-bondi-cinematicas-para-contenido.md`).
+
+## D-98 — "Adiviná el tema" sube un escalón: por fuera de la banda
+
+- **Fecha:** 2026-12-18
+- **Estado:** aceptada. **El nivel está armado y se ve, pero no se juega: falta el audio.**
+- **Pedido del usuario, textual:** *"Hay que meter temas del indio solari y los fundamentalistas,
+  skay y los ineditos al adivina el tema como una subida de dificultad"*. Cuando se le explicó que el
+  audio tenía que salir de sus discos, dijo: *"Armá lo demás"*.
+- **Contexto:** `PRD-redondopedia.md` §3 prohibía usar en los juegos material de los Fundamentalistas,
+  de Skay o de Los Decoradores. El modo de falla era concreto: un tema del Indio solista en la vuelta
+  de siempre, el que se sabe los 105 contesta "eso no es de los Redondos" y el juego se lo marca
+  error. La misma regla dejó una sola forma de abrirla: *una categoría separada y rotulada*, con una
+  `BR-` explícita. Por ahí entra esto.
+- **Decisión:**
+  1. **Un pozo más en la portada, "Por fuera de la banda"**, abajo de "Todos los discos". Se ve
+     siempre y no tiene candado: el molinete es para entrar, no para la dificultad (`D-14`). Un
+     renglón chico dice quiénes están adentro: el Indio con los Fundamentalistas, Skay y los inéditos.
+  2. **No se mezcla.** Con ese pozo se sortean solo temas de afuera; con cualquier otro, solo los 105.
+     Ningún tema de afuera aparece en la vuelta de siempre ni en su buscador.
+  3. **En la subida, el buscador ofrece todo**, los 105 y los de afuera. Así el que cree que suena a
+     *Oktubre* lo puede arriesgar, y si era del Indio solista el juego le dice que no con la verdad.
+     Si el desplegable ofreciera solo los de afuera, sería la respuesta.
+  4. **Al revelar, el tema dice de quién es**, entero y en registro 3: "Indio Solari y los
+     Fundamentalistas del Aire Acondicionado", "Skay y los Fakires", o la banda madre si es un
+     inédito. Un inédito además cuenta qué se sabe; si no tiene fuente, va con el sello `◆ LEYENDA`.
+  5. **Todo el nivel es Difícil.** No hay Fácil que abra la vuelta: es la subida.
+  6. **Entra la obra de estudio entera de los dos**: los cinco discos de los Fundamentalistas (66
+     temas) y los ocho de Skay (86). Se decidió incluir toda la obra de Skay, no solo la etapa con los
+     Seguidores de la Diosa Kali (2007–2010): para la gente es todo "lo de Skay". Cada disco firma con
+     el nombre de su etapa (`RES-423`).
+  7. **Los inéditos son los que no están en ningún disco de estudio y no pisan los 105 de `RES-20`.**
+     Entran ocho: siete como hecho (`RES-427` a `RES-430`) y *Un tal Brigitte Bardot* como leyenda
+     (`RES-433`). Quedan afuera *Mariposa Pontiac* (está en *Último bondi*), *El blues del noticiero*
+     (está en el vivo *En directo*) y los falsos inéditos de `RES-432`.
+- **Cómo se hace cumplir:** `src/lib/tema/por-fuera.ts` corre en build y lo tira si pasa cualquiera
+  de estas cosas: un título de afuera da el mismo slug que uno de los 105; dos temas de afuera
+  comparten slug; un inédito está rotulado como hecho sin citar su ficha; o un mp3 no es de la lista.
+  La lista está en `src/data/por-fuera.json`, valida contra `_schema/por-fuera.schema.json` y sale de
+  `INV-420`. El audio tiene su manifiesto aparte, `src/data/adivinar-tema-por-fuera.json`, para que
+  las seis pantallas que leen el de los 105 nunca vean un tema que no es de la banda. Los mp3 van en
+  las mismas carpetas (`public/audio/fragmentos`, `public/audio/temas`), con el slug del título.
+- **Números:** `D-98` y no `D-97`, que lo usa la rama `worktree-reto-tema` (el reto de este mismo
+  juego, sin integrar). `BR-41` (la pega `producto`), `RES-420` a `RES-433` (`INV-420`).
+- **Consecuencias:**
+  - `PRD-redondopedia.md` §3 queda reabierta, en la dirección que ella misma previó. Lo que tiene que
+    escribir `producto` está en `Docs/SUGERENCIAS/HILO-para-producto-br-41-por-fuera-de-la-banda.md`.
+  - **La respuesta correcta sigue siendo lo único estricto.** Los títulos salen de Wikipedia, y
+    `INV-420` avisa que los signos y las mayúsculas no son parejos. **Antes de que un tema tenga
+    audio**, `revisor` lo coteja contra su carátula (duda 2 de `INV-420`). Que el buscador perdone una
+    mayúscula no tapa un título mal escrito.
+  - **El reto de `D-97` y el nivel nuevo tocan la misma isla** (`partida-tema.ts`). La que llegue
+    segunda a `main` resuelve el choque. El reto con un tema de afuera no está pensado.
+- **Lo que falta, y es del usuario:** el audio. Hay que copiar los mp3 (fragmentos de 15 s y, si se
+  quiere, el tema entero) con el slug del título en `public/audio/fragmentos/` y
+  `public/audio/temas/`, y después correr `npm run ingerir-fragmentos` y
+  `npm run medir-fragmentos -- --por-fuera`. `generar-fragmentos` (el que recorta con ffmpeg desde
+  los discos) todavía no conoce esta lista.
