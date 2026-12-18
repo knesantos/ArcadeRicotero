@@ -116,8 +116,15 @@ que se lee va en HTML encima, sobre su propia tinta y sin tomar toques.
    leer**: el sello está o no está.
 8. **Compartir** (`US-13` criterio 8). La tarjeta de imagen sale del mecanismo de
    `src/lib/tarjeta/`, con el nombre del juego, `[puntos]`, la oleada alcanzada (`n de 7`) y el
-   sello de récord si lo hay; viste el disco de la nave (`§5`) con la tapa como detalle
-   recortado y crédito (`D-21`). Sin ningún dato personal. Se manda por Web Share, o se copia el enlace
+   sello de récord si lo hay; viste el disco de la nave (`§5`). **Cambio del 2026-12-18
+   (`FIND-175`, `REV-25`):** la tarjeta no lleva recorte de la tapa sino **la última pantalla de la
+   partida en pixel, ampliada ×3 (480×624), a la derecha, con bisel de `--cat-discos`**. A la
+   izquierda: sello del final, puntos grandes, oleada y marca; abajo, la línea que canta
+   (`CNT-43` §4), la fila de bichos, el sitio y la franja roja. Por qué: cada tarjeta muestra la
+   partida propia (dónde quedó la formación, cuántas naves), que es lo que enseña un fichín; la
+   tapa ya está en el casete del portal, y el bisel y la franja mantienen la mezcla `D-19` y que
+   se reconozca del disco. Si algún día la tarjeta lleva tapa, entra como detalle recortado y con
+   crédito (`D-21`). Sin ningún dato personal. Se manda por Web Share, o se copia el enlace
    y avisa `[se copió]`; si ninguno anda, el texto a mano: `[texto para compartir]`. El diseño
    de la imagen es de la hoja 10 del lienzo: si hace falta una variante, se dibuja allá antes
    (`diseno-marca.md`, circuito).

@@ -148,3 +148,24 @@ Qué se usa y de dónde sale (mapa, no cerrojo):
    dificultad se decide en `US-XX`, no acá. Si Alien Duce abre, se corre el §3 sin tocar títulos.
 5. **Fuente de los títulos de oleada**: 4 de 7 son versos con la ortografía del corpus
    corregida (tildes, comas); *Patricio Rey Fan* escribe todas esas letras.
+
+## 7. Textos agregados en la construcción (`FIND-174`)
+
+El hilo principal escribió siete textos en `src/lib/invaders/copy.ts` sin pasar por este
+documento (`REV-25`). Se leen con `.claude/rules/voz-ricotera.md`: todos son registro 3 (el que
+rotula), así que van secos, sin imagen, sin suspensivos, sin exclamación, con voseo donde le
+hablan a quien juega. Ninguno canta, así que el techo de ocho palabras no los toca. Los siete
+**quedan tal cual**:
+
+| Clave | Texto | Por qué queda |
+|---|---|---|
+| `PORTADA.dedo` | `Arrastrá el dedo en la tira para moverte. Mientras lo tenés apoyado, disparás.` | Instrucción con voseo, dos frases cortas, dice qué hacer y se calla (`D-17`, 3.1). |
+| `MARCADOR.vidas` | `Vidas` | Rótulo seco, una palabra, sin anglicismo. |
+| `MARCADOR.puntos` | `Puntos` | Ídem. |
+| `MARCADOR.oleadaRotulo` | `Oleada` | Ídem; es la palabra del §3, no una inventada. |
+| `SELLOS.sigue` | `Sigue la partida.` | Lo oye el lector de pantalla: es un hecho en indicativo, no un botón, así que no pide voseo. Corto y sin adorno. |
+| `SELLOS.tira` | `Tira de mando: arrastrá para moverte, apoyá para disparar` | El `aria-label` nombra la pieza y dice los dos gestos; voseo en ambos. Sin punto final, como todo `aria-label`. |
+| `AREA` | `El juego: una formación de bichos que baja de a pasos y la nave abajo, sobre la vereda.` | Describe lo que hay en el lienzo para quien no lo ve. «Vereda» es un objeto concreto de la escena, no psicodelia ni arenga. Es larga, pero es descripción, no verso. |
+
+Pendiente de máquina, no de oído: que `voz.test.ts` confirme que ninguno cae en el glosario de
+`D-17`.
