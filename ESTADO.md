@@ -7,6 +7,64 @@
 
 **Última actualización:** 2026-12-18
 
+> ## 👾 ALIEN DUCE INVADERS, FASES 0 A 4 (2026-12-17 Y 18) — `IDEA-17`, `D-96`, `US-13`
+>
+> Rama `worktree-matamarcianos`, PR #124, con `main` adentro hasta `86dec34`. Pedido del usuario: *"Agrega una idea de juego con bastante
+> prioridad, un space invaders con la nave de bondi a finisterre"*. `producto` la guardó como `IDEA-17` en
+> `PRD-backlog-ideas.md`, con **prioridad alta**: es la primera de las guardadas para pasar a `US-XX`.
+>
+> - **Fase 0 hecha, `D-96`:** los invasores son los 17 bichos del bestiario que salen de temas de *Último bondi*, una oleada
+>   por tema. Suenan efectos en 8 bits y *Alien Duce* durante la partida, como excepción declarada a `D-37` punto 4. Tres
+>   vidas y récord local.
+> - **El mp3 entero de *Alien Duce* ya está** (`public/audio/temas/alien-duce.mp3`, 128 kbps, 3,1 MB, 3:14), convertido con los
+>   parámetros de `generar-fragmentos.mjs` y marcado `entero: true`: «Adiviná el tema» ahora también lo ofrece entero al revelar.
+> - **Nombre provisorio, del usuario: *Alien Duce invaders*** (`D-96`; *invaders* es anglicismo, excepción declarada).
+> - **Fase 1 hecha:** `US-13` y `BR-41`..`BR-45` (`PRD-matamarcianos.md`: 7 oleadas, una por tema, ~2:35), `UX-41` (tira de
+>   mando de 144 px: el dedo que se corre mueve, el apoyado dispara; área 160×208 a escala entera) y `CNT-43` (títulos de oleada
+>   con versos del cancionero, casete «Estás frito, angelito.»). `IDEA-17` marcada promovida, con la ficha corregida (`IDEA-04` ya es `D-94`; el motor es el de `D-94`, no Kaplay).
+> - **Fase 2, hecha:** el pixel, en `src/lib/invaders/figuras.ts`. Tiene la nave (el casco remachado
+>   de la tapa con el ojo de buey prendido, de 16 × 12), los 17 bichos en 14 × 12 con dos cuadros de
+>   marcha, las variantes de la fila de arriba (sirena de Drogocop, flores de la novia, techo violeta
+>   del Zumba), los dos tiros y el estallido, que se saca de la silueta. El Zumba va como el bondi de
+>   frente con él colgado al costado. **No suma ni una tinta:** usa las `--bn-*` de `D-94`, así que no
+>   hubo paso por el lienzo. `figuras.test.ts` cuida medidas, tintas, contorno, las siete oleadas y
+>   que estén los 17. Las vistas previas se arman con un script del scratchpad, no del repo.
+> - **Fase 3, hecha: el juego se juega**, en `/juegos/alien-duce-invaders/`.
+>   - **Motor.** El mundo puro va en `invaders/mundo.ts`, con el molde de `D-94`.
+>   - **Curva.** Está en `src/data/invaders.json`, con schema y guardas en `curva.ts`.
+>   - **Piloto y calibración.** El piloto limpia las 7 oleadas con tres semillas, en ~1:50. Un torpe pierde las tres naves
+>     en la primera. Uno que apunta y no esquiva cae entre la 2 y la 6. **Falta calibrar con gente:** las oleadas de una
+>     persona van a durar más que los ~15 s del piloto.
+>   - **Dibujo.** El pintor (`invaders/pintor.ts`) dibuja el cielo en bandas, la ciudad lejos y la vereda.
+>     `pintor.test.ts` comprueba que no se cuela una tinta.
+>   - **Isla.** `partida-invaders.ts` maneja la tira de mando, el teclado, la pausa, el rótulo de oleada, la tarjeta con
+>     sello de marca nueva y el compartir con texto y enlace.
+>   - **Copy.** `invaders/copy.ts` sale de `CNT-43` y lo audita `voz.test.ts`.
+>   - **Página.** Reusa el mueble de `bondi.css`; `invaders.css` suma la tira.
+>   - **Portal.** El casete va pegado al del plataformas, con un detalle nuevo de la contratapa: la lista «Niveles de
+>     estación» (`bondi-niveles`).
+> - **Verificado:** `npm test` (2795), `npm run check` y `npm run build` en verde. Una partida jugada en la vista previa, con
+>   teclado: la oleada forma, se dispara, se pierden las naves, la tarjeta guarda la marca.
+> - **Fase 4, hecha (2026-12-18): sonido, tarjeta y revisión.**
+>   - **Sonido** (`invaders/sonido.ts`, sobre el motor de `bondi/sonido.ts`):
+>     - Efectos en 8 bits y una marcha de cuatro notas graves que se apura con el paso de los bichos.
+>     - *Alien Duce* suena de fondo desde el mp3 entero, por el tramo de `invaders.json`, y vuelve a empezar.
+>     - Si el entero no arranca en cinco segundos, cae al pedazo de diez segundos en vuelta.
+>     - La pausa deja el tema donde iba. El sello de sonido se ve siempre y queda guardado.
+>   - **Tarjeta para compartir** (`tarjeta-invaders.ts`):
+>     - Lleva la última pantalla en pixel, los puntos, la oleada y la marca.
+>     - La línea que canta es la de `CNT-43` §4.
+>   - **`REV-25`:** sin hallazgos que bloqueen.
+>     - Del `FIND-169` al `FIND-176`, cerrados en código el 169 al 173 y el 176.
+>     - Los dos que quedaban se cerraron sin tocar código (2026-12-18). `contenido` ratificó los textos en `CNT-43` §7
+>       (`FIND-174`), y `experiencia` dio por buena la pantalla en pixel de la tarjeta en `UX-41` §3 punto 8 (`FIND-175`).
+> - **Pendiente:**
+>   - La prueba en un teléfono de verdad: la tira de mando con el dedo y el tema sonando.
+>   - Calibrar con gente cuánto dura cada oleada.
+>   - Integrar el PR, cuando lo pruebes y lo pidas (ver la entrada 🔒 de más abajo).
+> - **Presupuesto** (medido contra la sesión de `D-94`): 3 a 5 M de tokens nuevos, 100 a 180 M leídos de caché, 0,6 a 1 M
+>   de salida, en 2 sesiones y 1 a 3 días.
+
 > ## 🏁 EL RETO DE «ADIVINÁ EL TEMA» (2026-12-17) — `D-97`, `T-545`
 >
 > **Entra a `main` por el PR #123** (2026-12-18), rama `worktree-reto-tema`, a pedido del usuario (*"Probalo e integralo"*).

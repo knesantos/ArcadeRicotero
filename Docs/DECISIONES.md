@@ -8453,6 +8453,73 @@ cada cuadra el Zumba queda un momento atrás de la tecla de caminar, que es tran
 medias. A 568 × 320 (un iPhone SE viejo de costado) los sellos en columna pisan el borde de la tarjeta.
 Y falta el visto de `experiencia` al modo, y pasar por el lienzo las dos medidas del relleno.
 
+## D-96 — El matamarcianos del bondi: los bichos del disco, 8 bits con *Alien Duce* y tres vidas
+
+- **Fecha:** 2026-12-17
+- **Estado:** aceptada — decidida por el usuario en la fase 0 de `IDEA-17`, eligiendo entre tres
+  opciones por pregunta; **el mismo día cambió el punto 2** (ver abajo). La escribe el hilo
+  principal en la rama `worktree-matamarcianos`, sobre `main` en `dc3813b`. Antes de numerar
+  se miraron las ramas remotas: `main` llega a `D-94` y `worktree-toxi-taxi` tiene `D-95`.
+- **Consume:** `IDEA-17` (`PRD-backlog-ideas.md`), `D-94` (el plataformas de *Último bondi*, ya en
+  `main`), `D-73` (bestiario), `D-37` punto 4 y `D-50` (ningún tema suena adentro de un juego),
+  `D-41`, `D-19`, y el criterio del usuario del 2026-11-21 (juegos de nicho: no se ablandan).
+
+### Lo que se decide
+
+1. **Los invasores son los 17 bichos del bestiario que salen de temas de *Último bondi a
+   Finisterre*.** Cada oleada es un tema del disco: el Alien Duce con Porco Rex y el gavilán, los
+   buitres de la tele y los camellos prestigiosos, Drogocop, el Capitán Buscapina con el Rey
+   Garufa, Súper Wálter, Comboman y la princesita sapito, el señor de los cielos, el bicho del
+   gran bonete y el jocker burlón, el angelito frito, la pequeña novia del carioca y el Zumba.
+   Todo queda adentro del disco de la nave. Se pixelan de nuevo (`D-41`): el dibujo del
+   bestiario es la referencia, no el sprite.
+2. **Efectos en 8 bits y *Alien Duce* sonando durante la partida.** Cambiado por el usuario el
+   mismo día, textual: *"que suenen efectos en 8 bits y ademas un tema alien duce de bondi a
+   finisterre"*. La primera respuesta había sido solo efectos, sin tema.
+   - **Los efectos** se sintetizan en onda cuadrada, como los de `D-94`: disparo, explosión,
+     cambio de oleada y un pulso de marcha que se acelera a medida que bajan los invasores.
+   - ***Alien Duce* suena durante la partida.** Es una **excepción declarada** a `D-37` punto 4
+     (*ninguna pantalla de juego pone temas*), como fue `D-39` para Skayboy y como lo es
+     *Gualicho* en el menú y las cinemáticas del plataformas (`D-94`, `T-540`). El fundamento
+     de `D-37` era no soplarle la respuesta al que juega, y acá no hay nada que adivinar.
+   - **El archivo:** hoy el sitio tiene solo los pedazos de diez segundos
+     (`public/audio/fragmentos/alien-duce.mp3`). El tema entero va en
+     `public/audio/temas/alien-duce.mp3` (`D-22`) y lo trae el usuario, como trajo
+     *Gualicho*. Hasta entonces, el repuesto son los pedazos, igual que en `D-94`.
+   - El molde es `src/lib/bondi/sonido.ts`: el tema por un `<audio>` que va bajando de a
+     tramos, colgado del mismo volumen maestro, que se puede apagar y no se pide antes del
+     primer toque. Cómo convive el pulso de marcha con el tema lo resuelve `arquitectura`.
+3. **Tres vidas y récord local.** Se pierde cuando se acaban las naves o los invasores llegan
+   abajo. La mejor marca queda en `localStorage`, sin cuenta. Las oleadas se calibran para que
+   una partida dure dos o tres minutos.
+
+### Alternativas descartadas
+
+- **Todo el bestiario (122 bichos)** como invasores: más variedad, pero pierde la unidad con el
+  disco de la nave y multiplica el dibujo. **Los de *Último bondi* más un jefe final**: queda
+  abierto para una enmienda si el juego lo pide, no para la primera versión.
+- **Solo efectos, sin tema** (la primera respuesta): la cambió el usuario el mismo día.
+- **El tema de la oleada al terminar**: quedó atrás del tema sonando en la partida. Si suena
+  entero o solo en ciertos momentos (la oleada de los bichos de *Alien Duce*, el final) queda
+  abierto: el usuario puede ajustarlo.
+- **Una vida** (más corta y más dura de entrada) y **oleadas fijas sin perder** (blanda: va contra
+  el criterio de juegos de nicho).
+
+### Lo que queda
+
+- **El nombre, provisorio: *Alien Duce invaders*.** Lo puso el usuario el mismo día, textual: *"Por
+  ahora el nombre es Alien Duce invaders"*. *Último bondi a Finisterre* ya era el plataformas de
+  `D-94`. *Invaders* es un anglicismo, y `D-17` los veta en lo que se lee: queda como excepción
+  declarada y provisoria, elegida por el usuario. `voz.test.ts` no lo atrapa porque la palabra
+  no está en su glosario, y no se agrega. Las alternativas de `contenido` están en `CNT-43`.
+- **La ficha de `IDEA-17` quedó vieja en dos puntos** porque se escribió sobre una rama atrasada
+  respecto de `main`: trata a `IDEA-04` como guardada (en `main` ya es el juego de `D-94`) y da
+  Kaplay como motor, cuando `D-94` eligió un mundo propio de paso fijo con figuras en grilla y
+  sonido sintetizado, que es el molde que conviene reusar acá. Lo corrige `producto` al promoverla.
+- Promover `IDEA-17` a `US-XX` con su piso de oleadas (`BR-16`).
+- **El mp3 entero de *Alien Duce***: el usuario lo bajó el mismo día. Entra a `public/audio/temas/` con
+  los parámetros del tema entero de `generar-fragmentos.mjs` (128 kbps estéreo, `loudnorm` a −14 LUFS).
+
 ## D-97 — El reto de «Adiviná el tema»: los mismos temas, una largada y un duelo
 
 - **Fecha:** 2026-12-17

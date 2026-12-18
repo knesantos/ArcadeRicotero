@@ -940,6 +940,14 @@ const ISLAS: Readonly<Record<string, Tablero | SinTablero>> = {
     estados: ['.bondi-tecla--apretada', '.bondi-naipe--tenido', '.bondi-valor--apura'],
     hoja: 'src/styles/bondi.css',
   },
+  // `D-96`: "Alien Duce invaders". Su único estado es el dedo apoyado en la tira de mando, y no
+  // es solo color: es el borde entero el que cambia de tinta.
+  'partida-invaders.ts': {
+    juego: 'D-96, alien duce invaders',
+    fuente: leer('src/scripts/partida-invaders.ts'),
+    estados: ['.invaders-tira--apoyada'],
+    hoja: 'src/styles/invaders.css',
+  },
 
   // Lo que comparten los dos juegos de sacar temas (`US-02` y `US-07`): la columna arriba
   // del teclado, las casillas de la vuelta y la escalerita del resultado. Sus estados viven
@@ -1019,6 +1027,7 @@ const ISLAS: Readonly<Record<string, Tablero | SinTablero>> = {
   'tarjeta-pared.ts': { sinTablero: 'pincel de canvas de la tarjeta de US-03 (el muro de la vuelta); dibuja pixeles, no crea nodos con clase' },
   'tarjeta-tirada.ts': { sinTablero: 'pincel de canvas de la tarjeta de US-04 (la tirada colgada a secar); dibuja pixeles, no crea nodos con clase' },
   'tarjeta-fichin.ts': { sinTablero: 'pincel de canvas de la tarjeta de US-01 (la chapa del fichin con la planilla); dibuja pixeles, no crea nodos con clase' },
+  'tarjeta-invaders.ts': { sinTablero: 'pincel de canvas de la tarjeta de US-13 (la chapa con la ultima pantalla de la partida); dibuja pixeles, no crea nodos con clase' },
   'tarjeta-fichas.ts': { sinTablero: 'pincel de canvas de la tarjeta de US-10 (la racha, la ficha boca abajo y la pila); dibuja pixeles, no crea nodos con clase' },
 };
 

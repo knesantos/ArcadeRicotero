@@ -1,0 +1,146 @@
+{
+  "$schema": "./_schema/invaders.schema.json",
+  "juego": "invaders",
+  "version": 1,
+  "historia": "US-13",
+  "tema": "alien-duce",
+  "suena": { "desdeSeg": 0, "hastaSeg": 193.5, "vuelve": true },
+  "tiros": { "zigzag": 1.2, "recto": 1.9, "lento": 0.85 },
+  "oleadas": [
+    {
+      "tema": "alien-duce",
+      "columnas": 8,
+      "arriba": 24,
+      "intervalo": 34,
+      "intervaloMin": 5,
+      "paso": 2,
+      "baja": 6,
+      "cadencia": 72,
+      "apuro": 1,
+      "maxTiros": 2,
+      "valor": 10,
+      "picada": 0,
+      "filas": [
+        { "figura": "el-alien-duce", "mueve": "fila", "tira": "zigzag" },
+        { "figura": "el-gavilan", "mueve": "fila", "tira": "recto" },
+        { "figura": "porco-rex", "mueve": "fila", "tira": "lento" }
+      ]
+    },
+    {
+      "tema": "estas-frito-angelito",
+      "columnas": 8,
+      "arriba": 28,
+      "intervalo": 32,
+      "intervaloMin": 5,
+      "paso": 2,
+      "baja": 6,
+      "cadencia": 62,
+      "apuro": 1.05,
+      "maxTiros": 2,
+      "valor": 12,
+      "picada": 0,
+      "filas": [
+        { "figura": "el-angelito-frito", "mueve": "fila", "tira": "lento" },
+        { "figura": "los-buitres-de-la-tele", "mueve": "fila", "tira": "zigzag" },
+        { "figura": "los-camellos-prestigiosos", "mueve": "fila", "tira": "recto" }
+      ]
+    },
+    {
+      "tema": "el-arbol-del-gran-bonete",
+      "columnas": 8,
+      "arriba": 32,
+      "intervalo": 30,
+      "intervaloMin": 4,
+      "paso": 2,
+      "baja": 7,
+      "cadencia": 54,
+      "apuro": 1.1,
+      "maxTiros": 3,
+      "valor": 15,
+      "picada": 0,
+      "filas": [
+        { "figura": "el-senor-de-los-cielos", "mueve": "fila", "tira": "recto" },
+        { "figura": "el-jocker-burlon", "mueve": "fila", "tira": "zigzag" },
+        { "figura": "el-bicho-del-gran-bonete", "mueve": "fila", "tira": "lento" }
+      ]
+    },
+    {
+      "tema": "drogocop",
+      "columnas": 8,
+      "arriba": 32,
+      "intervalo": 28,
+      "intervaloMin": 4,
+      "paso": 2,
+      "baja": 7,
+      "cadencia": 46,
+      "apuro": 1.15,
+      "maxTiros": 3,
+      "valor": 18,
+      "picada": 0,
+      "filas": [
+        { "figura": "drogocop:arriba", "mueve": "fila", "tira": "recto" },
+        { "figura": "drogocop", "mueve": "ola", "tira": "recto" },
+        { "figura": "drogocop", "mueve": "vaiven", "tira": "recto" }
+      ]
+    },
+    {
+      "tema": "la-pequena-novia-del-carioca",
+      "columnas": 8,
+      "arriba": 36,
+      "intervalo": 26,
+      "intervaloMin": 4,
+      "paso": 2,
+      "baja": 8,
+      "cadencia": 42,
+      "apuro": 1.2,
+      "maxTiros": 3,
+      "valor": 20,
+      "picada": 0,
+      "filas": [
+        { "figura": "la-pequena-novia-del-carioca:arriba", "mueve": "ola", "tira": "lento" },
+        { "figura": "la-pequena-novia-del-carioca", "mueve": "ola", "tira": "zigzag" },
+        { "figura": "la-pequena-novia-del-carioca", "mueve": "ola", "tira": "lento" }
+      ]
+    },
+    {
+      "tema": "las-increibles-andanzas-del-capitan-buscapina-en-cybersiberia",
+      "columnas": 6,
+      "arriba": 20,
+      "intervalo": 26,
+      "intervaloMin": 4,
+      "paso": 2,
+      "baja": 6,
+      "cadencia": 40,
+      "apuro": 1.25,
+      "maxTiros": 3,
+      "valor": 22,
+      "picada": 230,
+      "filas": [
+        { "figura": "super-walter", "mueve": "picada", "tira": "recto" },
+        { "figura": "el-rey-garufa", "mueve": "vaiven", "tira": "lento" },
+        { "figura": "el-capitan-buscapina", "mueve": "fila", "tira": "zigzag" },
+        { "figura": "comboman", "mueve": "ola", "tira": "zigzag" },
+        { "figura": "la-princesita-sapito", "mueve": "fila", "tira": "lento" }
+      ]
+    },
+    {
+      "tema": "gualicho",
+      "columnas": 5,
+      "arriba": 36,
+      "intervalo": 20,
+      "intervaloMin": 3,
+      "paso": 2,
+      "baja": 8,
+      "cadencia": 26,
+      "apuro": 1.5,
+      "maxTiros": 5,
+      "valor": 30,
+      "picada": 120,
+      "filas": [
+        { "figura": "el-zumba:arriba", "mueve": "picada", "tira": "recto" },
+        { "figura": "el-zumba", "mueve": "vaiven", "tira": "recto" },
+        { "figura": "el-zumba", "mueve": "ola", "tira": "zigzag" }
+      ]
+    }
+  ]
+}
