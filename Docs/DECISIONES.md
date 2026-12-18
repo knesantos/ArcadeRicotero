@@ -8396,3 +8396,59 @@ falta pasarlo a 128 kbps con el volumen emparejado. El panel del navegador estab
 ritmo de los planos se vio cuadro por cuadro y no corrido; sin probar con el teléfono acostado, con lector de pantalla ni con movimiento reducido de
 verdad. Los textos no tienen el visto de `contenido`
 (`Docs/SUGERENCIAS/ultimo-bondi-cinematicas-para-contenido.md`).
+
+## D-97 — El reto de «Adiviná el tema»: los mismos temas, una largada y un duelo
+
+- **Fecha:** 2026-12-17
+- **Estado:** activa. Pedido del usuario, textual: *"te reto a adivinar las mismas que yo a ver quién
+  es más rápido"* y *"que haya como una largada porque la gente está muy manija"*. La escribe el hilo
+  principal en la rama `worktree-reto-tema`, sobre `main` en `dc3813b`. La tarea es `T-545`. Antes de
+  numerar se miraron las ramas remotas: `D-93` es de `worktree-poda-textos`, `D-95` y `T-541`…`T-544`
+  de `worktree-toxi-taxi`, sin integrar. `D-96` no aparece en ninguna rama remota y queda sin usar.
+- **Consume:** `ADR-02` (el desafío por link y la limpieza del nombre), `ADR-06` (la carga va en el
+  fragmento), `D-72` (el recital, otra partida entera que viaja fuera de la unión `Desafio`), `D-14`
+  (un link roto no deja a nadie en la puerta), `voz-ricotera.md` §5.
+
+### Lo que se decide
+
+1. **El reto lleva la vuelta entera, no un número.** El desafío de siempre manda un puntaje y el otro
+   juega una vuelta sorteada de nuevo. El reto manda los temas, en orden, y lo que hizo el que retó en
+   cada uno: el escalón en que lo sacó (0 si no salió) y el tiempo en décimas. Forma:
+   `?g=tema#t=1.<slugs con ~>.<un dígito por tema>.<décimas con ~>&n=<nombre>`
+   (`armarLinkReto` y `leerReto` en `src/lib/desafio.ts`).
+2. **Viaja por slug, no por índice.** El pozo crece con cada fragmento nuevo; un índice corrido haría
+   jugar otros temas que los que dice el link. Si un slug ya no está, la portada lo dice en registro 3
+   y el juego abre como siempre.
+3. **Gana el que suma más puntos; si empatan, el más rápido** (`duelo()` en `src/lib/tema/reto.ts`).
+   El reloj solo no puede decidir: pasar los seis escalones sin escuchar es el camino más rápido, y
+   ganaría siempre. Entre dos que la clavan parejo decide el reloj, que es lo que se pidió.
+4. **El reto se mide en décimas**, solo en su pantalla: 27,4 contra 27,9 no es un empate.
+5. **La largada:** "Largá" dispara 3, 2, 1, Ya, y recién ahí arranca el reloj. Durante la cuenta baja
+   el primer fragmento, así que el reloj no le cobra a nadie la conexión lenta.
+6. **Durante la partida hay dos relojes**, el propio y la marca del otro. Al final, el duelo arriba del
+   resultado: veredicto, por qué (puntos o reloj), las dos marcas, tema por tema con símbolo y palabra
+   (nunca solo color), y la regla al pie. Después, "Devolvele el reto" (o "Retá a alguien" en una
+   vuelta común), con el nombre opcional guardado en `localStorage`.
+7. **Las marcas no se pueden confiar**, como el puntaje de `ADR-02`: cualquiera edita la URL. Se dicen
+   como lo que el otro *dice* que hizo.
+
+### Verificado
+
+- `src/lib/tema/reto.test.ts`: el link de ida y vuelta, los links rotos o imposibles, y el duelo
+  (puntos, desempate por reloj, empate, tema por tema).
+- En el navegador (Edge sin ventana, `puppeteer-core`, 430 × 860 táctil, sitio compilado): el link roto
+  abre el juego con el aviso; la portada del reto ("Santi te reta", la marca, "Largá", la salida a una
+  vuelta propia); la cuenta 3, 2, 1, Ya; los dos relojes; una vuelta entera pasando escalones; el duelo
+  ("Le ganaste a Santi. Mismos puntos: decidió el reloj."); y "Devolvele el reto", que copia un link
+  nuevo con los mismos temas, las marcas propias y el nombre.
+- Al mirarlo apareció un defecto y se arregló: en el reto, el bloque del nombre quedaba entre la
+  tarjeta que asoma y "Compartí", y la tarjeta (que se asoma con margen negativo detrás del botón que
+  la sigue) tapaba el rótulo. Ahora el bloque va arriba de la tarjeta.
+- `npm test` (2782), `npm run check` y `npm run build`, en verde.
+
+### Lo que queda
+
+No se probó un duelo con aciertos de los dos lados en el navegador (lo cubre el test del duelo), ni en
+un teléfono de verdad con sonido, ni el `navigator.share` real: en Edge sin ventana se lo sacó para ver
+el respaldo del portapapeles. Los textos de `RETO` en `src/lib/tema/copy.ts` no tienen el visto de
+`contenido`.

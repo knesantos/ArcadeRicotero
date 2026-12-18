@@ -1945,8 +1945,10 @@ function pintarResultado(): void {
     asoma.append(foto);
   });
   // `D-97`: mandar el reto. Si viniste por uno, va primero y se llama "Devolvele el reto".
+  // Va ARRIBA de la tarjeta que asoma, no entre ella y "Compartí": la tarjeta se asoma por
+  // detrás del botón que la sigue (margen negativo), y encima del rótulo del nombre lo tapaba.
   const mandar = armarMandarReto(reto !== null);
-  if (reto) pie.append(mandar);
+  if (reto) asoma.before(mandar);
   pie.append(compartir);
   if (!reto) pie.append(mandar);
 

@@ -5,7 +5,23 @@
 >
 > Regla: un estado **nunca baja por inferencia**. Solo el usuario degrada un estado.
 
-**Última actualización:** 2026-12-09
+**Última actualización:** 2026-12-17
+
+> ## 🏁 EL RETO DE «ADIVINÁ EL TEMA» (2026-12-17) — `D-97`, `T-545`
+>
+> **Sin integrar: rama `worktree-reto-tema`, sobre `main` en `dc3813b`.** Entra solo por PR, que aprueba Santiago.
+> Pedido del usuario: *"te reto a adivinar las mismas que yo a ver quién es más rápido"*, con una largada.
+>
+> - **Qué hay:** al terminar una vuelta, "Retá a alguien" arma un link con los mismos temas, en orden, el escalón y el
+>   tiempo en décimas de cada uno, y el nombre opcional. Quien lo abre ve "Santi te reta", toca "Largá" (3, 2, 1, Ya),
+>   juega con los dos relojes a la vista y termina en el duelo: gana el que suma más puntos y, si empatan, el más rápido.
+>   Después, "Devolvele el reto". Código en `src/lib/desafio.ts` (el link), `src/lib/tema/reto.ts` (el duelo),
+>   `RETO` en `src/lib/tema/copy.ts`, la isla `src/scripts/partida-tema.ts` y `src/styles/juego.css`.
+> - **Verificado:** `reto.test.ts`; el recorrido entero en Edge sin ventana a 430 × 860 (link roto, portada, cuenta,
+>   relojes, duelo, link de vuelta copiado). Ahí apareció la tarjeta que asoma tapando el rótulo del nombre, y se arregló.
+>   `npm test` (2782), `check` y `build` en verde.
+> - **Falta:** probarlo en un teléfono con sonido y con `navigator.share` de verdad, un duelo con aciertos de los dos
+>   lados en el navegador, el visto de `contenido` a los textos de `RETO`, y el PR.
 
 > ## 🚌 ÚLTIMO BONDI A FINISTERRE, EL PLATAFORMAS (2026-12-09) — `D-94`, `T-539`, `T-540`
 >
