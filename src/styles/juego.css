@@ -741,6 +741,25 @@ a.secundario {
   );
 }
 
+/* Las fichas de la corrida sin fin (`D-98`). Son monedas de fichín: redondas, y llenas con la
+   tinta del disco de la sección, no con la del acierto — una ficha en la mano no es un tema
+   sacado. La que se fue se tacha con la raya del error: forma además de tinta (`UX-01`). */
+.vuelta-casillas--fichas .vuelta-casilla {
+  width: 0.9rem;
+  height: 0.9rem;
+  border-radius: 50%;
+  rotate: 0deg;
+}
+
+.vuelta-casillas--fichas .vuelta-casilla--ok {
+  border-color: var(--tinte-tecla, var(--cat-mitologia));
+  background: var(--tinte-tecla, var(--cat-mitologia));
+}
+
+.vuelta-casillas--fichas .vuelta-casilla--no {
+  border-style: dashed;
+}
+
 /* ---- Los renglones de lo que ya gastaste ----
    Papel con renglones, que es idioma del sitio: cada intento es una linea que se
    escribe. Cada renglon lleva a la derecha el audio con el que se jugo, que es lo que lo
@@ -10941,8 +10960,8 @@ body:has(.juego-completar > #partida:not([hidden])) {
  * al final y ahí no admite esos dos.
  * ====================================================================================== */
 
-/* La portada de un reto: el reto ya trae sus temas, elegir un disco no haría nada. */
-.portada--reto :is(.elegi, .pozos--todos, .pozos-plegado) {
+/* La portada de un reto: el reto ya trae sus temas, así que ni el disco ni «Jugá sin fin» van. */
+.portada--reto :is(.elegi, .pozos--todos, .pozos-plegado, .sin-fin-boton, .sin-fin-regla) {
   display: none;
 }
 

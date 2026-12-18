@@ -8397,6 +8397,62 @@ ritmo de los planos se vio cuadro por cuadro y no corrido; sin probar con el tel
 verdad. Los textos no tienen el visto de `contenido`
 (`Docs/SUGERENCIAS/ultimo-bondi-cinematicas-para-contenido.md`).
 
+### Enmienda del 2026-12-09 (`T-541`): la pantalla completa, y el mando encima del área
+
+Pedido del usuario, textual: *"agrega tambien que en mobile ocupe toda la pantalla y tenga para poder
+jugar en pantalla completa con el control integrado en la pantalla medio translucido para poder jugar
+bien en mobile"*.
+
+**Qué se decidió.** El mismo camino que ya abrió Skayboy (`ADR-10`, `UX-33 §1`), con atributo propio
+porque `ADR-10.6` deja `data-pantalla` para `skayboy.css`:
+
+1. **Es un modo de la página, no otra página.** La isla pone `data-bondi-pantalla="completa"` en
+   `<html>` (`src/lib/bondi/pantalla.ts`) y `bondi.css` es la única hoja que lo lee: clava el mueble a
+   la ventana, corta los gestos del navegador y la página deja de desplazar.
+2. **En un teléfono se entra con "Jugá"** (y con "Mirá la historia"): donde el puntero es un dedo, el
+   juego ocupa la ventana sin pedirle nada al sistema. En cualquier lado se entra con el sello
+   `Pantalla completa`, que además le pide al sistema la suya **sobre el mueble, nunca sobre el canvas**,
+   y la orientación de costado si el sistema la dio. En un iPhone no existe ninguna de las dos: queda el
+   modo, que alcanza. Adentro del modo ese sello dice `Agrandá` (pide la del sistema) y a su lado está
+   `Achicá`, que sale. Las otras dos puertas de salida: `Escape` sin sistema, y el sistema cuando termina
+   la suya.
+3. **Parado**, el mueble es una columna: marcador, área de borde a borde, sellos, y las teclas abajo,
+   más altas. Sobra alto, así que ahí nada tapa nada y las teclas no son transparentes.
+4. **De costado**, el área es la ventana entera y todo va encima: el marcador arriba a la izquierda, los
+   sellos arriba a la derecha, caminar abajo a la izquierda, saltar abajo a la derecha, y la línea de la
+   cinemática al pie con un botón a cada lado. **Medio transparentes** como en Skayboy: `--fondo` con el
+   alfa bajado por `color-mix`, nunca desenfoque; el borde y la figura, opacos, con dos anillos
+   (`--papel` afuera, `--fondo` adentro). Las teclas van al 56 % y lo que lleva palabra al 70 %: son los
+   mínimos que dejan 3:1 y 4,5:1 sobre la tinta más clara del área, que es el rayo.
+5. **El área llena su caja.** `medidaEnPantalla()` manda por el alto y estira el ancho hasta 400 pixeles
+   propios (el mueble topea en 320, y un teléfono 20:9 de costado pide 391). El pixel cae entero en el
+   aparato solo si cuesta menos del 6 % del alto; si no, se llena la caja. Afuera del modo la medida es
+   la de siempre.
+6. **Mientras se corre, dos sellos**: `Pará` y `Achicá`. El del sonido y el de agrandar vuelven con la
+   pausa. El marcador, de costado, solo se ve jugando. Con una tarjeta en el medio, los sellos van en
+   columna contra el borde: en un renglón le tapaban el título (visto a 740 × 360).
+7. **Entrar, salir o girar el teléfono frena la partida** y suelta las teclas: el mando cambia de lugar
+   abajo de los dedos.
+
+**Descartado.** Pedirle al sistema la pantalla completa en el "Jugá" de un teléfono: gira el aparato de
+prepo y muestra el cartel del navegador sin que nadie lo haya pedido; queda a un toque, en el sello.
+Girar el área con CSS cuando el teléfono está parado: los dedos quedarían cruzados con lo que ven.
+Subir la transparencia de las teclas por debajo del 56 %: la figura deja de dar 3:1 sobre el rayo.
+
+**Verificado.** `src/lib/bondi/pantalla.test.ts` (las medidas en ocho ventanas y el modo jugado con
+utilería: las tres puertas, el pedido sobre el mueble, el iPhone sin API), los controles nuevos de
+`estilos.test.ts` (la página quieta, el relleno medido contra las 85 tintas `--bn-*`, los anillos
+opacos, el modo leído solo por `bondi.css`) y `dibujo.test.ts` a 400 de ancho. En el navegador, con
+teléfono emulado: 375 × 812 parado, 740 × 360 y 667 × 375 de costado —el área ocupa 740 × 352 y
+667 × 375—, la pausa, la tarjeta de vereda, la del final, una cinemática en cada orientación, la salida
+con `Achicá`, y el escritorio a 1024 × 768. `npm test` (2791), `check` y `build` en verde.
+
+**Queda.** **Nadie lo jugó con el dedo en un teléfono de verdad**: ni la pantalla del sistema ni el giro
+de Android, ni la barra de Safari en iPhone, ni si las teclas de costado quedan cómodas. Al arrancar
+cada cuadra el Zumba queda un momento atrás de la tecla de caminar, que es transparente pero lo tapa a
+medias. A 568 × 320 (un iPhone SE viejo de costado) los sellos en columna pisan el borde de la tarjeta.
+Y falta el visto de `experiencia` al modo, y pasar por el lienzo las dos medidas del relleno.
+
 ## D-97 — El reto de «Adiviná el tema»: los mismos temas, una largada y un duelo
 
 - **Fecha:** 2026-12-17
@@ -8452,3 +8508,40 @@ No se probó un duelo con aciertos de los dos lados en el navegador (lo cubre el
 un teléfono de verdad con sonido, ni el `navigator.share` real: en Edge sin ventana se lo sacó para ver
 el respaldo del portapapeles. Los textos de `RETO` en `src/lib/tema/copy.ts` no tienen el visto de
 `contenido`.
+
+## D-98 — «Jugá sin fin»: Adiviná el tema hasta gastar cinco fichas
+
+- **Fecha:** 2026-12-18. **Tarea:** `T-546`. **Lo escribe:** el hilo principal, en la rama
+  `worktree-tema-infinito`, sobre `main` en `dc3813b`. Antes de tomar los números se miraron las ramas
+  remotas y los worktrees: `D-96` es del matamarcianos, `D-97` del reto de `worktree-reto-tema` (sin
+  integrar, y toca la misma isla), y `T-545` era el último.
+- **Pedido del usuario, textual:** *"Agregar un modo infinito, que te siga tirando temas para adivinar
+  hasta que erres 5 veces. Cada vez que pasas ganas menos puntos pero la gracia es mas que nada ver que
+  tan lejos llegan."*
+- **Qué es:** un segundo botón en la portada de «Adiviná el tema», **«Jugá sin fin»**, debajo de
+  «Empezá», con la regla en un renglón. Usa el mismo pozo (todos los discos, o el elegido) y la misma
+  pantalla de partida. La lógica está en `src/lib/tema/sin-fin.ts`, con su test.
+- **Cómo se leyó el pedido** (decidido por el hilo principal, que el usuario lo corrija si no era):
+  1. **"Errar" es arriesgar mal**, y cada error se come una de **cinco fichas** (las monedas del fichín,
+     dibujadas redondas en la cabecera). También se come una el tema que se cierra sin salir por haber
+     pasado en el último escalón; si el último intento fue un error, es esa misma ficha, no dos.
+  2. **"Pasar" no gasta fichas: baja lo que vale el tema**, que es la escalera de siempre (100, 80, 60,
+     40, 20, 10). Así "cada vez que pasás ganás menos puntos" ya estaba en el juego, y el que llega sin
+     idea puede pedir hasta el resto de cada tema perdiendo, como mucho, una ficha por tema: molinete
+     abierto.
+  3. **Lo que se mide es hasta dónde llegás**: la cifra grande del resultado es la cantidad de temas
+     sacados; abajo, cuántos sonaron y los puntos. La mejor corrida de cada pozo se guarda en el aparato
+     (`localStorage`, `arcade.tema.sin-fin.mejor[.<disco>]`, como `D-48` en Más o menos).
+- **El orden:** la cola es el pozo entero **sin repetir**, escalonado de lo más tocado en vivo a lo más
+  oscuro (`escalonar`, `BR-01`): la corrida se pone difícil a medida que avanza. Si se acaba el pozo con
+  fichas en la mano, termina con su propia línea («Sonaron todos y seguías ahí.»).
+- **Compartir:** la tarjeta lleva «Llegué a N temas» y los seis temas mejor sacados (la tarjeta tiene
+  seis filas, `MAX_FILAS`). El enlace es la página pelada, sin el desafío de `ADR-02`: ese dice "x de y
+  puntos" y una corrida no tiene techo; lo que se cuenta va en el texto.
+- **Los textos los puso el hilo principal** (`SIN_FIN` en `tema/copy.ts`), en la voz de
+  `voz-ricotera.md`: los tramos cantan una noche de recital (irse antes del bis, quedarse hasta el
+  último). Deuda declarada, la misma del resto de ese archivo: falta el visto de `contenido`.
+- **Descartado:** contar como error cada pase (cinco pases son un tema y medio: el modo duraría dos
+  temas); puntos que bajan con cada tema que avanzás (el pedido dice que la gracia es la distancia, no
+  el puntaje, y la escalera ya castiga pedir audio); y una pantalla aparte para el modo (es el mismo
+  juego con otra regla de salida).

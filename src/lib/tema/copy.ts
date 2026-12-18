@@ -371,3 +371,48 @@ export const RETO = {
   textoReto: (temas: number, tiempo: string, puntos: number) =>
     `Te reto: los mismos ${temas} temas de Adiviná el tema. Yo hice ${tiempo} y ${puntos} puntos.`,
 } as const;
+
+/**
+ * «Jugá sin fin», el modo infinito (`D-98`, `T-546`). La lógica está en `sin-fin.ts`.
+ *
+ * **Deuda declarada, la misma de arriba:** las puso el hilo principal; cuando `contenido`
+ * pase por este juego, se transcriben de su `CNT-XX`.
+ *
+ * Las fichas son las del fichín: las cinco monedas que te dan para jugar hasta que se
+ * acaban. Los tramos cantan una noche de recital —irse antes del bis, quedarse hasta el
+ * último—, que es lo que el modo mide: hasta dónde aguantaste.
+ */
+export const SIN_FIN = {
+  /** El botón de la portada, al lado de «Empezá». */
+  boton: 'Jugá sin fin',
+  /** La línea que nombra, debajo del botón. Registro 3: dice la regla y se calla. */
+  regla: 'Temas hasta gastar cinco fichas. Cada error se come una; pedir más audio, no.',
+  /** La cabecera: no hay «de N», porque no hay N. */
+  progreso: (n: number) => `Tema ${n}`,
+  fichas: (n: number) => (n === 0 ? 'No te quedan fichas' : n === 1 ? 'Te queda 1 ficha' : `Te quedan ${n} fichas`),
+  /** Lo que se le anuncia a quien no ve las fichas cuando se va una. */
+  seFue: (n: number) => (n === 0 ? 'Se fue la última ficha' : `Se fue una ficha. ${n === 1 ? 'Queda 1' : `Quedan ${n}`}`),
+  tramos: {
+    bajo: 'Te fuiste antes del primer bis.',
+    medio: 'Llegaste a la mitad del recital.',
+    alto: 'Te quedaste hasta el último bis.',
+    todos: 'Sonaron todos y seguías ahí.',
+  },
+  rotuloLlegaste: 'Llegaste a',
+  temas: (n: number) => (n === 1 ? '1 tema' : `${n} temas`),
+  pie: (jugados: number, puntos: number) =>
+    `${jugados === 1 ? 'Sonó 1 tema' : `Sonaron ${jugados} temas`} · ${puntos === 1 ? '1 punto' : `${puntos} puntos`}`,
+  /** `localStorage`, clave en `sin-fin.ts` (`claveMejor`). */
+  mejor: (n: number) => `Tu mejor corrida: ${n === 1 ? '1 tema' : `${n} temas`}`,
+  nuevaMejor: 'Es tu mejor corrida',
+  detalle: 'Los temas que sonaron',
+  denuevo: 'Jugá de nuevo',
+  /** Lo que acompaña al enlace cuando se comparte. */
+  paraCompartir: (n: number) =>
+    n === 0
+      ? 'Se me fueron las cinco fichas sin sacar un tema en Adiviná el tema. ¿Hasta dónde llegás vos?'
+      : `Llegué a ${n === 1 ? '1 tema' : `${n} temas`} con cinco fichas en Adiviná el tema. ¿Hasta dónde llegás vos?`,
+  /** La tarjeta: el nombre del juego lleva el modo, para que no se lea como una vuelta de cuatro. */
+  juegoTarjeta: 'Adiviná el tema sin fin',
+  rotuloTarjeta: 'Llegué a',
+} as const;
