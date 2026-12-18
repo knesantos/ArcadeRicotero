@@ -7,11 +7,30 @@
 
 **Última actualización:** 2026-12-18
 
+> ## 🏁 EL RETO DE «ADIVINÁ EL TEMA» (2026-12-17) — `D-97`, `T-545`
+>
+> **Entra a `main` por el PR #123** (2026-12-18), rama `worktree-reto-tema`, a pedido del usuario (*"Probalo e integralo"*).
+> Al juntarlo con «Jugá sin fin» (`D-98`): la portada del reto no ofrece ese modo, y la corrida sin fin no ofrece "Retá".
+> Pedido del usuario: *"te reto a adivinar las mismas que yo a ver quién es más rápido"*, con una largada.
+>
+> - **Qué hay:** al terminar una vuelta, "Retá a alguien" arma un link con los mismos temas, en orden, el escalón y el
+>   tiempo en décimas de cada uno, y el nombre opcional. Quien lo abre ve "Santi te reta", toca "Largá" (3, 2, 1, Ya),
+>   juega con los dos relojes a la vista y termina en el duelo: gana el que suma más puntos y, si empatan, el más rápido.
+>   Después, "Devolvele el reto". Código en `src/lib/desafio.ts` (el link), `src/lib/tema/reto.ts` (el duelo),
+>   `RETO` en `src/lib/tema/copy.ts`, la isla `src/scripts/partida-tema.ts` y `src/styles/juego.css`.
+> - **Verificado:** `reto.test.ts`; el recorrido entero en Edge sin ventana a 430 × 860 (link roto, portada, cuenta,
+>   relojes, duelo, link de vuelta copiado). Ahí apareció la tarjeta que asoma tapando el rótulo del nombre, y se arregló.
+>   `npm test` (2782), `check` y `build` en verde.
+> - **Al integrar (2026-12-18):** ida y vuelta entera a 375 × 812 en Chromium sin ventana, con aciertos de los dos lados:
+>   ganar, perder, desempatar por reloj, devolver el reto, links rotos y "Otra vuelta". `npm test` (2819), `check` y `build`.
+> - **Falta:** probarlo en un teléfono con sonido y con `navigator.share` de verdad, y el visto de `contenido` a los
+>   textos de `RETO`.
+
 > ## 🔒 TOXI TAXI (#122) Y ALIEN DUCE INVADERS (#124): NO SE INTEGRAN TODAVÍA (2026-12-18)
 >
 > Decisión del usuario, textual: *"el toxi taxi y el space invader que todavia no sean accesibles al publico, no los probe
-> bien aun"*. Los dos PR quedan abiertos y no se fusionan hasta que él los pruebe y lo pida. También siguen sin integrar el
-> #123 (el reto, `D-97`: lo aprueba el usuario) y el #126 (por fuera de la banda: falta el audio, y tiene que cambiar su
+> bien aun"*. Los dos PR quedan abiertos y no se fusionan hasta que él los pruebe y lo pida. También sigue sin integrar
+> el #126 (por fuera de la banda: falta el audio, y tiene que cambiar su
 > `D-98`, que ya es de «Jugá sin fin»).
 
 > ## ♾️ «JUGÁ SIN FIN» EN ADIVINÁ EL TEMA (`D-98`, `T-546`, 2026-12-18)
@@ -23,8 +42,6 @@
 >   gastar **cinco fichas**. Arriesgar mal se come una; pedir más audio no, solo baja lo que vale el tema; pasar en
 >   el último escalón también se come una. La cifra grande del resultado es cuántos temas sacaste, y la mejor
 >   corrida queda en el aparato (`localStorage`). Lógica en `src/lib/tema/sin-fin.ts` con su test.
-> - **Choca con `worktree-reto-tema`** (`D-97`, WIP sin integrar): los dos tocan `src/scripts/partida-tema.ts` y
->   `tema/copy.ts`. El que integre segundo resuelve.
 > - Textos del hilo principal (`SIN_FIN` en `tema/copy.ts`), sin el visto de `contenido`.
 > - **Verificado:** `sin-fin.test.ts` (14), `npm test`, `npm run check` y `npm run build` en verde; en el navegador a
 >   375 × 812 (build + vista previa): pasar no cuesta, errar sí, pasar en el último escalón cuesta una sola, la quinta

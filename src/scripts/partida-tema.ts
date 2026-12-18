@@ -38,7 +38,7 @@ import {
 } from '../lib/tema/escalera.ts';
 import { Reproductor, urlDeTema } from '../lib/tema/audio.ts';
 import { sonarAunqueEsteEnSilencio, laLlaveManda } from '../lib/audio/sesion.ts';
-import { PARTIDA, REVELACION, RESULTADO, TARJETA, TRAMOS, PANTALLA_0, SIN_SONIDO, SIN_FIN } from '../lib/tema/copy.ts';
+import { PARTIDA, REVELACION, RESULTADO, TARJETA, TRAMOS, PANTALLA_0, SIN_SONIDO, SIN_FIN, RETO } from '../lib/tema/copy.ts';
 import {
   FICHAS,
   armarCola,
@@ -62,7 +62,8 @@ import { sonarEfecto, type Efecto } from '../lib/audio/efectos.ts';
 import { golpear, estampar, pegar, volar, contar, duracionDe, armarInterruptorDeRuidos } from './jugo.ts';
 import { esIOS, esMovil, navegadorIncrustado } from '../lib/sitio/aparato.ts';
 import { tramoDeLaVuelta, puertaDeLaVuelta } from '../lib/tema/veredicto.ts';
-import { armarLink, leerDesafio } from '../lib/desafio.ts';
+import { armarLink, leerDesafio, armarLinkReto, leerReto, aDecimas, LARGO_MAX_NOMBRE } from '../lib/desafio.ts';
+import { duelo, marcaPropia, puntosDe, tiempoDelReto, type Lado } from '../lib/tema/reto.ts';
 import { Cronometro, duracion, total as sumarTiempos } from '../lib/tema/reloj.ts';
 import { claseDisco } from '../lib/tema/paleta.ts';
 import { armarVuelta } from '../lib/tema/vuelta.ts';
@@ -161,6 +162,21 @@ let recorridos: Array<Array<'fallo' | 'paso'>> = [];
 const cronometro = new Cronometro();
 /** Uno por tema: cuánto tardó el jugador en cerrarlo, en milisegundos. */
 let tiempos: number[] = [];
+/**
+ * El reto que se está corriendo (`D-97`): los temas del otro, en su orden, y su marca. `null`
+ * es una vuelta como siempre, sorteada. Lo carga el link al abrir la página; "Otra vuelta"
+ * lo suelta.
+ */
+interface RetoEnJuego {
+  readonly temas: readonly Tema[];
+  readonly pasos: readonly number[];
+  readonly decimas: readonly number[];
+  readonly nombre?: string;
+}
+let reto: RetoEnJuego | null = null;
+/** El reloj a la vista del reto, y el intervalo que lo pinta. Fuera del reto no existen. */
+let relojRetoVos: HTMLElement | null = null;
+let tictac = 0;
 /** Índice de la sugerencia marcada con el teclado. -1 es ninguna. */
 let marcada = -1;
 let sugerencias: readonly Resultado[] = [];
@@ -268,10 +284,23 @@ for (const boton of portada.querySelectorAll<HTMLButtonElement>('[data-disco]'))
  * `location.pathname`, sin la query, así que un desafío nunca trae un disco elegido.
  */
 {
-  const desafio = leerDesafio(location.search, 'tema');
   const bajada = document.getElementById('subtitulo');
-  if (desafio && desafio.forma !== 'identidad' && bajada) {
-    bajada.textContent = PANTALLA_0.desafio(desafio.puntaje, desafio.total, desafio.nombre);
+  const leido = leerReto(location.href, 'tema');
+  if (leido) {
+    // `D-97`: el reto trae los temas por slug. Si alguno ya no está en el pozo, el reto no
+    // se puede correr parejo: se dice y el juego abre como siempre, nadie queda en la puerta.
+    const temas = leido.temas.map((s) => catalogo.find((t) => t.slug === s && t.jugable));
+    if (temas.every((t): t is Tema => t !== undefined)) {
+      reto = { temas, pasos: leido.pasos, decimas: leido.decimas, nombre: leido.nombre };
+      pintarPortadaDelReto(reto);
+    } else if (bajada) {
+      bajada.textContent = RETO.roto;
+    }
+  } else {
+    const desafio = leerDesafio(location.search, 'tema');
+    if (desafio && desafio.forma !== 'identidad' && bajada) {
+      bajada.textContent = PANTALLA_0.desafio(desafio.puntaje, desafio.total, desafio.nombre);
+    }
   }
 }
 
@@ -312,6 +341,11 @@ function empezar(): void {
   // Este clic es el gesto que los celulares exigen para dejar sonar audio. Despertar el
   // motor acá es lo que hace que el primer "Escuchar" no tenga que esperar nada.
   reproductor.despertar();
+  // `D-97`: el reto no arranca de una, larga. El audio ya quedó despierto con este toque.
+  if (reto) {
+    largar(reto);
+    return;
+  }
   /*
    * El casete viaja (ronda 3): el de la portada va a su lugar en la partida, como un solo
    * objeto. Se mide donde estaba, se arma la partida, y el casete de la partida arranca
@@ -389,7 +423,8 @@ function buscables(): Tema[] {
  * salian siempre de los mismos 8 (`CTR-19.14` punto 3).
  */
 function comenzar(): void {
-  ronda = sinFin ? armarCola(pozo()) : armarVuelta(pozo());
+  // El reto juega la vuelta del otro, tal cual vino: mismos temas, mismo orden (`D-97`).
+  ronda = reto ? [...reto.temas] : sinFin ? armarCola(pozo()) : armarVuelta(pozo());
   fichas = FICHAS;
   indice = 0;
   puntaje = 0;
@@ -557,6 +592,35 @@ function armarPantalla(): void {
   restantesEl.setAttribute('aria-live', 'polite');
   cab.append(vuelta, restantesEl);
   zonaPartida.append(cab);
+
+  /*
+   * `D-97`: en el reto el reloj **se ve**. Afuera del reto corre callado (`reloj.ts`, regla 1:
+   * un cronómetro a la vista convierte el juego en una prueba). Acá la prueba es lo que se
+   * vino a buscar: el que abrió el link eligió correr contra una marca. Va con su décima,
+   * como el duelo, y escondido del lector de pantalla: un número que cambia diez veces por
+   * segundo es ruido para el oído. El total sale igual en el resultado.
+   */
+  window.clearInterval(tictac);
+  relojRetoVos = null;
+  if (reto) {
+    const relojReto = el('p', 'reloj-reto');
+    relojReto.setAttribute('aria-hidden', 'true');
+    relojRetoVos = el('span', 'reloj-reto-vos');
+    const suyo = el('span', 'reloj-reto-rival');
+    suyo.append(
+      el('span', 'reloj-reto-quien', RETO.relojRival(reto.nombre)),
+      document.createTextNode(` ${tiempoDelReto(reto.decimas.reduce((a, b) => a + b, 0))}`),
+    );
+    relojReto.append(el('span', 'reloj-reto-quien', RETO.relojVos), relojRetoVos, suyo);
+    zonaPartida.append(relojReto);
+    const pintarReloj = (): void => {
+      if (!relojRetoVos) return;
+      const corrido = sumarTiempos(tiempos) + (temaEnCurso ? cronometro.leer() : 0);
+      relojRetoVos.textContent = ` ${tiempoDelReto(corrido / 100)}`;
+    };
+    pintarReloj();
+    tictac = window.setInterval(pintarReloj, 100);
+  }
 
   // Lo que ya escribiste en este tema. Nace vacia y va debajo del reproductor: la escalera
   // entera la dibuja la regla, una sola vez, y esta lista es solo lo gastado (ver `juego.css`).
@@ -1828,6 +1892,9 @@ function pintarResultado(): void {
     pintarResultadoSinFin();
     return;
   }
+  // El reloj del reto deja de correr: la vuelta terminó.
+  window.clearInterval(tictac);
+  relojRetoVos = null;
   const aciertos = marcador.filter((p) => p > 0).length;
   const t = tramoDeLaVuelta(marcador, ronda.length);
   const maximo = puntajeMaximo(ronda.length);
@@ -1857,6 +1924,9 @@ function pintarResultado(): void {
   const selloVuelta = el('span', `sello-vuelta tramo--${t}`, RESULTADO.selloVuelta(aciertos, ronda.length));
   selloVuelta.setAttribute('aria-hidden', 'true');
   cabezaDesenlace.append(encabezado, selloVuelta);
+  // `D-97`: en un reto lo primero que se quiere saber es quién ganó. El duelo va antes que
+  // el tramo de la vuelta propia.
+  const titularDuelo = reto ? pintarDuelo(reto, entra) : null;
   zonaResultado.append(cabezaDesenlace);
   // Y suena cuando cae: el mismo sello de goma del acierto.
   window.setTimeout(() => efecto('sello'), duracionDe('--escalon-umbral') * 9);
@@ -1919,8 +1989,9 @@ function pintarResultado(): void {
   armarPieDelResultado(RESULTADO.denuevo);
 
   mostrar(zonaResultado);
-  encabezado.tabIndex = -1;
-  encabezado.focus();
+  const titular = titularDuelo ?? encabezado;
+  titular.tabIndex = -1;
+  titular.focus();
 }
 
 /**
@@ -1930,7 +2001,8 @@ function pintarResultado(): void {
 function armarPieDelResultado(otraVez: string): void {
   // 'Compartí' va en la letra de la firma con su tilde: desde `D-65` la tiene, derivada de la
   // propia letra. Antes llevaba `con-tilde`, que la mandaba a la rotulada.
-  const compartir = el('button', 'primario firma', RESULTADO.compartir);
+  // En el reto, lo primero es devolverlo: "Compartí" baja a secundario (`D-97`).
+  const compartir = el('button', reto ? 'secundario firma' : 'primario firma', RESULTADO.compartir);
   compartir.type = 'button';
   compartir.addEventListener('click', () => void compartirResultado(compartir));
 
@@ -1965,7 +2037,14 @@ function armarPieDelResultado(otraVez: string): void {
     foto.src = urlDeLaTarjeta;
     asoma.append(foto);
   });
+  // `D-97`: mandar el reto. Si viniste por uno, va primero y se llama "Devolvele el reto".
+  // Va ARRIBA de la tarjeta que asoma, no entre ella y "Compartí": la tarjeta se asoma por
+  // detrás del botón que la sigue (margen negativo), y encima del rótulo del nombre lo tapaba.
+  // La corrida sin fin (`D-98`) no se reta: el link lleva una vuelta de hasta ocho temas.
+  const mandar = sinFin ? null : armarMandarReto(reto !== null);
+  if (mandar && reto) asoma.before(mandar);
   pie.append(compartir);
+  if (mandar && !reto) pie.append(mandar);
 
   // La caja donde cae lo que compartir tenga para decir. Existe vacia desde el arranque
   // para que cada intento REEMPLACE al anterior: antes cada clic apilaba un parrafo
@@ -1976,7 +2055,15 @@ function armarPieDelResultado(otraVez: string): void {
 
   const denuevo = el('button', 'secundario', otraVez);
   denuevo.type = 'button';
-  denuevo.addEventListener('click', comenzar);
+  denuevo.addEventListener('click', () => {
+    // "Otra vuelta" es una vuelta propia, sorteada: el reto se suelta y el link también, así
+    // recargar la página no vuelve a meter a nadie en un reto que ya corrió.
+    if (reto) {
+      reto = null;
+      history.replaceState(null, '', location.pathname);
+    }
+    comenzar();
+  });
   pie.append(denuevo);
   zonaResultado.append(pie);
 
@@ -2245,4 +2332,193 @@ function mostrarSalidaDeCompartir(url: string, imagen: Blob | null): void {
     setTimeout(() => URL.revokeObjectURL(bajar.href), 60_000);
   });
   caja.append(bajar);
+}
+
+// ---------------------------------------------------------------- el reto (`D-97`)
+
+/**
+ * La portada de un reto: quién te reta, contra qué marca, y un solo botón que larga.
+ *
+ * El elegidor de discos se esconde (`.portada--reto`, en `juego.css`): el reto ya trae sus
+ * temas, y ofrecer elegir un disco sería ofrecer algo que no hace nada. Al que no quiere el
+ * reto le queda la puerta de abajo, a una vuelta propia, sin el link: es un enlace común a la
+ * misma página, así que funciona aunque la isla no haya cargado del todo.
+ *
+ * Todo lo que viene del link va por `textContent` (`ADR-02`): el nombre es lo único libre.
+ */
+function pintarPortadaDelReto(r: RetoEnJuego): void {
+  portada.classList.add('portada--reto');
+  const bajada = document.getElementById('subtitulo');
+  const total = r.decimas.reduce((a, b) => a + b, 0);
+  if (bajada) {
+    bajada.textContent = RETO.marca(r.temas.length, tiempoDelReto(total), puntosDe(r.pasos));
+    bajada.before(el('p', 'reto-reta jugo-entra', RETO.teReta(r.nombre)));
+  }
+  const jugar = document.getElementById('jugar');
+  if (jugar) jugar.textContent = RETO.largar;
+  const arranque = portada.querySelector('.arranque');
+  if (arranque) {
+    const salida = el('p', 'salida-resultado reto-propia');
+    const va = el('a', 'volver', RETO.propia);
+    va.href = location.pathname;
+    salida.append(va);
+    arranque.after(salida);
+  }
+}
+
+/**
+ * La largada: 3, 2, 1, Ya, y recién ahí arranca el primer tema (y su reloj).
+ *
+ * Lo pidió el usuario con estas palabras: *"que haya como una largada porque la gente está
+ * muy manija"*. Sirve además para algo concreto: **el primer fragmento baja durante la
+ * cuenta**, así que el reloj no le cobra a nadie la conexión lenta del primer tema.
+ *
+ * Con movimiento reducido la cuenta es la misma —es información, no adorno—; lo que no hay
+ * es el golpe del sello, que lo apaga `estampar` por su cuenta.
+ */
+function largar(r: RetoEnJuego): void {
+  const jugar = document.getElementById('jugar') as HTMLButtonElement | null;
+  if (jugar?.disabled) return;
+  if (jugar) jugar.disabled = true;
+  for (const t of r.temas.slice(0, 1 + VENTANA_PRECARGA)) void reproductor.precargar(t.slug);
+
+  const capa = el('div', 'largada');
+  const numero = el('p', 'largada-numero');
+  numero.setAttribute('aria-hidden', 'true');
+  capa.append(numero);
+  portada.append(capa);
+  decir(RETO.cuentaAnuncio);
+
+  const ultima = RETO.cuenta.length - 1;
+  let i = 0;
+  const golpe = (): void => {
+    numero.textContent = RETO.cuenta[i] ?? '';
+    numero.classList.toggle('largada-numero--ya', i === ultima);
+    estampar(numero);
+    efecto(i === ultima ? 'clac' : 'tecla');
+    i += 1;
+    if (i <= ultima) {
+      window.setTimeout(golpe, 800);
+      return;
+    }
+    window.setTimeout(() => {
+      capa.remove();
+      if (jugar) jugar.disabled = false;
+      comenzar();
+    }, 450);
+  };
+  golpe();
+}
+
+/**
+ * El duelo, arriba del resultado: quién ganó, por qué, las dos marcas y tema por tema.
+ * Devuelve el titular, que es donde cae el foco.
+ */
+function pintarDuelo(r: RetoEnJuego, entra: <T extends HTMLElement>(pieza: T, clase?: string) => T): HTMLElement {
+  const d = duelo(marcaPropia(marcador, tiempos), { pasos: r.pasos, decimas: r.decimas });
+  const caja = entra(el('section', `duelo duelo--${d.ganador}`));
+
+  const veredicto =
+    d.ganador === 'vos' ? RETO.ganaste(r.nombre) : d.ganador === 'rival' ? RETO.perdiste(r.nombre) : RETO.empate;
+  const titular = el('h2', 'duelo-veredicto', veredicto);
+  caja.append(titular);
+  if (d.ganador !== 'empate') caja.append(el('p', 'duelo-por', d.porReloj ? RETO.porReloj : RETO.porPuntos));
+
+  const marcas = el('dl', 'duelo-marcas');
+  const lado = (quien: string, decimas: number, puntos: number, gana: boolean): HTMLElement => {
+    const fila = el('div', `duelo-lado${gana ? ' duelo-lado--gana' : ''}`);
+    fila.append(el('dt', 'duelo-quien', quien), el('dd', 'duelo-marca', RETO.lado(tiempoDelReto(decimas), puntos)));
+    return fila;
+  };
+  marcas.append(
+    lado(RETO.vos, d.decimasVos, d.puntosVos, d.ganador === 'vos'),
+    lado(RETO.rival(r.nombre), d.decimasRival, d.puntosRival, d.ganador === 'rival'),
+  );
+  caja.append(marcas);
+
+  const marca: Record<Lado, string> = { vos: '✔︎', rival: '✕︎', empate: '=' };
+  const temas = el('ol', 'duelo-temas');
+  ronda.forEach((tema, i) => {
+    const quien = d.temas[i] ?? 'empate';
+    const disco = claseDisco(tema.disco);
+    const li = el('li', `duelo-tema duelo-tema--${quien}${disco ? ` ${disco}` : ''}`);
+    const cabeza = el('p', 'duelo-tema-cabeza');
+    cabeza.append(
+      el('span', 'duelo-tema-titulo', tema.titulo),
+      el('span', 'duelo-tema-quien', `${marca[quien]} ${RETO.seLoLlevo[quien]}`),
+    );
+    const mio = marcador[i] ?? 0;
+    const suyo = r.pasos[i] ?? 0;
+    li.append(
+      cabeza,
+      el('p', 'duelo-tema-lado', `${RETO.vos}: ${RETO.temaLado(mio > 0 ? paso(mio).deAudio : null, tiempoDelReto(aDecimas(tiempos[i] ?? 0)))}`),
+      el('p', 'duelo-tema-lado', `${RETO.rival(r.nombre)}: ${RETO.temaLado(suyo > 0 ? paso(suyo).deAudio : null, tiempoDelReto(r.decimas[i] ?? 0))}`),
+    );
+    temas.append(li);
+  });
+  caja.append(temas);
+  caja.append(el('p', 'duelo-regla', RETO.regla));
+  zonaResultado.append(caja);
+  return titular;
+}
+
+/** Dónde se acuerda el nombre del que reta, para no tipearlo cada vuelta. Solo en este aparato. */
+const CLAVE_NOMBRE_RETO = 'fichin:nombre-reto';
+
+/**
+ * El bloque para mandar el reto: el nombre, opcional, y el botón.
+ *
+ * Opcional de verdad (`D-14`): sin nombre el link sale igual y del otro lado dice "Te
+ * retaron". Se acuerda en `localStorage`, que es la única memoria que el sitio se permite.
+ */
+function armarMandarReto(devolver: boolean): HTMLElement {
+  const caja = el('div', 'reto-mandar');
+  const rotulo = el('label', 'reto-nombre-rotulo', RETO.nombreRotulo);
+  rotulo.htmlFor = 'reto-nombre';
+  const nombre = el('input', 'reto-nombre');
+  nombre.id = 'reto-nombre';
+  nombre.type = 'text';
+  nombre.maxLength = LARGO_MAX_NOMBRE;
+  nombre.setAttribute('autocomplete', 'nickname');
+  nombre.spellcheck = false;
+  try {
+    nombre.value = localStorage.getItem(CLAVE_NOMBRE_RETO) ?? '';
+  } catch {
+    // Sin almacenamiento (modo privado de algunos navegadores): el campo arranca vacío.
+  }
+  const boton = el('button', devolver ? 'primario' : 'secundario', devolver ? RETO.devolver : RETO.retar);
+  boton.type = 'button';
+  boton.addEventListener('click', () => void mandarReto(nombre.value));
+  caja.append(rotulo, nombre, boton);
+  return caja;
+}
+
+/** Arma el link del reto con la vuelta recién jugada y lo manda por la escalera de siempre. */
+async function mandarReto(nombreCrudo: string): Promise<void> {
+  const nombre = nombreCrudo.trim();
+  try {
+    if (nombre) localStorage.setItem(CLAVE_NOMBRE_RETO, nombre);
+    else localStorage.removeItem(CLAVE_NOMBRE_RETO);
+  } catch {
+    // Ídem: si no se puede guardar, se manda igual.
+  }
+  const decimas = tiempos.map(aDecimas);
+  const url = armarLinkReto(location.origin + location.pathname, 'tema', {
+    temas: ronda.map((t) => t.slug),
+    pasos: marcador,
+    decimas,
+    nombre,
+  });
+  const texto = RETO.textoReto(ronda.length, tiempoDelReto(decimas.reduce((a, b) => a + b, 0)), puntaje);
+
+  if (incrustado() && postearEnX(texto, url)) return;
+  if (navigator.share) {
+    try {
+      await navigator.share({ text: texto, url });
+      return;
+    } catch {
+      // Canceló, o el navegador no quiso: cae al portapapeles.
+    }
+  }
+  mostrarSalidaDeCompartir(url, null);
 }
