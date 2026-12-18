@@ -8452,3 +8452,40 @@ de Android, ni la barra de Safari en iPhone, ni si las teclas de costado quedan 
 cada cuadra el Zumba queda un momento atrás de la tecla de caminar, que es transparente pero lo tapa a
 medias. A 568 × 320 (un iPhone SE viejo de costado) los sellos en columna pisan el borde de la tarjeta.
 Y falta el visto de `experiencia` al modo, y pasar por el lienzo las dos medidas del relleno.
+
+## D-98 — «Jugá sin fin»: Adiviná el tema hasta gastar cinco fichas
+
+- **Fecha:** 2026-12-18. **Tarea:** `T-546`. **Lo escribe:** el hilo principal, en la rama
+  `worktree-tema-infinito`, sobre `main` en `dc3813b`. Antes de tomar los números se miraron las ramas
+  remotas y los worktrees: `D-96` es del matamarcianos, `D-97` del reto de `worktree-reto-tema` (sin
+  integrar, y toca la misma isla), y `T-545` era el último.
+- **Pedido del usuario, textual:** *"Agregar un modo infinito, que te siga tirando temas para adivinar
+  hasta que erres 5 veces. Cada vez que pasas ganas menos puntos pero la gracia es mas que nada ver que
+  tan lejos llegan."*
+- **Qué es:** un segundo botón en la portada de «Adiviná el tema», **«Jugá sin fin»**, debajo de
+  «Empezá», con la regla en un renglón. Usa el mismo pozo (todos los discos, o el elegido) y la misma
+  pantalla de partida. La lógica está en `src/lib/tema/sin-fin.ts`, con su test.
+- **Cómo se leyó el pedido** (decidido por el hilo principal, que el usuario lo corrija si no era):
+  1. **"Errar" es arriesgar mal**, y cada error se come una de **cinco fichas** (las monedas del fichín,
+     dibujadas redondas en la cabecera). También se come una el tema que se cierra sin salir por haber
+     pasado en el último escalón; si el último intento fue un error, es esa misma ficha, no dos.
+  2. **"Pasar" no gasta fichas: baja lo que vale el tema**, que es la escalera de siempre (100, 80, 60,
+     40, 20, 10). Así "cada vez que pasás ganás menos puntos" ya estaba en el juego, y el que llega sin
+     idea puede pedir hasta el resto de cada tema perdiendo, como mucho, una ficha por tema: molinete
+     abierto.
+  3. **Lo que se mide es hasta dónde llegás**: la cifra grande del resultado es la cantidad de temas
+     sacados; abajo, cuántos sonaron y los puntos. La mejor corrida de cada pozo se guarda en el aparato
+     (`localStorage`, `arcade.tema.sin-fin.mejor[.<disco>]`, como `D-48` en Más o menos).
+- **El orden:** la cola es el pozo entero **sin repetir**, escalonado de lo más tocado en vivo a lo más
+  oscuro (`escalonar`, `BR-01`): la corrida se pone difícil a medida que avanza. Si se acaba el pozo con
+  fichas en la mano, termina con su propia línea («Sonaron todos y seguías ahí.»).
+- **Compartir:** la tarjeta lleva «Llegué a N temas» y los seis temas mejor sacados (la tarjeta tiene
+  seis filas, `MAX_FILAS`). El enlace es la página pelada, sin el desafío de `ADR-02`: ese dice "x de y
+  puntos" y una corrida no tiene techo; lo que se cuenta va en el texto.
+- **Los textos los puso el hilo principal** (`SIN_FIN` en `tema/copy.ts`), en la voz de
+  `voz-ricotera.md`: los tramos cantan una noche de recital (irse antes del bis, quedarse hasta el
+  último). Deuda declarada, la misma del resto de ese archivo: falta el visto de `contenido`.
+- **Descartado:** contar como error cada pase (cinco pases son un tema y medio: el modo duraría dos
+  temas); puntos que bajan con cada tema que avanzás (el pedido dice que la gracia es la distancia, no
+  el puntaje, y la escalera ya castiga pedir audio); y una pantalla aparte para el modo (es el mismo
+  juego con otra regla de salida).

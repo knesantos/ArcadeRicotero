@@ -7,6 +7,32 @@
 
 **Última actualización:** 2026-12-18
 
+> ## 🔒 TOXI TAXI (#122) Y ALIEN DUCE INVADERS (#124): NO SE INTEGRAN TODAVÍA (2026-12-18)
+>
+> Decisión del usuario, textual: *"el toxi taxi y el space invader que todavia no sean accesibles al publico, no los probe
+> bien aun"*. Los dos PR quedan abiertos y no se fusionan hasta que él los pruebe y lo pida. También siguen sin integrar el
+> #123 (el reto, `D-97`: lo aprueba el usuario) y el #126 (por fuera de la banda: falta el audio, y tiene que cambiar su
+> `D-98`, que ya es de «Jugá sin fin»).
+
+> ## ♾️ «JUGÁ SIN FIN» EN ADIVINÁ EL TEMA (`D-98`, `T-546`, 2026-12-18)
+>
+> **Entra a `main` por el PR #125** (2026-12-18), rama `worktree-tema-infinito`. Pedido del usuario: *"un modo infinito, que te siga tirando
+> temas para adivinar hasta que erres 5 veces [...] la gracia es más que nada ver qué tan lejos llegan"*.
+>
+> - Segundo botón en la portada, **«Jugá sin fin»**: el pozo entero sin repetir, de lo fácil a lo difícil, hasta
+>   gastar **cinco fichas**. Arriesgar mal se come una; pedir más audio no, solo baja lo que vale el tema; pasar en
+>   el último escalón también se come una. La cifra grande del resultado es cuántos temas sacaste, y la mejor
+>   corrida queda en el aparato (`localStorage`). Lógica en `src/lib/tema/sin-fin.ts` con su test.
+> - **Choca con `worktree-reto-tema`** (`D-97`, WIP sin integrar): los dos tocan `src/scripts/partida-tema.ts` y
+>   `tema/copy.ts`. El que integre segundo resuelve.
+> - Textos del hilo principal (`SIN_FIN` en `tema/copy.ts`), sin el visto de `contenido`.
+> - **Verificado:** `sin-fin.test.ts` (14), `npm test`, `npm run check` y `npm run build` en verde; en el navegador a
+>   375 × 812 (build + vista previa): pasar no cuesta, errar sí, pasar en el último escalón cuesta una sola, la quinta
+>   cierra el tema en el acto, dos aciertos suman 100 + 80, el resultado y la marca guardada. Revisión independiente
+>   (`revisor`, Sonnet): sin bugs de estado; se arreglaron el doble aviso al lector y el texto de compartir con 0 temas.
+> - **Queda:** nadie lo jugó con sonido ni en un teléfono de verdad (el panel estaba oculto: las animaciones no se
+>   vieron correr); la banda pegada de la portada quedó más alta con el segundo botón, sin medir si molesta.
+
 > ## 🚌 ÚLTIMO BONDI A FINISTERRE, EL PLATAFORMAS (2026-12-09) — `D-94`, `T-539`, `T-540`, `T-541`
 >
 > **La pantalla completa (`T-541`, 2026-12-09) — entra a `main` por el PR #121 (2026-12-18).** En la misma rama, después del PR #120: en un teléfono

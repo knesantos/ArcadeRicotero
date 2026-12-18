@@ -38,7 +38,17 @@ import {
 } from '../lib/tema/escalera.ts';
 import { Reproductor, urlDeTema } from '../lib/tema/audio.ts';
 import { sonarAunqueEsteEnSilencio, laLlaveManda } from '../lib/audio/sesion.ts';
-import { PARTIDA, REVELACION, RESULTADO, TARJETA, TRAMOS, PANTALLA_0, SIN_SONIDO } from '../lib/tema/copy.ts';
+import { PARTIDA, REVELACION, RESULTADO, TARJETA, TRAMOS, PANTALLA_0, SIN_SONIDO, SIN_FIN } from '../lib/tema/copy.ts';
+import {
+  FICHAS,
+  armarCola,
+  cuestaFicha,
+  termino,
+  tramoSinFin,
+  anotarMejor,
+  filasDeLaTarjeta,
+  type Guardado,
+} from '../lib/tema/sin-fin.ts';
 import { estampaDe } from '../lib/tapa/pasadas.ts';
 import {
   armarCasete,
@@ -117,6 +127,14 @@ let discoDelHeroe = '';
 
 /** El disco elegido, o `null` por "todos los discos". */
 let discoElegido: string | null = null;
+/**
+ * `D-98`: si la partida es la corrida sin fin. En ese modo `ronda` es la cola entera del pozo
+ * (`sin-fin.ts`), `marcador` crece con cada tema que suena y la partida termina cuando se
+ * gastan las fichas. Lo elige el botón de la portada; "Jugá de nuevo" lo conserva.
+ */
+let sinFin = false;
+/** Las fichas que le quedan a la corrida sin fin. */
+let fichas = FICHAS;
 let ronda: Tema[] = [];
 let indice = 0;
 /** En qué paso de la escalera está el tema en curso, de 1 a 6. */
@@ -213,6 +231,8 @@ for (const boton of portada.querySelectorAll<HTMLButtonElement>('[data-disco]'))
     // pantalla, que se entera asi de que la eleccion cambio (`aria-live`).
     $('cuantos').textContent = PANTALLA_0.hay(cuantos);
     $<HTMLButtonElement>('jugar').disabled = cuantos === 0;
+    const sinFinBoton = document.getElementById('jugar-sin-fin') as HTMLButtonElement | null;
+    if (sinFinBoton) sinFinBoton.disabled = cuantos === 0;
   });
 }
 
@@ -285,7 +305,7 @@ if (avisoSonido) {
   }
 }
 
-$('jugar').addEventListener('click', () => {
+function empezar(): void {
   // `D-66`: la llave de silencio del iPhone no apaga el juego. Se pide **antes** de
   // despertar, para que el primer fragmento ya salga por la sesión de la música.
   sonarAunqueEsteEnSilencio();
@@ -323,6 +343,16 @@ $('jugar').addEventListener('click', () => {
     // Si en el medio la persona ya le dio a escuchar, la cinta sigue: no se frena.
     if (!sonando) frenarCasete(casete);
   }, ms);
+}
+
+$('jugar').addEventListener('click', () => {
+  sinFin = false;
+  empezar();
+});
+// `D-98`: el mismo arranque, con la regla de salida de las fichas.
+document.getElementById('jugar-sin-fin')?.addEventListener('click', () => {
+  sinFin = true;
+  empezar();
 });
 
 /** Los temas que pueden salir sorteados con lo que el jugador eligió. */
@@ -359,7 +389,8 @@ function buscables(): Tema[] {
  * salian siempre de los mismos 8 (`CTR-19.14` punto 3).
  */
 function comenzar(): void {
-  ronda = armarVuelta(pozo());
+  ronda = sinFin ? armarCola(pozo()) : armarVuelta(pozo());
+  fichas = FICHAS;
   indice = 0;
   puntaje = 0;
   marcador = [];
@@ -515,7 +546,9 @@ function armarPantalla(): void {
   const cab = el('div', 'cabecera');
   const vuelta = el('div', 'vuelta');
   progreso = el('p', 'paso');
-  casillas = armarCasillas(ronda.length);
+  // `D-98`: en la corrida sin fin las casillas son las fichas, llenas las que quedan.
+  casillas = armarCasillas(sinFin ? FICHAS : ronda.length);
+  if (sinFin) casillas.classList.add('vuelta-casillas--fichas');
   // La racha: un sello que aparece al lado de las casillas cuando sacas dos o mas seguidos.
   rachaEl = el('span', 'racha');
   rachaEl.hidden = true;
@@ -728,7 +761,7 @@ function armarBuscador(): HTMLElement {
 // ---------------------------------------------------------------- pintar
 
 function pintarTodo(): void {
-  progreso.textContent = PARTIDA.progreso(indice + 1, ronda.length);
+  pintarProgreso();
   pintarVuelta();
   pintarRenglones();
   pintarBarra(0);
@@ -738,8 +771,28 @@ function pintarTodo(): void {
   botonEscuchar.disabled = false;
 }
 
+/** "Tema 2 de 4", o en la corrida sin fin "Tema 7" y, para el lector, las fichas que quedan. */
+function pintarProgreso(): void {
+  if (!sinFin) {
+    progreso.textContent = PARTIDA.progreso(indice + 1, ronda.length);
+    return;
+  }
+  progreso.textContent = SIN_FIN.progreso(indice + 1);
+  // Las fichas se dibujan escondidas del lector (`armarCasillas`): acá lo dice con palabras.
+  progreso.append(el('span', 'solo-lector', ` · ${SIN_FIN.fichas(fichas)}`));
+}
+
 /** Las casillas de la cabecera (`sacar-temas.ts`): las que ya pasaron dicen como salieron. */
 function pintarVuelta(): void {
+  if (sinFin) {
+    // Las fichas: llenas las que quedan, tachadas las que se fueron (forma, no solo tinta).
+    pintarCasillas(
+      casillas,
+      Array.from({ length: FICHAS }, (_, i) => i < fichas),
+      -1,
+    );
+    return;
+  }
   pintarCasillas(
     casillas,
     marcador.map((p) => p > 0),
@@ -1180,6 +1233,29 @@ function gastarIntento(erro: boolean): void {
   buscadorInput.value = '';
   cerrarLista();
 
+  // `D-98`: en la corrida sin fin, errar (o quedarse sin escalones) se come una ficha.
+  // Con la última, el tema se cierra ahí mismo: no quedan con qué seguir comprando audio.
+  if (sinFin && cuestaFicha(erro, intentos.length)) {
+    fichas = Math.max(0, fichas - 1);
+    pintarVuelta();
+    pintarProgreso();
+    estampar(casillas.children[fichas]);
+    // Una sola frase para el lector: la región es una sola, y un segundo aviso pisaría el
+    // del tema errado que `arriesgar()` acaba de mandar.
+    const errado = erro ? intentos[intentos.length - 1] : null;
+    decir(errado ? `${anuncioErrado(errado.titulo)} ${SIN_FIN.seFue(fichas)}` : SIN_FIN.seFue(fichas));
+    if (fichas <= 0 && intentos.length < INTENTOS) {
+      reproductor.detener();
+      frenar();
+      if (erro) {
+        efecto('golpe');
+        golpear(barra);
+      }
+      cerrarTema(false);
+      return;
+    }
+  }
+
   if (intentos.length >= INTENTOS) {
     reproductor.detener();
     frenar();
@@ -1262,7 +1338,7 @@ function cerrarTema(acerto: boolean): void {
   recorridos.push(intentos.map((t) => (t === null ? 'paso' : 'fallo')));
   pintarVuelta();
   // La casilla del tema que se cerro cae como un sello: llena si la sacaste, tachada si no.
-  estampar(casillas.children[indice]);
+  if (!sinFin) estampar(casillas.children[indice]);
   // La racha: dos o mas seguidos se anotan con un sello en la cabecera; un tema que se
   // escapa la corta y el sello se va.
   racha = acerto ? racha + 1 : 0;
@@ -1605,7 +1681,7 @@ function pintarRevelacion(tema: Tema, acerto: boolean, ganados: number): void {
     revelacion.append(a);
   }
 
-  const ultimo = indice + 1 >= ronda.length;
+  const ultimo = sinFin ? termino(fichas, indice + 1, ronda.length) : indice + 1 >= ronda.length;
   const seguir = el('button', 'seguir', ultimo ? REVELACION.ultimo : REVELACION.seguir);
   seguir.type = 'button';
   seguir.addEventListener('click', avanzar, { once: true });
@@ -1700,7 +1776,7 @@ function avanzar(): void {
   efecto('tecla');
 
   indice += 1;
-  if (indice >= ronda.length) {
+  if (sinFin ? termino(fichas, indice, ronda.length) : indice >= ronda.length) {
     /*
      * Y sacar la sala, que es la otra cosa que quedaba prendida.
      *
@@ -1748,6 +1824,10 @@ function pieDeTema(i: number): string {
  * ("resultado=Gulp!+logo") y asi lo tenia ya el boton de compartir.
  */
 function pintarResultado(): void {
+  if (sinFin) {
+    pintarResultadoSinFin();
+    return;
+  }
   const aciertos = marcador.filter((p) => p > 0).length;
   const t = tramoDeLaVuelta(marcador, ronda.length);
   const maximo = puntajeMaximo(ronda.length);
@@ -1836,6 +1916,18 @@ function pintarResultado(): void {
   }
 
 
+  armarPieDelResultado(RESULTADO.denuevo);
+
+  mostrar(zonaResultado);
+  encabezado.tabIndex = -1;
+  encabezado.focus();
+}
+
+/**
+ * El pie del resultado, igual en la vuelta y en la corrida sin fin: la tarjeta que asoma,
+ * "Compartí", lo que compartir tenga para decir, la otra partida y la vuelta al fichín.
+ */
+function armarPieDelResultado(otraVez: string): void {
   // 'Compartí' va en la letra de la firma con su tilde: desde `D-65` la tiene, derivada de la
   // propia letra. Antes llevaba `con-tilde`, que la mandaba a la rotulada.
   const compartir = el('button', 'primario firma', RESULTADO.compartir);
@@ -1882,7 +1974,7 @@ function pintarResultado(): void {
   salidaCompartir.setAttribute('aria-live', 'polite');
   pie.append(salidaCompartir);
 
-  const denuevo = el('button', 'secundario', RESULTADO.denuevo);
+  const denuevo = el('button', 'secundario', otraVez);
   denuevo.type = 'button';
   denuevo.addEventListener('click', comenzar);
   pie.append(denuevo);
@@ -1893,10 +1985,113 @@ function pintarResultado(): void {
   volver.href = '/';
   salida.append(volver);
   zonaResultado.append(salida);
+}
+
+/** El `localStorage` del aparato, o nada (modo privado, o un navegador que lo niega). */
+function guardado(): Guardado | null {
+  try {
+    return window.localStorage;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * El resultado de la corrida sin fin (`D-98`). Mismas piezas que el de la vuelta, con otra
+ * jerarquía: la cifra grande es **hasta dónde llegaste** —cuántos temas sacaste—, que es la
+ * gracia del modo; abajo, cuántos sonaron y los puntos; y la mejor corrida de este aparato,
+ * en este pozo. Después, los temas que sonaron, en el orden en que sonaron.
+ */
+function pintarResultadoSinFin(): void {
+  const jugados = ronda.slice(0, marcador.length);
+  const sacados = marcador.filter((p) => p > 0).length;
+  const t = tramoSinFin(sacados, ronda.length, fichas);
+  const marca = anotarMejor(guardado(), discoElegido, sacados);
+
+  zonaResultado.replaceChildren();
+  let orden = 0;
+  const entra = <T extends HTMLElement>(pieza: T, clase = 'jugo-entra'): T => {
+    pieza.classList.add(clase);
+    pieza.style.setProperty('--orden', String(orden++));
+    return pieza;
+  };
+  zonaResultado.append(entra(el('p', 'rotulo-desenlace', RESULTADO.titulo)));
+
+  // La tinta del tramo: los cuatro de la vuelta ya están en `juego.css`. "Todos" es el alto.
+  const tinta = t === 'todos' ? 'alto' : t;
+  const cabezaDesenlace = entra(el('div', 'desenlace-cabeza'));
+  const encabezado = el('h2', `tramo tramo--${tinta}`, SIN_FIN.tramos[t]);
+  // El sello lleva la cifra sola: "12 TEMAS" en mayúsculas rotuladas se salía del borde.
+  const selloVuelta = el('span', `sello-vuelta tramo--${tinta}`, String(sacados));
+  selloVuelta.setAttribute('aria-hidden', 'true');
+  cabezaDesenlace.append(encabezado, selloVuelta);
+  zonaResultado.append(cabezaDesenlace);
+  window.setTimeout(() => efecto('sello'), duracionDe('--escalon-umbral') * 9);
+
+  const cifra = el('div', 'cifra');
+  cifra.append(el('p', 'cifra-rotulo', SIN_FIN.rotuloLlegaste));
+  const numero = el('p', 'cifra-numero');
+  contar(numero, 0, sacados, SIN_FIN.temas);
+  cifra.append(numero);
+  cifra.append(el('p', 'cifra-pie', SIN_FIN.pie(jugados.length, puntaje)));
+  // La marca de este aparato: si la superaste, lo dice; si no, cuál es. Sin marca, nada.
+  if (marca.nueva) {
+    const nueva = el('p', 'cifra-pie sin-fin-marca', SIN_FIN.nuevaMejor);
+    cifra.append(nueva);
+    window.setTimeout(() => estampar(nueva), duracionDe('--escalon-umbral') * 12);
+  } else if (marca.antes !== null) {
+    cifra.append(el('p', 'cifra-pie', SIN_FIN.mejor(marca.antes)));
+  }
+  zonaResultado.append(entra(cifra));
+
+  zonaResultado.append(entra(el('h3', 'resumen-titulo', SIN_FIN.detalle)));
+  const detalle = el('ol', 'resumen');
+  jugados.forEach((tema, i) => {
+    const p = marcador[i] ?? 0;
+    const disco = claseDisco(tema.disco);
+    const li = el('li', `resumen-fila resumen-fila--${p > 0 ? 'ok' : 'no'}${disco ? ` ${disco}` : ''}`);
+    li.append(el('span', 'resumen-marca', p > 0 ? '✔︎' : '✕︎'));
+    const estampita = armarEstampita(tema.disco, p > 0);
+    if (estampita) li.append(estampita);
+    const cuerpo = el('span', 'resumen-cuerpo');
+    cuerpo.append(el('span', 'resumen-tema', tema.titulo));
+    cuerpo.append(el('span', 'resumen-pie', pieDeTema(i)));
+    cuerpo.append(armarEscalerita(recorridos[i] ?? [], p > 0, INTENTOS));
+    li.append(cuerpo);
+    // Una corrida larga no espera a que se peguen cuarenta afiches: los primeros ocho entran
+    // de a uno, el resto ya está puesto.
+    if (i < 8) entra(li, 'jugo-pega');
+    detalle.append(li);
+  });
+  zonaResultado.append(detalle);
+  acreditarTapas(jugados.map((tema) => tema.discoTitulo));
+
+  armarPieDelResultado(SIN_FIN.denuevo);
 
   mostrar(zonaResultado);
   encabezado.tabIndex = -1;
   encabezado.focus();
+}
+
+/** La tarjeta de la corrida: hasta dónde llegaste, y los seis temas mejor sacados. */
+function dibujarLaTarjetaSinFin(): Promise<Blob | null> {
+  const sacados = marcador.filter((p) => p > 0).length;
+  const t = tramoSinFin(sacados, ronda.length, fichas);
+  return dibujarTarjeta({
+    juego: SIN_FIN.juegoTarjeta,
+    tinteJuego: '--cat-mitologia',
+    tramo: SIN_FIN.tramos[t],
+    filas: filasDeLaTarjeta(marcador).map((i) => ({
+      acerto: (marcador[i] ?? 0) > 0,
+      titulo: ronda[i]!.titulo,
+      pie: pieDeTema(i),
+      disco: ronda[i]!.disco,
+    })),
+    rotuloHero: SIN_FIN.rotuloTarjeta,
+    hero: SIN_FIN.temas(sacados),
+    puntaje: SIN_FIN.pie(marcador.length, puntaje),
+    sitio: location.host + location.pathname,
+  }).catch(() => null);
 }
 
 /**
@@ -1935,6 +2130,7 @@ let urlDeLaTarjeta = '';
 
 /** Dibuja la tarjeta de la vuelta. Nunca rechaza: si el canvas falla, devuelve `null`. */
 function dibujarLaTarjeta(): Promise<Blob | null> {
+  if (sinFin) return dibujarLaTarjetaSinFin();
   const maximo = puntajeMaximo(ronda.length);
   // T-535: el tramo de la tarjeta sale del mismo lugar que el de la pantalla (veredicto.ts).
   const t = tramoDeLaVuelta(marcador, ronda.length);
@@ -1956,17 +2152,7 @@ function dibujarLaTarjeta(): Promise<Blob | null> {
 }
 
 async function compartirResultado(boton: HTMLButtonElement): Promise<void> {
-  const maximo = puntajeMaximo(ronda.length);
-  const url = armarLink(location.origin + location.pathname, {
-    forma: 'marcador',
-    juego: 'tema',
-    puntaje,
-    total: maximo,
-  });
-  const aciertos = marcador.filter((p) => p > 0).length;
-  const t = tramoDeLaVuelta(marcador, ronda.length);
-  const tiempoTotal = duracion(sumarTiempos(tiempos));
-  const texto = `${TRAMOS[t]} ${tiempoTotal} · ${RESULTADO.puntos(puntaje, maximo)}`;
+  const { url, texto } = sinFin ? paraCompartirSinFin() : paraCompartirLaVuelta();
 
   // Adentro de X, el posteo ya escrito va primero (`en-x.ts`): antes de dibujar, que es el
   // primer `await` y le haría perder el toque a la pestaña nueva.
@@ -2007,6 +2193,29 @@ async function compartirResultado(boton: HTMLButtonElement): Promise<void> {
   }
 
   mostrarSalidaDeCompartir(url, imagen);
+}
+
+/** La dirección y el texto de una vuelta de cuatro: el desafío con los puntos (`ADR-02`). */
+function paraCompartirLaVuelta(): { url: string; texto: string } {
+  const maximo = puntajeMaximo(ronda.length);
+  const url = armarLink(location.origin + location.pathname, {
+    forma: 'marcador',
+    juego: 'tema',
+    puntaje,
+    total: maximo,
+  });
+  const t = tramoDeLaVuelta(marcador, ronda.length);
+  const tiempoTotal = duracion(sumarTiempos(tiempos));
+  return { url, texto: `${TRAMOS[t]} ${tiempoTotal} · ${RESULTADO.puntos(puntaje, maximo)}` };
+}
+
+/**
+ * La de una corrida sin fin: la página pelada, sin desafío. El desafío de `ADR-02` dice
+ * "x de y puntos", y una corrida no tiene techo; lo que se cuenta va en el texto.
+ */
+function paraCompartirSinFin(): { url: string; texto: string } {
+  const sacados = marcador.filter((p) => p > 0).length;
+  return { url: location.origin + location.pathname, texto: SIN_FIN.paraCompartir(sacados) };
 }
 
 /** El respaldo de escritorio: el aviso de copiado, y la tarjeta a mano para bajarla. */
