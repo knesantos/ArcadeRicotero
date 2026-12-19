@@ -14,6 +14,21 @@
   grid-template-columns: 1fr auto auto auto;
 }
 
+/* Los puntos y, al lado, por cuánto vale cada bicho con la racha. La columna de los puntos es la
+   que se estira (`1fr`), así que el × entra y sale sin correr a los otros datos. */
+.juego-invaders .invaders-puntos {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.juego-invaders .invaders-por {
+  padding: 0 4px;
+  color: var(--fondo);
+  background: var(--texto);
+  border-radius: 3px;
+}
+
 /* Las vidas: el número y una nave por vida. El estado no se dice solo con tinta (`UX-41` §7). */
 .juego-invaders .invaders-vidas {
   display: flex;
@@ -74,6 +89,14 @@
   border-color: var(--texto);
 }
 
+/* ---- El rótulo de la oleada: en el aire entre la formación y la nave ----
+   La formación entra por los costados mientras se lee (`D-96`, enmienda del 2026-12-19). La que
+   más baja arranca es la sexta, que termina en la mitad justa del área. */
+
+.juego-invaders .bondi-rotulo-cuadra {
+  top: 52%;
+}
+
 /* ---- El sello de marca nueva (`UX-41` §3.7): goma, esquina de 3 px, apenas torcido ---- */
 
 .juego-invaders .invaders-sello {
@@ -84,8 +107,9 @@
   font-size: 0.8rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--texto);
-  border: 2px solid var(--texto);
+  /* La tarjeta es de papel: el sello va en la tinta del fondo, que es el par medido. */
+  color: var(--fondo);
+  border: 2px solid var(--fondo);
   border-radius: 3px;
   transform: rotate(-4deg);
 }

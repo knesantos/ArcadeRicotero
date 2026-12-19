@@ -76,7 +76,11 @@ const AUDIO = {
           <div id="marcador" class="bondi-marcador invaders-marcador" role="img" aria-label={MARCADOR.dicho(VIDAS, 0, 1, TOTAL)}>
             <p class="bondi-dato" aria-hidden="true">
               <span class="bondi-rotulo">{MARCADOR.puntos}</span>
-              <span id="hud-puntos" class="bondi-valor">00000</span>
+              <span class="bondi-valor invaders-puntos">
+                <span id="hud-puntos">00000</span>
+                {/* La racha: por cuánto vale cada bicho. Aparece recién cuando multiplica. */}
+                <span id="hud-por" class="invaders-por" hidden></span>
+              </span>
             </p>
             <p class="bondi-dato" aria-hidden="true">
               <span class="bondi-rotulo">{MARCADOR.vidas}</span>

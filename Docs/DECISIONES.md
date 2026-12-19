@@ -8520,6 +8520,40 @@ Y falta el visto de `experiencia` al modo, y pasar por el lienzo las dos medidas
 - **El mp3 entero de *Alien Duce***: el usuario lo bajó el mismo día. Entra a `public/audio/temas/` con
   los parámetros del tema entero de `generar-fragmentos.mjs` (128 kbps estéreo, `loudnorm` a −14 LUFS).
 
+### Enmienda del 2026-12-19: la racha, un paisaje por oleada y tiros propios
+
+Pedido del usuario, textual: *"Continua mejorando el juego"*. La elige el hilo principal, sin tocar el
+alcance de `US-13`: siguen afuera el jefe final, las armas que mejoran y las naves de regalo.
+
+**El problema.** Las siete oleadas se veían iguales y se jugaban parecido, y tirar sin parar rendía lo
+mismo que apuntar. Con el dedo apoyado disparando (`UX-41` §1), soltarlo no tenía ninguna ventaja.
+
+**Lo que cambia:**
+
+1. **La racha.** Cada bicho que cae sin errar un tiro suma uno. A los 5, 12 y 24 seguidos cada bicho
+   vale el doble, el triple y el cuádruple. La cortan un tiro que se va por arriba y una nave rota;
+   un tiro que choca con otro en el aire, no. Se ve en el marcador (`×2`), en la estela del tiro y en
+   las chispas, y se oye: el bicho que cae suena más agudo. La regla se dice una vez por partida,
+   cuando la racha sube por primera vez. Premia la puntería sin ablandar nada.
+2. **Un paisaje por oleada** (`src/lib/invaders/escenas.ts`), sacado del tema: las teles prendidas, las
+   antenas, el árbol del gran bonete, los monoblocks con el patrullero, la barca en el mar, la nieve
+   de Cybersiberia y el amanecer con el faro. Es una noche que avanza y termina cuando aclara. Cuál va
+   en cada oleada lo dice `invaders.json` (`escena`). Son dibujos, no datos: ninguno afirma de qué
+   habla el tema.
+3. **Tiros propios** (`BR-42`): Drogocop tira ráfagas de tres y la pequeña novia tira corazones que
+   bajan meciéndose.
+4. **La formación entra por los costados** y la nave se puede acomodar entre oleadas. Antes quedaba
+   clavada un segundo y medio.
+5. **El golpe se siente:** el área se sacude un pixel nativo durante un quinto de segundo.
+
+Con movimiento reducido no hay chispas ni sacudida, el paisaje queda quieto y la formación aparece en
+su lugar. No se agregó ninguna tinta.
+
+**De paso:** el sello «Marca nueva» iba crema sobre papel crema y no se leía. Va en la tinta del fondo.
+
+**Calibración:** el piloto limpia las siete con las tres semillas del test; con la 1996 tarda 2:09 (antes, 1:56).
+El que apunta y no esquiva sigue sin llegar a la séptima. Con gente no se midió.
+
 ## D-97 — El reto de «Adiviná el tema»: los mismos temas, una largada y un duelo
 
 - **Fecha:** 2026-12-17

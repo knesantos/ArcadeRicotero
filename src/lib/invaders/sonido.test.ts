@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
-import { EFECTOS, MARCHA, NIVEL_MARCHA, notaDeMarcha, sonar } from './sonido.ts';
+import { EFECTOS, MARCHA, NIVEL_MARCHA, caer, notaDeMarcha, notasDeCaida, sonar } from './sonido.ts';
 import type { Curva } from './mundo.ts';
 
 /**
@@ -54,4 +54,12 @@ test('el tramo del tema que suena entra en el archivo y vuelve a empezar (D-96 p
   assert.ok(CURVA.suena.desdeSeg < CURVA.suena.hastaSeg);
   assert.ok(CURVA.suena.hastaSeg <= 194);
   assert.equal(CURVA.suena.vuelve, true);
+});
+
+test('con la racha el bicho que cae suena más agudo, y tiene techo', () => {
+  assert.deepEqual(notasDeCaida(1), EFECTOS.cae, 'sin racha, el efecto de siempre');
+  assert.ok(notasDeCaida(6)[0]![1] > notasDeCaida(1)[0]![1]);
+  assert.equal(notasDeCaida(24)[0]![1], notasDeCaida(90)[0]![1]);
+  assert.ok(notasDeCaida(90)[0]![1] < 1500, 'no chilla');
+  assert.equal(caer(5), false, 'sin Web Audio, callado');
 });

@@ -27,6 +27,7 @@ import {
   ALTO,
   ESPERA,
   crearMundo,
+  multiplicador,
   jugarTiempo,
   type Curva,
   type Evento,
@@ -36,6 +37,7 @@ import {
 import { armarTaller, pintarCuadro, pintarNaveSuelta, type Hoja, type Taller } from '../lib/invaders/pintor.ts';
 import {
   armarSonido,
+  caer,
   callar,
   cargarTema,
   cortarTema,
@@ -159,6 +161,7 @@ function arrancar(): void {
   // ---- El marcador -----------------------------------------------------------------------
 
   const hudPuntos = $('hud-puntos');
+  const hudPor = $('hud-por');
   const hudVidas = $('hud-vidas');
   const hudNaves = $('hud-naves');
   const hudMarca = $('hud-marca');
@@ -171,10 +174,15 @@ function arrancar(): void {
   }
 
   function actualizarMarcador(): void {
-    const firma = `${mundo.vidas}|${mundo.puntos}|${mundo.indice}`;
+    const por = multiplicador(mundo.racha);
+    const firma = `${mundo.vidas}|${mundo.puntos}|${mundo.indice}|${por}`;
     if (firma === pintado) return;
     pintado = firma;
     if (hudPuntos) hudPuntos.textContent = String(mundo.puntos).padStart(5, '0');
+    if (hudPor) {
+      hudPor.hidden = por === 1;
+      hudPor.textContent = MARCADOR.por(por);
+    }
     if (hudVidas) hudVidas.textContent = String(mundo.vidas);
     if (hudOleada) hudOleada.textContent = `${mundo.indice + 1}/${TOTAL}`;
     if (hudMarca) hudMarca.textContent = String(Math.max(marcaGuardada(), 0));
@@ -232,7 +240,7 @@ function arrancar(): void {
     window.clearTimeout(relojRotulo);
     relojRotulo = window.setTimeout(() => {
       rotulo.hidden = true;
-    }, (ESPERA.cambio / 60) * 1000 + 300);
+    }, ((ESPERA.cambio + ESPERA.entrada) / 60) * 1000 + 200);
   }
 
   // ---- La tarjeta ------------------------------------------------------------------------
@@ -298,12 +306,15 @@ function arrancar(): void {
     const titulo = el('h2', 'bondi-tarjeta-titulo', ganada ? GANASTE.titulo : PERDISTE.titulo);
     titulo.id = 'tarjeta-titulo';
     const tema = temaFinal;
+    // La racha se cuenta si llegó a multiplicar: antes de eso no dice nada.
+    const racha = multiplicador(mundo.mejorRacha) > 1 ? [PERDISTE.racha(mundo.mejorRacha)] : [];
     const lineas = ganada
-      ? [GANASTE.puntos(puntos), PERDISTE.bichos(bichos)]
+      ? [GANASTE.puntos(puntos), PERDISTE.bichos(bichos), ...racha]
       : [
           ...(mundo.motivo === 'invasion' ? [AVISOS.bajaron] : []),
           PERDISTE.hasta(oleada, OLEADAS[tema] ?? ''),
           PERDISTE.bichos(bichos),
+          ...racha,
           PERDISTE.puntos(puntos),
         ];
     lineas.push(esMarca ? MARCA.marcaNueva : MARCA.marca(vieja));
@@ -411,6 +422,7 @@ function arrancar(): void {
     antes = 0;
     pintado = '';
     tarjeta!.hidden = true;
+    rachaDicha = false;
     ponerEstado('jugando');
     rotular(0);
     arrancarTema();
@@ -439,13 +451,21 @@ function arrancar(): void {
 
   // ---- Lo que pasó en el cuadro ----------------------------------------------------------
 
+  /** Si en esta partida ya se explicó la racha: se dice una vez, la primera que sube. */
+  let rachaDicha = false;
+
   function atender(eventos: readonly Evento[]): void {
     for (const e of eventos) {
       if (e === 'marcha') marchar(mundo.formacion.pasos, suenaElTema());
+      else if (e === 'cae') caer(mundo.racha);
       else sonar(e);
       switch (e) {
         case 'golpe':
           if (mundo.vidas > 0) avisar(AVISOS.tocaron(mundo.vidas));
+          break;
+        case 'racha':
+          if (!rachaDicha) avisar(AVISOS.racha);
+          rachaDicha = true;
           break;
         case 'invasion':
           avisar(AVISOS.bajaron);
@@ -477,6 +497,21 @@ function arrancar(): void {
     tiraNave.style.transform = `translateX(${Math.round(fraccion * util)}px)`;
   }
 
+  /**
+   * La sacudida: con la nave rota, el área se corre un pixel nativo para un lado y para el otro
+   * durante un quinto de segundo. Con movimiento reducido no hay.
+   */
+  const SACUDIDA = 12;
+  let corrida = 0;
+  function sacudir(): void {
+    const van = ESPERA.golpe - mundo.espera;
+    const si = estado === 'jugando' && mundo.fase === 'golpeado' && van < SACUDIDA && !quietud.matches;
+    const ahora = si ? (Math.floor(van / 3) % 2 === 0 ? 1 : -1) : 0;
+    if (ahora === corrida) return;
+    corrida = ahora;
+    canvas!.style.transform = ahora === 0 ? '' : `translateX(${(ahora * canvas!.clientWidth) / ANCHO}px)`;
+  }
+
   function cuadro(ahora: number): void {
     window.requestAnimationFrame(cuadro);
     const dt = antes === 0 ? 0 : Math.min(0.1, (ahora - antes) / 1000);
@@ -504,6 +539,7 @@ function arrancar(): void {
 
     pintarCuadro(pincel!, taller, mundo, { quieto: quietud.matches });
     actualizarMarcador();
+    sacudir();
     correrEstampa();
   }
 

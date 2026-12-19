@@ -13,6 +13,11 @@
  * pantalla por vez, la formación que marcha de a pasos y baja cuando toca un borde, tres
  * naves, y que se pierde de una si un bicho llega a la altura de la nave (`BR-43`).
  *
+ * **La racha** (`D-96`, enmienda del 2026-12-19): cada bicho que bajás sin errar un tiro suma
+ * uno, y a los 5, 12 y 24 seguidos cada bicho vale el doble, el triple y el cuádruple. Un tiro
+ * que se va por arriba, o una nave rota, la corta. Es lo que hace que soltar el dedo y guardarse
+ * el tiro (`UX-41` §1) sea una decisión.
+ *
  * Las medidas son las de `UX-41` §2: un área de 160 × 208 nativos, celdas de 16.
  */
 
@@ -43,14 +48,29 @@ export const VIDAS = 3;
 /** Lo que vale cada nave que sobra al limpiar la séptima (`BR-41`). */
 export const BONO_POR_NAVE = 1000;
 
+/** Cuántos seguidos hacen falta para que cada bicho valga ×2, ×3 y ×4. */
+export const ESCALONES_DE_RACHA = [5, 12, 24] as const;
+
+/** Por cuánto se multiplica lo que vale un bicho con esta racha. */
+export function multiplicador(racha: number): number {
+  return 1 + ESCALONES_DE_RACHA.filter((n) => racha >= n).length;
+}
+
+/** La ráfaga: cuántas balas y cada cuántos cuadros. */
+export const RAFAGA = { balas: 3, cada: 9 } as const;
+/** El tiro que se mece: cuánto se abre a cada lado, y qué tan rápido va y viene. */
+const MECIDA = { ancho: 9, giro: 0.085 } as const;
+
 /** Cuántos cuadros dura cada espera. */
 export const ESPERA = {
   /** La nave rota: el juego se congela (`UX-41` §3.4, ~0,8 s). */
   golpe: 48,
   /** Lo que la nave parpadea al volver, sin poder tirar ni ser tocada (~2 s). */
   gracia: 120,
-  /** Entre oleada y oleada, mientras se ve el rótulo (~1,5 s). */
-  cambio: 90,
+  /** Entre oleada y oleada, con el cielo vacío y el rótulo a la vista. */
+  cambio: 56,
+  /** La formación que entra por los costados. Con el cambio, suma ~1,6 s. */
+  entrada: 40,
   /** Un bicho llegó abajo: el último cuadro queda quieto un segundo. */
   invasion: 60,
   /** El último bicho de la séptima cae, y la tarjeta viene después. */
@@ -62,7 +82,10 @@ export const ESPERA = {
 // ---- La curva: lo que vive en `invaders.json` --------------------------------------------
 
 export type Movimiento = 'fila' | 'ola' | 'vaiven' | 'picada';
-export type Tiro = 'zigzag' | 'recto' | 'lento';
+/** `rafaga`: tres balas seguidas de la misma columna. `mecido`: baja yendo de lado a lado. */
+export type Tiro = 'zigzag' | 'recto' | 'lento' | 'rafaga' | 'mecido';
+/** El paisaje del fondo, uno por tema (`escenas.ts`). */
+export type Escena = 'teles' | 'antenas' | 'arbol' | 'bloques' | 'mar' | 'nieve' | 'alba';
 
 export interface FilaDeOleada {
   /** La figura de `figuras.ts`: el `id` del bicho, con `:arriba` si es la variante. */
@@ -73,6 +96,7 @@ export interface FilaDeOleada {
 
 export interface Oleada {
   readonly tema: string;
+  readonly escena: Escena;
   readonly columnas: number;
   /** A qué altura arranca la formación. */
   readonly arriba: number;
@@ -130,6 +154,9 @@ export interface Bicho {
 
 export interface TiroDeBicho {
   x: number;
+  /** De dónde salió: el tiro que se mece va y viene alrededor de acá. */
+  readonly x0: number;
+  edad: number;
   y: number;
   readonly vel: number;
   readonly clase: Tiro;
@@ -139,14 +166,18 @@ export interface Estallido {
   readonly x: number;
   readonly y: number;
   readonly figura: string;
+  /** Por cuánto valía cuando cayó: con más racha, más chispas. */
+  readonly por: number;
   edad: number;
 }
 
-export type Fase = 'jugando' | 'golpeado' | 'cambio' | 'invadido' | 'cierre' | 'terminado' | 'ganado';
+export type Fase = 'jugando' | 'golpeado' | 'cambio' | 'entrando' | 'invadido' | 'cierre' | 'terminado' | 'ganado';
 
 export type Evento =
   | 'disparo'
   | 'cae'
+  | 'racha'
+  | 'corta'
   | 'choque'
   | 'tiro'
   | 'marcha'
@@ -168,6 +199,8 @@ export interface Formacion {
   reloj: number;
   tiroReloj: number;
   picaReloj: number;
+  /** La ráfaga que se está tirando: quién, cuántas balas le quedan y cuándo sale la próxima. */
+  rafaga: { readonly fila: number; readonly col: number; quedan: number; reloj: number } | null;
 }
 
 export interface Mundo {
@@ -182,6 +215,9 @@ export interface Mundo {
   puntos: number;
   /** Los bichos que bajaste en toda la partida: lo dice la tarjeta del final. */
   abatidos: number;
+  /** Los bichos que van seguidos sin errar un tiro, y la racha más larga de la partida. */
+  racha: number;
+  mejorRacha: number;
   nave: { x: number; gracia: number };
   tiro: { x: number; y: number } | null;
   tirosBichos: TiroDeBicho[];
@@ -223,6 +259,7 @@ function armarOleada(m: Mundo, indice: number): void {
     reloj: o.intervalo,
     tiroReloj: Math.round(o.cadencia * 1.5),
     picaReloj: o.picada,
+    rafaga: null,
   };
   m.tiro = null;
   m.tirosBichos = [];
@@ -238,10 +275,12 @@ export function crearMundo(curva: Curva, semilla = 1996): Mundo {
     vidas: VIDAS,
     puntos: 0,
     abatidos: 0,
+    racha: 0,
+    mejorRacha: 0,
     nave: { x: (ANCHO - ANCHO_NAVE) / 2, gracia: 0 },
     tiro: null,
     tirosBichos: [],
-    formacion: { x: 0, y: 0, dir: 1, pasos: 0, reloj: 0, tiroReloj: 0, picaReloj: 0 },
+    formacion: { x: 0, y: 0, dir: 1, pasos: 0, reloj: 0, tiroReloj: 0, picaReloj: 0, rafaga: null },
     bichos: [],
     estallidos: [],
     motivo: null,
@@ -259,7 +298,7 @@ export function clonar(m: Mundo): Mundo {
     nave: { ...m.nave },
     tiro: m.tiro ? { ...m.tiro } : null,
     tirosBichos: m.tirosBichos.map((t) => ({ ...t })),
-    formacion: { ...m.formacion },
+    formacion: { ...m.formacion, rafaga: m.formacion.rafaga ? { ...m.formacion.rafaga } : null },
     bichos: m.bichos.map((b) => ({ ...b, pica: b.pica ? { ...b.pica } : null })),
     estallidos: m.estallidos.map((e) => ({ ...e })),
     eventos: [],
@@ -281,6 +320,16 @@ export function posicionDe(m: Mundo, b: Bicho): { x: number; y: number } {
   const f = m.formacion;
   const { dx, dy } = corrimiento(oleadaDe(m).filas[b.fila]!.mueve, b.col, f.pasos);
   return { x: f.x + b.col * CELDA + 1 + dx, y: f.y + b.fila * CELDA + 2 + dy };
+}
+
+/**
+ * Cuánto le falta a una fila para llegar a su lugar, mientras la formación entra: las pares
+ * vienen de la izquierda y las impares de la derecha, y frenan al llegar.
+ */
+export function faltaParaEntrar(m: Mundo, fila: number): number {
+  if (m.fase !== 'entrando') return 0;
+  const k = m.espera / ESPERA.entrada;
+  return Math.round((fila % 2 === 0 ? -1 : 1) * ANCHO * k * k);
 }
 
 /** La figura de un bicho, como la nombra la curva. */
@@ -321,15 +370,28 @@ function moverNave(m: Mundo, mando: Readonly<Mando>): void {
 
 function puntosDe(m: Mundo, b: Bicho): number {
   const o = oleadaDe(m);
-  const base = o.valor * (o.filas.length - b.fila);
+  const base = o.valor * (o.filas.length - b.fila) * multiplicador(m.racha);
   return b.pica ? base * 2 : base;
 }
 
-function derribar(m: Mundo, b: Bicho): void {
+/** Un tiro que se fue, o una nave rota: la racha vuelve a cero. */
+function cortarRacha(m: Mundo): void {
+  if (multiplicador(m.racha) > 1) m.eventos.push('corta');
+  m.racha = 0;
+}
+
+/** `conTiro`: lo bajaste vos. El que se estrella contra la nave suma sus puntos, pero no racha. */
+function derribar(m: Mundo, b: Bicho, conTiro: boolean): void {
   const p = posicionDe(m, b);
+  if (conTiro) {
+    const antes = multiplicador(m.racha);
+    m.racha++;
+    m.mejorRacha = Math.max(m.mejorRacha, m.racha);
+    if (multiplicador(m.racha) > antes) m.eventos.push('racha');
+  }
   m.puntos += puntosDe(m, b);
   m.abatidos++;
-  m.estallidos.push({ x: p.x, y: p.y, figura: figuraDe(m, b), edad: 0 });
+  m.estallidos.push({ x: p.x, y: p.y, figura: figuraDe(m, b), por: multiplicador(m.racha), edad: 0 });
   b.vivo = false;
   b.pica = null;
   m.eventos.push('cae');
@@ -341,6 +403,7 @@ function moverTuTiro(m: Mundo): void {
   t.y -= VEL_TIRO;
   if (t.y + 5 < 0) {
     m.tiro = null;
+    cortarRacha(m);
     return;
   }
   for (let i = 0; i < m.tirosBichos.length; i++) {
@@ -356,7 +419,7 @@ function moverTuTiro(m: Mundo): void {
     if (!b.vivo) continue;
     const [x, y, w, h] = cajaDeBicho(m, b);
     if (tocan(t.x, t.y, 2, 5, x, y, w, h)) {
-      derribar(m, b);
+      derribar(m, b, true);
       m.tiro = null;
       return;
     }
@@ -390,9 +453,33 @@ function marchar(m: Mundo): void {
   m.eventos.push('marcha');
 }
 
+function tirar(m: Mundo, quien: Bicho): void {
+  const o = oleadaDe(m);
+  const p = posicionDe(m, quien);
+  const clase = o.filas[quien.fila]!.tira;
+  const x = p.x + ANCHO_BICHO / 2;
+  m.tirosBichos.push({ x, x0: x, edad: 0, y: p.y + ALTO_BICHO, vel: m.curva.tiros[clase] * o.apuro, clase });
+  m.eventos.push('tiro');
+}
+
+/** Las balas que faltan de una ráfaga: salen aunque ya esté el tope, y se cortan si lo bajás. */
+function seguirLaRafaga(m: Mundo): void {
+  const r = m.formacion.rafaga;
+  if (!r || --r.reloj > 0) return;
+  const quien = m.bichos.find((b) => b.vivo && !b.pica && b.fila === r.fila && b.col === r.col);
+  if (!quien) {
+    m.formacion.rafaga = null;
+    return;
+  }
+  tirar(m, quien);
+  r.reloj = RAFAGA.cada;
+  if (--r.quedan <= 0) m.formacion.rafaga = null;
+}
+
 function tiranLosBichos(m: Mundo): void {
   const f = m.formacion;
   const o = oleadaDe(m);
+  seguirLaRafaga(m);
   if (--f.tiroReloj > 0) return;
   f.tiroReloj = Math.max(8, Math.round(o.cadencia * (0.7 + azar(m) * 0.6)));
   if (m.tirosBichos.length >= o.maxTiros) return;
@@ -411,10 +498,11 @@ function tiranLosBichos(m: Mundo): void {
   }
   const delaColumna = quedan.filter((b) => b.col === col);
   const quien = delaColumna.reduce((abajo, b) => (b.fila > abajo.fila ? b : abajo));
-  const p = posicionDe(m, quien);
-  const clase = o.filas[quien.fila]!.tira;
-  m.tirosBichos.push({ x: p.x + ANCHO_BICHO / 2, y: p.y + ALTO_BICHO, vel: m.curva.tiros[clase] * o.apuro, clase });
-  m.eventos.push('tiro');
+  if (o.filas[quien.fila]!.tira === 'rafaga') {
+    if (f.rafaga) return;
+    f.rafaga = { fila: quien.fila, col: quien.col, quedan: RAFAGA.balas - 1, reloj: RAFAGA.cada };
+  }
+  tirar(m, quien);
 }
 
 function seLarganEnPicada(m: Mundo): void {
@@ -432,6 +520,8 @@ function seLarganEnPicada(m: Mundo): void {
 
 function golpear(m: Mundo): void {
   m.vidas--;
+  cortarRacha(m);
+  m.formacion.rafaga = null;
   m.fase = 'golpeado';
   m.espera = ESPERA.golpe;
   m.eventos.push('golpe');
@@ -453,7 +543,7 @@ function moverPicadas(m: Mundo): void {
     if (m.fase === 'jugando' && m.nave.gracia === 0) {
       const [x, y, w, h] = cajaDeBicho(m, b);
       if (tocan(x, y, w, h, ...cajaDeNave(m))) {
-        derribar(m, b);
+        derribar(m, b, false);
         golpear(m);
       }
     }
@@ -464,6 +554,8 @@ function moverTirosDeBichos(m: Mundo): void {
   for (let i = m.tirosBichos.length - 1; i >= 0; i--) {
     const t = m.tirosBichos[i]!;
     t.y += t.vel;
+    t.edad++;
+    if (t.clase === 'mecido') t.x = t.x0 + Math.sin(t.edad * MECIDA.giro) * MECIDA.ancho;
     if (t.y > VEREDA) {
       m.tirosBichos.splice(i, 1);
       continue;
@@ -504,8 +596,12 @@ function cumplirEspera(m: Mundo): void {
       break;
     case 'cambio':
       armarOleada(m, m.indice + 1);
-      m.fase = 'jugando';
+      m.fase = 'entrando';
+      m.espera = ESPERA.entrada;
       m.eventos.push('oleada');
+      break;
+    case 'entrando':
+      m.fase = 'jugando';
       break;
     case 'invadido':
       m.fase = 'terminado';
@@ -529,6 +625,8 @@ export function avanzar(m: Mundo, mando: Readonly<Mando>): void {
   if (m.fase === 'terminado' || m.fase === 'ganado') return;
 
   if (m.fase !== 'jugando') {
+    // Entre oleada y oleada la nave se acomoda: no tira, pero tampoco queda clavada.
+    if (m.fase === 'cambio' || m.fase === 'entrando') moverNave(m, mando);
     if (--m.espera <= 0) cumplirEspera(m);
     return;
   }

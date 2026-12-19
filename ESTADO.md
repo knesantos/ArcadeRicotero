@@ -5,9 +5,9 @@
 >
 > Regla: un estado **nunca baja por inferencia**. Solo el usuario degrada un estado.
 
-**Última actualización:** 2026-12-18
+**Última actualización:** 2026-12-19
 
-> ## 👾 ALIEN DUCE INVADERS, FASES 0 A 4 (2026-12-17 Y 18) — `IDEA-17`, `D-96`, `US-13`
+> ## 👾 ALIEN DUCE INVADERS, FASES 0 A 4 Y RONDA 1 (2026-12-17 AL 19) — `IDEA-17`, `D-96`, `US-13`
 >
 > Rama `worktree-matamarcianos`, PR #124, con `main` adentro hasta `86dec34`. Pedido del usuario: *"Agrega una idea de juego con bastante
 > prioridad, un space invaders con la nave de bondi a finisterre"*. `producto` la guardó como `IDEA-17` en
@@ -58,6 +58,11 @@
 >     - Del `FIND-169` al `FIND-176`, cerrados en código el 169 al 173 y el 176.
 >     - Los dos que quedaban se cerraron sin tocar código (2026-12-18). `contenido` ratificó los textos en `CNT-43` §7
 >       (`FIND-174`), y `experiencia` dio por buena la pantalla en pixel de la tarjeta en `UX-41` §3 punto 8 (`FIND-175`).
+> - **Ronda 1 de mejora, hecha (2026-12-19), enmienda de `D-96`.** Pedido: *"Continua mejorando el juego"*.
+>   - Racha que multiplica los puntos, un paisaje por oleada (`invaders/escenas.ts`), ráfagas de Drogocop, corazones de la
+>     novia, formación que entra por los costados y sacudida al perder una nave.
+>   - El sello «Marca nueva» no se leía sobre el papel: corregido.
+>   - Falta que `experiencia` y `contenido` la ratifiquen: `Docs/SUGERENCIAS/invaders-ronda-1-para-experiencia-y-contenido.md`.
 > - **Pendiente:**
 >   - La prueba en un teléfono de verdad: la tira de mando con el dedo y el tema sonando.
 >   - Calibrar con gente cuánto dura cada oleada.

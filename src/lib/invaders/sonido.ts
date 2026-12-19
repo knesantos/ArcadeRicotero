@@ -50,6 +50,13 @@ export const EFECTOS: Readonly<Partial<Record<Evento, readonly Nota[]>>> = {
     ['square', 620, 120, 0, 0.12, 0.45],
     ['sawtooth', 300, 60, 0.02, 0.1, 0.3],
   ],
+  // La racha que sube un escalón: dos notas, la segunda una quinta arriba.
+  racha: [
+    ['square', 784, 784, 0, 0.06, 0.35],
+    ['square', 1175, 1175, 0.07, 0.14, 0.35],
+  ],
+  // La racha que se corta: una que se cae.
+  corta: [['square', 330, 165, 0, 0.14, 0.28]],
   // Tu tiro que se come uno de ellos en el aire.
   choque: [['square', 1200, 600, 0, 0.05, 0.3]],
   // Uno que se larga en picada: la sirena.
@@ -99,6 +106,22 @@ export const EFECTOS: Readonly<Partial<Record<Evento, readonly Nota[]>>> = {
 export function sonar(evento: Evento): boolean {
   const notas = EFECTOS[evento];
   return notas ? sonarNotas(notas) : false;
+}
+
+/** Hasta qué bicho seguido sube la nota: después se queda arriba, para no chillar. */
+const TOPE_DE_SUBIDA = 24;
+
+/**
+ * Un bicho que cae, con la racha que llevás: es el efecto de siempre, medio tono más agudo cada
+ * dos seguidos. Se oye que venís bien sin mirar el marcador. Pura, para poder probarla.
+ */
+export function notasDeCaida(racha: number): readonly Nota[] {
+  const sube = 2 ** (Math.floor(Math.min(Math.max(racha, 1), TOPE_DE_SUBIDA) / 2) / 12);
+  return EFECTOS.cae!.map(([onda, desde, hasta, arranca, dura, nivel]) => [onda, desde * sube, hasta * sube, arranca, dura, nivel] as Nota);
+}
+
+export function caer(racha: number): boolean {
+  return sonarNotas(notasDeCaida(racha));
 }
 
 /** Las cuatro notas de la marcha, que bajan: un la, un sol, un fa y un mi, dos octavas abajo. */

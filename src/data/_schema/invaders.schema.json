@@ -30,11 +30,13 @@
       "comment": "Píxeles por cuadro de cada clase de tiro de los bichos, en la primera oleada. Cada oleada los multiplica por su `apuro`.",
       "type": "object",
       "additionalProperties": false,
-      "required": ["zigzag", "recto", "lento"],
+      "required": ["zigzag", "recto", "lento", "rafaga", "mecido"],
       "properties": {
         "zigzag": { "type": "number", "exclusiveMinimum": 0, "maximum": 4 },
         "recto": { "type": "number", "exclusiveMinimum": 0, "maximum": 4 },
-        "lento": { "type": "number", "exclusiveMinimum": 0, "maximum": 4 }
+        "lento": { "type": "number", "exclusiveMinimum": 0, "maximum": 4 },
+        "rafaga": { "type": "number", "exclusiveMinimum": 0, "maximum": 4 },
+        "mecido": { "type": "number", "exclusiveMinimum": 0, "maximum": 4 }
       }
     },
     "oleadas": {
@@ -44,9 +46,10 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["tema", "columnas", "arriba", "intervalo", "intervaloMin", "paso", "baja", "cadencia", "apuro", "maxTiros", "valor", "picada", "filas"],
+        "required": ["tema", "escena", "columnas", "arriba", "intervalo", "intervaloMin", "paso", "baja", "cadencia", "apuro", "maxTiros", "valor", "picada", "filas"],
         "properties": {
           "tema": { "comment": "El slug del tema en `cancionero.json` y en el campo `tema` del bestiario.", "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "escena": { "comment": "El paisaje del fondo, que sale del tema (D-96, enmienda del 2026-12-19). Los dibuja `src/lib/invaders/escenas.ts`.", "enum": ["teles", "antenas", "arbol", "bloques", "mar", "nieve", "alba"] },
           "columnas": { "type": "integer", "minimum": 1, "maximum": 8 },
           "arriba": { "comment": "A qué altura arranca la formación, en píxeles nativos.", "type": "integer", "minimum": 0, "maximum": 80 },
           "intervalo": { "comment": "Cuadros entre paso y paso con la formación entera.", "type": "integer", "minimum": 1, "maximum": 120 },
@@ -69,7 +72,7 @@
               "properties": {
                 "figura": { "comment": "El id del bicho en el bestiario, con `:arriba` si es la variante de la fila de arriba (UX-41 §4).", "type": "string", "pattern": "^[a-z0-9-]+(:arriba)?$" },
                 "mueve": { "enum": ["fila", "ola", "vaiven", "picada"] },
-                "tira": { "enum": ["zigzag", "recto", "lento"] }
+                "tira": { "comment": "`rafaga`: tres balas seguidas de la misma columna. `mecido`: baja yendo de lado a lado.", "enum": ["zigzag", "recto", "lento", "rafaga", "mecido"] }
               }
             }
           }

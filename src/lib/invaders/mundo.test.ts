@@ -6,14 +6,18 @@ import { problemasDeLaCurva } from './curva.ts';
 import { FIGURAS } from './figuras.ts';
 import {
   BONO_POR_NAVE,
+  ESCALONES_DE_RACHA,
   ESPERA,
   LINEA_INVASION,
   MANDO_SUELTO,
   NAVE_Y,
+  RAFAGA,
   VIDAS,
   avanzar,
   clonar,
   crearMundo,
+  faltaParaEntrar,
+  multiplicador,
   posicionDe,
   type Curva,
   type Mando,
@@ -90,10 +94,126 @@ test('un tiro que pega baja al bicho y suma puntos; la fila de arriba vale más'
   assert.equal(m.abatidos, 1);
 });
 
+/** Un mundo quieto: la formación no marcha ni tira, para probar una regla sola. */
+function quieto(indice = 0): Mundo {
+  const m = crearMundo(CURVA);
+  if (indice > 0) {
+    m.indice = indice - 1;
+    for (const b of m.bichos) b.vivo = false;
+    jugar(m, 1 + ESPERA.cambio + ESPERA.entrada);
+  }
+  m.formacion.reloj = 1_000_000;
+  m.formacion.tiroReloj = 1_000_000;
+  m.formacion.picaReloj = 1_000_000;
+  return m;
+}
+
+/** Baja uno de la fila de abajo, con un tiro que no falla. */
+function bajarUno(m: Mundo): void {
+  const b = m.bichos.filter((o) => o.vivo).reduce((a, o) => (o.fila > a.fila ? o : a));
+  m.nave.x = posicionDe(m, b).x - 1;
+  const antes = m.abatidos;
+  avanzar(m, TIRANDO);
+  for (let i = 0; i < 60 && m.abatidos === antes; i++) avanzar(m, MANDO_SUELTO);
+  assert.equal(m.abatidos, antes + 1);
+}
+
+test('la racha: cinco seguidos sin errar y cada bicho vale el doble', () => {
+  const m = quieto();
+  for (let i = 0; i < ESCALONES_DE_RACHA[0] - 1; i++) bajarUno(m);
+  assert.equal(multiplicador(m.racha), 1);
+  const antes = m.puntos;
+  bajarUno(m);
+  assert.ok(m.eventos.includes('racha'), 'el que sube el escalón lo avisa');
+  assert.equal(multiplicador(m.racha), 2);
+  assert.equal(m.puntos - antes, CURVA.oleadas[0]!.valor * 2);
+});
+
+test('un tiro que se va corta la racha, y la más larga queda anotada', () => {
+  const m = quieto();
+  for (let i = 0; i < 6; i++) bajarUno(m);
+  // A un costado de todo: el tiro se va por arriba.
+  m.nave.x = 2;
+  for (const b of m.bichos) if (b.col < 2) b.vivo = false;
+  avanzar(m, TIRANDO);
+  let corto = false;
+  for (let i = 0; i < 60; i++) {
+    avanzar(m, MANDO_SUELTO);
+    corto ||= m.eventos.includes('corta');
+  }
+  assert.ok(corto);
+  assert.equal(m.racha, 0);
+  assert.equal(m.mejorRacha, 6);
+});
+
+test('una nave rota corta la racha; un tiro que choca en el aire con otro, no', () => {
+  const m = quieto();
+  for (let i = 0; i < 3; i++) bajarUno(m);
+  m.nave.x = 2;
+  avanzar(m, TIRANDO);
+  m.tirosBichos.push({ x: m.tiro!.x, x0: m.tiro!.x, edad: 0, y: m.tiro!.y - 12, vel: 1, clase: 'recto' });
+  jugar(m, 6);
+  assert.equal(m.tiro, null, 'se comieron los dos');
+  assert.equal(m.racha, 3);
+  m.tirosBichos.push({ x: m.nave.x + 8, x0: m.nave.x + 8, edad: 0, y: NAVE_Y - 4, vel: 2, clase: 'recto' });
+  jugar(m, 6);
+  assert.equal(m.fase, 'golpeado');
+  assert.equal(m.racha, 0);
+});
+
+test('Drogocop tira de a ráfagas de tres, y si lo bajás se calla', () => {
+  const m = quieto(3);
+  m.formacion.tiroReloj = 1;
+  // Solo la fila de abajo, que es la que tira.
+  let tiros = 0;
+  for (let i = 0; i < RAFAGA.cada * RAFAGA.balas + 2; i++) {
+    avanzar(m, MANDO_SUELTO);
+    m.formacion.tiroReloj = 1_000_000;
+    tiros += m.eventos.filter((e) => e === 'tiro').length;
+  }
+  assert.equal(tiros, RAFAGA.balas);
+
+  const otro = quieto(3);
+  otro.formacion.tiroReloj = 1;
+  avanzar(otro, MANDO_SUELTO);
+  otro.formacion.tiroReloj = 1_000_000;
+  assert.ok(otro.formacion.rafaga);
+  const r = otro.formacion.rafaga!;
+  otro.bichos.find((b) => b.fila === r.fila && b.col === r.col)!.vivo = false;
+  jugar(otro, RAFAGA.cada + 1);
+  assert.equal(otro.formacion.rafaga, null);
+  assert.equal(otro.tirosBichos.length, 1);
+});
+
+test('los corazones de la novia bajan meciéndose', () => {
+  const m = quieto(4);
+  m.formacion.tiroReloj = 1;
+  avanzar(m, MANDO_SUELTO);
+  m.formacion.tiroReloj = 1_000_000;
+  const t = m.tirosBichos[0]!;
+  assert.equal(t.clase, 'mecido');
+  const xs: number[] = [];
+  for (let i = 0; i < 70 && m.tirosBichos.length > 0; i++) {
+    avanzar(m, MANDO_SUELTO);
+    xs.push(t.x - t.x0);
+  }
+  assert.ok(Math.max(...xs) > 5 && Math.min(...xs) < -5, 'va para los dos lados');
+});
+
+test('entre oleada y oleada la nave se puede acomodar', () => {
+  const m = crearMundo(CURVA);
+  for (const b of m.bichos) b.vivo = false;
+  avanzar(m, MANDO_SUELTO);
+  const x = m.nave.x;
+  jugar(m, 10, { ...MANDO_SUELTO, izquierda: true });
+  assert.equal(m.fase, 'cambio');
+  assert.ok(m.nave.x < x);
+});
+
 test('si te pegan perdés una nave, el juego se congela y volvés parpadeando', () => {
   const m = crearMundo(CURVA);
   m.formacion.tiroReloj = 10_000;
-  m.tirosBichos.push({ x: m.nave.x + 8, y: NAVE_Y - 6, vel: 2, clase: 'recto' });
+  m.tirosBichos.push({ x: m.nave.x + 8, x0: m.nave.x + 8, edad: 0, y: NAVE_Y - 6, vel: 2, clase: 'recto' });
   jugar(m, 6);
   assert.equal(m.vidas, VIDAS - 1);
   assert.equal(m.fase, 'golpeado');
@@ -102,7 +222,7 @@ test('si te pegan perdés una nave, el juego se congela y volvés parpadeando', 
   assert.ok(m.nave.gracia > 0, 'vuelve con su rato de gracia');
   assert.equal(m.tirosBichos.length, 0, 'se limpian las balas');
   // Con gracia, ni tira ni lo tocan.
-  m.tirosBichos.push({ x: m.nave.x + 8, y: NAVE_Y, vel: 2, clase: 'recto' });
+  m.tirosBichos.push({ x: m.nave.x + 8, x0: m.nave.x + 8, edad: 0, y: NAVE_Y, vel: 2, clase: 'recto' });
   avanzar(m, TIRANDO);
   assert.equal(m.tiro, null);
   jugar(m, 6);
@@ -113,7 +233,7 @@ test('con la última nave rota termina la partida, por las naves', () => {
   const m = crearMundo(CURVA);
   m.vidas = 1;
   m.formacion.tiroReloj = 10_000;
-  m.tirosBichos.push({ x: m.nave.x + 8, y: NAVE_Y - 4, vel: 2, clase: 'recto' });
+  m.tirosBichos.push({ x: m.nave.x + 8, x0: m.nave.x + 8, edad: 0, y: NAVE_Y - 4, vel: 2, clase: 'recto' });
   jugar(m, 6 + ESPERA.golpe);
   assert.equal(m.fase, 'terminado');
   assert.equal(m.motivo, 'naves');
@@ -138,8 +258,14 @@ test('limpiar una oleada trae la que sigue, y la séptima cierra con el bono de 
   avanzar(m, MANDO_SUELTO);
   assert.equal(m.fase, 'cambio');
   jugar(m, ESPERA.cambio);
-  assert.equal(m.fase, 'jugando');
+  assert.equal(m.fase, 'entrando');
   assert.equal(m.indice, 1);
+  assert.notEqual(faltaParaEntrar(m, 0), 0, 'la formación entra de costado');
+  assert.ok(faltaParaEntrar(m, 0) * faltaParaEntrar(m, 1) < 0, 'una fila por cada lado');
+  jugar(m, ESPERA.entrada, TIRANDO);
+  assert.equal(m.fase, 'jugando');
+  assert.equal(faltaParaEntrar(m, 0), 0);
+  assert.equal(m.tiro, null, 'mientras entran no se tira');
 
   m.indice = CURVA.oleadas.length - 1;
   for (const b of m.bichos) b.vivo = false;

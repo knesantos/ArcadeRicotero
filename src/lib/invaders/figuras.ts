@@ -772,6 +772,22 @@ export const TIRO_BICHO: Figura = {
   ],
 };
 
+/** La bala de la ráfaga de Drogocop: corta, cuadrada y roja, para que no se confunda con la tuya. */
+export const TIRO_RAFAGA: Figura = {
+  ancho: 4,
+  alto: 6,
+  tintas: LEYENDA,
+  cuadros: [['KKKK', 'KRRK', 'KLLK', 'KLLK', 'KWWK', '.KK.']],
+};
+
+/** El corazón de la pequeña novia, que baja meciéndose. */
+export const TIRO_CORAZON: Figura = {
+  ancho: 7,
+  alto: 7,
+  tintas: LEYENDA,
+  cuadros: [['.KK.KK.', 'KpPKPPK', 'KpPPPPK', 'KPPPPPK', '.KPPPK.', '..KPK..', '...K...']],
+};
+
 // ---- Qué figura tiene cada bicho --------------------------------------------------------
 
 /**

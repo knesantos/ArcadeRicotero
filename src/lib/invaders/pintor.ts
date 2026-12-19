@@ -8,22 +8,27 @@
  *
  * **Adentro del área no hay texto** (`UX-41` §2): lo que se lee va en HTML, encima.
  *
- * El cielo es tinta plana en bandas, sin degradé (`diseno-marca.md`); abajo, una línea de
- * edificios lejos y la vereda, que es donde se apagan los tiros.
+ * El fondo es de `escenas.ts`: un paisaje por oleada, en tinta plana.
  */
 
-import { azar, type Fabrica, type Hoja, type Pincel } from '../bondi/pintor.ts';
+import type { Fabrica, Hoja, Pincel } from '../bondi/pintor.ts';
 import type { Paleta, Tinta } from '../bondi/tintas.ts';
-import { FIGURAS, NAVE, TIRO_BICHO, TIRO_NAVE, estallido, type Figura } from './figuras.ts';
+import { ESCENAS, pintarEscena, pintarVivo, trazo } from './escenas.ts';
+import { FIGURAS, NAVE, TIRO_BICHO, TIRO_CORAZON, TIRO_NAVE, TIRO_RAFAGA, estallido, type Figura } from './figuras.ts';
 import {
   ALTO,
+  ALTO_BICHO,
   ANCHO,
+  ANCHO_BICHO,
   ANCHO_NAVE,
   ESPERA,
   NAVE_Y,
-  VEREDA,
+  faltaParaEntrar,
   figuraDe,
+  multiplicador,
+  oleadaDe,
   posicionDe,
+  type Escena,
   type Mundo,
 } from './mundo.ts';
 
@@ -60,8 +65,10 @@ export interface Taller {
   readonly naveRota: Estampa;
   readonly tiro: Estampa;
   readonly tiroBicho: Estampa;
-  /** El fondo entero (cielo, lejos y vereda), pintado una vez. */
-  readonly fondo: Hoja;
+  readonly tiroRafaga: Estampa;
+  readonly tiroCorazon: Estampa;
+  /** El fondo quieto de cada paisaje (cielo, lejos y vereda), pintado una vez. */
+  readonly fondos: Readonly<Record<Escena, Hoja>>;
 }
 
 export function armarTaller(paleta: Paleta, fabrica: Fabrica): Taller {
@@ -71,8 +78,11 @@ export function armarTaller(paleta: Paleta, fabrica: Fabrica): Taller {
     bichos[nombre] = estampar(figura, paleta, fabrica);
     estallidos[nombre] = estampar(estallido(figura), paleta, fabrica);
   }
-  const fondo = fabrica(ANCHO, ALTO);
-  pintarFondo(fondo.pincel, paleta);
+  const fondos = {} as Record<Escena, Hoja>;
+  for (const escena of ESCENAS) {
+    fondos[escena] = fabrica(ANCHO, ALTO);
+    pintarEscena(fondos[escena].pincel, paleta, escena);
+  }
   return {
     paleta,
     bichos,
@@ -81,68 +91,19 @@ export function armarTaller(paleta: Paleta, fabrica: Fabrica): Taller {
     naveRota: estampar(estallido(NAVE), paleta, fabrica),
     tiro: estampar(TIRO_NAVE, paleta, fabrica),
     tiroBicho: estampar(TIRO_BICHO, paleta, fabrica),
-    fondo,
+    tiroRafaga: estampar(TIRO_RAFAGA, paleta, fabrica),
+    tiroCorazon: estampar(TIRO_CORAZON, paleta, fabrica),
+    fondos,
   };
-}
-
-// ---- El fondo ------------------------------------------------------------------------------
-
-function trazo(pincel: Pincel, paleta: Paleta) {
-  return (tinta: Tinta, x: number, y: number, w: number, h: number): void => {
-    pincel.fillStyle = paleta[tinta];
-    pincel.fillRect(Math.round(x), Math.round(y), w, h);
-  };
-}
-
-/** Las bandas del cielo: de arriba abajo, cada vez menos noche. Tinta plana, sin fundido. */
-const BANDAS: readonly [Tinta, number][] = [
-  ['noche-1', 0],
-  ['noche-2', 64],
-  ['noche-3', 116],
-  ['noche-4', 150],
-];
-
-export function pintarFondo(pincel: Pincel, paleta: Paleta): void {
-  const t = trazo(pincel, paleta);
-  BANDAS.forEach(([tinta, desde], i) => t(tinta, 0, desde, ANCHO, (BANDAS[i + 1]?.[1] ?? VEREDA) - desde));
-  // Las estrellas: siempre las mismas, más arriba que abajo.
-  for (let i = 0; i < 46; i++) {
-    const x = Math.floor(azar(i, 11) * ANCHO);
-    const y = Math.floor(azar(i, 12) ** 1.6 * 140);
-    t('estrella', x, y, 1, 1);
-    if (azar(i, 13) < 0.12) t('estrella', x + 1, y, 1, 1);
-  }
-  // La luna, chica, arriba a la derecha.
-  t('luna', 132, 12, 8, 8);
-  t('luna', 131, 14, 10, 4);
-  t('luna-sombra', 136, 13, 3, 2);
-  // La ciudad lejos, con alguna ventana prendida.
-  let x = 0;
-  let i = 0;
-  while (x < ANCHO) {
-    const w = 10 + Math.floor(azar(i, 21) * 16);
-    const h = 8 + Math.floor(azar(i, 22) * 18);
-    t('lejos-1', x, VEREDA - h, w, h);
-    for (let wy = VEREDA - h + 3; wy < VEREDA - 3; wy += 5) {
-      for (let wx = x + 2; wx < x + w - 2; wx += 4) if (azar(wx * 7 + wy, i) < 0.12) t('ventana', wx, wy, 1, 2);
-    }
-    x += w;
-    i++;
-  }
-  // La vereda: el cordón, las baldosas y sus juntas.
-  t('cordon', 0, VEREDA, ANCHO, 2);
-  t('baldosa', 0, VEREDA + 2, ANCHO, ALTO - VEREDA - 2);
-  t('baldosa-luz', 0, VEREDA + 2, ANCHO, 1);
-  for (let jy = VEREDA + 9; jy < ALTO; jy += 9) t('junta', 0, jy, ANCHO, 1);
-  for (let fila = 0, jy = VEREDA + 2; jy < ALTO; fila++, jy += 9) {
-    for (let jx = fila % 2 === 0 ? 0 : 9; jx < ANCHO; jx += 18) t('junta', jx, jy, 1, 8);
-  }
 }
 
 // ---- Un cuadro -----------------------------------------------------------------------------
 
 export interface Opciones {
-  /** Con movimiento reducido: la nave en gracia no parpadea, lleva un contorno claro fijo. */
+  /**
+   * Con movimiento reducido: la nave en gracia no parpadea, lleva un contorno claro fijo; la
+   * formación aparece en su lugar en vez de entrar, no hay chispas y el paisaje no se mueve.
+   */
   readonly quieto: boolean;
 }
 
@@ -150,9 +111,28 @@ function poner(pincel: Pincel, e: Estampa, cuadro: number, x: number, y: number)
   pincel.drawImage(e.cuadros[cuadro % e.cuadros.length]!.lienzo, Math.round(x), Math.round(y));
 }
 
+const CHISPAS: readonly Tinta[] = ['sodio-luz', 'fuego-luz', 'fuego', 'amarillo'];
+
+/** Las chispas de un bicho que cae: salen del medio y se apagan. Con más racha, más chispas. */
+function pintarChispas(t: (tinta: Tinta, x: number, y: number, w: number, h: number) => void, m: Mundo): void {
+  for (const e of m.estallidos) {
+    const cuantas = 2 + e.por * 2;
+    const lejos = 3 + e.edad * 0.9;
+    for (let i = 0; i < cuantas; i++) {
+      const angulo = (i / cuantas) * Math.PI * 2 + e.x * 0.3;
+      const x = e.x + ANCHO_BICHO / 2 + Math.cos(angulo) * lejos;
+      const y = e.y + ALTO_BICHO / 2 + Math.sin(angulo) * lejos + e.edad * e.edad * 0.03;
+      const lado = e.edad < ESPERA.estallido / 2 ? 2 : 1;
+      t(CHISPAS[i % CHISPAS.length]!, x, y, lado, lado);
+    }
+  }
+}
+
 export function pintarCuadro(pincel: Pincel, taller: Taller, m: Mundo, op: Opciones): void {
   const t = trazo(pincel, taller.paleta);
-  pincel.drawImage(taller.fondo.lienzo, 0, 0);
+  const { escena } = oleadaDe(m);
+  pincel.drawImage(taller.fondos[escena].lienzo, 0, 0);
+  pintarVivo(pincel, taller.paleta, escena, m.cuadro, op.quieto);
 
   // La formación: cada fila con el cuadro de marcha desfasado del de la fila de al lado.
   const paso = m.formacion.pasos;
@@ -161,12 +141,13 @@ export function pintarCuadro(pincel: Pincel, taller: Taller, m: Mundo, op: Opcio
     const e = taller.bichos[figuraDe(m, b)];
     if (!e) continue;
     const p = posicionDe(m, b);
-    poner(pincel, e, b.pica ? Math.floor(m.cuadro / 8) : paso + b.fila, p.x, p.y);
+    poner(pincel, e, b.pica ? Math.floor(m.cuadro / 8) : paso + b.fila, p.x + (op.quieto ? 0 : faltaParaEntrar(m, b.fila)), p.y);
   }
   for (const est of m.estallidos) {
     const e = taller.estallidos[est.figura];
     if (e) poner(pincel, e, est.edad < ESPERA.estallido / 2 ? 0 : 1, est.x, est.y);
   }
+  if (!op.quieto) pintarChispas(t, m);
 
   // Los tiros de los bichos, distintos por forma (`UX-41` §4).
   for (const tb of m.tirosBichos) {
@@ -177,11 +158,20 @@ export function pintarCuadro(pincel: Pincel, taller: Taller, m: Mundo, op: Opcio
       t('tinta', tb.x - 2, tb.y, 5, 5);
       t('violeta', tb.x - 1, tb.y + 1, 3, 3);
       t('violeta-luz', tb.x - 1, tb.y + 1, 1, 1);
+    } else if (tb.clase === 'rafaga') {
+      poner(pincel, taller.tiroRafaga, 0, tb.x - 2, tb.y);
+    } else if (tb.clase === 'mecido') {
+      poner(pincel, taller.tiroCorazon, 0, tb.x - 3, tb.y);
     } else {
       poner(pincel, taller.tiroBicho, Math.floor(tb.y / 6), tb.x - 2, tb.y);
     }
   }
-  if (m.tiro) poner(pincel, taller.tiro, 0, m.tiro.x - 1, m.tiro.y - 1);
+  if (m.tiro) {
+    // La estela dice por cuánto vale el tiro: un tramo más por cada escalón de la racha.
+    const por = multiplicador(m.racha);
+    for (let i = 1; i < por; i++) t(i === 1 ? 'fuego-luz' : i === 2 ? 'fuego' : 'rojo', m.tiro.x, m.tiro.y + 2 + i * 4, 2, 3);
+    poner(pincel, taller.tiro, 0, m.tiro.x - 1, m.tiro.y - 1);
+  }
 
   // La nave: rota mientras dura el golpe, y en gracia parpadea (o, quieta, lleva contorno).
   const nx = m.nave.x;

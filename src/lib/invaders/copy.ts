@@ -56,6 +56,8 @@ export const MARCADOR = {
   /** Para el lector de pantalla: el marcador entero, en una frase. */
   dicho: (vidas: number, puntos: number, n: number, total: number) =>
     `${vidas} vidas, ${puntos} puntos, oleada ${n} de ${total}.`,
+  /** Por cuánto vale cada bicho con la racha que llevás. */
+  por: (n: number) => `×${n}`,
 } as const;
 
 /** El rótulo que se ve entre oleada y oleada. */
@@ -68,6 +70,8 @@ export const CAMBIO = {
 export const AVISOS = {
   tocaron: (quedan: number) => (quedan === 1 ? 'Te tocaron. Te queda una vida.' : `Te tocaron. Te quedan ${quedan} vidas.`),
   bajaron: 'Bajaron hasta la vereda.',
+  /** La primera vez en la partida que la racha sube: ahí se aprende la regla. */
+  racha: 'Sin errar, cada bicho vale doble.',
 } as const;
 
 /** Los sellos del mueble. Dicen lo que hace el toque. */
@@ -89,6 +93,7 @@ export const PERDISTE = {
   hasta: (n: number, titulo: string) => `Llegaste a la oleada ${n}: ${titulo}.`,
   bichos: (b: number) => (b === 0 ? 'Ningún bicho abajo.' : b === 1 ? 'Un bicho abajo.' : `${b} bichos abajo.`),
   puntos: (p: number) => `${p} puntos.`,
+  racha: (n: number) => `${n} seguidos sin errar.`,
 } as const;
 
 /** La tarjeta de cuando se limpian las siete. */
