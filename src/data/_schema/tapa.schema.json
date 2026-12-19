@@ -268,13 +268,15 @@
             "autor": {
               "enum": [
                 "Rocambole (Ricardo Cohen)",
-                "Rocambole, Semilla y Meroyuela"
+                "Rocambole, Semilla y Meroyuela",
+                "autoría sin confirmar"
               ]
             },
             "origen": {
               "enum": [
                 "coveralia",
-                "cover-art-archive"
+                "cover-art-archive",
+                "aportada por el usuario"
               ]
             }
           }
