@@ -20,6 +20,10 @@
  * cada cinemática; el del final sigue hasta que el tema termina, atrás de la tarjeta. Qué tramo
  * va dónde está en `bondi.json`. Durante la partida suena la música sintetizada, no el tema.
  *
+ * **La pantalla completa** (`bondi/pantalla.ts`, `T-541`) es un modo de la página: en un teléfono
+ * se entra con "Jugá", y en cualquier lado con su sello. La isla solo le pasa lo de verdad, mide
+ * el área con la caja que el modo le deja y frena la partida cuando el mueble cambia de lugar.
+ *
  * No se escribe nada con `innerHTML`, como en el resto de las islas.
  */
 
@@ -53,6 +57,7 @@ import {
   type Nivel,
 } from '../lib/bondi/mundo.ts';
 import { armarNivel, type Banco, type Momento, type ParteDelTema } from '../lib/bondi/niveles.ts';
+import { medidaEnElMueble, medidaEnPantalla, montarPantalla, type ModoDePantalla } from '../lib/bondi/pantalla.ts';
 import { armarEscena, armarTaller, camaraDe, pintarCuadro, type Chispa, type Escena, type Hoja, type Taller } from '../lib/bondi/pintor.ts';
 import {
   alimentarMusica,
@@ -74,11 +79,6 @@ import { leerPaleta, type Tinta } from '../lib/bondi/tintas.ts';
 import { botonCompartir } from './compartir.ts';
 
 type Estado = 'portada' | 'cine' | 'jugando' | 'pausa' | 'pasaste' | 'perdiste' | 'final';
-
-/** El ancho nativo más grande antes de agrandar el pixel, y el tope cuando sobra pantalla. */
-const ANCHO_COMODO = 232;
-const ANCHO_TOPE = 320;
-const ANCHO_PISO = 168;
 
 const CLAVE_MARCA = 'fichin.bondi.marca';
 const CLAVE_SONIDO = 'fichin.bondi.sonido';
@@ -192,19 +192,20 @@ function arrancar(): void {
 
   // ---- El tamaño del área ----------------------------------------------------------------
 
+  /** La pantalla completa. Se monta más abajo, cuando ya están las teclas y la pausa. */
+  let modo: ModoDePantalla | null = null;
+
   function medir(): void {
-    const dpr = Math.min(3, window.devicePixelRatio || 1);
-    const anchoCss = Math.max(160, tubo!.clientWidth);
-    const apaisado = window.innerWidth > window.innerHeight;
-    const altoCss = Math.max(150, window.innerHeight * (apaisado ? 0.78 : 0.5));
-    let grano = Math.max(1, Math.ceil((anchoCss * dpr) / ANCHO_COMODO));
-    const granoPorAlto = Math.max(1, Math.floor((altoCss * dpr) / ALTO));
-    if (grano > granoPorAlto) grano = granoPorAlto;
-    const nuevo = Math.max(ANCHO_PISO, Math.min(ANCHO_TOPE, Math.floor((anchoCss * dpr) / grano)));
-    canvas!.style.width = `${(nuevo * grano) / dpr}px`;
-    canvas!.style.height = `${(ALTO * grano) / dpr}px`;
-    if (nuevo === ancho && escena) return;
-    ancho = nuevo;
+    const dpr = window.devicePixelRatio || 1;
+    // En el modo, el tubo mide lo que la hoja le deja y el área lo llena; en el mueble es al
+    // revés: el tubo mide lo que mide el área, y el tope lo pone la ventana.
+    const medida = modo?.enElModo()
+      ? medidaEnPantalla(tubo!.clientWidth, tubo!.clientHeight, dpr)
+      : medidaEnElMueble(tubo!.clientWidth, { ancho: window.innerWidth, alto: window.innerHeight }, dpr);
+    canvas!.style.width = `${medida.ancho}px`;
+    canvas!.style.height = `${medida.alto}px`;
+    if (medida.nativo === ancho && escena) return;
+    ancho = medida.nativo;
     canvas!.width = ancho;
     canvas!.height = ALTO;
     pincel!.imageSmoothingEnabled = false;
@@ -276,7 +277,6 @@ function arrancar(): void {
 
   // ---- Las tarjetas ----------------------------------------------------------------------
 
-  const sellos = $('sellos');
   const botonPausa = $('pausa') as HTMLButtonElement | null;
   const botonSonido = $('sonido') as HTMLButtonElement | null;
 
@@ -376,7 +376,6 @@ function arrancar(): void {
     estado = nuevo;
     document.body.dataset.bondi = nuevo;
     const seJuega = nuevo === 'jugando' || nuevo === 'pausa';
-    if (sellos) sellos.hidden = nuevo === 'portada';
     if (cineMando) cineMando.hidden = nuevo !== 'cine';
     if (botonPausa) {
       botonPausa.hidden = !seJuega;
@@ -728,17 +727,22 @@ function arrancar(): void {
     teclado[cual] = false;
     pintarTecla(cual, dedos[cual]);
   });
-  window.addEventListener('blur', () => {
+  // Las dos de caminar son una sola zona: el pulgar se corre de una a otra sin levantarse.
+  const zonaCaminar = $('mando-caminar');
+  const dedosEnCaminar = new Map<number, 'izquierda' | 'derecha'>();
+  const dedosEnSalto = new Set<number>();
+
+  /** Ninguna tecla queda apretada cuando la ventana se va o el mueble cambia de lugar. */
+  function soltarTodas(): void {
+    dedosEnCaminar.clear();
+    dedosEnSalto.clear();
     for (const cual of ['izquierda', 'derecha', 'salto'] as const) {
       teclado[cual] = false;
       dedos[cual] = false;
       pintarTecla(cual, false);
     }
-  });
-
-  // Las dos de caminar son una sola zona: el pulgar se corre de una a otra sin levantarse.
-  const zonaCaminar = $('mando-caminar');
-  const dedosEnCaminar = new Map<number, 'izquierda' | 'derecha'>();
+  }
+  window.addEventListener('blur', soltarTodas);
 
   function ladoDelDedo(e: PointerEvent): 'izquierda' | 'derecha' {
     const caja = zonaCaminar!.getBoundingClientRect();
@@ -779,7 +783,6 @@ function arrancar(): void {
   }
 
   const teclaSalto = $('tecla-salto');
-  const dedosEnSalto = new Set<number>();
   if (teclaSalto) {
     teclaSalto.addEventListener('pointerdown', (e) => {
       e.preventDefault();
@@ -827,6 +830,34 @@ function arrancar(): void {
     }
   });
 
+  // ---- La pantalla completa --------------------------------------------------------------
+
+  const fichin = document.querySelector<HTMLElement>('.bondi-fichin');
+  const selloAgrandar = $('agrandar') as HTMLButtonElement | null;
+  const selloAchicar = $('achicar') as HTMLButtonElement | null;
+  if (fichin && selloAgrandar && selloAchicar) {
+    modo = montarPantalla({
+      documento: document,
+      ventana: window,
+      orientacion: screen.orientation,
+      fichin,
+      agrandar: selloAgrandar,
+      achicar: selloAchicar,
+      // El mueble cambió de lugar con la partida andando: las teclas se sueltan y se frena.
+      alCambiar: () => {
+        soltarTodas();
+        pausar(true);
+        medir();
+      },
+    });
+  }
+
+  /** Donde se juega con el dedo, "Jugá" ya ocupa la ventana: nadie juega en un recuadro. */
+  const conElDedo = window.matchMedia('(pointer: coarse)');
+  function ocuparLaVentana(): void {
+    if (conElDedo.matches) modo?.entrar();
+  }
+
   // ---- La portada ------------------------------------------------------------------------
 
   /** El audio se despierta adentro del toque, que es el único lugar donde se puede. */
@@ -850,7 +881,6 @@ function arrancar(): void {
 
   // El menú: el arranque del tema, desde el primer toque adentro del juego. Antes no se puede
   // (ningún navegador deja sonar sin un toque) y afuera del juego nadie pidió música.
-  const fichin = document.querySelector('.bondi-fichin');
   const alPrimerToque = (): void => {
     fichin?.removeEventListener('pointerup', alPrimerToque);
     if (estado !== 'portada') return;
@@ -860,6 +890,7 @@ function arrancar(): void {
   fichin?.addEventListener('pointerup', alPrimerToque);
 
   function contarLaHistoria(): void {
+    ocuparLaVentana();
     despertar();
     abrirCine('intro', () => empezarCuadra(0, null));
   }
@@ -870,6 +901,7 @@ function arrancar(): void {
       contarLaHistoria();
       return;
     }
+    ocuparLaVentana();
     despertar();
     empezarCuadra(0, null);
   });
@@ -881,7 +913,15 @@ function arrancar(): void {
   $('cine-pasar')?.addEventListener('click', pasarCine);
 
   window.addEventListener('resize', medir);
-  window.addEventListener('orientationchange', medir);
+  window.addEventListener('orientationchange', () => {
+    // Al girar el teléfono las teclas cambian de lugar abajo de los dedos: se sueltan y se frena.
+    soltarTodas();
+    pausar(true);
+    medir();
+  });
+  // En el modo la caja del área cambia sin que cambie la ventana: entra o sale la línea de la
+  // cinemática, el sistema da su pantalla, la barra del navegador se esconde.
+  if (typeof ResizeObserver !== 'undefined') new ResizeObserver(() => medir()).observe(tubo);
   medir();
   ponerEstado('portada');
   actualizarMarcador();
