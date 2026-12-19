@@ -8600,6 +8600,36 @@ sufre un teléfono.
 **Queda, y es lo que importa:** jugarlo con el dedo en un teléfono de verdad y escucharlo. Eso no lo
 puede hacer el hilo principal.
 
+### Enmienda del 2026-12-19 (`T-548`): tránsito, pantalla completa y la portada que se juega sola
+
+Pedido del usuario: *"continua mejorando el juego."* (`T-547` es de `sin-conexion`, sin integrar.)
+
+1. **Tránsito.** Autos y colectivos que andan por su mano: tres la primera noche, uno más por noche, ocho
+   a lo sumo, uno de cada tres colectivo. Toparse con uno deja al taxi al 30 % medio segundo (un colectivo,
+   tres cuartos), y ahí la sombra se acerca. **Nunca traba:** el topado se corre al cordón y el taxi sigue.
+   La bocina los corre antes. Parado no se topa con nadie. Entre ellos hacen fila y ceden en el cruce, con
+   un tope de espera. No corta la racha. De noche se les ven los faros, blancos: los rojos son de la sombra.
+2. **Pantalla completa**, el modo del bondi (`T-541`) con atributo propio (`data-taxi-pantalla`):
+   `montarPantalla()` recibe el atributo y lo demás es lo mismo. En un teléfono se entra con «Jugá». **Nada
+   va encima del área**, al revés que en el bondi: acá se va para los cuatro lados y un pasaje tapado por el
+   mando no se ve. De costado, el mando y el marcador van en las dos columnas que sobran. Lo que se gana de
+   pantalla se gasta en ver más ciudad (`medidaEnPantalla`, hasta la ciudad entera), no en agrandar el pixel.
+3. **La portada se juega sola.** Maneja el piloto, callado, y la tarjeta queda en un renglón y el botón. Las
+   reglas escritas bajan a dos frases. **Excepción declarada a «nada se mueve en bucle»** (`diseno-marca.md`):
+   el movimiento es el juego mismo, no un adorno; el sello «Pará» la frena y con movimiento reducido no arranca.
+4. **Lo que había dejado anotado la revisión:** la barra apretada al terminar ya no toca «Jugá de nuevo» (el
+   foco va a la tarjeta); un arrastre en diagonal no dobla hasta que un eje gana claro; el recorte del tema
+   que tardó en bajar no suena en la partida siguiente, y si falló se vuelve a pedir; las flechas no corren la
+   página en pausa; Escape solo frena, y se sigue con P o con el sello.
+
+**Calibrado con el piloto** (200 semillas): de 96 a 162 segundos, mediana 131; 10.164 de guita y 3 topadas de
+mediana. **Verificado** con `transito.test.ts` y `pantalla.test.ts`, y en el navegador con teléfono emulado
+(375 × 812 y 740 × 360, puntero táctil) y a 1280 × 800: la portada, «Jugá», la cruz y la bocina tocadas, la
+pausa, el final, «Achicá», «Jugá de nuevo» y Escape. Sin errores en la consola.
+
+**Queda.** El dedo y el oído de alguien en un teléfono de verdad, incluida la pantalla del sistema y el giro.
+Para otra ronda: una segunda ciudad.
+
 ## D-97 — El reto de «Adiviná el tema»: los mismos temas, una largada y un duelo
 
 - **Fecha:** 2026-12-17

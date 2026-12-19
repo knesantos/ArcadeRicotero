@@ -15,10 +15,10 @@
 
 import { DIRS, DX, DY, LADO, esCalle, type Ciudad, type Dir, type LugarId } from './ciudad.ts';
 import { ONDA_PASOS, anchoDeTexto, sacudon, type Jugo } from './jugo.ts';
-import { APURO_SEG, PASOS_POR_SEG, RADIO_TOQUE, ganasDePropina, llevaALaFiera, pagaDe, radioDeLuz, type Mundo, type Pasaje } from './mundo.ts';
+import { APURO_SEG, PASOS_POR_SEG, RADIO_TOQUE, ganasDePropina, llevaALaFiera, pagaDe, radioDeLuz, type Auto, type Mundo, type Pasaje } from './mundo.ts';
 import type { Paleta, Tinta } from './tintas.ts';
 
-/** El alto del área, en pixeles del juego. El ancho lo mide la isla según el teléfono. */
+/** El alto del área en el mueble, en pixeles del juego. El ancho, y el alto en pantalla completa, los mide `pantalla.ts`. */
 export const ALTO = 192;
 
 /** Lo mínimo que hace falta de un `CanvasRenderingContext2D`: así los tests pintan sin navegador. */
@@ -220,11 +220,11 @@ export function armarPlano(c: Ciudad, paleta: Paleta, fabrica: Fabrica): Hoja {
 }
 
 /** Dónde mira la cámara: el taxi en el medio, sin salirse de la ciudad. */
-export function camaraDe(m: Mundo, ancho: number): { x: number; y: number } {
+export function camaraDe(m: Mundo, ancho: number, alto = ALTO): { x: number; y: number } {
   const total = m.ciudad.ancho * LADO;
   const totalAlto = m.ciudad.alto * LADO;
   const acotar = (v: number, tope: number): number => (tope <= 0 ? Math.round(tope / 2) : Math.max(0, Math.min(tope, v)));
-  return { x: acotar(Math.round(m.x - ancho / 2), total - ancho), y: acotar(Math.round(m.y - ALTO / 2), totalAlto - ALTO) };
+  return { x: acotar(Math.round(m.x - ancho / 2), total - ancho), y: acotar(Math.round(m.y - alto / 2), totalAlto - alto) };
 }
 
 /**
@@ -259,6 +259,32 @@ function pintarTaxi(p: Pincel, paleta: Paleta, cx: number, cy: number, dir: Dir,
   }
 }
 
+/** De qué chapa es cada auto. Ninguno amarillo: de ese color hay uno solo. */
+const CHAPAS: readonly Tinta[] = ['vidrio', 'toldo', 'tanque', 'pasto-luz'];
+
+/** Un auto del tránsito, o un colectivo: más largo, con la franja. Arrimado, prende las balizas. */
+function pintarAuto(p: Pincel, paleta: Paleta, a: Auto, cx: number, cy: number, titila: boolean): void {
+  const largo = a.colectivo ? 10 : 6;
+  const d = a.dir;
+  chapa(p, paleta.tinta, cx, cy, d, -largo, largo, -4, 4);
+  if (a.colectivo) {
+    chapa(p, paleta.cal, cx, cy, d, 1 - largo, largo - 1, -3, 3);
+    chapa(p, paleta['lugar-luz'], cx, cy, d, 1 - largo, largo - 4, -3, -1);
+    chapa(p, paleta['lugar-luz'], cx, cy, d, 1 - largo, largo - 4, 1, 3);
+    chapa(p, paleta.vidrio, cx, cy, d, largo - 3, largo - 1, -3, 3);
+  } else {
+    chapa(p, paleta[CHAPAS[a.pinta % CHAPAS.length]!], cx, cy, d, -5, 5, -3, 3);
+    chapa(p, paleta.tinta, cx, cy, d, 1, 3, -2, 2);
+    chapa(p, paleta.tinta, cx, cy, d, -4, -2, -2, 2);
+  }
+  if (a.arrimado > 0 && titila) {
+    for (const largoDe of [-largo, largo - 1]) {
+      chapa(p, paleta.amarillo, cx, cy, d, largoDe, largoDe + 1, -4, -2);
+      chapa(p, paleta.amarillo, cx, cy, d, largoDe, largoDe + 1, 2, 4);
+    }
+  }
+}
+
 /** Para dónde va la sombra: lo dice su propio rastro. */
 function dirDeLaSombra(m: Mundo): Dir {
   const s = m.sombra;
@@ -270,12 +296,12 @@ function dirDeLaSombra(m: Mundo): Dir {
 }
 
 /** La noche: todo oscuro salvo un círculo alrededor de `(cx, cy)`, con el borde en damero. */
-function pintarNoche(p: Pincel, tinta: string, cx: number, cy: number, radio: number, ancho: number): void {
-  const lejos = Math.max(cx, ancho - cx) ** 2 + Math.max(cy, ALTO - cy) ** 2;
+function pintarNoche(p: Pincel, tinta: string, cx: number, cy: number, radio: number, ancho: number, alto: number): void {
+  const lejos = Math.max(cx, ancho - cx) ** 2 + Math.max(cy, alto - cy) ** 2;
   if (radio * radio >= lejos) return;
   p.fillStyle = tinta;
   const afuera = radio + 8;
-  for (let y = 0; y < ALTO; y += 2) {
+  for (let y = 0; y < alto; y += 2) {
     const dy = y + 1 - cy;
     if (dy * dy >= afuera * afuera) {
       p.fillRect(0, y, ancho, 2);
@@ -452,14 +478,14 @@ function pintarSendas(p: Pincel, paleta: Paleta, c: Ciudad): void {
  * moscas); con `quieto` nada late ni salta: es para quien pidió menos movimiento. `jugo` es lo
  * que no cuenta (`jugo.ts`); sin él se pinta el mundo pelado.
  */
-export function pintarCuadro(p: Pincel, plano: Hoja, m: Mundo, paleta: Paleta, ancho: number, cuadro: number, quieto = false, jugo: Jugo | null = null): void {
+export function pintarCuadro(p: Pincel, plano: Hoja, m: Mundo, paleta: Paleta, ancho: number, cuadro: number, quieto = false, jugo: Jugo | null = null, alto = ALTO): void {
   const c = m.ciudad;
-  const fija = camaraDe(m, ancho);
+  const fija = camaraDe(m, ancho, alto);
   const tiembla = jugo && !quieto ? sacudon(jugo) : { x: 0, y: 0 };
   const cam = { x: fija.x + tiembla.x, y: fija.y + tiembla.y };
   const t = quieto ? 0 : cuadro;
-  const aLaVista = (x: number, y: number, margen: number): boolean => x > -margen && y > -margen && x < ancho + margen && y < ALTO + margen;
-  rect(p, paleta.noche, 0, 0, ancho, ALTO);
+  const aLaVista = (x: number, y: number, margen: number): boolean => x > -margen && y > -margen && x < ancho + margen && y < alto + margen;
+  rect(p, paleta.noche, 0, 0, ancho, alto);
   p.drawImage(plano.lienzo, -cam.x, -cam.y);
 
   const tx = m.x - cam.x;
@@ -518,6 +544,12 @@ export function pintarCuadro(p: Pincel, plano: Hoja, m: Mundo, paleta: Paleta, a
     }
   }
 
+  // El tránsito, cada uno por su mano.
+  const autos = m.autos
+    .map((a) => ({ a, x: Math.round(a.x + a.ladoX) - cam.x, y: Math.round(a.y + a.ladoY) - cam.y }))
+    .filter((q) => aLaVista(q.x, q.y, 12));
+  for (const q of autos) pintarAuto(p, paleta, q.a, q.x, q.y, quieto || Math.floor(cuadro / 12) % 2 === 0);
+
   const s = m.sombra;
   const sx = s.x - cam.x;
   const sy = s.y - cam.y;
@@ -542,7 +574,7 @@ export function pintarCuadro(p: Pincel, plano: Hoja, m: Mundo, paleta: Paleta, a
   const radio = jugo ? Math.round(jugo.radio) : radioDeLuz(m.noche);
   const lx = tx + (jugo && !quieto ? Math.round(jugo.luzX) : 0);
   const ly = ty + (jugo && !quieto ? Math.round(jugo.luzY) : 0);
-  pintarNoche(p, paleta.noche, lx, ly, radio, ancho);
+  pintarNoche(p, paleta.noche, lx, ly, radio, ancho, alto);
 
   // ---- Lo que se ve aunque esté oscuro ----
 
@@ -565,6 +597,12 @@ export function pintarCuadro(p: Pincel, plano: Hoja, m: Mundo, paleta: Paleta, a
     if (icono && aLaVista(X + 5, Y + 5, 8)) pintarFigura(p, paleta, icono, X, Y);
   }
 
+  // Los faros del tránsito: en lo oscuro se lo ve venir. Blancos: los rojos son de la sombra.
+  for (const { a, x, y } of autos) {
+    const punta = a.colectivo ? 10 : 6;
+    chapa(p, paleta.faro, x, y, a.dir, punta - 1, punta + 1, -3, -1);
+    chapa(p, paleta.faro, x, y, a.dir, punta - 1, punta + 1, 1, 3);
+  }
   // Las dos luces de la sombra: clavada por un toque, se le apagan a azul.
   if (s.despierta) {
     const ojo = paleta[s.quieta > 0 ? 'vidrio' : 'ojo'];
@@ -588,7 +626,7 @@ export function pintarCuadro(p: Pincel, plano: Hoja, m: Mundo, paleta: Paleta, a
       const sube = quieto ? 0 : Math.round((k.dura - k.vida) * 0.3);
       const X = Math.round(k.x - cam.x - anchoDeTexto(k.texto) / 2);
       const Y = Math.round(k.y - cam.y) - sube;
-      pintarTexto(p, paleta, k.tinta, k.texto, Math.max(2, Math.min(ancho - anchoDeTexto(k.texto) - 2, X)), Math.max(2, Math.min(ALTO - 8, Y)));
+      pintarTexto(p, paleta, k.tinta, k.texto, Math.max(2, Math.min(ancho - anchoDeTexto(k.texto) - 2, X)), Math.max(2, Math.min(alto - 8, Y)));
     }
   }
   if (m.terminado) return;
@@ -611,7 +649,7 @@ export function pintarCuadro(p: Pincel, plano: Hoja, m: Mundo, paleta: Paleta, a
     const uy = (meta.y - ty) / lejos;
     const alcance = Math.max(12, Math.min(lejos - 14, radio - 14, aro));
     const fx = Math.max(10, Math.min(ancho - 10, tx + ux * alcance));
-    const fy = Math.max(10, Math.min(ALTO - 10, ty + uy * alcance));
+    const fy = Math.max(10, Math.min(alto - 10, ty + uy * alcance));
     pintarFlecha(p, paleta, tinta, fx, fy, ux, uy, chica);
     // Las monedas van al costado de la flecha, no atrás: así dos flechas para el mismo lado no se pisan.
     if (monedas > 0) pintarMonedas(p, paleta, Math.round(fx - uy * 9), Math.round(fy + ux * 9) - 1, monedas);

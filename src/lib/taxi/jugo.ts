@@ -124,6 +124,9 @@ export function animarJugo(j: Jugo, m: Mundo): void {
     } else if (evento === 'choque') {
       j.temblor = Math.max(j.temblor, 6);
       reventar(j, m.x - atrasX * 6, m.y - atrasY * 6, 5, 1.1, ['faro', 'cal'], 14);
+    } else if (evento === 'topa') {
+      j.temblor = Math.max(j.temblor, 10);
+      reventar(j, m.x - atrasX * 6, m.y - atrasY * 6, 9, 1.3, ['faro', 'cal', 'vereda-sombra'], 20);
     } else if (evento === 'sube' || evento === 'fiera') {
       reventar(j, m.x, m.y, 6, 0.8, evento === 'fiera' ? ['fiera', 'faro'] : ['cal', 'vidrio'], 18);
     }

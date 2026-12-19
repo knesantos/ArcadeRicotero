@@ -55,6 +55,11 @@ export const EFECTOS: Readonly<Record<Evento, readonly Nota[]>> = {
     ['square', 392, 392, 0, 0.16, 0.5],
     ['square', 494, 494, 0, 0.16, 0.5],
   ],
+  // El topetazo: chapa contra chapa, seco.
+  topa: [
+    ['square', 160, 70, 0, 0.09, 0.5],
+    ['triangle', 90, 45, 0.02, 0.16, 0.9],
+  ],
   sinToques: [['square', 140, 120, 0, 0.08, 0.3]],
   noche: [['sine', 330, 165, 0, 0.6, 0.6]],
   choque: [['triangle', 120, 60, 0, 0.1, 0.6]],
@@ -208,6 +213,8 @@ export function pararLatido(): void {
 
 let pedido: Promise<AudioBuffer | null> | null = null;
 let fuente: AudioBufferSourceNode | null = null;
+/** Sube cada vez que se corta: un recorte que tardó en bajar no arranca en la partida siguiente. */
+let turno = 0;
 let volumenTema: GainNode | null = null;
 
 /** Baja y decodifica el recorte. Se puede llamar las veces que haga falta: baja una sola. */
@@ -218,12 +225,17 @@ export function cargarTema(url: string): Promise<AudioBuffer | null> {
   pedido = fetch(url)
     .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(String(r.status)))))
     .then((crudo) => ctx.decodeAudioData(crudo))
-    .catch(() => null);
+    .catch(() => {
+      // Sin red no se guarda el fracaso: la próxima noche se vuelve a pedir.
+      pedido = null;
+      return null;
+    });
   return pedido;
 }
 
 /** Corta el recorte, bajando el volumen para que no haga clic. */
 export function cortarTema(seg = 0.3): void {
+  turno++;
   const ctx = contextoVivo();
   const vieja = fuente;
   const volumen = volumenTema;
@@ -240,9 +252,10 @@ export function cortarTema(seg = 0.3): void {
 
 /** Toca el recorte `espera` segundos después, si se pudo bajar. Devuelve si lo agendó. */
 export async function tocarTema(url: string, espera = 0): Promise<boolean> {
+  const mio = turno;
   const buffer = await cargarTema(url);
   const ctx = contextoVivo();
-  if (!ctx || !maestro || !buffer) return false;
+  if (mio !== turno || !ctx || !maestro || !buffer) return false;
   cortarTema(0.1);
   try {
     const volumen = ctx.createGain();

@@ -25,8 +25,7 @@ export const PORTADA = {
   /** La que canta. */
   acotacion: 'Bandera libre y noche cerrada.',
   /** Las que nombran: qué hay que hacer. */
-  como: 'Elegí a quién levantás y llevalo. El que va lejos paga más y suma más segundos, y nadie espera toda la noche.',
-  sombra: 'Si frenás o volvés sobre tus pasos, te alcanza tu sombra.',
+  como: 'Levantá gente y llevala antes de que se acabe el reloj. Si frenás o volvés sobre tus pasos, te alcanza tu sombra.',
   teclas: 'En la computadora: flechas o W, A, S y D para doblar; espacio para el toque de bocina.',
   boton: 'Jugá',
   /** Lo que se ve si el navegador no deja dibujar. */
@@ -98,6 +97,8 @@ export const AVISOS = {
   sombraCorta: 'Te alcanzó tu sombra. Se cortó la racha.',
   seFue: 'Uno se cansó de esperar.',
   moscas: 'Moscas. Tocá bocina.',
+  topa: 'Te topaste con uno.',
+  topaColectivo: 'Te topaste con un colectivo.',
   sinToques: 'No quedan toques.',
   noche: 'Se cierra la noche: ves menos.',
 } as const;

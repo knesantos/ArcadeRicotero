@@ -26,6 +26,7 @@ import Caratula from '../../components/Caratula.astro';
 import PieImprenta from '../../components/PieImprenta.astro';
 import { caratulaDe, tapasConCaratula } from '../../lib/sitio/caratula.ts';
 import { PORTAL } from '../../lib/sitio/copy.ts';
+import { PANTALLA_COMPLETA } from '../../lib/bondi/copy.ts';
 import { AREA, CASETE, MARCADOR, PIE, PORTADA, SELLOS, TECLAS } from '../../lib/taxi/copy.ts';
 import { problemasDeLaCiudad, type Banco } from '../../lib/taxi/ciudad.ts';
 import { RELOJ_INICIAL_SEG, TOQUES_INICIALES, TOQUES_TOPE } from '../../lib/taxi/mundo.ts';
@@ -114,9 +115,8 @@ const DOBLAR = [
                   y el lector lo oye por `#aviso-juego`. */}
               <p id="aviso-visible" class="taxi-aviso" hidden aria-hidden="true"></p>
               {/* La tarjeta: la portada primero, y al final lo que la isla le escriba. */}
-              <section id="tarjeta" class="taxi-tarjeta" aria-labelledby="tarjeta-titulo">
+              <section id="tarjeta" class="taxi-tarjeta taxi-tarjeta--portada" aria-labelledby="tarjeta-titulo">
                 <h2 id="tarjeta-titulo" class="taxi-tarjeta-titulo">{PORTADA.acotacion}</h2>
-                <p class="taxi-tarjeta-linea">{PORTADA.sombra}</p>
                 <div class="taxi-tarjeta-botones">
                   <button type="button" id="jugar" class="primario">{PORTADA.boton}</button>
                 </div>
@@ -124,11 +124,14 @@ const DOBLAR = [
             </div>
           </div>
 
-          <div id="sellos" class="taxi-sellos" hidden>
+          <div id="sellos" class="taxi-sellos">
             {/* La racha: aparece desde el segundo viaje seguido. El lector la oye en el marcador. */}
             <p id="racha" class="taxi-racha" hidden aria-hidden="true"></p>
             <button type="button" id="pausa" class="taxi-sello" hidden>{SELLOS.pausa}</button>
             <button type="button" id="sonido" class="taxi-sello">{SELLOS.sinSonido}</button>
+            {/* La pantalla completa: uno agranda y el otro achica. Cuál se ve lo decide la isla. */}
+            <button type="button" id="agrandar" class="taxi-sello" aria-label={PANTALLA_COMPLETA.entrar}>{PANTALLA_COMPLETA.ventana}</button>
+            <button type="button" id="achicar" class="taxi-sello" aria-label={PANTALLA_COMPLETA.salir} hidden>{PANTALLA_COMPLETA.completa}</button>
           </div>
 
           {/* La cruz es una sola zona: el pulgar se corre de una punta a la otra sin levantarse.

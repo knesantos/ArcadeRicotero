@@ -4,7 +4,8 @@
  * No es un jugador perfecto ni pretende serlo. Sin nadie arriba, elige de los que esperan al que
  * más rinde (lo que paga contra lo que hay que andar) y al que llega antes de que se canse; con
  * alguien arriba, va al destino. En cada esquina dobla para donde eso queda más cerca **sin
- * volver sobre sus pasos**, y toca bocina cuando tiene un enjambre encima o la sombra muy pegada.
+ * volver sobre sus pasos**, esquiva la calle donde tiene un auto cerca si hay otra parecida, y toca
+ * bocina cuando tiene un enjambre encima, un auto adelante o la sombra muy pegada.
  * Alcanza para contestar lo que importa: que la partida se puede jugar, que se cobra, y que el
  * reloj siempre termina.
  *
@@ -41,6 +42,16 @@ export function metaDelPiloto(m: Mundo): number {
   return mejor;
 }
 
+/** ¿Hay un auto en la calle que sale para `d`, a menos de `hasta` pixeles del taxi? */
+function autoPara(m: Mundo, d: Dir, hasta: number): boolean {
+  return m.autos.some((a) => {
+    if (a.arrimado > 0) return false;
+    const largo = (a.x - m.x) * DX[d] + (a.y - m.y) * DY[d];
+    const ancho = Math.abs((a.x - m.x) * DY[d]) + Math.abs((a.y - m.y) * DX[d]);
+    return ancho < LADO && largo > 0 && largo < hasta;
+  });
+}
+
 /** Qué haría el piloto en este paso. */
 export function mandoDelPiloto(m: Mundo): Mando {
   const c = m.ciudad;
@@ -56,7 +67,7 @@ export function mandoDelPiloto(m: Mundo): Mando {
     const ny = by + DY[d];
     if (!esCalle(c, nx, ny)) continue;
     // A igual distancia, seguir derecho: doblar de más no suma. Sin meta, seguir andando.
-    const falta = (campo ? campo[ny * c.ancho + nx]! : 0) - (d === m.dir ? 0.5 : 0);
+    const falta = (campo ? campo[ny * c.ancho + nx]! : 0) - (d === m.dir ? 0.5 : 0) + (autoPara(m, d, 3 * LADO) ? 5 : 0);
     if (falta < menos) {
       menos = falta;
       mejor = d;
@@ -64,7 +75,7 @@ export function mandoDelPiloto(m: Mundo): Mando {
   }
   const moscasEncima = m.moscas.some((e) => e.espantado === 0 && Math.abs(e.x - m.x) + Math.abs(e.y - m.y) < RADIO_MOSCAS + 10);
   const sombraPegada = m.sombra.despierta && m.sombra.quieta === 0 && m.sombra.atras < 30;
-  return { dir: mejor, toque: m.toques > 0 && (moscasEncima || sombraPegada) };
+  return { dir: mejor, toque: m.toques > 0 && (moscasEncima || sombraPegada || (m.toques > 1 && autoPara(m, m.dir, 22))) };
 }
 
 export interface Corrida {

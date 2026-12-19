@@ -14,25 +14,29 @@
  * un pulso de bajo sintetizado. Lo que salta y no cuenta (monedas, humo, números) es de
  * `taxi/jugo.ts`, que avanza al lado del mundo.
  *
+ * **La portada se juega sola**: maneja el piloto de los tests, callado, y se ve el juego en vez de
+ * leerlo. Con movimiento reducido no arranca, y el sello «Pará» la frena.
+ *
+ * **La pantalla completa** es el modo del último bondi (`bondi/pantalla.ts`) con el atributo de
+ * este juego: en un teléfono se entra con "Jugá", y en cualquier lado con su sello.
+ *
  * No se escribe nada con `innerHTML`, como en el resto de las islas.
  */
 
 import { despertarSalida } from '../lib/audio/contexto.ts';
+import { montarPantalla, type ModoDePantalla } from '../lib/bondi/pantalla.ts';
 import { armarCiudad, type Banco, type Dir } from '../lib/taxi/ciudad.ts';
 import { AVISOS, FINAL, LUGARES, MARCADOR, PORTADA, RESULTADO, RUMBO, SELLOS } from '../lib/taxi/copy.ts';
 import { animarJugo, crearJugo, type Jugo } from '../lib/taxi/jugo.ts';
-import { PASOS_POR_SEG, avanzar, crearMundo, llevaALaFiera, segundosQueQuedan, type Evento, type Mundo } from '../lib/taxi/mundo.ts';
-import { ALTO, armarPlano, pintarCuadro, type Hoja } from '../lib/taxi/pintor.ts';
+import { PASOS_POR_SEG, TOPE_PASOS, avanzar, crearMundo, llevaALaFiera, segundosQueQuedan, type Evento, type Mundo } from '../lib/taxi/mundo.ts';
+import { ATRIBUTO, medidaEnElMueble, medidaEnPantalla } from '../lib/taxi/pantalla.ts';
+import { mandoDelPiloto } from '../lib/taxi/piloto.ts';
+import { armarPlano, pintarCuadro, type Hoja } from '../lib/taxi/pintor.ts';
 import { armarSonido, callar, cargarTema, cortarTema, estaCallado, latir, pararLatido, sonar, tocarTema } from '../lib/taxi/sonido.ts';
 import { leerPaleta } from '../lib/taxi/tintas.ts';
 import { botonCompartir } from './compartir.ts';
 
 type Estado = 'portada' | 'jugando' | 'pausa' | 'final';
-
-/** El ancho nativo más grande antes de agrandar el pixel, y el tope cuando sobra pantalla. */
-const ANCHO_COMODO = 232;
-const ANCHO_TOPE = 320;
-const ANCHO_PISO = 176;
 
 const CLAVE_MARCA = 'fichin.taxi.marca';
 const CLAVE_SONIDO = 'fichin.taxi.sonido';
@@ -42,6 +46,11 @@ const AVISO_MS = 1800;
 const APURA_SEG = 10;
 /** Cuánto hay que correr el dedo sobre el área para que cuente como doblar. */
 const DESLIZ_PX = 18;
+/** Y cuánto tiene que ganarle un eje al otro: en diagonal no se dobla, se espera a ver para dónde va. */
+const DESLIZ_CLARO = 1.4;
+/** La muestra de la portada, en pasos: la primera noche, y vuelve a empezar. */
+const MUESTRA_PASOS = 45 * PASOS_POR_SEG;
+const MUESTRA_PREVIA = 5 * PASOS_POR_SEG;
 
 const PASO = 1 / PASOS_POR_SEG;
 
@@ -112,7 +121,7 @@ function arrancar(): void {
   const sello = $('racha');
   const avisoVisible = $('aviso-visible');
   const avisoLector = $('aviso-juego');
-  const sellos = $('sellos');
+  const fichin = canvas.closest<HTMLElement>('.taxi-fichin');
   const botonPausa = $('pausa');
   const botonSonido = $('sonido');
   const cruz = $('mando-cruz');
@@ -124,6 +133,9 @@ function arrancar(): void {
   let mundo: Mundo = crearMundo(ciudad, 1);
   let jugo: Jugo = crearJugo();
   let ancho = 0;
+  let alto = 0;
+  /** Si la portada se está jugando sola. */
+  let muestra = !quietud.matches;
   let sobra = 0;
   let antes = 0;
   /** El reloj en sexagésimos de segundo: mueve titileos y moscas igual a 60 que a 120 Hz. */
@@ -140,26 +152,28 @@ function arrancar(): void {
 
   // ---- El tamaño del área ----------------------------------------------------------------
 
+  /** La pantalla completa. Se monta más abajo, cuando ya está la pausa. */
+  let modo: ModoDePantalla | null = null;
+
   function medir(): void {
-    const dpr = Math.min(3, window.devicePixelRatio || 1);
-    const anchoCss = Math.max(160, tubo!.clientWidth);
+    const dpr = window.devicePixelRatio || 1;
     const apaisado = window.innerWidth > window.innerHeight;
     // Acostado, el área se queda con lo que dejan el marcador, el rumbo, los sellos y el pie:
     // con un porcentaje fijo los sellos caían bajo el pliegue, y ahí el dedo no corre la página.
-    const fichin = canvas!.closest<HTMLElement>('.taxi-fichin');
     const resto = fichin ? fichin.getBoundingClientRect().height - canvas!.getBoundingClientRect().height : 0;
-    const altoCss = Math.max(150, apaisado ? window.innerHeight - resto - 12 : window.innerHeight * 0.5);
-    let grano = Math.max(1, Math.ceil((anchoCss * dpr) / ANCHO_COMODO));
-    const granoPorAlto = Math.max(1, Math.floor((altoCss * dpr) / ALTO));
-    if (grano > granoPorAlto) grano = granoPorAlto;
-    const nuevo = Math.max(ANCHO_PISO, Math.min(ANCHO_TOPE, Math.floor((anchoCss * dpr) / grano)));
-    canvas!.style.width = `${(nuevo * grano) / dpr}px`;
-    canvas!.style.height = `${(ALTO * grano) / dpr}px`;
-    if (nuevo === ancho) return;
-    ancho = nuevo;
+    const medida = modo?.enElModo()
+      ? medidaEnPantalla(tubo!.clientWidth, tubo!.clientHeight, dpr)
+      : medidaEnElMueble(tubo!.clientWidth, apaisado ? window.innerHeight - resto - 12 : window.innerHeight * 0.5, dpr);
+    canvas!.style.width = `${medida.ancho}px`;
+    canvas!.style.height = `${medida.alto}px`;
+    if (medida.nativo === ancho && medida.nativoAlto === alto) return;
+    ancho = medida.nativo;
+    alto = medida.nativoAlto;
     canvas!.width = ancho;
-    canvas!.height = ALTO;
+    canvas!.height = alto;
     pincel!.imageSmoothingEnabled = false;
+    // Cambiar de tamaño borra el canvas: se pinta en este mismo cuadro, aunque esté en pausa.
+    pintado = -Infinity;
   }
 
   // ---- Lo que se lee ---------------------------------------------------------------------
@@ -167,9 +181,9 @@ function arrancar(): void {
   function ponerEstado(nuevo: Estado): void {
     estado = nuevo;
     document.body.dataset.taxi = nuevo;
-    if (sellos) sellos.hidden = nuevo === 'portada';
     if (botonPausa) {
-      botonPausa.hidden = nuevo !== 'jugando' && nuevo !== 'pausa';
+      // En la portada frena la muestra, y frenada no hace falta.
+      botonPausa.hidden = nuevo === 'final' || (nuevo === 'portada' && !muestra);
       botonPausa.textContent = nuevo === 'pausa' ? SELLOS.seguir : SELLOS.pausa;
     }
   }
@@ -242,6 +256,7 @@ function arrancar(): void {
         if (!quietud.matches) window.navigator.vibrate?.(70);
       } else if (evento === 'seFue') avisar(AVISOS.seFue);
       else if (evento === 'moscas') avisar(AVISOS.moscas);
+      else if (evento === 'topa') avisar(mundo.frenado > TOPE_PASOS ? AVISOS.topaColectivo : AVISOS.topa);
       else if (evento === 'sinToques') avisar(AVISOS.sinToques);
       else if (evento === 'noche') avisar(AVISOS.noche);
     }
@@ -273,7 +288,7 @@ function arrancar(): void {
     actualizarMarcador();
     canvas!.focus({ preventScroll: true });
     // En el celular el encabezado empuja la cruz bajo el pliegue: al empezar, el fichín sube entero.
-    document.querySelector('.taxi-fichin')?.scrollIntoView({ block: 'start', behavior: quietud.matches ? 'auto' : 'smooth' });
+    if (!modo?.enElModo()) fichin?.scrollIntoView({ block: 'start', behavior: quietud.matches ? 'auto' : 'smooth' });
   }
 
   function pausar(si: boolean): void {
@@ -327,10 +342,23 @@ function arrancar(): void {
     const botones = el('div', 'taxi-tarjeta-botones');
     botones.append(boton, deNuevo, volver);
 
+    tarjeta!.classList.remove('taxi-tarjeta--portada');
     tarjeta!.replaceChildren(titulo, sellada, ...lineas.map((l) => el('p', 'taxi-tarjeta-linea', l)), botones, salida);
     tarjeta!.hidden = false;
     if (avisoLector) avisoLector.textContent = `${FINAL.titulo} ${chapa}. ${lineas.join(' ')}`;
-    deNuevo.focus({ preventScroll: true });
+    // El foco va a la tarjeta y no al botón: la barra apretada del último bocinazo lo tocaba solo.
+    tarjeta!.tabIndex = -1;
+    tarjeta!.focus({ preventScroll: true });
+  }
+
+  /** La muestra abre con la calle andando: el taxi ya salió de la terminal, que queda en una punta. */
+  function prepararMuestra(semilla: number): void {
+    mundo = crearMundo(ciudad, semilla);
+    jugo = crearJugo();
+    for (let i = 0; i < MUESTRA_PREVIA; i++) {
+      avanzar(mundo, mandoDelPiloto(mundo));
+      animarJugo(jugo, mundo);
+    }
   }
 
   function cuadro(ahora: number): void {
@@ -351,12 +379,23 @@ function arrancar(): void {
       if (mundo.terminado) terminar();
       else if (mundo.arranco) latir(mundo.noche, llevaALaFiera(mundo), segundosQueQuedan(mundo) <= APURA_SEG);
     }
+    if (estado === 'portada' && muestra && !document.hidden) {
+      sobra += dt;
+      while (sobra >= PASO) {
+        sobra -= PASO;
+        avanzar(mundo, mandoDelPiloto(mundo));
+        animarJugo(jugo, mundo);
+      }
+      if (mundo.terminado || mundo.pasos > MUESTRA_PASOS) {
+        prepararMuestra(mundo.semilla);
+      }
+    }
     if (finDelAviso !== 0 && ahora > finDelAviso) callarAviso();
-    // Fuera de la partida no se mueve nada que importe: se pinta a 15 cuadros, no a 60.
-    if (estado !== 'jugando' && ahora - pintado < 66) return;
+    // Quieto no se mueve nada que importe: se pinta a 15 cuadros. La muestra, a la mitad de los de la partida.
+    if (estado !== 'jugando' && ahora - pintado < (estado === 'portada' && muestra ? 30 : 66)) return;
     pintado = ahora;
     cuadros = Math.floor(ahora / (1000 / 60));
-    pintarCuadro(pincel!, plano, mundo, paleta!, ancho, cuadros, quietud.matches, jugo);
+    pintarCuadro(pincel!, plano, mundo, paleta!, ancho, cuadros, quietud.matches, jugo, alto);
   }
 
   // ---- El mando --------------------------------------------------------------------------
@@ -377,11 +416,15 @@ function arrancar(): void {
     const tecla = e.key.length === 1 ? e.key.toLowerCase() : e.key;
     if (tecla === 'p' || tecla === 'Escape') {
       if (e.repeat) return;
-      if (estado === 'jugando' || estado === 'pausa') pausar(estado === 'jugando');
+      // Escape solo frena: en pantalla completa además sale del modo, y volver a arrancar ahí sería una trampa.
+      if (estado === 'jugando') pausar(true);
+      else if (estado === 'pausa' && tecla === 'p') pausar(false);
       return;
     }
-    if (estado !== 'jugando') return;
     const dir = TECLAS_DE_DOBLAR[tecla];
+    // En pausa las flechas no corren la página: se está por seguir.
+    if (estado === 'pausa' && dir !== undefined) e.preventDefault();
+    if (estado !== 'jugando') return;
     if (dir !== undefined) {
       pedida = dir;
       e.preventDefault();
@@ -442,7 +485,8 @@ function arrancar(): void {
     if (!desde || desde.id !== e.pointerId || estado !== 'jugando') return;
     const dx = e.clientX - desde.x;
     const dy = e.clientY - desde.y;
-    if (Math.max(Math.abs(dx), Math.abs(dy)) < DESLIZ_PX) return;
+    const largo = Math.max(Math.abs(dx), Math.abs(dy));
+    if (largo < DESLIZ_PX || largo < Math.min(Math.abs(dx), Math.abs(dy)) * DESLIZ_CLARO) return;
     pedida = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 1 : 3) : dy > 0 ? 2 : 0;
     desde = { id: e.pointerId, x: e.clientX, y: e.clientY };
   });
@@ -466,13 +510,41 @@ function arrancar(): void {
     guardar(CLAVE_SONIDO, estaCallado() ? 'no' : 'si');
     pintarSonido();
   });
-  botonPausa?.addEventListener('click', () => pausar(estado === 'jugando'));
+  botonPausa?.addEventListener('click', () => {
+    if (estado === 'portada') {
+      muestra = false;
+      ponerEstado('portada');
+    } else pausar(estado === 'jugando');
+  });
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden) return;
     pausar(true);
     cortarTema();
   });
   window.addEventListener('blur', () => pausar(true));
+
+  // ---- La pantalla completa --------------------------------------------------------------
+
+  const agrandar = $('agrandar') as HTMLButtonElement | null;
+  const achicar = $('achicar') as HTMLButtonElement | null;
+  if (fichin && agrandar && achicar) {
+    modo = montarPantalla({
+      documento: document,
+      ventana: window,
+      orientacion: screen.orientation,
+      fichin,
+      agrandar,
+      achicar,
+      atributo: ATRIBUTO,
+      // El mando cambió de lugar abajo de los dedos: se frena.
+      alCambiar: () => {
+        pausar(true);
+        medir();
+      },
+    });
+  }
+  /** Donde se juega con el dedo, "Jugá" ya ocupa la ventana. */
+  const conElDedo = window.matchMedia('(pointer: coarse)');
 
   // ---- La portada ------------------------------------------------------------------------
 
@@ -487,14 +559,25 @@ function arrancar(): void {
         if (RECORTE) void cargarTema(RECORTE);
       });
     }
+    if (conElDedo.matches) modo?.entrar();
     empezar();
   });
 
   window.addEventListener('resize', medir);
-  window.addEventListener('orientationchange', medir);
+  window.addEventListener('orientationchange', () => {
+    pausar(true);
+    medir();
+  });
+  // En el modo la caja del área cambia sin que cambie la ventana: la barra del navegador, un renglón de más.
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(() => {
+      if (modo?.enElModo()) medir();
+    }).observe(tubo);
+  }
   medir();
   ponerEstado('portada');
   actualizarMarcador();
+  prepararMuestra(1);
   window.requestAnimationFrame(cuadro);
 
   if (import.meta.env.DEV) {
@@ -504,8 +587,7 @@ function arrancar(): void {
       mundo: () => mundo,
       estado: () => estado,
       /** Maneja el piloto de los tests, a `pasos` pasos del mundo por tanda. */
-      pilotar: async (pasos = 1) => {
-        const { mandoDelPiloto } = await import('../lib/taxi/piloto.ts');
+      pilotar: (pasos = 1) => {
         if (piloto !== null) window.clearInterval(piloto);
         piloto = window.setInterval(() => {
           // Maneja una partida sola: la que sigue la juega quien la empiece.

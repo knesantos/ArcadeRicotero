@@ -14,10 +14,14 @@
  *   sobre tus pasos, sí. Te saca segundos del reloj y te corta la racha.
  * - **Las moscas.** Enjambres que pasean por las calles. Adentro de uno el taxi anda a menos de
  *   la mitad.
- * - **El toque.** Un bocinazo espanta las moscas de alrededor y deja quieta a la sombra un rato.
- *   Se llevan pocos, y cada viaje cobrado devuelve uno.
+ * - **El toque.** Un bocinazo espanta las moscas de alrededor, corre los autos al cordón y deja
+ *   quieta a la sombra un rato. Se llevan pocos, y cada viaje cobrado devuelve uno.
  * - **Cada noche se ve menos.** Cada tres viajes se hace más de noche: la luz se achica (eso lo
  *   pinta `pintor.ts` con `radioDeLuz()`), la sombra viene más pegada y hay más moscas.
+ *
+ * **El tránsito** es de la ciudad y no de la letra: autos y colectivos que van por su mano. El que
+ * se topa con uno pierde velocidad un rato, y ahí la sombra se acerca. El topado se corre al
+ * cordón solo: nadie traba una calle para siempre. Cada noche hay uno más.
  *
  * Y **la fiera**: uno de cada cinco pasajes que aparecen es ella. Paga el triple, espera poco, y
  * con ella arriba el taxi anda más rápido. No sube ni baja nunca en el zoológico, que es de donde
@@ -74,6 +78,26 @@ export const RADIO_TOQUE = 76;
 export const RADIO_MOSCAS = 14;
 export const RADIO_SOMBRA = 8;
 
+/** El tránsito: cuántos andan la primera noche, cuántos a lo sumo, y uno de cada tantos es colectivo. */
+export const AUTOS_INICIALES = 3;
+export const AUTOS_TOPE = 8;
+export const CADA_CUANTO_COLECTIVO = 3;
+export const VEL_AUTO = 0.5;
+/** Cuánto se corre del medio un auto: en su mano, y arrimado al cordón. */
+export const MANO_PX = 4;
+export const CORDON_PX = 8;
+/** A qué distancia se topa el taxi, cuánto dura frenado y cuánto le queda de velocidad. */
+export const RADIO_TOPE = 11;
+export const TOPE_PASOS = 30;
+export const TOPE_COLECTIVO_PASOS = 46;
+export const FRENO_TOPE = 0.3;
+/** Cuánto se queda arrimado al cordón el topado, o el que oyó la bocina. Ahí no topa a nadie. */
+export const ARRIMADO_PASOS = 170;
+/** A cuánto del de adelante espera un auto, para no subírsele encima. */
+const FILA_PX = 20;
+/** Cuánto espera como mucho: pasado eso pasa igual (tres largos de fila), y nadie cede para siempre. */
+const ESPERA_PASOS = 90;
+
 export const TARIFA_POR_CUADRA = 10;
 export const VECES_LA_FIERA = 3;
 /** La racha: cuánto suma cada viaje seguido sin que alcance la sombra, y hasta cuántos cuentan. */
@@ -96,7 +120,7 @@ export const largoDeSombra = (noche: number): number => Math.max(56, 104 - 8 * n
  * entera: con el taxi contra un borde, media pantalla negra parecía un juego roto, y el que
  * recién llega todavía está aprendiendo para dónde queda cada cosa. Desde la segunda, cada noche menos.
  */
-export const LUZ_ENTERA = 400;
+export const LUZ_ENTERA = 530;
 export const radioDeLuz = (noche: number): number => (noche <= 1 ? LUZ_ENTERA : Math.max(46, 150 - 16 * (noche - 2)));
 /** Por cuánto se multiplica lo cobrado con esa racha encima. */
 export const vecesDeRacha = (racha: number): number => 1 + RACHA_SUMA * Math.min(RACHA_TOPE, Math.max(0, racha));
@@ -108,6 +132,7 @@ export type Evento =
   | 'propina'
   | 'sombra'
   | 'moscas'
+  | 'topa'
   | 'toque'
   | 'sinToques'
   | 'noche'
@@ -139,6 +164,23 @@ export interface Enjambre {
   acum: number;
   /** Pasos que le quedan espantado. Espantado no frena. */
   espantado: number;
+}
+
+export interface Auto {
+  /** Va por el medio de la calle; de qué lado se lo ve lo dicen `ladoX` y `ladoY`. */
+  x: number;
+  y: number;
+  dir: Dir;
+  acum: number;
+  colectivo: boolean;
+  pinta: number;
+  /** Pasos que le quedan arrimado al cordón. */
+  arrimado: number;
+  /** Pasos que lleva esperando a otro auto. */
+  espera: number;
+  /** Cuánto está corrido del medio: a su derecha, y de a poco cuando dobla. */
+  ladoX: number;
+  ladoY: number;
 }
 
 export interface Sombra {
@@ -205,6 +247,10 @@ export interface Mundo {
   gracia: number;
   alcanzadas: number;
   moscas: Enjambre[];
+  autos: Auto[];
+  /** Pasos que le quedan al taxi frenado por el que se topó. */
+  frenado: number;
+  topadas: number;
   enMoscas: boolean;
   /** Lo que pasó en el último paso. Se vacía al empezar el siguiente. */
   eventos: Evento[];
@@ -306,6 +352,24 @@ function sumarMoscas(m: Mundo): void {
   m.moscas.push({ x: centro(bx), y: centro(by), dir: elegir(m, salidas.length > 0 ? salidas : DIRS), acum: 0, espantado: 0 });
 }
 
+/** Para qué lado queda la derecha del que va para `d`, corrido `cuanto`. */
+const derechaDe = (d: Dir, cuanto: number): { x: number; y: number } => ({ x: -DY[d] * cuanto, y: DX[d] * cuanto });
+
+/** Un auto nuevo, en una calle lejos del taxi y de los otros. */
+function sumarAuto(m: Mundo): void {
+  const c = m.ciudad;
+  const lejosDe = (b: number, x: number, y: number): number => Math.abs(centro(b % c.ancho) - x) + Math.abs(centro(Math.floor(b / c.ancho)) - y);
+  let libres = c.calles.filter((b) => lejosDe(b, m.x, m.y) >= 8 * LADO && m.autos.every((a) => lejosDe(b, a.x, a.y) >= 4 * LADO));
+  if (libres.length === 0) libres = [...c.calles];
+  const b = elegir(m, libres);
+  const bx = b % c.ancho;
+  const by = Math.floor(b / c.ancho);
+  const dir = elegir(m, DIRS.filter((d) => esCalle(c, bx + DX[d], by + DY[d])));
+  const lado = derechaDe(dir, MANO_PX);
+  const n = m.autos.length;
+  m.autos.push({ x: centro(bx), y: centro(by), dir, acum: 0, colectivo: n % CADA_CUANTO_COLECTIVO === 1, pinta: n % PINTAS, arrimado: 0, espera: 0, ladoX: lado.x, ladoY: lado.y });
+}
+
 export function crearMundo(ciudad: Ciudad, semilla = 1): Mundo {
   const parada = ciudad.paradas[ciudad.arranque]!;
   const x = centro(parada.px);
@@ -345,11 +409,15 @@ export function crearMundo(ciudad: Ciudad, semilla = 1): Mundo {
     gracia: 0,
     alcanzadas: 0,
     moscas: [],
+    autos: [],
+    frenado: 0,
+    topadas: 0,
     enMoscas: false,
     eventos: [],
   };
   for (let i = 0; i < ESPERAN; i++) sumarPasaje(m);
   for (let i = 0; i < 3; i++) sumarMoscas(m);
+  for (let i = 0; i < AUTOS_INICIALES; i++) sumarAuto(m);
   return m;
 }
 
@@ -386,6 +454,7 @@ function cobrar(m: Mundo): void {
     m.noche++;
     m.eventos.push('noche');
     if (m.moscas.length < MOSCAS_TOPE) sumarMoscas(m);
+    if (m.autos.length < AUTOS_TOPE) sumarAuto(m);
   }
   m.fase = 'busca';
   m.pasosDelViaje = 0;
@@ -424,7 +493,9 @@ function moverTaxi(m: Mundo): void {
   // La marcha atrás es volver sobre tus pasos: se puede en cualquier punto de la cuadra.
   if (m.quiere !== null && m.quiere === opuesta(m.dir)) m.dir = m.quiere;
 
-  m.acum += (llevaALaFiera(m) ? VEL_FIERA : VEL) * (m.enMoscas ? FRENO_MOSCAS : 1);
+  // Los frenos no se suman: adentro de las moscas y recién topado, manda el peor.
+  const freno = Math.min(m.enMoscas ? FRENO_MOSCAS : 1, m.frenado > 0 ? FRENO_TOPE : 1);
+  m.acum += (llevaALaFiera(m) ? VEL_FIERA : VEL) * freno;
   while (m.acum >= 1 && m.andando && !m.terminado) {
     m.acum -= 1;
     if (centrado(m.x) && centrado(m.y)) {
@@ -506,6 +577,63 @@ function moverMoscas(m: Mundo): void {
   m.enMoscas = adentro;
 }
 
+/** ¿Hay otro adelante, en la misma calle y para el mismo lado, al que se le subiría encima? */
+function tieneAdelante(m: Mundo, a: Auto): boolean {
+  return m.autos.some((o) => {
+    if (o === a || o.dir !== a.dir) return false;
+    const largo = (o.x - a.x) * DX[a.dir] + (o.y - a.y) * DY[a.dir];
+    const ancho = Math.abs((o.x - a.x) * DY[a.dir]) + Math.abs((o.y - a.y) * DX[a.dir]);
+    return ancho === 0 && largo > 0 && largo < FILA_PX;
+  });
+}
+
+/** En el cruce cede el que llegó después a la ciudad: con un orden fijo, dos no se ceden entre sí. */
+function cedeElPaso(m: Mundo, a: Auto, i: number): boolean {
+  return m.autos.some((o, j) => {
+    if (j >= i || o.arrimado > 0 || o.dir % 2 === a.dir % 2) return false;
+    const dx = o.x - a.x;
+    const dy = o.y - a.y;
+    return dx * DX[a.dir] + dy * DY[a.dir] > 0 && Math.abs(dx) + Math.abs(dy) < FILA_PX;
+  });
+}
+
+function moverAutos(m: Mundo): void {
+  const c = m.ciudad;
+  if (m.frenado > 0) m.frenado--;
+  m.autos.forEach((a, i) => {
+    if (a.arrimado > 0) a.arrimado--;
+    else if (a.espera < ESPERA_PASOS && (tieneAdelante(m, a) || cedeElPaso(m, a, i))) a.espera++;
+    else {
+      a.acum += VEL_AUTO;
+      if (a.espera === ESPERA_PASOS) a.espera += 3 * FILA_PX;
+      else if (a.espera === ESPERA_PASOS + 1) a.espera = 0;
+      else if (a.espera > 0) a.espera--;
+    }
+    while (a.acum >= 1) {
+      a.acum -= 1;
+      if (centrado(a.x) && centrado(a.y)) {
+        const bx = baldosa(a.x);
+        const by = baldosa(a.y);
+        const salidas = DIRS.filter((d) => d !== opuesta(a.dir) && esCalle(c, bx + DX[d], by + DY[d]));
+        a.dir = salidas.length > 0 ? elegir(m, salidas) : opuesta(a.dir);
+      }
+      a.x += DX[a.dir];
+      a.y += DY[a.dir];
+    }
+    const lado = derechaDe(a.dir, a.arrimado > 12 ? CORDON_PX : MANO_PX);
+    a.ladoX += Math.max(-0.5, Math.min(0.5, lado.x - a.ladoX));
+    a.ladoY += Math.max(-0.5, Math.min(0.5, lado.y - a.ladoY));
+    // Parado no topa a nadie: si uno te viene de frente mientras pensás, se corre solo.
+    if (a.arrimado === 0 && Math.abs(a.x - m.x) + Math.abs(a.y - m.y) < RADIO_TOPE) {
+      a.arrimado = ARRIMADO_PASOS;
+      if (!m.andando) return;
+      m.frenado = a.colectivo ? TOPE_COLECTIVO_PASOS : TOPE_PASOS;
+      m.topadas++;
+      m.eventos.push('topa');
+    }
+  });
+}
+
 /** Los que esperan se cansan, y cuando falta alguno aparece otro. */
 function pasarLaEspera(m: Mundo): void {
   for (let i = m.esperan.length - 1; i >= 0; i--) {
@@ -537,6 +665,9 @@ function tocarBocina(m: Mundo): void {
   for (const e of m.moscas) {
     if (Math.hypot(e.x - m.x, e.y - m.y) <= RADIO_TOQUE) e.espantado = ESPANTO_PASOS;
   }
+  for (const a of m.autos) {
+    if (Math.hypot(a.x - m.x, a.y - m.y) <= RADIO_TOQUE) a.arrimado = ARRIMADO_PASOS;
+  }
 }
 
 /** Un paso del mundo: un sesentavo de segundo. */
@@ -549,6 +680,7 @@ export function avanzar(m: Mundo, mando: Readonly<Mando>): void {
   moverTaxi(m);
   moverSombra(m);
   moverMoscas(m);
+  moverAutos(m);
   if (m.gracia > 0) m.gracia--;
   if (!m.arranco) return;
   if (m.fase === 'lleva') m.pasosDelViaje++;
