@@ -9,7 +9,7 @@
 
 > ## 📲 EL FICHÍN EN EL BOLSILLO (2026-12-18) — `D-100`, `D-101`, `T-547`
 >
-> **Sin integrar**, rama `worktree-sin-conexion`. El sitio se pone en la pantalla de inicio como una app y los once juegos
+> **En `main`** por el PR #129 (fusión `e1e5f3e`, 2026-12-20), rama `worktree-sin-conexion`. El sitio se pone en la pantalla de inicio como una app y los once juegos
 > se bajan (15 MB) para jugar sin señal, «Adiviná el tema» incluido. Todo pasa en `/llevatelo/`; se entra desde la tercera
 > cinta del portal. Solo se baja si la persona toca el botón.
 >
