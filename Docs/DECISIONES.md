@@ -3043,7 +3043,7 @@ durante la entrevista de instanciación— y decisiones de estructura del propio
   - **Dos ajustes a la regla de la lista, después de `REV-18`.** La elección de conjunto de
     "Ponelos en fila" (`#eleccion`) también esconde la lista: ya se tocó "Empezá"
     (`FIND-103`). Y en "Adiviná la tapa" la carátula esconde también la pieza en partida,
-    porque el ojo de buey es de *Último bondi*, la respuesta de `TP-006` (`FIND-100`; el mismo
+    porque el ojo de buey es de *Último bondi*, la respuesta de `TP-006` (`FIND-102`; el mismo
     motivo del `sinPasada` de su pie, `D-35` excepción 3). Queda la etiqueta con el nombre.
   - **La carátula va última en el documento**, aunque se vea a la izquierda: primera, ponía
     once enlaces entre el teclado y el "Jugá" (`UX-35` §6.2, `FIND-105`). Tiene tope de alto y
@@ -8014,3 +8014,44 @@ Dos cosas se aprendieron por el camino y valen para lo que venga: **lo que más 
 de esta decisión** (era una animación de CSS adentro de un dibujo, previa), y **cada vez que algo
 pegado a la cámara subió más que un quinto de la pantalla hubo que bajarlo**; por eso ahora lo mide
 un test en la imagen.
+
+## D-102 — Adiviná la tapa de cuatro maneras: imprenta, detalle, remolino y colores
+
+- **Fecha:** 2026-12-20
+- **Estado:** aceptada — pedido directo del usuario, textual: *"hay que mejorar el adivina la tapa,
+  el detalle es el modo facil, hay que hacer uno que sea con una barra de colores osea mostrando
+  los colores por proporcion, otra que sean las tapas en un super remolino de efecto que la
+  deforme mucho, y otra mas facil con los efectos que usamos nosotros de revelacion."* La escribe
+  el hilo principal en la rama `difusion/salida`. Antes de numerar se miraron las ramas remotas:
+  la más alta llega a `D-99`, y otra sesión reservó `D-100` y `D-101` en `worktree-sin-conexion`.
+- **Consume:** `US-04`, `UX-13` (el zoom y su regla: no se gana leyendo el título), `ADR-05.4`
+  (las pasadas de serigrafía), `D-21`, `D-14`, `BR-01`.
+
+### Lo que se decide
+
+1. **La portada elige el modo**, cuatro botones del más fácil al más bravo (`src/lib/tapa/modos.ts`):
+   - **Imprenta** (la más fácil): la tapa entera se imprime de a una tinta —las mismas pasadas
+     clara, media y clave del reveal—. Arranca con la clara y quien juega pide las otras con
+     "Pedí otra tinta". Se contesta cuando se quiere.
+   - **Detalle**: el zoom de `UX-13`, sin cambios. Es el modo fácil que ya existía.
+   - **Remolino**: la tapa entera retorcida alrededor del centro (`remolino.ts`), 9, 12 o 15
+     radianes según la dificultad del ítem. El borde no gira; lo que deforma es la diferencia.
+   - **Colores** (la más brava): una barra con las tintas de la tapa, cada una del ancho de lo
+     que ocupa (`colores.ts`, corte por la mediana sobre la ficha a 64 px). 8, 6 o 5 tintas según
+     la dificultad.
+2. **Una cinta tapa el título** en los dos modos que muestran la tapa entera. Dónde cae el título
+   de cada una está en `src/data/tapa-cintas.json`, medido sobre una grilla de décimos; Gulp! y
+   ¡Bang! ¡Bang! no llevan (`UX-13` §1). En el remolino la cinta se pinta antes de retorcer, así
+   que se retuerce con el dibujo. Se despega al contestar.
+3. **El banco no cambia.** Los cuatro modos usan los mismos diez ítems y la misma ronda de seis;
+   la tapa entera sale por convención de slug (`slugDeRecorte` → `estampaDe`), como ya hacía el
+   reveal. Si un disco no tuviera estampa, el modo cae al recorte.
+4. **El reveal es el de siempre** en los cuatro: acertar imprime las tintas que faltan y fija la
+   foto; fallar deja la clave. En colores la tapa se imprime arriba de su barra.
+5. **El resultado dice el modo** ("Jugaste en remolino.") y el texto para compartir también. El
+   enlace del desafío no lo lleva: quien lo recibe elige el suyo. Se suma "Probá de otra manera".
+
+### Lo que queda abierto
+
+- La copia de `UX-13` y `CNT-14` no nombra los modos: le toca a `experiencia` y a `contenido`.
+- La cinta se midió a ojo. Si cambia una ficha de `public/tapas/`, se vuelve a mirar.

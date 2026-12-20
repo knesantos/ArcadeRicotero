@@ -444,6 +444,128 @@ a.secundario {
   transform: rotate(-1deg);
 }
 
+/* ---- Los cuatro modos (2026-12-20, `tapa/modos.ts`) ----
+   La portada elige como se mira la tapa. Cada modo es un recorte pegado: borde grueso en
+   la tinta del disco que viste la pagina, sin relleno elevado, y torcido a mano —uno para
+   cada lado, como fichas tiradas en la mesa—. */
+.modos-titulo {
+  margin: var(--espacio-4) 0 var(--espacio-1);
+  color: var(--texto-tenue);
+  font-family: var(--fuente-rotulada);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.modos {
+  display: grid;
+  gap: var(--espacio-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.modo {
+  display: block;
+  width: 100%;
+  min-height: var(--toque-min);
+  padding: var(--espacio-2);
+  background: transparent;
+  color: var(--texto);
+  border: var(--linea) solid var(--tinte-accion, var(--borde));
+  border-radius: var(--radio);
+  text-align: left;
+  rotate: -0.6deg;
+  transition: border-color var(--duracion-toque), background-color var(--duracion-toque);
+}
+
+.modos li:nth-child(even) .modo {
+  rotate: 0.6deg;
+}
+
+.modo:hover,
+.modo:focus-visible {
+  border-color: var(--texto);
+}
+
+.modo-boton {
+  display: block;
+  font-family: var(--fuente-rotulada);
+  font-size: 1.15rem;
+  letter-spacing: 0.03em;
+}
+
+.modo-bajada {
+  display: block;
+  margin-top: 0.15rem;
+  color: var(--texto-tenue);
+  font-family: var(--fuente);
+  font-size: 0.85rem;
+}
+
+/* El remolino se pinta en un canvas con la misma cara que el recorte de `.tapa-juego`. */
+canvas.tapa-juego {
+  height: auto;
+  aspect-ratio: 1;
+}
+
+/* La barra de colores: las tintas de la tapa, cada una del ancho de lo que ocupa. El color
+   de cada franja es contenido —sale de los pixeles de la tapa, como una foto— y lo escribe
+   la isla; la caja es de la marca. */
+.barra-colores {
+  display: flex;
+  width: 100%;
+  max-width: 320px;
+  height: 7rem;
+  margin: 0 auto;
+  overflow: hidden;
+  border: 3px solid var(--borde);
+  border-radius: 3px;
+  rotate: -1deg;
+}
+
+.barra-colores-tinta {
+  display: block;
+  min-width: 3px;
+  height: 100%;
+}
+
+/* Al revelar, la tapa se imprime arriba de su barra: se ve de donde salio cada franja. */
+.figura-tapa-juego--colores .estampa-papel--abre {
+  margin-top: var(--espacio-2);
+}
+
+/* La cinta que tapa el titulo impreso (`UX-13` §1: no se gana leyendo). Papel sobre la
+   tapa, apenas torcido, como cinta de embalar pegada a mano. Va encima de todas las tintas
+   y se despega al responder. */
+.cinta-titulo {
+  position: absolute;
+  z-index: 2;
+  display: block;
+  background: var(--papel);
+  border: 1px solid var(--papel-borde);
+  rotate: -1.5deg;
+}
+
+/* Imprenta: la tinta que se pide entra sin esperar su turno en la escalera de pasadas. */
+.pasada--ya {
+  animation-delay: calc(var(--escalon-pasada) * 0);
+}
+
+.estampa-foto--ya {
+  animation-delay: var(--escalon-pasada);
+}
+
+.secundario:disabled {
+  color: var(--texto-tenue);
+  border-style: dashed;
+}
+
+.modo-jugado {
+  color: var(--texto-tenue);
+  font-size: 0.9rem;
+}
+
 /* La edicion se cuenta al revelar: antes de responder seria una pista de mas. */
 .edicion-tapa {
   color: var(--texto-tenue);

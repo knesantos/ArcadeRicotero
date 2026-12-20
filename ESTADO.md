@@ -5,7 +5,15 @@
 >
 > Regla: un estado **nunca baja por inferencia**. Solo el usuario degrada un estado.
 
-**Última actualización:** 2026-11-17
+**Última actualización:** 2026-12-20
+
+> ## 🌀 ADIVINÁ LA TAPA DE CUATRO MANERAS (2026-12-20) — `D-102`
+>
+> Rama `difusion/salida`, commiteado aparte del resto. La portada elige el modo: **imprenta** (la tapa entera tinta por tinta,
+> la más fácil), **detalle** (el zoom de siempre), **remolino** (retorcida) y **colores** (una barra con sus tintas por
+> proporción, la más brava). Una cinta tapa el título en los modos de tapa entera (`src/data/tapa-cintas.json`).
+> Código en `src/lib/tapa/{modos,remolino,colores}.ts` y `src/scripts/partida-tapa.ts`. 2484 tests, `check` y `build`
+> en verde, los cuatro jugados en 375 px. Abierto: que `UX-13` y `CNT-14` nombren los modos.
 
 > ## 🎮 CADA JUGADOR JUEGA SU JUEGO EN EL FICHÍN (2026-11-17) — `DIF-28` … `DIF-31`, `DIF-04`
 >

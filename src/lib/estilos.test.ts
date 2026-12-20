@@ -666,6 +666,10 @@ const ESTADOS_TAPA = [
   '.pasada--clara',
   '.pasada--media',
   '.pasada--clave',
+  // Los modos (2026-12-20): la tinta pedida a mano en la imprenta, y la cinta que tapa el
+  // titulo. Sin regla, la tinta pedida esperaria su turno y la cinta no taparia nada.
+  '.pasada--ya',
+  '.cinta-titulo',
 ];
 
 /**

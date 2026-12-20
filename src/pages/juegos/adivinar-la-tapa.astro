@@ -15,7 +15,9 @@ import '../../styles/tokens.css';
 import '../../styles/juego.css';
 import '../../styles/sitio.css';
 import { cargarBanco, type BancoCrudo } from '../../lib/tapa/banco.ts';
-import { PANTALLA_0 } from '../../lib/tapa/copy.ts';
+import { PANTALLA_0, MODOS_COPY } from '../../lib/tapa/copy.ts';
+import { MODOS } from '../../lib/tapa/modos.ts';
+import cintas from '../../data/tapa-cintas.json';
 import Cabeza from '../../components/Cabeza.astro';
 import PieImprenta from '../../components/PieImprenta.astro';
 import Caratula from '../../components/Caratula.astro';
@@ -58,7 +60,17 @@ const TITULO = 'Adiviná la tapa — Fichín Ricotero';
         <h1>{PANTALLA_0.titulo}</h1>
         <p class="donde-estas">{LUGARES.tapa}</p>
         <p id="subtitulo" class="tenue">{PANTALLA_0.subtitulo}</p>
-        <button id="jugar" class="primario" type="button">{PANTALLA_0.boton}</button>
+        <p class="modos-titulo">{PANTALLA_0.elegi}</p>
+        <ul class="modos">
+          {MODOS.map((m) => (
+            <li>
+              <button class="modo" type="button" data-modo={m}>
+                <span class="modo-boton">{MODOS_COPY[m].boton}</span>
+                <span class="modo-bajada">{MODOS_COPY[m].bajada}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section id="partida" class="pantalla sobre-tapa" hidden></section>
@@ -70,6 +82,7 @@ const TITULO = 'Adiviná la tapa — Fichín Ricotero';
     <PieImprenta disco="ultimo-bondi-a-finisterre" sinPasada tapas={tapasConCaratula(tapasUsadas, caratula)} />
 
     <script type="application/json" id="banco" set:html={JSON.stringify(items)} />
+    <script type="application/json" id="cintas" set:html={JSON.stringify(cintas.cintas)} />
     <script>
       import '../../scripts/partida-tapa.ts';
     </script>
