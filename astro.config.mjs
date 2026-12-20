@@ -1,5 +1,6 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import sinConexion from './src/integraciones/sin-conexion.ts';
 
 // Salida estatica pura (D-15): sin adapter, sin serverless, sin runtime.
 // Entra en el tier gratuito de Vercel, asi que el sitio sobrevive aunque la
@@ -15,4 +16,6 @@ export default defineConfig({
   output: 'static',
   build: { format: 'directory' },
   compressHTML: true,
+  // Jugar sin conexion (`D-100`): al terminar el build arma la lista de lo que se baja.
+  integrations: [sinConexion()],
 });
