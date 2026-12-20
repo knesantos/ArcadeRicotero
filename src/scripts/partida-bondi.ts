@@ -57,7 +57,6 @@ import { armarEscena, armarTaller, camaraDe, pintarCuadro, type Chispa, type Esc
 import {
   alimentarMusica,
   armarSonido,
-  arrancarMusica,
   callar,
   cargarTema,
   cortarTema,
@@ -70,6 +69,7 @@ import {
   tocarParte,
   tocarTema,
 } from '../lib/bondi/sonido.ts';
+import { prepararMusica } from '../lib/audio/ocho-bits.ts';
 import { leerPaleta, type Tinta } from '../lib/bondi/tintas.ts';
 import { botonCompartir } from './compartir.ts';
 
@@ -401,7 +401,6 @@ function arrancar(): void {
     tarjeta!.hidden = true;
     ponerEstado('jugando');
     rotularCuadra();
-    arrancarMusica();
     canvas!.focus({ preventScroll: true });
   }
 
@@ -837,10 +836,10 @@ function arrancar(): void {
     // El `<audio>` del tema se habilita acá, antes de cualquier espera: en un iPhone el permiso
     // del toque no pasa a través de una promesa.
     if (ENTERO) prepararEntero(ENTERO);
+    prepararMusica();
     void despertarSalida().then(() => {
       armarSonido();
-      arrancarMusica();
-      // Sin el tema entero, los dos pedazos se piden recién acá: nadie los baja sin tocar.
+        // Sin el tema entero, los dos pedazos se piden recién acá: nadie los baja sin tocar.
       if (!ENTERO) {
         void cargarTema(PEDAZOS.riff);
         void cargarTema(PEDAZOS.verso);
