@@ -1,41 +1,50 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
-import { duracion, Cronometro, total, TOPE_MINUTOS } from './reloj.ts';
+import { duracion, partirDuracion, Cronometro, total, TOPE_MINUTOS } from './reloj.ts';
 
 /**
  * El reloj de `US-02`. Se testea con una fuente de tiempo de mentira, así que ningún
  * test de acá espera un milisegundo real.
  */
 
-test('abajo del minuto se escribe en segundos enteros', () => {
-  assert.equal(duracion(0), '0 s');
-  assert.equal(duracion(8_000), '8 s');
-  assert.equal(duracion(59_400), '59 s');
+test('abajo del minuto se escribe al milisegundo, con coma', () => {
+  assert.equal(duracion(0), '0,000 s');
+  assert.equal(duracion(8_000), '8,000 s');
+  assert.equal(duracion(9_412), '9,412 s');
+  assert.equal(duracion(59_400), '59,400 s');
 });
 
-test('los milisegundos se redondean, no se truncan', () => {
-  // 8,6 s es "9 s" y no "8 s": truncar le regala medio segundo a todo el mundo.
-  assert.equal(duracion(8_600), '9 s');
-  assert.equal(duracion(8_400), '8 s');
+test('las fracciones de milisegundo se redondean, no se truncan', () => {
+  // `performance.now()` da fracciones: 8.437,6 ms es 8,438 s.
+  assert.equal(duracion(8_437.6), '8,438 s');
+  assert.equal(duracion(8_437.4), '8,437 s');
+  // Y el redondeo que cruza el segundo lo lleva: 9.999,6 ms no es "9,1000 s".
+  assert.equal(duracion(9_999.6), '10,000 s');
 });
 
 test('arriba del minuto va con el cero adelante, para que la columna alinee', () => {
-  assert.equal(duracion(60_000), '1 m 00 s');
-  assert.equal(duracion(64_000), '1 m 04 s');
-  assert.equal(duracion(125_000), '2 m 05 s');
+  assert.equal(duracion(60_000), '1 m 00,000 s');
+  assert.equal(duracion(64_210), '1 m 04,210 s');
+  assert.equal(duracion(125_007), '2 m 05,007 s');
 });
 
 test('un tiempo absurdo se topea en vez de imprimirse', () => {
   // Alguien dejo la pestania abierta y volvio al rato. No es un dato: es un accidente.
   assert.equal(duracion(200 * 60_000), `+${TOPE_MINUTOS} m`);
   // Justo abajo del tope todavia es un numero de verdad.
-  assert.equal(duracion(TOPE_MINUTOS * 60_000), '99 m 00 s');
+  assert.equal(duracion(TOPE_MINUTOS * 60_000), '99 m 00,000 s');
+});
+
+test('partirDuracion separa lo grande de las milesimas', () => {
+  assert.deepEqual(partirDuracion(9_412), { grande: '9', chico: ',412 s' });
+  assert.deepEqual(partirDuracion(64_210), { grande: '1 m 04', chico: ',210 s' });
+  assert.deepEqual(partirDuracion(200 * 60_000), { grande: `+${TOPE_MINUTOS} m`, chico: '' });
 });
 
 test('nunca escribe un tiempo negativo', () => {
   // No deberia llegar uno, pero si llega, la pantalla no puede decir "-3 s".
-  assert.equal(duracion(-5_000), '0 s');
+  assert.equal(duracion(-5_000), '0,000 s');
 });
 
 /** Una fuente de tiempo que avanza cuando el test lo dice. */
@@ -104,5 +113,5 @@ test('leer no para el reloj', () => {
 test('el total de la vuelta es la suma de los temas', () => {
   assert.equal(total([]), 0);
   assert.equal(total([6_000, 11_000, 4_000, 43_000]), 64_000);
-  assert.equal(duracion(total([6_000, 11_000, 4_000, 43_000])), '1 m 04 s');
+  assert.equal(duracion(total([6_000, 11_000, 4_000, 43_000])), '1 m 04,000 s');
 });

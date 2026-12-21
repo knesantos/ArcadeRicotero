@@ -17784,3 +17784,224 @@ html.incrustado .ejes-acciones > :not(.primario, .secundario) {
 .restantes--llevas {
   color: var(--texto);
 }
+
+/* ==========================================================================
+   El reloj al milisegundo y los diez mejores de "Adivina el tema" (2026-12-20)
+   ========================================================================== */
+
+/* ---- El display del reloj ----
+   El tiempo del tema y el total de la vuelta, como el display de un fichin: cifras de ancho
+   fijo (que no bailen mientras cuentan) y las milesimas mas chicas, en la misma tinta. Es un
+   dato neutro: ni verde de acierto ni rojo de error. */
+.display-reloj {
+  font-family: var(--fuente-rotulada);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.display-reloj-fino {
+  font-size: 0.55em;
+  letter-spacing: 0.02em;
+}
+
+/* En la revelacion: un recorte de papel pegado abajo del grito, con borde grueso y apenas
+   torcido. Tinta del fondo sobre papel, el par testeado del buscador. */
+.revelacion-reloj {
+  display: flex;
+  align-items: baseline;
+  gap: var(--espacio-1);
+  width: fit-content;
+  margin: var(--espacio-1) 0 0;
+  padding: 0.2rem 0.7rem 0.25rem;
+  border: var(--linea) solid var(--fondo);
+  border-radius: 3px;
+  background: var(--papel);
+  color: var(--fondo);
+  rotate: -1.2deg;
+}
+
+.revelacion-reloj-rotulo {
+  font-family: var(--fuente-rotulada);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.revelacion-reloj .display-reloj {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+/* ---- Los diez mejores ----
+   La tabla de puntajes del fichin: puesto, tres letras, tiempo y puntos, en columnas que
+   alinean. La fila propia lleva borde en la tinta de la seccion y la palabra VOS: no se marca
+   solo con color. */
+.los-diez {
+  margin: var(--espacio-3) 0 0;
+  padding: var(--espacio-2);
+  border: var(--linea) solid var(--cat-mitologia);
+  border-radius: 3px;
+  rotate: 0.4deg;
+}
+
+.los-diez-puesto-rotulo {
+  display: inline-block;
+  margin: 0;
+  padding: 0.15rem 0.5rem;
+  border: 2px solid var(--cat-mitologia);
+  border-radius: 3px;
+  font-family: var(--fuente-rotulada);
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  color: var(--cat-mitologia);
+  rotate: -2deg;
+}
+
+.los-diez-entraste {
+  margin: var(--espacio-1) 0 0;
+  font-family: var(--fuente-rotulada);
+  font-size: 1.3rem;
+  line-height: 1.15;
+}
+
+.los-diez-titulo {
+  margin: var(--espacio-3) 0 0;
+  font-family: var(--fuente-rotulada);
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--texto-tenue);
+}
+
+.los-diez-puesto-rotulo + .los-diez-titulo,
+.los-diez > .los-diez-titulo:first-child {
+  margin-top: 0;
+}
+
+.los-diez-lista {
+  margin: var(--espacio-1) 0 0;
+  padding: 0;
+  list-style: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.los-diez-fila {
+  display: grid;
+  grid-template-columns: 1.6rem 4.25rem minmax(0, 1fr) auto;
+  column-gap: 0.75rem;
+  align-items: baseline;
+  padding: 0.3rem 0.4rem;
+  border: 2px solid transparent;
+  border-radius: 3px;
+}
+
+.los-diez-fila + .los-diez-fila {
+  border-top-color: var(--borde);
+}
+
+.los-diez-puesto {
+  color: var(--texto-tenue);
+}
+
+.los-diez-letras {
+  font-family: var(--fuente-rotulada);
+  letter-spacing: 0.08em;
+}
+
+.los-diez-tiempo {
+  font-family: var(--fuente-rotulada);
+  white-space: nowrap;
+}
+
+.los-diez-puntos {
+  color: var(--texto-tenue);
+  white-space: nowrap;
+}
+
+.los-diez-fila--vos,
+.los-diez-fila--vos + .los-diez-fila {
+  border-color: var(--cat-mitologia);
+}
+
+.los-diez-fila--vos + .los-diez-fila {
+  border-right-color: transparent;
+  border-bottom-color: transparent;
+  border-left-color: transparent;
+}
+
+.los-diez-vos {
+  grid-column: 2 / -1;
+  font-family: var(--fuente-rotulada);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  color: var(--cat-mitologia);
+}
+
+.los-diez-pie {
+  margin: var(--espacio-1) 0 0;
+  font-size: 0.85rem;
+  color: var(--texto-tenue);
+}
+
+/* ---- Las tres letras ----
+   Tres casillas de papel, cada una con su flecha arriba y abajo, del tamano del pulgar. */
+.letras {
+  margin: var(--espacio-2) 0 0;
+}
+
+.letras-casillas {
+  display: flex;
+  gap: var(--espacio-2);
+}
+
+.letras-casilla {
+  display: grid;
+  grid-template-rows: var(--toque-min) auto var(--toque-min);
+  justify-items: center;
+}
+
+.letras-flecha {
+  min-width: var(--toque-min);
+  min-height: var(--toque-min);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--cat-mitologia);
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.letras-flecha:hover {
+  color: var(--texto);
+}
+
+.letras-letra {
+  width: 3.25rem;
+  height: 3.75rem;
+  padding: 0;
+  border: var(--linea) solid var(--fondo);
+  border-radius: 3px;
+  background: var(--papel);
+  color: var(--fondo);
+  font-family: var(--fuente-rotulada);
+  font-size: 2.2rem;
+  line-height: 1;
+  text-align: center;
+  text-transform: uppercase;
+  caret-color: transparent;
+}
+
+.letras-letra:focus-visible {
+  outline: var(--linea) solid var(--cat-mitologia);
+  outline-offset: 2px;
+}
+
+.letras-listo {
+  margin-top: var(--espacio-2);
+}
+
+.letras-anotado {
+  margin: var(--espacio-2) 0 0;
+  font-family: var(--fuente-rotulada);
+  letter-spacing: 0.06em;
+}

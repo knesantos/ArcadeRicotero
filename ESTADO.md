@@ -5,7 +5,20 @@
 >
 > Regla: un estado **nunca baja por inferencia**. Solo el usuario degrada un estado.
 
-**Última actualización:** 2026-12-18
+**Última actualización:** 2026-12-20
+
+> ## ⏱️ ADIVINÁ EL TEMA AL MILISEGUNDO Y LOS DIEZ MEJORES (2026-12-20) — `D-103`, `T-549`
+>
+> **Sin integrar:** rama `worktree-tema-fichin-tiempos`. Pedido del usuario: tiempo hasta el milisegundo, más
+> presencia visual (*"hay jugadores haciendo 9 segundos"*) y una tabla de los diez mejores con tres letras.
+>
+> - **Qué hay:** `duracion()` escribe `9,412 s`; en la revelación el tiempo tiene su display (papel, borde grueso,
+>   milésimas más chicas) y en el resultado el total cuenta con el mismo partido. Mientras se adivina sigue sin
+>   reloj a la vista. Después del total, la tabla de los diez de este aparato (`localStorage`, una por pozo):
+>   manda el puntaje y desempata el reloj; si entrás, tres casillas con flechas y teclado, guardadas al toque.
+>   Código: `src/lib/tema/records.ts` (+ test), `reloj.ts`, `RECORDS` en `copy.ts`, la isla y `juego.css`.
+> - **Verificado:** `npm test` (2830), `check`, `build`; dos vueltas en el navegador (1024 × 768 y 375 × 812).
+> - **Falta:** el visto de `contenido` a `RECORDS`, un teléfono de verdad, y pasar el display y la tabla al lienzo.
 
 > ## 🏁 EL RETO DE «ADIVINÁ EL TEMA» (2026-12-17) — `D-97`, `T-545`
 >

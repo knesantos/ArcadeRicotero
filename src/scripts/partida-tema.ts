@@ -38,7 +38,7 @@ import {
 } from '../lib/tema/escalera.ts';
 import { Reproductor, urlDeTema } from '../lib/tema/audio.ts';
 import { sonarAunqueEsteEnSilencio, laLlaveManda } from '../lib/audio/sesion.ts';
-import { PARTIDA, REVELACION, RESULTADO, TARJETA, TRAMOS, PANTALLA_0, SIN_SONIDO, SIN_FIN, RETO } from '../lib/tema/copy.ts';
+import { PARTIDA, REVELACION, RESULTADO, TARJETA, TRAMOS, PANTALLA_0, SIN_SONIDO, SIN_FIN, RETO, RECORDS } from '../lib/tema/copy.ts';
 import {
   FICHAS,
   armarCola,
@@ -64,7 +64,17 @@ import { esIOS, esMovil, navegadorIncrustado } from '../lib/sitio/aparato.ts';
 import { tramoDeLaVuelta, puertaDeLaVuelta } from '../lib/tema/veredicto.ts';
 import { armarLink, leerDesafio, armarLinkReto, leerReto, aDecimas, LARGO_MAX_NOMBRE } from '../lib/desafio.ts';
 import { duelo, marcaPropia, puntosDe, tiempoDelReto, type Lado } from '../lib/tema/reto.ts';
-import { Cronometro, duracion, total as sumarTiempos } from '../lib/tema/reloj.ts';
+import { Cronometro, duracion, partirDuracion, total as sumarTiempos } from '../lib/tema/reloj.ts';
+import {
+  anotar as anotarEnLaTabla,
+  renombrar,
+  ultimasIniciales,
+  girar,
+  letraValida,
+  LETRAS,
+  LUGARES,
+  type Marca,
+} from '../lib/tema/records.ts';
 import { claseDisco } from '../lib/tema/paleta.ts';
 import { armarVuelta } from '../lib/tema/vuelta.ts';
 import { anunciador } from '../lib/sitio/anunciar.ts';
@@ -1697,6 +1707,18 @@ function pintarRevelacion(tema: Tema, acerto: boolean, ganados: number): void {
     cabeza.append(suma);
   }
   revelacion.append(cabeza);
+  /*
+   * El reloj del tema, al milisegundo y grande, como el display de un fichin (pedido del
+   * usuario, 2026-12-20: "darle mas bola como en lo visual"). Antes era un renglon tenue al
+   * pie de la ficha. Va arriba, apenas abajo del grito, y aparece igual cuando el tema se
+   * escapa: ese tiempo tambien suma a la vuelta. Se lee entero: "Reloj 9,412 s".
+   */
+  const relojTema = el('p', 'revelacion-reloj');
+  relojTema.append(el('span', 'revelacion-reloj-rotulo', REVELACION.rotuloReloj), ' ');
+  const display = el('span', 'display-reloj');
+  pintarTiempo(display, tiempos[tiempos.length - 1] ?? 0);
+  relojTema.append(display);
+  revelacion.append(relojTema);
   // La estampa va ANTES del titulo: es el premio, y el titulo es su pie.
   const estampa = armarEstampa(tema, acerto);
   if (estampa) {
@@ -1725,15 +1747,13 @@ function pintarRevelacion(tema: Tema, acerto: boolean, ganados: number): void {
    * el reloj, y **aparece igual cuando el tema se escapa**: el que gasto los seis
    * intentos tambien jugo, y su tiempo es parte de la vuelta que despues se comparte.
    */
-  const reloj = duracion(tiempos[tiempos.length - 1] ?? 0);
+  // El reloj ya esta arriba, en su display (`revelacion-reloj`): este renglon dice el audio.
   if (acerto) {
     const audio = paso(marcador[marcador.length - 1]!).deAudio;
     // A la vista, lo que sumaste ya esta estampado arriba (`revelacion-suma`); este renglon
     // queda para el lector de pantalla, que el sello no le dice nada.
     revelacion.append(el('p', 'revelacion-puntos solo-lector', REVELACION.puntos(ganados)));
-    revelacion.append(el('p', 'revelacion-costo', REVELACION.costo(audio, reloj)));
-  } else {
-    revelacion.append(el('p', 'revelacion-costo', REVELACION.tardaste(reloj)));
+    revelacion.append(el('p', 'revelacion-costo', REVELACION.costo(audio)));
   }
 
   // `D-22`: el tema entero lo sirve el sitio. Si todavía no está el archivo, no se
@@ -1859,6 +1879,162 @@ function avanzar(): void {
   arrancarTema();
 }
 
+// ---------------------------------------------------------------- el reloj y los diez
+
+/**
+ * Pinta un tiempo partido en la coma (`partirDuracion`): lo grande grande, las milesimas mas
+ * chicas. El texto que queda es el mismo que el de `duracion`, asi que se lee igual.
+ */
+function pintarTiempo(pieza: HTMLElement, ms: number): void {
+  const { grande, chico } = partirDuracion(ms);
+  const fino = el('span', 'display-reloj-fino', chico);
+  pieza.replaceChildren(el('span', 'display-reloj-grueso', grande), fino);
+}
+
+/**
+ * La tabla de los diez mejores de este aparato, con el editor de las tres letras si la vuelta
+ * entro (`records.ts`). La vuelta se anota apenas termina, con las ultimas letras usadas; tocar
+ * las flechas o escribir cambia esa fila al toque, y "Anota" cierra el editor. Sin
+ * `localStorage`, o con la tabla vacia y una vuelta que no entra, no hay nada que mostrar.
+ */
+function armarLosDiez(aciertos: number): HTMLElement | null {
+  const g = guardado();
+  const marca: Marca = {
+    id: `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`,
+    iniciales: ultimasIniciales(g),
+    puntos: puntaje,
+    ms: Math.round(sumarTiempos(tiempos)),
+    aciertos,
+    temas: ronda.length,
+    cuando: Date.now(),
+  };
+  const anotada = anotarEnLaTabla(g, discoElegido, marca);
+  if (!anotada || anotada.tabla.length === 0) return null;
+
+  const caja = el('section', 'los-diez');
+  caja.setAttribute('aria-labelledby', 'los-diez-titulo');
+  const lista = el('ol', 'los-diez-lista');
+  const pintarLista = (tabla: readonly Marca[]): void => {
+    lista.replaceChildren(
+      ...tabla.map((m, i) => {
+        const propia = m.id === marca.id;
+        const fila = el('li', `los-diez-fila${propia ? ' los-diez-fila--vos' : ''}`);
+        fila.append(
+          el('span', 'los-diez-puesto', String(i + 1).padStart(2, '0')),
+          el('span', 'los-diez-letras', m.iniciales),
+          el('span', 'los-diez-tiempo', duracion(m.ms)),
+          el('span', 'los-diez-puntos', RECORDS.puntos(m.puntos)),
+        );
+        // La fila propia no se marca solo con color: dice "vos".
+        if (propia) fila.append(el('span', 'los-diez-vos', RECORDS.vos));
+        return fila;
+      }),
+    );
+  };
+
+  if (anotada.puesto !== null) {
+    caja.append(el('p', 'los-diez-puesto-rotulo', RECORDS.puesto(anotada.puesto, LUGARES)));
+    caja.append(el('h3', 'los-diez-entraste', RECORDS.entraste));
+    caja.append(armarEditorDeLetras(marca, (tabla) => pintarLista(tabla)));
+    decir(RECORDS.anuncio(anotada.puesto));
+  }
+  const titulo = el('h3', 'los-diez-titulo', RECORDS.titulo);
+  titulo.id = 'los-diez-titulo';
+  caja.append(titulo);
+  if (discoElegido) caja.append(el('p', 'los-diez-pie', RECORDS.pozo(nombreDelDisco(discoElegido))));
+  pintarLista(anotada.tabla);
+  caja.append(lista);
+  if (anotada.puesto === null) caja.append(el('p', 'los-diez-pie', RECORDS.afuera));
+  caja.append(el('p', 'los-diez-pie', RECORDS.regla));
+  return caja;
+}
+
+/** El nombre del disco elegido, para el titulo de su tabla. */
+function nombreDelDisco(disco: string): string {
+  return catalogo.find((t) => t.disco === disco)?.discoTitulo ?? disco;
+}
+
+/**
+ * Las tres casillas del fichin: cada una con su flecha arriba y abajo, que giran la letra como
+ * una rueda, y un campo de una letra para escribirla directo (en el telefono abre el teclado).
+ * Escribir una letra pasa a la casilla siguiente. Cada cambio se guarda al toque.
+ */
+function armarEditorDeLetras(marca: Marca, alCambiar: (tabla: readonly Marca[]) => void): HTMLElement {
+  const editor = el('div', 'letras');
+  const casillas = el('div', 'letras-casillas');
+  const campos: HTMLInputElement[] = [];
+  let letras = [...marca.iniciales];
+
+  const guardar = (): void => {
+    alCambiar(renombrar(guardado(), discoElegido, marca.id, letras.join('')));
+  };
+  const poner = (i: number, letra: string): void => {
+    letras[i] = letra;
+    campos[i]!.value = letra;
+    guardar();
+  };
+
+  for (let i = 0; i < LETRAS; i++) {
+    const casilla = el('div', 'letras-casilla');
+    const arriba = el('button', 'letras-flecha', '▲');
+    arriba.type = 'button';
+    arriba.setAttribute('aria-label', RECORDS.siguiente(i + 1));
+    const abajo = el('button', 'letras-flecha', '▼');
+    abajo.type = 'button';
+    abajo.setAttribute('aria-label', RECORDS.anterior(i + 1));
+    const campo = el('input', 'letras-letra');
+    campo.type = 'text';
+    campo.value = letras[i]!;
+    campo.autocomplete = 'off';
+    campo.spellcheck = false;
+    campo.setAttribute('autocapitalize', 'characters');
+    campo.setAttribute('aria-label', RECORDS.letra(i + 1, LETRAS));
+    arriba.addEventListener('click', () => poner(i, girar(letras[i]!, 1)));
+    abajo.addEventListener('click', () => poner(i, girar(letras[i]!, -1)));
+    campo.addEventListener('focus', () => campo.select());
+    campo.addEventListener('input', () => {
+      const ultima = [...campo.value].pop() ?? '';
+      const valida = letraValida(ultima);
+      if (!valida) {
+        campo.value = letras[i]!;
+        return;
+      }
+      poner(i, valida);
+      campos[i + 1]?.focus();
+    });
+    campo.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        poner(i, girar(letras[i]!, 1));
+      } else if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        poner(i, girar(letras[i]!, -1));
+      } else if (e.key === 'ArrowRight') {
+        campos[i + 1]?.focus();
+      } else if (e.key === 'ArrowLeft' || (e.key === 'Backspace' && campo.selectionStart === 0)) {
+        campos[i - 1]?.focus();
+      } else if (e.key === 'Enter') {
+        listo.click();
+      }
+    });
+    campos.push(campo);
+    casilla.append(arriba, campo, abajo);
+    casillas.append(casilla);
+  }
+
+  const listo = el('button', 'primario letras-listo', RECORDS.anota);
+  listo.type = 'button';
+  listo.addEventListener('click', () => {
+    guardar();
+    const anotado = el('p', 'letras-anotado', RECORDS.anotado(letras.join('')));
+    anotado.tabIndex = -1;
+    editor.replaceWith(anotado);
+    anotado.focus({ preventScroll: true });
+  });
+  editor.append(casillas, listo);
+  return editor;
+}
+
 // ---------------------------------------------------------------- resultado
 
 /** El pie de un tema en el resumen y en la tarjeta: disco, audio que hizo falta, reloj. */
@@ -1934,8 +2110,8 @@ function pintarResultado(): void {
   // El reloj: el dato que el jugador cuenta cuando sale de la partida.
   const reloj = el('div', 'cifra');
   reloj.append(el('p', 'cifra-rotulo', RESULTADO.rotuloTiempo));
-  const cifraReloj = el('p', 'cifra-numero');
-  contar(cifraReloj, 0, sumarTiempos(tiempos), duracion);
+  const cifraReloj = el('p', 'cifra-numero display-reloj');
+  contar(cifraReloj, 0, sumarTiempos(tiempos), duracion, pintarTiempo);
   reloj.append(cifraReloj);
   // Abajo del tiempo, las dos cuentas que se dicen en la previa: cuantos sacaste y cuanto
   // sumaste. El punto medio las separa sin sumarlas, igual que en la revelacion.
@@ -1943,6 +2119,13 @@ function pintarResultado(): void {
     el('p', 'cifra-pie', `${RESULTADO.sacaste(aciertos, ronda.length)} · ${RESULTADO.puntos(puntaje, maximo)}`),
   );
   zonaResultado.append(entra(reloj));
+
+  // Los diez mejores de este aparato (`records.ts`). El reto no anota: sus temas los eligio
+  // otro y se pueden repasar antes de jugar.
+  if (!reto) {
+    const tabla = armarLosDiez(aciertos);
+    if (tabla) zonaResultado.append(entra(tabla));
+  }
 
   // La linea que canta del afiche (`CNT-14` §2.6): la vuelta se pega en la pared. La que
   // nombra es el `h3` de abajo, que sigue diciendo que hay en la lista (`UX-22` §10).

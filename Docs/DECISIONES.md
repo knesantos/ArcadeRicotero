@@ -8545,3 +8545,56 @@ el respaldo del portapapeles. Los textos de `RETO` en `src/lib/tema/copy.ts` no 
   temas); puntos que bajan con cada tema que avanzás (el pedido dice que la gracia es la distancia, no
   el puntaje, y la escalera ya castiga pedir audio); y una pantalla aparte para el modo (es el mismo
   juego con otra regla de salida).
+
+## D-103 — Adiviná el tema al milisegundo, y los diez mejores con tres letras
+
+- **Fecha:** 2026-12-20. **Tarea:** `T-549`. **Lo escribe:** el hilo principal, en la rama
+  `worktree-tema-fichin-tiempos`, sobre `main` en `2fc44ce`. Antes de numerar se miraron las ramas
+  remotas, los worktrees y el checkout principal: `D-99` es de `worktree-dificultad-spotify`, `D-100` y
+  `D-101` de `worktree-sin-conexion`, `D-102` de la tapa en `difusion/salida`, y `T-548` era el último.
+- **Pedido del usuario, textual:** *"Hay que agregar mas detalle en el tiempo a adivina el tema, osea que
+  diga hasta milisegundos y darle mas bola como en lo visual, nose bien como. hay jugadores haciendo 9
+  segundos. Tambien me gustaria poder guardar los buenos tiempos y anotar 3 caracteres como en los
+  fichines de antes, osea si quedas en los mejores 10 podes poner tus 3 caracteres"*.
+- **Consume:** `reloj.ts` (`US-02`), `D-97` §3 (la regla del duelo), `D-98` (la mejor corrida en
+  `localStorage`, por pozo), `D-14` (molinetes), `.claude/rules/codigo-juegos.md` (sin backend).
+
+### Lo que se decide
+
+1. **El tiempo se escribe al milisegundo, en todo el juego:** `9,412 s` y `1 m 04,210 s`, con las tres
+   cifras siempre (`duracion()` en `src/lib/tema/reloj.ts`). Cambia la revelación, el resultado, el
+   resumen tema por tema, la tarjeta y el texto de compartir. El reto sigue en décimas (`D-97` §4): su
+   link las lleva así y no se tocó.
+2. **Más presencia visual, sin reloj corriendo mientras se adivina.** La regla 1 de `reloj.ts` (corre
+   callado) queda: el número a la vista mientras se juega es presión para el que llega sin idea. Lo que
+   crece es cómo se muestra después. En la revelación, el tiempo sale del renglón tenue del pie y pasa a
+   un **display** propio, abajo del grito: un recorte de papel con borde grueso, la parte entera grande y
+   las milésimas más chicas, que también aparece cuando el tema se escapa. En el resultado, el número
+   grande cuenta hasta el total con el mismo partido (cifras de ancho fijo, para que no bailen).
+3. **Los diez mejores son de este aparato** (`src/lib/tema/records.ts`): `localStorage`, una tabla por
+   pozo (todos los discos o el disco elegido), como la mejor corrida del sin fin. Sin backend, no hay
+   tabla del mundo: es la del fichín del bar.
+4. **Manda el puntaje y el reloj desempata**, al milisegundo. Es la regla del duelo (`D-97` §3): una tabla
+   solo de tiempos la ganaría el que pasa los seis escalones sin escuchar. Empate exacto: arriba la más
+   vieja. Una vuelta sin aciertos no entra. El reto no anota (sus temas se pueden repasar antes de jugar).
+5. **Las tres letras, como en el fichín:** A–Z con la Ñ, y los números. Cada casilla tiene su flecha
+   arriba y abajo, que gira la letra como una rueda, y un campo para escribirla directo (en el teléfono
+   abre el teclado; escribir pasa a la casilla siguiente). La vuelta entra a la tabla apenas termina, con
+   las últimas letras usadas en el aparato (o `AAA`), y cada cambio se guarda al toque: irse sin tocar
+   «Anotá» no pierde la marca. La fila propia lleva borde y la palabra `VOS`: no se marca solo con color.
+
+### Verificado
+
+- `src/lib/tema/records.test.ts` (orden, desempate, tope de diez, pozos, letras, tabla rota, sin
+  `localStorage`) y `reloj.test.ts` al milisegundo. `npm test` (2830), `npm run check` y `npm run build`.
+- En el navegador del panel, sitio compilado: una vuelta entera con *Cordero atado* a 1024 × 768 (el display
+  de la revelación, el total, la entrada en el puesto 1, flechas, teclado, la Ñ, «Anotá») y otra a 375 × 812
+  con nueve filas cargadas (entra cuarta, desempata por reloj contra otra de 240, la undécima se cae).
+  Al mirarlo apareció un defecto y se arregló: la columna de las letras era angosta para la Archivo Black y
+  las letras se pisaban con el tiempo.
+
+### Lo que queda
+
+Los textos de `RECORDS` y `REVELACION.rotuloReloj` no tienen el visto de `contenido`. No se probó en un
+teléfono de verdad (el teclado en pantalla sobre las casillas). La hoja de componentes del lienzo no tiene
+todavía el display del reloj ni la tabla.
