@@ -1,13 +1,13 @@
 // Reel — Los diez mejores (`DIF-36`, `D-103`): en «Adiviná el tema» el reloj cuenta al milisegundo y, si la
-// vuelta entra entre las diez mejores del teléfono, se dejan tres letras como en los fichines de antes.
+// vuelta entra entre las diez mejores de todos (`D-104`), se dejan tres letras como en los fichines de antes.
 //
 //   npm run reels -- diez DIF-36
 //
 // Pedido del usuario (2026-12-20): *"arma un reel anunciando el top"*. Se arma de cero, sin `astro dev`: el reloj
 // se escribe con `duracion` (`reloj.ts`), las letras con la misma letra de 3 × 5 de la pantalla (`LETRA`, más la Ñ
 // y la coma de `letra-pixel.ts`) y los textos salen de `RECORDS` (`copy.ts`), así el reel dice lo mismo que el juego.
-// La tabla es de ejemplo: las otras nueve iniciales no son de nadie. No se dice que haya un ranking de todos,
-// porque no lo hay (la tabla es de cada aparato y de cada pozo).
+// La tabla es de ejemplo: las otras nueve iniciales no son de nadie. Segundo pedido, textual (2026-12-21): *"quiero
+// que el top sea global"*; la primera versión anunciaba la tabla de cada aparato.
 import { cartel, pagina } from './comun.mjs';
 import { ruidos } from './juego.mjs';
 import { FFMPEG, REPO, correr, grabar, juntar, trabajo } from './motor.mjs';
@@ -81,7 +81,7 @@ const css = `
 #reloj small{display:block;font-family:var(--fuente-rotulada);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--papel-tenue)}
 #cifra{font-family:var(--fuente-rotulada);font-variant-numeric:tabular-nums;font-size:3.6rem;line-height:1.05;white-space:nowrap}
 #cifra i{font-style:normal;font-size:.55em}
-#puesto{left:96px;top:192px;color:var(--cat-mitologia);font-size:.9rem;letter-spacing:.1em}
+#puesto{left:0;right:0;margin-inline:auto;width:max-content;top:192px;color:var(--cat-mitologia);font-size:.9rem;letter-spacing:.1em}
 #editor{position:absolute;left:0;right:0;top:250px;opacity:0}
 #editor .fila{display:flex;justify-content:center;gap:18px}
 .caja{position:relative;display:flex;flex-direction:column;align-items:center;gap:7px;color:var(--cat-mitologia)}
@@ -117,18 +117,18 @@ const cajas = [0, 1, 2].map((i) => `<div class="caja" id="caja${i}">
 
 const cuerpo = `
 <img class="logo" src="/marca/fr.svg" alt="">
-<div id="canta"><p id="c1">¿Cuánto tardás en sacar tres?</p><p id="c2">${RECORDS.entraste}</p><p id="c3">Nueve segundos. Tres letras.</p></div>
+<div id="canta"><p id="c1">¿Cuánto tardás en sacar tres?</p><p id="c2">${RECORDS.entraste}</p><p id="c3">Tus tres letras, contra las de todos.</p></div>
 <div id="reloj"><small>${REVELACION.rotuloReloj}</small><div id="cifra">0<i>,000 s</i></div></div>
-<div class="sello" id="puesto">${RECORDS.puesto(LUGAR, 10)}</div>
+<div class="sello" id="puesto">${RECORDS.puestoTodos(LUGAR)}</div>
 <div id="editor"><div class="fila">${cajas}</div><div id="anota">${RECORDS.anota}</div></div>
 <div id="anotado"><span>${RECORDS.anotadoRotulo}</span>${pixel(INICIALES, 6)}</div>
-<div id="tabla"><h2>${RECORDS.titulo}</h2>${filas}</div>
+<div id="tabla"><h2>${RECORDS.tituloTodos}</h2>${filas}</div>
 ${cartel({
   titulo: 'Adiviná el tema',
   fuente: 'var(--fuente-lobo-suelto)',
   color: 'var(--cat-mitologia)',
   canta: RECORDS.entraste,
-  nombra: 'El reloj cuenta al milisegundo. Las diez mejores vueltas quedan en tu teléfono, con tres letras. Gratis y sin cuenta.',
+  nombra: 'El reloj cuenta al milisegundo. Los diez mejores de todos dejan tres letras. Gratis y sin cuenta.',
   url: 'fichinricotero.com.ar',
 })}`;
 
