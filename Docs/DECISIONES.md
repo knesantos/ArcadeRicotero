@@ -8659,6 +8659,13 @@ cubre lo mismo. Nadie la escuchó todavía: el volumen está puesto por medició
    «ANOTADO» con las letras prendidas. Con movimiento reducido el cursor queda fijo y la rueda no gira
    (`--duracion-titila`, `--duracion-rueda` en `tokens.css`; las dos animaciones en `movimiento.test.ts`).
    El cursor que titila es movimiento que no es la mosca: se acepta porque dice dónde vas a escribir.
+7. **El reel que lo anuncia: `DIF-36`** (`npm run reels -- diez DIF-36`, `scripts/reels/diez.mjs`). Pedido del
+   usuario, textual: *"arma un reel anunciando el top"*. 17 s: el reloj corre y frena en 9,412 s, se sella el puesto,
+   tres ruedas giran hasta `LOB`, «Anotá» y la tabla se prende renglón por renglón; cierra el cartel de Adiviná el
+   tema. Se arma de cero: reloj con `partirDuracion`, letra de `LETRA`, textos de `RECORDS`. Las otras nueve
+   iniciales son de ejemplo y el cartel dice que la tabla queda en el teléfono: no promete un ranking de todos. De
+   fondo, «Ji ji ji» en 8 bits desde el segundo 24. Falta la entrada en `Docs/DIFUSION/calendario.json`, que es de
+   `difusion` y está a medio hacer en otra rama.
 
 ### Verificado
 
