@@ -8650,6 +8650,15 @@ cubre lo mismo. Nadie la escuchó todavía: el volumen está puesto por medició
    abre el teclado; escribir pasa a la casilla siguiente). La vuelta entra a la tabla apenas termina, con
    las últimas letras usadas en el aparato (o `AAA`), y cada cambio se guarda al toque: irse sin tocar
    «Anotá» no pierde la marca. La fila propia lleva borde y la palabra `VOS`: no se marca solo con color.
+6. **La pantalla de iniciales, en cuadraditos.** Segundo pedido, textual: *"que la sensacion de dejar las
+   letras sea mas vintage mas fichin"*. Las letras y la tabla entera se prenden en la letra de 3 × 5 de
+   los carteles del bondi (`LETRA` en `src/lib/bondi/figuras.ts`, con la Ñ y la coma sumadas en
+   `src/scripts/letra-pixel.ts`), en SVG y con el texto al lado para el lector de pantalla. Cada casilla
+   es una pantallita de papel con un cursor que titila abajo de la letra elegida; las flechas giran la
+   letra como una rueda, en dos saltos, con el clic de una tecla; «Anotá» estampa el sello y deja
+   «ANOTADO» con las letras prendidas. Con movimiento reducido el cursor queda fijo y la rueda no gira
+   (`--duracion-titila`, `--duracion-rueda` en `tokens.css`; las dos animaciones en `movimiento.test.ts`).
+   El cursor que titila es movimiento que no es la mosca: se acepta porque dice dónde vas a escribir.
 
 ### Verificado
 
@@ -8663,6 +8672,7 @@ cubre lo mismo. Nadie la escuchó todavía: el volumen está puesto por medició
 
 ### Lo que queda
 
-Los textos de `RECORDS` y `REVELACION.rotuloReloj` no tienen el visto de `contenido`. No se probó en un
+La pantalla de iniciales en cuadraditos se probó a 375 × 812 (flechas, teclado, cursor, «Anotá»). Los
+textos de `RECORDS` y `REVELACION.rotuloReloj` no tienen el visto de `contenido`. No se probó en un
 teléfono de verdad (el teclado en pantalla sobre las casillas). La hoja de componentes del lienzo no tiene
 todavía el display del reloj ni la tabla.

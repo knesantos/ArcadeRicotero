@@ -17832,15 +17832,28 @@ html.incrustado .ejes-acciones > :not(.primario, .secundario) {
   line-height: 1;
 }
 
-/* ---- Los diez mejores ----
-   La tabla de puntajes del fichin: puesto, tres letras, tiempo y puntos, en columnas que
-   alinean. La fila propia lleva borde en la tinta de la seccion y la palabra VOS: no se marca
-   solo con color. */
+/* ---- Los diez mejores: la pantalla de iniciales del fichin ----
+   Pedido del usuario (2026-12-20): *"que la sensacion de dejar las letras sea mas vintage mas
+   fichin"*. La tabla y las letras se prenden en cuadraditos (`letra-pixel.ts`, la letra de 3 x 5
+   de los carteles del bondi), en la tinta del papel sobre el fondo, que es el par testeado. La
+   fila propia y la casilla elegida van en la tinta de la seccion, y nunca solo con color: la fila
+   dice VOS y la casilla tiene su cursor. Las unicas cosas que se mueven son el cursor, que titila
+   para decir donde vas a escribir, y la rueda de la letra al girarla. Con movimiento reducido,
+   quietas. */
+
+.pixel {
+  --px: 3px;
+  display: block;
+  width: calc(var(--px) * (var(--letras) * 4 - 1));
+  height: calc(var(--px) * 5);
+}
+
 .los-diez {
   margin: var(--espacio-3) 0 0;
   padding: var(--espacio-2);
   border: var(--linea) solid var(--cat-mitologia);
   border-radius: 3px;
+  background: var(--fondo);
   rotate: 0.4deg;
 }
 
@@ -17873,7 +17886,6 @@ html.incrustado .ejes-acciones > :not(.primario, .secundario) {
   color: var(--texto-tenue);
 }
 
-.los-diez-puesto-rotulo + .los-diez-titulo,
 .los-diez > .los-diez-titulo:first-child {
   margin-top: 0;
 }
@@ -17882,59 +17894,54 @@ html.incrustado .ejes-acciones > :not(.primario, .secundario) {
   margin: var(--espacio-1) 0 0;
   padding: 0;
   list-style: none;
-  font-variant-numeric: tabular-nums;
 }
 
 .los-diez-fila {
   display: grid;
-  grid-template-columns: 1.6rem 4.25rem minmax(0, 1fr) auto;
+  /* Cada columna del ancho de lo mas largo que puede escribir: dos cifras, tres letras, un
+     tiempo de minutos y unos puntos. Tres de ancho por letra y uno de aire, en cuadraditos de 3 px. */
+  grid-template-columns: 1.4rem 2.2rem minmax(0, 1fr) auto;
   column-gap: 0.75rem;
-  align-items: baseline;
-  padding: 0.3rem 0.4rem;
+  align-items: center;
+  padding: 0.45rem 0.4rem;
   border: 2px solid transparent;
   border-radius: 3px;
+  color: var(--texto);
 }
 
 .los-diez-fila + .los-diez-fila {
   border-top-color: var(--borde);
 }
 
-.los-diez-puesto {
+.los-diez-puesto,
+.los-diez-puntos {
   color: var(--texto-tenue);
-}
-
-.los-diez-letras {
-  font-family: var(--fuente-rotulada);
-  letter-spacing: 0.08em;
-}
-
-.los-diez-tiempo {
-  font-family: var(--fuente-rotulada);
-  white-space: nowrap;
 }
 
 .los-diez-puntos {
-  color: var(--texto-tenue);
-  white-space: nowrap;
+  justify-self: end;
 }
 
-.los-diez-fila--vos,
-.los-diez-fila--vos + .los-diez-fila {
+.los-diez-fila--vos {
   border-color: var(--cat-mitologia);
+  color: var(--cat-mitologia);
 }
 
 .los-diez-fila--vos + .los-diez-fila {
-  border-right-color: transparent;
-  border-bottom-color: transparent;
-  border-left-color: transparent;
+  border-top-color: var(--cat-mitologia);
+}
+
+.los-diez-fila--vos .los-diez-puesto,
+.los-diez-fila--vos .los-diez-puntos {
+  color: var(--cat-mitologia);
 }
 
 .los-diez-vos {
   grid-column: 2 / -1;
+  margin-top: 0.2rem;
   font-family: var(--fuente-rotulada);
   font-size: 0.7rem;
   letter-spacing: 0.14em;
-  color: var(--cat-mitologia);
 }
 
 .los-diez-pie {
@@ -17944,7 +17951,9 @@ html.incrustado .ejes-acciones > :not(.primario, .secundario) {
 }
 
 /* ---- Las tres letras ----
-   Tres casillas de papel, cada una con su flecha arriba y abajo, del tamano del pulgar. */
+   Tres pantallitas de papel, una por letra, con la letra en cuadraditos de 10 px. Las flechas
+   van arriba y abajo, del tamano del pulgar. El campo de texto esta encima de la pantalla y es
+   invisible: se ve el dibujo y se escribe en el campo. */
 .letras {
   margin: var(--espacio-2) 0 0;
 }
@@ -17975,25 +17984,126 @@ html.incrustado .ejes-acciones > :not(.primario, .secundario) {
   color: var(--texto);
 }
 
-.letras-letra {
-  width: 3.25rem;
-  height: 3.75rem;
-  padding: 0;
+.letras-pantalla {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 4rem;
+  height: 5.25rem;
+  overflow: hidden;
   border: var(--linea) solid var(--fondo);
   border-radius: 3px;
   background: var(--papel);
   color: var(--fondo);
-  font-family: var(--fuente-rotulada);
-  font-size: 2.2rem;
-  line-height: 1;
-  text-align: center;
-  text-transform: uppercase;
-  caret-color: transparent;
+  cursor: text;
 }
 
-.letras-letra:focus-visible {
+.letras-glifo {
+  --px: 10px;
+}
+
+.letras-pantalla:focus-within {
   outline: var(--linea) solid var(--cat-mitologia);
   outline-offset: 2px;
+}
+
+.letras-letra {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: transparent;
+  caret-color: transparent;
+  font-size: 1rem;
+  text-align: center;
+  cursor: text;
+}
+
+.letras-letra::selection {
+  background: transparent;
+  color: transparent;
+}
+
+.letras-letra:focus {
+  outline: none;
+}
+
+/* El cursor: una barra de cuadraditos abajo de la letra, solo en la casilla elegida, que titila
+   en dos tiempos secos, sin fundido. */
+.letras-cursor {
+  position: absolute;
+  bottom: 0.45rem;
+  left: 50%;
+  width: 30px;
+  height: 6px;
+  translate: -50% 0;
+  background: var(--fondo);
+  visibility: hidden;
+}
+
+.letras-pantalla:focus-within .letras-cursor {
+  visibility: visible;
+  animation: titila var(--duracion-titila) linear infinite;
+}
+
+/* Dos tiempos secos, sin fundido: la visibilidad no se interpola. */
+@keyframes titila {
+  50%,
+  100% {
+    visibility: hidden;
+  }
+}
+
+/* La rueda: la letra nueva entra desde abajo (al subir) o desde arriba (al bajar), en dos
+   saltos, como las ruedas del contador mecanico. */
+.letras-pantalla--sube .letras-glifo {
+  animation: rueda-sube var(--duracion-rueda) linear both;
+}
+
+.letras-pantalla--baja .letras-glifo {
+  animation: rueda-baja var(--duracion-rueda) linear both;
+}
+
+/* Saltos duros, como `jugo-golpe`: cada tramo se queda quieto y salta al siguiente. */
+@keyframes rueda-sube {
+  0%,
+  49% {
+    translate: 0 110%;
+  }
+
+  50%,
+  99% {
+    translate: 0 50%;
+  }
+
+  100% {
+    translate: 0 0;
+  }
+}
+
+@keyframes rueda-baja {
+  0%,
+  49% {
+    translate: 0 -110%;
+  }
+
+  50%,
+  99% {
+    translate: 0 -50%;
+  }
+
+  100% {
+    translate: 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .letras-pantalla:focus-within .letras-cursor {
+    animation: none;
+  }
 }
 
 .letras-listo {
@@ -18001,7 +18111,21 @@ html.incrustado .ejes-acciones > :not(.primario, .secundario) {
 }
 
 .letras-anotado {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-1);
   margin: var(--espacio-2) 0 0;
+  color: var(--cat-mitologia);
+}
+
+.letras-anotado-rotulo {
   font-family: var(--fuente-rotulada);
-  letter-spacing: 0.06em;
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--texto-tenue);
+}
+
+.letras-anotado-glifo {
+  --px: 6px;
 }

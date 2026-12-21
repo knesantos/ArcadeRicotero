@@ -16,6 +16,8 @@
 >   milésimas más chicas) y en el resultado el total cuenta con el mismo partido. Mientras se adivina sigue sin
 >   reloj a la vista. Después del total, la tabla de los diez de este aparato (`localStorage`, una por pozo):
 >   manda el puntaje y desempata el reloj; si entrás, tres casillas con flechas y teclado, guardadas al toque.
+>   La pantalla de iniciales y la tabla van en la letra de cuadraditos del fichín (`letra-pixel.ts`), con cursor
+>   que titila, rueda que gira y clic de tecla.
 >   Código: `src/lib/tema/records.ts` (+ test), `reloj.ts`, `RECORDS` en `copy.ts`, la isla y `juego.css`.
 > - **Verificado:** `npm test` (2830), `check`, `build`; dos vueltas en el navegador (1024 × 768 y 375 × 812).
 > - **Falta:** el visto de `contenido` a `RECORDS`, un teléfono de verdad, y pasar el display y la tabla al lienzo.

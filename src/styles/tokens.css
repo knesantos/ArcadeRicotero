@@ -2142,6 +2142,10 @@
   --duracion-creditos: 7s; /* lo que tardan en subir los creditos del final de Skayboy y Poligirl: medio segundo por renglon */
   --duracion-inercia: 900ms;
   --duracion-cuenta: 600ms;
+  /* La pantalla de iniciales de "Adiviná el tema" (`D-103`): el cursor titila en dos tiempos
+     secos, y la rueda de la letra gira en dos saltos. */
+  --duracion-titila: 1s;
+  --duracion-rueda: 160ms;
   /* INFORMACION, no movimiento (como `--pausa-eleccion`): lo que espera el audio nuevo despues
      de un error o de un acierto, para que el ruido del golpe o del sello nunca caiga encima
      de la musica. Por eso el corte de movimiento reducido no lo toca. La lee la isla. */
@@ -2620,5 +2624,6 @@ a[role='button'] {
     --duracion-creditos: 0ms;
     --duracion-inercia: 0ms;
     --duracion-cuenta: 0ms;
+    --duracion-rueda: 0ms;
   }
 }

@@ -300,7 +300,8 @@ export const RECORDS = {
   entraste: 'Dejá tus tres letras en la pared.',
   /** El botón que cierra el editor. Las letras ya quedaron guardadas al tocarlas. */
   anota: 'Anotá',
-  anotado: (letras: string) => `Anotado: ${letras}.`,
+  /** Lo que queda en lugar del editor: el rótulo, y al lado las letras prendidas en cuadraditos. */
+  anotadoRotulo: 'Anotado',
   /** Lo que oye el lector de pantalla cuando la vuelta entra. */
   anuncio: (n: number) => `Entraste en el puesto ${n} de los diez mejores.`,
   titulo: 'Los diez mejores de este aparato',

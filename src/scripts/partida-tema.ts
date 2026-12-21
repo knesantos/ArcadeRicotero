@@ -81,6 +81,7 @@ import { anunciador } from '../lib/sitio/anunciar.ts';
 import { anuncioErrado, anuncioRevelacion } from '../lib/tema/anuncio.ts';
 import { nombreArchivo } from '../lib/tarjeta/plan.ts';
 import { dibujarTarjeta } from './tarjeta.ts';
+import { letraPixel } from './letra-pixel.ts';
 import { incrustado, postearEnX } from './en-x.ts';
 import {
   armarEstampa,
@@ -1919,11 +1920,18 @@ function armarLosDiez(aciertos: number): HTMLElement | null {
       ...tabla.map((m, i) => {
         const propia = m.id === marca.id;
         const fila = el('li', `los-diez-fila${propia ? ' los-diez-fila--vos' : ''}`);
+        // Cada celda se prende en cuadraditos (`letra-pixel.ts`) y dice lo mismo en texto para el
+        // lector de pantalla: el dibujo va escondido.
+        const celda = (clase: string, texto: string): HTMLElement => {
+          const c = el('span', clase);
+          c.append(letraPixel(texto), el('span', 'solo-lector', texto));
+          return c;
+        };
         fila.append(
-          el('span', 'los-diez-puesto', String(i + 1).padStart(2, '0')),
-          el('span', 'los-diez-letras', m.iniciales),
-          el('span', 'los-diez-tiempo', duracion(m.ms)),
-          el('span', 'los-diez-puntos', RECORDS.puntos(m.puntos)),
+          celda('los-diez-puesto', String(i + 1).padStart(2, '0')),
+          celda('los-diez-letras', m.iniciales),
+          celda('los-diez-tiempo', duracion(m.ms)),
+          celda('los-diez-puntos', RECORDS.puntos(m.puntos)),
         );
         // La fila propia no se marca solo con color: dice "vos".
         if (propia) fila.append(el('span', 'los-diez-vos', RECORDS.vos));
@@ -1955,22 +1963,41 @@ function nombreDelDisco(disco: string): string {
 }
 
 /**
- * Las tres casillas del fichin: cada una con su flecha arriba y abajo, que giran la letra como
- * una rueda, y un campo de una letra para escribirla directo (en el telefono abre el teclado).
- * Escribir una letra pasa a la casilla siguiente. Cada cambio se guarda al toque.
+ * Las tres casillas del fichin, como la pantalla de iniciales de los ochenta (pedido del usuario,
+ * 2026-12-20: *"que la sensacion de dejar las letras sea mas vintage mas fichin"*).
+ *
+ * Cada casilla muestra su letra prendida en cuadraditos (`letra-pixel.ts`), con un cursor que
+ * titila abajo de la que esta elegida. Las flechas giran la letra como una rueda: la vieja se va
+ * para un lado, la nueva entra por el otro, en dos saltos, y cada giro hace el clic de una tecla.
+ * Abajo del dibujo hay un campo de una letra, transparente, para escribirla directo (en el
+ * telefono abre el teclado); escribir pasa a la casilla siguiente. Cada cambio se guarda al toque,
+ * y "Anota" estampa el sello y cierra el editor. Con movimiento reducido no titila ni gira.
  */
 function armarEditorDeLetras(marca: Marca, alCambiar: (tabla: readonly Marca[]) => void): HTMLElement {
   const editor = el('div', 'letras');
   const casillas = el('div', 'letras-casillas');
   const campos: HTMLInputElement[] = [];
-  let letras = [...marca.iniciales];
+  const pantallas: HTMLElement[] = [];
+  const letras = [...marca.iniciales];
 
   const guardar = (): void => {
     alCambiar(renombrar(guardado(), discoElegido, marca.id, letras.join('')));
   };
-  const poner = (i: number, letra: string): void => {
+  const dibujar = (i: number, sentido: 0 | 1 | -1): void => {
+    const pantalla = pantallas[i]!;
+    pantalla.querySelector('svg')?.remove();
+    pantalla.prepend(letraPixel(letras[i]!, 'pixel letras-glifo'));
+    pantalla.classList.remove('letras-pantalla--sube', 'letras-pantalla--baja');
+    if (sentido === 0) return;
+    // Volver a leer el ancho reinicia la animacion aunque se toque la misma flecha dos veces.
+    void pantalla.offsetWidth;
+    pantalla.classList.add(sentido > 0 ? 'letras-pantalla--sube' : 'letras-pantalla--baja');
+  };
+  const poner = (i: number, letra: string, sentido: 0 | 1 | -1): void => {
     letras[i] = letra;
     campos[i]!.value = letra;
+    dibujar(i, sentido);
+    efecto('tecla');
     guardar();
   };
 
@@ -1982,6 +2009,7 @@ function armarEditorDeLetras(marca: Marca, alCambiar: (tabla: readonly Marca[]) 
     const abajo = el('button', 'letras-flecha', '▼');
     abajo.type = 'button';
     abajo.setAttribute('aria-label', RECORDS.anterior(i + 1));
+    const pantalla = el('label', 'letras-pantalla');
     const campo = el('input', 'letras-letra');
     campo.type = 'text';
     campo.value = letras[i]!;
@@ -1989,8 +2017,14 @@ function armarEditorDeLetras(marca: Marca, alCambiar: (tabla: readonly Marca[]) 
     campo.spellcheck = false;
     campo.setAttribute('autocapitalize', 'characters');
     campo.setAttribute('aria-label', RECORDS.letra(i + 1, LETRAS));
-    arriba.addEventListener('click', () => poner(i, girar(letras[i]!, 1)));
-    abajo.addEventListener('click', () => poner(i, girar(letras[i]!, -1)));
+    const cursor = el('span', 'letras-cursor');
+    cursor.setAttribute('aria-hidden', 'true');
+    pantalla.append(campo, cursor);
+    pantallas.push(pantalla);
+    campos.push(campo);
+
+    arriba.addEventListener('click', () => poner(i, girar(letras[i]!, 1), 1));
+    abajo.addEventListener('click', () => poner(i, girar(letras[i]!, -1), -1));
     campo.addEventListener('focus', () => campo.select());
     campo.addEventListener('input', () => {
       const ultima = [...campo.value].pop() ?? '';
@@ -1999,16 +2033,16 @@ function armarEditorDeLetras(marca: Marca, alCambiar: (tabla: readonly Marca[]) 
         campo.value = letras[i]!;
         return;
       }
-      poner(i, valida);
+      poner(i, valida, 0);
       campos[i + 1]?.focus();
     });
     campo.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowUp') {
         e.preventDefault();
-        poner(i, girar(letras[i]!, 1));
+        poner(i, girar(letras[i]!, 1), 1);
       } else if (e.key === 'ArrowDown') {
         e.preventDefault();
-        poner(i, girar(letras[i]!, -1));
+        poner(i, girar(letras[i]!, -1), -1);
       } else if (e.key === 'ArrowRight') {
         campos[i + 1]?.focus();
       } else if (e.key === 'ArrowLeft' || (e.key === 'Backspace' && campo.selectionStart === 0)) {
@@ -2017,16 +2051,22 @@ function armarEditorDeLetras(marca: Marca, alCambiar: (tabla: readonly Marca[]) 
         listo.click();
       }
     });
-    campos.push(campo);
-    casilla.append(arriba, campo, abajo);
+    casilla.append(arriba, pantalla, abajo);
     casillas.append(casilla);
+    dibujar(i, 0);
   }
 
   const listo = el('button', 'primario letras-listo', RECORDS.anota);
   listo.type = 'button';
   listo.addEventListener('click', () => {
     guardar();
-    const anotado = el('p', 'letras-anotado', RECORDS.anotado(letras.join('')));
+    efecto('sello');
+    const anotado = el('p', 'letras-anotado');
+    anotado.append(
+      el('span', 'letras-anotado-rotulo', RECORDS.anotadoRotulo),
+      letraPixel(letras.join(''), 'pixel letras-anotado-glifo'),
+      el('span', 'solo-lector', letras.join('')),
+    );
     anotado.tabIndex = -1;
     editor.replaceWith(anotado);
     anotado.focus({ preventScroll: true });
