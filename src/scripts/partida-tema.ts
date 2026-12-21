@@ -75,6 +75,8 @@ import {
   LUGARES,
   type Marca,
 } from '../lib/tema/records.ts';
+import { pozoDe, type FilaGlobal } from '../lib/tema/global.ts';
+import { abrirVuelta, cambiarLetras, cerrarVuelta } from './tabla-global.ts';
 import { claseDisco } from '../lib/tema/paleta.ts';
 import { armarVuelta } from '../lib/tema/vuelta.ts';
 import { anunciador } from '../lib/sitio/anunciar.ts';
@@ -173,6 +175,11 @@ let recorridos: Array<Array<'fallo' | 'paso'>> = [];
 const cronometro = new Cronometro();
 /** Uno por tema: cuánto tardó el jugador en cerrarlo, en milisegundos. */
 let tiempos: number[] = [];
+/**
+ * La vuelta abierta en la tabla de todos (`D-104`): la promesa de su número, que llega cuando
+ * contesta el servidor. `null` cuando la vuelta no va a la tabla (reto, sin fin).
+ */
+let vueltaGlobal: Promise<string | null> | null = null;
 /**
  * El reto que se está corriendo (`D-97`): los temas del otro, en su orden, y su marca. `null`
  * es una vuelta como siempre, sorteada. Lo carga el link al abrir la página; "Otra vuelta"
@@ -443,6 +450,8 @@ function comenzar(): void {
   recorridos = [];
   tiempos = [];
   racha = 0;
+  // La tabla de todos anota la hora de arranque en el servidor: se abre antes del primer tema.
+  vueltaGlobal = reto || sinFin ? null : abrirVuelta(pozoDe(discoElegido), ronda.map((t) => t.slug));
   armarPantalla();
   mostrar(zonaPartida);
   arrancarTema();
@@ -1893,12 +1902,16 @@ function pintarTiempo(pieza: HTMLElement, ms: number): void {
 }
 
 /**
- * La tabla de los diez mejores de este aparato, con el editor de las tres letras si la vuelta
- * entro (`records.ts`). La vuelta se anota apenas termina, con las ultimas letras usadas; tocar
- * las flechas o escribir cambia esa fila al toque, y "Anota" cierra el editor. Sin
- * `localStorage`, o con la tabla vacia y una vuelta que no entra, no hay nada que mostrar.
+ * Los diez mejores: primero la tabla de todos (`D-104`), después la de este aparato
+ * (`records.ts`), y el editor de las tres letras si la vuelta entro en alguna de las dos.
+ *
+ * La de este aparato se arma al toque. La de todos llega cuando contesta el servidor: mientras
+ * tanto dice que esta anotando, y sin red dice que no contesta y la vuelta queda en el aparato.
+ * Las letras arrancan en las ultimas usadas; cambiarlas reescribe las dos filas, y "Anota" cierra
+ * el editor. Una vuelta de cero puntos no entra en ninguna, y entonces no hay nada que mostrar.
  */
 function armarLosDiez(aciertos: number): HTMLElement | null {
+  if (puntaje === 0) return null;
   const g = guardado();
   const marca: Marca = {
     id: `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`,
@@ -1910,51 +1923,123 @@ function armarLosDiez(aciertos: number): HTMLElement | null {
     cuando: Date.now(),
   };
   const anotada = anotarEnLaTabla(g, discoElegido, marca);
-  if (!anotada || anotada.tabla.length === 0) return null;
+  const letras = { actuales: marca.iniciales };
 
   const caja = el('section', 'los-diez');
-  caja.setAttribute('aria-labelledby', 'los-diez-titulo');
-  const lista = el('ol', 'los-diez-lista');
-  const pintarLista = (tabla: readonly Marca[]): void => {
-    lista.replaceChildren(
-      ...tabla.map((m, i) => {
-        const propia = m.id === marca.id;
-        const fila = el('li', `los-diez-fila${propia ? ' los-diez-fila--vos' : ''}`);
-        // Cada celda se prende en cuadraditos (`letra-pixel.ts`) y dice lo mismo en texto para el
-        // lector de pantalla: el dibujo va escondido.
-        const celda = (clase: string, texto: string): HTMLElement => {
-          const c = el('span', clase);
-          c.append(letraPixel(texto), el('span', 'solo-lector', texto));
-          return c;
-        };
-        fila.append(
-          celda('los-diez-puesto', String(i + 1).padStart(2, '0')),
-          celda('los-diez-letras', m.iniciales),
-          celda('los-diez-tiempo', duracion(m.ms)),
-          celda('los-diez-puntos', RECORDS.puntos(m.puntos)),
-        );
-        // La fila propia no se marca solo con color: dice "vos".
-        if (propia) fila.append(el('span', 'los-diez-vos', RECORDS.vos));
-        return fila;
-      }),
-    );
-  };
+  caja.setAttribute('aria-labelledby', 'los-diez-titulo-todos');
+  const sellos = el('div', 'los-diez-sellos');
+  const cabeza = el('div', 'los-diez-cabeza');
+  cabeza.append(sellos);
+  caja.append(cabeza);
 
-  if (anotada.puesto !== null) {
-    caja.append(el('p', 'los-diez-puesto-rotulo', RECORDS.puesto(anotada.puesto, LUGARES)));
-    caja.append(el('h3', 'los-diez-entraste', RECORDS.entraste));
-    caja.append(armarEditorDeLetras(marca, (tabla) => pintarLista(tabla)));
+  // La de todos: un titulo, una linea de estado y la lista, que se llena cuando contesta.
+  const tituloTodos = el('h3', 'los-diez-titulo', RECORDS.tituloTodos);
+  tituloTodos.id = 'los-diez-titulo-todos';
+  const estadoTodos = el('p', 'los-diez-pie', RECORDS.anotandoTodos);
+  estadoTodos.setAttribute('role', 'status');
+  const listaTodos = el('ol', 'los-diez-lista');
+  caja.append(tituloTodos, estadoTodos, listaTodos);
+
+  // La de este aparato, abajo: la del fichin del bar.
+  const listaAparato = el('ol', 'los-diez-lista');
+  const pintarAparato = (tabla: readonly Marca[]): void =>
+    filasDeLosDiez(listaAparato, tabla.map((m) => ({ ...m, vos: m.id === marca.id })));
+  if (anotada && anotada.tabla.length > 0) {
+    caja.append(el('h3', 'los-diez-titulo', RECORDS.titulo), listaAparato);
+    pintarAparato(anotada.tabla);
+  }
+  if (discoElegido) caja.append(el('p', 'los-diez-pie', RECORDS.pozo(nombreDelDisco(discoElegido))));
+  caja.append(el('p', 'los-diez-pie', RECORDS.regla));
+
+  // El editor aparece una sola vez, cuando la vuelta entra en la primera de las dos tablas.
+  let idGlobal: string | null = null;
+  let entroGlobal = false;
+  let editor: HTMLElement | null = null;
+  let envio = 0;
+  const alCambiar = (nuevas: string): void => {
+    letras.actuales = nuevas;
+    if (anotada?.puesto != null) pintarAparato(renombrar(guardado(), discoElegido, marca.id, nuevas));
+    if (idGlobal && entroGlobal) {
+      // Las flechas giran rapido: se manda la ultima, un rato despues del ultimo toque.
+      window.clearTimeout(envio);
+      const id = idGlobal;
+      envio = window.setTimeout(async () => {
+        const tabla = await cambiarLetras(id, letras.actuales);
+        if (tabla) filasDeLosDiez(listaTodos, tabla);
+      }, 600);
+    }
+  };
+  const abrirEditor = (): void => {
+    if (editor) return;
+    editor = armarEditorDeLetras(letras.actuales, alCambiar);
+    cabeza.append(el('h3', 'los-diez-entraste', RECORDS.entraste), editor);
+  };
+  if (anotada?.puesto != null) {
+    sellos.append(el('p', 'los-diez-puesto-rotulo', RECORDS.puesto(anotada.puesto)));
+    abrirEditor();
     decir(RECORDS.anuncio(anotada.puesto));
   }
-  const titulo = el('h3', 'los-diez-titulo', RECORDS.titulo);
-  titulo.id = 'los-diez-titulo';
-  caja.append(titulo);
-  if (discoElegido) caja.append(el('p', 'los-diez-pie', RECORDS.pozo(nombreDelDisco(discoElegido))));
-  pintarLista(anotada.tabla);
-  caja.append(lista);
-  if (anotada.puesto === null) caja.append(el('p', 'los-diez-pie', RECORDS.afuera));
-  caja.append(el('p', 'los-diez-pie', RECORDS.regla));
+
+  const ms = tiempos.map((t) => Math.round(t));
+  void (vueltaGlobal ?? Promise.resolve(null))
+    .then((id) => {
+      idGlobal = id;
+      return id ? cerrarVuelta(id, { pasos: marcador, ms, iniciales: letras.actuales }) : null;
+    })
+    .then((cierre) => {
+      if (!cierre) {
+        estadoTodos.textContent = RECORDS.sinTodos;
+        listaTodos.remove();
+        return;
+      }
+      filasDeLosDiez(listaTodos, cierre.tabla);
+      entroGlobal = cierre.puesto !== null && cierre.puesto <= LUGARES;
+      if (entroGlobal) {
+        estadoTodos.remove();
+        sellos.prepend(el('p', 'los-diez-puesto-rotulo los-diez-puesto-rotulo--todos', RECORDS.puestoTodos(cierre.puesto!)));
+        decir(RECORDS.anuncioTodos(cierre.puesto!));
+        abrirEditor();
+        // Si las letras cambiaron mientras contestaba, la fila nueva se pone al dia.
+        if (letras.actuales !== marca.iniciales) alCambiar(letras.actuales);
+      } else {
+        estadoTodos.textContent = cierre.puesto ? RECORDS.afueraTodos(cierre.puesto) : RECORDS.afuera;
+      }
+    });
   return caja;
+}
+
+/** Una fila de cualquiera de las dos tablas: lo que comparten la del aparato y la de todos. */
+interface FilaDeLosDiez {
+  readonly iniciales: string;
+  readonly ms: number;
+  readonly puntos: number;
+  readonly vos?: boolean;
+}
+
+/**
+ * Pinta las filas de una tabla. Cada celda se prende en cuadraditos (`letra-pixel.ts`) y dice lo
+ * mismo en texto para el lector de pantalla: el dibujo va escondido. La fila propia no se marca
+ * solo con color: dice "vos".
+ */
+function filasDeLosDiez(lista: HTMLElement, filas: readonly FilaDeLosDiez[] | readonly FilaGlobal[]): void {
+  lista.replaceChildren(
+    ...(filas as readonly FilaDeLosDiez[]).map((m, i) => {
+      const fila = el('li', `los-diez-fila${m.vos ? ' los-diez-fila--vos' : ''}`);
+      const celda = (clase: string, texto: string): HTMLElement => {
+        const c = el('span', clase);
+        c.append(letraPixel(texto), el('span', 'solo-lector', texto));
+        return c;
+      };
+      fila.append(
+        celda('los-diez-puesto', String(i + 1).padStart(2, '0')),
+        celda('los-diez-letras', m.iniciales),
+        celda('los-diez-tiempo', duracion(m.ms)),
+        celda('los-diez-puntos', RECORDS.puntos(m.puntos)),
+      );
+      if (m.vos) fila.append(el('span', 'los-diez-vos', RECORDS.vos));
+      return fila;
+    }),
+  );
 }
 
 /** El nombre del disco elegido, para el titulo de su tabla. */
@@ -1973,16 +2058,14 @@ function nombreDelDisco(disco: string): string {
  * telefono abre el teclado); escribir pasa a la casilla siguiente. Cada cambio se guarda al toque,
  * y "Anota" estampa el sello y cierra el editor. Con movimiento reducido no titila ni gira.
  */
-function armarEditorDeLetras(marca: Marca, alCambiar: (tabla: readonly Marca[]) => void): HTMLElement {
+function armarEditorDeLetras(iniciales: string, alCambiar: (letras: string) => void): HTMLElement {
   const editor = el('div', 'letras');
   const casillas = el('div', 'letras-casillas');
   const campos: HTMLInputElement[] = [];
   const pantallas: HTMLElement[] = [];
-  const letras = [...marca.iniciales];
+  const letras = [...iniciales];
 
-  const guardar = (): void => {
-    alCambiar(renombrar(guardado(), discoElegido, marca.id, letras.join('')));
-  };
+  const guardar = (): void => alCambiar(letras.join(''));
   const dibujar = (i: number, sentido: 0 | 1 | -1): void => {
     const pantalla = pantallas[i]!;
     pantalla.querySelector('svg')?.remove();

@@ -8683,3 +8683,47 @@ La pantalla de iniciales en cuadraditos se probó a 375 × 812 (flechas, teclado
 textos de `RECORDS` y `REVELACION.rotuloReloj` no tienen el visto de `contenido`. No se probó en un
 teléfono de verdad (el teclado en pantalla sobre las casillas). La hoja de componentes del lienzo no tiene
 todavía el display del reloj ni la tabla.
+
+## D-104 — La tabla de todos de «Adiviná el tema»: un Worker de Cloudflare con D1
+
+- **Fecha:** 2026-12-21
+- **Estado:** aceptada
+- **Contexto:** `D-103` dejó los diez mejores en cada aparato. El usuario, textual: *"Me explique mal,
+  quiero que el top sea global, osea entre las personas, me gusta un top personal tambien pero tiene que
+  ser entre todos"*. Eso choca con `D-02` y con `D-15`, que dejaron el ranking global fuera de alcance y
+  el sitio sin backend; `D-15` decía que, si algún día se quería ranking, ahí se discutía. Se le
+  presentaron tres caminos: Cloudflare (Worker + D1), Supabase (ya pago, pero el plan gratis pausa
+  proyectos quietos) y funciones de Vercel. Eligió Cloudflare.
+- **Decisión:**
+  1. **El sitio sigue estático en Vercel.** La tabla de todos es un Worker aparte, `fichin-tabla`, con
+     una base D1, en el plan gratis de la cuenta de Cloudflare conectada (`ondadatasoluciones`). El plan
+     gratis no se pausa por poco tráfico: el costo cero de `D-15` se mantiene. Atiende en
+     `https://fichin-tabla.ondadatasoluciones.workers.dev`.
+  2. **Todo es opcional.** Sin red, o con el Worker caído, el juego dice que la tabla de todos no
+     contesta y la vuelta queda en la del aparato (`records.ts`), que sigue igual.
+  3. **Sin cuentas** (los molinetes, `D-14`). Se guardan tres letras, puntos, tiempo, aciertos y el
+     pozo. Ni IP ni navegador; `global.test.ts` lo vigila.
+  4. **Cómo se defiende sin cuentas** (`src/lib/tema/global.ts`): la vuelta se abre en el servidor
+     con sus temas y la hora; el reloj del servidor es el techo del tiempo que se anota; los puntos los
+     recalcula el servidor con la escalera; hay un piso de 0,6 s por tema; cada vuelta se cierra una vez;
+     solo escribe el sitio (`Origin`). Un programa decidido igual puede jugar contra el servidor: para
+     un sitio de fans es proporcionado, y la basura se borra a mano (`servicios/tabla-global/README.md`).
+  5. **Las dos tablas, en el resultado:** primero la de todos, después la del aparato. El editor de
+     letras aparece si la vuelta entra en cualquiera de las dos y cambia las dos filas. Una tabla por
+     pozo, como la del aparato. El reto y el sin fin no anotan en ninguna.
+- **Alternativas descartadas:** Supabase, por la pausa del plan gratis (el motivo de `D-15`).
+  Funciones de Vercel, porque le sacan al sitio lo de ser puramente estático. Firmar las vueltas con
+  una clave en el cliente, porque la clave estaría a la vista en el JavaScript del sitio: no agrega nada.
+- **Consecuencias:**
+  - `D-02` y `D-15` quedan enmendadas para este caso; `CLAUDE.md` y `.claude/rules/codigo-juegos.md`
+    dicen la excepción.
+  - Cuando entra o sale un tema con audio hay que regenerar `servicios/tabla-global/src/pozo.json`
+    y volver a desplegar el Worker; `global.test.ts` falla si quedó viejo.
+  - El dominio de workers.dev nombra la cuenta de Cloudflare: se ve en los pedidos del navegador. Si
+    molesta, se le pone un dominio propio al Worker.
+  - El reel `DIF-36` se rehízo para anunciar la tabla de todos.
+- **Verificado:** el Worker entero contra una SQLite en memoria (`global.test.ts`, 15 tests); el Worker
+  desplegado, con vueltas de *Cordero atado* jugadas desde el navegador a 375 × 812: abre la vuelta,
+  la cierra, da el puesto entre todos, cambia las letras, y sin red avisa y sigue. Las marcas de
+  prueba se borraron de la base.
+- **Dueños:** la decisión es del usuario; el código, del hilo principal.

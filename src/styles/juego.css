@@ -17857,6 +17857,26 @@ html.incrustado .ejes-acciones > :not(.primario, .secundario) {
   rotate: 0.4deg;
 }
 
+.los-diez-sellos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-1);
+}
+
+.los-diez-sellos:empty {
+  display: none;
+}
+
+/* El de todos va lleno: es el que pesa. El del aparato, solo con borde. */
+.los-diez-puesto-rotulo--todos {
+  background: var(--cat-mitologia);
+  color: var(--fondo);
+}
+
+.los-diez-cabeza:has(.los-diez-sellos:empty):not(:has(.letras, .letras-anotado)) {
+  display: none;
+}
+
 .los-diez-puesto-rotulo {
   display: inline-block;
   margin: 0;
@@ -17884,6 +17904,10 @@ html.incrustado .ejes-acciones > :not(.primario, .secundario) {
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--texto-tenue);
+}
+
+.los-diez-cabeza:has(.los-diez-sellos:empty):not(:has(.letras, .letras-anotado)) + .los-diez-titulo {
+  margin-top: 0;
 }
 
 .los-diez > .los-diez-titulo:first-child {

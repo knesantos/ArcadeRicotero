@@ -295,7 +295,7 @@ export const RESULTADO = {
  */
 export const RECORDS = {
   /** El rótulo de arriba cuando la vuelta entra. */
-  puesto: (n: number, de: number) => `PUESTO ${n} DE ${de}`,
+  puesto: (n: number) => `PUESTO ${n} EN ESTE APARATO`,
   /** La línea que canta: la pared es la misma del afiche de la vuelta. */
   entraste: 'Dejá tus tres letras en la pared.',
   /** El botón que cierra el editor. Las letras ya quedaron guardadas al tocarlas. */
@@ -305,6 +305,14 @@ export const RECORDS = {
   /** Lo que oye el lector de pantalla cuando la vuelta entra. */
   anuncio: (n: number) => `Entraste en el puesto ${n} de los diez mejores.`,
   titulo: 'Los diez mejores de este aparato',
+  /** La tabla de todos (`D-104`): la que comparte la gente. */
+  tituloTodos: 'Los diez mejores de todos',
+  puestoTodos: (n: number) => `PUESTO ${n} ENTRE TODOS`,
+  anuncioTodos: (n: number) => `Entraste en el puesto ${n} de los diez mejores de todos.`,
+  /** Registro 3: lo que dice mientras contesta el servidor, y si no contesta. */
+  anotandoTodos: 'Anotando en la tabla de todos.',
+  sinTodos: 'La tabla de todos no contesta. Tu vuelta quedó en este aparato.',
+  afueraTodos: (n: number) => `Entre todos quedaste en el puesto ${n}.`,
   /** Cuando la tabla es de un disco y no de todos: una tabla por pozo. */
   pozo: (disco: string) => `Vueltas con ${disco}.`,
   /** La regla de la tabla, que es la del duelo del reto (`D-97` §3). */

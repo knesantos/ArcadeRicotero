@@ -5,9 +5,9 @@
 >
 > Regla: un estado **nunca baja por inferencia**. Solo el usuario degrada un estado.
 
-**Última actualización:** 2026-12-20
+**Última actualización:** 2026-12-21
 
-> ## ⏱️ ADIVINÁ EL TEMA AL MILISEGUNDO Y LOS DIEZ MEJORES (2026-12-20) — `D-103`, `T-549`
+> ## ⏱️ ADIVINÁ EL TEMA AL MILISEGUNDO Y LOS DIEZ MEJORES DE TODOS (2026-12-21) — `D-103`, `D-104`, `T-549`
 >
 > **Sin integrar:** rama `worktree-tema-fichin-tiempos`. Pedido del usuario: tiempo hasta el milisegundo, más
 > presencia visual (*"hay jugadores haciendo 9 segundos"*) y una tabla de los diez mejores con tres letras.
@@ -21,8 +21,15 @@
 >   El reel que lo anuncia es `DIF-36` (`public/redes/DIF-36.mp4`, 17 s, `npm run reels -- diez DIF-36`); falta
 >   ponerlo en el calendario de `difusion`.
 >   Código: `src/lib/tema/records.ts` (+ test), `reloj.ts`, `RECORDS` en `copy.ts`, la isla y `juego.css`.
-> - **Verificado:** `npm test` (2830), `check`, `build`; dos vueltas en el navegador (1024 × 768 y 375 × 812).
+> - **La tabla de todos (`D-104`):** a pedido del usuario el top es entre toda la gente. Worker `fichin-tabla` + D1
+>   en Cloudflare (plan gratis, cuenta `ondadatasoluciones`), ya desplegado y vacío. Código en
+>   `servicios/tabla-global/` (README con cómo redesplegar y borrar una marca) y reglas en `src/lib/tema/global.ts`.
+>   El resultado muestra primero la de todos y después la del aparato; sin red, sigue con la del aparato.
+>   **Si entra un tema con audio**, regenerar `pozo.json` y redesplegar (falla `global.test.ts`).
+> - **Verificado:** `npm test`, `check`, `build`; vueltas en el navegador (1024 × 768 y 375 × 812), y contra el Worker
+>   real: abrir, cerrar, puesto entre todos, cambio de letras y el caso sin red.
 > - **Falta:** el visto de `contenido` a `RECORDS`, un teléfono de verdad, y pasar el display y la tabla al lienzo.
+>   Con tráfico de verdad, mirar si aparece basura en la tabla de todos.
 
 > ## 📲 EL FICHÍN EN EL BOLSILLO (2026-12-18) — `D-100`, `D-101`, `T-547`
 >
