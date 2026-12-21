@@ -24,6 +24,7 @@ import '../../styles/juego.css';
 import '../../styles/sitio.css';
 import { catalogo, type Manifiesto } from '../../lib/tema/catalogo.ts';
 import { PANTALLA_0, PARTIDA, SIN_FIN } from '../../lib/tema/copy.ts';
+import { LLEVATELO } from '../../lib/sin-conexion/copy.ts';
 import Cabeza from '../../components/Cabeza.astro';
 import FranjaEnX from '../../components/FranjaEnX.astro';
 import PieImprenta from '../../components/PieImprenta.astro';
@@ -182,6 +183,8 @@ const bajadaCorta = (() => {
                 <button id="jugar-sin-fin" class="secundario sin-fin-boton" type="button" aria-describedby="sin-fin-regla">{SIN_FIN.boton}</button>
                 <p id="sin-fin-regla" class="sin-fin-regla">{SIN_FIN.regla}</p>
               </div>
+              {/* Debajo del botón y no arriba: la primera pantalla está medida (`UX-24`). */}
+              <a class="sin-senal" href="/llevatelo/">{LLEVATELO.puertaTema}</a>
             </>
           ) : (
             <div class="feedback no falta-audio">
@@ -301,6 +304,13 @@ const bajadaCorta = (() => {
         z-index: 3;
         padding-bottom: var(--espacio-1);
         background: var(--fondo);
+      }
+      .sin-senal {
+        display: block;
+        min-height: var(--toque-min);
+        line-height: var(--toque-min);
+        text-align: center;
+        color: var(--texto-tenue);
       }
       /* La tecla de arrancar, como las de la partida: al apretar baja 2 px y la tinta se
          aclara un poco. Sin canto debajo (`D-64`, la sombra salió de todos lados). */

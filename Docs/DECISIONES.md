@@ -8545,6 +8545,72 @@ el respaldo del portapapeles. Los textos de `RETO` en `src/lib/tema/copy.ts` no 
   temas); puntos que bajan con cada tema que avanzás (el pedido dice que la gracia es la distancia, no
   el puntaje, y la escalera ya castiga pedir audio); y una pantalla aparte para el modo (es el mismo
   juego con otra regla de salida).
+## D-100 — El fichín en el bolsillo: el ícono en la pantalla de inicio y los juegos sin señal
+
+**Fecha:** 2026-12-18 · **Tarea:** `T-547` · **Decide:** el usuario (el pedido) y el hilo principal (cómo).
+
+Pedido del usuario, textual: *"hay que hacer un video para instagram de como hacer para guardarla en
+favorito y que parezca una app, tambien hay que pensar en la funcionalidad de poder jugar sin
+conexion [...] poder jugar sin conexion al adivina el tema seria muy bueno"*.
+
+1. **Se instala como una app.** El sitio trae su ficha (`/manifest.webmanifest`) y los íconos de
+   Android. Antes tenía solo el ícono del iPhone y se abría como una pestaña más. El nombre de abajo
+   del ícono es «Fichín».
+2. **`/llevatelo/`** muestra los pasos de cada teléfono, con los nombres que usa el teléfono, y
+   tiene el botón que baja los juegos. Se entra desde la tercera cinta del portal y desde abajo del
+   botón de «Adiviná el tema».
+3. **Se bajan los once juegos**, no solo «Adiviná el tema»: son 15 MB, 7,6 de los recortes de ese juego
+   y 2,4 de la música de 8 bits (`D-101`). Quedan afuera los temas enteros, la Redondopedia, el bestiario y las letras con acordes.
+   «Último bondi» suena con sus dos pedazos de repuesto.
+4. **Se baja solo si la persona lo pide.** Nadie gasta 15 MB de datos por entrar. Y el guardián
+   (`/sw.js`, un *service worker*) se instala recién ahí: quien no lo pidió no lo tiene, así que un
+   error en esa pieza no le puede romper el sitio.
+5. **La lista sale del build** (`src/integraciones/sin-conexion.ts`): parte de las pantallas de juego
+   y sigue lo que nombran. Un juego o un recorte nuevo entra solo.
+6. **Con señal se ve siempre lo último.** Las pantallas van primero a la red; la copia sale si no hay
+   red o si tarda más de cuatro segundos. Cuando el sitio cambia, se baja solo lo que cambió.
+7. **En iPhone la bajada se hace desde el ícono**, no desde Safari: la app de la pantalla de inicio
+   guarda sus cosas aparte (https://webkit.org/blog/14403/updates-to-storage-policy/), y lo bajado en
+   Safari no aparecería. La pantalla lo dice y ahí no muestra el botón.
+
+**Molinetes (`D-14`):** nada de esto hace falta para jugar, y no pide cuenta ni tienda.
+
+**Consecuencia para `D-14`:** lo que alguien bajó queda en su teléfono aunque el sitio se dé de baja.
+`BAJAR-EL-SITIO.md` dice cómo se borra también de ahí.
+
+**Verificado** con `chrome-headless-shell` a 375 × 812: se bajaron los juegos, se apagó el servidor, y
+abrieron los once; «Adiviná el tema» se jugó entero (los recortes sonaron y las tapas se vieron). Con
+una versión nueva en la que cambió una pantalla, se pidió solo esa. `sin-conexion.test.ts` cubre la
+lista, el modo sin red y el audio por pedazos que exige Safari.
+
+**Queda:** probarlo en un iPhone y en un Android de verdad, que desde acá no se puede. Los textos no
+tienen el visto de `contenido`.
+
+## D-101 — Los juegos de pixel y el reel suenan con «Ji ji ji» en 8 bits
+
+**Fecha:** 2026-12-18 · **Tarea:** `T-547` · **Decide:** el usuario (que sea un 8 bits de verdad) y el hilo principal (cuál y dónde).
+
+Al usuario no le gustó la música de fichín inventada (*"creo que es mejor o dejar un tema o armar un 8bits
+o buscar un 8bits real de los redondos"*), encontró una compilación en YouTube y pidió *"usemos un tema de
+estos de 8 bits para los juegos y para los videos"*.
+
+1. **El tema es «Ji ji ji»**, el más reconocible de los ocho de la compilación. Es
+   `public/audio/8bits/jijiji.mp3`: 3:56, mono, 2,4 MB.
+2. **Suena en los dos juegos de pixel**, mientras se juega. En «Último bondi» reemplaza el arpegio que
+   armaba el sitio (cambia ese punto de `D-94`); el menú y las cinemáticas siguen con «Gualicho». En
+   «Skayboy y Poligirl» es nueva: desde que se sacó la cinta no tenía música.
+3. **Se calla con lo que ya había**: el sello de sonido de «Último bondi» y la tecla del menú de
+   «Skayboy», que ahora dice «Apagá el sonido» porque calla todo. En pausa y en el menú no suena.
+4. **«Adiviná el tema» no la usa**: ahí la grabación original es el juego.
+5. **También sin señal**: entra en la bajada de `D-100`.
+6. **El reel `DIF-33`** usa el mismo archivo, sin pitidos encima.
+
+**Procedencia:** «Redondos en 8 Bit, Pixel Art & Chiptune Compilation!», de YouTube, bajada por el usuario.
+**Falta el nombre del canal** para darle crédito. Si llega un reclamo, se baja (`D-14`).
+
+**Verificado** en `chrome-headless-shell` con la política de sonido de un teléfono: arranca con el primer
+toque, para en el menú, retoma donde estaba y se calla con la tecla, con señal y sin señal. `ocho-bits.test.ts`
+cubre lo mismo. Nadie la escuchó todavía: el volumen está puesto por medición.
 
 ## D-103 — Adiviná el tema al milisegundo, y los diez mejores con tres letras
 
