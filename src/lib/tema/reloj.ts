@@ -52,27 +52,32 @@ export const TOPE_MINUTOS = 99;
  * hay jugadores haciendo 9 segundos"*. Con vueltas de nueve segundos, el segundo entero deja a
  * media tabla empatada, y la tabla de los diez mejores (`records.ts`) desempata por reloj.
  *
- * Abajo del minuto va `9,412 s`; arriba, `1 m 04,210 s`, con el cero adelante, que es como se
- * lee un tiempo y como se alinea una columna. La coma es la decimal de acá. Las tres cifras van
- * siempre, aunque sean ceros: un reloj que a veces dice `9,4 s` y a veces `9,412 s` parece roto.
- * La décima de la escalera de audio (`0,1 s`) no se confunde: tiene una cifra y dice de audio.
+ * Abajo del minuto va `9,412 s`, con las tres cifras siempre, aunque sean ceros: un reloj que a
+ * veces dice `9,4 s` y a veces `9,412 s` parece roto. La coma es la decimal de acá. La décima de
+ * la escalera de audio (`0,1 s`) no se confunde: tiene una cifra y dice de audio.
+ *
+ * **Desde el minuto, sin milésimas:** `1 m 04 s`, redondeado al segundo y con el cero adelante,
+ * que es como se lee un tiempo y como se alinea una columna. Lo pidió el usuario al verlo
+ * (2026-12-20): *"desp del minuto no importa los milisegundos"*. La tabla de los diez sigue
+ * ordenando al milisegundo: lo que se redondea es lo que se escribe.
  *
  * Quien pinta el número grande lo parte en la coma (`partirDuracion`): lo de antes va grande,
  * las milésimas más chicas, como el display de un fichín.
  */
 export function duracion(ms: Milisegundos): string {
   const total = Math.max(0, Math.round(ms));
-  const min = Math.floor(total / 60_000);
+  if (total < 60_000) {
+    return `${Math.floor(total / 1000)},${String(total % 1000).padStart(3, '0')} s`;
+  }
+  const totalSeg = Math.round(total / 1000);
+  const min = Math.floor(totalSeg / 60);
   if (min > TOPE_MINUTOS) return `+${TOPE_MINUTOS} m`;
-  const seg = Math.floor((total % 60_000) / 1000);
-  const mil = String(total % 1000).padStart(3, '0');
-  if (min === 0) return `${seg},${mil} s`;
-  return `${min} m ${String(seg).padStart(2, '0')},${mil} s`;
+  return `${min} m ${String(totalSeg % 60).padStart(2, '0')} s`;
 }
 
 /**
- * Una duración partida para dibujarla: lo grande (`9`, `1 m 04`) y lo chico (`,412 s`). Un
- * tiempo topeado no tiene milésimas y va entero en lo grande.
+ * Una duración partida para dibujarla: lo grande (`9`) y lo chico (`,412 s`). Desde el minuto
+ * no hay milésimas, y el tiempo va entero en lo grande (`1 m 04 s`).
  */
 export function partirDuracion(ms: Milisegundos): { readonly grande: string; readonly chico: string } {
   const texto = duracion(ms);

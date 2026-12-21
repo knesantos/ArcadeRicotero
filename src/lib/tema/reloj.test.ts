@@ -23,22 +23,27 @@ test('las fracciones de milisegundo se redondean, no se truncan', () => {
   assert.equal(duracion(9_999.6), '10,000 s');
 });
 
-test('arriba del minuto va con el cero adelante, para que la columna alinee', () => {
-  assert.equal(duracion(60_000), '1 m 00,000 s');
-  assert.equal(duracion(64_210), '1 m 04,210 s');
-  assert.equal(duracion(125_007), '2 m 05,007 s');
+test('desde el minuto va sin milesimas y con el cero adelante, para que la columna alinee', () => {
+  assert.equal(duracion(60_000), '1 m 00 s');
+  assert.equal(duracion(64_210), '1 m 04 s');
+  // Se redondea al segundo, no se trunca.
+  assert.equal(duracion(64_600), '1 m 05 s');
+  assert.equal(duracion(125_007), '2 m 05 s');
+  // Justo abajo del minuto todavia tiene milesimas; el redondeo que lo cruza, no.
+  assert.equal(duracion(59_999), '59,999 s');
+  assert.equal(duracion(59_999.6), '1 m 00 s');
 });
 
 test('un tiempo absurdo se topea en vez de imprimirse', () => {
   // Alguien dejo la pestania abierta y volvio al rato. No es un dato: es un accidente.
   assert.equal(duracion(200 * 60_000), `+${TOPE_MINUTOS} m`);
   // Justo abajo del tope todavia es un numero de verdad.
-  assert.equal(duracion(TOPE_MINUTOS * 60_000), '99 m 00,000 s');
+  assert.equal(duracion(TOPE_MINUTOS * 60_000), '99 m 00 s');
 });
 
 test('partirDuracion separa lo grande de las milesimas', () => {
   assert.deepEqual(partirDuracion(9_412), { grande: '9', chico: ',412 s' });
-  assert.deepEqual(partirDuracion(64_210), { grande: '1 m 04', chico: ',210 s' });
+  assert.deepEqual(partirDuracion(64_210), { grande: '1 m 04 s', chico: '' });
   assert.deepEqual(partirDuracion(200 * 60_000), { grande: `+${TOPE_MINUTOS} m`, chico: '' });
 });
 
@@ -113,5 +118,5 @@ test('leer no para el reloj', () => {
 test('el total de la vuelta es la suma de los temas', () => {
   assert.equal(total([]), 0);
   assert.equal(total([6_000, 11_000, 4_000, 43_000]), 64_000);
-  assert.equal(duracion(total([6_000, 11_000, 4_000, 43_000])), '1 m 04,000 s');
+  assert.equal(duracion(total([6_000, 11_000, 4_000, 43_000])), '1 m 04 s');
 });

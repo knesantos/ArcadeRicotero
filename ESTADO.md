@@ -12,7 +12,7 @@
 > **Sin integrar:** rama `worktree-tema-fichin-tiempos`. Pedido del usuario: tiempo hasta el milisegundo, más
 > presencia visual (*"hay jugadores haciendo 9 segundos"*) y una tabla de los diez mejores con tres letras.
 >
-> - **Qué hay:** `duracion()` escribe `9,412 s`; en la revelación el tiempo tiene su display (papel, borde grueso,
+> - **Qué hay:** `duracion()` escribe `9,412 s` (desde el minuto, `1 m 04 s`, sin milésimas); en la revelación el tiempo tiene su display (papel, borde grueso,
 >   milésimas más chicas) y en el resultado el total cuenta con el mismo partido. Mientras se adivina sigue sin
 >   reloj a la vista. Después del total, la tabla de los diez de este aparato (`localStorage`, una por pozo):
 >   manda el puntaje y desempata el reloj; si entrás, tres casillas con flechas y teclado, guardadas al toque.

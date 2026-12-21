@@ -8627,8 +8627,10 @@ cubre lo mismo. Nadie la escuchó todavía: el volumen está puesto por medició
 
 ### Lo que se decide
 
-1. **El tiempo se escribe al milisegundo, en todo el juego:** `9,412 s` y `1 m 04,210 s`, con las tres
-   cifras siempre (`duracion()` en `src/lib/tema/reloj.ts`). Cambia la revelación, el resultado, el
+1. **El tiempo se escribe al milisegundo, en todo el juego:** `9,412 s`, con las tres cifras siempre
+   (`duracion()` en `src/lib/tema/reloj.ts`). **Desde el minuto, sin milésimas:** `1 m 04 s`, redondeado
+   al segundo; lo corrigió el usuario al verlo, textual: *"desp del minunto no importa los milisegundos"*.
+   La tabla sigue ordenando al milisegundo: se redondea lo que se escribe, no lo que se mide. Cambia la revelación, el resultado, el
    resumen tema por tema, la tarjeta y el texto de compartir. El reto sigue en décimas (`D-97` §4): su
    link las lleva así y no se tocó.
 2. **Más presencia visual, sin reloj corriendo mientras se adivina.** La regla 1 de `reloj.ts` (corre
