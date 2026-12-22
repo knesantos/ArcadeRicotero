@@ -163,14 +163,6 @@
 > leen con `jsqr` hasta achicados a 260 px. Suma `qrcode` 1.5.4 a las dependencias de desarrollo. Falta: probarlos
 > impresos con un celular.
 
-> ## 🎴 MÁS O MENOS: UNA CONTRA LA OTRA (2026-12-21) — `D-110`
->
-> Rama `worktree-mas-o-menos-claro`, desde `main`, **sin integrar**. Pedido del usuario: no se entendía contra qué se
-> compara y la pregunta pesaba de más. En un duelo la pregunta nombra las dos cosas (`DUELO`, en `copy.ts`), cada ficha
-> dice qué es, en el medio va «contra» y cada tecla dice contra qué. Los duelos salen 3 de cada 4 veces (antes, la mitad).
-> Se reescribieron las preguntas que no decían de quién hablaban o se apoyaban en otra; ningún número cambió.
-> **Falta:** avisar a `arquitectura` y `producto` que `CTR-20` y el PRD todavía dicen "la mitad de las veces".
-
 > ## ⏱️ ADIVINÁ EL TEMA AL MILISEGUNDO Y LOS DIEZ MEJORES DE TODOS (2026-12-21) — `D-103`, `D-104`, `T-554`
 >
 > **Sin integrar:** rama `worktree-tema-fichin-tiempos`. Pedido del usuario: tiempo hasta el milisegundo, más
