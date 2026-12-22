@@ -85,6 +85,11 @@ export const EFECTOS: Readonly<Record<Evento, readonly Nota[]>> = {
     ['square', 160, 50, 0.04, 0.26, 0.4],
   ],
   pozo: [['sine', 480, 60, 0, 0.5, 0.9]],
+  // Sube y se va: el aire que se junta antes de la ráfaga.
+  viento: [
+    ['sine', 190, 430, 0, 0.5, 0.5],
+    ['sine', 430, 170, 0.45, 0.6, 0.5],
+  ],
   fueguito: [
     ['triangle', 330, 330, 0, 0.09, 0.8],
     ['triangle', 494, 494, 0.1, 0.18, 0.8],

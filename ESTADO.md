@@ -5,7 +5,20 @@
 >
 > Regla: un estado **nunca baja por inferencia**. Solo el usuario degrada un estado.
 
-**Última actualización:** 2026-12-18
+**Última actualización:** 2026-12-21
+
+> ## 🚌 ÚLTIMO BONDI: CUATRO CUADRAS MÁS, QUEDAN NUEVE (2026-12-19) — `D-94`, `T-549`
+>
+> **Con PR abierto, sin integrar**, desde el worktree `.claude/worktrees/ultimo-bondi` (rama `worktree-ultimo-bondi`).
+> Pedido del usuario: *"Hace mas niveles de ultimo bondi a finisterre"*.
+>
+> - **Qué hay:** el apagón (`BON-06`), los techos (`BON-07`), la feria (`BON-08`) y la costanera con viento (`BON-09`), cada
+>   una con su cinemática, intercaladas para que la noche siga terminando en el amanecer y el mismo final. Al perder,
+>   "Seguí desde acá" retoma esa cuadra con tres vidas y los puntos en cero (2026-12-21).
+> - **Verificado:** el piloto pasa las nueve y junta los 45 naipes; mirado en el navegador a 375 × 812. `npm test` (2821), `check` y `build` en verde.
+> - **Falta:** jugarlas con el dedo, escuchar los cuatro tramos nuevos del tema, y el visto de `contenido` a las cuatro
+>   líneas.
+> - **Al integrar:** `worktree-matamarcianos` (#124) también toca `src/lib/bondi/sonido.ts`.
 
 > ## 🏁 EL RETO DE «ADIVINÁ EL TEMA» (2026-12-17) — `D-97`, `T-545`
 >
