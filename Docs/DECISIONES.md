@@ -8614,7 +8614,7 @@ cubre lo mismo. Nadie la escuchó todavía: el volumen está puesto por medició
 
 ## D-103 — Adiviná el tema al milisegundo, y los diez mejores con tres letras
 
-- **Fecha:** 2026-12-20. **Tarea:** `T-549`. **Lo escribe:** el hilo principal, en la rama
+- **Fecha:** 2026-12-20. **Tarea:** `T-554`. **Lo escribe:** el hilo principal, en la rama
   `worktree-tema-fichin-tiempos`, sobre `main` en `2fc44ce`. Antes de numerar se miraron las ramas
   remotas, los worktrees y el checkout principal: `D-99` es de `worktree-dificultad-spotify`, `D-100` y
   `D-101` de `worktree-sin-conexion`, `D-102` de la tapa en `difusion/salida`, y `T-548` era el último.

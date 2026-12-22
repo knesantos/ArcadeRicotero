@@ -7,7 +7,7 @@
 
 **Última actualización:** 2026-12-21
 
-> ## ⏱️ ADIVINÁ EL TEMA AL MILISEGUNDO Y LOS DIEZ MEJORES DE TODOS (2026-12-21) — `D-103`, `D-104`, `T-549`
+> ## ⏱️ ADIVINÁ EL TEMA AL MILISEGUNDO Y LOS DIEZ MEJORES DE TODOS (2026-12-21) — `D-103`, `D-104`, `T-554`
 >
 > **Sin integrar:** rama `worktree-tema-fichin-tiempos`. Pedido del usuario: tiempo hasta el milisegundo, más
 > presencia visual (*"hay jugadores haciendo 9 segundos"*) y una tabla de los diez mejores con tres letras.
