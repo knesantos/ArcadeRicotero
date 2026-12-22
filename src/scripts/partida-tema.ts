@@ -419,7 +419,8 @@ function pozo(): Tema[] {
  * Indio solista el juego le dice que no con la verdad, no con una lista que ya lo delataba.
  */
 function buscables(): Tema[] {
-  if (discoElegido === POR_FUERA) return catalogo;
+  // Un reto (`D-97`) puede traer temas de afuera: sin ofrecerlos, no habría cómo acertarlos.
+  if (discoElegido === POR_FUERA || reto?.temas.some((t) => !esDeLaBanda(t))) return catalogo;
   return catalogo.filter((t) => esDeLaBanda(t) && (discoElegido === null || t.disco === discoElegido));
 }
 
