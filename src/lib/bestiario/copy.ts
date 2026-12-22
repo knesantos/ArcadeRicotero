@@ -8,8 +8,6 @@
 
 export const BESTIARIO = {
   titulo: 'BESTIARIO REDONDO',
-  /** El renglón del lugar: canta, ocho palabras como mucho. */
-  dondeEstas: 'Los bichos que viven en las letras.',
   bajada: (cuantos: number): string =>
     `${cuantos} bichos y personajes de los diez discos, cada uno en su recinto, al lado de los que se le parecen. Tocá un bicho y abrís su ficha. Algunos dicen su verso solos, de vez en cuando.`,
   mapa: 'El mundo redondo, visto desde arriba',

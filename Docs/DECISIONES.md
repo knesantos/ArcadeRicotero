@@ -8248,6 +8248,61 @@ lo hizo protagonista: está en la portada, viaja a la partida, y el resultado se
 - **La rama `worktree-pulida-jugabilidad`** (`T-531` a `T-536`) toca los mismos archivos de cuatro
   juegos. La que se integre segunda va a tener choques.
 
+## D-93 — La poda de texto: una línea que nombra, una que canta, y nada más antes del botón
+
+- **Fecha:** 2026-12-03
+- **Estado:** activa. Pedido del usuario, textual: *"Hay que hacer una pulida a las interfaces, tiene mucho texto al pedo,
+  las bajadas son muy largas, sobre todo en los juegos y en el home"*. El hilo principal midió cada portada y propuso qué
+  borrar; el usuario aceptó todo, *"con una pequeña corrección: Entrá, que los molinetes están abiertos."*. Rama
+  `worktree-poda-textos`, sobre `main` en `7f9dc01`. La tarea es `T-538`. Antes de numerar se miraron todas las ramas:
+  `D-92` era la última.
+- **Deshace:** los renglones de lugar de `CNT-13` (y su undécimo, `CNT-26`), y el resto de la bajada que el escritorio
+  sumaba en los casetes (`UX-35` §2).
+- **Consume:** `voz-ricotera.md` §5 (la regla de las dos líneas), la memoria *texto mínimo en piezas*.
+
+### Qué salió
+
+- **Los renglones de lugar, en todas las pantallas** ("La aguja te tiembla sobre el surco.", "Estás en la puerta, con las
+  dos cintas.", los del lado B, el bestiario y la noche en vivo). Eran una segunda línea que canta al lado de la bajada, y
+  `CNT-13` ya decía que el sitio se entendía igual sin ellos. En *Completá la letra* el paño de la pared no quedó vacío:
+  ahí va pintada la bajada, que pasa a ser el `#subtitulo` del juego.
+- **El home:** la bajada queda en *"Entrá, que los molinetes están abiertos."* (lo demás pasa a `PORTAL.descripcion`, que
+  solo lee la pestaña y la tarjeta al compartir); los casetes muestran la primera oración también en la computadora; el
+  afiche del mes pierde la línea que contaba, que repetía los tacos.
+- **Los juegos, una frase cada uno:** las tablas de puntos de *Adiviná el tema* y *Sacalo por la letra* (se aprende
+  jugando), los contadores de temas sueltos, la segunda frase de cada bajada, el "arranca fácil y se pone bravo" del quiz y de
+  la tapa. El aviso de sonido queda en *"Sin sonido no se juega: subí el volumen."*.
+- **El quiz se llama como su casete:** el `h1` es *Preguntas ricoteras* (era *"Entrá, sepas lo que sepas."*), y el
+  subtítulo ya no se imprime: el hueco solo se llena cuando llega un desafío.
+- **Al desplegable de créditos** (`PieImprenta`, prop `nota`): de dónde salen los números de *Más o menos*.
+
+### Qué no salió, y por qué
+
+- **El pie de homenaje de *Skayboy y Poligirl*** se queda a la vista: `BR-26` pide que esté *"visible sin tocar nada… No
+  detrás de un `<details>`"*, y la propuesta lo mandaba a los créditos. Si se quiere mover, primero se enmienda `BR-26`.
+- **La hoja de *Armá tu recital*** (los cuatro pasos escritos en la lista, de `D-92`) se queda: es el objeto del juego, y la
+  bajada larga que la propuesta quería cortar ya era solo para el lector de pantalla. Esa sí quedó en una frase.
+- Las leyendas de teclas de *Skayboy* no estaban repetidas: la frase larga es solo para el lector de pantalla, y la del menú
+  aparece solo en pantalla completa con mouse, cuando las teclas dibujadas se esconden.
+
+### Ningún código interno en pantalla (2026-12-21)
+
+- Pedido del usuario, textual: *"En la poda de textos entra todo lo que suene como codigo interno, como RES-05 o algo asi, si es
+  una fuente que haya un link a la redondopedia o lo que sea pero en ningun lado de la pagina nada de codigos internos"*.
+- **Los datos siguen guardando la ficha.** Lo que se imprime sale de `src/lib/fuentes-publicas.ts`: cada ficha, con el nombre de
+  su fuente pública y el enlace que la investigación ya citaba. Un libro va sin enlace. Una ficha sin fuente declarada rompe el
+  build, y `codigos.test.ts` falla si un código vuelve al texto de los datos.
+- Cambia la Redondopedia, el bestiario, «Más o menos», cuatro notas de «En vivo», dos datos de «Criminal Mambo» y tres
+  explicaciones de «Adiviná la tapa».
+- **No cambia** el reporte de corrección que se manda por correo: lleva el código de la ficha porque es para quien lo arregla.
+
+### Tres recortes en las pantallas que llegaron después (2026-12-22)
+
+- Aprobados por el usuario, textual: *"Sumá los tres"*.
+- *Último bondi*: la portada deja qué hacer y saca la línea de los naipes (la cinemática del gualicho la sigue contando).
+- *Jugá sin fin*: la regla queda en *"Cinco fichas. Cada error se come una."*.
+- *Llevate el fichín*: sale la frase que explicaba qué es ponerlo en la pantalla de inicio. Los pasos quedan.
+
 ## D-94 — Último bondi a Finisterre: un plataformas de vereda sobre «Gualicho»
 
 - **Fecha:** 2026-12-09

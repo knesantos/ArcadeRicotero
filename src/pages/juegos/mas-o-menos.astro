@@ -25,7 +25,7 @@ import Cabeza from '../../components/Cabeza.astro';
 import PieImprenta from '../../components/PieImprenta.astro';
 import Caratula from '../../components/Caratula.astro';
 import { caratulaDe, tapasConCaratula } from '../../lib/sitio/caratula.ts';
-import { PORTAL, LUGARES } from '../../lib/sitio/copy.ts';
+import { PORTAL } from '../../lib/sitio/copy.ts';
 
 const { isla } = pozoDelSitio();
 
@@ -52,7 +52,6 @@ const TITULO = 'Más o menos — Fichín Ricotero';
         </header>
         <p class="marca"><img src="/marca/fichin-ricotero.svg" alt="Fichín Ricotero" width="1540" height="1450" /></p>
         <h1>{PANTALLA_0.titulo}</h1>
-        <p class="donde-estas">{LUGARES.masOMenos}</p>
         {/* La ficha boca abajo de la acotación, en la mano. Es un atajo de "Jugá" (sin foco y
             escondida al lector, como la ficha de "Preguntas ricoteras"): al tocarla se tira. */}
         <div class="en-mano">
@@ -67,7 +66,6 @@ const TITULO = 'Más o menos — Fichín Ricotero';
             <div id="mejor-portada" class="mejor-portada" hidden></div>
           </div>
         </div>
-        <p class="fuentes-del-juego">{PANTALLA_0.fuentes}</p>
         <button id="jugar" class="primario" type="button">{PANTALLA_0.boton}</button>
         <p id="ruidos" class="arranque-ruidos"></p>
       </section>
@@ -83,7 +81,7 @@ const TITULO = 'Más o menos — Fichín Ricotero';
       <Caratula caratula={caratula} />
     </main>
 
-    <PieImprenta disco="un-baion-para-el-ojo-idiota" tapas={tapasConCaratula([], caratula)} />
+    <PieImprenta disco="un-baion-para-el-ojo-idiota" tapas={tapasConCaratula([], caratula)} nota={PANTALLA_0.fuentes} />
 
     <script type="application/json" id="pozo" set:html={JSON.stringify(isla)} />
     <script>
@@ -97,11 +95,6 @@ const TITULO = 'Más o menos — Fichín Ricotero';
          rotulada, sin negrita falsa, en la tinta del disco que la página viste. */
       .tenue {
         color: var(--texto-tenue);
-      }
-      /* Registro 3: de donde salen los numeros. Seco y chico (`UX-34` §3.1). */
-      .fuentes-del-juego {
-        color: var(--texto-tenue);
-        font-size: 0.9rem;
       }
       .pantalla[hidden] {
         display: none;

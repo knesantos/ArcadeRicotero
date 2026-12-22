@@ -627,6 +627,24 @@ function dejarLaMarca(mesa: HTMLElement, tuya: HTMLElement, acerto: boolean): vo
   tuya.append(dibujo('span', `sello-marca sello-marca--${acerto ? 'ok' : 'no'}`, acerto ? '✔︎' : '✕︎'));
 }
 
+/** El renglón de fuente, con el nombre de cada página hecho enlace (`D-93`). */
+function lineaDeFuente(texto: string, enlaces: Dato['enlaces'] = []): HTMLElement {
+  const linea = el('p', 'explicacion');
+  let resto = texto;
+  for (const { nombre, url } of enlaces) {
+    const donde = resto.indexOf(nombre);
+    if (!url || donde < 0) continue;
+    const enlace = el('a', 'fuente-enlace', nombre);
+    enlace.href = url;
+    enlace.target = '_blank';
+    enlace.rel = 'noopener';
+    linea.append(resto.slice(0, donde), enlace);
+    resto = resto.slice(donde + nombre.length);
+  }
+  linea.append(resto);
+  return linea;
+}
+
 function elegir(eleccion: Eleccion): void {
   if (!paso || !mesaEl || !fichaTuyaEl || !listaEl) return;
   const p = paso;
@@ -754,13 +772,13 @@ function loQueDice(p: Paso, acerto: boolean, enPartida: boolean): { dice: HTMLEl
   if (dato.explicacion) {
     dice.append(el('p', dato.explicacion.length > 90 ? 'explicacion explicacion--larga' : 'explicacion', dato.explicacion));
   }
-  dice.append(el('p', 'explicacion', dato.fuente));
+  dice.append(lineaDeFuente(dato.fuente, dato.enlaces));
 
   // En un par, las dos fuentes si son distintas (`RNF-CTR-20-A`): el jugador también vio el
   // número de la referencia, y tiene derecho a saber de dónde salió.
   const ref = p.referencia;
   if (ref.clase === 'par' && ref.dato.fuente !== dato.fuente) {
-    dice.append(el('p', 'explicacion', `«${ref.dato.sujeto ?? ''}»: ${ref.dato.fuente}`));
+    dice.append(lineaDeFuente(`«${ref.dato.sujeto ?? ''}»: ${ref.dato.fuente}`, ref.dato.enlaces));
   }
 
   // setlist.fm: el enlace y la fecha en el mismo bloque que el número (`RNF-CTR-19-A`).

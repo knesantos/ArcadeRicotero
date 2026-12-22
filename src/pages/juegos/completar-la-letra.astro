@@ -24,7 +24,7 @@ import Cabeza from '../../components/Cabeza.astro';
 import PieImprenta from '../../components/PieImprenta.astro';
 import Caratula from '../../components/Caratula.astro';
 import { caratulaDe, tapasConCaratula } from '../../lib/sitio/caratula.ts';
-import { PORTAL, LUGARES } from '../../lib/sitio/copy.ts';
+import { PORTAL } from '../../lib/sitio/copy.ts';
 import { fondoTapa, discosDe } from '../../lib/sitio/arte.ts';
 import crudo from '../../data/letra.json';
 
@@ -66,7 +66,7 @@ const TITULO = 'Completá la letra — Fichín Ricotero';
             <>
               <h1 class="jugo-entra" style="--orden:0">{PANTALLA_0.titulo}</h1>
               {/* La pared de la portada (ronda de pulida, 2026-11-18): el lugar del juego,
-                  pintado. La acotación va escrita en el paño, y al final asoma el ladrillo
+                  pintado. La bajada va escrita en el paño (desde `D-93`, que sacó el renglón de lugar), y al final asoma el ladrillo
                   donde se cayó el revoque: el diente que falta. Es el mismo objeto de la partida. */}
               <div class="pared pared--portada jugo-entra" style="--orden:1">
                 <span class="pared-ladrillos" aria-hidden="true"></span>
@@ -74,7 +74,7 @@ const TITULO = 'Completá la letra — Fichín Ricotero';
                 <div class="pintada">
                   <span class="pintada-canto pintada-canto--arriba" aria-hidden="true"></span>
                   <div class="pintada-pano">
-                    <p class="donde-estas">{LUGARES.letra}</p>
+                    <p id="subtitulo" class="donde-estas">{PANTALLA_0.subtitulo}</p>
                     <span class="hueco hueco--muestra" aria-hidden="true"><span class="hueco-ladrillo"></span></span>
                   </div>
                   <span class="pintada-canto pintada-canto--abajo" aria-hidden="true"></span>
@@ -85,7 +85,6 @@ const TITULO = 'Completá la letra — Fichín Ricotero';
                   {PANTALLA_0.boton}
                 </button>
               </div>
-              <p id="subtitulo" class="tenue jugo-entra" style="--orden:2">{PANTALLA_0.subtitulo}</p>
               <div class="arranque jugo-entra" style="--orden:3">
                 <button id="jugar" class="primario" type="button">
                   {PANTALLA_0.boton}

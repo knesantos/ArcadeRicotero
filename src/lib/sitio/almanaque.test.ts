@@ -36,12 +36,6 @@ test('octubre, con las fichas de hoy: seis de los diez discos, leídos como alma
   ]);
 });
 
-test('octubre lo cuenta en letras, como siempre', () => {
-  const { discosDelMes, totalDiscos } = fechasDelMes(fichas(), 'octubre');
-  const octubre = ALMANAQUE.find((a) => a.mes === 'octubre')!;
-  assert.equal(octubre.cuenta({ discosDelMes, totalDiscos }), 'De los diez discos, seis salieron en octubre.');
-});
-
 test('noviembre, con las fichas de hoy: la separación, los dos discos, las dos noches de Huracán y el Lozanazo', () => {
   const { tacos, discosDelMes } = fechasDelMes(fichas(), 'noviembre');
   assert.equal(discosDelMes, 2);

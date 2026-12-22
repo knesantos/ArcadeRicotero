@@ -40,7 +40,6 @@ export const PORTADA = {
   acotacion: 'El último pasa una sola vez.',
   /** La que nombra: qué hay que hacer. */
   como: 'Corré y saltá hasta la parada. El bondi arranca apenas te ve: colgate de atrás, o caele al techo.',
-  junta: 'Cinco naipes arman un full, y un full es una vida más.',
   teclas: 'En la computadora: flechas o A y D para correr; espacio, W o flecha arriba para saltar.',
   boton: 'Jugá',
   /** El segundo botón de la portada, para el que ya la vio y la quiere ver de nuevo. */

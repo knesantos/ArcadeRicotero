@@ -60,6 +60,22 @@
 >   y renombrar `dificultadSegun`, que sigue diciendo `en-vivo` (`arquitectura`). Los worktrees `dificultad-spotify` y
 >   `dificultad-spotify-al-dia-040684` quedan hasta que se integre.
 
+> ## ✂️ LA PODA DE TEXTO (2026-12-03, al día el 2026-12-21) — `D-93`, `T-538`
+>
+> Pedido del usuario: *"tiene mucho texto al pedo, las bajadas son muy largas"*. Salieron los renglones de lugar de todas las
+> pantallas, las tablas de puntos, los contadores sueltos, la línea que cuenta del afiche y la segunda frase de cada bajada;
+> el home dice *"Entrá, que los molinetes están abiertos."* y el quiz se llama *Preguntas ricoteras*. El pie de homenaje de
+> Skayboy se quedó a la vista por `BR-26`.
+>
+> Sumado el 2026-12-21, a pedido del usuario: **ningún código interno (`RES-05`) en pantalla.** Cada fuente se nombra y se
+> enlaza (`src/lib/fuentes-publicas.ts`); una ficha nueva sin fuente declarada rompe el build. Falta que el usuario mire si
+> los nombres y enlaces elegidos le sirven, y que `contenido` los revise.
+>
+> Sumado el 2026-12-22, con el OK del usuario: tres recortes más (la línea de los naipes en la portada de *Último bondi*, la
+> regla de *Jugá sin fin* y la explicación de *Llevate el fichín*).
+>
+> Detalle en `D-93`. **En `main`** por el PR #135 (2026-12-22), rama `worktree-poda-textos`.
+
 > ## 📲 EL FICHÍN EN EL BOLSILLO (2026-12-18) — `D-100`, `D-101`, `T-547`
 >
 > **En `main`** por el PR #129 (fusión `e1e5f3e`, 2026-12-20), rama `worktree-sin-conexion`. El sitio se pone en la pantalla de inicio como una app y los once juegos

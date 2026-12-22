@@ -19,19 +19,7 @@ export const PANTALLA_0 = {
   subtitulo:
     'Con una décima te tiene que alcanzar. Si no, te damos más: medio segundo, dos, ' +
     'cuatro, ocho y el resto. Cuanto antes la pegues, más vale.',
-  /**
-   * La tabla de lo que vale cada escalón, impresa en la portada.
-   *
-   * La bajada larga contaba la escalera en prosa —"medio segundo, dos, cuatro, ocho,
-   * diez"— y el que llega de un enlace tenía que leer cuatro renglones para entender la
-   * mecánica. La tabla lo dice de un vistazo, como la chapa de puntajes de un fichín: arriba
-   * el audio, abajo lo que vale. Registro 3: nombra y se calla.
-   */
-  premios: {
-    titulo: 'Cuánto vale cada paso',
-    audio: 'Audio',
-    vale: 'Vale',
-  },
+
   /**
    * Lo que lee el que llega por el enlace de un amigo, en lugar de la bajada (`ADR-02`,
    * forma `marcador`). Mismo molde que el de "Sacalo por la letra": el puntaje es **lo que
@@ -132,9 +120,7 @@ export const PARTIDA = {
    */
   llevas: (n: number) => (n === 1 ? 'Llevás 1 punto' : `Llevás ${n} puntos`),
   intentosRestantes: (n: number) => (n === 1 ? 'Te queda 1 intento' : `Te quedan ${n} intentos`),
-  sinSonido:
-    'Ojo: si no escuchás nada, fijate el volumen o poné auriculares. El juego es de oído ' +
-    'y sin sonido no se puede jugar.',
+  sinSonido: 'Sin sonido no se juega: subí el volumen.',
 } as const;
 
 /**
@@ -396,7 +382,7 @@ export const SIN_FIN = {
   /** El botón de la portada, al lado de «Empezá». */
   boton: 'Jugá sin fin',
   /** La línea que nombra, debajo del botón. Registro 3: dice la regla y se calla. */
-  regla: 'Temas hasta gastar cinco fichas. Cada error se come una; pedir más audio, no.',
+  regla: 'Cinco fichas. Cada error se come una.',
   /** La cabecera: no hay «de N», porque no hay N. */
   progreso: (n: number) => `Tema ${n}`,
   fichas: (n: number) => (n === 0 ? 'No te quedan fichas' : n === 1 ? 'Te queda 1 ficha' : `Te quedan ${n} fichas`),

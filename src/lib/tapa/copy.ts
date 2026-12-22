@@ -10,8 +10,7 @@
 
 export const PANTALLA_0 = {
   titulo: 'Adiviná la tapa',
-  subtitulo:
-    'Rocambole dibujó; vos ponés el disco. Arranca fácil y se pone bravo.',
+  subtitulo: 'Rocambole dibujó; vos ponés el disco.',
   boton: 'Empezá',
   /**
    * Lo que lee el que llega por el enlace de un amigo, en lugar de la bajada (`ADR-02`,

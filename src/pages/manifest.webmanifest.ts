@@ -13,7 +13,7 @@ export const GET: APIRoute = () =>
       id: '/',
       name: PORTAL.nombre,
       short_name: APP.nombreCorto,
-      description: PORTAL.bajada,
+      description: PORTAL.descripcion,
       lang: 'es-AR',
       start_url: '/',
       scope: '/',
