@@ -39,6 +39,22 @@
 >   pantalla completa en cinco, sin desplazar. Con `main` adentro: `npm test` (2857), `check` y `build` en verde.
 > - **Falta:** jugarlos de a dos en un teléfono de verdad, y el visto de `contenido` a los seis nombres.
 
+> ## 🎧 LA DIFICULTAD SUMA LAS ESCUCHAS DE SPOTIFY (2026-12-18) — `D-99`, `CTR-21`, `RES-440`
+>
+> Pedido del usuario: marcar qué tan conocido es cada tema por las escuchas de Spotify, **combinado** con el conteo en vivo.
+> **En `main`** por el PR #127 (2026-12-22), rama `worktree-dificultad-spotify`.
+>
+> - **Qué hay:** `src/data/spotify.json` (`CTR-21`) con las reproducciones de 104 de los 105 temas, citadas de kworb.net
+>   (`RES-440`, `INV-440`; falta `pianito-jam`). `src/lib/escuchas.ts` combina por puesto las dos fuentes, con el mismo
+>   peso, y alimenta el corte y los tercios de siempre en "Adiviná el tema", "Sacalo por la letra" y "Completá la letra".
+>   Los dos bancos de letra se regeneraron. Cambian de nivel 17 temas en "Adiviná el tema" y 21 en "Sacalo por la letra".
+> - **Cotejado con kworb (2026-12-21):** los 104 números de la primera lectura estaban entre 0,15 % y 0,47 % abajo. Se
+>   cargaron los de la tabla real; ningún tema cambió de nivel.
+> - **Verificado (2026-12-21):** `npm test` corrió 2832 (un fallo de orden en `spotify.json`, corregido; `escuchas.test.ts` repasado en verde), `check` sin errores y `build` con 203 páginas. Suite entera repetida en verde (2832 de 2832) y jugadas en 375 px una partida normal y una «sin fin» (2026-12-22).
+> - **Para decidir:** el rótulo visible de qué mide la dificultad, que no existe en ninguna pantalla (`D-99` consecuencia 3),
+>   y renombrar `dificultadSegun`, que sigue diciendo `en-vivo` (`arquitectura`). Los worktrees `dificultad-spotify` y
+>   `dificultad-spotify-al-dia-040684` quedan hasta que se integre.
+
 > ## 🚕 TOXI TAXI, EL FICHÍN DE TAXI (2026-12-10) — `D-95`, `T-542`, `T-543`, `T-544`, `T-548`, `T-551`, `T-552`
 >
 > **En `main`** por el PR #122 (2026-12-22, el usuario ya lo probó): rama `worktree-toxi-taxi`, sobre `main` en `dc3813b` (worktree
