@@ -1,0 +1,178 @@
+/*
+ * La hoja de "Alien Duce invaders" (`D-96`, `UX-41`).
+ *
+ * El mueble es el del plataformas del mismo disco: la página lleva `.juego-bondi` y
+ * `bondi.css` pone el marcador, el tubo, la tarjeta, los sellos y el pie. Esta hoja suma solo
+ * lo que este juego tiene y el otro no: la tira de mando, las naves del marcador y el sello de
+ * marca nueva. Todo va prefijado con `.juego-invaders`, sin un hex, sin una sombra y sin una
+ * duración (`diseno-marca.md`).
+ */
+
+/* ---- El marcador: cuatro datos de igual peso ---- */
+
+.juego-invaders .invaders-marcador {
+  grid-template-columns: 1fr auto auto auto;
+}
+
+/* En un teléfono, con el ×4 y una marca de cinco cifras los cuatro datos no entran: las vidas
+   quedan con el número solo. */
+@media (max-width: 420px) {
+  .juego-invaders .invaders-marcador .invaders-naves {
+    display: none;
+  }
+
+  .juego-invaders .invaders-marcador {
+    column-gap: var(--espacio-1);
+  }
+}
+
+@media (max-width: 350px) {
+  .juego-invaders .invaders-marcador .bondi-valor {
+    font-size: 0.95rem;
+  }
+}
+
+/* Los puntos y, al lado, por cuánto vale cada bicho con la racha. La columna de los puntos es la
+   que se estira (`1fr`), así que el × entra y sale sin correr a los otros datos. */
+.juego-invaders .invaders-puntos {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.juego-invaders .invaders-por {
+  padding: 0 4px;
+  color: var(--fondo);
+  background: var(--texto);
+  border-radius: 3px;
+}
+
+/* Las vidas: el número y una nave por vida. El estado no se dice solo con tinta (`UX-41` §7). */
+.juego-invaders .invaders-vidas {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.juego-invaders .invaders-naves {
+  display: flex;
+  gap: 3px;
+}
+
+.juego-invaders .invaders-naves canvas {
+  display: block;
+  width: 16px;
+  height: 12px;
+  image-rendering: pixelated;
+}
+
+/* El aviso va sobre la vereda, abajo de la nave: es la única franja del área donde no pasa nada.
+   Arriba tapaba al bondi que cruza (`FIND-182`). */
+.juego-invaders .bondi-tubo .bondi-aviso {
+  top: auto;
+  bottom: 6px;
+  width: max-content;
+}
+
+/* ---- La tira de mando (`UX-41` §1): ancho completo, 144 px, y el dedo nunca en el campo ---- */
+
+.juego-invaders .invaders-tira {
+  position: relative;
+  min-height: calc(var(--toque-min) * 3);
+  border: var(--linea) solid var(--cat-discos);
+  border-radius: var(--radio);
+  background: var(--fondo);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* El riel: un trazo de pixel de punta a punta, a la altura de la nave. */
+.juego-invaders .invaders-riel {
+  position: absolute;
+  left: var(--espacio-2);
+  right: var(--espacio-2);
+  top: 50%;
+  height: 2px;
+  background: var(--texto-tenue);
+}
+
+/* La nave estampada: la isla la corre con la nave del área. */
+.juego-invaders .invaders-tira-nave {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 32px;
+  height: 24px;
+  margin: -12px 0 0 -16px;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+/* El dedo apoyado: la tira se marca con el borde, no con una sombra. */
+.juego-invaders .invaders-tira--apoyada {
+  border-color: var(--texto);
+}
+
+/* ---- El rótulo de la oleada: en el aire entre la formación y la nave ----
+   La formación entra por los costados mientras se lee (`D-96`, enmienda del 2026-12-19). La que
+   más baja arranca es la sexta, que termina en la mitad justa del área. */
+
+.juego-invaders .bondi-rotulo-cuadra {
+  top: 52%;
+}
+
+/* ---- El sello de marca nueva (`UX-41` §3.7): goma, esquina de 3 px, apenas torcido ---- */
+
+.juego-invaders .invaders-sello {
+  justify-self: center;
+  margin: 0 0 var(--espacio-1);
+  padding: 4px 10px;
+  font-family: var(--fuente-rotulada);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  /* La tarjeta es de papel: el sello va en la tinta del fondo, que es el par medido. */
+  color: var(--fondo);
+  border: 2px solid var(--fondo);
+  border-radius: 3px;
+  transform: rotate(-4deg);
+}
+
+/* Los controles en la tarjeta de «Jugá»: el teléfono lee los del dedo; la computadora, las teclas. */
+.juego-invaders .invaders-con-teclas {
+  display: none;
+}
+
+/* Donde hay mouse hay teclado: la tira sobra, y la tarjeta dice cuáles son las teclas. */
+@media (hover: hover) and (pointer: fine) {
+  .juego-invaders .invaders-tira,
+  .juego-invaders .invaders-con-dedo {
+    display: none;
+  }
+
+  .juego-invaders .invaders-con-teclas {
+    display: block;
+  }
+}
+
+/* ---- El teléfono de costado: el tubo arriba y la tira abajo, sin el resto ---- */
+
+@media (orientation: landscape) and (max-height: 32rem) and (pointer: coarse) {
+  .juego-invaders .bondi-fichin {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: none;
+  }
+
+  .juego-invaders .bondi-marcador,
+  .juego-invaders .bondi-tubo,
+  .juego-invaders .bondi-sellos,
+  .juego-invaders .bondi-pie {
+    grid-area: auto;
+  }
+
+  .juego-invaders .invaders-tira {
+    min-height: calc(var(--toque-min) * 2);
+  }
+}

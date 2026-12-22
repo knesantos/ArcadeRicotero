@@ -8551,8 +8551,6 @@ van lo decidió el hilo principal.
 - Nadie las jugó con el dedo ni escuchó los tramos nuevos.
 - Las cuatro líneas nuevas y los cuatro nombres no tienen el visto de `contenido`.
 
----
-
 ## D-95 — Toxi Taxi: un fichín de taxi visto de arriba, sobre «Toxi-Taxi»
 
 - **Fecha:** 2026-12-10
@@ -8773,11 +8771,12 @@ no hizo nada. Falta probarlo con un dedo de verdad: el tiempo del doble toque pu
 
 ---
 
-## D-96 — El matamarcianos del bondi: los bichos del disco, efectos y tres vidas
+## D-96 — El matamarcianos del bondi: los bichos del disco, 8 bits con *Alien Duce* y tres vidas
 
 - **Fecha:** 2026-12-17
 - **Estado:** aceptada — decidida por el usuario en la fase 0 de `IDEA-17`, eligiendo entre tres
-  opciones por pregunta. La escribe el hilo principal en la rama `difusion/salida`. Antes de numerar
+  opciones por pregunta; **el mismo día cambió el punto 2** (ver abajo). La escribe el hilo
+  principal en la rama `worktree-matamarcianos`, sobre `main` en `dc3813b`. Antes de numerar
   se miraron las ramas remotas: `main` llega a `D-94` y `worktree-toxi-taxi` tiene `D-95`.
 - **Consume:** `IDEA-17` (`PRD-backlog-ideas.md`), `D-94` (el plataformas de *Último bondi*, ya en
   `main`), `D-73` (bestiario), `D-37` punto 4 y `D-50` (ningún tema suena adentro de un juego),
@@ -8792,9 +8791,22 @@ no hizo nada. Falta probarlo con un dedo de verdad: el tiempo del doble toque pu
    gran bonete y el jocker burlón, el angelito frito, la pequeña novia del carioca y el Zumba.
    Todo queda adentro del disco de la nave. Se pixelan de nuevo (`D-41`): el dibujo del
    bestiario es la referencia, no el sprite.
-2. **Suenan solo efectos propios, sintetizados:** disparo, explosión, cambio de oleada y un
-   pulso de marcha que se acelera a medida que bajan los invasores. **Ningún tema**, así que
-   `D-37` punto 4 y `D-50` quedan como están. Se puede apagar, como en `D-94`.
+2. **Efectos en 8 bits y *Alien Duce* sonando durante la partida.** Cambiado por el usuario el
+   mismo día, textual: *"que suenen efectos en 8 bits y ademas un tema alien duce de bondi a
+   finisterre"*. La primera respuesta había sido solo efectos, sin tema.
+   - **Los efectos** se sintetizan en onda cuadrada, como los de `D-94`: disparo, explosión,
+     cambio de oleada y un pulso de marcha que se acelera a medida que bajan los invasores.
+   - ***Alien Duce* suena durante la partida.** Es una **excepción declarada** a `D-37` punto 4
+     (*ninguna pantalla de juego pone temas*), como fue `D-39` para Skayboy y como lo es
+     *Gualicho* en el menú y las cinemáticas del plataformas (`D-94`, `T-540`). El fundamento
+     de `D-37` era no soplarle la respuesta al que juega, y acá no hay nada que adivinar.
+   - **El archivo:** hoy el sitio tiene solo los pedazos de diez segundos
+     (`public/audio/fragmentos/alien-duce.mp3`). El tema entero va en
+     `public/audio/temas/alien-duce.mp3` (`D-22`) y lo trae el usuario, como trajo
+     *Gualicho*. Hasta entonces, el repuesto son los pedazos, igual que en `D-94`.
+   - El molde es `src/lib/bondi/sonido.ts`: el tema por un `<audio>` que va bajando de a
+     tramos, colgado del mismo volumen maestro, que se puede apagar y no se pide antes del
+     primer toque. Cómo convive el pulso de marcha con el tema lo resuelve `arquitectura`.
 3. **Tres vidas y récord local.** Se pierde cuando se acaban las naves o los invasores llegan
    abajo. La mejor marca queda en `localStorage`, sin cuenta. Las oleadas se calibran para que
    una partida dure dos o tres minutos.
@@ -8804,20 +8816,111 @@ no hizo nada. Falta probarlo con un dedo de verdad: el tiempo del doble toque pu
 - **Todo el bestiario (122 bichos)** como invasores: más variedad, pero pierde la unidad con el
   disco de la nave y multiplica el dibujo. **Los de *Último bondi* más un jefe final**: queda
   abierto para una enmienda si el juego lo pide, no para la primera versión.
-- **El tema de la oleada al terminar** y **un tema de fondo en loop**: los dos reabrían la regla de
-  que ninguna pantalla de juego pone temas.
+- **Solo efectos, sin tema** (la primera respuesta): la cambió el usuario el mismo día.
+- **El tema de la oleada al terminar**: quedó atrás del tema sonando en la partida. Si suena
+  entero o solo en ciertos momentos (la oleada de los bichos de *Alien Duce*, el final) queda
+  abierto: el usuario puede ajustarlo.
 - **Una vida** (más corta y más dura de entrada) y **oleadas fijas sin perder** (blanda: va contra
   el criterio de juegos de nicho).
 
 ### Lo que queda
 
-- **El nombre del juego.** *Último bondi a Finisterre* ya es el título del plataformas de `D-94`:
-  este necesita otro. Es de `contenido`.
+- **El nombre, provisorio: *Alien Duce invaders*.** Lo puso el usuario el mismo día, textual: *"Por
+  ahora el nombre es Alien Duce invaders"*. *Último bondi a Finisterre* ya era el plataformas de
+  `D-94`. *Invaders* es un anglicismo, y `D-17` los veta en lo que se lee: queda como excepción
+  declarada y provisoria, elegida por el usuario. `voz.test.ts` no lo atrapa porque la palabra
+  no está en su glosario, y no se agrega. Las alternativas de `contenido` están en `CNT-43`.
 - **La ficha de `IDEA-17` quedó vieja en dos puntos** porque se escribió sobre una rama atrasada
   respecto de `main`: trata a `IDEA-04` como guardada (en `main` ya es el juego de `D-94`) y da
   Kaplay como motor, cuando `D-94` eligió un mundo propio de paso fijo con figuras en grilla y
   sonido sintetizado, que es el molde que conviene reusar acá. Lo corrige `producto` al promoverla.
 - Promover `IDEA-17` a `US-XX` con su piso de oleadas (`BR-16`).
+- **El mp3 entero de *Alien Duce***: el usuario lo bajó el mismo día. Entra a `public/audio/temas/` con
+  los parámetros del tema entero de `generar-fragmentos.mjs` (128 kbps estéreo, `loudnorm` a −14 LUFS).
+
+### Enmienda del 2026-12-19: la racha, un paisaje por oleada y tiros propios
+
+Pedido del usuario, textual: *"Continua mejorando el juego"*. La elige el hilo principal, sin tocar el
+alcance de `US-13`: siguen afuera el jefe final, las armas que mejoran y las naves de regalo.
+
+**El problema.** Las siete oleadas se veían iguales y se jugaban parecido, y tirar sin parar rendía lo
+mismo que apuntar. Con el dedo apoyado disparando (`UX-41` §1), soltarlo no tenía ninguna ventaja.
+
+**Lo que cambia:**
+
+1. **La racha.** Cada bicho que cae sin errar un tiro suma uno. A los 5, 12 y 24 seguidos cada bicho
+   vale el doble, el triple y el cuádruple. La cortan un tiro que se va por arriba y una nave rota;
+   un tiro que choca con otro en el aire, no. Se ve en el marcador (`×2`), en la estela del tiro y en
+   las chispas, y se oye: el bicho que cae suena más agudo. La regla se dice una vez por partida,
+   cuando la racha sube por primera vez. Premia la puntería sin ablandar nada.
+2. **Un paisaje por oleada** (`src/lib/invaders/escenas.ts`), sacado del tema: las teles prendidas, las
+   antenas, el árbol del gran bonete, los monoblocks con el patrullero, la barca en el mar, la nieve
+   de Cybersiberia y el amanecer con el faro. Es una noche que avanza y termina cuando aclara. Cuál va
+   en cada oleada lo dice `invaders.json` (`escena`). Son dibujos, no datos: ninguno afirma de qué
+   habla el tema.
+3. **Tiros propios** (`BR-42`): Drogocop tira ráfagas de tres y la pequeña novia tira corazones que
+   bajan meciéndose.
+4. **La formación entra por los costados** y la nave se puede acomodar entre oleadas. Antes quedaba
+   clavada un segundo y medio.
+5. **El golpe se siente:** el área se sacude un pixel nativo durante un quinto de segundo.
+
+Con movimiento reducido no hay chispas ni sacudida, el paisaje queda quieto y la formación aparece en
+su lugar. No se agregó ninguna tinta.
+
+**De paso:** el sello «Marca nueva» iba crema sobre papel crema y no se leía. Va en la tinta del fondo.
+
+**Calibración:** el piloto limpia las siete con las tres semillas del test; con la 1996 tarda 2:09 (antes, 1:56).
+El que apunta y no esquiva sigue sin llegar a la séptima. Con gente no se midió.
+
+### Enmienda del 2026-12-21: el jefe final
+
+El hilo principal lo propuso al cerrar la ronda 1 y el usuario lo aprobó, textual: *"Armá la ronda 2"*.
+**Cambia el alcance de `US-13`**, que lo dejaba afuera salvo enmienda. Las armas que mejoran, las naves de
+regalo, el modo infinito y el ranking siguen afuera.
+
+1. **Quién es.** El último bondi, grande, con el Zumba colgado del estribo: *«El zumba se colgó / del Bondi
+   a Finisterre»*. Viene después de la séptima, en el mismo amanecer, y su rótulo es el verso que sigue.
+2. **Cómo se le gana.** Solo le duele el Zumba. La chapa del bondi se come el tiro y no corta la racha: hay
+   que apuntar, como desde la ronda 1. Aguanta 24 tiros, en tres tramos.
+3. **Qué hace.** Abre un abanico de balas hacia la nave, el Zumba tira ráfagas de tres y desde el segundo
+   tramo el bondi suelta zumbas en picada y él se pasa de estribo. En cada tramo va más rápido. Antes de
+   atacar prende las luces del techo casi medio segundo: el aviso se ve, no solo se oye.
+4. **También se pierde por invasión** (`BR-43`): baja un poco en cada borde.
+5. **El final.** El bondi se cae a los estallidos y el Zumba queda parado en la vereda. El bono por nave
+   (`BR-41`) se cobra acá y no al limpiar la séptima.
+6. **La curva vive en datos** (`BR-42`): `jefe` en `invaders.json`. Ninguna tinta nueva.
+
+**Calibración:** el piloto lo baja en 22 a 24 segundos con las seis semillas probadas, y la partida entera le
+lleva entre 2:13 y 2:34. El que apunta y no esquiva pierde las tres naves en el último tramo. Con gente no
+se midió.
+
+### Enmienda del 2026-12-21: las paradas, el bondi que pasa y una curva pareja
+
+Pedido del usuario, textual: *"Armá la ronda 3"*. Qué entra lo elige el hilo principal. Las armas que mejoran,
+las naves de regalo, el modo infinito y el ranking siguen afuera.
+
+**El problema, medido** con el que apunta y no esquiva nunca, 12 semillas. Naves rotas por oleada: 0,4 · 0,8 · 0,9 ·
+**4,6** · 1,8 · 2,0 · 3,4. Las tres primeras casi no apretaban, Drogocop era un salto y después aflojaba. Además abajo
+no había nada que cuidar, y arriba nada que tentara a arriesgar la racha.
+
+1. **Dos paradas de bondi en la vereda.** Se comen las balas de los dos lados, de a pedazos. No se arreglan en toda la
+   partida. El tiro que da en una no corta la racha, y un bicho que baja se la lleva puesta.
+   - **Son dos y no tres** porque la nave arranca en el medio: con tres, el primer tiro de cualquiera rompía su parada.
+2. **El último bondi pasa de lejos**, una vez por oleada, por arriba de la formación. Darle vale 200 por la racha, y
+   **llega a la final con un golpe menos de vida** (`bondi.abolla`). Errarle corta la racha: ahí está la decisión.
+3. **La curva sube pareja.** Tiran más seguido desde la primera, y Drogocop, que ya aprieta con las ráfagas, tira de a
+   una ráfaga por vez.
+4. **La nave rota vibra** en los teléfonos que lo permiten, salvo con movimiento reducido.
+
+Ninguna tinta nueva. La curva sigue en `invaders.json` (`pasa`, `bondi`).
+
+**Calibración, corregida el 2026-12-22 por `REV-27`.** En la primera versión de esta ronda Drogocop seguía de pico.
+- **La curva:** el mismo que no esquiva, con 100 semillas, pierde 0,8 · 1,7 · 1,6 · 2,6 · 3,5 · 4,2 · 4,1. La cadencia baja en
+  las siete, y un test lo pide (`BR-42`).
+- **El jefe:** la enmienda anterior decía que el que no esquiva pierde las tres naves, y se había medido un solo recorrido.
+  Según dónde arrancaba la nave, ganaba 11 de 29. Ahora el jefe anda más rápido (0,6 · 0,9 · 1,2) y ese jugador gana 2 de 142.
+- **El piloto** gana con las doce semillas probadas y tarda entre 2:27 y 2:58. La pelea con el jefe le lleva 27 a 31 segundos.
+- Con gente no se midió.
 
 ---
 
