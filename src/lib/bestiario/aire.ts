@@ -391,7 +391,7 @@ export const LUCES: Readonly<Record<string, readonly Luz[]>> = {
   // Los techos: el farol del baldío (650, 130 en su recinto), que titila.
   'los-techos': [{ pieza: 'luz-techos-farol', f: 1, x: 650, y: 140, caja: [-180, -14, 360, 420], vaiven: 2.5, ritmo: 0.7, alfa: 0.4, late: 0.16, pulso: 'titila', crece: 0, suena: 'zumbido', filo: { pieza: 'filo-lila', cuantos: 4, abre: 34 } }],
   // La prisión: el reflector del muro, que barre. Es de gubia: canto duro y rayado, sin soplo. Está
-  // clavado lejos de donde se para la drácula (630) y barre ligero: las rayas le pasan por la cara, no se le quedan.
+  // clavado lejos de donde se para el drácula (630) y barre ligero: las rayas le pasan por la cara, no se le quedan.
   'la-prision': [{ pieza: 'luz-prision-reflector', f: 1, x: 1010, y: -6, caja: [-220, -14, 440, 660], vaiven: 26, ritmo: 0.44, alfa: 0.32, late: 0.05, pulso: 'barre', crece: 0, filo: { pieza: 'filo-papel', cuantos: 4, abre: 18 } }],
   // El templo (quinta ronda): un foco de la guirnalda, el del medio, que cae sobre el medallón de Momo y
   // titila. La guirnalda está en (450, 240) de su recinto, que arranca en -300.

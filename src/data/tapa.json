@@ -463,12 +463,12 @@
         "archivo": "la-mosca-y-la-sopa-zoom",
         "encuadre": "detalle",
         "disco": "La mosca y la sopa",
-        "descripcion": "Recorte muy cerrado y fuera de foco. Una curva blanca gruesa cruza una franja negra horizontal. Arriba hay amarillo; abajo, marrón. No se distingue una figura.",
-        "edicion": "Recorte de la contratapa del CD, sello Del Cielito Records; álbum de 1991, año de esta reedición sin confirmar",
+        "descripcion": "Un haz de luz entre blanco y violeta baja en diagonal por un fondo negro hasta unas cabezas apenas iluminadas. Arriba a la izquierda hay focos amarillos; a la derecha, una franja roja.",
+        "edicion": "Frente del disco, con la foto de recital; álbum de 1991, edición sin confirmar",
         "auditoria": "reedicion confirmada",
         "credito": {
-          "autor": "Rocambole (Ricardo Cohen)",
-          "origen": "coveralia"
+          "autor": "autoría sin confirmar",
+          "origen": "aportada por el usuario"
         }
       },
       "opciones": [
@@ -489,17 +489,16 @@
           "correcta": false
         }
       ],
-      "explicacion": "Este es un recorte de la contratapa, sin título ni lista de temas a la vista: se ve la olla de metal con el cucharón, el objeto que le da nombre al disco. La única cara frontal disponible resultó un rediseño con una foto de recital, no el arte de Rocambole.",
+      "explicacion": "El haz de luz y las cabezas de la gente salen de la foto de recital del frente: campo rojo alrededor y, abajo, el rótulo torcido con la mosca pegada. Quién firma esta tapa no lo pudimos confirmar.",
       "fuentes": [
         "RES-44",
-        "RES-02",
-        "RES-06"
+        "RES-02"
       ],
       "sensibleA": [
         "tapa"
       ],
       "estado": "listo",
-      "notaInterna": "Ciclo 9, 2026-08-28, pedido del usuario: el juego funciona como los juegos de splash — no se muestra la tapa entera nunca, se muestra un zoom alto. El lado del recorte sale de la dificultad del item (facil 0.40 del master, media 0.26, dificil 0.22), asi que BR-01 escalona de verdad y no solo por que tapa toca. De paso muere el defecto anterior: si el titulo impreso no entra en el recorte, no hay nada que leer. Los centros estan en scripts/generar-tapas.mjs y le deben una entrada a UX-05."
+      "notaInterna": "2026-12-19: el zoom pasa de la contratapa al frente, la misma imagen que se imprime al acertar; el usuario vio que no coincidian. Ciclo 9, 2026-08-28, pedido del usuario: el juego funciona como los juegos de splash — no se muestra la tapa entera nunca, se muestra un zoom alto. El lado del recorte sale de la dificultad del item (facil 0.40 del master, media 0.26, dificil 0.22), asi que BR-01 escalona de verdad y no solo por que tapa toca. De paso muere el defecto anterior: si el titulo impreso no entra en el recorte, no hay nada que leer. Los centros estan en scripts/generar-tapas.mjs y le deben una entrada a UX-05."
     }
   ]
 }

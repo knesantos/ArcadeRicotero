@@ -81,7 +81,7 @@ const conGrano = (s: string): string => `<g filter="url(#grano)">${s}</g>`;
    El gabán: la espalda, adentro, y las dos hojas de adelante
    ------------------------------------------------------------------
    Visto de frente, con los hombros subidos hasta las orejas de frío. Se abre en dos hojas que giran
-   sobre la costura del costado (`ATILA_ARMADO.bisagras`), como la capa de la drácula: cerrado no se
+   sobre la costura del costado (`ATILA_ARMADO.bisagras`), como la capa del drácula: cerrado no se
    ve lo de adentro; abierto, el forro con todo lo que lleva colgado.
 */
 

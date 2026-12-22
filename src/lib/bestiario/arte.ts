@@ -615,7 +615,7 @@ export const PIEZAS: readonly Pieza[] = [
   ...PIEZAS_BAJO,
   // La vaca cubana, a plumín sobre aguada como el frente de *Un baión* (`arte-vaca.ts`).
   ...PIEZAS_VACA,
-  // La octava vuelta: la prisión de Barbazul y la drácula con tacones, tallados (`arte-prision.ts`).
+  // La octava vuelta: la prisión de Barbazul y el drácula con tacones, tallados (`arte-prision.ts`).
   ...PIEZAS_PRISION,
   // La décima vuelta: los seis entornos que seguían con las figuras del plano (`arte-entornos.ts`).
   ...PIEZAS_ENTORNOS,

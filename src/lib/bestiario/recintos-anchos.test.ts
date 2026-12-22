@@ -6,7 +6,7 @@
  *
  * Los cuerpos son cajas medidas sobre la escena impresa, colgadas del número de cada títere en su
  * `rig`: si el títere se corre, su caja se corre con él. Lo que se mueve (el Atila por la medianera,
- * la drácula por el pasillo, Limón por la chapa) se mide quieto, donde queda sin la isla.
+ * el drácula por el pasillo, Limón por la chapa) se mide quieto, donde queda sin la isla.
  */
 
 import { test } from 'node:test';

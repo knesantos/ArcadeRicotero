@@ -11,7 +11,8 @@
 export const PANTALLA_0 = {
   titulo: 'Adiviná la tapa',
   subtitulo: 'Rocambole dibujó; vos ponés el disco.',
-  boton: 'Empezá',
+  /** Lo que va arriba de los cuatro modos: una instrucción, registro 3. */
+  elegi: 'Elegí cómo la mirás',
   /**
    * Lo que lee el que llega por el enlace de un amigo, en lugar de la bajada (`ADR-02`,
    * forma `marcador`). El puntaje es lo que **dice** el otro: cualquiera edita la URL.
@@ -20,6 +21,38 @@ export const PANTALLA_0 = {
     nombre
       ? `${nombre} dice que adivinó ${aciertos} de ${total} tapas. Arranca fácil: a ver cuántas te salen.`
       : `Te desafiaron con ${aciertos} de ${total} tapas. Arranca fácil: a ver cuántas te salen.`,
+} as const;
+
+/**
+ * Los cuatro modos (`modos.ts`), del más fácil al más bravo. El botón nombra en voseo
+ * imperativo (`D-17`) y la bajada dice seco qué se ve. `nombre` es como lo dice el
+ * resultado y el texto para compartir.
+ */
+export const MODOS_COPY = {
+  imprenta: {
+    boton: 'Mirala imprimirse',
+    bajada: 'Entera, tinta por tinta. La más fácil.',
+    nombre: 'en la imprenta',
+    pregunta: '¿De qué disco es esta tapa?',
+  },
+  detalle: {
+    boton: 'Mirá un pedazo',
+    bajada: 'Un recorte que se achica.',
+    nombre: 'por un pedazo',
+    pregunta: '¿De qué disco es este pedazo de tapa?',
+  },
+  remolino: {
+    boton: 'Desenroscala',
+    bajada: 'Entera, retorcida como un trapo.',
+    nombre: 'en remolino',
+    pregunta: '¿Qué tapa quedó retorcida acá?',
+  },
+  colores: {
+    boton: 'Leé los colores',
+    bajada: 'Solo sus tintas, por lo que ocupa cada una. La más brava.',
+    nombre: 'por los colores',
+    pregunta: '¿De qué tapa son estas tintas?',
+  },
 } as const;
 
 export const PARTIDA = {
@@ -33,8 +66,12 @@ export const PARTIDA = {
   altRecorte: (descripcion: string) =>
     descripcion ? `Pedazo de la tapa a adivinar. ${descripcion}` : 'Arte de tapa sin identificar: es lo que hay que adivinar.',
   pregunta: '¿De qué disco es esta tapa?',
-  preguntaDetalle: '¿De qué disco es este pedazo de tapa?',
   seguir: 'Seguí',
+  /** Imprenta: pedir la tinta siguiente, y cuando ya están las tres. */
+  otraTinta: 'Pedí otra tinta',
+  sinTinta: 'Ya están las tres tintas',
+  altRemolino: 'Tapa sin identificar, retorcida: es lo que hay que adivinar.',
+  altColores: 'Las tintas de una tapa sin identificar, cada una del ancho de lo que ocupa.',
   ok: '¡La tenías!',
   no: 'No era esa.',
   eraLa: 'Era',
@@ -99,11 +136,14 @@ export const RESULTADO = {
   titulo: 'Cómo te fue',
   puntaje: (aciertos: number, total: number) => `${aciertos} de ${total}`,
   denuevo: 'Otra vuelta',
+  otroModo: 'Probá de otra manera',
+  /** Bajo el puntaje: de qué manera se jugó. */
+  modo: (nombre: string) => `Jugaste ${nombre}.`,
   volver: 'Volvé al fichín',
   /** Compartir (`CNT-26`): texto y enlace, sin tarjeta, como "Más o menos". */
   compartir: 'Compartí',
-  paraCompartir: (aciertos: number, total: number) =>
-    `Adiviné ${aciertos} de ${total} tapas en el fichín ricotero. ¿Vos cuántas adivinás?`,
+  paraCompartir: (aciertos: number, total: number, modo?: string) =>
+    `Adiviné ${aciertos} de ${total} tapas${modo ? ` ${modo}` : ''} en el fichín ricotero. ¿Vos cuántas adivinás?`,
   copiado: 'Se copió el enlace.',
   aManoTitulo: 'Copiá esto y mandalo',
 } as const;

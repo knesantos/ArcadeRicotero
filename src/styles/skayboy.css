@@ -1008,6 +1008,76 @@
   }
 }
 
+/* Y sigue subiendo (`D-107`): a 1920 px el ×4 dejaba un tercio de la ventana vacío, y en un
+   stream no se veía. Misma cuenta que arriba —el mueble (144 por la escala, más 36) y los ~138
+   de la cabecera acostada con su aire—, con la columna de teclas a 180 para que la letra crezca. */
+@media (min-width: 1600px) and (min-height: 900px) {
+  .juego-skayboy .pantalla {
+    --escala: 5;
+    --columna: 180px;
+    --columna-comoda: 180px;
+  }
+
+  /* La pantalla completa reparte el lugar con sus propias cuentas (`UX-33`): ahí las columnas
+     siguen midiendo lo de siempre. */
+  [data-pantalla='completa'] .juego-skayboy .pantalla {
+    --columna: 112px;
+    --columna-comoda: 140px;
+  }
+
+  .juego-skayboy .pantalla h1 {
+    font-size: 2rem;
+  }
+
+  .juego-skayboy .encabezado-juego .tenue {
+    font-size: 1.15rem;
+  }
+
+  .juego-skayboy .chapa-pie {
+    font-size: 0.8rem;
+  }
+
+  .juego-skayboy .sello-mueble {
+    font-size: 0.8rem;
+  }
+
+  .juego-skayboy .mando-quien {
+    font-size: 1.15rem;
+  }
+
+  .juego-skayboy .mando-teclas {
+    grid-template-columns: repeat(2, 3.6rem);
+  }
+
+  .juego-skayboy .tecla-kbd {
+    width: 3.6rem;
+    height: 3.6rem;
+    font-size: 1.45rem;
+  }
+
+  .juego-skayboy .mando--derecha .tecla-kbd {
+    font-size: 1.8rem;
+  }
+}
+
+@media (min-width: 1840px) and (min-height: 1040px) {
+  .juego-skayboy .pantalla {
+    --escala: 6;
+  }
+}
+
+@media (min-width: 2080px) and (min-height: 1190px) {
+  .juego-skayboy .pantalla {
+    --escala: 7;
+  }
+}
+
+@media (min-width: 2320px) and (min-height: 1330px) {
+  .juego-skayboy .pantalla {
+    --escala: 8;
+  }
+}
+
 /* ==========================================================================
    Los dos sellos del mueble: el menu y la pantalla completa (`D-61`, `UX-33 §1.2`)
 
@@ -1571,6 +1641,22 @@ html[data-pantalla='completa'],
   }
 }
 
+/* La tarjeta del final, con el tubo grande (`D-107`). */
+@container (min-width: 900px) {
+  .juego-skayboy .fin-nivel-rotulo {
+    font-size: 1.3rem;
+  }
+
+  .juego-skayboy .fin-nivel-sigue {
+    font-size: 1.25rem;
+  }
+
+  .juego-skayboy .fin-nivel .primario,
+  .juego-skayboy .fin-nivel .secundario {
+    font-size: 1.3rem;
+  }
+}
+
 @media (min-width: 720px) and (min-height: 400.02px) {
   .juego-skayboy .fin-nivel {
     padding: var(--espacio-1) var(--espacio-2);
@@ -2060,6 +2146,56 @@ html[data-pantalla='completa'],
 
   .juego-skayboy .menu-accion .primario {
     font-size: 1.6rem;
+  }
+}
+
+/* **Con mucho lugar** (x4 para arriba, `D-107`): la letra del menu se mide contra la pantalla del
+   juego, asi crece con ella en vez de quedar chica en el medio de un tubo grande. */
+@container (min-width: 900px) and (min-height: 500px) {
+  .juego-skayboy .ficha-nivel {
+    min-height: 15cqh;
+    padding: 1cqh 1cqw;
+    row-gap: 0.8cqh;
+  }
+
+  .juego-skayboy .ficha-nivel-plano {
+    width: 90px;
+    height: 54px;
+  }
+
+  .juego-skayboy .ficha-nivel-numero {
+    font-size: 6cqh;
+  }
+
+  .juego-skayboy .ficha-nivel-nombre {
+    font-size: 2.7cqh;
+  }
+
+  .juego-skayboy .ficha-nivel-sello {
+    font-size: 2cqh;
+  }
+
+  .juego-skayboy .menu-niveles,
+  .juego-skayboy .menu-pasados,
+  .juego-skayboy .menu-teclas {
+    font-size: 2.5cqh;
+  }
+
+  .juego-skayboy .menu-cual {
+    font-size: 2.7cqh;
+  }
+
+  .juego-skayboy .menu-accion {
+    gap: 2cqh;
+  }
+
+  .juego-skayboy .menu-accion .primario {
+    min-height: 18cqh;
+    font-size: 6cqh;
+  }
+
+  .juego-skayboy .menu-accion .secundario {
+    font-size: 3cqh;
   }
 }
 

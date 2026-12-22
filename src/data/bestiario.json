@@ -1118,7 +1118,7 @@
     },
     {
       "id": "la-dracula-con-tacones",
-      "nombre": "La drácula con tacones",
+      "nombre": "El drácula con tacones",
       "clase": "criatura",
       "region": "la-prision",
       "pos": { "ang": 228, "r": 250 },
@@ -1126,7 +1126,7 @@
       "dibujo": { "f": "persona", "con": ["tacones", "colmillos"], "ropa": "capa" },
       "tema": "preso-en-mi-ciudad",
       "verso": ["Una vez le hice el amor a una drácula con tacones:"],
-      "estampa": "Tallada como la gente de la tapa de Oktubre, su disco, y recortada en papel. Taconea por el pasillo de las celdas; tocada, abre la capa, y adentro es el rojo de las banderas. La capa y la cara son del dibujo, no de la letra. La gente y las banderas de la ventana sí son de verdad: salen de la tapa.",
+      "estampa": "Tallado como la gente de la tapa de Oktubre, su disco, y recortado en papel. Taconea por el pasillo de las celdas; tocado, abre la capa, y adentro es el rojo de las banderas. La capa y la cara son del dibujo, no de la letra. La gente y las banderas de la ventana sí son de verdad: salen de la tapa.",
       "cerca": ["el-esclavo-sensible-y-chillon"]
     },
     {
@@ -1139,7 +1139,7 @@
       "dibujo": { "f": "persona", "con": ["cadena"], "ropa": "remera" },
       "tema": "preso-en-mi-ciudad",
       "verso": ["Fue un esclavo sensible y chillón", "y fácil para el gatillo"],
-      "estampa": "Tallado como el pibe del flequillo del frente de Oktubre. Sentado en el catre de su celda, mira la calle por la reja; si la drácula taconea cerca, la sigue con los ojos. Le vienen los hipos y se le cortan: la lágrima no cae. Tocalo y chilla. El grillete y el catre son del dibujo; los ojos al rojo vivo, de la letra.",
+      "estampa": "Tallado como el pibe del flequillo del frente de Oktubre. Sentado en el catre de su celda, mira la calle por la reja; si el drácula taconea cerca, lo sigue con los ojos. Le vienen los hipos y se le cortan: la lágrima no cae. Tocalo y chilla. El grillete y el catre son del dibujo; los ojos al rojo vivo, de la letra.",
       "cuenta": [
         {
           "rotulo": "testimonio",

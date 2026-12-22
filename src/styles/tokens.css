@@ -251,10 +251,10 @@
   --bestia-vaca-rosa: #efafd3; /* el muneco, donde le da la luz: la ubre y el hocico */
   --bestia-vaca-rosa-honda: #d082aa; /* el muneco en la sombra */
   --bestia-vaca-celeste: #b9b5e8; /* el antifaz del muneco: la pantalla de la tele */
-  /* Octava vuelta (D-73): la drácula con tacones y la prision de Barbazul, tallados como la
+  /* Octava vuelta (D-73): el drácula con tacones y la prision de Barbazul, tallados como la
      gente de la tapa de *Oktubre* (`grabado.ts`). La plancha es `--fondo` (la tapa mide #111211),
      el rojo de las banderas es `--disco-oktubre-tinta`, y el gris que Rocambole conto que agrego
-     es `--disco-oktubre-apoyo`: con el se tallan los planos de atras, para que la drácula se
+     es `--disco-oktubre-apoyo`: con el se tallan los planos de atras, para que el drácula se
      despegue de la pared. Aca se mide el blanco de la gente tallada, en las caras del frente.
      Ninguno escribe texto: no entran al test AA. Faltan en el lienzo (T-435). */
   --bestia-dracula-papel: #e8eadd; /* el blanco de las caras talladas del frente de Oktubre */
@@ -2611,6 +2611,17 @@ a[role='button'] {
   from {
     opacity: 0;
     filter: brightness(var(--hondura-transito));
+  }
+}
+
+/* El escritorio en grande (`D-107`). Desde 64 rem la hoja del juego usa el ancho que deja la
+   carátula —el tope es para un monitor muy ancho, donde el mouse ya viajaría de más— y la
+   carátula se angosta. Pisa los 38 y 19 rem de `D-54`, que en 1920 px dejaban el juego en un
+   tercio de la ventana. Cómo se reparte cada tablero vive en `escritorio.css`. */
+@media (min-width: 64rem) {
+  :root {
+    --ancho-tablero: 62rem;
+    --ancho-caratula: 15rem;
   }
 }
 

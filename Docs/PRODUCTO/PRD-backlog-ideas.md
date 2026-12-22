@@ -1,4 +1,4 @@
-# PRD — Backlog de ideas: catorce fichas (`IDEA-01`..`IDEA-14` salvo la 12, más `IDEA-17`), diez guardadas, cuatro promovidas, una nunca abierta
+# PRD — Backlog de ideas: quince fichas (`IDEA-01`..`IDEA-14` salvo la 12, más `IDEA-17` y `IDEA-18`), once guardadas, cuatro promovidas, una nunca abierta
 
 > **Consume:** pedido directo del usuario, 2026-08-22 (las diez ideas y la instrucción
 > transversal sobre los clones). `Docs/BRIEF.md` (riesgo 4, "Fuera de alcance"),
@@ -7,7 +7,7 @@
 > `BR-03`, `BR-12` (topes de exposición de letra), `CTR-01.3` (fragmento ≤ 15 s),
 > `US-02`, `US-05`, `UX-02`.
 >
-> **Produce:** `IDEA-01`..`IDEA-14` (la 12 nunca se abrió), `IDEA-17` (sumada el 2026-12-17),
+> **Produce:** `IDEA-01`..`IDEA-14` (la 12 nunca se abrió), `IDEA-17` e `IDEA-18` (sumadas el 2026-12-17),
 > `BR-15`, `BR-16`.
 >
 > **Sumado el 2026-09-11 para `IDEA-14`:** `Docs/INVESTIGACION/INV-60-skayboy-poligirl.md`
@@ -910,6 +910,33 @@ molde del motor, se paga una sola vez.
   la abrió para `IDEA-14`. Hace falta decisión del usuario, y el cómo es de `arquitectura`.
 - **Piso de ítems:** cuántas oleadas cuentan como listas. Se fija al promover (`BR-16`).
 
+### IDEA-18 — Adiviná el tema cantando: el micrófono en vez de las opciones
+
+**Tal cual la dijo el usuario (2026-12-17):** *"en adivina el tema poder jugar sin nombres de
+temas, que puedas cantar en el microfono la letra o alguna parte del tema y que si cantaste el
+tema que era te la de correcta si no no."*
+**Tipo:** original, modo nuevo de "Adiviná el tema" (`US-02`), como `IDEA-01`. No es juego
+aparte.
+**Qué es:** suena el fragmento igual que hoy, pero no aparecen los nombres de los temas para
+elegir. El jugador canta en el micrófono un pedazo de la letra, y el juego lo da por correcto
+si lo que cantó es de ese tema.
+**Ancla:** el cancionero del sitio (`src/data/cancionero.json`, 104 temas, `CTR-06`) es contra
+lo que se compara lo cantado. No sumo ningún dato nuevo.
+
+**A resolver antes de promoverla:**
+- **Cómo se reconoce lo cantado.** El reconocimiento de voz del navegador (Web Speech API)
+  manda el audio a servidores de terceros en Chrome y no existe en todos los navegadores; uno
+  local (en el navegador, sin servidor) pesa. Y el canto se reconoce peor que el habla. Ficha
+  `RES-XX` de `investigador` y decisión de `arquitectura`; sin backend (`CLAUDE.md`).
+- **Cuándo es "el tema que era".** Comparar contra la letra con tolerancia: palabras sueltas,
+  versos de otro tema que se parecen, estribillos que se repiten. Lo que no puede pasar es que
+  marque error al que cantó bien (`D-14`): la tolerancia se calibra para ese lado.
+- **El molinete.** El micrófono pide permiso y no todos pueden cantar donde están (el
+  colectivo). El modo con opciones se queda; este es una puerta más, nunca la única.
+- **Privacidad:** el audio no se guarda ni sale del sitio más allá de lo que exija el
+  reconocedor elegido, y el sitio lo dice en registro 3 antes de pedir el permiso.
+- **Piso de ítems:** se fija al promover (`BR-16`).
+
 ---
 
 ## Resumen
@@ -930,6 +957,7 @@ molde del motor, se paga una sola vez.
 | `IDEA-13` | Supabase: correcciones, puntajes, jugadores | infraestructura (no es juego) | `CTR-10` (transporte detrás de interfaz) | correcciones no choca; puntajes remite a `D-15`; jugadores choca con `D-14`/Fuera de alcance — entra solo como id anónimo, nunca como cuenta |
 | `IDEA-14` | Skayboy y Poligirl: dos personajes, una puerta, cielo e infierno | clon vestido | el molde de página y el cascarón, `tokens.css`, `src/lib/tarjeta/`, las ocho licencias ya leídas (`RES-62`) y el ensayo de arte hecho (`public/arte/ensayo/`) | ✅ **promovida a `US-09`** (2026-09-16, ciclo 15 — `PRD-skayboy-y-poligirl.md`, piso de seis niveles 2/2/2). El choque del arte se resolvió por otro lado: `D-41` metió el pixel art adentro del área de juego y dejó la imprenta afuera, así que lo que falta no es una excepción al README sino **la convención del pixel**, que sigue sin escribirse |
 | `IDEA-17` | Matamarcianos: la nave de Último bondi a Finisterre (**prioridad alta**, pedida por el usuario) | clon vestido | paleta de la tapa en `tokens.css`, `bondi-interplanetario.png`, convención del pixel (`D-41`), el molde del motor de `D-94` | ✅ **promovida a `US-13`** (2026-12-17, `PRD-matamarcianos.md`, piso de 7 oleadas y 17 bichos; `D-96` resolvió invasores, sonido y vidas). Falta el nombre (`CNT-43`) y el mp3 entero de *Alien Duce* |
+| `IDEA-18` | Adiviná el tema cantando al micrófono, sin opciones | original (modo de `US-02`) | motor de `US-02`, `cancionero.json` | reconocer canto sin backend; tolerancia que no castigue al que sabe; el micrófono no puede ser la única puerta |
 
 ## Preguntas abiertas al usuario
 

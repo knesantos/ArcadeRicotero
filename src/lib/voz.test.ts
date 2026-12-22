@@ -22,6 +22,7 @@ import * as invaders from './invaders/copy.ts';
 import * as sinConexion from './sin-conexion/copy.ts';
 import { FILAS } from './ponelos/filas.ts';
 import { textosVisibles as textosDeLasRedes, type Calendario } from './difusion/calendario.ts';
+import { textosDeLaSalida, type Salida } from './difusion/salida.ts';
 
 /**
  * La auditoria a maquina de `.claude/rules/voz-ricotera.md`, seccion 8.
@@ -278,7 +279,11 @@ function cadenasDelBestiario(): string[] {
  * vidriera: un anglicismo en un posteo se lee igual que en un botón, y lo lee más gente.
  */
 function cadenasDeLasRedes(): string[] {
-  return textosDeLasRedes(JSON.parse(readFileSync('Docs/DIFUSION/calendario.json', 'utf-8')) as Calendario);
+  return [
+    ...textosDeLasRedes(JSON.parse(readFileSync('Docs/DIFUSION/calendario.json', 'utf-8')) as Calendario),
+    // La salida de las cuentas (`DIF-03`): bios, carrusel, historias, destacadas y el hilo fijado.
+    ...textosDeLaSalida(JSON.parse(readFileSync('Docs/DIFUSION/salida.json', 'utf-8')) as Salida),
+  ];
 }
 
 const VISIBLE: ReadonlyArray<readonly [string, string]> = [

@@ -1,0 +1,123 @@
+{
+  "dia": "2026-11-19T19:00:00-03:00",
+  "enlace": "https://fichinricotero.com.ar/",
+  "perfil": {
+    "instagram": {
+      "usuario": "fichinricotero",
+      "nombre": "Fichín Ricotero",
+      "bio": "Juegos de Patricio Rey y sus Redonditos de Ricota, desde el teléfono. Sitio de fans."
+    },
+    "x": {
+      "usuario": "fichinricotero",
+      "nombre": "Fichín Ricotero",
+      "bio": "Juegos de Patricio Rey y sus Redonditos de Ricota, desde el teléfono. Sitio de fans."
+    }
+  },
+  "adelanto": {
+    "id": "DIF-24",
+    "fecha": "2026-11-18T19:00:00-03:00",
+    "carton": "Mañana se enchufa",
+    "instagram": "Mañana se enchufa.\n\n#redondos #patriciorey",
+    "x": "Mañana se enchufa.\n\nhttps://fichinricotero.com.ar/",
+    "alt": "El mueble de un fichín, serigrafiado, con la pantalla apagada y un cartón pegado con cinta que dice «Mañana se enchufa»."
+  },
+  "jugadores": {
+    "id": "DIF-25",
+    "historias": "DIF-26",
+    "encuesta": "¿Con quién jugás?",
+    "lista": [
+      {
+        "bestia": "barbazul",
+        "dice": "Te recibe como a un invitado",
+        "oido": 2,
+        "apuro": 3,
+        "paciencia": 4,
+        "juego": "/juegos/adivinar-el-tema/"
+      },
+      {
+        "bestia": "el-cordero-atado",
+        "dice": "Cierra los ojos y escucha",
+        "oido": 5,
+        "apuro": 1,
+        "paciencia": 5,
+        "juego": "/juegos/adivinar-por-la-letra/"
+      },
+      {
+        "bestia": "mi-perro-dinamita",
+        "dice": "Mecha corta, ocho preguntas",
+        "oido": 3,
+        "apuro": 5,
+        "paciencia": 0,
+        "juego": "/quiz/"
+      },
+      {
+        "bestia": "la-dracula-con-tacones",
+        "dice": "Taconea por el pasillo",
+        "oido": 3,
+        "apuro": 2,
+        "paciencia": 3,
+        "juego": "/juegos/dos-ejes/"
+      }
+    ],
+    "instagram": "Elegí jugador.\n\nEl enlace está en la bio.\n\n#redondos #patriciorey #ricoteros",
+    "alt": "Seis láminas impresas como la tarjeta de un fichín. La primera es la pantalla de elegir jugador, con Barbazul, el cordero, el perro de la mecha y el drácula con tacones recortados en cuatro cuadros. Después, una ficha por cada uno, con su tema, sus barras de oído, apuro y paciencia y el juego que juega. La última es INSERT COIN tachado en rojo."
+  },
+  "destacadas": {
+    "id": "DIF-21",
+    "fichas": [
+      {
+        "nombre": "Jugá",
+        "palabra": "JUGÁ",
+        "guarda": "Una historia por juego, con el enlace directo. Arranca con las del elegí jugador."
+      },
+      {
+        "nombre": "Bestiario",
+        "palabra": "BICHOS",
+        "guarda": "Cada bestia nueva que entra al bestiario, con su verso."
+      },
+      {
+        "nombre": "Redondopedia",
+        "palabra": "LEÉ",
+        "guarda": "Un artículo por historia, con su primera línea. Si es leyenda, la historia lo dice."
+      },
+      {
+        "nombre": "Lo nuevo",
+        "palabra": "NUEVO",
+        "guarda": "Lo último que entró al sitio: un juego, una pantalla, un arreglo que se nota."
+      }
+    ]
+  },
+  "hilo": {
+    "id": "DIF-22",
+    "tuits": [
+      {
+        "texto": "Elegí jugador.\n\nhttps://fichinricotero.com.ar/",
+        "pieza": "redes/DIF-27.mp4"
+      },
+      {
+        "texto": "Barbazul te recibe como a un invitado. Adiviná el tema.\n\nhttps://fichinricotero.com.ar/juegos/adivinar-el-tema/",
+        "pieza": "redes/salida/jugadores-2.jpg"
+      },
+      {
+        "texto": "El cordero cierra los ojos y escucha. Sacalo por la letra.\n\nhttps://fichinricotero.com.ar/juegos/adivinar-por-la-letra/",
+        "pieza": "redes/salida/jugadores-3.jpg"
+      },
+      {
+        "texto": "Al perro se le acaba la mecha. Preguntas ricoteras.\n\nhttps://fichinricotero.com.ar/quiz/",
+        "pieza": "redes/salida/jugadores-4.jpg"
+      },
+      {
+        "texto": "El drácula taconea por el pasillo. ¿Qué tipo de ricotero sos?\n\nhttps://fichinricotero.com.ar/juegos/dos-ejes/",
+        "pieza": "redes/salida/jugadores-5.jpg"
+      },
+      {
+        "texto": "Lo nuevo, martes, jueves y sábado.",
+        "pieza": "redes/salida/jugadores-6.jpg"
+      }
+    ]
+  },
+  "relevo": {
+    "id": "DIF-23",
+    "texto": "El Fichín Ricotero ya tiene cuenta: @fichinricotero"
+  }
+}

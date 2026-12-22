@@ -14,9 +14,8 @@
  * `centro` y empujado hacia adentro si se sale. Los masters frontales son cuadrados y la ficha
  * de 320 px sale del mismo master, así que las fracciones del master son las de la ficha.
  *
- * **El que falta, falta a propósito**: el zoom de *La mosca y la sopa* sale de la contratapa
- * (la olla), y la tapa que se imprime al responder es la de adelante. Ahí no hay lugar al que
- * llevar el pedazo, y `recorteDe` devuelve `null`: la pantalla hace lo que hacía.
+ * Los diez salen del frente. *La mosca y la sopa* se jugaba con la contratapa hasta el
+ * 2026-12-19; `recorteDe` sigue devolviendo `null` para un disco que no esté en la tabla.
  */
 
 /** El lado del recorte, como fracción del lado de la tapa. El mismo `ZOOM` del generador. */
@@ -36,6 +35,7 @@ export const CENTROS: Readonly<
   'lobo-suelto': { centro: [0.53, 0.47], nivel: 'dificil' },
   'cordero-atado': { centro: [0.68, 0.28], nivel: 'dificil' },
   'momo-sampler': { centro: [0.57, 0.48], nivel: 'dificil' },
+  'la-mosca-y-la-sopa': { centro: [0.79, 0.35], nivel: 'dificil' },
 };
 
 /** El recorte ya ubicado: la esquina de arriba a la izquierda y el lado, de 0 a 1. */

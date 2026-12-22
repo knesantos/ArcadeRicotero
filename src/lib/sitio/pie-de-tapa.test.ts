@@ -25,11 +25,8 @@ test('cada uno de los diez discos tiene su pie, y ninguno de más', () => {
 
 test('el pie de la Redondopedia nombra al mismo autor que el crédito del juego de tapas', () => {
   // Rojo: el pie fijo de antes, o un `tapa.json` que vuelva a firmar el doble solo a Rocambole.
-  // Solo compara frontales: `TP-010` es un recorte de la contratapa de *La mosca y la sopa*,
-  // que sí es de Rocambole, y la Redondopedia muestra el frontal, que es el que está en duda.
-  const frontales = tapas.filter((it) => !/contratapa/i.test(it.imagen.edicion));
-  assert.equal(frontales.length, tapas.length - 1, 'cambió qué ítems son contratapa: revisar este test');
-  for (const it of frontales) {
+  // Los diez juegan con el frente, que es la misma imagen que muestra la Redondopedia.
+  for (const it of tapas) {
     const slug = DISCOS.find((d) => letras(TITULO_DEL_DISCO[d]) === letras(it.imagen.disco));
     assert.ok(slug, `${it.imagen.disco} no es uno de los diez`);
     assert.ok(
