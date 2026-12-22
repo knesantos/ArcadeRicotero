@@ -39,6 +39,45 @@
 >   pantalla completa en cinco, sin desplazar. Con `main` adentro: `npm test` (2857), `check` y `build` en verde.
 > - **Falta:** jugarlos de a dos en un teléfono de verdad, y el visto de `contenido` a los seis nombres.
 
+> ## 🚕 TOXI TAXI, EL FICHÍN DE TAXI (2026-12-10) — `D-95`, `T-542`, `T-543`, `T-544`, `T-548`, `T-551`, `T-552`
+>
+> **En `main`** por el PR #122 (2026-12-22, el usuario ya lo probó): rama `worktree-toxi-taxi`, sobre `main` en `dc3813b` (worktree
+> `.claude/worktrees/toxi-taxi`). Pedido del usuario: *"arma diseña y construi crazy toxi taxi el juego de la cancion toxi taxi una parodia del
+> juego crazy taxi."*
+>
+> - **Qué hay:** `/juegos/toxi-taxi/`, casete sexto del portal, vestido de *La mosca y la sopa*. Un taxi visto de arriba por
+>   una ciudad de manzanas: levantás pasaje, lo llevás y cobrás contra reloj. Las reglas salen del tema: la sombra que repite
+>   tu camino y te alcanza si frenás, las moscas que enredan, el toque (bocina) que las espanta y clava a la sombra, la noche
+>   que cada tres viajes deja ver menos, y la fiera, que paga triple. **Es un juego propio que se llama «Toxi Taxi»**: toma el
+>   género, no el nombre ni el aspecto del juego de las maquinitas, y no copia la letra.
+> - **Mejorado el mismo día (`T-543`, enmienda de `D-95`)**, pedido: *"megjoralo mucho"*. Ahora **esperan tres pasajes a la
+>   vez y hay que elegir**: llevan una, dos o tres monedas según lo lejos que van, y se cansan y se van. **La racha**: cada
+>   viaje cobrado sin que alcance la sombra hace valer más el siguiente, hasta el doble. Y el jugo (`src/lib/taxi/jugo.ts`):
+>   monedas, números que suben, el que se baja caminando, el anillo del bocinazo, el sacudón, faroles y carteles prendidos
+>   en lo oscuro, y un pulso de bajo sintetizado que acelera cada noche. El final sella una chapa según la plata.
+> - **Dónde:** `src/lib/taxi/` (ciudad, mundo puro, piloto, pintor, jugo, tintas, sonido, textos y sus tests), la isla
+>   `src/scripts/partida-taxi.ts`, la hoja `src/styles/taxi.css`, la página `src/pages/juegos/toxi-taxi.astro`, la ciudad en
+>   `src/data/taxi.json` con su schema, y 31 tintas `--tx-*` en `tokens.css`.
+> - **Verificado:** `mundo.test.ts` (19) y `dibujo.test.ts` (10); en el navegador a 375 × 812, la partida jugada por el
+>   piloto hasta la noche 5, el final con la chapa, teclado y bocina; antes de la mejora, también «Jugá de nuevo», la cruz, la
+>   pausa, el casete en la portada y el escritorio. `npm test` (2798), `check` y `build` en verde.
+> - **Falta:** jugarlo con el dedo en un teléfono y escucharlo (nadie lo hizo, y la música de fondo puede tapar los efectos: el nivel es
+>   `NIVEL_MUSICA` en `sonido.ts`); calibrar con gente la dificultad, la paciencia de los pasajes y la racha; pasar las
+>   tintas por el lienzo; `UX-`, el visto de `contenido` a `src/lib/taxi/copy.ts` y una `IDEA-`/`US-` de `producto`.
+> - **Pulido antes de integrar (`T-544`, 2026-12-17)**, porque el sitio se llenó de gente y subir algo a medias ahora
+>   cuesta: pasajeros que paran el taxi con el brazo, flechas que apuntan, la primera noche sin oscuridad, el sonido que
+>   vuelve tras bloquear el teléfono, el teléfono acostado que entra en pantalla, animaciones por reloj y no por cuadro.
+>   Detalle en la enmienda de `D-95`. **Sigue faltando lo mismo: el dedo y el oído de alguien en un teléfono.**
+> - **Otra ronda (`T-548`, 2026-12-19):** tránsito (toparse con un auto te frena y la sombra se arrima; la bocina los corre),
+>   pantalla completa en el teléfono con «Jugá», parado y de costado, y la portada que se juega sola. Enmienda de `D-95`.
+> - **Otra ronda (`T-551`, `T-552`, 2026-12-21):** desde la tercera noche cortan una calle por noche (obras, hasta cuatro);
+>   los detalles de una revisión en frío; y **en el celu se juega con el dedo: deslizar dobla y dos toques tocan bocina**,
+>   sin cruz ni botón, a pedido del usuario. Falta probar el doble toque con un dedo de verdad.
+>   De fondo, ahora suena «Motorpsico» en 8 bits, que trajo el usuario, en lugar del bajo inventado.
+>   Pesa 3,2 MB y no entra en la bajada sin señal: falta pasarla a mono con ffmpeg (no hay en la PC).
+> - **Para mirarlo sin jugar:** en `npm run dev`, `window.taxi.pilotar(5)` en la consola maneja solo.
+> - **Ojo con los números:** `T-541` es de `worktree-ultimo-bondi` (pantalla completa del bondi), sin integrar.
+
 > ## 📲 EL FICHÍN EN EL BOLSILLO (2026-12-18) — `D-100`, `D-101`, `T-547`
 >
 > **En `main`** por el PR #129 (fusión `e1e5f3e`, 2026-12-20), rama `worktree-sin-conexion`. El sitio se pone en la pantalla de inicio como una app y los once juegos
@@ -75,12 +114,10 @@
 > - **Falta:** probarlo en un teléfono con sonido y con `navigator.share` de verdad, y el visto de `contenido` a los
 >   textos de `RETO`.
 
-> ## 🔒 TOXI TAXI (#122) Y ALIEN DUCE INVADERS (#124): NO SE INTEGRAN TODAVÍA (2026-12-18)
+> ## 🔓 TOXI TAXI (#122) Y ALIEN DUCE INVADERS (#124): PROBADOS, SE INTEGRAN (2026-12-22)
 >
-> Decisión del usuario, textual: *"el toxi taxi y el space invader que todavia no sean accesibles al publico, no los probe
-> bien aun"*. Los dos PR quedan abiertos y no se fusionan hasta que él los pruebe y lo pida. También sigue sin integrar
-> el #126 (por fuera de la banda: falta el audio, y tiene que cambiar su
-> `D-98`, que ya es de «Jugá sin fin»).
+> Estuvieron frenados desde el 2026-12-18 (*"no los probe bien aun"*). El 2026-12-22 el usuario dio el visto: *"ya probe
+> los juegos"*. Entran a `main` cada uno por su PR.
 
 > ## ♾️ «JUGÁ SIN FIN» EN ADIVINÁ EL TEMA (`D-98`, `T-546`, 2026-12-18)
 >
@@ -125,7 +162,8 @@
 >   `--bn-*` en `tokens.css`.
 > - **Verificado:** el piloto pasa las tres cuadras y alcanza los quince naipes (`src/lib/bondi/mundo.test.ts`); jugado de punta
 >   a punta por el piloto en el navegador a 375 × 812, y mirado a 1280 × 800. `npm test` (2752), `check` y `build` en verde.
-> - **Falta:** jugarlo con el dedo en un teléfono y escucharlo (nadie lo hizo); calibrar la dificultad con gente; pasar las
+> - **Falta:** jugarlo con el dedo en un teléfono y escucharlo (nadie lo hizo, y el pulso de fondo puede cansar: el nivel es
+>   `NIVEL_PULSO` en `sonido.ts`); calibrar con gente la dificultad, la paciencia de los pasajes y la racha; pasar las
 >   tintas por el lienzo; el visto de `contenido` a los textos y el de `producto` a `IDEA-04`
 >   (`Docs/SUGERENCIAS/ultimo-bondi-para-producto.md`). Y subirlo, armar el PR y quitar el worktree.
 > - **Para mirarlo sin jugar:** en `npm run dev`, `window.bondi.pilotar(4)` en la consola juega la cuadra sola.
