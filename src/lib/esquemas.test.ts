@@ -81,6 +81,8 @@ for (const archivo of [
   'bestiario-sincro',
   // `D-99`, el 2026-12-18: las reproducciones de Spotify citadas de kworb.net (`CTR-21`).
   'spotify',
+  // `D-109`, el 2026-12-18: lo que entra al nivel "Por fuera de la banda" de Adiviná el tema.
+  'por-fuera',
 ] as const) {
   test(`${archivo}.json valida contra su schema`, () => {
     const errores = erroresDe(archivo, archivo);

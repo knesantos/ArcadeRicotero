@@ -7,6 +7,11 @@
 
 **Última actualización:** 2026-12-22
 
+> ## 🔓 TOXI TAXI (#122) Y ALIEN DUCE INVADERS (#124): PROBADOS, SE INTEGRAN (2026-12-22)
+>
+> Estuvieron frenados desde el 2026-12-18 (*"no los probe bien aun"*). El 2026-12-22 el usuario dio el visto: *"ya probe
+> los juegos"*. Entran a `main` cada uno por su PR.
+
 > ## 🎸 ¿QUÉ TIPO DE RICOTERO SOS?: RESPUESTAS QUE CONTESTAN (2026-12-21) — `D-105`
 >
 > **En `main`** por el PR #131 (2026-12-22), rama `worktree-ricotero-respuestas`. Pedido del usuario: había respuestas que no se entendían o no tenían que ver
@@ -55,6 +60,83 @@
 >   y renombrar `dificultadSegun`, que sigue diciendo `en-vivo` (`arquitectura`). Los worktrees `dificultad-spotify` y
 >   `dificultad-spotify-al-dia-040684` quedan hasta que se integre.
 
+> ## 📲 EL FICHÍN EN EL BOLSILLO (2026-12-18) — `D-100`, `D-101`, `T-547`
+>
+> **En `main`** por el PR #129 (fusión `e1e5f3e`, 2026-12-20), rama `worktree-sin-conexion`. El sitio se pone en la pantalla de inicio como una app y los once juegos
+> se bajan (15 MB) para jugar sin señal, «Adiviná el tema» incluido. Todo pasa en `/llevatelo/`; se entra desde la tercera
+> cinta del portal. Solo se baja si la persona toca el botón.
+>
+> - **Falta probarlo en un iPhone y en un Android de verdad.** En iPhone la bajada se hace desde el ícono, no desde Safari.
+> - El reel que lo cuenta es `DIF-33`, en esta misma rama: uno solo para iPhone y Android, a pedido del usuario
+>   (`scripts/reels/bolsillo.mjs`, `public/redes/DIF-33.mp4`, borrador en `calendario.json`). **No puede salir hasta que esto
+>   esté publicado.** La fecha (26-12) es tentativa.
+> - Los pasos para instalarlo se corrigieron el mismo día: la ayuda oficial de Apple y de Chrome no alcanza. Mandan las
+>   pantallas de verdad (fuentes en `src/lib/sin-conexion/copy.ts`): «Ver más» en iPhone, tres rayitas en iOS 27, y
+>   «Agregar a la pantalla principal» → «Instalar» en Android. **Falta seguirlos en un iPhone y un Android reales.**
+> - **Música de 8 bits (`D-101`):** «Ji ji ji», de una compilación que trajo el usuario, suena en «Último bondi» (la partida),
+>   en «Skayboy y Poligirl» y en el reel. Falta escucharla en un teléfono, para el volumen, y el nombre del canal para el crédito.
+> - De paso: el sello «CINCUENTA» del afiche de diciembre se salía del marco a 375 px; ahora entra.
+
+> ## ♾️ «JUGÁ SIN FIN» EN ADIVINÁ EL TEMA (`D-98`, `T-546`, 2026-12-18)
+>
+> **Entra a `main` por el PR #125** (2026-12-18), rama `worktree-tema-infinito`. Pedido del usuario: *"un modo infinito, que te siga tirando
+> temas para adivinar hasta que erres 5 veces [...] la gracia es más que nada ver qué tan lejos llegan"*.
+>
+> - Segundo botón en la portada, **«Jugá sin fin»**: el pozo entero sin repetir, de lo fácil a lo difícil, hasta
+>   gastar **cinco fichas**. Arriesgar mal se come una; pedir más audio no, solo baja lo que vale el tema; pasar en
+>   el último escalón también se come una. La cifra grande del resultado es cuántos temas sacaste, y la mejor
+>   corrida queda en el aparato (`localStorage`). Lógica en `src/lib/tema/sin-fin.ts` con su test.
+> - Textos del hilo principal (`SIN_FIN` en `tema/copy.ts`), sin el visto de `contenido`.
+> - **Verificado:** `sin-fin.test.ts` (14), `npm test`, `npm run check` y `npm run build` en verde; en el navegador a
+>   375 × 812 (build + vista previa): pasar no cuesta, errar sí, pasar en el último escalón cuesta una sola, la quinta
+>   cierra el tema en el acto, dos aciertos suman 100 + 80, el resultado y la marca guardada. Revisión independiente
+>   (`revisor`, Sonnet): sin bugs de estado; se arreglaron el doble aviso al lector y el texto de compartir con 0 temas.
+> - **Queda:** nadie lo jugó con sonido ni en un teléfono de verdad (el panel estaba oculto: las animaciones no se
+>   vieron correr); la banda pegada de la portada quedó más alta con el segundo botón, sin medir si molesta.
+
+> ## 🎚️ "ADIVINÁ EL TEMA" POR FUERA DE LA BANDA (`D-109`, 2026-12-18) — armado, **falta el audio**
+>
+> **En `main`** por el PR #126 (2026-12-22), rama `worktree-tema-por-fuera`. Nació como `D-98`; se renumeró al integrar. Pedido del usuario: *"meter temas del indio solari y los fundamentalistas, skay y los ineditos al adivina el
+> tema como una subida de dificultad"*, y después *"Armá lo demás"*.
+>
+> - **Un pozo más en la portada, "Por fuera de la banda"**, abajo de "Todos los discos": sortea solo temas de
+>   afuera, y en ese nivel el buscador ofrece los 105 y los de afuera juntos. Al revelar, el tema dice de quién es;
+>   un inédito cuenta qué se sabe, con `◆ LEYENDA` si no tiene fuente. Todo el nivel es Difícil.
+> - **La lista**: 160 temas en `src/data/por-fuera.json`, que sale de `INV-420` (`RES-420`…`RES-433`): los 5 discos
+>   de los Fundamentalistas (66), los 8 de Skay (86) y 8 inéditos. `src/lib/tema/por-fuera.ts` tira el build si un
+>   título pisa uno de los 105.
+> - **El audio va aparte**: el manifiesto es `src/data/adivinar-tema-por-fuera.json` (vacío) y los mp3 van en las
+>   carpetas de siempre. Sin audio, el pozo se ve deshabilitado con "Sin audio todavía".
+> - **Del usuario:** los mp3. Se copian con el slug del título a `public/audio/fragmentos/` (y a `temas/` si va el
+>   tema entero), y después se corre `npm run ingerir-fragmentos` y `npm run medir-fragmentos -- --por-fuera`.
+> - **Antes de cargar audio:** `revisor` coteja los títulos contra las carátulas (duda 2 de `INV-420`: los títulos
+>   salen de Wikipedia). `producto` pega `BR-46` y la enmienda de `PRD-redondopedia.md` §3
+>   (`Docs/SUGERENCIAS/HILO-para-producto-br-46-por-fuera-de-la-banda.md`).
+> - **Choque previsto con `worktree-reto-tema`** (`D-97`, el reto de este mismo juego, sin integrar): las dos
+>   ramas tocan `src/scripts/partida-tema.ts`.
+> - **Verificado:** `npm test` (2779), `npm run check` y `npm run build` en verde, y el HTML generado con el pozo
+>   deshabilitado y 265 temas en el catálogo. **No se probó en el navegador**: el panel de vista previa usa el
+>   `launch.json` del checkout principal, y sin audio no hay vuelta que jugar.
+
+> ## 🏁 EL RETO DE «ADIVINÁ EL TEMA» (2026-12-17) — `D-97`, `T-545`
+>
+> **Entra a `main` por el PR #123** (2026-12-18), rama `worktree-reto-tema`, a pedido del usuario (*"Probalo e integralo"*).
+> Al juntarlo con «Jugá sin fin» (`D-98`): la portada del reto no ofrece ese modo, y la corrida sin fin no ofrece "Retá".
+> Pedido del usuario: *"te reto a adivinar las mismas que yo a ver quién es más rápido"*, con una largada.
+>
+> - **Qué hay:** al terminar una vuelta, "Retá a alguien" arma un link con los mismos temas, en orden, el escalón y el
+>   tiempo en décimas de cada uno, y el nombre opcional. Quien lo abre ve "Santi te reta", toca "Largá" (3, 2, 1, Ya),
+>   juega con los dos relojes a la vista y termina en el duelo: gana el que suma más puntos y, si empatan, el más rápido.
+>   Después, "Devolvele el reto". Código en `src/lib/desafio.ts` (el link), `src/lib/tema/reto.ts` (el duelo),
+>   `RETO` en `src/lib/tema/copy.ts`, la isla `src/scripts/partida-tema.ts` y `src/styles/juego.css`.
+> - **Verificado:** `reto.test.ts`; el recorrido entero en Edge sin ventana a 430 × 860 (link roto, portada, cuenta,
+>   relojes, duelo, link de vuelta copiado). Ahí apareció la tarjeta que asoma tapando el rótulo del nombre, y se arregló.
+>   `npm test` (2782), `check` y `build` en verde.
+> - **Al integrar (2026-12-18):** ida y vuelta entera a 375 × 812 en Chromium sin ventana, con aciertos de los dos lados:
+>   ganar, perder, desempatar por reloj, devolver el reto, links rotos y "Otra vuelta". `npm test` (2819), `check` y `build`.
+> - **Falta:** probarlo en un teléfono con sonido y con `navigator.share` de verdad, y el visto de `contenido` a los
+>   textos de `RETO`.
+
 > ## 🚕 TOXI TAXI, EL FICHÍN DE TAXI (2026-12-10) — `D-95`, `T-542`, `T-543`, `T-544`, `T-548`, `T-551`, `T-552`
 >
 > **En `main`** por el PR #122 (2026-12-22, el usuario ya lo probó): rama `worktree-toxi-taxi`, sobre `main` en `dc3813b` (worktree
@@ -94,64 +176,6 @@
 > - **Para mirarlo sin jugar:** en `npm run dev`, `window.taxi.pilotar(5)` en la consola maneja solo.
 > - **Ojo con los números:** `T-541` es de `worktree-ultimo-bondi` (pantalla completa del bondi), sin integrar.
 
-> ## 📲 EL FICHÍN EN EL BOLSILLO (2026-12-18) — `D-100`, `D-101`, `T-547`
->
-> **En `main`** por el PR #129 (fusión `e1e5f3e`, 2026-12-20), rama `worktree-sin-conexion`. El sitio se pone en la pantalla de inicio como una app y los once juegos
-> se bajan (15 MB) para jugar sin señal, «Adiviná el tema» incluido. Todo pasa en `/llevatelo/`; se entra desde la tercera
-> cinta del portal. Solo se baja si la persona toca el botón.
->
-> - **Falta probarlo en un iPhone y en un Android de verdad.** En iPhone la bajada se hace desde el ícono, no desde Safari.
-> - El reel que lo cuenta es `DIF-33`, en esta misma rama: uno solo para iPhone y Android, a pedido del usuario
->   (`scripts/reels/bolsillo.mjs`, `public/redes/DIF-33.mp4`, borrador en `calendario.json`). **No puede salir hasta que esto
->   esté publicado.** La fecha (26-12) es tentativa.
-> - Los pasos para instalarlo se corrigieron el mismo día: la ayuda oficial de Apple y de Chrome no alcanza. Mandan las
->   pantallas de verdad (fuentes en `src/lib/sin-conexion/copy.ts`): «Ver más» en iPhone, tres rayitas en iOS 27, y
->   «Agregar a la pantalla principal» → «Instalar» en Android. **Falta seguirlos en un iPhone y un Android reales.**
-> - **Música de 8 bits (`D-101`):** «Ji ji ji», de una compilación que trajo el usuario, suena en «Último bondi» (la partida),
->   en «Skayboy y Poligirl» y en el reel. Falta escucharla en un teléfono, para el volumen, y el nombre del canal para el crédito.
-> - De paso: el sello «CINCUENTA» del afiche de diciembre se salía del marco a 375 px; ahora entra.
-
-> ## 🏁 EL RETO DE «ADIVINÁ EL TEMA» (2026-12-17) — `D-97`, `T-545`
->
-> **Entra a `main` por el PR #123** (2026-12-18), rama `worktree-reto-tema`, a pedido del usuario (*"Probalo e integralo"*).
-> Al juntarlo con «Jugá sin fin» (`D-98`): la portada del reto no ofrece ese modo, y la corrida sin fin no ofrece "Retá".
-> Pedido del usuario: *"te reto a adivinar las mismas que yo a ver quién es más rápido"*, con una largada.
->
-> - **Qué hay:** al terminar una vuelta, "Retá a alguien" arma un link con los mismos temas, en orden, el escalón y el
->   tiempo en décimas de cada uno, y el nombre opcional. Quien lo abre ve "Santi te reta", toca "Largá" (3, 2, 1, Ya),
->   juega con los dos relojes a la vista y termina en el duelo: gana el que suma más puntos y, si empatan, el más rápido.
->   Después, "Devolvele el reto". Código en `src/lib/desafio.ts` (el link), `src/lib/tema/reto.ts` (el duelo),
->   `RETO` en `src/lib/tema/copy.ts`, la isla `src/scripts/partida-tema.ts` y `src/styles/juego.css`.
-> - **Verificado:** `reto.test.ts`; el recorrido entero en Edge sin ventana a 430 × 860 (link roto, portada, cuenta,
->   relojes, duelo, link de vuelta copiado). Ahí apareció la tarjeta que asoma tapando el rótulo del nombre, y se arregló.
->   `npm test` (2782), `check` y `build` en verde.
-> - **Al integrar (2026-12-18):** ida y vuelta entera a 375 × 812 en Chromium sin ventana, con aciertos de los dos lados:
->   ganar, perder, desempatar por reloj, devolver el reto, links rotos y "Otra vuelta". `npm test` (2819), `check` y `build`.
-> - **Falta:** probarlo en un teléfono con sonido y con `navigator.share` de verdad, y el visto de `contenido` a los
->   textos de `RETO`.
-
-> ## 🔓 TOXI TAXI (#122) Y ALIEN DUCE INVADERS (#124): PROBADOS, SE INTEGRAN (2026-12-22)
->
-> Estuvieron frenados desde el 2026-12-18 (*"no los probe bien aun"*). El 2026-12-22 el usuario dio el visto: *"ya probe
-> los juegos"*. Entran a `main` cada uno por su PR.
-
-> ## ♾️ «JUGÁ SIN FIN» EN ADIVINÁ EL TEMA (`D-98`, `T-546`, 2026-12-18)
->
-> **Entra a `main` por el PR #125** (2026-12-18), rama `worktree-tema-infinito`. Pedido del usuario: *"un modo infinito, que te siga tirando
-> temas para adivinar hasta que erres 5 veces [...] la gracia es más que nada ver qué tan lejos llegan"*.
->
-> - Segundo botón en la portada, **«Jugá sin fin»**: el pozo entero sin repetir, de lo fácil a lo difícil, hasta
->   gastar **cinco fichas**. Arriesgar mal se come una; pedir más audio no, solo baja lo que vale el tema; pasar en
->   el último escalón también se come una. La cifra grande del resultado es cuántos temas sacaste, y la mejor
->   corrida queda en el aparato (`localStorage`). Lógica en `src/lib/tema/sin-fin.ts` con su test.
-> - Textos del hilo principal (`SIN_FIN` en `tema/copy.ts`), sin el visto de `contenido`.
-> - **Verificado:** `sin-fin.test.ts` (14), `npm test`, `npm run check` y `npm run build` en verde; en el navegador a
->   375 × 812 (build + vista previa): pasar no cuesta, errar sí, pasar en el último escalón cuesta una sola, la quinta
->   cierra el tema en el acto, dos aciertos suman 100 + 80, el resultado y la marca guardada. Revisión independiente
->   (`revisor`, Sonnet): sin bugs de estado; se arreglaron el doble aviso al lector y el texto de compartir con 0 temas.
-> - **Queda:** nadie lo jugó con sonido ni en un teléfono de verdad (el panel estaba oculto: las animaciones no se
->   vieron correr); la banda pegada de la portada quedó más alta con el segundo botón, sin medir si molesta.
-
 > ## 🚌 ÚLTIMO BONDI A FINISTERRE, EL PLATAFORMAS (2026-12-09) — `D-94`, `T-539`, `T-540`, `T-541`
 >
 > **La pantalla completa (`T-541`, 2026-12-09) — entra a `main` por el PR #121 (2026-12-18).** En la misma rama, después del PR #120: en un teléfono
@@ -161,6 +185,8 @@
 > y la segunda enmienda de `D-94`. Verificado con teléfono emulado (375 × 812, 740 × 360, 667 × 375) y en `npm test` (2791),
 > `check` y `build`. **Falta:** jugarlo con el dedo en un teléfono de verdad (la pantalla del sistema, el giro, la barra de
 > Safari), y el visto de `experiencia`.
+
+> ## 🚌 ÚLTIMO BONDI A FINISTERRE, EL PLATAFORMAS (2026-12-09) — `D-94`, `T-539`, `T-540`
 >
 > **Sin la banda de rodillo (2026-12-09).** En la misma rama, el usuario sacó de todo el sitio la banda de rodillo (*"no me
 > gusta esa banda en ningún lado del sitio"*): la costura que abría el pie de imprenta de cada pantalla y el separador
@@ -569,6 +595,7 @@
 > - **Verde:** `npm test` (2239), `npm run check`, `npm run build` (200 páginas). Mirado en el navegador a 375×812 y 1280×800.
 > - **Falta**: la hoja del lienzo (la 18 todavía muestra HURACÁN), probarlo en un teléfono de verdad, y el modo Baión para mayo
 >   (`T-521`): el boceto quedó en la rama local `modo/baion-ojo-idiota`.
+
 > ## 🐒 EL BESTIARIO: LA TIERRA DEL REY Y LA COLA DEL MONITO (2026-10-30) — `T-523`
 >
 > **En `main`** por el PR #102 (fusión `90583d6`), rama `bestiario/ux-navegar`, encima de `T-522`. Lo integró Claude a pedido del usuario (*"Sí, integralo"*), con `main` sin moverse desde la rama y todo verde. Pedido del usuario: *"otra corrida de pulida,
@@ -838,6 +865,7 @@
 >   con el posteo de X armado y la puente probada con un desafío.
 > - **Falta**: publicar, pegar el enlace en un posteo real y mirarlo en iOS, Android y web. Si X no lo muestra, se
 >   queda la tarjeta grande de siempre. Que `investigador` deje la ficha `RES` con lo que el posteo confirme.
+
 > ## 🐐 SIETE QUE ERAN OJOS: EL CHIVATO, LOS GALLOS, LA ANGUILA, LA LECHUZA, EL ANZUELO, LA PIBA Y LAS LOBAS (2026-10-28) — `D-73` (23)
 >
 > **En `main`** por el PR #86 (fusión `b1677df`), desde la rama `bestiario/siete`.
@@ -1207,6 +1235,7 @@
 >   `launch.json` de la carpeta principal. Antes del PR hay que mirarla a 375 px: la rumia, el satélite, la
 >   caída y el camino de la pastura.
 > - **Abierto:** `T-431`, `T-435`, `T-437`/`T-439` (ver la enmienda).
+
 > ## 🗝️ BARBAZUL, TALLADO, CON LA BARBA DE OTRA PLANCHA (2026-10-18) — enmienda (11) de `D-73`, ciclo 25
 >
 > **En main desde el PR #61** (rama `ciclo-25/bestiario`), fusión `e07fe38`. Sacada
@@ -3707,6 +3736,7 @@ páginas**, validador `APTA` con los dos avisos de siempre. Rama `ciclo-13/que-n
 >   temas, piso 60 igual cumplido). No es una pérdida: esa página de cifraclub es casi toda
 >   taller de guitarra, y lo poco de letra que tiene está mangleado por lo de arriba.
 >
+
 > ## 🖨 EL CICLO 13: LA HOJA TERMINA, Y LA TINTA SE ACABA EN VEZ DE CORTARSE
 >
 > **La doctrina quedó en `D-34` y `D-35`.** La primera dice *una capa de fondo es una

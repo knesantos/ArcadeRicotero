@@ -40,6 +40,9 @@ import setlistfm from '../../data/setlistfm.json';
 import spotify from '../../data/spotify.json';
 import type { EscuchasCitadas } from '../../lib/escuchas.ts';
 import type { ConteoCitado } from '../../lib/en-vivo.ts';
+import { catalogoPorFuera, POZO_POR_FUERA, type DatosPorFuera } from '../../lib/tema/por-fuera.ts';
+import porFuera from '../../data/por-fuera.json';
+import manifiestoPorFuera from '../../data/adivinar-tema-por-fuera.json';
 
 const conLetra = (cancionero as { temas: Array<{ slug: string; titulo: string }> }).temas.map(
   (t) => ({ slug: t.slug, titulo: t.titulo }),
@@ -55,6 +58,15 @@ const escuchas: EscuchasCitadas = spotify.escuchas;
 
 const cat = catalogo(manifiesto as unknown as Manifiesto, conLetra, conteo, escuchas);
 const hayAudio = cat.jugables > 0;
+
+// `D-109`: el nivel "Por fuera de la banda" — los Fundamentalistas, Skay y los inéditos. Su
+// lista y su audio viven aparte de los 105, y `catalogoPorFuera` tira el build si un título
+// pisa uno de la banda. Al navegador viajan juntos: la isla los separa por `origen`.
+const fuera = catalogoPorFuera(
+  porFuera as unknown as DatosPorFuera,
+  manifiestoPorFuera as unknown as Manifiesto,
+  new Set(cat.temas.map((t) => t.slug)),
+);
 
 const FONDO = 'lobo-tiras';
 const fondo = fondoTapa(FONDO);
@@ -152,6 +164,26 @@ const bajadaCorta = (() => {
                     <span class="pozo-dato">{PANTALLA_0.hay(cat.jugables)}</span>
                   </button>
                 </li>
+                {/* `D-109`: la subida, a la vista y sin candado (el molinete es para entrar, no
+                    para la dificultad). Dice quién está adentro, porque ahí está la trampa:
+                    nada de esto es de Patricio Rey, y el que juega tiene que saberlo antes. */}
+                {fuera.total > 0 && (
+                  <li>
+                    <button
+                      class="pozo pozo--por-fuera"
+                      type="button"
+                      data-disco={POZO_POR_FUERA}
+                      aria-pressed="false"
+                      disabled={fuera.jugables === 0}
+                    >
+                      <span class="pozo-titulo">{PANTALLA_0.porFuera}</span>
+                      <span class="pozo-quienes">{PANTALLA_0.porFueraQuienes}</span>
+                      <span class="pozo-dato">
+                        {fuera.jugables === 0 ? PANTALLA_0.sinAudio : PANTALLA_0.hay(fuera.jugables)}
+                      </span>
+                    </button>
+                  </li>
+                )}
               </ul>
               <details class="pozos-plegado jugo-entra" style="--orden:7">
                 <summary class="pozos-abrir">{PANTALLA_0.elegiDisco}</summary>
@@ -209,7 +241,7 @@ const bajadaCorta = (() => {
 
     <PieImprenta disco="lobo-suelto" tapas={tapasConCaratula(tapasUsadas, caratula)} />
 
-    <script type="application/json" id="catalogo" set:html={JSON.stringify(cat.temas)} />
+    <script type="application/json" id="catalogo" set:html={JSON.stringify([...cat.temas, ...fuera.temas])} />
     {
       hayAudio && (
         <script>
@@ -371,6 +403,14 @@ const bajadaCorta = (() => {
         font-size: 0.8rem;
         color: var(--texto);
         overflow-wrap: anywhere;
+      }
+      /* `D-109`: el pozo de la subida dice quiénes están adentro, en un renglón chico. */
+      .pozo-quienes {
+        display: block;
+        font-family: var(--fuente);
+        font-size: 0.78rem;
+        line-height: 1.3;
+        color: var(--texto-tenue);
       }
       .falta-audio {
         margin-top: var(--espacio-3);
