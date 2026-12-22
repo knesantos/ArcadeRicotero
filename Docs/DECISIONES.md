@@ -8037,12 +8037,13 @@ un test en la imagen.
    - **Remolino**: la tapa entera retorcida alrededor del centro (`remolino.ts`), 9, 12 o 15
      radianes según la dificultad del ítem. El borde no gira; lo que deforma es la diferencia.
    - **Colores** (la más brava): una barra con las tintas de la tapa, cada una del ancho de lo
-     que ocupa (`colores.ts`, corte por la mediana sobre la ficha a 64 px). 8, 6 o 5 tintas según
-     la dificultad.
-2. **Una cinta tapa el título** en los dos modos que muestran la tapa entera. Dónde cae el título
-   de cada una está en `src/data/tapa-cintas.json`, medido sobre una grilla de décimos; Gulp! y
-   ¡Bang! ¡Bang! no llevan (`UX-13` §1). En el remolino la cinta se pinta antes de retorcer, así
-   que se retuerce con el dibujo. Se despega al contestar.
+     que ocupa (`colores.ts`, k-medias sobre la ficha a 64 px). Hasta 8, 6 o 5 tintas según la
+     dificultad. La primera versión cortaba por la mediana y daba cuartos y octavos con cualquier
+     tapa; se corrigió el 2026-12-21.
+2. **Una cinta tapa el título en la imprenta.** Dónde cae el de cada tapa está en
+   `src/data/tapa-cintas.json`; Gulp! y ¡Bang! ¡Bang! no llevan (`UX-13` §1). Se despega al
+   contestar. El remolino la llevó un día y salió: con esa torsión ningún título se lee, y la
+   cinta se volvía una espiral de papel que tapaba medio dibujo.
 3. **El banco no cambia.** Los cuatro modos usan los mismos diez ítems y la misma ronda de seis;
    la tapa entera sale por convención de slug (`slugDeRecorte` → `estampaDe`), como ya hacía el
    reveal. Si un disco no tuviera estampa, el modo cae al recorte.
@@ -8053,5 +8054,6 @@ un test en la imagen.
 
 ### Lo que queda abierto
 
-- La copia de `UX-13` y `CNT-14` no nombra los modos: le toca a `experiencia` y a `contenido`.
-- La cinta se midió a ojo. Si cambia una ficha de `public/tapas/`, se vuelve a mirar.
+- `UX-13` y la ficha de palabras del juego no nombran los modos. Está pedido a `experiencia` y a
+  `contenido` en `Docs/SUGERENCIAS/HILO-para-experiencia-y-contenido-modos-de-la-tapa.md`.
+- La cinta se ubicó mirando las diez, no la vigila un test. Si cambia una ficha de `public/tapas/`, se vuelve a mirar.

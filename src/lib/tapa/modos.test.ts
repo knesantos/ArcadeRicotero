@@ -46,6 +46,14 @@ test('colores: las partes suman uno y salen de la que más ocupa a la que menos'
   assert.ok(tintas[1]!.b > 180 && Math.abs(tintas[1]!.parte - 0.25) < 0.01);
 });
 
+test('colores: la parte es la de la tapa y no la del método', () => {
+  // La primera versión cortaba por la mediana y daba mitades y cuartos con cualquier imagen.
+  // 70/20/10 no se puede armar partiendo por la mitad: si vuelve ese corte, falla acá.
+  const d = new Uint8ClampedArray(1000 * 4);
+  for (let i = 0; i < 1000; i++) d.set(i < 700 ? [10, 10, 10, 255] : i < 900 ? [230, 30, 30, 255] : [240, 240, 240, 255], i * 4);
+  for (const k of [3, 5, 8]) assert.deepEqual(tintasDe(d, k).map((t) => t.parte), [0.7, 0.2, 0.1], `con ${k} tintas`);
+});
+
 test('colores: no pasa de las que se piden, y lo transparente no cuenta', () => {
   const d = new Uint8ClampedArray(64 * 4);
   for (let i = 0; i < 64; i++) d.set([i * 4, 255 - i * 4, (i * 37) % 256, i < 8 ? 0 : 255], i * 4);

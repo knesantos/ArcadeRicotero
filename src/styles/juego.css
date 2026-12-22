@@ -509,6 +509,17 @@ canvas.tapa-juego {
   aspect-ratio: 1;
 }
 
+/* La pieza y la barra van torcidas y su esquina baja se le venía encima al crédito, que
+   `D-21` pide legible. El botón de la tinta también necesita aire antes de la pregunta. */
+.figura-tapa-juego--remolino .tapa-juego,
+.figura-tapa-juego--colores .barra-colores {
+  margin-bottom: var(--espacio-2);
+}
+
+.otra-tinta {
+  margin-bottom: var(--espacio-3);
+}
+
 /* La barra de colores: las tintas de la tapa, cada una del ancho de lo que ocupa. El color
    de cada franja es contenido —sale de los pixeles de la tapa, como una foto— y lo escribe
    la isla; la caja es de la marca. */

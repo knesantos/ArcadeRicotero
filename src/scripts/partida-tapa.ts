@@ -391,8 +391,9 @@ async function fichaEnCanvas(e: Estampa): Promise<CanvasRenderingContext2D | nul
 }
 
 /**
- * Remolino: la tapa entera, con cinta sobre el título, retorcida alrededor del centro. La
- * cinta se retuerce con el dibujo, así que el título no vuelve a aparecer por el borde.
+ * Remolino: la tapa entera retorcida alrededor del centro. No lleva cinta: con esta torsión
+ * ningún título se lee (mirado en las diez), y la cinta se volvía una espiral de papel que
+ * tapaba medio dibujo.
  */
 function remolino(e: Estampa, item: Item): HTMLElement {
   const lienzo = el('canvas', 'tapa-juego');
@@ -404,8 +405,6 @@ function remolino(e: Estampa, item: Item): HTMLElement {
   void fichaEnCanvas(e).then((ctx) => {
     if (!ctx || mio !== turno) return;
     const { width: w, height: h } = ctx.canvas;
-    ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--papel').trim();
-    for (const [x, y, cw, ch] of cintas[e.slug] ?? []) ctx.fillRect(x * w, y * h, cw * w, ch * h);
     const datos = ctx.getImageData(0, 0, w, h);
     datos.data.set(retorcer(datos.data, w, h, FUERZA_REMOLINO[item.dificultad]));
     lienzo.width = w;
