@@ -8630,6 +8630,13 @@ pausa, el final, «Achicá», «Jugá de nuevo» y Escape. Sin errores en la con
 **Queda.** El dedo y el oído de alguien en un teléfono de verdad, incluida la pantalla del sistema y el giro.
 Para otra ronda: una segunda ciudad.
 
+**Y la música (2026-12-21, misma tarea).** Cuando entró `D-101` a `main`, el taxi dejó el bajo inventado
+que sonaba de fondo y pasó a «Ji ji ji» en 8 bits, como los otros dos juegos de pixel: al usuario no le
+gustó la música de fichín inventada, y el taxi la tenía. Suena mientras el taxi anda, apurada en los
+últimos segundos, y se calla sola en la pausa, en la tarjeta y en la portada que se juega sola. Al final
+sigue sonando el recorte de «Toxi-Taxi». Verificado en el navegador: el primer toque baja el archivo y no
+hay errores. Nadie la escuchó.
+
 ## D-97 — El reto de «Adiviná el tema»: los mismos temas, una largada y un duelo
 
 - **Fecha:** 2026-12-17

@@ -28,11 +28,12 @@ import { montarPantalla, type ModoDePantalla } from '../lib/bondi/pantalla.ts';
 import { armarCiudad, type Banco, type Dir } from '../lib/taxi/ciudad.ts';
 import { AVISOS, FINAL, LUGARES, MARCADOR, PORTADA, RESULTADO, RUMBO, SELLOS } from '../lib/taxi/copy.ts';
 import { animarJugo, crearJugo, type Jugo } from '../lib/taxi/jugo.ts';
-import { PASOS_POR_SEG, TOPE_PASOS, avanzar, crearMundo, llevaALaFiera, segundosQueQuedan, type Evento, type Mundo } from '../lib/taxi/mundo.ts';
+import { PASOS_POR_SEG, TOPE_PASOS, avanzar, crearMundo, segundosQueQuedan, type Evento, type Mundo } from '../lib/taxi/mundo.ts';
 import { ATRIBUTO, medidaEnElMueble, medidaEnPantalla } from '../lib/taxi/pantalla.ts';
 import { mandoDelPiloto } from '../lib/taxi/piloto.ts';
 import { armarPlano, pintarCuadro, type Hoja } from '../lib/taxi/pintor.ts';
-import { armarSonido, callar, cargarTema, cortarTema, estaCallado, latir, pararLatido, sonar, tocarTema } from '../lib/taxi/sonido.ts';
+import { alimentarMusica, armarSonido, callar, cargarTema, cortarTema, estaCallado, sonar, tocarTema } from '../lib/taxi/sonido.ts';
+import { prepararMusica } from '../lib/audio/ocho-bits.ts';
 import { leerPaleta } from '../lib/taxi/tintas.ts';
 import { botonCompartir } from './compartir.ts';
 
@@ -295,7 +296,6 @@ function arrancar(): void {
     if (si && estado === 'jugando') {
       ponerEstado('pausa');
       desde = null;
-      pararLatido();
       avisar(SELLOS.enPausa, true);
     } else if (!si && estado === 'pausa') {
       redespertar();
@@ -308,7 +308,6 @@ function arrancar(): void {
 
   function terminar(): void {
     ponerEstado('final');
-    pararLatido();
     callarAviso();
     // Ya no hay a dónde ir: el rumbo se calla, y la próxima partida lo vuelve a decir.
     rumboDicho = '';
@@ -377,7 +376,7 @@ function arrancar(): void {
       }
       actualizarMarcador();
       if (mundo.terminado) terminar();
-      else if (mundo.arranco) latir(mundo.noche, llevaALaFiera(mundo), segundosQueQuedan(mundo) <= APURA_SEG);
+      else if (mundo.arranco && !document.hidden) alimentarMusica(segundosQueQuedan(mundo) <= APURA_SEG);
     }
     if (estado === 'portada' && muestra && !document.hidden) {
       sobra += dt;
@@ -551,6 +550,7 @@ function arrancar(): void {
   /** El audio se despierta adentro del toque, que es el único lugar donde se puede. */
   let despierto = false;
   $('jugar')?.addEventListener('click', () => {
+    prepararMusica();
     if (!despierto) {
       despierto = true;
       void despertarSalida().then(() => {

@@ -5,7 +5,7 @@
 >
 > Regla: un estado **nunca baja por inferencia**. Solo el usuario degrada un estado.
 
-**Última actualización:** 2026-12-19
+**Última actualización:** 2026-12-21
 
 > ## 🚕 TOXI TAXI, EL FICHÍN DE TAXI (2026-12-10) — `D-95`, `T-542`, `T-543`, `T-544`, `T-548`
 >
@@ -29,8 +29,8 @@
 > - **Verificado:** `mundo.test.ts` (19) y `dibujo.test.ts` (10); en el navegador a 375 × 812, la partida jugada por el
 >   piloto hasta la noche 5, el final con la chapa, teclado y bocina; antes de la mejora, también «Jugá de nuevo», la cruz, la
 >   pausa, el casete en la portada y el escritorio. `npm test` (2798), `check` y `build` en verde.
-> - **Falta:** jugarlo con el dedo en un teléfono y escucharlo (nadie lo hizo, y el pulso de fondo puede cansar: el nivel es
->   `NIVEL_PULSO` en `sonido.ts`); calibrar con gente la dificultad, la paciencia de los pasajes y la racha; pasar las
+> - **Falta:** jugarlo con el dedo en un teléfono y escucharlo (nadie lo hizo, y la música de fondo puede tapar los efectos: el nivel es
+>   `NIVEL_MUSICA` en `sonido.ts`); calibrar con gente la dificultad, la paciencia de los pasajes y la racha; pasar las
 >   tintas por el lienzo; `UX-`, el visto de `contenido` a `src/lib/taxi/copy.ts` y una `IDEA-`/`US-` de `producto`.
 > - **Pulido antes de integrar (`T-544`, 2026-12-17)**, porque el sitio se llenó de gente y subir algo a medias ahora
 >   cuesta: pasajeros que paran el taxi con el brazo, flechas que apuntan, la primera noche sin oscuridad, el sonido que
@@ -38,6 +38,7 @@
 >   Detalle en la enmienda de `D-95`. **Sigue faltando lo mismo: el dedo y el oído de alguien en un teléfono.**
 > - **Otra ronda (`T-548`, 2026-12-19):** tránsito (toparse con un auto te frena y la sombra se arrima; la bocina los corre),
 >   pantalla completa en el teléfono con «Jugá», parado y de costado, y la portada que se juega sola. Enmienda de `D-95`.
+>   De fondo, ahora suena «Ji ji ji» en 8 bits (`D-101`) en lugar del bajo inventado.
 > - **Para mirarlo sin jugar:** en `npm run dev`, `window.taxi.pilotar(5)` en la consola maneja solo.
 > - **Ojo con los números:** `T-541` es de `worktree-ultimo-bondi` (pantalla completa del bondi), sin integrar.
 

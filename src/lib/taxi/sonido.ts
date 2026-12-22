@@ -6,11 +6,12 @@
  * contexto, o sin Web Audio, todo esto devuelve sin hacer nada y el juego se juega en silencio:
  * el sonido es un adorno, nunca una condición (los molinetes van abiertos).
  *
- * Los efectos son ondas sueltas, agendadas contra el reloj del audio, y de fondo va un pulso de
- * bajo (`latir`). No citan la melodía de nadie. El tema suena una sola vez, cuando se acaba la noche: el recorte que el sitio ya tiene.
+ * Los efectos son ondas sueltas, agendadas contra el reloj del audio, y de fondo va «Ji ji ji» en
+ * 8 bits (`alimentarMusica`, `D-101`). El tema suena una sola vez, cuando se acaba la noche: el recorte que el sitio ya tiene.
  */
 
 import { contextoVivo } from '../audio/contexto.ts';
+import { sostenerMusica } from '../audio/ocho-bits.ts';
 import type { Evento } from './mundo.ts';
 
 /** El volumen de todo el juego. */
@@ -144,69 +145,19 @@ export function sonar(evento: Evento): boolean {
   }
 }
 
-// ---- El pulso -------------------------------------------------------------------------
+// ---- La música -------------------------------------------------------------------------
 
 /**
- * Lo que suena de fondo mientras se maneja: un bajo de ocho notas, propio, que no cita a nadie.
- * Cada noche va más rápido; con la fiera arriba sube una quinta, y en los últimos segundos se le
- * suma un tic. La isla llama a `latir()` en cada cuadro y acá se agenda lo que falta, un rato
- * para adelante: si la pestaña se esconde, deja de sonar sola.
+ * De fondo, mientras se maneja, suena «Ji ji ji» en 8 bits (`D-101`), la de los otros juegos de
+ * pixel: el bajo inventado que había antes no le gustó al usuario en el bondi y acá tampoco iba.
+ * La isla la sostiene en cada cuadro con el taxi andando; si deja de sostenerla (pausa, tarjeta,
+ * pestaña escondida) se calla sola. En los últimos segundos va apurada.
  */
-export const RUEDA: readonly number[] = [110, 110, 130.8, 110, 146.8, 110, 164.8, 98];
-/** Notas por minuto: la primera noche, lo que suma cada una, y el tope. */
-export const PULSO = { base: 208, porNoche: 16, tope: 336 } as const;
-const NIVEL_PULSO = 0.34;
+export const NIVEL_MUSICA = 1.5;
 
-let proxima = 0;
-let golpe = 0;
-
-export function latir(noche: number, conFiera: boolean, apura: boolean): boolean {
-  const ctx = contextoVivo();
-  if (!ctx || !maestro || callado) {
-    proxima = 0;
-    return false;
-  }
-  const paso = 60 / Math.min(PULSO.tope, PULSO.base + PULSO.porNoche * (noche - 1));
-  if (proxima < ctx.currentTime) proxima = ctx.currentTime + 0.03;
-  try {
-    while (proxima < ctx.currentTime + 0.14) {
-      const tono = RUEDA[golpe % RUEDA.length]! * (conFiera ? 1.5 : 1);
-      const voces: Array<readonly [OscillatorType, number, number, number]> = [['triangle', tono, paso * 0.85, NIVEL_PULSO]];
-      if (golpe % 2 === 1) voces.push(['square', tono * 4, 0.025, 0.06]);
-      if (apura && golpe % 2 === 0) voces.push(['square', 1760, 0.03, 0.14]);
-      for (const [onda, hz, dura, nivel] of voces) {
-        const osc = ctx.createOscillator();
-        const env = ctx.createGain();
-        osc.type = onda;
-        osc.frequency.setValueAtTime(hz, proxima);
-        env.gain.setValueAtTime(0, proxima);
-        env.gain.linearRampToValueAtTime(nivel, proxima + 0.005);
-        env.gain.exponentialRampToValueAtTime(SILENCIO, proxima + dura);
-        osc.connect(env).connect(maestro);
-        osc.onended = () => {
-          try {
-            osc.disconnect();
-            env.disconnect();
-          } catch {
-            /* ya estaba suelto */
-          }
-        };
-        osc.start(proxima);
-        osc.stop(proxima + dura + 0.02);
-      }
-      golpe++;
-      proxima += paso;
-    }
-    return true;
-  } catch {
-    return false;
-  }
-}
-
-/** Corta el pulso: lo ya agendado se termina solo, en una décima. */
-export function pararLatido(): void {
-  proxima = 0;
-  golpe = 0;
+export function alimentarMusica(apurada: boolean): boolean {
+  if (!maestro || callado) return false;
+  return sostenerMusica(NIVEL_MUSICA, apurada, maestro);
 }
 
 // ---- El recorte del tema ---------------------------------------------------------------
