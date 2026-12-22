@@ -18,7 +18,7 @@
       "comment": "Qué tramo del tema entero suena en cada momento, en segundos del archivo (`/audio/temas/gualicho.mp3`). Cada tramo arranca en el primer tiempo de un compás, medido sobre el audio. El menú es el arranque del tema, que es ambiente y casi no se oye: por eso trae `nivel`. Si el archivo no está, el juego no usa nada de esto.",
       "type": "object",
       "additionalProperties": false,
-      "required": ["menu", "intro", "entre-1", "entre-2", "entre-3", "entre-4", "final"],
+      "required": ["menu", "intro", "entre-1", "entre-2", "entre-3", "entre-4", "entre-5", "entre-6", "entre-7", "entre-8", "final"],
       "properties": {
         "menu": { "$ref": "#/$defs/parte" },
         "intro": { "$ref": "#/$defs/parte" },
@@ -26,6 +26,10 @@
         "entre-2": { "$ref": "#/$defs/parte" },
         "entre-3": { "$ref": "#/$defs/parte" },
         "entre-4": { "$ref": "#/$defs/parte" },
+        "entre-5": { "$ref": "#/$defs/parte" },
+        "entre-6": { "$ref": "#/$defs/parte" },
+        "entre-7": { "$ref": "#/$defs/parte" },
+        "entre-8": { "$ref": "#/$defs/parte" },
         "final": { "$ref": "#/$defs/parte" }
       }
     },
@@ -61,7 +65,7 @@
       "required": ["id", "clima", "segundos", "aviso", "empuje", "fachadas", "tramos"],
       "properties": {
         "id": { "type": "string", "pattern": "^BON-\\d{2}$" },
-        "clima": { "enum": ["noche", "chaparron", "tormenta", "madrugada", "amanecer"] },
+        "clima": { "enum": ["noche", "chaparron", "tormenta", "apagon", "madrugada", "amanecer", "viento"] },
         "segundos": {
           "comment": "Lo que dura la huida antes de que el amor lo alcance.",
           "type": "integer",
@@ -83,7 +87,7 @@
         "fachadas": {
           "type": "array",
           "minItems": 1,
-          "items": { "enum": ["casa", "kiosco", "persiana", "edificio", "bar", "baldio", "verduleria", "obra"] }
+          "items": { "enum": ["casa", "kiosco", "persiana", "edificio", "bar", "baldio", "verduleria", "obra", "cielo"] }
         },
         "tramos": {
           "comment": "Cada tramo son once renglones de texto, un caracter por baldosa. Los tramos se pegan uno al lado del otro.",

@@ -456,6 +456,118 @@ a.secundario {
   transform: rotate(-1deg);
 }
 
+/* ---- Los cuatro modos (2026-12-20, `tapa/modos.ts`) ----
+   La portada elige como se mira la tapa. Cada modo es un recorte pegado: borde grueso en
+   la tinta del disco que viste la pagina, sin relleno elevado, y torcido a mano —uno para
+   cada lado, como fichas tiradas en la mesa—. */
+.modos-titulo {
+  margin: var(--espacio-4) 0 var(--espacio-1);
+  color: var(--texto-tenue);
+  font-family: var(--fuente-rotulada);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.modos {
+  display: grid;
+  gap: var(--espacio-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.modo {
+  display: block;
+  width: 100%;
+  min-height: var(--toque-min);
+  padding: var(--espacio-2);
+  background: transparent;
+  color: var(--texto);
+  border: var(--linea) solid var(--tinte-accion, var(--borde));
+  border-radius: var(--radio);
+  text-align: left;
+  rotate: -0.6deg;
+  transition: border-color var(--duracion-toque), background-color var(--duracion-toque);
+}
+
+.modos li:nth-child(even) .modo {
+  rotate: 0.6deg;
+}
+
+.modo:hover,
+.modo:focus-visible {
+  border-color: var(--texto);
+}
+
+.modo-boton {
+  display: block;
+  font-family: var(--fuente-rotulada);
+  font-size: 1.15rem;
+  letter-spacing: 0.03em;
+}
+
+.modo-bajada {
+  display: block;
+  margin-top: 0.15rem;
+  color: var(--texto-tenue);
+  font-family: var(--fuente);
+  font-size: 0.85rem;
+}
+
+/* El remolino se pinta en un canvas con la misma cara que el recorte de `.tapa-juego`. */
+canvas.tapa-juego {
+  height: auto;
+  aspect-ratio: 1;
+}
+
+.otra-tinta {
+  margin-bottom: var(--espacio-3);
+}
+
+/* La barra de colores: las tintas de la tapa, cada una del ancho de lo que ocupa. El color
+   de cada franja es contenido —sale de los pixeles de la tapa, como una foto— y lo escribe
+   la isla; la caja es de la marca. */
+.barra-colores {
+  display: flex;
+  width: 100%;
+  max-width: 320px;
+  height: 7rem;
+  margin: 0 auto;
+  overflow: hidden;
+  border: 3px solid var(--borde);
+  border-radius: 3px;
+  rotate: -1deg;
+}
+
+.barra-colores-tinta {
+  display: block;
+  min-width: 3px;
+  height: 100%;
+}
+
+/* La cinta que tapa el titulo impreso (`UX-13` §1: no se gana leyendo). Papel sobre la
+   tapa, apenas torcido, como cinta de embalar pegada a mano. Va encima de todas las tintas
+   y se despega al responder. */
+.cinta-titulo {
+  position: absolute;
+  z-index: 2;
+  display: block;
+  background: var(--papel);
+  border: 1px solid var(--papel-borde);
+  rotate: -1.5deg;
+}
+
+.secundario:disabled {
+  color: var(--texto-tenue);
+  border-style: dashed;
+}
+
+.modo-jugado {
+  color: var(--texto-tenue);
+  font-size: 0.9rem;
+}
+
 /* La edicion se cuenta al revelar: antes de responder seria una pista de mas. */
 .edicion-tapa {
   color: var(--texto-tenue);
@@ -1694,95 +1806,9 @@ html.incrustado .juego-tema #partida .cabina {
   margin-top: var(--espacio-1);
 }
 
-/* ---- La chapa de puntajes de la portada ----
- *
- * Lo que vale cada escalon, impreso en papel y pegado con cinta: la tabla de puntos que
- * trae el mueble de un fichin. Reemplaza la mitad de la bajada que contaba la escalera en
- * prosa. Tinta del fondo sobre papel, que es el par testeado; el rotulo de cada fila en la
- * tinta apagada del papel, que tambien lo es. */
-
-.premios {
-  position: relative;
-  width: 100%;
-  margin: var(--espacio-3) 0 var(--espacio-3);
-  border-collapse: collapse;
-  table-layout: fixed;
-  background: var(--papel);
-  color: var(--fondo);
-  border: 2px solid var(--papel-borde);
-  rotate: -0.8deg;
-  font-family: var(--fuente-rotulada);
-  text-align: center;
-}
-
-/* La cinta que la sostiene, cruzando el borde de arriba: la misma de los casetes. */
-.premios::before {
-  content: '';
-  position: absolute;
-  top: -12px;
-  left: 42%;
-  width: 70px;
-  height: 22px;
-  background: color-mix(in srgb, var(--papel) 35%, transparent);
-  rotate: 3deg;
-  border-radius: 2px;
-}
-
-/* El titulo de la chapa, impreso en ella: una franja de tinta con la letra en papel, como el
-   encabezado de una planilla. Antes solo lo leia el lector de pantalla, y la tabla quedaba
-   sin decir que era. */
-.premios caption {
-  padding: 0.3rem 0.5rem;
-  background: var(--fondo);
-  color: var(--papel);
-  border: 2px solid var(--papel-borde);
-  border-bottom: 0;
-  font-size: 0.66rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  text-align: left;
-}
-
-.premios th,
-.premios td {
-  padding: 0.55rem 0;
-}
-
-/* El primer escalon es el premio grande: la decima vale cien. Va invertido —papel sobre
-   tinta—, que es forma ademas de color. */
-.premios tr + tr td:first-of-type {
-  background: var(--fondo);
-  color: var(--papel);
-}
-
-.premios th {
-  width: 3.4rem;
-  padding-inline: 0.45rem;
-  text-align: left;
-  font-weight: 400;
-  font-size: 0.58rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--papel-tenue);
-}
-
-.premios td {
-  font-size: 0.78rem;
-  white-space: nowrap;
-}
-
-.premios th,
-.premios td:not(:last-child) {
-  border-right: 1px dashed var(--papel-borde);
-}
-
-.premios tr + tr > * {
-  border-top: 2px solid var(--papel-borde);
-}
-
-/* Lo que vale va mas grande que el audio: es el incentivo, y se lee de lejos. */
-.premios tr + tr td {
-  font-size: 1.2rem;
+/* El hueco de la bajada que solo llena un desafío (el quiz desde `D-93`): vacío, no ocupa lugar. */
+#subtitulo:empty {
+  display: none;
 }
 
 /* ---- La revelacion ----
@@ -1919,6 +1945,24 @@ html.incrustado .juego-tema #partida .cabina {
   margin: 0.15rem 0 0;
   color: var(--texto-tenue);
   font-size: 0.9rem;
+}
+
+/* `D-109`: de quién es un tema de "Por fuera de la banda". Registro 3, en la rotulada y en
+   mayúsculas, como un sello de catálogo: dice el nombre y se calla. */
+.revelacion-banda {
+  margin: 0.25rem 0 0;
+  font-family: var(--fuente-rotulada);
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--texto);
+}
+
+/* Lo que se sabe de un inédito. Con leyenda, además, el sello de `.sello--leyenda`. */
+.revelacion-nota {
+  margin: var(--espacio-2) 0 0;
+  font-size: 0.9rem;
+  line-height: 1.45;
 }
 
 .revelacion-puntos {
@@ -12601,6 +12645,33 @@ body:has(.juego-completar > #partida:not([hidden])) {
   z-index: 2;
 }
 
+/* Los modos (`D-102`), adentro de la misma hoja: la barra de colores la llena, y al responder
+   baja al pie de la mesa como una tira de prueba. La tapa retorcida queda debajo de las tintas. */
+.juego-tapa .estampa-papel--abre .barra-colores {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  rotate: 0deg;
+}
+
+.juego-tapa .mesa-imprenta > .barra-colores {
+  grid-column: 1 / -1;
+  width: 100%;
+  max-width: 21.4rem;
+  height: 1.6rem;
+  margin: var(--espacio-1) auto 0;
+  border-width: 2px;
+}
+
+.juego-tapa .figura-tapa-juego--abierta canvas.tapa-juego {
+  z-index: 0;
+}
+
 /* El zoom se abre: el pedazo se achica hasta su lugar en la tapa. Dónde va lo escribe la isla
    (`--recorte-x`, `--recorte-y`, `--recorte-lado`). Con movimiento reducido ya está en su lugar. */
 .juego-tapa .tapa-juego--a-su-lugar {
@@ -12646,6 +12717,12 @@ body:has(.juego-completar > #partida:not([hidden])) {
 
 .juego-tapa #partida .estampa-foto {
   animation-delay: calc(var(--duracion-paso) + var(--escalon-pasada) * 3);
+}
+
+/* La tinta que se pide mientras se piensa: baja con la racleta, sin esperar la escalera. */
+.juego-tapa #partida .pasada--ya {
+  --racleta-desde: inset(0 0 100% 0);
+  animation-delay: var(--duracion-paso);
 }
 
 /* ---- La racleta ----
@@ -13682,7 +13759,7 @@ body:has(.juego-completar > #partida:not([hidden])) {
 /* ---- En una ventana baja (un teléfono chico, o uno acostado) ----
    La portada pone la mesa al lado de la bajada, para que "Empezá" quede arriba del pliegue; y
    en la partida la mesa y las teclas se aprietan para que las cuatro entren sin desplazar. */
-@media (max-height: 46rem) and (max-width: 45.99rem) {
+@media (max-width: 45.99rem) {
   .juego-tapa #portada:not([hidden]) {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
@@ -13694,7 +13771,6 @@ body:has(.juego-completar > #partida:not([hidden])) {
     grid-column: 1 / -1;
   }
 
-  .juego-tapa #portada > .donde-estas,
   .juego-tapa #portada > #subtitulo {
     grid-column: 1;
   }
@@ -17238,10 +17314,6 @@ html.incrustado body > main > .pantalla > h1 {
   font-size: clamp(1.45rem, 8vw, 2rem);
 }
 
-html.incrustado .pantalla > .donde-estas {
-  margin-top: 0.25rem;
-}
-
 /* El botón de cada pantalla, abajo de todo. */
 html.incrustado :is(#portada .arranque, #jugar, .ejes-empezar) {
   margin-top: auto;
@@ -17259,10 +17331,6 @@ html.incrustado .juego-tema #portada .arranque {
   position: static;
   padding: 0;
   background: none;
-}
-
-html.incrustado .juego-tema #portada .premios {
-  margin-block: var(--espacio-2) var(--espacio-2);
 }
 
 /* ---- "Adiviná el tema": la partida ---- */
@@ -17586,10 +17654,6 @@ html.incrustado .ejes-acciones > :not(.primario, .secundario) {
 
   html.incrustado body > main > .pantalla > h1 {
     margin-top: 0.25rem;
-  }
-
-  html.incrustado .pantalla > .donde-estas {
-    margin-bottom: 0.25rem;
   }
 
   html.incrustado .juego-tema #portada > .tenue,

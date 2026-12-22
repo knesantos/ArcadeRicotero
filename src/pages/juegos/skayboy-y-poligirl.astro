@@ -30,7 +30,7 @@ import PieImprenta from '../../components/PieImprenta.astro';
 import { PORTAL } from '../../lib/sitio/copy.ts';
 import { CASETE, FIN_DE_NIVEL, FINAL, MENU, PANTALLA, PANTALLA_COMPLETA, PIE_HOMENAJE, TECLAS } from '../../lib/skayboy/copy.ts';
 import { nivelesASembrar, problemasDelBanco, type Banco } from '../../lib/skayboy/niveles.ts';
-import { planoDelNivel } from '../../lib/skayboy/menu.ts';
+import { ladoDelNumero, ladosDelMenu, planoDelNivel } from '../../lib/skayboy/menu.ts';
 import { marquesinaDe, problemasDeLaMarquesina } from '../../lib/skayboy/marquesina.ts';
 import { teclaDelBoton } from '../../lib/skayboy/teclado.ts';
 import datos from '../../data/skayboy.json';
@@ -444,10 +444,27 @@ const PISO = [
                 <h3 class="menu-niveles">{MENU.niveles}</h3>
                 {/* Cuántos pasaste, de los sembrados (`D-86`): lo llena la isla con el avance del aparato. */}
                 <p id="menu-pasados" class="menu-pasados"></p>
+                {/*
+                  Nueve niveles por lado, como un casete: los dieciocho juntos no entraban parado sin
+                  desplazar. La isla abre del lado del nivel que toca. Con un solo lado no hay pestañas.
+                */}
+                {ladosDelMenu(SEMBRADO.niveles.length).length > 1 && (
+                  <div class="lados" role="group" aria-label={MENU.lados}>
+                    {ladosDelMenu(SEMBRADO.niveles.length).map(({ lado, desde, hasta }) => (
+                      <button
+                        type="button"
+                        class="lado-niveles"
+                        data-lado={lado}
+                        aria-pressed={lado === 1 ? 'true' : 'false'}
+                        aria-label={MENU.ladoEtiqueta(lado, desde, hasta)}
+                      >{MENU.lado(lado)}</button>
+                    ))}
+                  </div>
+                )}
                 <ol class="fichas">
                   {
                     SEMBRADO.niveles.map((n, i) => (
-                      <li>
+                      <li data-lado={ladoDelNumero(i + 1)} hidden={ladoDelNumero(i + 1) !== 1}>
                         <button
                           type="button"
                           class="ficha-nivel"

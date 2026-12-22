@@ -46,6 +46,8 @@ tmp/
 !public/audio/temas/*.mp3
 # D-78: los recortes del bestiario que arrancan en el verso de cada bestia.
 !public/audio/bestiario/*.mp3
+# Los recortes en 8 bits que tapan los vacíos de los reels (`scripts/reels/serie.mjs`).
+!scripts/reels/8bits/*.mp3
 
 # Generado por Astro
 .astro/

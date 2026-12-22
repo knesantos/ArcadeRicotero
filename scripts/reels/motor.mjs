@@ -26,7 +26,8 @@ function requerida(nombre) {
 }
 
 export const FFMPEG = process.env.FFMPEG ?? 'ffmpeg';
-export const REPO = resolve('.');
+/** La raíz del repo, desde donde esté corriendo. */
+export const REPO = resolve(import.meta.dirname, '..', '..').replaceAll('\\', '/');
 export const SITIO = process.env.SITIO_LOCAL ?? 'http://localhost:4321';
 /** Una carpeta de trabajo por corrida, para el video mudo y el audio antes de juntarlos. */
 export const trabajo = () => mkdtempSync(join(tmpdir(), 'reel-'));
@@ -57,6 +58,12 @@ export function tokens() {
  * Con `html`, va a la raíz del sitio y reemplaza el documento (las fuentes quedan en el mismo origen).
  */
 export async function grabar({ url, html, duracion, salida, antes, virtual = false, local = false }) {
+  if (process.env.SOLO_AUDIO) {
+    // La imagen ya está grabada: se toma la del reel y se le pone el sonido nuevo.
+    if (process.env.FOTOS) throw new Error('SOLO_AUDIO y FOTOS no van juntos');
+    await correr(FFMPEG, ['-y', '-i', process.argv[2], '-map', '0:v', '-c', 'copy', salida]);
+    return;
+  }
   // En un solo proceso el arranque a veces se cuelga (casi siempre al abrir la pestaña): se cierra y se vuelve a probar.
   const lanzar = () => puppeteer.launch({
     executablePath: requerida('NAVEGADOR'),
@@ -126,6 +133,14 @@ export async function grabar({ url, html, duracion, salida, antes, virtual = fal
     for (const t of process.env.FOTOS.split(',').map(Number)) {
       if (virtual) for (let x = 0; x < Math.round(t * FPS); x++) await page.evaluate((t) => window.__cuadro(t), x / FPS);
       await page.evaluate((t) => window.__cuadro(t), t);
+      if (process.env.ZONA) await page.evaluate(() => {
+        // Lo que tapan el teléfono e Instagram (`SEGURO`, en comun.mjs): arriba, abajo y la columna de botones.
+        if (document.getElementById('zona')) return;
+        const z = document.createElement('div');
+        z.id = 'zona';
+        z.style.cssText = 'position:fixed;inset:0;z-index:999;pointer-events:none;background:linear-gradient(rgba(255,0,0,.35) 0 0) 0 0/100% 84px no-repeat,linear-gradient(rgba(255,0,0,.35) 0 0) 0 100%/100% 120px no-repeat,linear-gradient(rgba(0,80,255,.4) 0 0) 316px 340px/44px 180px no-repeat';
+        document.body.append(z);
+      });
       await page.screenshot({ path: `${salida}-${t}.png` });
       console.log(`  ${salida}-${t}.png`);
     }
@@ -155,6 +170,8 @@ export async function grabar({ url, html, duracion, salida, antes, virtual = fal
 
 /** Junta video y audio en el mp4 final. */
 export async function juntar(video, audio, salida) {
-  await correr(FFMPEG, ['-y', '-i', video, '-i', audio, '-vf', 'scale=out_range=tv,format=yuv420p', '-c:v', 'libx264', '-crf', '18', '-c:a', 'aac', '-b:a', '192k',
+  // El audio ya viene en AAC: se copia. Recomprimirlo hacía pasar los picos de 0 dB.
+  const imagen = process.env.SOLO_AUDIO ? ['-c:v', 'copy'] : ['-vf', 'scale=out_range=tv,format=yuv420p', '-c:v', 'libx264', '-crf', '18'];
+  await correr(FFMPEG, ['-y', '-i', video, '-i', audio, '-map', '0:v', '-map', '1:a', ...imagen, '-c:a', 'copy',
     '-shortest', '-movflags', '+faststart', salida]);
 }

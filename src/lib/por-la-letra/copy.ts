@@ -25,17 +25,6 @@ export const PANTALLA_0 = {
   /** En la caja de los otros juegos (2026-11-04): era el único de los cuatro de arriba en versales. */
   boton: 'Jugá',
   /**
-   * La chapa de lo que vale cada escalón, impresa en la portada. Mismo mecanismo que el
-   * hermano: la bajada contaba la escalera en prosa —"dos, cuatro, ocho"— y la tabla lo dice
-   * de un vistazo. Registro 3: nombra y se calla.
-   */
-  premios: {
-    titulo: 'Cuánto vale cada paso',
-    versos: 'Versos',
-    vale: 'Vale',
-  },
-  hay: (n: number) => `${n} temas en el pozo`,
-  /**
    * Lo que dice la portada cuando alguien llega por un desafío de otro.
    *
    * Tiene línea propia y no importa la del quiz, que habla de preguntas: acá lo que se

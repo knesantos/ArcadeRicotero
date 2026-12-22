@@ -31,6 +31,9 @@ import { slugDeTitulo } from '../src/lib/texto.ts';
 const CARPETA = join('public', 'audio', 'fragmentos');
 const CARPETA_ENTEROS = join('public', 'audio', 'temas');
 const MANIFIESTO = join('src', 'data', 'adivinar-tema.json');
+// `D-109`: los temas de "Por fuera de la banda" van en las mismas carpetas y en otro manifiesto.
+const MANIFIESTO_POR_FUERA = join('src', 'data', 'adivinar-tema-por-fuera.json');
+const LISTA_POR_FUERA = join('src', 'data', 'por-fuera.json');
 
 // ------------------------------------------------------------------ duración
 
@@ -64,18 +67,28 @@ function duracionSeg(ruta) {
 
 const porSlug = new Map(leerTemas().map((t) => [slugDeTitulo(t.titulo), t]));
 
+/** Los títulos del nivel de `D-109`. Que no pisen a los 105 lo controla el build. */
+const lista = JSON.parse(readFileSync(LISTA_POR_FUERA, 'utf-8'));
+const porSlugFuera = new Map(
+  [...lista.bandas.flatMap((b) => b.discos.flatMap((d) => d.temas)), ...lista.ineditos.map((i) => i.titulo)].map(
+    (titulo) => [slugDeTitulo(titulo), { titulo }],
+  ),
+);
+
 const archivos = existsSync(CARPETA)
   ? readdirSync(CARPETA).filter((f) => f.endsWith('.mp3')).sort()
   : [];
 
 const fragmentos = [];
+const fragmentosFuera = [];
 const rechazados = [];
 
 for (const archivo of archivos) {
   const slug = archivo.replace(/\.mp3$/, '');
-  const tema = porSlug.get(slug);
+  const deLaBanda = porSlug.get(slug);
+  const tema = deLaBanda ?? porSlugFuera.get(slug);
   if (!tema) {
-    rechazados.push(`${archivo}: no corresponde a ninguno de los 105 temas de RES-20`);
+    rechazados.push(`${archivo}: no corresponde a ninguno de los 105 temas de RES-20 ni a la lista de D-109`);
     continue;
   }
   const dur = duracionSeg(join(CARPETA, archivo));
@@ -83,7 +96,7 @@ for (const archivo of archivos) {
     rechazados.push(`${archivo}: no se pudo leer como mp3`);
     continue;
   }
-  fragmentos.push({
+  (deLaBanda ? fragmentos : fragmentosFuera).push({
     slug,
     titulo: tema.titulo,
     duracionSeg: Number(dur.toFixed(2)),
@@ -107,6 +120,14 @@ const manifiesto = {
 };
 
 writeFileSync(MANIFIESTO, `${JSON.stringify(manifiesto, null, 2)}\n`, 'utf-8');
+
+const previoFuera = JSON.parse(readFileSync(MANIFIESTO_POR_FUERA, 'utf-8'));
+writeFileSync(
+  MANIFIESTO_POR_FUERA,
+  `${JSON.stringify({ ...previoFuera, actualizado: manifiesto.actualizado, fragmentos: fragmentosFuera }, null, 2)}\n`,
+  'utf-8',
+);
+console.log(`Por fuera de la banda (D-109): ${fragmentosFuera.length} de ${porSlugFuera.size}. Medilos con: npm run medir-fragmentos -- --por-fuera`);
 // `T-533`: este manifiesto sale sin `inicioSeg` ni `sorteo`. Los pone la medición, que
 // necesita un navegador para decodificar los mp3; hasta entonces `arranque.test.ts` falla.
 console.log('\nFalta medir dónde arranca cada fragmento: npm run medir-fragmentos');

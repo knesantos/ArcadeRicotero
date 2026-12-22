@@ -20,6 +20,7 @@
  * - **Cuántos discos son: 9 o 10.** No hay ninguna pregunta que lo derive.
  */
 
+import { fuentesPublicas } from '../fuentes-publicas.ts';
 import type { Dato, Familia, TemaDeLaLista } from './partida.ts';
 import type { Escala } from './referencia.ts';
 import { temasDe, type Corpus } from './conteo.ts';
@@ -208,6 +209,8 @@ function derivado(
     valor,
     escala,
     fuente,
+    // Los que salen de los tracklists enlazan la misma fuente que su ficha.
+    ...(['anio-disco', 'temas-disco', 'duracion'].includes(medida) ? { enlaces: fuentesPublicas('RES-20') } : {}),
     ...(unidad ? { unidad } : {}),
     ...(techo !== undefined ? { techo } : {}),
   };
@@ -234,7 +237,10 @@ export function armarPozo(f: Fuentes, p: Plantillas): Dato[] {
       if (!d.sujeto) throw new Error(`${d.id}: la medida ${d.medida} va en par y el dato no tiene sujeto`);
       if (d.firmeza === 'segun') throw new Error(`${d.id}: un "según" no puede ser referencia de un par`);
     }
-    const fuente = d.firmeza === 'segun' ? p.fuenteSegun(d.segun!, d.fuente) : p.fuenteHecho(d.fuente);
+    // La ficha del banco es interna: se lee el nombre de la fuente, con su enlace (`D-93`).
+    const enlaces = fuentesPublicas(d.fuente);
+    const nombres = enlaces.map((x) => x.nombre).join(', ');
+    const fuente = d.firmeza === 'segun' ? p.fuenteSegun(d.segun!, nombres) : p.fuenteHecho(nombres);
     pozo.push({
       id: d.id,
       familia: d.familia,
@@ -245,6 +251,7 @@ export function armarPozo(f: Fuentes, p: Plantillas): Dato[] {
       escala: d.escala,
       ...(d.unidad ? { unidad: d.unidad } : {}),
       fuente,
+      enlaces,
       ...(d.explicacion ? { explicacion: d.explicacion } : {}),
     });
   }

@@ -17,9 +17,11 @@ import * as masOMenos from './mas-o-menos/copy.ts';
 import * as recital from './recital/copy.ts';
 import * as bestiario from './bestiario/copy.ts';
 import * as bondi from './bondi/copy.ts';
+import * as taxi from './taxi/copy.ts';
 import * as sinConexion from './sin-conexion/copy.ts';
 import { FILAS } from './ponelos/filas.ts';
 import { textosVisibles as textosDeLasRedes, type Calendario } from './difusion/calendario.ts';
+import { textosDeLaSalida, type Salida } from './difusion/salida.ts';
 
 /**
  * La auditoria a maquina de `.claude/rules/voz-ricotera.md`, seccion 8.
@@ -78,6 +80,8 @@ const MODULOS: ReadonlyArray<readonly [string, Record<string, unknown>]> = [
   ['skayboy', skayboy],
   // `D-94`, "Último bondi a Finisterre". Entra con el juego, por la misma lección.
   ['bondi', bondi],
+  // `D-95`, "Toxi Taxi". Entra con el juego, por la misma lección.
+  ['taxi', taxi],
   // `US-10`, el del 2026-09-25. Entra con el juego, por la misma lección. Las cadenas son
   // de `CNT-25`; las preguntas de los datos a mano viven en el JSON y las mira el recolector
   // del banco, más abajo.
@@ -272,7 +276,11 @@ function cadenasDelBestiario(): string[] {
  * vidriera: un anglicismo en un posteo se lee igual que en un botón, y lo lee más gente.
  */
 function cadenasDeLasRedes(): string[] {
-  return textosDeLasRedes(JSON.parse(readFileSync('Docs/DIFUSION/calendario.json', 'utf-8')) as Calendario);
+  return [
+    ...textosDeLasRedes(JSON.parse(readFileSync('Docs/DIFUSION/calendario.json', 'utf-8')) as Calendario),
+    // La salida de las cuentas (`DIF-03`): bios, carrusel, historias, destacadas y el hilo fijado.
+    ...textosDeLaSalida(JSON.parse(readFileSync('Docs/DIFUSION/salida.json', 'utf-8')) as Salida),
+  ];
 }
 
 const VISIBLE: ReadonlyArray<readonly [string, string]> = [
@@ -356,10 +364,6 @@ test('voz 4.1: la linea grande no pasa de ocho palabras', () => {
     ['redondopedia.tambienAnda', sitio.REDONDOPEDIA.tambienAnda],
     ...sitio.JUEGOS.map((c) => [`casete "${c.titulo}"`, c.titulo] as [string, string]),
     ...sitio.LADO_B.map((c) => [`casete "${c.titulo}"`, c.titulo] as [string, string]),
-    // Los renglones del lugar (`CNT-13`) son la línea que canta de cada pantalla, y `CNT-13`
-    // los midió contra el techo de ocho a mano. Hasta el 2026-10-01 este test no los miraba:
-    // lo notó `contenido` al escribir el undécimo (`CNT-26`).
-    ...Object.entries(sitio.LUGARES).map(([k, v]) => [`lugar ${k}`, v] as [string, string]),
     ...Object.entries(quiz.TRAMOS).map(([k, v]) => [`quiz tramo ${k}`, v.titulo] as [string, string]),
     // `T-535`: la línea que canta del resultado de "Adiviná el tema" (con la nueva, `oido`) y
     // las puertas del que sacó poco. Las dos son registro 1 y no estaban en esta lista.
@@ -383,9 +387,9 @@ test('voz 4.1: la linea grande no pasa de ocho palabras', () => {
     ['h1 armá tu recital', recital.PANTALLA_0.titulo],
     ['noche.titulo', recital.NOCHE.titulo],
     ['h1 en vivo', recital.EN_VIVO.titulo],
-    // `D-73`: el título, el renglón del lugar, y el nombre y la línea que canta de cada región.
+    // `D-73`: el título, y el nombre y la línea que canta de cada región (el renglón del lugar
+    // salió con `D-93`).
     ['h1 bestiario', bestiario.BESTIARIO.titulo],
-    ['bestiario.dondeEstas', bestiario.BESTIARIO.dondeEstas],
     ...(JSON.parse(readFileSync('src/data/bestiario.json', 'utf-8')) as { regiones: Array<{ id: string; nombre: string; canta: string }> }).regiones.flatMap(
       (r) => [[`región ${r.id}`, r.nombre], [`región ${r.id} canta`, r.canta]] as Array<[string, string]>,
     ),

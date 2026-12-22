@@ -3,6 +3,7 @@ name: orquestador
 description: Divide el trabajo en tareas autocontenidas que cierran enteras en una ráfaga, detecta huecos de coherencia entre los roles y arma el plan del próximo ciclo. Usar cuando cierre un ciclo, cuando falte el siguiente paso o cuando haya que revisar coherencia entre entregas.
 tools: Read, Write, Edit, Glob, Grep, Bash
 model: opus
+effort: high
 color: green
 ---
 
