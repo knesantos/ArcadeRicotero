@@ -14,6 +14,9 @@ import {
   LINEA_INVASION,
   MANDO_SUELTO,
   NAVE_Y,
+  PARADAS_X,
+  PARADA_Y,
+  PASA_Y,
   RAFAGA,
   VIDAS,
   avanzar,
@@ -23,6 +26,7 @@ import {
   multiplicador,
   posicionDe,
   posicionDelZumba,
+  quedaDeParadas,
   tramoDelJefe,
   type Curva,
   type Mando,
@@ -64,6 +68,8 @@ test('una curva mal escrita se acusa con el renglón (las guardas, en rojo)', ()
   assert.equal(problemas.length, 3, problemas.join(' · '));
   const jefe = { ...CURVA.jefe, vida: 25, tramos: [...CURVA.jefe.tramos].reverse() };
   assert.equal(problemasDeLaCurva({ ...CURVA, jefe }, new Set(Object.keys(FIGURAS))).length, 3);
+  const bondi = { ...CURVA.bondi, abolla: 2 };
+  assert.equal(problemasDeLaCurva({ ...CURVA, bondi }, new Set(Object.keys(FIGURAS))).length, 1);
 });
 
 test('la dificultad sube de oleada en oleada (BR-42), y desde la cuarta no todos van en fila', () => {
@@ -89,6 +95,7 @@ test('un tiro tuyo en pantalla por vez (UX-41 §1)', () => {
 
 test('un tiro que pega baja al bicho y suma puntos; la fila de arriba vale más', () => {
   const m = crearMundo(CURVA);
+  sinParadas(m);
   const abajo = m.bichos.find((b) => b.fila === 2 && b.col === 3)!;
   const p = posicionDe(m, abajo);
   m.nave.x = p.x + 7 - 8;
@@ -117,6 +124,7 @@ function quieto(indice = 0): Mundo {
 
 /** Baja uno de la fila de abajo, con un tiro que no falla. */
 function bajarUno(m: Mundo): void {
+  sinParadas(m);
   const b = m.bichos.filter((o) => o.vivo).reduce((a, o) => (o.fila > a.fila ? o : a));
   m.nave.x = posicionDe(m, b).x - 1;
   const antes = m.abatidos;
@@ -287,6 +295,11 @@ test('limpiar una oleada trae la que sigue, y la séptima trae al jefe', () => {
   assert.equal(m.indice, CURVA.oleadas.length - 1, 'sigue en el paisaje de la séptima');
 });
 
+/** Como se llega a la final: con las paradas rotas. */
+function sinParadas(m: Mundo): void {
+  for (const p of m.paradas) p.pedazos.fill(false);
+}
+
 /** El jefe ya en su lugar, que no ataca: para probar una regla sola. */
 function conJefe(semilla = 1996): Mundo {
   const m = crearMundo(CURVA, semilla);
@@ -424,11 +437,112 @@ test('el jefe baja en cada borde, y si llega a la nave se pierde (BR-43)', () =>
 
 test('el que apunta y no esquiva no baja al jefe ni con las tres naves', () => {
   const m = crearMundo(CURVA);
+  sinParadas(m);
   m.indice = CURVA.oleadas.length - 1;
   for (const b of m.bichos) b.vivo = false;
   pilotear(m, sinEsquivar);
   assert.equal(m.fase, 'terminado');
   assert.equal(tramoDelJefe(m), CURVA.jefe.tramos.length - 1, 'llega al último tramo');
+});
+
+test('la nave arranca y vuelve con el cielo libre: su primer tiro no da en una parada', () => {
+  const m = quieto();
+  avanzar(m, TIRANDO);
+  jugar(m, 10);
+  assert.ok(m.tiro && m.tiro.y < PARADA_Y);
+  assert.equal(quedaDeParadas(m), 1);
+});
+
+test('la parada se come las balas de los dos lados, se gasta, y no corta la racha', () => {
+  const m = quieto();
+  m.racha = 7;
+  const centro = PARADAS_X[1] + 10;
+  m.nave.x = centro - 8;
+  // Abajo de la parada una bala no llega: le saca un pedazo.
+  m.tirosBichos.push({ x: centro, x0: centro, edad: 0, y: PARADA_Y - 12, vel: 2, clase: 'recto' });
+  jugar(m, 10);
+  assert.equal(m.tirosBichos.length, 0);
+  assert.equal(m.vidas, VIDAS);
+  const queda = quedaDeParadas(m);
+  assert.ok(queda < 1);
+  // Y un tiro tuyo, tampoco: abre un agujero, y a los pocos tiros pasa.
+  avanzar(m, TIRANDO);
+  jugar(m, 5);
+  assert.equal(m.tiro, null);
+  assert.ok(quedaDeParadas(m) < queda);
+  assert.equal(m.racha, 7);
+  let paso = false;
+  for (let i = 0; i < 90 && !paso; i++) {
+    avanzar(m, TIRANDO);
+    const t = m.tiro as Mundo['tiro'];
+    paso = t !== null && t.y < PARADA_Y - 5;
+  }
+  assert.ok(paso, 'con unos tiros se abre una ranura');
+});
+
+test('las paradas no se arreglan entre oleadas, y un bicho que baja se las lleva puestas', () => {
+  const m = quieto();
+  m.paradas[0]!.pedazos.fill(false);
+  for (const b of m.bichos) b.vivo = false;
+  jugar(m, 1 + ESPERA.cambio + ESPERA.entrada);
+  assert.equal(m.indice, 1);
+  assert.ok(m.paradas[0]!.pedazos.every((p) => !p));
+  const antes = quedaDeParadas(m);
+  m.formacion.tiroReloj = 10_000;
+  m.formacion.reloj = 10_000;
+  m.formacion.y = PARADA_Y - 2 * 16 - 8;
+  avanzar(m, MANDO_SUELTO);
+  assert.equal(m.fase, 'jugando');
+  assert.ok(quedaDeParadas(m) < antes);
+});
+
+test('una vez por oleada pasa el último bondi, y si no le das se va', () => {
+  const m = quieto();
+  let asomos = 0;
+  let visto = 0;
+  for (let i = 0; i < CURVA.oleadas[0]!.pasa + 600; i++) {
+    avanzar(m, MANDO_SUELTO);
+    asomos += m.eventos.filter((e) => e === 'asoma').length;
+    if (m.pasa) visto++;
+  }
+  assert.equal(asomos, 1);
+  assert.ok(visto > 200 && visto < 400, `se ve ${visto} cuadros`);
+  assert.equal(m.pasa, null);
+  assert.equal(m.abolladuras, 0);
+});
+
+test('darle al bondi que pasa paga, suma a la racha y le saca vida al jefe', () => {
+  const m = quieto();
+  m.pasa = { x: 60, dir: 1, huye: false };
+  m.tiro = { x: 72, y: PASA_Y + 10 };
+  avanzar(m, MANDO_SUELTO);
+  assert.ok(m.eventos.includes('abolla'));
+  assert.equal(m.puntos, CURVA.bondi.valor);
+  assert.equal(m.racha, 1);
+  assert.equal(m.abatidos, 0, 'no es un bicho');
+  // Se va rápido, y mientras se va no se le puede dar de nuevo: el tiro sigue de largo.
+  const x = m.pasa!.x;
+  m.tiro = { x: Math.round(x) + 12, y: PASA_Y + 10 };
+  avanzar(m, MANDO_SUELTO);
+  assert.equal(m.abolladuras, 1);
+  assert.ok(m.pasa!.x - x > CURVA.bondi.velocidad * 2);
+
+  m.indice = CURVA.oleadas.length - 1;
+  for (const b of m.bichos) b.vivo = false;
+  jugar(m, 1 + ESPERA.cambio + ESPERA.entrada);
+  assert.equal(m.jefe!.vida, CURVA.jefe.vida - CURVA.bondi.abolla);
+  assert.equal(tramoDelJefe(m), 0);
+  assert.equal(m.pasa, null, 'ya no pasa: está acá');
+});
+
+test('ensayar no toca el original: las paradas y el bondi se clonan', () => {
+  const m = quieto();
+  m.pasa = { x: 40, dir: 1, huye: false };
+  const copia = clonar(m);
+  sinParadas(copia);
+  jugar(copia, 10);
+  assert.equal(quedaDeParadas(m), 1);
+  assert.equal(m.pasa.x, 40);
 });
 
 test('la marcha se apura a medida que caen bichos', () => {

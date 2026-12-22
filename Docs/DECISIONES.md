@@ -8576,6 +8576,30 @@ regalo, el modo infinito y el ranking siguen afuera.
 lleva entre 2:13 y 2:34. El que apunta y no esquiva pierde las tres naves en el último tramo. Con gente no
 se midió.
 
+### Enmienda del 2026-12-21: las paradas, el bondi que pasa y una curva pareja
+
+Pedido del usuario, textual: *"Armá la ronda 3"*. Qué entra lo elige el hilo principal. Las armas que mejoran,
+las naves de regalo, el modo infinito y el ranking siguen afuera.
+
+**El problema, medido** con el que apunta y no esquiva nunca, 12 semillas. Naves rotas por oleada: 0,4 · 0,8 · 0,9 ·
+**4,6** · 1,8 · 2,0 · 3,4. Las tres primeras casi no apretaban, Drogocop era un salto y después aflojaba. Además abajo
+no había nada que cuidar, y arriba nada que tentara a arriesgar la racha.
+
+1. **Dos paradas de bondi en la vereda.** Se comen las balas de los dos lados, de a pedazos. No se arreglan en toda la
+   partida. El tiro que da en una no corta la racha, y un bicho que baja se la lleva puesta.
+   - **Son dos y no tres** porque la nave arranca en el medio: con tres, el primer tiro de cualquiera rompía su parada.
+2. **El último bondi pasa de lejos**, una vez por oleada, por arriba de la formación. Darle vale 100 por la racha, y
+   **llega a la final con un golpe menos de vida** (`bondi.abolla`). Errarle corta la racha: ahí está la decisión.
+3. **La curva sube pareja.** Tiran más seguido desde la primera, y Drogocop, que ya aprieta con las ráfagas, tira de a
+   una ráfaga por vez.
+4. **La nave rota vibra** en los teléfonos que lo permiten, salvo con movimiento reducido.
+
+Ninguna tinta nueva. La curva sigue en `invaders.json` (`pasa`, `bondi`).
+
+**Calibración:** el mismo que no esquiva, con 24 semillas, pierde ahora 1,0 · 1,5 · 1,7 · 3,8 · 3,9 · 3,4 · 3,7. Las paradas
+le duran hasta la tercera: queda el 44 %, el 26 % y el 10 %. El piloto gana con las seis semillas probadas y tarda entre
+2:30 y 2:41 (antes, entre 2:13 y 2:34). Con gente no se midió.
+
 ## D-97 — El reto de «Adiviná el tema»: los mismos temas, una largada y un duelo
 
 - **Fecha:** 2026-12-17

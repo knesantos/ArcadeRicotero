@@ -1,0 +1,25 @@
+# Alien Duce invaders, ronda 3: las paradas y el bondi que pasa
+
+- **De:** hilo principal, 2026-12-21. **Para:** `producto` (`US-13`), `experiencia` (`UX-41`) y `contenido` (`CNT-43`).
+- **Por qué:** la enmienda de `D-96` del 2026-12-21 («las paradas, el bondi que pasa y una curva pareja»). Está
+  construido en la rama `worktree-matamarcianos` (PR #124).
+
+## Para `producto`
+
+- El piso suma dos piezas que `US-13` no nombra: las paradas y el bondi que cruza el cielo.
+- `BR-41`: el puntaje suma lo que vale darle al bondi. No cuenta como bicho abajo.
+- `BR-42`: las tres primeras oleadas aprietan más que antes. Siguen sin bichos que se salgan de la fila.
+
+## Para `experiencia`
+
+- `UX-41` §2: las paradas ocupan la fila 10 del área, a los costados. El centro, donde arranca la nave, queda libre.
+- El bondi pasa por la franja de arriba de la formación, unos cuatro segundos. Si le das, se va rápido y echando humo.
+- La nave rota hace vibrar el teléfono 60 ms, y con movimiento reducido no.
+- El marcador se desbordaba en un teléfono con el `×4` y una marca de cinco cifras. Hasta 420 px de ancho las vidas van
+  solo con el número, sin las navecitas (`UX-41` §2 pide las dos cosas).
+- El lector de pantalla no anuncia el bondi que pasa ni cuánto queda de las paradas. Falta decidir si hace falta.
+
+## Para `contenido`
+
+- `AVISOS.abolla`: «Lo abollaste para la final.» Una vez por partida, la primera que le das.
+- `AREA`, para el lector: ahora nombra las dos paradas.

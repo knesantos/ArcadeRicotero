@@ -14,6 +14,24 @@
   grid-template-columns: 1fr auto auto auto;
 }
 
+/* En un teléfono, con el ×4 y una marca de cinco cifras los cuatro datos no entran: las vidas
+   quedan con el número solo. */
+@media (max-width: 420px) {
+  .juego-invaders .invaders-marcador .invaders-naves {
+    display: none;
+  }
+
+  .juego-invaders .invaders-marcador {
+    column-gap: var(--espacio-1);
+  }
+}
+
+@media (max-width: 350px) {
+  .juego-invaders .invaders-marcador .bondi-valor {
+    font-size: 0.95rem;
+  }
+}
+
 /* Los puntos y, al lado, por cuánto vale cada bicho con la racha. La columna de los puntos es la
    que se estira (`1fr`), así que el × entra y sale sin correr a los otros datos. */
 .juego-invaders .invaders-puntos {

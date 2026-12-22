@@ -14,19 +14,25 @@
 import type { Fabrica, Hoja, Pincel } from '../bondi/pintor.ts';
 import type { Paleta, Tinta } from '../bondi/tintas.ts';
 import { ESCENAS, pintarEscena, pintarVivo, trazo } from './escenas.ts';
-import { BONDI_JEFE, BONDI_JEFE_LUCES, FIGURAS, NAVE, TIRO_BICHO, TIRO_CORAZON, TIRO_NAVE, TIRO_RAFAGA, ZUMBA_JEFE, espejo, estallido, type Figura } from './figuras.ts';
+import { BONDI_JEFE, BONDI_JEFE_LUCES, BONDI_PASA, FIGURAS, NAVE, PARADA, TIRO_BICHO, TIRO_CORAZON, TIRO_NAVE, TIRO_RAFAGA, ZUMBA_JEFE, espejo, estallido, type Figura } from './figuras.ts';
 import {
   ALTO,
   ALTO_BICHO,
+  ALTO_PARADA,
   ALTO_ZUMBA,
   ANCHO,
   ANCHO_BICHO,
   ANCHO_JEFE,
   ANCHO_NAVE,
+  ANCHO_PARADA,
+  ANCHO_PASA,
   AVISO_JEFE,
   DESTELLO,
   ESPERA,
   NAVE_Y,
+  PARADA_Y,
+  PASA_Y,
+  PEDAZO,
   SE_FUE,
   VEREDA,
   faltaParaElJefe,
@@ -82,6 +88,9 @@ export interface Taller {
   readonly bondiLuces: { readonly derecha: Estampa; readonly izquierda: Estampa };
   readonly zumba: Estampa;
   readonly zumbaTocado: Estampa;
+  /** Los pedazos de la parada, en el orden en que los guarda el mundo. */
+  readonly parada: readonly Estampa[];
+  readonly pasa: { readonly derecha: Estampa; readonly izquierda: Estampa };
   /** El fondo quieto de cada paisaje (cielo, lejos y vereda), pintado una vez. */
   readonly fondos: Readonly<Record<Escena, Hoja>>;
 }
@@ -97,6 +106,13 @@ export function armarTaller(paleta: Paleta, fabrica: Fabrica): Taller {
     derecha: estampar(f, paleta, fabrica),
     izquierda: estampar(espejo(f), paleta, fabrica),
   });
+  const parada: Estampa[] = [];
+  for (let y = 0; y < PARADA.alto; y += PEDAZO) {
+    for (let x = 0; x < PARADA.ancho; x += PEDAZO) {
+      const cuadros = [PARADA.cuadros[0]!.slice(y, y + PEDAZO).map((f) => f.slice(x, x + PEDAZO))] as const;
+      parada.push(estampar({ ancho: PEDAZO, alto: PEDAZO, tintas: PARADA.tintas, cuadros }, paleta, fabrica));
+    }
+  }
   const fondos = {} as Record<Escena, Hoja>;
   for (const escena of ESCENAS) {
     fondos[escena] = fabrica(ANCHO, ALTO);
@@ -116,6 +132,8 @@ export function armarTaller(paleta: Paleta, fabrica: Fabrica): Taller {
     bondiLuces: deLosDosLados(BONDI_JEFE_LUCES),
     zumba: estampar(ZUMBA_JEFE, paleta, fabrica),
     zumbaTocado: estampar(estallido(ZUMBA_JEFE), paleta, fabrica),
+    parada,
+    pasa: deLosDosLados(BONDI_PASA),
     fondos,
   };
 }
@@ -221,6 +239,26 @@ export function pintarCuadro(pincel: Pincel, taller: Taller, m: Mundo, op: Opcio
   const { escena } = oleadaDe(m);
   pincel.drawImage(taller.fondos[escena].lienzo, 0, 0);
   pintarVivo(pincel, taller.paleta, escena, m.cuadro, op.quieto);
+
+  if (m.pasa) {
+    const p = m.pasa;
+    // Ya le diste: se va echando humo por la cola.
+    for (let i = 0; p.huye && i < 4; i++) {
+      const cola = p.dir > 0 ? p.x - 4 - i * 5 : p.x + ANCHO_PASA + 1 + i * 5;
+      t(i % 2 === 0 ? 'humo' : 'gris-sombra', cola, PASA_Y + 5 - i, i < 2 ? 3 : 2, i < 2 ? 3 : 2);
+    }
+    poner(pincel, taller.pasa[p.dir > 0 ? 'derecha' : 'izquierda'], op.quieto ? 0 : Math.floor(m.cuadro / 6), p.x, PASA_Y);
+  }
+  for (const parada of m.paradas) {
+    const porFila = ANCHO_PARADA / PEDAZO;
+    // Los postes llegan a la vereda por atrás de la nave: ahí no paran balas, son dibujo.
+    for (const [i, donde] of [[-porFila, 1], [-1, ANCHO_PARADA - 2]] as const) {
+      if (parada.pedazos.at(i)) t('gris-sombra', parada.x + donde, PARADA_Y + ALTO_PARADA, 1, VEREDA - PARADA_Y - ALTO_PARADA);
+    }
+    parada.pedazos.forEach((entero, i) => {
+      if (entero) poner(pincel, taller.parada[i]!, 0, parada.x + (i % porFila) * PEDAZO, PARADA_Y + Math.floor(i / porFila) * PEDAZO);
+    });
+  }
 
   if (m.jefe) pintarJefe(pincel, taller, t, m, m.jefe, op.quieto);
 

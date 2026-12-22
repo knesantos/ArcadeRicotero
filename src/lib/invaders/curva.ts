@@ -26,6 +26,8 @@ export function problemasDeLaCurva(curva: Curva, figuras: ReadonlySet<string>): 
     if (!pica && o.picada > 0) problemas.push(`${donde}: dice cada cuánto pican y ninguna fila pica`);
   });
   const j = curva.jefe;
+  const golpeado = curva.oleadas.filter((o) => o.pasa > 0).length * curva.bondi.abolla;
+  if (golpeado >= j.vida / j.tramos.length) problemas.push('bondi: con todas las abolladuras, el jefe se saltea un tramo');
   if (j.arriba + CUELGA + ALTO_ZUMBA > LINEA_INVASION - 3 * CELDA) problemas.push('jefe: arranca a menos de tres filas de la nave');
   if (j.vida % j.tramos.length !== 0) problemas.push(`jefe: ${j.vida} de vida no se reparten entre ${j.tramos.length} tramos`);
   for (let i = 1; i < j.tramos.length; i++) {

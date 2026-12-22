@@ -952,6 +952,66 @@ export const ZUMBA_JEFE: Figura = {
   ],
 };
 
+// ---- La vereda y el cielo: la parada, y el último bondi que pasa de lejos -----------------
+
+/** La parada: techo, vidrio, banco y dos postes. Se rompe de a pedazos de 2 × 2 (`mundo.ts`). */
+export const PARADA: Figura = {
+  ancho: 20,
+  alto: 12,
+  tintas: LEYENDA,
+  cuadros: [
+    [
+      '.KKKKKKKKKKKKKKKKKK.',
+      'KYYYYYYYYYYYYYYYYYYK',
+      'KyyyyyyyyyyyyyyyyyyK',
+      'KKKKKKKKKKKKKKKKKKKK',
+      'KCKBBWBBBKKBBBWBBKCK',
+      'KCKBWBBBBKKBBWBBBKCK',
+      'KdKBBBBBBKKBBBBBBKdK',
+      'KdKKKKKKKKKKKKKKKKdK',
+      'KdKmmmmmmmmmmmmmmKdK',
+      'KdKKKKKKKKKKKKKKKKdK',
+      'KdK..............KdK',
+      'KKK..............KKK',
+    ],
+  ],
+};
+
+/** El bondi del jefe visto de lejos, yendo a la derecha: solo le giran las ruedas. */
+export const BONDI_PASA: Figura = {
+  ancho: 28,
+  alto: 11,
+  tintas: LEYENDA,
+  cuadros: [
+    [
+      '..KKKKKKKKKKKKKKKKKKKKKKKK..',
+      '.KaaaaaaaaaaaaaaaaaaaaaaaaK.',
+      'KYKKKKKKKKKKKKKKKKKKKKKKKKYK',
+      'KYKIIKIIKIIKIIKIIKIIKBBBBKYK',
+      'KYKIIKIIKIIKIIKIIKIIKWBBBKYK',
+      'KYKKKKKKKKKKKKKKKKKKKKKKKKYK',
+      'KRRRRRRRRRRRRRRRRRRRRRRRRRWK',
+      'KrrrrrrrrrrrrrrrrrrrrrrrrrrK',
+      'KddddddddddddddddddddddddddK',
+      '...KwgwK............KwgwK...',
+      '....KKKK............KKKK....',
+    ],
+    [
+      '..KKKKKKKKKKKKKKKKKKKKKKKK..',
+      '.KaaaaaaaaaaaaaaaaaaaaaaaaK.',
+      'KYKKKKKKKKKKKKKKKKKKKKKKKKYK',
+      'KYKIIKIIKIIKIIKIIKIIKBBBBKYK',
+      'KYKIIKIIKIIKIIKIIKIIKWBBBKYK',
+      'KYKKKKKKKKKKKKKKKKKKKKKKKKYK',
+      'KRRRRRRRRRRRRRRRRRRRRRRRRRWK',
+      'KrrrrrrrrrrrrrrrrrrrrrrrrrrK',
+      'KddddddddddddddddddddddddddK',
+      '...KgwgK............KgwgK...',
+      '....KKKK............KKKK....',
+    ],
+  ],
+};
+
 /** La misma figura mirando para el otro lado. */
 export function espejo(f: Figura): Figura {
   return { ...f, cuadros: f.cuadros.map((c) => c.map((fila) => [...fila].reverse().join(''))) };

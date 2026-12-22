@@ -23,6 +23,10 @@
  * poco cada vez que toca un borde, así que también se puede perder por invasión. Lo que cambia de
  * tramo en tramo está en `invaders.json` (`jefe`).
  *
+ * **Las paradas y el bondi que pasa** (`D-96`, enmienda del 2026-12-21, ronda 3): en la vereda hay
+ * dos paradas que se comen las balas de los dos lados y no se arreglan en toda la partida. Y una
+ * vez por oleada el último bondi cruza el cielo: pegarle paga y lo deja golpeado para la final.
+ *
  * Las medidas son las de `UX-41` §2: un área de 160 × 208 nativos, celdas de 16.
  */
 
@@ -79,6 +83,28 @@ export const ESTRIBOS = [7, ANCHO_JEFE - ANCHO_ZUMBA - 7] as const;
 /** Cuántos cuadros prende las luces del techo antes de atacar: es el aviso. */
 export const AVISO_JEFE = 26;
 
+/** Las paradas: de 20 × 12, entre la nave y los bichos. Se rompen de a pedazos de 2 × 2. */
+export const ANCHO_PARADA = 20;
+export const ALTO_PARADA = 12;
+export const PARADA_Y = 9 * CELDA;
+/** La de ida y la de vuelta. El medio queda libre: la nave arranca ahí y su primer tiro no da en una. */
+export const PARADAS_X = [30, 110] as const;
+export const PEDAZO = 2;
+const COLUMNAS_PARADA = ANCHO_PARADA / PEDAZO;
+const FILAS_PARADA = ALTO_PARADA / PEDAZO;
+/** Los pedazos que tiene una parada entera: abajo quedan solo los dos postes. */
+export const PARADA_ENTERA: readonly boolean[] = Array.from(
+  { length: COLUMNAS_PARADA * FILAS_PARADA },
+  (_, i) => i < COLUMNAS_PARADA * (FILAS_PARADA - 1) || i % COLUMNAS_PARADA < 2 || i % COLUMNAS_PARADA >= COLUMNAS_PARADA - 2,
+);
+
+/** El último bondi cuando pasa de lejos, por arriba de la formación. */
+export const ANCHO_PASA = 28;
+export const ALTO_PASA = 11;
+export const PASA_Y = 5;
+/** Cuántas veces más rápido se va cuando le diste. */
+const HUYE = 3;
+
 /** Cuántos cuadros dura cada espera. */
 export const ESPERA = {
   /** La nave rota: el juego se congela (`UX-41` §3.4, ~0,8 s). */
@@ -133,6 +159,8 @@ export interface Oleada {
   readonly valor: number;
   /** Cada cuántos cuadros se larga uno en picada, si alguna fila pica. 0: ninguno. */
   readonly picada: number;
+  /** A los cuántos cuadros de juego pasa el último bondi por arriba. 0: no pasa. */
+  readonly pasa: number;
   readonly filas: readonly FilaDeOleada[];
 }
 
@@ -165,6 +193,16 @@ export interface CurvaDelJefe {
   readonly tramos: readonly TramoDeJefe[];
 }
 
+/** El último bondi cuando pasa de lejos, una vez por oleada. */
+export interface CurvaDelBondi {
+  /** Lo que vale darle, antes de la racha. */
+  readonly valor: number;
+  /** Píxeles por cuadro. */
+  readonly velocidad: number;
+  /** Con cuánta vida de menos llega a la final por cada vez que le diste. */
+  readonly abolla: number;
+}
+
 export interface Curva {
   readonly juego: 'invaders';
   readonly version: number;
@@ -173,6 +211,7 @@ export interface Curva {
   readonly suena: { readonly desdeSeg: number; readonly hastaSeg: number; readonly vuelve: boolean };
   readonly tiros: Readonly<Record<Tiro, number>>;
   readonly oleadas: readonly Oleada[];
+  readonly bondi: CurvaDelBondi;
   readonly jefe: CurvaDelJefe;
 }
 
@@ -262,7 +301,23 @@ export type Evento =
   | 'chapa'
   | 'avisa'
   | 'enoja'
-  | 'derrumbe';
+  | 'derrumbe'
+  | 'astilla'
+  | 'asoma'
+  | 'abolla';
+
+export interface Parada {
+  readonly x: number;
+  /** Los pedazos que le quedan, por filas (`PARADA_ENTERA`). */
+  pedazos: boolean[];
+}
+
+/** El último bondi que cruza el cielo. Con `huye`, ya le diste y se va echando humo. */
+export interface BondiQuePasa {
+  x: number;
+  readonly dir: 1 | -1;
+  huye: boolean;
+}
 
 export interface Formacion {
   x: number;
@@ -297,6 +352,11 @@ export interface Mundo {
   tirosBichos: TiroDeBicho[];
   formacion: Formacion;
   bichos: Bicho[];
+  paradas: Parada[];
+  /** El bondi que pasa, cuánto falta para que asome, y cuántas veces le diste en la partida. */
+  pasa: BondiQuePasa | null;
+  pasaReloj: number;
+  abolladuras: number;
   /** El último bondi, cuando ya se limpiaron las siete. */
   jefe: Jefe | null;
   estallidos: Estallido[];
@@ -337,6 +397,8 @@ function armarOleada(m: Mundo, indice: number): void {
     picaReloj: o.picada,
     rafaga: null,
   };
+  m.pasa = null;
+  m.pasaReloj = o.pasa;
   m.tiro = null;
   m.tirosBichos = [];
 }
@@ -348,11 +410,13 @@ function armarJefe(m: Mundo): void {
   m.tiro = null;
   m.tirosBichos = [];
   m.formacion.rafaga = null;
+  m.pasa = null;
   m.jefe = {
     x: (ANCHO - ANCHO_JEFE) / 2,
     y: c.arriba,
     dir: 1,
-    vida: c.vida,
+    // Llega con las abolladuras que le hiciste cuando pasaba.
+    vida: c.vida - m.abolladuras * m.curva.bondi.abolla,
     estribo: 0,
     cuelgaX: ESTRIBOS[0],
     cambiaReloj: c.tramos[0]!.cambia,
@@ -380,6 +444,10 @@ export function crearMundo(curva: Curva, semilla = 1996): Mundo {
     tirosBichos: [],
     formacion: { x: 0, y: 0, dir: 1, pasos: 0, reloj: 0, tiroReloj: 0, picaReloj: 0, rafaga: null },
     bichos: [],
+    paradas: PARADAS_X.map((x) => ({ x, pedazos: [...PARADA_ENTERA] })),
+    pasa: null,
+    pasaReloj: 0,
+    abolladuras: 0,
     jefe: null,
     estallidos: [],
     motivo: null,
@@ -399,6 +467,8 @@ export function clonar(m: Mundo): Mundo {
     tirosBichos: m.tirosBichos.map((t) => ({ ...t })),
     formacion: { ...m.formacion, rafaga: m.formacion.rafaga ? { ...m.formacion.rafaga } : null },
     bichos: m.bichos.map((b) => ({ ...b, pica: b.pica ? { ...b.pica } : null })),
+    paradas: m.paradas.map((p) => ({ x: p.x, pedazos: p.pedazos.slice() })),
+    pasa: m.pasa ? { ...m.pasa } : null,
     jefe: m.jefe ? { ...m.jefe, rafaga: m.jefe.rafaga ? { ...m.jefe.rafaga } : null } : null,
     estallidos: m.estallidos.map((e) => ({ ...e })),
     eventos: [],
@@ -474,6 +544,93 @@ export function vivos(m: Mundo): number {
   return m.bichos.filter((b) => b.vivo).length;
 }
 
+// ---- Las paradas ---------------------------------------------------------------------------
+
+/** Cuánto queda en pie de las paradas, de 0 a 1. */
+export function quedaDeParadas(m: Mundo): number {
+  const enteros = PARADA_ENTERA.filter(Boolean).length * m.paradas.length;
+  return m.paradas.reduce((n, p) => n + p.pedazos.filter(Boolean).length, 0) / enteros;
+}
+
+/** Los pedazos en pie que toca una caja: de qué parada, y cuáles, de arriba para abajo. */
+function pedazosEn(m: Mundo, x: number, y: number, w: number, h: number): { parada: Parada; cuales: number[] } | null {
+  if (y + h <= PARADA_Y || y >= PARADA_Y + ALTO_PARADA) return null;
+  for (const parada of m.paradas) {
+    if (x + w <= parada.x || x >= parada.x + ANCHO_PARADA) continue;
+    const cuales: number[] = [];
+    parada.pedazos.forEach((entero, i) => {
+      if (!entero) return;
+      const px = parada.x + (i % COLUMNAS_PARADA) * PEDAZO;
+      const py = PARADA_Y + Math.floor(i / COLUMNAS_PARADA) * PEDAZO;
+      if (tocan(x, y, w, h, px, py, PEDAZO, PEDAZO)) cuales.push(i);
+    });
+    if (cuales.length > 0) return { parada, cuales };
+  }
+  return null;
+}
+
+/**
+ * Una bala que da en una parada: le saca el pedazo que tocó, el que sigue en la misma dirección, y
+ * a veces los de los costados. `sentido`: 1 si baja, -1 si sube. Devuelve si dio.
+ */
+function astillar(m: Mundo, x: number, y: number, w: number, h: number, sentido: 1 | -1): boolean {
+  const toca = pedazosEn(m, x, y, w, h);
+  if (!toca) return false;
+  const { parada, cuales } = toca;
+  const i = sentido > 0 ? cuales[0]! : cuales[cuales.length - 1]!;
+  const col = i % COLUMNAS_PARADA;
+  parada.pedazos[i] = false;
+  const sigue = i + sentido * COLUMNAS_PARADA;
+  if (sigue >= 0 && sigue < parada.pedazos.length) parada.pedazos[sigue] = false;
+  if (col > 0 && azar(m) < 0.5) parada.pedazos[i - 1] = false;
+  if (col < COLUMNAS_PARADA - 1 && azar(m) < 0.5) parada.pedazos[i + 1] = false;
+  if (!m.eventos.includes('astilla')) m.eventos.push('astilla');
+  return true;
+}
+
+/** Un bicho que pasa por encima se lleva lo que toca. */
+function arrasar(m: Mundo, x: number, y: number, w: number, h: number): void {
+  const toca = pedazosEn(m, x, y, w, h);
+  if (!toca) return;
+  for (const i of toca.cuales) toca.parada.pedazos[i] = false;
+  if (!m.eventos.includes('astilla')) m.eventos.push('astilla');
+}
+
+function arrasanLosBichos(m: Mundo): void {
+  for (const b of m.bichos) if (b.vivo) arrasar(m, ...cajaDeBicho(m, b));
+  if (!m.jefe) return;
+  const z = posicionDelZumba(m.jefe);
+  arrasar(m, z.x + 1, z.y, ANCHO_ZUMBA - 2, ALTO_ZUMBA);
+}
+
+// ---- El bondi que pasa ---------------------------------------------------------------------
+
+/** Asoma una vez por oleada, por el lado que toque, cruza y se va. */
+function pasaElBondi(m: Mundo): void {
+  const p = m.pasa;
+  if (p) {
+    p.x += p.dir * m.curva.bondi.velocidad * (p.huye ? HUYE : 1);
+    if (p.x < -ANCHO_PASA || p.x > ANCHO) m.pasa = null;
+    return;
+  }
+  if (m.jefe || m.fase !== 'jugando' || m.pasaReloj <= 0 || --m.pasaReloj > 0) return;
+  const dir = azar(m) < 0.5 ? 1 : -1;
+  m.pasa = { x: dir > 0 ? -ANCHO_PASA : ANCHO, dir, huye: false };
+  m.eventos.push('asoma');
+}
+
+/** Tu tiro contra el bondi que pasa. Suma a la racha, como un bicho. */
+function pegarleAlQuePasa(m: Mundo, t: { x: number; y: number }): void {
+  const p = m.pasa;
+  if (!p || p.huye || !tocan(t.x, t.y, 2, 5, p.x + 1, PASA_Y, ANCHO_PASA - 2, ALTO_PASA)) return;
+  p.huye = true;
+  m.tiro = null;
+  m.abolladuras++;
+  sumarRacha(m);
+  m.puntos += m.curva.bondi.valor * multiplicador(m.racha);
+  m.eventos.push('abolla');
+}
+
 // ---- Un cuadro -----------------------------------------------------------------------------
 
 function moverNave(m: Mundo, mando: Readonly<Mando>): void {
@@ -537,6 +694,11 @@ function moverTuTiro(m: Mundo): void {
       return;
     }
   }
+  // Tu propia parada también se come tu tiro: no es errarle, así que la racha sigue.
+  if (astillar(m, t.x, t.y, 2, 5, -1)) {
+    m.tiro = null;
+    return;
+  }
   for (const b of m.bichos) {
     if (!b.vivo) continue;
     const [x, y, w, h] = cajaDeBicho(m, b);
@@ -547,6 +709,7 @@ function moverTuTiro(m: Mundo): void {
     }
   }
   if (m.jefe) pegarleAlJefe(m, m.jefe, t);
+  else pegarleAlQuePasa(m, t);
 }
 
 /** Cuadros entre destello y destello: tres por segundo como mucho (`UX-41` §4). */
@@ -826,6 +989,10 @@ function moverTirosDeBichos(m: Mundo): void {
       m.tirosBichos.splice(i, 1);
       continue;
     }
+    if (astillar(m, t.x - 1, t.y + 1, 3, 6, 1)) {
+      m.tirosBichos.splice(i, 1);
+      continue;
+    }
     if (m.fase === 'jugando' && m.nave.gracia === 0 && tocan(t.x - 1, t.y + 1, 3, 6, ...cajaDeNave(m))) {
       m.tirosBichos.splice(i, 1);
       golpear(m);
@@ -904,6 +1071,7 @@ export function avanzar(m: Mundo, mando: Readonly<Mando>): void {
   if (m.fase !== 'jugando') {
     // Entre oleada y oleada la nave se acomoda: no tira, pero tampoco queda clavada.
     if (m.fase === 'cambio' || m.fase === 'entrando') moverNave(m, mando);
+    if (m.fase === 'cambio') pasaElBondi(m);
     if (m.fase === 'cierre' && m.jefe) derrumbar(m, m.jefe);
     if (--m.espera <= 0) cumplirEspera(m);
     return;
@@ -928,8 +1096,10 @@ export function avanzar(m: Mundo, mando: Readonly<Mando>): void {
     marchar(m);
     tiranLosBichos(m);
     seLarganEnPicada(m);
+    pasaElBondi(m);
   }
   moverPicadas(m);
+  arrasanLosBichos(m);
   moverTirosDeBichos(m);
 
   if (m.fase !== 'jugando') return;

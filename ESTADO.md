@@ -7,7 +7,7 @@
 
 **Última actualización:** 2026-12-21
 
-> ## 👾 ALIEN DUCE INVADERS, FASES 0 A 4 Y RONDAS 1 Y 2 (2026-12-17 AL 21) — `IDEA-17`, `D-96`, `US-13`
+> ## 👾 ALIEN DUCE INVADERS, FASES 0 A 4 Y RONDAS 1 A 3 (2026-12-17 AL 21) — `IDEA-17`, `D-96`, `US-13`
 >
 > Rama `worktree-matamarcianos`, PR #124, con `main` adentro hasta `86dec34`. Pedido del usuario: *"Agrega una idea de juego con bastante
 > prioridad, un space invaders con la nave de bondi a finisterre"*. `producto` la guardó como `IDEA-17` en
@@ -70,6 +70,10 @@
 > - **`REV-26`, sobre las rondas 1 y 2 (2026-12-21):** uno bloqueaba, uno mayor y uno menor (`FIND-177` a `FIND-179`).
 >   - Los tres están cerrados en código con su test. El que bloqueaba dejaba el pedazo de diez segundos en vez del tema
 >     entero después de la primera partida.
+> - **Ronda 3, hecha (2026-12-21), enmienda de `D-96`.** Pedido: *"Armá la ronda 3"*.
+>   - Dos paradas de bondi que cubren y se rompen, el último bondi que pasa una vez por oleada (darle lo deja golpeado
+>     para la final) y una curva que sube pareja.
+>   - Sin pasar por `revisor`. Falta que la ratifiquen los roles: `Docs/SUGERENCIAS/invaders-ronda-3-paradas-y-bondi.md`.
 > - **Pendiente:**
 >   - La prueba en un teléfono de verdad: la tira de mando con el dedo y el tema sonando.
 >   - Calibrar con gente cuánto dura cada oleada.

@@ -418,6 +418,7 @@ function arrancar(): void {
     tarjeta!.hidden = true;
     rachaDicha = false;
     chapaDicha = false;
+    abollaDicha = false;
     // El aviso de la partida anterior no sigue en esta.
     if (avisoVisible) avisoVisible.hidden = true;
     ponerEstado('jugando');
@@ -452,6 +453,8 @@ function arrancar(): void {
   let rachaDicha = false;
   /** Lo mismo con la chapa del jefe. */
   let chapaDicha = false;
+  /** Y con el bondi que pasa. */
+  let abollaDicha = false;
 
   function atender(eventos: readonly Evento[]): void {
     for (const e of eventos) {
@@ -460,6 +463,8 @@ function arrancar(): void {
       else sonar(e);
       switch (e) {
         case 'golpe':
+          // En los teléfonos que vibran, la nave rota también se siente en la mano.
+          if (!quietud.matches) navigator.vibrate?.(60);
           if (mundo.vidas > 0) avisar(AVISOS.tocaron(mundo.vidas));
           break;
         case 'racha':
@@ -472,6 +477,10 @@ function arrancar(): void {
         case 'chapa':
           if (!chapaDicha) avisar(AVISOS.chapa);
           chapaDicha = true;
+          break;
+        case 'abolla':
+          if (!abollaDicha) avisar(AVISOS.abolla);
+          abollaDicha = true;
           break;
         case 'limpia':
           rotular(mundo.indice + 1);

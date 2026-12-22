@@ -92,6 +92,18 @@ export const EFECTOS: Readonly<Partial<Record<Evento, readonly Nota[]>>> = {
     ['square', 440, 880, 0.1, 0.2, 0.35],
     ['sawtooth', 90, 260, 0, 0.35, 0.5],
   ],
+  // Una parada que pierde un pedazo: un crujido grave y bajito, porque pasa seguido.
+  astilla: [['square', 150, 70, 0, 0.05, 0.16]],
+  // El último bondi asoma allá arriba: la bocina del jefe, de lejos.
+  asoma: [
+    ['square', 311, 311, 0, 0.09, 0.2],
+    ['square', 392, 392, 0.12, 0.2, 0.2],
+  ],
+  // Le diste: chapa que se hunde y el motor que acelera.
+  abolla: [
+    ['square', 988, 494, 0, 0.09, 0.4],
+    ['square', 247, 740, 0.1, 0.3, 0.35],
+  ],
   // El bondi que se viene abajo.
   derrumbe: [
     ['square', 160, 30, 0.1, 0.8, 0.45],

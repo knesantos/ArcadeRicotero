@@ -85,6 +85,8 @@ export const AVISOS = {
   bajoElJefe: 'El bondi llegó a la vereda.',
   /** La primera vez en la partida que la racha sube: ahí se aprende la regla. */
   racha: 'Sin errar, cada bicho vale doble.',
+  /** La primera vez que le das al bondi que pasa por arriba. */
+  abolla: 'Lo abollaste para la final.',
   /** La primera vez que un tiro da en el bondi del jefe. */
   chapa: 'La chapa aguanta. Tirale al zumba.',
 } as const;
@@ -141,4 +143,4 @@ export const RESULTADO = {
 export const PIE = 'Sobre los temas de Último bondi a Finisterre (1998). Efectos en 8 bits y «Alien duce».';
 
 /** El `aria-label` del área. */
-export const AREA = 'El juego: una formación de bichos que baja de a pasos y la nave abajo, sobre la vereda.';
+export const AREA = 'El juego: una formación de bichos que baja de a pasos y, en la vereda, la nave y dos paradas de bondi que la cubren.';

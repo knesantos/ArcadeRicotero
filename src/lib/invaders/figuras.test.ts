@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import { TINTAS } from '../bondi/tintas.ts';
 import * as F from './figuras.ts';
 import { ALTO_BICHO, ANCHO_BICHO, FIGURAS as POR_NOMBRE, LEYENDA, NAVE, bichoDe, estallido, type Figura } from './figuras.ts';
-import { ALTO_JEFE, ALTO_ZUMBA, ANCHO_JEFE, ANCHO_ZUMBA, ESTRIBOS, type Curva } from './mundo.ts';
+import { ALTO_JEFE, ALTO_PARADA, ALTO_PASA, ALTO_ZUMBA, ANCHO_JEFE, ANCHO_PARADA, ANCHO_PASA, ANCHO_ZUMBA, ESTRIBOS, PARADA_ENTERA, PEDAZO, type Curva } from './mundo.ts';
 
 const CURVA = JSON.parse(readFileSync('src/data/invaders.json', 'utf-8')) as Curva;
 const OLEADAS = CURVA.oleadas;
@@ -122,6 +122,18 @@ test('el jefe mide lo que dice el mundo, y los estribos coinciden al espejarlo',
   // El aviso del ataque cambia el dibujo (las luces del techo), no solo el sonido.
   assert.notDeepEqual(F.BONDI_JEFE.cuadros[0], F.BONDI_JEFE_LUCES.cuadros[0]);
   assert.deepEqual(F.espejo(F.espejo(F.BONDI_JEFE)).cuadros, F.BONDI_JEFE.cuadros);
+});
+
+test('la parada y el bondi que pasa miden lo que dice el mundo, y no hay pedazo invisible', () => {
+  assert.deepEqual([F.PARADA.ancho, F.PARADA.alto], [ANCHO_PARADA, ALTO_PARADA]);
+  assert.deepEqual([F.BONDI_PASA.ancho, F.BONDI_PASA.alto], [ANCHO_PASA, ALTO_PASA]);
+  const dibujo = F.PARADA.cuadros[0]!;
+  PARADA_ENTERA.forEach((entero, i) => {
+    const x = (i % (ANCHO_PARADA / PEDAZO)) * PEDAZO;
+    const y = Math.floor(i / (ANCHO_PARADA / PEDAZO)) * PEDAZO;
+    const pintado = [dibujo[y]!.slice(x, x + PEDAZO), dibujo[y + 1]!.slice(x, x + PEDAZO)].join('').replace(/\./g, '');
+    assert.equal(pintado.length > 0, entero, `pedazo ${i}`);
+  });
 });
 
 test('el estallido marca el impacto por forma: silueta llena y después rayitas', () => {
