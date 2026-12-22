@@ -8588,7 +8588,7 @@ no había nada que cuidar, y arriba nada que tentara a arriesgar la racha.
 1. **Dos paradas de bondi en la vereda.** Se comen las balas de los dos lados, de a pedazos. No se arreglan en toda la
    partida. El tiro que da en una no corta la racha, y un bicho que baja se la lleva puesta.
    - **Son dos y no tres** porque la nave arranca en el medio: con tres, el primer tiro de cualquiera rompía su parada.
-2. **El último bondi pasa de lejos**, una vez por oleada, por arriba de la formación. Darle vale 100 por la racha, y
+2. **El último bondi pasa de lejos**, una vez por oleada, por arriba de la formación. Darle vale 200 por la racha, y
    **llega a la final con un golpe menos de vida** (`bondi.abolla`). Errarle corta la racha: ahí está la decisión.
 3. **La curva sube pareja.** Tiran más seguido desde la primera, y Drogocop, que ya aprieta con las ráfagas, tira de a
    una ráfaga por vez.
@@ -8596,9 +8596,13 @@ no había nada que cuidar, y arriba nada que tentara a arriesgar la racha.
 
 Ninguna tinta nueva. La curva sigue en `invaders.json` (`pasa`, `bondi`).
 
-**Calibración:** el mismo que no esquiva, con 24 semillas, pierde ahora 1,0 · 1,5 · 1,7 · 3,8 · 3,9 · 3,4 · 3,7. Las paradas
-le duran hasta la tercera: queda el 44 %, el 26 % y el 10 %. El piloto gana con las seis semillas probadas y tarda entre
-2:30 y 2:41 (antes, entre 2:13 y 2:34). Con gente no se midió.
+**Calibración, corregida el 2026-12-22 por `REV-27`.** En la primera versión de esta ronda Drogocop seguía de pico.
+- **La curva:** el mismo que no esquiva, con 100 semillas, pierde 0,8 · 1,7 · 1,6 · 2,6 · 3,5 · 4,2 · 4,1. La cadencia baja en
+  las siete, y un test lo pide (`BR-42`).
+- **El jefe:** la enmienda anterior decía que el que no esquiva pierde las tres naves, y se había medido un solo recorrido.
+  Según dónde arrancaba la nave, ganaba 11 de 29. Ahora el jefe anda más rápido (0,6 · 0,9 · 1,2) y ese jugador gana 2 de 142.
+- **El piloto** gana con las doce semillas probadas y tarda entre 2:27 y 2:58. La pelea con el jefe le lleva 27 a 31 segundos.
+- Con gente no se midió.
 
 ## D-97 — El reto de «Adiviná el tema»: los mismos temas, una largada y un duelo
 

@@ -397,7 +397,7 @@ function armarOleada(m: Mundo, indice: number): void {
     picaReloj: o.picada,
     rafaga: null,
   };
-  m.pasa = null;
+  // El bondi que venía cruzando termina de cruzar: el reloj de esta oleada espera a que se vaya.
   m.pasaReloj = o.pasa;
   m.tiro = null;
   m.tirosBichos = [];
@@ -601,6 +601,7 @@ function arrasanLosBichos(m: Mundo): void {
   if (!m.jefe) return;
   const z = posicionDelZumba(m.jefe);
   arrasar(m, z.x + 1, z.y, ANCHO_ZUMBA - 2, ALTO_ZUMBA);
+  arrasar(m, m.jefe.x + 1, m.jefe.y, ANCHO_JEFE - 2, ALTO_JEFE);
 }
 
 // ---- El bondi que pasa ---------------------------------------------------------------------
@@ -609,7 +610,10 @@ function arrasanLosBichos(m: Mundo): void {
 function pasaElBondi(m: Mundo): void {
   const p = m.pasa;
   if (p) {
-    p.x += p.dir * m.curva.bondi.velocidad * (p.huye ? HUYE : 1);
+    // Limpiaste la última: acelera y se va antes de volver, grande, como jefe.
+    const vuelve = m.fase === 'cambio' && m.indice === m.curva.oleadas.length - 1;
+    const apuro = vuelve ? (ANCHO + ANCHO_PASA + 4) / ESPERA.cambio : 0;
+    p.x += p.dir * Math.max(apuro, m.curva.bondi.velocidad * (p.huye ? HUYE : 1));
     if (p.x < -ANCHO_PASA || p.x > ANCHO) m.pasa = null;
     return;
   }
@@ -1071,7 +1075,7 @@ export function avanzar(m: Mundo, mando: Readonly<Mando>): void {
   if (m.fase !== 'jugando') {
     // Entre oleada y oleada la nave se acomoda: no tira, pero tampoco queda clavada.
     if (m.fase === 'cambio' || m.fase === 'entrando') moverNave(m, mando);
-    if (m.fase === 'cambio') pasaElBondi(m);
+    if (m.fase === 'cambio' || m.fase === 'entrando') pasaElBondi(m);
     if (m.fase === 'cierre' && m.jefe) derrumbar(m, m.jefe);
     if (--m.espera <= 0) cumplirEspera(m);
     return;

@@ -60,7 +60,7 @@
       "baja": 7,
       "cadencia": 36,
       "apuro": 1.1,
-      "maxTiros": 5,
+      "maxTiros": 6,
       "valor": 15,
       "picada": 0,
       "pasa": 340,
@@ -79,9 +79,9 @@
       "intervaloMin": 4,
       "paso": 2,
       "baja": 7,
-      "cadencia": 36,
+      "cadencia": 34,
       "apuro": 1.15,
-      "maxTiros": 2,
+      "maxTiros": 1,
       "valor": 18,
       "picada": 0,
       "pasa": 340,
@@ -121,9 +121,9 @@
       "intervaloMin": 4,
       "paso": 2,
       "baja": 6,
-      "cadencia": 28,
+      "cadencia": 26,
       "apuro": 1.25,
-      "maxTiros": 5,
+      "maxTiros": 6,
       "valor": 22,
       "picada": 230,
       "pasa": 360,
@@ -144,9 +144,9 @@
       "intervaloMin": 3,
       "paso": 2,
       "baja": 8,
-      "cadencia": 24,
+      "cadencia": 22,
       "apuro": 1.5,
-      "maxTiros": 5,
+      "maxTiros": 6,
       "valor": 30,
       "picada": 120,
       "pasa": 240,
@@ -157,7 +157,7 @@
       ]
     }
   ],
-  "bondi": { "valor": 100, "velocidad": 0.7, "abolla": 1 },
+  "bondi": { "valor": 200, "velocidad": 0.7, "abolla": 1 },
   "jefe": {
     "vida": 24,
     "valor": 50,
@@ -166,9 +166,9 @@
     "baja": 4,
     "apuro": 1.35,
     "tramos": [
-      { "velocidad": 0.5, "cadencia": 88, "cambia": 0, "balas": 3, "ataques": ["abanico", "rafaga"] },
-      { "velocidad": 0.7, "cadencia": 74, "cambia": 210, "balas": 3, "ataques": ["suelta", "abanico", "rafaga"] },
-      { "velocidad": 0.95, "cadencia": 58, "cambia": 150, "balas": 5, "ataques": ["abanico", "suelta", "rafaga"] }
+      { "velocidad": 0.6, "cadencia": 88, "cambia": 0, "balas": 3, "ataques": ["abanico", "rafaga"] },
+      { "velocidad": 0.9, "cadencia": 74, "cambia": 210, "balas": 3, "ataques": ["suelta", "abanico", "rafaga"] },
+      { "velocidad": 1.2, "cadencia": 58, "cambia": 150, "balas": 5, "ataques": ["abanico", "suelta", "rafaga"] }
     ]
   }
 }

@@ -20,6 +20,7 @@
 
 import { despertarSalida } from '../lib/audio/contexto.ts';
 import { leerPaleta } from '../lib/bondi/tintas.ts';
+import { avisoDelCuadro, nadaDicho } from '../lib/invaders/avisos.ts';
 import { AVISOS, CAMBIO, CASETE, GANASTE, JEFE, MARCA, MARCADOR, OLEADAS, PERDISTE, PORTADA, RESULTADO, SELLOS } from '../lib/invaders/copy.ts';
 import {
   ANCHO,
@@ -416,9 +417,7 @@ function arrancar(): void {
     antes = 0;
     pintado = '';
     tarjeta!.hidden = true;
-    rachaDicha = false;
-    chapaDicha = false;
-    abollaDicha = false;
+    dichos = nadaDicho();
     // El aviso de la partida anterior no sigue en esta.
     if (avisoVisible) avisoVisible.hidden = true;
     ponerEstado('jugando');
@@ -449,12 +448,8 @@ function arrancar(): void {
 
   // ---- Lo que pasó en el cuadro ----------------------------------------------------------
 
-  /** Si en esta partida ya se explicó la racha: se dice una vez, la primera que sube. */
-  let rachaDicha = false;
-  /** Lo mismo con la chapa del jefe. */
-  let chapaDicha = false;
-  /** Y con el bondi que pasa. */
-  let abollaDicha = false;
+  /** Las reglas que ya se explicaron en esta partida. */
+  let dichos = nadaDicho();
 
   function atender(eventos: readonly Evento[]): void {
     for (const e of eventos) {
@@ -465,22 +460,6 @@ function arrancar(): void {
         case 'golpe':
           // En los teléfonos que vibran, la nave rota también se siente en la mano.
           if (!quietud.matches) navigator.vibrate?.(60);
-          if (mundo.vidas > 0) avisar(AVISOS.tocaron(mundo.vidas));
-          break;
-        case 'racha':
-          if (!rachaDicha) avisar(AVISOS.racha);
-          rachaDicha = true;
-          break;
-        case 'invasion':
-          avisar(mundo.jefe ? AVISOS.bajoElJefe : AVISOS.bajaron);
-          break;
-        case 'chapa':
-          if (!chapaDicha) avisar(AVISOS.chapa);
-          chapaDicha = true;
-          break;
-        case 'abolla':
-          if (!abollaDicha) avisar(AVISOS.abolla);
-          abollaDicha = true;
           break;
         case 'limpia':
           rotular(mundo.indice + 1);
@@ -489,6 +468,8 @@ function arrancar(): void {
           break;
       }
     }
+    const aviso = avisoDelCuadro(eventos, mundo, dichos);
+    if (aviso) avisar(aviso);
   }
 
   // ---- El cuadro -------------------------------------------------------------------------

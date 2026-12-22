@@ -435,14 +435,24 @@ test('el jefe baja en cada borde, y si llega a la nave se pierde (BR-43)', () =>
   assert.equal(m.fase, 'invadido');
 });
 
-test('el que apunta y no esquiva no baja al jefe ni con las tres naves', () => {
-  const m = crearMundo(CURVA);
-  sinParadas(m);
-  m.indice = CURVA.oleadas.length - 1;
-  for (const b of m.bichos) b.vivo = false;
-  pilotear(m, sinEsquivar);
-  assert.equal(m.fase, 'terminado');
-  assert.equal(tramoDelJefe(m), CURVA.jefe.tramos.length - 1, 'llega al último tramo');
+test('el que apunta y no esquiva casi nunca baja al jefe, ni con las tres naves', () => {
+  // Sin paradas la pelea no usa el azar: lo que la cambia es dónde arranca la nave (`FIND-180`).
+  let gana = 0;
+  let van = 0;
+  for (const abolladuras of [0, CURVA.oleadas.length]) {
+    for (let x = 2; x <= 142; x += 5) {
+      const m = crearMundo(CURVA);
+      sinParadas(m);
+      m.abolladuras = abolladuras;
+      m.indice = CURVA.oleadas.length - 1;
+      m.nave.x = x;
+      for (const b of m.bichos) b.vivo = false;
+      pilotear(m, sinEsquivar);
+      van++;
+      if (m.fase === 'ganado') gana++;
+    }
+  }
+  assert.ok(gana <= van / 10, `ganó ${gana} de ${van}`);
 });
 
 test('la nave arranca y vuelve con el cielo libre: su primer tiro no da en una parada', () => {
@@ -535,6 +545,45 @@ test('darle al bondi que pasa paga, suma a la racha y le saca vida al jefe', () 
   assert.equal(m.pasa, null, 'ya no pasa: está acá');
 });
 
+test('si limpiás la oleada con el bondi en el cielo, termina de cruzar (FIND-184)', () => {
+  const m = quieto();
+  m.pasa = { x: 20, dir: 1, huye: false };
+  for (const b of m.bichos) b.vivo = false;
+  let x = 20;
+  while (m.pasa) {
+    avanzar(m, MANDO_SUELTO);
+    if (m.pasa) x = m.pasa.x;
+  }
+  assert.equal(m.indice, 1);
+  assert.ok(x > 158, `se fue en ${x}`);
+
+  // Y en la última se apura: cuando entra el jefe ya no está.
+  const u = quieto();
+  u.indice = CURVA.oleadas.length - 1;
+  u.pasa = { x: -28, dir: 1, huye: false };
+  for (const b of u.bichos) b.vivo = false;
+  avanzar(u, MANDO_SUELTO);
+  let ultima = -28;
+  while (u.fase === 'cambio') {
+    avanzar(u, MANDO_SUELTO);
+    if (u.pasa) ultima = u.pasa.x;
+  }
+  assert.ok(u.jefe && !u.pasa);
+  assert.ok(ultima > 150, `se fue en ${ultima}`);
+});
+
+test('el Zumba y el bondi del jefe se llevan puestas las paradas que tocan', () => {
+  for (const quien of ['el Zumba', 'el bondi'] as const) {
+    const m = conJefe();
+    m.jefe!.ataqueReloj = 1_000_000;
+    const z = posicionDelZumba(m.jefe!);
+    m.jefe!.x = PARADAS_X[0] - (quien === 'el Zumba' ? z.x - m.jefe!.x : 0);
+    m.jefe!.y = PARADA_Y - (quien === 'el Zumba' ? z.y - m.jefe!.y : 0);
+    avanzar(m, MANDO_SUELTO);
+    assert.ok(quedaDeParadas(m) < 1, quien);
+  }
+});
+
 test('ensayar no toca el original: las paradas y el bondi se clonan', () => {
   const m = quieto();
   m.pasa = { x: 40, dir: 1, huye: false };
@@ -543,6 +592,10 @@ test('ensayar no toca el original: las paradas y el bondi se clonan', () => {
   jugar(copia, 10);
   assert.equal(quedaDeParadas(m), 1);
   assert.equal(m.pasa.x, 40);
+});
+
+test('la cadencia baja en todas las oleadas (BR-42)', () => {
+  CURVA.oleadas.slice(1).forEach((o, i) => assert.ok(o.cadencia < CURVA.oleadas[i]!.cadencia, o.tema));
 });
 
 test('la marcha se apura a medida que caen bichos', () => {

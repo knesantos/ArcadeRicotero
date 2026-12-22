@@ -7,7 +7,7 @@
 
 **Última actualización:** 2026-12-21
 
-> ## 👾 ALIEN DUCE INVADERS, FASES 0 A 4 Y RONDAS 1 A 3 (2026-12-17 AL 21) — `IDEA-17`, `D-96`, `US-13`
+> ## 👾 ALIEN DUCE INVADERS, FASES 0 A 4 Y RONDAS 1 A 3 (2026-12-17 AL 22) — `IDEA-17`, `D-96`, `US-13`
 >
 > Rama `worktree-matamarcianos`, PR #124, con `main` adentro hasta `86dec34`. Pedido del usuario: *"Agrega una idea de juego con bastante
 > prioridad, un space invaders con la nave de bondi a finisterre"*. `producto` la guardó como `IDEA-17` en
@@ -73,7 +73,10 @@
 > - **Ronda 3, hecha (2026-12-21), enmienda de `D-96`.** Pedido: *"Armá la ronda 3"*.
 >   - Dos paradas de bondi que cubren y se rompen, el último bondi que pasa una vez por oleada (darle lo deja golpeado
 >     para la final) y una curva que sube pareja.
->   - Sin pasar por `revisor`. Falta que la ratifiquen los roles: `Docs/SUGERENCIAS/invaders-ronda-3-paradas-y-bondi.md`.
+>   - Falta que la ratifiquen los roles: `Docs/SUGERENCIAS/invaders-ronda-3-paradas-y-bondi.md`.
+> - **`REV-27`, sobre la ronda 3 (2026-12-22):** ninguno bloqueaba, dos mayores y tres menores (`FIND-180` a `FIND-184`).
+>   - Los cinco están arreglados; los arreglos no volvieron a pasar por `revisor`. Los mayores eran de calibración: el que no
+>     esquiva le ganaba al jefe cerca de la mitad de las veces y Drogocop seguía de pico.
 > - **Pendiente:**
 >   - La prueba en un teléfono de verdad: la tira de mando con el dedo y el tema sonando.
 >   - Calibrar con gente cuánto dura cada oleada.
