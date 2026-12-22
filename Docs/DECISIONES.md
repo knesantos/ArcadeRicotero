@@ -8397,6 +8397,154 @@ ritmo de los planos se vio cuadro por cuadro y no corrido; sin probar con el tel
 verdad. Los textos no tienen el visto de `contenido`
 (`Docs/SUGERENCIAS/ultimo-bondi-cinematicas-para-contenido.md`).
 
+### Enmienda del 2026-12-09 (`T-541`): la pantalla completa, y el mando encima del área
+
+Pedido del usuario, textual: *"agrega tambien que en mobile ocupe toda la pantalla y tenga para poder
+jugar en pantalla completa con el control integrado en la pantalla medio translucido para poder jugar
+bien en mobile"*.
+
+**Qué se decidió.** El mismo camino que ya abrió Skayboy (`ADR-10`, `UX-33 §1`), con atributo propio
+porque `ADR-10.6` deja `data-pantalla` para `skayboy.css`:
+
+1. **Es un modo de la página, no otra página.** La isla pone `data-bondi-pantalla="completa"` en
+   `<html>` (`src/lib/bondi/pantalla.ts`) y `bondi.css` es la única hoja que lo lee: clava el mueble a
+   la ventana, corta los gestos del navegador y la página deja de desplazar.
+2. **En un teléfono se entra con "Jugá"** (y con "Mirá la historia"): donde el puntero es un dedo, el
+   juego ocupa la ventana sin pedirle nada al sistema. En cualquier lado se entra con el sello
+   `Pantalla completa`, que además le pide al sistema la suya **sobre el mueble, nunca sobre el canvas**,
+   y la orientación de costado si el sistema la dio. En un iPhone no existe ninguna de las dos: queda el
+   modo, que alcanza. Adentro del modo ese sello dice `Agrandá` (pide la del sistema) y a su lado está
+   `Achicá`, que sale. Las otras dos puertas de salida: `Escape` sin sistema, y el sistema cuando termina
+   la suya.
+3. **Parado**, el mueble es una columna: marcador, área de borde a borde, sellos, y las teclas abajo,
+   más altas. Sobra alto, así que ahí nada tapa nada y las teclas no son transparentes.
+4. **De costado**, el área es la ventana entera y todo va encima: el marcador arriba a la izquierda, los
+   sellos arriba a la derecha, caminar abajo a la izquierda, saltar abajo a la derecha, y la línea de la
+   cinemática al pie con un botón a cada lado. **Medio transparentes** como en Skayboy: `--fondo` con el
+   alfa bajado por `color-mix`, nunca desenfoque; el borde y la figura, opacos, con dos anillos
+   (`--papel` afuera, `--fondo` adentro). Las teclas van al 56 % y lo que lleva palabra al 70 %: son los
+   mínimos que dejan 3:1 y 4,5:1 sobre la tinta más clara del área, que es el rayo.
+5. **El área llena su caja.** `medidaEnPantalla()` manda por el alto y estira el ancho hasta 400 pixeles
+   propios (el mueble topea en 320, y un teléfono 20:9 de costado pide 391). El pixel cae entero en el
+   aparato solo si cuesta menos del 6 % del alto; si no, se llena la caja. Afuera del modo la medida es
+   la de siempre.
+6. **Mientras se corre, dos sellos**: `Pará` y `Achicá`. El del sonido y el de agrandar vuelven con la
+   pausa. El marcador, de costado, solo se ve jugando. Con una tarjeta en el medio, los sellos van en
+   columna contra el borde: en un renglón le tapaban el título (visto a 740 × 360).
+7. **Entrar, salir o girar el teléfono frena la partida** y suelta las teclas: el mando cambia de lugar
+   abajo de los dedos.
+
+**Descartado.** Pedirle al sistema la pantalla completa en el "Jugá" de un teléfono: gira el aparato de
+prepo y muestra el cartel del navegador sin que nadie lo haya pedido; queda a un toque, en el sello.
+Girar el área con CSS cuando el teléfono está parado: los dedos quedarían cruzados con lo que ven.
+Subir la transparencia de las teclas por debajo del 56 %: la figura deja de dar 3:1 sobre el rayo.
+
+**Verificado.** `src/lib/bondi/pantalla.test.ts` (las medidas en ocho ventanas y el modo jugado con
+utilería: las tres puertas, el pedido sobre el mueble, el iPhone sin API), los controles nuevos de
+`estilos.test.ts` (la página quieta, el relleno medido contra las 85 tintas `--bn-*`, los anillos
+opacos, el modo leído solo por `bondi.css`) y `dibujo.test.ts` a 400 de ancho. En el navegador, con
+teléfono emulado: 375 × 812 parado, 740 × 360 y 667 × 375 de costado —el área ocupa 740 × 352 y
+667 × 375—, la pausa, la tarjeta de vereda, la del final, una cinemática en cada orientación, la salida
+con `Achicá`, y el escritorio a 1024 × 768. `npm test` (2791), `check` y `build` en verde.
+
+**Queda.** **Nadie lo jugó con el dedo en un teléfono de verdad**: ni la pantalla del sistema ni el giro
+de Android, ni la barra de Safari en iPhone, ni si las teclas de costado quedan cómodas. Al arrancar
+cada cuadra el Zumba queda un momento atrás de la tecla de caminar, que es transparente pero lo tapa a
+medias. A 568 × 320 (un iPhone SE viejo de costado) los sellos en columna pisan el borde de la tarjeta.
+Y falta el visto de `experiencia` al modo, y pasar por el lienzo las dos medidas del relleno.
+
+## D-97 — El reto de «Adiviná el tema»: los mismos temas, una largada y un duelo
+
+- **Fecha:** 2026-12-17
+- **Estado:** activa. Pedido del usuario, textual: *"te reto a adivinar las mismas que yo a ver quién
+  es más rápido"* y *"que haya como una largada porque la gente está muy manija"*. La escribe el hilo
+  principal en la rama `worktree-reto-tema`, sobre `main` en `dc3813b`. La tarea es `T-545`. Antes de
+  numerar se miraron las ramas remotas: `D-93` es de `worktree-poda-textos`, `D-95` y `T-541`…`T-544`
+  de `worktree-toxi-taxi`, sin integrar. `D-96` no aparece en ninguna rama remota y queda sin usar.
+- **Consume:** `ADR-02` (el desafío por link y la limpieza del nombre), `ADR-06` (la carga va en el
+  fragmento), `D-72` (el recital, otra partida entera que viaja fuera de la unión `Desafio`), `D-14`
+  (un link roto no deja a nadie en la puerta), `voz-ricotera.md` §5.
+
+### Lo que se decide
+
+1. **El reto lleva la vuelta entera, no un número.** El desafío de siempre manda un puntaje y el otro
+   juega una vuelta sorteada de nuevo. El reto manda los temas, en orden, y lo que hizo el que retó en
+   cada uno: el escalón en que lo sacó (0 si no salió) y el tiempo en décimas. Forma:
+   `?g=tema#t=1.<slugs con ~>.<un dígito por tema>.<décimas con ~>&n=<nombre>`
+   (`armarLinkReto` y `leerReto` en `src/lib/desafio.ts`).
+2. **Viaja por slug, no por índice.** El pozo crece con cada fragmento nuevo; un índice corrido haría
+   jugar otros temas que los que dice el link. Si un slug ya no está, la portada lo dice en registro 3
+   y el juego abre como siempre.
+3. **Gana el que suma más puntos; si empatan, el más rápido** (`duelo()` en `src/lib/tema/reto.ts`).
+   El reloj solo no puede decidir: pasar los seis escalones sin escuchar es el camino más rápido, y
+   ganaría siempre. Entre dos que la clavan parejo decide el reloj, que es lo que se pidió.
+4. **El reto se mide en décimas**, solo en su pantalla: 27,4 contra 27,9 no es un empate.
+5. **La largada:** "Largá" dispara 3, 2, 1, Ya, y recién ahí arranca el reloj. Durante la cuenta baja
+   el primer fragmento, así que el reloj no le cobra a nadie la conexión lenta.
+6. **Durante la partida hay dos relojes**, el propio y la marca del otro. Al final, el duelo arriba del
+   resultado: veredicto, por qué (puntos o reloj), las dos marcas, tema por tema con símbolo y palabra
+   (nunca solo color), y la regla al pie. Después, "Devolvele el reto" (o "Retá a alguien" en una
+   vuelta común), con el nombre opcional guardado en `localStorage`.
+7. **Las marcas no se pueden confiar**, como el puntaje de `ADR-02`: cualquiera edita la URL. Se dicen
+   como lo que el otro *dice* que hizo.
+
+### Verificado
+
+- `src/lib/tema/reto.test.ts`: el link de ida y vuelta, los links rotos o imposibles, y el duelo
+  (puntos, desempate por reloj, empate, tema por tema).
+- En el navegador (Edge sin ventana, `puppeteer-core`, 430 × 860 táctil, sitio compilado): el link roto
+  abre el juego con el aviso; la portada del reto ("Santi te reta", la marca, "Largá", la salida a una
+  vuelta propia); la cuenta 3, 2, 1, Ya; los dos relojes; una vuelta entera pasando escalones; el duelo
+  ("Le ganaste a Santi. Mismos puntos: decidió el reloj."); y "Devolvele el reto", que copia un link
+  nuevo con los mismos temas, las marcas propias y el nombre.
+- Al mirarlo apareció un defecto y se arregló: en el reto, el bloque del nombre quedaba entre la
+  tarjeta que asoma y "Compartí", y la tarjeta (que se asoma con margen negativo detrás del botón que
+  la sigue) tapaba el rótulo. Ahora el bloque va arriba de la tarjeta.
+- `npm test` (2782), `npm run check` y `npm run build`, en verde.
+
+### Lo que queda
+
+No se probó un duelo con aciertos de los dos lados en el navegador (lo cubre el test del duelo), ni en
+un teléfono de verdad con sonido, ni el `navigator.share` real: en Edge sin ventana se lo sacó para ver
+el respaldo del portapapeles. Los textos de `RETO` en `src/lib/tema/copy.ts` no tienen el visto de
+`contenido`.
+
+## D-98 — «Jugá sin fin»: Adiviná el tema hasta gastar cinco fichas
+
+- **Fecha:** 2026-12-18. **Tarea:** `T-546`. **Lo escribe:** el hilo principal, en la rama
+  `worktree-tema-infinito`, sobre `main` en `dc3813b`. Antes de tomar los números se miraron las ramas
+  remotas y los worktrees: `D-96` es del matamarcianos, `D-97` del reto de `worktree-reto-tema` (sin
+  integrar, y toca la misma isla), y `T-545` era el último.
+- **Pedido del usuario, textual:** *"Agregar un modo infinito, que te siga tirando temas para adivinar
+  hasta que erres 5 veces. Cada vez que pasas ganas menos puntos pero la gracia es mas que nada ver que
+  tan lejos llegan."*
+- **Qué es:** un segundo botón en la portada de «Adiviná el tema», **«Jugá sin fin»**, debajo de
+  «Empezá», con la regla en un renglón. Usa el mismo pozo (todos los discos, o el elegido) y la misma
+  pantalla de partida. La lógica está en `src/lib/tema/sin-fin.ts`, con su test.
+- **Cómo se leyó el pedido** (decidido por el hilo principal, que el usuario lo corrija si no era):
+  1. **"Errar" es arriesgar mal**, y cada error se come una de **cinco fichas** (las monedas del fichín,
+     dibujadas redondas en la cabecera). También se come una el tema que se cierra sin salir por haber
+     pasado en el último escalón; si el último intento fue un error, es esa misma ficha, no dos.
+  2. **"Pasar" no gasta fichas: baja lo que vale el tema**, que es la escalera de siempre (100, 80, 60,
+     40, 20, 10). Así "cada vez que pasás ganás menos puntos" ya estaba en el juego, y el que llega sin
+     idea puede pedir hasta el resto de cada tema perdiendo, como mucho, una ficha por tema: molinete
+     abierto.
+  3. **Lo que se mide es hasta dónde llegás**: la cifra grande del resultado es la cantidad de temas
+     sacados; abajo, cuántos sonaron y los puntos. La mejor corrida de cada pozo se guarda en el aparato
+     (`localStorage`, `arcade.tema.sin-fin.mejor[.<disco>]`, como `D-48` en Más o menos).
+- **El orden:** la cola es el pozo entero **sin repetir**, escalonado de lo más tocado en vivo a lo más
+  oscuro (`escalonar`, `BR-01`): la corrida se pone difícil a medida que avanza. Si se acaba el pozo con
+  fichas en la mano, termina con su propia línea («Sonaron todos y seguías ahí.»).
+- **Compartir:** la tarjeta lleva «Llegué a N temas» y los seis temas mejor sacados (la tarjeta tiene
+  seis filas, `MAX_FILAS`). El enlace es la página pelada, sin el desafío de `ADR-02`: ese dice "x de y
+  puntos" y una corrida no tiene techo; lo que se cuenta va en el texto.
+- **Los textos los puso el hilo principal** (`SIN_FIN` en `tema/copy.ts`), en la voz de
+  `voz-ricotera.md`: los tramos cantan una noche de recital (irse antes del bis, quedarse hasta el
+  último). Deuda declarada, la misma del resto de ese archivo: falta el visto de `contenido`.
+- **Descartado:** contar como error cada pase (cinco pases son un tema y medio: el modo duraría dos
+  temas); puntos que bajan con cada tema que avanzás (el pedido dice que la gracia es la distancia, no
+  el puntaje, y la escalera ya castiga pedir audio); y una pantalla aparte para el modo (es el mismo
+  juego con otra regla de salida).
 ## D-99 — La dificultad de los juegos con canciones combina lo tocado en vivo y lo escuchado en Spotify
 
 - **Fecha:** 2026-12-18
@@ -8442,8 +8590,8 @@ verdad. Los textos no tienen el visto de `contenido`
   queda 32.º de 99 en los setlists; *Ñam fri fruli fali fru* es el segundo de los setlists y queda
   31.º de 104 en Spotify. Cada una sola deja afuera algo que la gente sabe.
 
-- **Lo que movió.** "Sacalo por la letra": 22 temas cambiaron de nivel y los Fáciles pasaron de
-  15 a 30. "Completá la letra": se regeneró con `--reanclar`. Las confirmaciones a mano siguen
+- **Lo que movió.** "Adiviná el tema": 17 temas cambiaron de nivel. "Sacalo por la letra": 21
+  (los Fáciles siguen siendo 30). "Completá la letra": se regeneró con `--reanclar`. Las confirmaciones a mano siguen
   apuntando al mismo verso que se eligió; lo que se corrió fue el id.
 
 - **Consecuencias.**
@@ -8454,6 +8602,73 @@ verdad. Los textos no tienen el visto de `contenido`
   3. **El rótulo de `D-46` consecuencia 4** ("lo más tocado en vivo según los setlists") no llegó
      nunca a una pantalla. Si se escribe, tiene que nombrar las dos fuentes y decir que el número
      de Spotify es de kworb y no de Spotify. Registro 3, sin "el más popular".
-  4. **Falta una pasada de ojo** de los números contra la página en vivo de kworb (`RES-440`
-     salvedad 3: la lectura llegó resumida), sobre todo en los temas que quedan en el borde de un
-     tercio. La vigencia es de 180 días, como la del conteo.
+  4. **Los números se cotejaron el 2026-12-21** contra la tabla real de kworb (`RES-440` salvedad
+     3): los de la primera lectura estaban todos un poco abajo y se corrigieron, sin mover ningún
+     nivel. La vigencia es de 180 días, como la del conteo.
+
+## D-100 — El fichín en el bolsillo: el ícono en la pantalla de inicio y los juegos sin señal
+
+**Fecha:** 2026-12-18 · **Tarea:** `T-547` · **Decide:** el usuario (el pedido) y el hilo principal (cómo).
+
+Pedido del usuario, textual: *"hay que hacer un video para instagram de como hacer para guardarla en
+favorito y que parezca una app, tambien hay que pensar en la funcionalidad de poder jugar sin
+conexion [...] poder jugar sin conexion al adivina el tema seria muy bueno"*.
+
+1. **Se instala como una app.** El sitio trae su ficha (`/manifest.webmanifest`) y los íconos de
+   Android. Antes tenía solo el ícono del iPhone y se abría como una pestaña más. El nombre de abajo
+   del ícono es «Fichín».
+2. **`/llevatelo/`** muestra los pasos de cada teléfono, con los nombres que usa el teléfono, y
+   tiene el botón que baja los juegos. Se entra desde la tercera cinta del portal y desde abajo del
+   botón de «Adiviná el tema».
+3. **Se bajan los once juegos**, no solo «Adiviná el tema»: son 15 MB, 7,6 de los recortes de ese juego
+   y 2,4 de la música de 8 bits (`D-101`). Quedan afuera los temas enteros, la Redondopedia, el bestiario y las letras con acordes.
+   «Último bondi» suena con sus dos pedazos de repuesto.
+4. **Se baja solo si la persona lo pide.** Nadie gasta 15 MB de datos por entrar. Y el guardián
+   (`/sw.js`, un *service worker*) se instala recién ahí: quien no lo pidió no lo tiene, así que un
+   error en esa pieza no le puede romper el sitio.
+5. **La lista sale del build** (`src/integraciones/sin-conexion.ts`): parte de las pantallas de juego
+   y sigue lo que nombran. Un juego o un recorte nuevo entra solo.
+6. **Con señal se ve siempre lo último.** Las pantallas van primero a la red; la copia sale si no hay
+   red o si tarda más de cuatro segundos. Cuando el sitio cambia, se baja solo lo que cambió.
+7. **En iPhone la bajada se hace desde el ícono**, no desde Safari: la app de la pantalla de inicio
+   guarda sus cosas aparte (https://webkit.org/blog/14403/updates-to-storage-policy/), y lo bajado en
+   Safari no aparecería. La pantalla lo dice y ahí no muestra el botón.
+
+**Molinetes (`D-14`):** nada de esto hace falta para jugar, y no pide cuenta ni tienda.
+
+**Consecuencia para `D-14`:** lo que alguien bajó queda en su teléfono aunque el sitio se dé de baja.
+`BAJAR-EL-SITIO.md` dice cómo se borra también de ahí.
+
+**Verificado** con `chrome-headless-shell` a 375 × 812: se bajaron los juegos, se apagó el servidor, y
+abrieron los once; «Adiviná el tema» se jugó entero (los recortes sonaron y las tapas se vieron). Con
+una versión nueva en la que cambió una pantalla, se pidió solo esa. `sin-conexion.test.ts` cubre la
+lista, el modo sin red y el audio por pedazos que exige Safari.
+
+**Queda:** probarlo en un iPhone y en un Android de verdad, que desde acá no se puede. Los textos no
+tienen el visto de `contenido`.
+
+## D-101 — Los juegos de pixel y el reel suenan con «Ji ji ji» en 8 bits
+
+**Fecha:** 2026-12-18 · **Tarea:** `T-547` · **Decide:** el usuario (que sea un 8 bits de verdad) y el hilo principal (cuál y dónde).
+
+Al usuario no le gustó la música de fichín inventada (*"creo que es mejor o dejar un tema o armar un 8bits
+o buscar un 8bits real de los redondos"*), encontró una compilación en YouTube y pidió *"usemos un tema de
+estos de 8 bits para los juegos y para los videos"*.
+
+1. **El tema es «Ji ji ji»**, el más reconocible de los ocho de la compilación. Es
+   `public/audio/8bits/jijiji.mp3`: 3:56, mono, 2,4 MB.
+2. **Suena en los dos juegos de pixel**, mientras se juega. En «Último bondi» reemplaza el arpegio que
+   armaba el sitio (cambia ese punto de `D-94`); el menú y las cinemáticas siguen con «Gualicho». En
+   «Skayboy y Poligirl» es nueva: desde que se sacó la cinta no tenía música.
+3. **Se calla con lo que ya había**: el sello de sonido de «Último bondi» y la tecla del menú de
+   «Skayboy», que ahora dice «Apagá el sonido» porque calla todo. En pausa y en el menú no suena.
+4. **«Adiviná el tema» no la usa**: ahí la grabación original es el juego.
+5. **También sin señal**: entra en la bajada de `D-100`.
+6. **El reel `DIF-33`** usa el mismo archivo, sin pitidos encima.
+
+**Procedencia:** «Redondos en 8 Bit, Pixel Art & Chiptune Compilation!», de YouTube, bajada por el usuario.
+**Falta el nombre del canal** para darle crédito. Si llega un reclamo, se baja (`D-14`).
+
+**Verificado** en `chrome-headless-shell` con la política de sonido de un teléfono: arranca con el primer
+toque, para en el menú, retoma donde estaba y se calla con la tecla, con señal y sin señal. `ocho-bits.test.ts`
+cubre lo mismo. Nadie la escuchó todavía: el volumen está puesto por medición.

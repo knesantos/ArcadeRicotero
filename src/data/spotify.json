@@ -5,425 +5,425 @@
   "nota": "Reproducciones acumuladas en Spotify de la copia de estudio de cada tema, citadas de la pagina de canciones de kworb.net. Dato de un tercero, no de Spotify: la API no publica reproducciones (RES-51). No se suman las versiones en vivo, y no se suma con el conteo en vivo: lo que se combina es el puesto (D-99).",
   "escuchas": {
     "pagina": "https://kworb.net/spotify/artist/6byQKddO1b34lXC2ZEjehQ_songs.html",
-    "consultado": "2026-12-18",
+    "consultado": "2026-12-21",
     "ficha": "RES-440",
     "vigenciaDias": 180,
     "temas": [
       {
         "slug": "un-poco-de-amor-frances",
-        "reproducciones": 158344327
+        "reproducciones": 158673031
       },
       {
         "slug": "un-angel-para-tu-soledad",
-        "reproducciones": 148213362
+        "reproducciones": 148539144
       },
       {
         "slug": "esa-estrella-era-mi-lujo",
-        "reproducciones": 114753803
+        "reproducciones": 115026581
       },
       {
         "slug": "la-bestia-pop",
-        "reproducciones": 98695150
+        "reproducciones": 98959865
       },
       {
         "slug": "tarea-fina",
-        "reproducciones": 97324716
+        "reproducciones": 97565824
       },
       {
         "slug": "jijiji",
-        "reproducciones": 97057261
+        "reproducciones": 97325093
       },
       {
         "slug": "el-pibe-de-los-astilleros",
-        "reproducciones": 96460445
+        "reproducciones": 96669612
       },
       {
         "slug": "vencedores-vencidos",
-        "reproducciones": 87090964
+        "reproducciones": 87315593
       },
       {
         "slug": "yo-canibal",
-        "reproducciones": 69614911
+        "reproducciones": 69777578
       },
       {
         "slug": "una-piba-con-la-remera-de-greenpeace",
-        "reproducciones": 67744354
+        "reproducciones": 67884042
       },
       {
         "slug": "la-hija-del-fletero",
-        "reproducciones": 67329813
+        "reproducciones": 67479715
       },
       {
         "slug": "todo-un-palo",
-        "reproducciones": 62175558
+        "reproducciones": 62433724
       },
       {
         "slug": "mi-perro-dinamita",
-        "reproducciones": 53415372
+        "reproducciones": 53531710
       },
       {
         "slug": "preso-en-mi-ciudad",
-        "reproducciones": 52879878
+        "reproducciones": 53072696
       },
       {
         "slug": "salando-las-heridas",
-        "reproducciones": 52688668
+        "reproducciones": 52863851
       },
       {
         "slug": "juguetes-perdidos",
-        "reproducciones": 46533648
+        "reproducciones": 46692654
       },
       {
         "slug": "cana-seca-y-un-membrillo",
-        "reproducciones": 46054349
+        "reproducciones": 46197563
       },
       {
         "slug": "motor-psico",
-        "reproducciones": 44386816
-      },
-      {
-        "slug": "me-matan-limon",
-        "reproducciones": 37572371
+        "reproducciones": 44531219
       },
       {
         "slug": "musica-para-pastillas",
-        "reproducciones": 37542793
+        "reproducciones": 37669210
+      },
+      {
+        "slug": "me-matan-limon",
+        "reproducciones": 37656307
       },
       {
         "slug": "el-infierno-esta-encantador-esta-noche",
-        "reproducciones": 37275541
+        "reproducciones": 37362824
       },
       {
         "slug": "queso-ruso",
-        "reproducciones": 36978682
+        "reproducciones": 37084751
       },
       {
         "slug": "semen-up",
-        "reproducciones": 28480347
+        "reproducciones": 28562146
       },
       {
         "slug": "etiqueta-negra",
-        "reproducciones": 28280247
+        "reproducciones": 28376764
       },
       {
         "slug": "mariposa-pontiac-rock-del-pais",
-        "reproducciones": 27837481
+        "reproducciones": 27914084
       },
       {
         "slug": "luzbelito-y-las-sirenas",
-        "reproducciones": 24917783
+        "reproducciones": 24989226
       },
       {
         "slug": "rock-para-el-negro-atila",
-        "reproducciones": 24870926
+        "reproducciones": 24928581
       },
       {
         "slug": "nuestro-amo-juega-al-esclavo",
-        "reproducciones": 24702591
+        "reproducciones": 24762484
       },
       {
         "slug": "masacre-en-el-puticlub",
-        "reproducciones": 23290400
+        "reproducciones": 23356039
       },
       {
         "slug": "ropa-sucia",
-        "reproducciones": 23246824
+        "reproducciones": 23300137
       },
       {
         "slug": "nam-fri-frufi-fali-fru",
-        "reproducciones": 23146004
+        "reproducciones": 23207182
       },
       {
         "slug": "cancion-para-naufragios",
-        "reproducciones": 22600917
+        "reproducciones": 22670154
       },
       {
         "slug": "superlogico",
-        "reproducciones": 22586898
+        "reproducciones": 22659122
       },
       {
         "slug": "gualicho",
-        "reproducciones": 21192269
+        "reproducciones": 21261527
       },
       {
         "slug": "barbazul-versus-el-amor-letal",
-        "reproducciones": 20755045
+        "reproducciones": 20814744
       },
       {
         "slug": "la-dicha-no-es-una-cosa-alegre",
-        "reproducciones": 19577161
+        "reproducciones": 19658434
       },
       {
         "slug": "nadie-es-perfecto",
-        "reproducciones": 19237586
+        "reproducciones": 19272864
       },
       {
         "slug": "la-parabellum-del-buen-psicopata",
-        "reproducciones": 18727169
+        "reproducciones": 18769004
       },
       {
         "slug": "es-hora-de-levantarse-querido",
-        "reproducciones": 18072536
+        "reproducciones": 18132839
       },
       {
         "slug": "ya-nadie-va-a-escuchar-tu-remera",
-        "reproducciones": 17904893
+        "reproducciones": 17978392
       },
       {
         "slug": "ella-debe-estar-tan-linda",
-        "reproducciones": 17770462
+        "reproducciones": 17824217
       },
       {
         "slug": "maldicion-va-a-ser-un-dia-hermoso",
-        "reproducciones": 17320155
+        "reproducciones": 17359977
       },
       {
         "slug": "fuegos-de-octubre",
-        "reproducciones": 16505877
-      },
-      {
-        "slug": "divina-tv-fuhrer",
-        "reproducciones": 16385904
+        "reproducciones": 16546834
       },
       {
         "slug": "cruz-diablo",
-        "reproducciones": 16385628
+        "reproducciones": 16443613
+      },
+      {
+        "slug": "divina-tv-fuhrer",
+        "reproducciones": 16419517
       },
       {
         "slug": "aquella-solitaria-vaca-cubana",
-        "reproducciones": 16153339
+        "reproducciones": 16197657
       },
       {
         "slug": "toxi-taxi",
-        "reproducciones": 15884937
+        "reproducciones": 15928399
       },
       {
         "slug": "yo-no-me-cai-del-cielo",
-        "reproducciones": 15209335
+        "reproducciones": 15255824
       },
       {
         "slug": "rock-para-los-dientes",
-        "reproducciones": 14824282
+        "reproducciones": 14858993
       },
       {
         "slug": "susanita",
-        "reproducciones": 14784585
+        "reproducciones": 14812946
       },
       {
         "slug": "perdiendo-el-tiempo",
-        "reproducciones": 14310368
+        "reproducciones": 14355072
       },
       {
         "slug": "fusilados-por-la-cruz-roja",
-        "reproducciones": 14222356
+        "reproducciones": 14257841
       },
       {
         "slug": "ladron-de-mi-cerebro",
-        "reproducciones": 14045527
+        "reproducciones": 14075620
       },
       {
         "slug": "blues-de-la-artilleria",
-        "reproducciones": 13905466
+        "reproducciones": 13935828
       },
       {
         "slug": "templo-de-momo",
-        "reproducciones": 13188415
+        "reproducciones": 13224522
       },
       {
         "slug": "todo-preso-es-politico",
-        "reproducciones": 12519193
+        "reproducciones": 12544603
       },
       {
         "slug": "te-voy-a-atornillar",
-        "reproducciones": 12108614
+        "reproducciones": 12148225
       },
       {
         "slug": "heroe-del-whisky",
-        "reproducciones": 11483137
+        "reproducciones": 11507414
       },
       {
         "slug": "vamos-las-bandas",
-        "reproducciones": 11035633
+        "reproducciones": 11067680
       },
       {
         "slug": "el-arte-del-buen-comer",
-        "reproducciones": 10708255
+        "reproducciones": 10738449
       },
       {
         "slug": "buenas-noticias",
-        "reproducciones": 10633554
+        "reproducciones": 10660192
       },
       {
         "slug": "pool-averna-y-papusa",
-        "reproducciones": 9651361
+        "reproducciones": 9696394
       },
       {
         "slug": "sorpresa-de-shangai",
-        "reproducciones": 9248765
+        "reproducciones": 9289595
       },
       {
         "slug": "nueva-roma",
-        "reproducciones": 9215541
+        "reproducciones": 9236742
       },
       {
         "slug": "murga-de-la-virgencita",
-        "reproducciones": 8860724
+        "reproducciones": 8877582
       },
       {
         "slug": "ella-baila-con-todos",
-        "reproducciones": 8806278
+        "reproducciones": 8821826
       },
       {
         "slug": "noticias-de-ayer",
-        "reproducciones": 8146607
+        "reproducciones": 8164638
       },
       {
         "slug": "un-pacman-en-el-savoy",
-        "reproducciones": 7793187
+        "reproducciones": 7815151
       },
       {
         "slug": "unos-pocos-peligros-sensatos",
-        "reproducciones": 7771424
+        "reproducciones": 7792766
       },
       {
         "slug": "nuotatori-professionisti",
-        "reproducciones": 7412824
+        "reproducciones": 7430103
       },
       {
         "slug": "roto-y-mal-parado",
-        "reproducciones": 7329708
+        "reproducciones": 7348957
       },
       {
         "slug": "lobo-estas",
-        "reproducciones": 6955100
+        "reproducciones": 6975010
       },
       {
         "slug": "blues-de-la-libertad",
-        "reproducciones": 6756634
+        "reproducciones": 6769997
       },
       {
         "slug": "criminal-mambo",
-        "reproducciones": 6710809
+        "reproducciones": 6732984
       },
       {
         "slug": "la-pequena-novia-del-carioca",
-        "reproducciones": 6453449
+        "reproducciones": 6467751
       },
       {
         "slug": "rock-yugular",
-        "reproducciones": 6253376
+        "reproducciones": 6269920
       },
       {
         "slug": "las-increibles-andanzas-del-capitan-buscapina-en-cybersiberia",
-        "reproducciones": 6149798
+        "reproducciones": 6168042
       },
       {
         "slug": "fanfarria-del-cabrio",
-        "reproducciones": 6139630
+        "reproducciones": 6151565
       },
       {
         "slug": "pierre-el-vitricida",
-        "reproducciones": 5544418
+        "reproducciones": 5557765
       },
       {
         "slug": "gran-lady",
-        "reproducciones": 5398692
+        "reproducciones": 5416699
       },
       {
         "slug": "alien-duce",
-        "reproducciones": 5231181
+        "reproducciones": 5246787
       },
       {
         "slug": "dr-saturno",
-        "reproducciones": 4925346
+        "reproducciones": 4933995
       },
       {
         "slug": "estas-frito-angelito",
-        "reproducciones": 4819092
+        "reproducciones": 4829767
       },
       {
         "slug": "murga-purga",
-        "reproducciones": 4592910
+        "reproducciones": 4600204
       },
       {
         "slug": "espejismo",
-        "reproducciones": 4587534
+        "reproducciones": 4597180
       },
       {
         "slug": "scaramanzia",
-        "reproducciones": 4517486
+        "reproducciones": 4528401
       },
       {
         "slug": "shopping-disco-zen",
-        "reproducciones": 4486043
+        "reproducciones": 4495123
       },
       {
         "slug": "sheriff",
-        "reproducciones": 4274848
+        "reproducciones": 4283988
       },
       {
         "slug": "botija-rapado",
-        "reproducciones": 4241236
+        "reproducciones": 4250215
       },
       {
         "slug": "la-murga-de-los-renegados",
-        "reproducciones": 4216347
+        "reproducciones": 4224765
       },
       {
         "slug": "el-lobo-caido",
-        "reproducciones": 4002224
+        "reproducciones": 4010917
       },
       {
         "slug": "morta-punto-com",
-        "reproducciones": 3695850
+        "reproducciones": 3703016
       },
       {
         "slug": "pogo",
-        "reproducciones": 3595725
+        "reproducciones": 3602512
       },
       {
         "slug": "lavi-rap",
-        "reproducciones": 3164052
+        "reproducciones": 3172956
       },
       {
         "slug": "soga-de-cain",
-        "reproducciones": 3150974
+        "reproducciones": 3156086
       },
       {
         "slug": "drogocop",
-        "reproducciones": 3123791
+        "reproducciones": 3130386
       },
       {
         "slug": "pensando-como-una-acelga",
-        "reproducciones": 3003134
+        "reproducciones": 3010324
       },
       {
         "slug": "el-arbol-del-gran-bonete",
-        "reproducciones": 2910196
+        "reproducciones": 2915956
       },
       {
         "slug": "capricho-magyar",
-        "reproducciones": 2868077
+        "reproducciones": 2872463
       },
       {
         "slug": "rato-molhado",
-        "reproducciones": 2810446
+        "reproducciones": 2815741
       },
       {
         "slug": "esto-es-to-to-todo-amigos",
-        "reproducciones": 2783343
+        "reproducciones": 2788827
       },
       {
         "slug": "san-telmo",
-        "reproducciones": 2744912
+        "reproducciones": 2749934
       },
       {
         "slug": "sushi",
-        "reproducciones": 2510762
+        "reproducciones": 2514821
       },
       {
         "slug": "invocacion",
-        "reproducciones": 2445381
+        "reproducciones": 2449194
       }
     ],
     "sinNumero": [

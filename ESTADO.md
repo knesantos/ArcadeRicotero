@@ -5,23 +5,93 @@
 >
 > Regla: un estado **nunca baja por inferencia**. Solo el usuario degrada un estado.
 
-**Última actualización:** 2026-12-18
+**Última actualización:** 2026-12-21
 
 > ## 🎧 LA DIFICULTAD SUMA LAS ESCUCHAS DE SPOTIFY (2026-12-18) — `D-99`, `CTR-21`, `RES-440`
 >
 > Pedido del usuario: marcar qué tan conocido es cada tema por las escuchas de Spotify, **combinado** con el conteo en vivo.
-> Worktree `.claude/worktrees/dificultad-spotify`, rama `worktree-dificultad-spotify`, sobre `origin/main`.
+> **En el PR #127, abierto y sin integrar.** Rama `worktree-dificultad-spotify`, con `main` adentro (2026-12-21).
 >
 > - **Qué hay:** `src/data/spotify.json` (`CTR-21`) con las reproducciones de 104 de los 105 temas, citadas de kworb.net
 >   (`RES-440`, `INV-440`; falta `pianito-jam`). `src/lib/escuchas.ts` combina por puesto las dos fuentes, con el mismo
 >   peso, y alimenta el corte y los tercios de siempre en "Adiviná el tema", "Sacalo por la letra" y "Completá la letra".
->   Los dos bancos de letra se regeneraron ("Sacalo por la letra" pasó de 15 a 30 Fáciles).
-> - **Verificado:** `npm test` (2774), `check` y `build` en verde.
-> - **Falta:** una pasada de ojo de los números contra kworb, que llegaron resumidos por la herramienta (`RES-440` salvedad 3);
->   el rótulo visible de qué mide la dificultad, que no existe en ninguna pantalla (`D-99` consecuencia 3); y subirlo, armar
->   el PR y quitar el worktree.
+>   Los dos bancos de letra se regeneraron. Cambian de nivel 17 temas en "Adiviná el tema" y 21 en "Sacalo por la letra".
+> - **Cotejado con kworb (2026-12-21):** los 104 números de la primera lectura estaban entre 0,15 % y 0,47 % abajo. Se
+>   cargaron los de la tabla real; ningún tema cambió de nivel.
+> - **Verificado (2026-12-21):** `npm test` corrió 2832 (un fallo de orden en `spotify.json`, corregido; `escuchas.test.ts` repasado en verde), `check` sin errores y `build` con 203 páginas. Falta jugar una partida en 375 px.
+> - **Para decidir:** el rótulo visible de qué mide la dificultad, que no existe en ninguna pantalla (`D-99` consecuencia 3),
+>   y renombrar `dificultadSegun`, que sigue diciendo `en-vivo` (`arquitectura`). Los worktrees `dificultad-spotify` y
+>   `dificultad-spotify-al-dia-040684` quedan hasta que se integre.
 
-> ## 🚌 ÚLTIMO BONDI A FINISTERRE, EL PLATAFORMAS (2026-12-09) — `D-94`, `T-539`, `T-540`
+> ## 📲 EL FICHÍN EN EL BOLSILLO (2026-12-18) — `D-100`, `D-101`, `T-547`
+>
+> **En `main`** por el PR #129 (fusión `e1e5f3e`, 2026-12-20), rama `worktree-sin-conexion`. El sitio se pone en la pantalla de inicio como una app y los once juegos
+> se bajan (15 MB) para jugar sin señal, «Adiviná el tema» incluido. Todo pasa en `/llevatelo/`; se entra desde la tercera
+> cinta del portal. Solo se baja si la persona toca el botón.
+>
+> - **Falta probarlo en un iPhone y en un Android de verdad.** En iPhone la bajada se hace desde el ícono, no desde Safari.
+> - El reel que lo cuenta es `DIF-33`, en esta misma rama: uno solo para iPhone y Android, a pedido del usuario
+>   (`scripts/reels/bolsillo.mjs`, `public/redes/DIF-33.mp4`, borrador en `calendario.json`). **No puede salir hasta que esto
+>   esté publicado.** La fecha (26-12) es tentativa.
+> - Los pasos para instalarlo se corrigieron el mismo día: la ayuda oficial de Apple y de Chrome no alcanza. Mandan las
+>   pantallas de verdad (fuentes en `src/lib/sin-conexion/copy.ts`): «Ver más» en iPhone, tres rayitas en iOS 27, y
+>   «Agregar a la pantalla principal» → «Instalar» en Android. **Falta seguirlos en un iPhone y un Android reales.**
+> - **Música de 8 bits (`D-101`):** «Ji ji ji», de una compilación que trajo el usuario, suena en «Último bondi» (la partida),
+>   en «Skayboy y Poligirl» y en el reel. Falta escucharla en un teléfono, para el volumen, y el nombre del canal para el crédito.
+> - De paso: el sello «CINCUENTA» del afiche de diciembre se salía del marco a 375 px; ahora entra.
+
+> ## 🏁 EL RETO DE «ADIVINÁ EL TEMA» (2026-12-17) — `D-97`, `T-545`
+>
+> **Entra a `main` por el PR #123** (2026-12-18), rama `worktree-reto-tema`, a pedido del usuario (*"Probalo e integralo"*).
+> Al juntarlo con «Jugá sin fin» (`D-98`): la portada del reto no ofrece ese modo, y la corrida sin fin no ofrece "Retá".
+> Pedido del usuario: *"te reto a adivinar las mismas que yo a ver quién es más rápido"*, con una largada.
+>
+> - **Qué hay:** al terminar una vuelta, "Retá a alguien" arma un link con los mismos temas, en orden, el escalón y el
+>   tiempo en décimas de cada uno, y el nombre opcional. Quien lo abre ve "Santi te reta", toca "Largá" (3, 2, 1, Ya),
+>   juega con los dos relojes a la vista y termina en el duelo: gana el que suma más puntos y, si empatan, el más rápido.
+>   Después, "Devolvele el reto". Código en `src/lib/desafio.ts` (el link), `src/lib/tema/reto.ts` (el duelo),
+>   `RETO` en `src/lib/tema/copy.ts`, la isla `src/scripts/partida-tema.ts` y `src/styles/juego.css`.
+> - **Verificado:** `reto.test.ts`; el recorrido entero en Edge sin ventana a 430 × 860 (link roto, portada, cuenta,
+>   relojes, duelo, link de vuelta copiado). Ahí apareció la tarjeta que asoma tapando el rótulo del nombre, y se arregló.
+>   `npm test` (2782), `check` y `build` en verde.
+> - **Al integrar (2026-12-18):** ida y vuelta entera a 375 × 812 en Chromium sin ventana, con aciertos de los dos lados:
+>   ganar, perder, desempatar por reloj, devolver el reto, links rotos y "Otra vuelta". `npm test` (2819), `check` y `build`.
+> - **Falta:** probarlo en un teléfono con sonido y con `navigator.share` de verdad, y el visto de `contenido` a los
+>   textos de `RETO`.
+
+> ## 🔒 TOXI TAXI (#122) Y ALIEN DUCE INVADERS (#124): NO SE INTEGRAN TODAVÍA (2026-12-18)
+>
+> Decisión del usuario, textual: *"el toxi taxi y el space invader que todavia no sean accesibles al publico, no los probe
+> bien aun"*. Los dos PR quedan abiertos y no se fusionan hasta que él los pruebe y lo pida. También sigue sin integrar
+> el #126 (por fuera de la banda: falta el audio, y tiene que cambiar su
+> `D-98`, que ya es de «Jugá sin fin»).
+
+> ## ♾️ «JUGÁ SIN FIN» EN ADIVINÁ EL TEMA (`D-98`, `T-546`, 2026-12-18)
+>
+> **Entra a `main` por el PR #125** (2026-12-18), rama `worktree-tema-infinito`. Pedido del usuario: *"un modo infinito, que te siga tirando
+> temas para adivinar hasta que erres 5 veces [...] la gracia es más que nada ver qué tan lejos llegan"*.
+>
+> - Segundo botón en la portada, **«Jugá sin fin»**: el pozo entero sin repetir, de lo fácil a lo difícil, hasta
+>   gastar **cinco fichas**. Arriesgar mal se come una; pedir más audio no, solo baja lo que vale el tema; pasar en
+>   el último escalón también se come una. La cifra grande del resultado es cuántos temas sacaste, y la mejor
+>   corrida queda en el aparato (`localStorage`). Lógica en `src/lib/tema/sin-fin.ts` con su test.
+> - Textos del hilo principal (`SIN_FIN` en `tema/copy.ts`), sin el visto de `contenido`.
+> - **Verificado:** `sin-fin.test.ts` (14), `npm test`, `npm run check` y `npm run build` en verde; en el navegador a
+>   375 × 812 (build + vista previa): pasar no cuesta, errar sí, pasar en el último escalón cuesta una sola, la quinta
+>   cierra el tema en el acto, dos aciertos suman 100 + 80, el resultado y la marca guardada. Revisión independiente
+>   (`revisor`, Sonnet): sin bugs de estado; se arreglaron el doble aviso al lector y el texto de compartir con 0 temas.
+> - **Queda:** nadie lo jugó con sonido ni en un teléfono de verdad (el panel estaba oculto: las animaciones no se
+>   vieron correr); la banda pegada de la portada quedó más alta con el segundo botón, sin medir si molesta.
+
+> ## 🚌 ÚLTIMO BONDI A FINISTERRE, EL PLATAFORMAS (2026-12-09) — `D-94`, `T-539`, `T-540`, `T-541`
+>
+> **La pantalla completa (`T-541`, 2026-12-09) — entra a `main` por el PR #121 (2026-12-18).** En la misma rama, después del PR #120: en un teléfono
+> "Jugá" clava el juego a la ventana, y de costado el marcador, los sellos y las teclas van encima del área, medio
+> transparentes. Sello `Pantalla completa` en cualquier lado (pide la del sistema), `Achicá` para salir. Es un modo de la
+> página como el de Skayboy (`ADR-10`), con atributo propio: `src/lib/bondi/pantalla.ts`, el bloque final de `bondi.css`,
+> y la segunda enmienda de `D-94`. Verificado con teléfono emulado (375 × 812, 740 × 360, 667 × 375) y en `npm test` (2791),
+> `check` y `build`. **Falta:** jugarlo con el dedo en un teléfono de verdad (la pantalla del sistema, el giro, la barra de
+> Safari), y el visto de `experiencia`.
 >
 > **Sin la banda de rodillo (2026-12-09).** En la misma rama, el usuario sacó de todo el sitio la banda de rodillo (*"no me
 > gusta esa banda en ningún lado del sitio"*): la costura que abría el pie de imprenta de cada pantalla y el separador

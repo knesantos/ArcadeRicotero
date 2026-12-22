@@ -17,6 +17,7 @@ import * as masOMenos from './mas-o-menos/copy.ts';
 import * as recital from './recital/copy.ts';
 import * as bestiario from './bestiario/copy.ts';
 import * as bondi from './bondi/copy.ts';
+import * as sinConexion from './sin-conexion/copy.ts';
 import { FILAS } from './ponelos/filas.ts';
 import { textosVisibles as textosDeLasRedes, type Calendario } from './difusion/calendario.ts';
 
@@ -86,6 +87,8 @@ const MODULOS: ReadonlyArray<readonly [string, Record<string, unknown>]> = [
   ['recital', recital],
   // `D-73`: el bestiario redondo. Entra con la página, por la lección de `dos-ejes`.
   ['bestiario', bestiario],
+  // `D-100`: ponerlo en el teléfono y jugar sin señal.
+  ['sin-conexion', sinConexion],
 ];
 
 /*
