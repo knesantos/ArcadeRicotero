@@ -238,7 +238,7 @@
 
 > ## 🎴 MÁS O MENOS: UNA CONTRA LA OTRA (2026-12-21) — `D-110`
 >
-> Rama `worktree-mas-o-menos-claro`, desde `main`, **sin integrar**. Pedido del usuario: no se entendía contra qué se
+> **En `main`** por el PR #137 (2026-12-22), rama `worktree-mas-o-menos-claro`. Pedido del usuario: no se entendía contra qué se
 > compara y la pregunta pesaba de más. En un duelo la pregunta nombra las dos cosas (`DUELO`, en `copy.ts`), cada ficha
 > dice qué es, en el medio va «contra» y cada tecla dice contra qué. Los duelos salen 3 de cada 4 veces (antes, la mitad).
 > Se reescribieron las preguntas que no decían de quién hablaban o se apoyaban en otra; ningún número cambió.
