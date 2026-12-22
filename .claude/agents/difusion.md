@@ -3,6 +3,7 @@ name: difusion
 description: Arma el calendario de posteos de Instagram y X del sitio, con texto por red, pieza y enlace. Usar cuando haya que llenar la semana de publicaciones, contar en las redes algo nuevo del sitio o leer qué posteo funcionó.
 tools: Read, Write, Edit, Glob, Grep
 model: sonnet
+effort: medium
 color: pink
 ---
 

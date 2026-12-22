@@ -8,24 +8,36 @@
 
 | Red | Usuario | Nombre visible |
 |---|---|---|
-| Instagram | `@fichinricotero` (si está tomado: `@fichin.ricotero`) | Fichín Ricotero |
-| X | `@fichinricotero` (14 letras: entra en el tope de 15) | Fichín Ricotero |
+| Instagram | `@fichinricotero` (confirmado por el usuario, 2026-12-17) | Fichín Ricotero |
+| X | **sin cuenta propia**: se postea desde la cuenta personal del usuario | — |
 
 Es el dominio sin el punto, así alcanza con acordarse de uno.
 
+**Cambio del 2026-12-17, decisión del usuario:** *"en tw voy a usar mi cuenta personal para subir cosas, que ya fue la
+que quedó relacionada al juego, y mandar a seguir a la cuenta de instagram"*. Instagram es la única cuenta del sitio. En
+X no se abre `@fichinricotero`. **Los enlaces van siempre al fichín**, desde las dos redes, nunca a otra página (el
+usuario, el mismo día: *"la idea es siempre mandar al fichín, no a otra página"*). Cuando un texto de X invita a seguir el
+Instagram, lo nombra sin arroba ni enlace (`Seguilo en Instagram: fichinricotero.`, como `DIF-32`): en X,
+`@fichinricotero` sería un enlace a una cuenta de X con ese nombre, que no es la nuestra. Lo de
+abajo sobre la bio, el banner y Buffer para X queda como historia: X no tiene perfil del sitio que armar.
+
 ## El perfil
 
-**Foto:** `public/redes/perfil.jpg`, la FR coronada en el disco de tinta (`fr-redondo`, `D-82`).
-Entra en el círculo de las dos redes. **Banner de X:** `public/redes/banner-x.jpg`, la marca con el
-nombre abajo. Las dos se vuelven a imprimir con `npm run redes -- perfil` si cambia la marca.
+**Foto:** `public/redes/perfil.jpg`, la ficha del fichín (`DIF-04`): un canto de bronce acuñado con la
+FR coronada (`D-82`). Las dos redes la recortan en círculo y la ficha es un círculo. **Banner de X:**
+`public/redes/banner-x.jpg`, la marquesina del mueble con el nombre y el INSERT COIN tachado; abajo a la
+izquierda queda libre, que ahí X pone la foto. Las dos se vuelven a imprimir con `npm run redes -- perfil`
+si cambia la marca. (Hasta el 2026-11-17 eran la FR redonda sola y la marca con el nombre; están en el
+historial de git.)
 
-**Bio de Instagram** (tope 150):
+**Bio de Instagram y de X** (topes 150 y 160): desde `DIF-03` la manda
+`Docs/DIFUSION/salida.json`, que la valida contra los topes. Habla como la máquina (`DIF-04`):
 
 ```
-Juegos sobre Patricio Rey y sus Redonditos de Ricota. Gratis, sin cuenta, desde el teléfono. Sitio de fans.
+Juego libre: sin ficha y sin cuenta. Juegos sobre Patricio Rey y sus Redonditos de Ricota, desde el teléfono. Sitio de fans.
 ```
 
-**Bio de X** (tope 160): la misma.
+El día que salen las cuentas y en qué orden se publica todo está en `DIF-03`.
 
 **Enlace:** `https://fichinricotero.com.ar` en los dos.
 

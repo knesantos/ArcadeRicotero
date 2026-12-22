@@ -20,6 +20,7 @@
  */
 import Base from '../../layouts/Base.astro';
 import TarjetaArticulo from '../../components/TarjetaArticulo.astro';
+import Fuentes from '../../components/Fuentes.astro';
 import { REDONDOPEDIA, PIE_DE_TAPA } from '../../lib/sitio/copy.ts';
 import type { Disco } from '../../lib/letra/discos.ts';
 import {
@@ -240,8 +241,7 @@ const etiquetaRotulo = (seg: Segmento): string =>
                 <dd>
                   {d.valor}{' '}
                   <span class="fuente-chip">
-                    {d.rotulo}
-                    {d.fuente ? ` · ${d.fuente}` : ''}
+                    <Fuentes antes={d.rotulo} fichas={d.fuente} slug={articulo.slug} />
                   </span>
                 </dd>
               </>
@@ -265,10 +265,10 @@ const etiquetaRotulo = (seg: Segmento): string =>
             ),
           )}
           {seg.rotulo === 'hecho' && seg.fuente && (
-            <span class="fuente-chip"> — hecho · {seg.fuente}</span>
+            <span class="fuente-chip"> — <Fuentes antes="hecho" fichas={seg.fuente} slug={articulo.slug} /></span>
           )}
           {seg.rotulo !== 'hecho' && seg.fuente && (
-            <span class="fuente-chip"> — {seg.fuente}</span>
+            <span class="fuente-chip"> — <Fuentes fichas={seg.fuente} slug={articulo.slug} /></span>
           )}
         </p>
       ))

@@ -751,6 +751,10 @@ const ESTADOS_TAPA = [
   '.pasada--clara',
   '.pasada--media',
   '.pasada--clave',
+  // Los modos (2026-12-20): la tinta pedida a mano en la imprenta, y la cinta que tapa el
+  // titulo. Sin regla, la tinta pedida esperaria su turno y la cinta no taparia nada.
+  '.pasada--ya',
+  '.cinta-titulo',
   // La mesa de serigrafía (ronda de pulida, 2026-11-20): el pedazo que vuelve a su lugar, la
   // hoja en una sola tinta, las dos maneras de pasar la racleta, la tinta que se usó, el sello
   // del cierre y su marca, y las hojas de la soga según cómo salieron.
@@ -939,6 +943,14 @@ const ISLAS: Readonly<Record<string, Tablero | SinTablero>> = {
     fuente: leer('src/scripts/partida-bondi.ts'),
     estados: ['.bondi-tecla--apretada', '.bondi-naipe--tenido', '.bondi-valor--apura'],
     hoja: 'src/styles/bondi.css',
+  },
+  // `D-95`: el área es un canvas; en el DOM la isla pinta la tecla apretada, los toques de
+  // bocina que quedan (forma llena contra hueca) y el reloj que apura (subrayado).
+  'partida-taxi.ts': {
+    juego: 'D-95, toxi taxi',
+    fuente: leer('src/scripts/partida-taxi.ts'),
+    estados: ['.taxi-tecla--apretada', '.taxi-toque--tenido', '.taxi-valor--apura'],
+    hoja: 'src/styles/taxi.css',
   },
 
   // Lo que comparten los dos juegos de sacar temas (`US-02` y `US-07`): la columna arriba

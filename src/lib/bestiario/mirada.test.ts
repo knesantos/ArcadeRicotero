@@ -37,7 +37,7 @@ test('los cinco más vistos miran: el lobo, las lobas, Pierre, Momo y Luzbelito'
   assert.equal((recintos.match(/miradaDe\(g, /g) ?? []).length, 4, 'Luzbelito, Momo, Pierre y Limón');
   // Y los dos de la prisión, que miran desde el cuerpo entero (el grupo que la isla mueve).
   assert.match(recintos, /miradaDe\(entero, AB\.cuello\[0\], AB\.cuello\[1\] - 80, 320\)/, 'Barbazul no mira');
-  assert.match(recintos, /modo === 'para' \? miradaDe\(entera, cx, cy - 50, 340\)/, 'la drácula no mira');
+  assert.match(recintos, /modo === 'para' \? miradaDe\(entera, cx, cy - 50, 340\)/, 'el drácula no mira');
   // Los tres respiran: crecen desde los pies, o se hinchan desde donde apoyan. Solo `transform`.
   assert.match(recintos, /scale\(\$\{escala\} \$\{\(escala \* \(1 \+ respira \* 0\.007\)\)\.toFixed\(4\)\}\)/);
   assert.match(recintos, /scale\(\$\{escala\} \$\{\(escala \* \(1 \+ respira \* 0\.006\)\)\.toFixed\(4\)\}\)/);
@@ -80,7 +80,7 @@ test('los títeres grandes tienen vigía: se miran juntos, y sin quien mire se v
   mirarVigias(ctx);
   assert.equal(seVe(), true);
   const recintos = readFileSync('src/scripts/bestiario/recintos.ts', 'utf-8');
-  // Luzbelito, Momo, Pierre y Barbazul. La drácula no: anda por el pasillo, y quieta no volvería.
+  // Luzbelito, Momo, Pierre y Barbazul. El drácula no: anda por el pasillo, y quieto no volvería.
   assert.equal((recintos.match(/= vigia\(ctx, /g) ?? []).length, 4);
   assert.equal((recintos.match(/if \(dt === 0 \|\| (seVe|veBarbazul)\(\)\)/g) ?? []).length, 4);
   // El lobo de la pastura mira igual que el del monte.

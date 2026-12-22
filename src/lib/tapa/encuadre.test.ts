@@ -59,6 +59,18 @@ test('el zoom de cada item sale del generador, no de un archivo suelto', () => {
   }
 });
 
+test('el zoom sale de la misma imagen que se imprime al acertar', () => {
+  // *La mosca y la sopa* se jugaba con la contratapa y se revelaba con el frente rojo.
+  const generador = readFileSync('scripts/generar-tapas.mjs', 'utf-8');
+  const bloque = /const FICHAS = \{([\s\S]*?)\n?\};/.exec(generador)![1]!;
+  const fichas = new Map([...bloque.matchAll(/'?([a-z-]+)'?: '([^']+)'/g)].map((m) => [m[1]!, m[2]!]));
+  const zooms = [...generador.matchAll(/\{ slug: '([^']+)', master: '([^']+)'/g)];
+  assert.equal(zooms.length, items.length);
+  for (const [, slug, master] of zooms) {
+    assert.equal(master, fichas.get(slug!), `${slug}: se juega con ${master} y se revela otra cara`);
+  }
+});
+
 test('la imagen que el item promete existe en disco', () => {
   for (const i of items) {
     const ruta = rutaImagen(i.imagen);

@@ -19,19 +19,7 @@ export const PANTALLA_0 = {
   subtitulo:
     'Con una décima te tiene que alcanzar. Si no, te damos más: medio segundo, dos, ' +
     'cuatro, ocho y el resto. Cuanto antes la pegues, más vale.',
-  /**
-   * La tabla de lo que vale cada escalón, impresa en la portada.
-   *
-   * La bajada larga contaba la escalera en prosa —"medio segundo, dos, cuatro, ocho,
-   * diez"— y el que llega de un enlace tenía que leer cuatro renglones para entender la
-   * mecánica. La tabla lo dice de un vistazo, como la chapa de puntajes de un fichín: arriba
-   * el audio, abajo lo que vale. Registro 3: nombra y se calla.
-   */
-  premios: {
-    titulo: 'Cuánto vale cada paso',
-    audio: 'Audio',
-    vale: 'Vale',
-  },
+
   /**
    * Lo que lee el que llega por el enlace de un amigo, en lugar de la bajada (`ADR-02`,
    * forma `marcador`). Mismo molde que el de "Sacalo por la letra": el puntaje es **lo que
@@ -55,6 +43,12 @@ export const PANTALLA_0 = {
   /** Cuántos temas hay para sortear en lo que el jugador eligió. */
   hay: (n: number) => (n === 1 ? '1 tema' : `${n} temas`),
   sinAudio: 'Sin audio todavía',
+  /**
+   * `D-109`: el pozo de la subida. La línea que nombra, sin vueltas: lo de adentro no es de
+   * Patricio Rey. El renglón chico dice quiénes, para que nadie entre engañado (`BR-46`).
+   */
+  porFuera: 'Por fuera de la banda',
+  porFueraQuienes: 'El Indio con los Fundamentalistas, Skay y los inéditos.',
   /** El estado honesto cuando no hay ni un fragmento en disco. */
   faltaAudio:
     'Todavía no hay audio cargado, así que no hay con qué jugar. Los fragmentos se ' +
@@ -126,9 +120,7 @@ export const PARTIDA = {
    */
   llevas: (n: number) => (n === 1 ? 'Llevás 1 punto' : `Llevás ${n} puntos`),
   intentosRestantes: (n: number) => (n === 1 ? 'Te queda 1 intento' : `Te quedan ${n} intentos`),
-  sinSonido:
-    'Ojo: si no escuchás nada, fijate el volumen o poné auriculares. El juego es de oído ' +
-    'y sin sonido no se puede jugar.',
+  sinSonido: 'Sin sonido no se juega: subí el volumen.',
 } as const;
 
 /**
@@ -206,6 +198,10 @@ export const REVELACION = {
    * Decirlo dos veces, una arriba de la otra, era ruido.
    */
   fichaCorta: (anio: number, pista: number) => `${anio} · pista ${pista}`,
+  /** `D-109`: un inédito no tiene disco ni pista: dice qué es y, si se sabe, el año. */
+  fichaInedito: (anio: number) => (anio > 0 ? `Inédito de la banda (${anio})` : 'Inédito de la banda'),
+  /** El sello de un inédito sin fuente (`D-14`). Mismo texto que el resto del sitio. */
+  leyenda: 'LEYENDA',
   puntos: (n: number) => (n === 1 ? '1 punto' : `${n} puntos`),
   /**
    * El segundo sello del acierto: lo que sumaste, grande. Va aparte de `puntos` porque
@@ -427,7 +423,7 @@ export const SIN_FIN = {
   /** El botón de la portada, al lado de «Empezá». */
   boton: 'Jugá sin fin',
   /** La línea que nombra, debajo del botón. Registro 3: dice la regla y se calla. */
-  regla: 'Temas hasta gastar cinco fichas. Cada error se come una; pedir más audio, no.',
+  regla: 'Cinco fichas. Cada error se come una.',
   /** La cabecera: no hay «de N», porque no hay N. */
   progreso: (n: number) => `Tema ${n}`,
   fichas: (n: number) => (n === 0 ? 'No te quedan fichas' : n === 1 ? 'Te queda 1 ficha' : `Te quedan ${n} fichas`),

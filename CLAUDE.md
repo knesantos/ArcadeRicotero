@@ -165,3 +165,7 @@ llenar y programar la semana de Instagram y X (`D-81`).
   que se sabe el tema. Va rotulado como leyenda, o va reformulado, o no va.
 - **No agregar nada que le pida algo al jugador para entrar**: cuenta, login, Premium,
   saber lo suficiente. Los molinetes van abiertos.
+
+## Base de conocimiento
+
+> **Base de conocimiento:** antes de elegir una librería, técnica o criterio de diseño, de armar un checklist de revisión, o cuando necesites algo que Santiago vio en la facultad (inteligencia computacional, inteligencia de negocios, bases de datos, redes, seguridad, simulación, ingeniería de software, etc.), leé `C:\Users\santi\Proyectos\InstanciadorProyectos\BaseConocimiento\INDICE.md` y abrí solo las fichas que apliquen. Las de la carrera están marcadas `[carrera: año, materia]` y apuntan al material original. Si una ficha figura como vencida, `requiere-nota` o `no-verificada`, decilo.

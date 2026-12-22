@@ -34,11 +34,10 @@ export const PANTALLA_0 = {
   /** Registro 1: tres palabras, imperativo voseado, y nombra la mecánica sin traducirla. */
   titulo: 'Ponelos en fila',
   /**
-   * Registro 3. Dice el mecanismo y **avisa que no hay orden correcto**, que es lo único
-   * que alguien podría entender mal antes de tocar: el que llega esperando un puntaje
-   * tiene que enterarse acá y no al final.
+   * Registro 3. Desde `D-93`, una frase: "Elegí qué repartir" ya lo dice el botón, y que no
+   * hay orden correcto lo dice el juego en la elección.
    */
-  subtitulo: 'Elegí qué repartir. Te toca una por vez, las filas las nombrás vos, y no hay orden correcto.',
+  subtitulo: 'Las filas las nombrás vos.',
   /** Registro 1: imperativo voseado, y dice lo primero que hay que hacer. */
   boton: 'Elegí qué repartir',
   volver: 'AL FICHÍN',

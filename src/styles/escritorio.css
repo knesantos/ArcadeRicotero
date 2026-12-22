@@ -1,0 +1,571 @@
+/*
+ * El escritorio en grande (`D-107`). La hoja que hace que un juego se lea desde un stream.
+ *
+ * `D-54` había dejado la hoja en 38 rem al lado de la carátula: en 1920 px, un tercio de la
+ * ventana, con letra de 16 px y rótulos de 9. Los juegos se empezaron a jugar en vivo y no se
+ * leían. Desde 64 rem de ventana, y solo ahí:
+ *
+ *   1. La letra crece con la ventana. Todo el sitio está medido en `rem`, así que alcanza con
+ *      mover la raíz: crecen juntos la letra, el aire y los botones.
+ *   2. La hoja usa el ancho que deja la carátula (`--ancho-tablero`, en `tokens.css`).
+ *   3. Lo que en el teléfono va apilado va lado a lado, para que la pregunta, las opciones y lo
+ *      que sale al contestar entren sin bajar.
+ *
+ * Los cortes están en `rem` y el navegador los mide contra la letra del navegador, no contra
+ * esta raíz: agrandar la letra no mueve ningún corte. El teléfono no lee nada de acá.
+ */
+@media (min-width: 64rem) {
+  /* Crece con el ancho y con el alto, y manda el que esté más justo: una ventana ancha y baja no
+     se queda sin lugar. Parte de `1rem`, la letra que cada quien eligió en su navegador. */
+  html:has(.caratula):not(.incrustado) {
+    font-size: clamp(1rem, min(0.25rem + 1vw, 0.25rem + 2svh), 2.25rem);
+  }
+
+  body > main:has(> .caratula) {
+    padding-inline: var(--espacio-3);
+  }
+
+  /* ---- La carátula: más angosta, para que el ancho sea del juego ---- */
+
+  .caratula {
+    gap: 0.75rem;
+  }
+
+  .caratula-marca {
+    width: 5.5rem;
+  }
+
+  .caratula-arte,
+  .caratula-arte.casete-arte--recorte {
+    --lado-arte: 5.25rem;
+  }
+
+  .caratula-titulo {
+    font-size: 1rem;
+  }
+
+  .caratula-tema {
+    padding-block: 0;
+    font-size: 0.75rem;
+    line-height: 1.2;
+  }
+
+  /* ---- La letra chica, con piso: lo que en la mano se lee a 9 px, en un stream no ---- */
+
+  .vidas-rotulo,
+  .tablero .vidas-rotulo,
+  .intento-paso,
+  .reproductor-vale,
+  .rotulo-versos,
+  .restantes,
+  .paso,
+  .categoria,
+  .ficha-sellos .paso,
+  .ficha-sellos .categoria,
+  .herramienta,
+  .carta-accion,
+  .bandeja-sello,
+  .fila-sello,
+  .reparto-nombre,
+  .conjunto-dato,
+  .credito-tapa,
+  .planilla-nivel,
+  .planilla-rotulo,
+  .resumen-pie,
+  .masomenos-despliegue-abrir,
+  .fuente-verso-enlace,
+  .correccion-disparador,
+  .retirada-disparador,
+  .tablero .retirada-disparador,
+  .sin-sonido-abrir,
+  .buscador-ayuda,
+  .ejes-momento,
+  .ejes-folio,
+  .ejes-teclas,
+  .aviso-sonido,
+  .pozos-abrir,
+  .recital-entrada-talon {
+    font-size: 0.85rem;
+  }
+
+  .premios th,
+  .premios td {
+    font-size: 0.95rem;
+  }
+
+  /* ---- La portada de cada juego ---- */
+
+  body > main:has(> .caratula) > .pantalla > h1 {
+    font-size: 3.4rem;
+  }
+
+  body > main:has(> .caratula) > .pantalla:first-of-type > :is(.donde-estas, .tenue, .como-se-juega) {
+    max-width: 44rem;
+    font-size: 1.25rem;
+  }
+
+  .modos {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .modo-boton {
+    font-size: 1.4rem;
+  }
+
+  .modo-bajada {
+    font-size: 1.05rem;
+  }
+
+  /* ---- La pregunta y las opciones, en grande ---- */
+
+  .enunciado,
+  .ficha-pregunta .enunciado {
+    font-size: 1.9rem;
+  }
+
+  .opcion,
+  .opcion-texto {
+    font-size: 1.4rem;
+  }
+
+  .opcion {
+    padding-block: 1.25rem;
+  }
+
+  .opciones {
+    gap: 0.75rem;
+  }
+
+  .feedback .explicacion {
+    font-size: 1.15rem;
+  }
+
+  /* Preguntas ricoteras: a la izquierda la pregunta y, al contestar, lo que se sabe de la
+     respuesta; a la derecha las cuatro opciones en columna, que no se mueven. */
+  #partida:not([hidden]):has(> .ficha-pregunta) {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    grid-template-rows: repeat(4, auto) 1fr auto;
+    column-gap: var(--espacio-4);
+    align-items: start;
+  }
+
+  #partida:has(> .ficha-pregunta) > * {
+    grid-column: 1;
+  }
+
+  #partida:has(> .ficha-pregunta) > :is(.tablero, .seguir-barra) {
+    grid-column: 1 / -1;
+  }
+
+  #partida > .ficha-pregunta + .opciones {
+    grid-column: 2;
+    grid-row: 2 / span 4;
+    grid-template-columns: 1fr;
+    margin-top: var(--espacio-3);
+  }
+
+  /* Completá la letra: lo que se mira a la izquierda y lo que se contesta a la
+     derecha. La última fila es la que cede, así la pieza alta no separa los renglones de al lado. */
+  #partida:not([hidden]):has(> .verso-bloque) {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    grid-template-rows: repeat(6, auto) 1fr;
+    column-gap: var(--espacio-4);
+    align-items: start;
+  }
+
+  #partida:has(> .verso-bloque) > * {
+    grid-column: 2;
+  }
+
+  #partida:has(> .verso-bloque) > .cabecera {
+    grid-column: 1 / -1;
+  }
+
+  #partida > .verso-bloque {
+    grid-column: 1;
+    grid-row: 2 / -1;
+    margin-top: 0;
+    /* Si lo que sale al contestar es largo y hay que bajar, la pieza se queda a la vista. */
+    position: sticky;
+    top: var(--espacio-2);
+  }
+
+  /* Adiviná la tapa: la mesa de imprenta (`D-92`) ya trae sus dos columnas; acá solo crece. */
+  .juego-tapa #partida:not([hidden]) {
+    grid-template-columns: min(46%, 68svh) minmax(0, 1fr);
+  }
+
+  .juego-tapa #partida .bastidor {
+    width: min(100%, 62svh);
+  }
+
+  .verso-contexto {
+    font-size: 1.45rem;
+  }
+
+  .verso-hueco {
+    font-size: 1.9rem;
+  }
+
+  /* Adiviná el tema y Sacalo por la letra: se escucha o se lee a la izquierda, se escribe a la
+     derecha. */
+  #partida:not([hidden]):has(> .reproductor),
+  .juego-por-la-letra main:has(> .caratula) > #partida:not([hidden]):has(> .hoja-versos) {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    grid-template-rows: repeat(5, auto) 1fr;
+    column-gap: var(--espacio-4);
+    align-items: start;
+  }
+
+  #partida:has(> :is(.reproductor, .hoja-versos)) > * {
+    grid-column: 1 / -1;
+  }
+
+  #partida > .reproductor,
+  #partida > .versos-cabeza,
+  #partida > .hoja-versos {
+    grid-column: 1;
+  }
+
+  #partida > .reproductor {
+    grid-row: 2 / span 2;
+  }
+
+  #partida:has(> .reproductor) > .intentos,
+  #partida:has(> :is(.reproductor, .hoja-versos)) > .buscador {
+    grid-column: 2;
+  }
+
+  .escuchar-texto {
+    font-size: 1.9rem;
+  }
+
+  .escuchar {
+    min-height: 5.5rem;
+  }
+
+  /* Contestado, el botón vuelve a su alto: el lugar es de la revelación. */
+  .reproductor:has(~ .revelacion:not([hidden])) .escuchar {
+    min-height: var(--toque-min);
+  }
+
+  .buscador-caja {
+    min-height: 3rem;
+    font-size: 1.25rem;
+  }
+
+  /* **La lista abre para abajo**: en el teléfono abre para arriba porque abajo está el teclado.
+     Acá el buscador quedó arriba, y abriendo para arriba los primeros temas se iban de la
+     ventana, donde ni siquiera se puede desplazar. */
+  html:not(.incrustado) .sugerencias {
+    top: calc(3rem + var(--espacio-1));
+    bottom: auto;
+    max-height: none;
+  }
+
+  /* Y pasa por encima del pie, que se imprime después: su veta y su figura le caían encima. */
+  main:has(.sugerencias:not([hidden])) {
+    position: relative;
+    z-index: 3;
+  }
+
+  /* El alto del renglón, en rem: en 48 px fijos la letra grande se cortaba al medio. */
+  html:not(.incrustado) .sugerencia {
+    min-height: 3.1rem;
+    max-height: 3.1rem;
+    justify-content: center;
+    padding-block: 0.2rem;
+  }
+
+  .hoja-versos .verso {
+    font-size: 1.6rem;
+  }
+
+  /* La revelación: la tapa de un lado y el tema del otro. En "Sacalo por la letra" va en la
+     columna de la derecha, donde estaba el buscador, y los versos se quedan a la vista. */
+  .reproductor ~ .revelacion:not([hidden]) {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: var(--espacio-4);
+    align-items: start;
+  }
+
+  .reproductor ~ .revelacion > * {
+    grid-column: 2;
+  }
+
+  .reproductor ~ .revelacion > .revelacion-cabeza {
+    grid-column: 1 / -1;
+  }
+
+  .reproductor ~ .revelacion > .estampa {
+    grid-column: 1;
+    grid-row: 2 / span 9;
+    margin: 0;
+  }
+
+  #partida:has(> .hoja-versos) > :is(.revelacion, .seguir, .correccion) {
+    grid-column: 2;
+  }
+
+  #partida:has(> .hoja-versos) > .versos-cabeza,
+  #partida:has(> .hoja-versos) > .revelacion {
+    margin-top: 0;
+  }
+
+  .hoja-versos ~ .revelacion > .estampa {
+    width: 180px;
+  }
+
+  #partida > .versos-cabeza {
+    grid-row: 3;
+  }
+
+  #partida > .hoja-versos {
+    grid-row: 4 / -1;
+  }
+
+  #partida:has(> .hoja-versos) > :is(.buscador, .revelacion) {
+    grid-row: 3 / span 2;
+  }
+
+  /* Más o menos: el número conocido de un lado, los dos botones del otro. */
+  #pregunta:has(> .masomenos-referencia) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: var(--espacio-3);
+    align-items: stretch;
+  }
+
+  #pregunta:has(> .masomenos-referencia) > :is(.cabecera, .enunciado) {
+    grid-column: 1 / -1;
+  }
+
+  .masomenos-valor {
+    font-size: 3rem;
+  }
+
+  .masomenos-sujeto {
+    font-size: 1.15rem;
+  }
+
+  .masomenos-opciones .opcion {
+    font-size: 1.6rem;
+  }
+
+  /* ¿Qué tipo de ricotero sos? */
+  .ejes-canta {
+    font-size: 1.2rem;
+  }
+
+  .ejes-enunciado {
+    font-size: 2.1rem;
+  }
+
+  .ejes-opcion {
+    padding-block: var(--espacio-3);
+  }
+
+  .ejes-opcion-texto {
+    font-size: 1.35rem;
+  }
+
+  /* Armá tu recital: los lugares en dos columnas; y en el armado, la hoja a la izquierda,
+     siempre a la vista, y el cajón de los temas a la derecha. */
+  #tablero:not([hidden]):has(> .recital-cajon) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+    column-gap: var(--espacio-4);
+    align-items: start;
+  }
+
+  #tablero:has(> .recital-cajon) > * {
+    grid-column: 1 / -1;
+  }
+
+  #tablero:has(> .recital-cajon) > .recital-hoja {
+    grid-column: 1;
+    position: sticky;
+    top: var(--espacio-3);
+    /* Con veinte temas la hoja no entra en la ventana: se desplaza por dentro y no se escapa. El
+       pie pegado de abajo le saca su alto. La cinta asoma por arriba y el desplazamiento la
+       cortaría, así que acá la hoja va sin ella. */
+    max-height: calc(100svh - 13rem);
+    overflow-y: auto;
+  }
+
+  #tablero:has(> .recital-cajon) > .recital-hoja::before {
+    display: none;
+  }
+
+  #tablero > .recital-cajon {
+    grid-column: 2;
+    margin-top: var(--espacio-3);
+  }
+
+  /* La caja de cada tapa mide 60 px fijos y "TODOS" no puede crecer con la letra. */
+  .recital-disco-boton--todos {
+    font-size: 0.5rem;
+    letter-spacing: 0;
+  }
+
+  .recital-temas {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+  }
+
+  .recital-temas > :is(.recital-temas-disco, .recital-temas-nada) {
+    grid-column: 1 / -1;
+  }
+
+  .recital-lugares {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+
+  /* ---- El resultado: el puntaje y los botones de un lado, el repaso del otro ---- */
+
+  #resultado:not([hidden]):has(> :is(.resumen, .planilla)) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: repeat(9, auto) 1fr;
+    column-gap: var(--espacio-4);
+    align-items: start;
+  }
+
+  #resultado:has(> :is(.resumen, .planilla)) > * {
+    grid-column: 1;
+  }
+
+  #resultado > .planilla {
+    grid-column: 2;
+    grid-row: 1 / -1;
+  }
+
+  #resultado:has(> .resumen) > .resumen-titulo {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  #resultado > .resumen {
+    grid-column: 2;
+    grid-row: 2 / -1;
+  }
+
+  #resultado > .rotulo-desenlace {
+    justify-self: start;
+  }
+
+  .resumen-tema {
+    font-size: 1.15rem;
+  }
+
+  #resultado > .puntaje {
+    font-size: 2.2rem;
+  }
+
+  /* Más o menos: la cifra y los botones de un lado, el número que cortó la racha del otro. */
+  #resultado:not([hidden]):has(> .masomenos-referencia) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: repeat(8, auto) 1fr;
+    column-gap: var(--espacio-4);
+    align-items: start;
+  }
+
+  #resultado:has(> .masomenos-referencia) > * {
+    grid-column: 1;
+  }
+
+  #resultado:has(> .masomenos-referencia) > .resumen-titulo {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  #resultado > .masomenos-pregunta {
+    grid-column: 2;
+    grid-row: 2;
+    font-size: 1.3rem;
+  }
+
+  #resultado > .masomenos-referencia {
+    grid-column: 2;
+    grid-row: 3;
+  }
+
+  #resultado > .masomenos-referencia ~ .feedback {
+    grid-column: 2;
+    grid-row: 4 / -1;
+  }
+
+  /* La noche terminada: la hoja que te salió de un lado, las cuatro maneras del otro. */
+  #resultado:not([hidden]):has(> .ejes-cuatro) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: repeat(4, auto) 1fr;
+    column-gap: var(--espacio-4);
+    align-items: start;
+  }
+
+  #resultado:has(> .ejes-cuatro) > * {
+    grid-column: 1;
+  }
+
+  #resultado > .ejes-cuatro {
+    grid-column: 2;
+    grid-row: 1 / -1;
+    margin-top: 0;
+  }
+
+  .ejes-bajada {
+    font-size: 1.15rem;
+  }
+
+  /* Ponelos en fila: los botones del final en un renglón. */
+  .ponelos .lamina .secundario {
+    margin-top: var(--espacio-1);
+  }
+
+  .pieza-titulo {
+    font-size: 1rem;
+  }
+
+  .pieza-pie {
+    font-size: 0.85rem;
+  }
+
+  /* "Ponelos en fila" ya pedía una hoja más ancha para sus dos paños (`UX-35` §4.5): ahora la
+     de todos es más ancha que esa, y usa la de todos. */
+  .ponelos {
+    --ancho-tablero: inherit;
+  }
+}
+
+/* Una notebook: 768 de alto menos las barras del navegador. "Adiviná el tema" es la portada más
+   densa del sitio y su "Empezá" tiene que verse sin bajar (`UX-35` §6.4). */
+@media (min-width: 64rem) and (max-height: 46rem) {
+  body > main:has(> .caratula) {
+    padding-block: var(--espacio-2);
+  }
+
+  body > main:has(> .caratula) > .pantalla > h1 {
+    font-size: 2.6rem;
+  }
+
+  body > main:has(> .caratula) > .pantalla:first-of-type > :is(.donde-estas, .tenue, .como-se-juega) {
+    margin-block: 0.4rem;
+    font-size: 1.1rem;
+  }
+
+  .juego-tema .premios,
+  .juego-tema .aviso-sonido {
+    margin-block: 0.5rem;
+  }
+
+  .juego-tema .elegi {
+    margin-top: 0.75rem;
+  }
+}

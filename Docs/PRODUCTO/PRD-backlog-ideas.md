@@ -1,4 +1,4 @@
-# PRD — Backlog de ideas: catorce IDs, once guardadas, dos promovidas, una nunca abierta
+# PRD — Backlog de ideas: quince fichas (`IDEA-01`..`IDEA-14` salvo la 12, más `IDEA-17` y `IDEA-18`), doce guardadas, tres promovidas, una nunca abierta
 
 > **Consume:** pedido directo del usuario, 2026-08-22 (las diez ideas y la instrucción
 > transversal sobre los clones). `Docs/BRIEF.md` (riesgo 4, "Fuera de alcance"),
@@ -7,7 +7,8 @@
 > `BR-03`, `BR-12` (topes de exposición de letra), `CTR-01.3` (fragmento ≤ 15 s),
 > `US-02`, `US-05`, `UX-02`.
 >
-> **Produce:** `IDEA-01`..`IDEA-14`, `BR-15`, `BR-16`.
+> **Produce:** `IDEA-01`..`IDEA-14` (la 12 nunca se abrió), `IDEA-17` e `IDEA-18` (sumadas el 2026-12-17),
+> `BR-15`, `BR-16`.
 >
 > **Sumado el 2026-09-11 para `IDEA-14`:** `Docs/INVESTIGACION/INV-60-skayboy-poligirl.md`
 > (`RES-60`..`RES-65` más tres mediciones sobre el repo), `D-32`, `D-37`, `D-38`, `D-39`,
@@ -856,6 +857,81 @@ con dos versiones que no se promedian. Se mide, no se cita.
 
 ---
 
+### IDEA-17 — Matamarcianos: la nave de Último bondi a Finisterre
+
+**Tal cual la dijo el usuario (2026-12-17):** *"Agrega una idea de juego con bastante
+prioridad, un space invaders con la nave de bondi a finisterre"*.
+**Prioridad: alta, pedida por el usuario.** Es la primera de las guardadas en la fila para
+promoverse a `US-XX` (`BR-16`), y la única ficha del archivo con prioridad declarada: las
+demás están todas al mismo nivel. Sigue sin ser alcance de la v1 ni planificable hasta que se
+promueva.
+**Tipo:** clon vestido (`BR-15`), género matamarcianos de pantalla fija. "Space Invaders" es
+la referencia del usuario y nombra el género; no va en el título del juego ni en nada que se
+publique. Arte, nombres y sonido, propios del proyecto; nada del juego de origen.
+**Ancla, verificada:** **Último bondi a Finisterre**, 18-nov-1998, Patricio Rey Discos, 10
+temas (`RES-20`). La tapa es la nave interplanetaria que propuso Rocambole (`INV-20`, sección
+de tapas; la cúpula, inspirada en la caja de Chivas Regal, es testimonio del Indio en
+`RES-22`). No sumo ningún dato nuevo.
+
+**Lo que ya está hecho:**
+- La paleta de esa tapa vive en `tokens.css` como los `--cat-*` de "Último bondi" (`RES-37`,
+  `D-19`).
+- Arte en el repo, verificado: `public/arte/bondi-interplanetario.png` (la nave completa con
+  su cúpula, sin el paisaje, según `public/arte/README.md`) y `bondi-ojo-aro.webp` y
+  `bondi-ojo-vidrio.webp`, los dos cortes del ojo de buey del portal de noviembre (`D-85`;
+  el README no los lista). La nave es referencia, **no sprite**: ver abajo.
+- El fichín ya tiene su convención, pixel adentro del área de juego e imprenta afuera
+  (`D-41`), y su motor, Kaplay 3001.0.19 pineado (`ADR-08`,
+  `Docs/ARQ/ARQ-motor-de-juego.md`). `RES-62` ya leyó las licencias de los motores.
+
+**¿Esto es `IDEA-04` con otra mecánica?** Misma nave, otro juego, y toma número propio con el
+criterio de `IDEA-14`. En `IDEA-04` el bondi es la meta: plataformas para llegar a tomarlo.
+Acá el bondi es el jugador y es el que dispara. Verbo, control y diseño de nivel distintos. Lo
+que comparten, el skin de la tapa y el motor, se paga una sola vez.
+
+**A resolver antes de promoverla:**
+- **Qué son los invasores, en el idioma del proyecto.** No lo decido. Candidatos que el repo
+  ya tiene, a elegir entre `experiencia` y `contenido`: los bichos del bestiario (`D-73`) o los
+  personajes de `IDEA-06` (lobo, cordero, Gran Lady). Ojo: el par lobo/cordero no es código de
+  acierto/error (`public/arte/README.md`).
+- **El sprite.** La nave de la tapa es un recorte de collage; adentro del área de juego tiene
+  que ser pixel (`D-41`), dibujado de nuevo y no escalado.
+- **Controles a una mano:** mover y disparar con un pulgar, `--toque-min` ≥ 48 px, sin tapar
+  el campo. Dueño: `experiencia`.
+- **Sesión de dos o tres minutos:** oleadas cortas, una partida que cierre sola.
+- **Sonido y música dentro de la partida.** `D-37` punto 4 la prohíbe por nombre y `D-39` solo
+  la abrió para `IDEA-14`. Hace falta decisión del usuario, y el cómo es de `arquitectura`.
+- **Piso de ítems:** cuántas oleadas cuentan como listas. Se fija al promover (`BR-16`).
+
+### IDEA-18 — Adiviná el tema cantando: el micrófono en vez de las opciones
+
+**Tal cual la dijo el usuario (2026-12-17):** *"en adivina el tema poder jugar sin nombres de
+temas, que puedas cantar en el microfono la letra o alguna parte del tema y que si cantaste el
+tema que era te la de correcta si no no."*
+**Tipo:** original, modo nuevo de "Adiviná el tema" (`US-02`), como `IDEA-01`. No es juego
+aparte.
+**Qué es:** suena el fragmento igual que hoy, pero no aparecen los nombres de los temas para
+elegir. El jugador canta en el micrófono un pedazo de la letra, y el juego lo da por correcto
+si lo que cantó es de ese tema.
+**Ancla:** el cancionero del sitio (`src/data/cancionero.json`, 104 temas, `CTR-06`) es contra
+lo que se compara lo cantado. No sumo ningún dato nuevo.
+
+**A resolver antes de promoverla:**
+- **Cómo se reconoce lo cantado.** El reconocimiento de voz del navegador (Web Speech API)
+  manda el audio a servidores de terceros en Chrome y no existe en todos los navegadores; uno
+  local (en el navegador, sin servidor) pesa. Y el canto se reconoce peor que el habla. Ficha
+  `RES-XX` de `investigador` y decisión de `arquitectura`; sin backend (`CLAUDE.md`).
+- **Cuándo es "el tema que era".** Comparar contra la letra con tolerancia: palabras sueltas,
+  versos de otro tema que se parecen, estribillos que se repiten. Lo que no puede pasar es que
+  marque error al que cantó bien (`D-14`): la tolerancia se calibra para ese lado.
+- **El molinete.** El micrófono pide permiso y no todos pueden cantar donde están (el
+  colectivo). El modo con opciones se queda; este es una puerta más, nunca la única.
+- **Privacidad:** el audio no se guarda ni sale del sitio más allá de lo que exija el
+  reconocedor elegido, y el sitio lo dice en registro 3 antes de pedir el permiso.
+- **Piso de ítems:** se fija al promover (`BR-16`).
+
+---
+
 ## Resumen
 
 | ID | Idea | Tipo | Reutiliza | Choque principal |
@@ -873,6 +949,8 @@ con dos versiones que no se promedian. Se mide, no se cita.
 | `IDEA-11` | Mayor o menor con palabras del cancionero | original (género conocido, motor mínimo) | `cancionero.json` (104 temas), `UX-02` | ✅ **promovida a `US-10`**, ampliada por el usuario a preguntas de número de toda la banda (`D-48`, `PRD-mas-o-menos.md`) |
 | `IDEA-13` | Supabase: correcciones, puntajes, jugadores | infraestructura (no es juego) | `CTR-10` (transporte detrás de interfaz) | correcciones no choca; puntajes remite a `D-15`; jugadores choca con `D-14`/Fuera de alcance — entra solo como id anónimo, nunca como cuenta |
 | `IDEA-14` | Skayboy y Poligirl: dos personajes, una puerta, cielo e infierno | clon vestido | el molde de página y el cascarón, `tokens.css`, `src/lib/tarjeta/`, las ocho licencias ya leídas (`RES-62`) y el ensayo de arte hecho (`public/arte/ensayo/`) | ✅ **promovida a `US-09`** (2026-09-16, ciclo 15 — `PRD-skayboy-y-poligirl.md`, piso de seis niveles 2/2/2). El choque del arte se resolvió por otro lado: `D-41` metió el pixel art adentro del área de juego y dejó la imprenta afuera, así que lo que falta no es una excepción al README sino **la convención del pixel**, que sigue sin escribirse |
+| `IDEA-17` | Matamarcianos: la nave de Último bondi a Finisterre (**prioridad alta**, pedida por el usuario) | clon vestido | paleta de la tapa en `tokens.css`, `bondi-interplanetario.png` y el ojo de buey, convención del pixel (`D-41`), Kaplay (`ADR-08`), `RES-62` | quiénes son los invasores; controles a una mano; música en partida (`D-37` punto 4, `D-39` solo cubre `IDEA-14`) |
+| `IDEA-18` | Adiviná el tema cantando al micrófono, sin opciones | original (modo de `US-02`) | motor de `US-02`, `cancionero.json` | reconocer canto sin backend; tolerancia que no castigue al que sabe; el micrófono no puede ser la única puerta |
 
 ## Preguntas abiertas al usuario
 
