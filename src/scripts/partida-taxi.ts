@@ -49,6 +49,11 @@ const APURA_SEG = 10;
 const DESLIZ_PX = 18;
 /** Y cuánto tiene que ganarle un eje al otro: en diagonal no se dobla, se espera a ver para dónde va. */
 const DESLIZ_CLARO = 1.4;
+/** Un toque: el dedo se apoya y se levanta sin deslizar, en menos de esto. */
+const TOQUE_MS = 280;
+/** Dos toques son bocina si el segundo llega antes de esto y cerca del primero. */
+const DOBLE_MS = 340;
+const DOBLE_PX = 60;
 /** La muestra de la portada, en pasos: la primera noche, y vuelve a empezar. */
 const MUESTRA_PASOS = 45 * PASOS_POR_SEG;
 const MUESTRA_PREVIA = 5 * PASOS_POR_SEG;
@@ -189,12 +194,13 @@ function arrancar(): void {
     }
   }
 
-  function avisar(texto: string, fijo = false): void {
+  /** En el área entra uno; el lector oye todo lo que pasó en el paso (`lector`). */
+  function avisar(texto: string, fijo = false, lector = texto): void {
     if (avisoVisible) {
       avisoVisible.textContent = texto;
       avisoVisible.hidden = false;
     }
-    if (avisoLector) avisoLector.textContent = texto;
+    if (avisoLector) avisoLector.textContent = lector;
     finDelAviso = fijo ? Infinity : performance.now() + AVISO_MS;
   }
 
@@ -243,24 +249,30 @@ function arrancar(): void {
 
   /** Lo que el mundo dijo que pasó en este paso: se oye, y lo que importa se avisa. */
   function atender(eventos: readonly Evento[]): void {
+    // Un cobro trae la noche, y en la misma parada puede subir otro: que no se pisen para el lector.
+    const dichos: string[] = [];
     for (const evento of eventos) {
       sonar(evento);
-      if (evento === 'sube') avisar(AVISOS.sube);
-      else if (evento === 'fiera') avisar(AVISOS.fiera);
+      if (evento === 'sube') dichos.push(AVISOS.sube);
+      else if (evento === 'fiera') dichos.push(AVISOS.fiera);
       else if (evento === 'cobra' || evento === 'propina') {
         const total = mundo.cobro.tarifa + mundo.cobro.propina + mundo.cobro.racha;
-        avisar(evento === 'propina' ? AVISOS.propina(total) : AVISOS.cobra(total));
+        dichos.push(evento === 'propina' ? AVISOS.propina(total) : AVISOS.cobra(total));
         rachaCortada = mundo.racha;
       } else if (evento === 'sombra') {
-        avisar(rachaCortada > 1 ? AVISOS.sombraCorta : AVISOS.sombra);
+        dichos.push(rachaCortada > 1 ? AVISOS.sombraCorta : AVISOS.sombra);
         rachaCortada = 0;
         if (!quietud.matches) window.navigator.vibrate?.(70);
-      } else if (evento === 'seFue') avisar(AVISOS.seFue);
-      else if (evento === 'moscas') avisar(AVISOS.moscas);
-      else if (evento === 'topa') avisar(mundo.frenado > TOPE_PASOS ? AVISOS.topaColectivo : AVISOS.topa);
-      else if (evento === 'sinToques') avisar(AVISOS.sinToques);
-      else if (evento === 'noche') avisar(AVISOS.noche);
+      } else if (evento === 'seFue') dichos.push(AVISOS.seFue);
+      else if (evento === 'moscas') dichos.push(AVISOS.moscas);
+      else if (evento === 'topa') dichos.push(mundo.frenado > TOPE_PASOS ? AVISOS.topaColectivo : AVISOS.topa);
+      else if (evento === 'sinToques') dichos.push(AVISOS.sinToques);
+      else if (evento === 'noche') dichos.push(AVISOS.noche);
+      else if (evento === 'obra') dichos.push(AVISOS.obra);
     }
+    // La obra cae con la noche y su aviso ya dice que se ve menos.
+    if (eventos.includes('obra')) dichos.splice(dichos.indexOf(AVISOS.noche), 1);
+    if (dichos.length > 0) avisar(dichos.at(-1)!, false, dichos.join(' '));
   }
 
   // ---- La partida ------------------------------------------------------------------------
@@ -288,6 +300,8 @@ function arrancar(): void {
     ponerEstado('jugando');
     actualizarMarcador();
     canvas!.focus({ preventScroll: true });
+    // Sin cruz, el que juega con el dedo tiene que saber cómo se dobla.
+    if (conElDedo.matches) avisar(AVISOS.dedo);
     // En el celular el encabezado empuja la cruz bajo el pliegue: al empezar, el fichín sube entero.
     if (!modo?.enElModo()) fichin?.scrollIntoView({ block: 'start', behavior: quietud.matches ? 'auto' : 'smooth' });
   }
@@ -448,8 +462,10 @@ function arrancar(): void {
       marcar(dir);
       if (estado === 'jugando') pedida = dir;
     };
+    let dedo = -1;
     cruz.addEventListener('pointerdown', (e) => {
       e.preventDefault();
+      dedo = e.pointerId;
       cruz.setPointerCapture(e.pointerId);
       leer(e);
     });
@@ -457,9 +473,17 @@ function arrancar(): void {
       if (cruz.hasPointerCapture(e.pointerId)) leer(e);
     });
     for (const fin of ['pointerup', 'pointercancel', 'lostpointercapture'] as const) {
-      cruz.addEventListener(fin, () => marcar(null));
+      cruz.addEventListener(fin, (e) => {
+        // Si apoyaste otro dedo, manda ese: soltar el viejo no apaga la tecla.
+        if (e.pointerId === dedo) marcar(null);
+      });
     }
     cruz.addEventListener('contextmenu', (e) => e.preventDefault());
+    for (const t of teclas) {
+      t.addEventListener('click', (e) => {
+        if (e.detail === 0 && estado === 'jugando' && t.dataset.dir) pedida = Number(t.dataset.dir) as Dir;
+      });
+    }
   }
 
   if (teclaToque) {
@@ -472,26 +496,48 @@ function arrancar(): void {
       teclaToque.addEventListener(fin, () => teclaToque.classList.remove('taxi-tecla--apretada'));
     }
     teclaToque.addEventListener('contextmenu', (e) => e.preventDefault());
+    // Un lector de pantalla o el teclado aprietan con un clic sin puntero (`detail` 0).
+    teclaToque.addEventListener('click', (e) => {
+      if (e.detail === 0 && estado === 'jugando') toquePendiente = true;
+    });
   }
 
-  // El dedo sobre el área: deslizarlo dobla. Cada tramo largo cuenta, sin levantar.
-  let desde: { id: number; x: number; y: number } | null = null;
-  canvas.addEventListener('pointerdown', (e) => {
-    if (estado !== 'jugando') return;
-    desde = { id: e.pointerId, x: e.clientX, y: e.clientY };
+  // El dedo sobre el área: deslizarlo dobla, y dos toques seguidos tocan bocina (`T-552`). En el celu
+  // es todo el mando: no hay cruz. En pantalla completa vale cualquier lugar de la pantalla menos
+  // los sellos y la tarjeta; en el mueble, el área (el resto de la caja deja correr la página).
+  let desde: { id: number; x: number; y: number; t: number; doblo: boolean } | null = null;
+  let toqueAnterior = { t: -Infinity, x: 0, y: 0 };
+  const superficie = fichin ?? canvas;
+  const esDeOtro = (e: PointerEvent): boolean => e.target instanceof Element && e.target.closest('button, a, .taxi-tarjeta, .taxi-mando') !== null;
+  superficie.addEventListener('pointerdown', (e) => {
+    // Un segundo dedo no le corta el deslizamiento al primero.
+    if (estado !== 'jugando' || desde || esDeOtro(e)) return;
+    if (!modo?.enElModo() && !(e.target instanceof Element && e.target.closest('.taxi-tubo'))) return;
+    desde = { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now(), doblo: false };
   });
-  canvas.addEventListener('pointermove', (e) => {
+  superficie.addEventListener('pointermove', (e) => {
     if (!desde || desde.id !== e.pointerId || estado !== 'jugando') return;
     const dx = e.clientX - desde.x;
     const dy = e.clientY - desde.y;
     const largo = Math.max(Math.abs(dx), Math.abs(dy));
     if (largo < DESLIZ_PX || largo < Math.min(Math.abs(dx), Math.abs(dy)) * DESLIZ_CLARO) return;
     pedida = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 1 : 3) : dy > 0 ? 2 : 0;
-    desde = { id: e.pointerId, x: e.clientX, y: e.clientY };
+    desde = { id: e.pointerId, x: e.clientX, y: e.clientY, t: desde.t, doblo: true };
   });
-  for (const fin of ['pointerup', 'pointercancel', 'pointerleave'] as const) {
-    canvas.addEventListener(fin, () => {
-      desde = null;
+  superficie.addEventListener('pointerup', (e) => {
+    if (desde?.id !== e.pointerId) return;
+    const tocó = !desde.doblo && performance.now() - desde.t < TOQUE_MS;
+    desde = null;
+    if (!tocó || estado !== 'jugando') return;
+    const ahora = performance.now();
+    if (ahora - toqueAnterior.t < DOBLE_MS && Math.hypot(e.clientX - toqueAnterior.x, e.clientY - toqueAnterior.y) < DOBLE_PX) {
+      toquePendiente = true;
+      toqueAnterior = { t: -Infinity, x: 0, y: 0 };
+    } else toqueAnterior = { t: ahora, x: e.clientX, y: e.clientY };
+  });
+  for (const fin of ['pointercancel', 'pointerleave'] as const) {
+    superficie.addEventListener(fin, (e) => {
+      if (desde?.id === e.pointerId) desde = null;
     });
   }
 
@@ -513,6 +559,8 @@ function arrancar(): void {
     if (estado === 'portada') {
       muestra = false;
       ponerEstado('portada');
+      // El sello se esconde: el foco no se puede quedar en algo que ya no está.
+      $('jugar')?.focus();
     } else pausar(estado === 'jugando');
   });
   document.addEventListener('visibilitychange', () => {

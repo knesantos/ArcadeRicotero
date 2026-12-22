@@ -39,7 +39,12 @@ export function medidaEnElMueble(anchoDelTubo: number, altoLibre: number, dpr: n
   const d = Math.min(3, dpr || 1);
   const anchoCss = Math.max(160, anchoDelTubo);
   const altoCss = Math.max(150, altoLibre);
-  const grano = Math.min(Math.max(1, Math.ceil((anchoCss * d) / ANCHO_COMODO)), Math.max(1, Math.floor((altoCss * d) / ALTO)));
+  // Que el piso de la ciudad (`ANCHO_PISO`) no empuje el área más ancha que el tubo: ahí baja el grano.
+  const grano = Math.min(
+    Math.max(1, Math.ceil((anchoCss * d) / ANCHO_COMODO)),
+    Math.max(1, Math.floor((altoCss * d) / ALTO)),
+    Math.max(1, Math.floor((anchoCss * d) / ANCHO_PISO)),
+  );
   const nativo = entre(ANCHO_PISO, ANCHO_TOPE, Math.floor((anchoCss * d) / grano));
   return { nativo, nativoAlto: ALTO, ancho: (nativo * grano) / d, alto: (ALTO * grano) / d };
 }

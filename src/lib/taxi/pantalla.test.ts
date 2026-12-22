@@ -41,3 +41,12 @@ test('el modo lo lee solo taxi.css, y clava el mueble sin dejarle gestos al nave
   assert.match(css, /\[data-taxi-pantalla='completa'\] body \{\s*overflow: hidden;\s*overscroll-behavior: none;/);
   assert.doesNotMatch(readFileSync('src/styles/bondi.css', 'utf-8'), /data-taxi-pantalla/);
 });
+
+test('en el mueble, el área nunca sale más ancha que el tubo', () => {
+  for (const dpr of [1, 1.25, 1.5, 1.75, 2, 2.625, 3]) {
+    for (let tubo = 260; tubo <= 900; tubo += 7) {
+      const m = medidaEnElMueble(tubo, 500, dpr);
+      assert.ok(m.ancho <= tubo + 0.5, `tubo ${tubo}, dpr ${dpr}: ${m.ancho}`);
+    }
+  }
+});

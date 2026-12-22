@@ -58,6 +58,8 @@ export interface Ciudad {
   readonly lugarDeManzana: ReadonlyMap<number, LugarId>;
   readonly arranque: number;
   readonly jaula: number;
+  /** Las baldosas cortadas por obra esta noche (`T-551`). Para el mapa dejan de ser calle. */
+  readonly obras: readonly number[];
 }
 
 const CALLE = '.';
@@ -148,6 +150,49 @@ export function armarCiudad(banco: Banco): Ciudad {
     lugarDeManzana,
     arranque: Math.max(0, paradas.findIndex((p) => p.lugar === banco.arranque)),
     jaula: paradas.findIndex((p) => p.lugar === banco.jaula),
+    obras: [],
+  };
+}
+
+// ---- Las obras ------------------------------------------------------------------------
+
+/** Lo que se pone en la fila donde hay obra: no es calle, pero el plano la pintó como calle. */
+const OBRA = 'x';
+
+/**
+ * Dónde puede caer una obra: a mitad de cuadra (la baldosa y sus dos vecinas son calle derecha),
+ * lejos de las puertas, y sin dejar a nadie encerrado. Una obra nunca corta la única salida.
+ */
+export function puedeIrObra(c: Ciudad, b: number): boolean {
+  const x = b % c.ancho;
+  const y = (b - x) / c.ancho;
+  const derecha = (bx: number, by: number): boolean => {
+    if (!esCalle(c, bx, by)) return false;
+    const salidas = DIRS.filter((d) => esCalle(c, bx + DX[d], by + DY[d]));
+    return salidas.length === 2 && salidas[1]! - salidas[0]! === 2;
+  };
+  if (!derecha(x, y)) return false;
+  const eje = esCalle(c, x + 1, y) ? 1 : 0;
+  if (!derecha(x + DX[eje]!, y + DY[eje]!) || !derecha(x - DX[eje]!, y - DY[eje]!)) return false;
+  if (c.paradas.some((p) => Math.abs(p.px - x) + Math.abs(p.py - y) < 3)) return false;
+  // Cortada, todas las calles que quedan se tienen que seguir alcanzando desde la primera parada.
+  const sin = conObra(c, b);
+  const campo = sin.campos[0]!;
+  return sin.calles.every((k) => campo[k]! >= 0);
+}
+
+/** La misma ciudad con una baldosa más cortada por obra. */
+export function conObra(c: Ciudad, b: number): Ciudad {
+  const x = b % c.ancho;
+  const y = (b - x) / c.ancho;
+  const filas = c.filas.map((f, i) => (i === y ? f.slice(0, x) + OBRA + f.slice(x + 1) : f));
+  const base = { ancho: c.ancho, alto: c.alto, filas };
+  return {
+    ...c,
+    filas,
+    calles: c.calles.filter((k) => k !== b),
+    campos: c.paradas.map((p) => campoDesde(base, p.px, p.py)),
+    obras: [...c.obras, b],
   };
 }
 

@@ -27,6 +27,8 @@ export const PORTADA = {
   /** Las que nombran: qué hay que hacer. */
   como: 'Levantá gente y llevala antes de que se acabe el reloj. Si frenás o volvés sobre tus pasos, te alcanza tu sombra.',
   teclas: 'En la computadora: flechas o W, A, S y D para doblar; espacio para el toque de bocina.',
+  /** En el celu no hay cruz: se juega con el dedo sobre el área (`T-552`). */
+  dedo: 'En el celu: deslizá el dedo para doblar; dos toques seguidos, bocina.',
   boton: 'Jugá',
   /** Lo que se ve si el navegador no deja dibujar. */
   sinDibujo: 'Este navegador no deja dibujar el juego.',
@@ -101,6 +103,10 @@ export const AVISOS = {
   topaColectivo: 'Te topaste con un colectivo.',
   sinToques: 'No quedan toques.',
   noche: 'Se cierra la noche: ves menos.',
+  /** Cae junto con la noche: un aviso dice las dos cosas. */
+  obra: 'Ves menos, y cortaron una calle.',
+  /** Al empezar, en el celu: cómo se maneja sin cruz. */
+  dedo: 'Deslizá para doblar. Dos toques: bocina.',
 } as const;
 
 /** La tarjeta del final: se acabó el reloj. Tres líneas y un sello: tiene que entrar en el área. */

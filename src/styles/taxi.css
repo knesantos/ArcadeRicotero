@@ -485,7 +485,8 @@
   text-align: center;
 }
 
-.juego-taxi .taxi-teclas-compu {
+.juego-taxi .taxi-teclas-compu,
+.juego-taxi .taxi-teclas-celu {
   display: none;
   max-width: 34rem;
   margin: var(--espacio-2) auto 0;
@@ -727,5 +728,37 @@ html[data-taxi-pantalla='completa'],
 @media (hover: hover) and (pointer: fine) and (not (any-pointer: coarse)) {
   [data-taxi-pantalla='completa'] .juego-taxi .taxi-mando {
     display: none;
+  }
+}
+
+/* ---- En el celu, el dedo es el mando (`T-552`) ----
+   Pedido del usuario: "que en el celu funcione con swaps para jugar en vez de el teclado y doble toque
+   para el toque". Se dobla deslizando sobre el área y la bocina son dos toques seguidos: la cruz y el
+   toque dibujados sobran, y el área se queda con su lugar. Siguen ahí para un lector de pantalla,
+   recortados a un pixel (la receta de `.solo-lector`), que los aprieta con un clic sin puntero. */
+@media (pointer: coarse) {
+  .juego-taxi .taxi-mando,
+  [data-taxi-pantalla='completa'] .juego-taxi .taxi-mando {
+    display: block;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .juego-taxi .taxi-teclas-celu {
+    display: block;
+  }
+
+  /* De costado, sin cruz ni toque, las dos columnas de los costados son para el marcador y los sellos. */
+  @media (orientation: landscape) {
+    [data-taxi-pantalla='completa'] .juego-taxi .taxi-fichin {
+      grid-template-areas:
+        'marcador tubo sellos'
+        'rumbo tubo sellos'
+        'rumbo tubo sellos';
+    }
   }
 }

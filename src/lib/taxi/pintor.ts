@@ -550,6 +550,15 @@ export function pintarCuadro(p: Pincel, plano: Hoja, m: Mundo, paleta: Paleta, a
     .filter((q) => aLaVista(q.x, q.y, 12));
   for (const q of autos) pintarAuto(p, paleta, q.a, q.x, q.y, quieto || Math.floor(cuadro / 12) % 2 === 0);
 
+  // Las obras: dónde están. Se pintan con lo que se ve en lo oscuro, más abajo.
+  const vallas = c.obras
+    .map((b) => {
+      const bx = b % c.ancho;
+      const by = (b - bx) / c.ancho;
+      return { x: bx * LADO - cam.x, y: by * LADO - cam.y, acostada: !esCalle(c, bx + 1, by) && !esCalle(c, bx - 1, by) };
+    })
+    .filter((v) => aLaVista(v.x + LADO / 2, v.y + LADO / 2, LADO));
+
   const s = m.sombra;
   const sx = s.x - cam.x;
   const sy = s.y - cam.y;
@@ -602,6 +611,23 @@ export function pintarCuadro(p: Pincel, plano: Hoja, m: Mundo, paleta: Paleta, a
     const punta = a.colectivo ? 10 : 6;
     chapa(p, paleta.faro, x, y, a.dir, punta - 1, punta + 1, -3, -1);
     chapa(p, paleta.faro, x, y, a.dir, punta - 1, punta + 1, 1, 3);
+  }
+  // Las vallas de obra, atravesadas de cordón a cordón: rayas amarillas y negras entre dos postes.
+  // Se ven en lo oscuro, como los carteles: la obra se ve venir. La baliza del medio titila.
+  for (const v of vallas) {
+    for (let k = 0; k < 6; k++) {
+      const tinta = k % 2 === 0 ? paleta.amarillo : paleta.tinta;
+      if (v.acostada) rect(p, tinta, v.x + 2 + k * 2, v.y + 6, 2, 3);
+      else rect(p, tinta, v.x + 6, v.y + 2 + k * 2, 3, 2);
+    }
+    if (v.acostada) {
+      rect(p, paleta.cal, v.x + 1, v.y + 5, 1, 6);
+      rect(p, paleta.cal, v.x + 14, v.y + 5, 1, 6);
+    } else {
+      rect(p, paleta.cal, v.x + 5, v.y + 1, 6, 1);
+      rect(p, paleta.cal, v.x + 5, v.y + 14, 6, 1);
+    }
+    if (quieto || Math.floor(cuadro / 20) % 2 === 0) rect(p, paleta.faro, v.x + 7, v.y + 7, 2, 1);
   }
   // Las dos luces de la sombra: clavada por un toque, se le apagan a azul.
   if (s.despierta) {

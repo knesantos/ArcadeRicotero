@@ -64,6 +64,11 @@ export const EFECTOS: Readonly<Record<Evento, readonly Nota[]>> = {
   sinToques: [['square', 140, 120, 0, 0.08, 0.3]],
   noche: [['sine', 330, 165, 0, 0.6, 0.6]],
   choque: [['triangle', 120, 60, 0, 0.1, 0.6]],
+  // La obra: dos golpes de martillo sobre fierro.
+  obra: [
+    ['square', 880, 660, 0, 0.05, 0.3],
+    ['square', 880, 660, 0.16, 0.05, 0.3],
+  ],
   // El que se cansó: dos notas que bajan, sin apuro.
   seFue: [
     ['sine', 440, 392, 0, 0.12, 0.35],

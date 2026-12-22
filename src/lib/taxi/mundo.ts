@@ -23,6 +23,12 @@
  * se topa con uno pierde velocidad un rato, y ahí la sombra se acerca. El topado se corre al
  * cordón solo: nadie traba una calle para siempre. Cada noche hay uno más.
  *
+ * **Las obras** (`T-551`): desde la tercera noche, cada noche cortan una calle más, hasta cuatro.
+ * La segunda ya oscurece: dos cambios juntos eran mucho.
+ * Así el camino que te sabías deja de servir. Van a mitad de cuadra, lejos de las puertas y del taxi,
+ * y nunca dejan a nadie encerrado: la ciudad del mundo se cambia por otra con esa baldosa cortada, y
+ * todo lo que pregunta por las calles (el taxi, el tránsito, las moscas, el piloto) la respeta solo.
+ *
  * Y **la fiera**: uno de cada cinco pasajes que aparecen es ella. Paga el triple, espera poco, y
  * con ella arriba el taxi anda más rápido. No sube ni baja nunca en el zoológico, que es de donde
  * se fue.
@@ -34,7 +40,7 @@
  * misma partida: por eso `piloto.ts` puede jugarla sola en los tests.
  */
 
-import { DIRS, DX, DY, LADO, VIAJE_MINIMO, cuadras, esCalle, opuesta, type Ciudad, type Dir } from './ciudad.ts';
+import { DIRS, DX, DY, LADO, VIAJE_MINIMO, conObra, cuadras, esCalle, opuesta, puedeIrObra, type Ciudad, type Dir } from './ciudad.ts';
 
 export const PASOS_POR_SEG = 60;
 
@@ -97,6 +103,9 @@ export const ARRIMADO_PASOS = 170;
 const FILA_PX = 20;
 /** Cuánto espera como mucho: pasado eso pasa igual (tres largos de fila), y nadie cede para siempre. */
 const ESPERA_PASOS = 90;
+/** Las obras: cuántas a lo sumo, y a cuántas baldosas del taxi como mínimo. */
+export const OBRAS_TOPE = 4;
+const OBRA_LEJOS = 5;
 
 export const TARIFA_POR_CUADRA = 10;
 export const VECES_LA_FIERA = 3;
@@ -136,6 +145,7 @@ export type Evento =
   | 'toque'
   | 'sinToques'
   | 'noche'
+  | 'obra'
   | 'choque'
   | 'seFue'
   | 'fin';
@@ -206,7 +216,8 @@ export interface Cobro {
 }
 
 export interface Mundo {
-  readonly ciudad: Ciudad;
+  /** La de esta noche: con las obras que haya. */
+  ciudad: Ciudad;
   semilla: number;
   pasos: number;
   /** El centro del taxi, en pixeles. */
@@ -356,6 +367,25 @@ function sumarMoscas(m: Mundo): void {
 const derechaDe = (d: Dir, cuanto: number): { x: number; y: number } => ({ x: -DY[d] * cuanto, y: DX[d] * cuanto });
 
 /** Un auto nuevo, en una calle lejos del taxi y de los otros. */
+/** Corta una calle más. Si no hay dónde, no corta nada. */
+function sumarObra(m: Mundo): void {
+  const c = m.ciudad;
+  const tx = Math.floor(m.x / LADO);
+  const ty = Math.floor(m.y / LADO);
+  const ocupada = (bx: number, by: number): boolean =>
+    [...m.autos, ...m.moscas].some((a) => Math.abs(Math.floor(a.x / LADO) - bx) + Math.abs(Math.floor(a.y / LADO) - by) <= 1);
+  const cerca = c.calles.filter((b) => {
+    const bx = b % c.ancho;
+    const by = (b - bx) / c.ancho;
+    return Math.abs(bx - tx) + Math.abs(by - ty) >= OBRA_LEJOS && !ocupada(bx, by);
+  });
+  // Una vez por noche: alcanza con mirarlas todas.
+  const sirven = cerca.filter((b) => puedeIrObra(c, b));
+  if (sirven.length === 0) return;
+  m.ciudad = conObra(c, elegir(m, sirven));
+  m.eventos.push('obra');
+}
+
 function sumarAuto(m: Mundo): void {
   const c = m.ciudad;
   const lejosDe = (b: number, x: number, y: number): number => Math.abs(centro(b % c.ancho) - x) + Math.abs(centro(Math.floor(b / c.ancho)) - y);
@@ -455,6 +485,7 @@ function cobrar(m: Mundo): void {
     m.eventos.push('noche');
     if (m.moscas.length < MOSCAS_TOPE) sumarMoscas(m);
     if (m.autos.length < AUTOS_TOPE) sumarAuto(m);
+    if (m.ciudad.obras.length < Math.min(OBRAS_TOPE, m.noche - 2)) sumarObra(m);
   }
   m.fase = 'busca';
   m.pasosDelViaje = 0;

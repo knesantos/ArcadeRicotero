@@ -8642,6 +8642,35 @@ recortarla le comía el último minuto. `prepararMusica()` recibe ahora qué tem
 sigue sonando el recorte de «Toxi-Taxi». Verificado en el navegador: el primer toque baja el archivo y no
 hay errores. Nadie la escuchó.
 
+**Las obras y una revisión en frío (`T-551`, 2026-12-21).** Pedido del usuario: *"continua mejorando el
+juego"*. Desde la tercera noche, **cada noche cortan una calle más, hasta cuatro**: una valla amarilla y
+negra atravesada en una cuadra recta, con baliza que titila y que se ve en lo oscuro. La segunda noche no,
+porque ya oscurece y dos cambios juntos eran mucho. Una obra nunca va en una esquina, ni a menos de tres
+baldosas de una parada, ni a menos de cinco del taxi, ni encima de un auto o de las moscas, y nunca deja
+una calle sin salida: `obras.test.ts` lo prueba en treinta semillas, y el piloto termina igual. Con obras,
+las partidas del piloto duran de 96 a 161 s, con mediana de 128 (antes, 131).
+Una revisión de `revisor` con contexto fresco no encontró nada grave. Se corrigieron sus cuatro detalles:
+- el foco vuelve a «Jugá» al parar en la portada;
+- los avisos que caen juntos se leen todos;
+- un segundo dedo no corta el deslizamiento del primero;
+- el área no se pasa del tubo con algunas densidades de pantalla.
+
+Además, la cruz y el toque andan con un clic sin puntero, el de un lector de pantalla o del teclado.
+
+**En el celu, el dedo es el mando (`T-552`, 2026-12-21).** Pedido del usuario: *"que en el celu funcione
+con swaps para jugar en vez de el teclado y doble toque para el "toque" asi se puede jugar en pantalla
+completa re facil"*. Donde hay pantalla táctil (`pointer: coarse`) ya no se dibujan la cruz ni el botón de
+bocina:
+- **deslizar dobla** hacia donde va el dedo;
+- **dos toques seguidos**, en menos de 340 ms y a menos de 60 px uno de otro, tocan bocina;
+- un toque solo no hace nada.
+
+En pantalla completa vale cualquier lugar menos los sellos y la tarjeta. Fuera de ella, solo el área,
+para que el resto deje correr la página. Al empezar, un aviso dice cómo se maneja, y la portada trae la
+línea del celu. Para un lector de pantalla, la cruz y la bocina quedan recortadas a un pixel.
+Verificado en el navegador emulando un teléfono: deslizar dobló, el doble toque gastó un toque y uno solo
+no hizo nada. Falta probarlo con un dedo de verdad: el tiempo del doble toque puede necesitar ajuste.
+
 ## D-97 — El reto de «Adiviná el tema»: los mismos temas, una largada y un duelo
 
 - **Fecha:** 2026-12-17

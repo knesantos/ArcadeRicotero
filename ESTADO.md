@@ -7,7 +7,7 @@
 
 **Última actualización:** 2026-12-21
 
-> ## 🚕 TOXI TAXI, EL FICHÍN DE TAXI (2026-12-10) — `D-95`, `T-542`, `T-543`, `T-544`, `T-548`
+> ## 🚕 TOXI TAXI, EL FICHÍN DE TAXI (2026-12-10) — `D-95`, `T-542`, `T-543`, `T-544`, `T-548`, `T-551`, `T-552`
 >
 > **PR #122 abierto, y no se integra hasta que el usuario lo pruebe y lo pida**: rama `worktree-toxi-taxi`, sobre `main` en `dc3813b` (worktree
 > `.claude/worktrees/toxi-taxi`). Pedido del usuario: *"arma diseña y construi crazy toxi taxi el juego de la cancion toxi taxi una parodia del
@@ -38,6 +38,9 @@
 >   Detalle en la enmienda de `D-95`. **Sigue faltando lo mismo: el dedo y el oído de alguien en un teléfono.**
 > - **Otra ronda (`T-548`, 2026-12-19):** tránsito (toparse con un auto te frena y la sombra se arrima; la bocina los corre),
 >   pantalla completa en el teléfono con «Jugá», parado y de costado, y la portada que se juega sola. Enmienda de `D-95`.
+> - **Otra ronda (`T-551`, `T-552`, 2026-12-21):** desde la tercera noche cortan una calle por noche (obras, hasta cuatro);
+>   los detalles de una revisión en frío; y **en el celu se juega con el dedo: deslizar dobla y dos toques tocan bocina**,
+>   sin cruz ni botón, a pedido del usuario. Falta probar el doble toque con un dedo de verdad.
 >   De fondo, ahora suena «Motorpsico» en 8 bits, que trajo el usuario, en lugar del bajo inventado.
 >   Pesa 3,2 MB y no entra en la bajada sin señal: falta pasarla a mono con ffmpeg (no hay en la PC).
 > - **Para mirarlo sin jugar:** en `npm run dev`, `window.taxi.pilotar(5)` en la consola maneja solo.
