@@ -9,7 +9,7 @@
 
 > ## 👾 ALIEN DUCE INVADERS, FASES 0 A 4 Y RONDAS 1 A 3 (2026-12-17 AL 22) — `IDEA-17`, `D-96`, `US-13`
 >
-> Rama `worktree-matamarcianos`, PR #124, con `main` adentro hasta `4b3d7c9`. Pedido del usuario: *"Agrega una idea de juego con bastante
+> Rama `worktree-matamarcianos`, PR #124, con `main` adentro hasta `38bff6f`. Pedido del usuario: *"Agrega una idea de juego con bastante
 > prioridad, un space invaders con la nave de bondi a finisterre"*. `producto` la guardó como `IDEA-17` en
 > `PRD-backlog-ideas.md`, con **prioridad alta**: es la primera de las guardadas para pasar a `US-XX`.
 >
@@ -80,17 +80,30 @@
 > - **Pendiente:**
 >   - La prueba en un teléfono de verdad: la tira de mando con el dedo y el tema sonando.
 >   - Calibrar con gente cuánto dura cada oleada.
->   - Integrar el PR, cuando lo pruebes y lo pidas (ver la entrada 🔒 de más abajo).
+> - **Sale a `main` (2026-12-22):** el usuario levantó la espera de la entrada 🔒 para este juego, textual: *"Sale ahora"*.
 > - **Presupuesto** (medido contra la sesión de `D-94`): 3 a 5 M de tokens nuevos, 100 a 180 M leídos de caché, 0,6 a 1 M
 >   de salida, en 2 sesiones y 1 a 3 días.
 
 > ## 🎸 ¿QUÉ TIPO DE RICOTERO SOS?: RESPUESTAS QUE CONTESTAN (2026-12-21) — `D-105`
 >
-> **Sin integrar**, rama `worktree-ricotero-respuestas`. Pedido del usuario: había respuestas que no se entendían o no tenían que ver
+> **En `main`** por el PR #131 (2026-12-22), rama `worktree-ricotero-respuestas`. Pedido del usuario: había respuestas que no se entendían o no tenían que ver
 > con la pregunta, y la de la merca no decía si aceptabas. Vuelta 8 del banco (`src/data/dos-ejes.json`): 28 de 30 ítems
 > reescritos. El fernet, el porro y la merca ahora se aceptan o se pasan de frente, las dos bien (aceptar = luz, pasar =
 > oscuridad). `D-105` enmienda `D-62` puntos 2 y 3 (`D-103` y `D-104` los tomó el PR #130). Falta: que `contenido` ponga
 > al día `CNT-31` si quiere.
+
+> ## 🚌 ÚLTIMO BONDI: CUATRO CUADRAS MÁS, QUEDAN NUEVE (2026-12-19) — `D-94`, `T-549`
+>
+> **En `main`** por el PR #132 (2026-12-22), desde el worktree `.claude/worktrees/ultimo-bondi` (rama `worktree-ultimo-bondi`).
+> Pedido del usuario: *"Hace mas niveles de ultimo bondi a finisterre"*.
+>
+> - **Qué hay:** el apagón (`BON-06`), los techos (`BON-07`), la feria (`BON-08`) y la costanera con viento (`BON-09`), cada
+>   una con su cinemática, intercaladas para que la noche siga terminando en el amanecer y el mismo final. Al perder,
+>   "Seguí desde acá" retoma esa cuadra con tres vidas y los puntos en cero (2026-12-21).
+> - **Verificado:** el piloto pasa las nueve y junta los 45 naipes; mirado en el navegador a 375 × 812. `npm test` (2821), `check` y `build` en verde.
+> - **Falta:** jugarlas con el dedo, escuchar los cuatro tramos nuevos del tema, y el visto de `contenido` a las cuatro
+>   líneas.
+> - **Al integrar:** `worktree-matamarcianos` (#124) también toca `src/lib/bondi/sonido.ts`.
 
 > ## 📲 EL FICHÍN EN EL BOLSILLO (2026-12-18) — `D-100`, `D-101`, `T-547`
 >
@@ -128,10 +141,11 @@
 > - **Falta:** probarlo en un teléfono con sonido y con `navigator.share` de verdad, y el visto de `contenido` a los
 >   textos de `RETO`.
 
-> ## 🔒 TOXI TAXI (#122) Y ALIEN DUCE INVADERS (#124): NO SE INTEGRAN TODAVÍA (2026-12-18)
+> ## 🔒 TOXI TAXI (#122): NO SE INTEGRA TODAVÍA (2026-12-18)
 >
 > Decisión del usuario, textual: *"el toxi taxi y el space invader que todavia no sean accesibles al publico, no los probe
-> bien aun"*. Los dos PR quedan abiertos y no se fusionan hasta que él los pruebe y lo pida. También sigue sin integrar
+> bien aun"*. El #122 queda abierto y no se fusiona hasta que él lo pruebe y lo pida. Para Alien Duce invaders (#124)
+> levantó la espera el 2026-12-22: *"Sale ahora"*. También sigue sin integrar
 > el #126 (por fuera de la banda: falta el audio, y tiene que cambiar su
 > `D-98`, que ya es de «Jugá sin fin»).
 
