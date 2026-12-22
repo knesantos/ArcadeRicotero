@@ -5,11 +5,11 @@
 >
 > Regla: un estado **nunca baja por inferencia**. Solo el usuario degrada un estado.
 
-**Última actualización:** 2026-12-21
+**Última actualización:** 2026-12-22
 
 > ## 👾 ALIEN DUCE INVADERS, FASES 0 A 4 Y RONDAS 1 A 3 (2026-12-17 AL 22) — `IDEA-17`, `D-96`, `US-13`
 >
-> Rama `worktree-matamarcianos`, PR #124, con `main` adentro hasta `86dec34`. Pedido del usuario: *"Agrega una idea de juego con bastante
+> Rama `worktree-matamarcianos`, PR #124, con `main` adentro hasta `4b3d7c9`. Pedido del usuario: *"Agrega una idea de juego con bastante
 > prioridad, un space invaders con la nave de bondi a finisterre"*. `producto` la guardó como `IDEA-17` en
 > `PRD-backlog-ideas.md`, con **prioridad alta**: es la primera de las guardadas para pasar a `US-XX`.
 >
@@ -83,6 +83,14 @@
 >   - Integrar el PR, cuando lo pruebes y lo pidas (ver la entrada 🔒 de más abajo).
 > - **Presupuesto** (medido contra la sesión de `D-94`): 3 a 5 M de tokens nuevos, 100 a 180 M leídos de caché, 0,6 a 1 M
 >   de salida, en 2 sesiones y 1 a 3 días.
+
+> ## 🎸 ¿QUÉ TIPO DE RICOTERO SOS?: RESPUESTAS QUE CONTESTAN (2026-12-21) — `D-105`
+>
+> **Sin integrar**, rama `worktree-ricotero-respuestas`. Pedido del usuario: había respuestas que no se entendían o no tenían que ver
+> con la pregunta, y la de la merca no decía si aceptabas. Vuelta 8 del banco (`src/data/dos-ejes.json`): 28 de 30 ítems
+> reescritos. El fernet, el porro y la merca ahora se aceptan o se pasan de frente, las dos bien (aceptar = luz, pasar =
+> oscuridad). `D-105` enmienda `D-62` puntos 2 y 3 (`D-103` y `D-104` los tomó el PR #130). Falta: que `contenido` ponga
+> al día `CNT-31` si quiere.
 
 > ## 📲 EL FICHÍN EN EL BOLSILLO (2026-12-18) — `D-100`, `D-101`, `T-547`
 >
