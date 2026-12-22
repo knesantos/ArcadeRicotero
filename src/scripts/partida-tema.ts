@@ -67,6 +67,7 @@ import { duelo, marcaPropia, puntosDe, tiempoDelReto, type Lado } from '../lib/t
 import { Cronometro, duracion, total as sumarTiempos } from '../lib/tema/reloj.ts';
 import { claseDisco } from '../lib/tema/paleta.ts';
 import { armarVuelta } from '../lib/tema/vuelta.ts';
+import { abrirMemoria } from '../lib/tema/memoria.ts';
 import { anunciador } from '../lib/sitio/anunciar.ts';
 import { anuncioErrado, anuncioRevelacion } from '../lib/tema/anuncio.ts';
 import { nombreArchivo } from '../lib/tarjeta/plan.ts';
@@ -389,6 +390,9 @@ document.getElementById('jugar-sin-fin')?.addEventListener('click', () => {
   empezar();
 });
 
+/** Lo que ya sonó en este aparato (`D-108`). */
+const memoria = abrirMemoria(guardado());
+
 /** Los temas que pueden salir sorteados con lo que el jugador eligió. */
 function pozo(): Tema[] {
   return catalogo.filter((t) => t.jugable && (discoElegido === null || t.disco === discoElegido));
@@ -424,7 +428,9 @@ function buscables(): Tema[] {
  */
 function comenzar(): void {
   // El reto juega la vuelta del otro, tal cual vino: mismos temas, mismo orden (`D-97`).
-  ronda = reto ? [...reto.temas] : sinFin ? armarCola(pozo()) : armarVuelta(pozo());
+  // `D-108`: lo que sonó hace poco en este aparato va al final del sorteo.
+  const oidos = memoria.oidos();
+  ronda = reto ? [...reto.temas] : sinFin ? armarCola(pozo(), Math.random, oidos) : armarVuelta(pozo(), Math.random, oidos);
   fichas = FICHAS;
   indice = 0;
   puntaje = 0;
@@ -469,6 +475,9 @@ function arrancarTema(): void {
   // no cargar la pantalla.
   temaEnCurso = true;
   cronometro.arrancar();
+  // Sonó (o está por sonar): el del reto también cuenta.
+  const enCurso = ronda[indice];
+  if (enCurso) memoria.anotar(enCurso.slug);
   void precargar();
 }
 

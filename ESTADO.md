@@ -5,7 +5,17 @@
 >
 > Regla: un estado **nunca baja por inferencia**. Solo el usuario degrada un estado.
 
-**Última actualización:** 2026-12-18
+**Última actualización:** 2026-12-22
+
+> ## 🔀 «ADIVINÁ EL TEMA» YA NO REPITE (2026-12-22) — `D-108`, `T-553`
+>
+> Pedido del usuario: que ni el modo normal ni «sin fin» repitan siempre las mismas canciones en el mismo orden.
+> Rama `temas-sin-repetir`, sobre `origin/main`, en PR aparte y **sin integrar**.
+>
+> - **Qué hay:** `src/lib/tema/memoria.ts` recuerda en el teléfono lo que sonó; la mitad más nueva de cada nivel va al
+>   final del sorteo. «Sin fin» abre con 2 fáciles en vez de 8. El reto no cambia.
+> - **Medido (simulación):** de los primeros 5 temas de «sin fin», repetidos de la corrida anterior: 3,1 antes, 0 ahora.
+> - **Con el PR #127:** se fusionan solo con choques de documentos (ver el PR).
 
 > ## 📲 EL FICHÍN EN EL BOLSILLO (2026-12-18) — `D-100`, `D-101`, `T-547`
 >
