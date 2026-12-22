@@ -2139,7 +2139,7 @@
      - la cuenta: lo que tarda un número en llegar a su valor cuando suma (el puntaje, el
        reloj del resultado). La lee la isla; sube en escalones, no en un deslizamiento. */
   --duracion-golpe: 400ms;
-  --duracion-creditos: 7s; /* lo que tardan en subir los creditos del final de Skayboy y Poligirl: medio segundo por renglon */
+  --duracion-creditos: 10s; /* lo que tardan en subir los creditos del final de Skayboy y Poligirl: medio segundo por renglon */
   --duracion-inercia: 900ms;
   --duracion-cuenta: 600ms;
   /* INFORMACION, no movimiento (como `--pausa-eleccion`): lo que espera el audio nuevo despues

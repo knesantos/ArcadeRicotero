@@ -8680,3 +8680,27 @@ cubre lo mismo. Nadie la escuchó todavía: el volumen está puesto por medició
   caracteres), los ids, los polos y el sorteo. `CNT-30` y `CNT-31` (carpeta de `contenido`) citan los
   textos viejos como historia; manda `src/data/dos-ejes.json`.
 - **Verificación:** `node --test src/lib/dos-ejes/*.test.ts` (79 en verde).
+
+---
+
+## D-106 · Dieciocho niveles en Skayboy y Poligirl, en dos lados
+
+- **Fecha:** 2026-12-19
+- **Pedido del usuario, textual:** *"Hace mas niveles y puli skay boy y poli girl"*.
+- **Los seis nuevos** (`NIV-13` a `NIV-18`, escalón 3), todos de a dos: «Vos por abajo, yo por arriba»,
+  «Un paso vos, un paso yo», «Tirámela desde arriba», «Abajo no hay nada», «El que llega primero,
+  espera» y «Cerrá la puerta cuando salgas». Cada uno tiene su traza grabada (`CTR-18`) y cumple la
+  tolerancia de cuatro cuadros (`BR-29`); entre los dos se abren paso la misma cantidad de veces
+  (`BR-23.1`). No se tocó ninguno de los doce de antes.
+- **Las trazas largas se graban con guion.** La búsqueda ciega de `resolver-niveles.mjs` agota su
+  presupuesto en `NIV-16`, `NIV-17` y `NIV-18`. `scripts/guiar-nivel.mjs` la lleva por tramos y
+  graba el mismo renglón; el test las vuelve a jugar enteras, igual que a las otras.
+- **El menú muestra nueve niveles por vez, «Lado A» y «Lado B».** Los dieciocho juntos no entraban
+  en un teléfono parado sin desplazar. Abre del lado del nivel que toca. En la computadora, con el
+  tubo a x4, vuelve el nombre de cada nivel al lado del plano.
+- **La compuerta abierta se dibuja solo arriba.** Se dibujaba en cada celda del tramo y quedaba una
+  reja flotando en medio del paso, que parecía cerrada; `sala.txt` ya decía que iba una sola.
+- **Los créditos del final** duran 10 s: medio segundo por renglón, como antes, con seis más.
+- **Descartado:** la lista de dieciocho que se desplaza (en la primera pantalla no se ve que hay
+  más), y agrandar el tubo del teléfono parado a una escala que no es entera (rompe el pixel,
+  `ADR-08.3`).

@@ -28,6 +28,17 @@
 >   líneas.
 > - **Al integrar:** `worktree-matamarcianos` (#124) también toca `src/lib/bondi/sonido.ts`.
 
+> ## 🚪 SKAYBOY Y POLIGIRL: DIECIOCHO NIVELES (2026-12-19) — `D-106`, `T-550`
+>
+> **En `main`** por el PR #133 (2026-12-22), rama `worktree-skayboy-niveles`. Pedido: *"Hace mas niveles y puli skay boy y poli girl"*.
+>
+> - **Qué hay:** seis niveles nuevos (`NIV-13` a `NIV-18`) con su traza grabada; el menú en «Lado A» y «Lado B»; los
+>   nombres de los niveles a la vista en la computadora; la compuerta abierta dibujada como corresponde.
+> - **Verificado:** los seis jugados en Chromium sin ventana con sus trazas, tecla por tecla, y ganados; el menú en
+>   diez tamaños (entrada, lado B y pausa) y la
+>   pantalla completa en cinco, sin desplazar. Con `main` adentro: `npm test` (2857), `check` y `build` en verde.
+> - **Falta:** jugarlos de a dos en un teléfono de verdad, y el visto de `contenido` a los seis nombres.
+
 > ## 📲 EL FICHÍN EN EL BOLSILLO (2026-12-18) — `D-100`, `D-101`, `T-547`
 >
 > **En `main`** por el PR #129 (fusión `e1e5f3e`, 2026-12-20), rama `worktree-sin-conexion`. El sitio se pone en la pantalla de inicio como una app y los once juegos
