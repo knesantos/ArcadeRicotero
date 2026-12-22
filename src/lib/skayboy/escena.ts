@@ -430,7 +430,10 @@ export function tileDe(mundo: Mundo, t: Terreno | undefined, columna: number, fi
       return mundo.placas.find(en)?.pisada === true ? 'placaPisada' : 'placaLibre';
     case 'compuerta': {
       const g = mundo.compuertas.find((q) => q.columna === columna && fila >= q.desdeFila && fila <= q.hastaFila);
-      return g?.abierta === true ? 'compuertaAbierta' : 'compuertaCerrada';
+      if (g?.abierta !== true) return 'compuertaCerrada';
+      // Abierta, la reja está recogida contra su anclaje: solo la celda de arriba del tramo, y las
+      // otras son aire (`sala.txt`). En cada celda quedaba una reja flotando en medio del paso.
+      return fila === g.desdeFila ? 'compuertaAbierta' : null;
     }
   }
 }

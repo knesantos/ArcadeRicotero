@@ -217,6 +217,7 @@ import {
   actualDelMenu,
   enLaFila,
   fichasDelMenu,
+  ladoDelNumero,
   finDeNivel,
   momentoDe,
   mostrarFinDeNivel,
@@ -907,6 +908,19 @@ async function arrancar(): Promise<void> {
     }
   }
 
+  /** Da vuelta la lista: se ven los nueve niveles de ese lado y se marca su pestaña. */
+  function mostrarLado(lado: number): void {
+    for (const renglon of menu?.querySelectorAll<HTMLElement>('.fichas > li') ?? []) {
+      renglon.hidden = renglon.dataset.lado !== String(lado);
+    }
+    for (const pestana of menu?.querySelectorAll<HTMLElement>('.lado-niveles') ?? []) {
+      pestana.setAttribute('aria-pressed', String(pestana.dataset.lado === String(lado)));
+    }
+  }
+  for (const pestana of menu?.querySelectorAll<HTMLButtonElement>('.lado-niveles') ?? []) {
+    pestana.addEventListener('click', () => mostrarLado(Number(pestana.dataset.lado)));
+  }
+
   /** De dónde se abrió el menú: al cerrarlo, el foco vuelve ahí si sigue a la vista. */
   let abiertoDesde: HTMLElement | null = null;
 
@@ -914,6 +928,8 @@ async function arrancar(): Promise<void> {
     if (menu === null || menuAbierto()) return;
     soltarTodas();
     pintarMenu();
+    // Abre del lado del nivel que juega el botón grande.
+    mostrarLado(ladoDelNumero(enLaFila(banco.niveles, nivelDelBotonGrande(mundo, banco.niveles))?.numero ?? 1));
     esconderRotulo();
     abiertoDesde = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     menu.hidden = false;
