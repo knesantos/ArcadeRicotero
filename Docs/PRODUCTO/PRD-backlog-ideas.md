@@ -1,4 +1,4 @@
-# PRD — Backlog de ideas: quince fichas (`IDEA-01`..`IDEA-14` salvo la 12, más `IDEA-17` y `IDEA-18`), doce guardadas, tres promovidas, una nunca abierta
+# PRD — Backlog de ideas: quince fichas (`IDEA-01`..`IDEA-14` salvo la 12, más `IDEA-17` y `IDEA-18`), once guardadas, cuatro promovidas, una nunca abierta
 
 > **Consume:** pedido directo del usuario, 2026-08-22 (las diez ideas y la instrucción
 > transversal sobre los clones). `Docs/BRIEF.md` (riesgo 4, "Fuera de alcance"),
@@ -859,6 +859,11 @@ con dos versiones que no se promedian. Se mide, no se cita.
 
 ### IDEA-17 — Matamarcianos: la nave de Último bondi a Finisterre
 
+> **✅ Promovida a `US-13` (2026-12-17)** — `PRD-matamarcianos.md`, piso de siete oleadas y
+> diecisiete bichos, `BR-41`..`BR-45`. Las decisiones del usuario están en `D-96`. La ficha se
+> queda como registro de qué se sabía al tomarla; las dos correcciones que `D-96` pidió están
+> hechas abajo.
+
 **Tal cual la dijo el usuario (2026-12-17):** *"Agrega una idea de juego con bastante
 prioridad, un space invaders con la nave de bondi a finisterre"*.
 **Prioridad: alta, pedida por el usuario.** Es la primera de las guardadas en la fila para
@@ -881,13 +886,15 @@ de tapas; la cúpula, inspirada en la caja de Chivas Regal, es testimonio del In
   `bondi-ojo-vidrio.webp`, los dos cortes del ojo de buey del portal de noviembre (`D-85`;
   el README no los lista). La nave es referencia, **no sprite**: ver abajo.
 - El fichín ya tiene su convención, pixel adentro del área de juego e imprenta afuera
-  (`D-41`), y su motor, Kaplay 3001.0.19 pineado (`ADR-08`,
-  `Docs/ARQ/ARQ-motor-de-juego.md`). `RES-62` ya leyó las licencias de los motores.
+  (`D-41`). **Corregido el 2026-12-17:** el motor no es Kaplay. Es el molde propio de `D-94`:
+  un mundo puro de paso fijo en `src/lib/bondi/`, figuras en grilla de caracteres, sonido
+  sintetizado y un piloto que juega en los tests.
 
-**¿Esto es `IDEA-04` con otra mecánica?** Misma nave, otro juego, y toma número propio con el
-criterio de `IDEA-14`. En `IDEA-04` el bondi es la meta: plataformas para llegar a tomarlo.
-Acá el bondi es el jugador y es el que dispara. Verbo, control y diseño de nivel distintos. Lo
-que comparten, el skin de la tapa y el motor, se paga una sola vez.
+**¿Esto es `IDEA-04` con otra mecánica?** Misma nave, otro juego. **Corregido el 2026-12-17:**
+`IDEA-04` ya no está guardada: es el plataformas de `D-94`, construido y en `main`. En él el
+bondi es la meta (llegar a colgarse). Acá el bondi es el jugador y es el que dispara. Verbo,
+control y diseño de nivel distintos. Lo que comparten, la paleta, el sonido sintetizado y el
+molde del motor, se paga una sola vez.
 
 **A resolver antes de promoverla:**
 - **Qué son los invasores, en el idioma del proyecto.** No lo decido. Candidatos que el repo
@@ -949,7 +956,7 @@ lo que se compara lo cantado. No sumo ningún dato nuevo.
 | `IDEA-11` | Mayor o menor con palabras del cancionero | original (género conocido, motor mínimo) | `cancionero.json` (104 temas), `UX-02` | ✅ **promovida a `US-10`**, ampliada por el usuario a preguntas de número de toda la banda (`D-48`, `PRD-mas-o-menos.md`) |
 | `IDEA-13` | Supabase: correcciones, puntajes, jugadores | infraestructura (no es juego) | `CTR-10` (transporte detrás de interfaz) | correcciones no choca; puntajes remite a `D-15`; jugadores choca con `D-14`/Fuera de alcance — entra solo como id anónimo, nunca como cuenta |
 | `IDEA-14` | Skayboy y Poligirl: dos personajes, una puerta, cielo e infierno | clon vestido | el molde de página y el cascarón, `tokens.css`, `src/lib/tarjeta/`, las ocho licencias ya leídas (`RES-62`) y el ensayo de arte hecho (`public/arte/ensayo/`) | ✅ **promovida a `US-09`** (2026-09-16, ciclo 15 — `PRD-skayboy-y-poligirl.md`, piso de seis niveles 2/2/2). El choque del arte se resolvió por otro lado: `D-41` metió el pixel art adentro del área de juego y dejó la imprenta afuera, así que lo que falta no es una excepción al README sino **la convención del pixel**, que sigue sin escribirse |
-| `IDEA-17` | Matamarcianos: la nave de Último bondi a Finisterre (**prioridad alta**, pedida por el usuario) | clon vestido | paleta de la tapa en `tokens.css`, `bondi-interplanetario.png` y el ojo de buey, convención del pixel (`D-41`), Kaplay (`ADR-08`), `RES-62` | quiénes son los invasores; controles a una mano; música en partida (`D-37` punto 4, `D-39` solo cubre `IDEA-14`) |
+| `IDEA-17` | Matamarcianos: la nave de Último bondi a Finisterre (**prioridad alta**, pedida por el usuario) | clon vestido | paleta de la tapa en `tokens.css`, `bondi-interplanetario.png`, convención del pixel (`D-41`), el molde del motor de `D-94` | ✅ **promovida a `US-13`** (2026-12-17, `PRD-matamarcianos.md`, piso de 7 oleadas y 17 bichos; `D-96` resolvió invasores, sonido y vidas). Falta el nombre (`CNT-43`) y el mp3 entero de *Alien Duce* |
 | `IDEA-18` | Adiviná el tema cantando al micrófono, sin opciones | original (modo de `US-02`) | motor de `US-02`, `cancionero.json` | reconocer canto sin backend; tolerancia que no castigue al que sabe; el micrófono no puede ser la única puerta |
 
 ## Preguntas abiertas al usuario
