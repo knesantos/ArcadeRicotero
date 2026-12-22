@@ -7,6 +7,13 @@
 
 **Última actualización:** 2026-12-22
 
+> ## 🏷️ RELEASE v1.1.0: TOXI TAXI Y ALIEN DUCE INVADERS (2026-12-22)
+>
+> Todo lo que estaba abierto entró a `main` y está publicado: PR #131, #132, #133, #122, #127, #126, #135, #124, #134,
+> #136 y #137. Son trece juegos; los nuevos son Toxi Taxi y Alien Duce invaders. Es 1.1 y no 2.0 porque lo demás ya
+> estaba en el sitio, sin release.
+> **Queda afuera el #130** (la tabla de los diez mejores): espera que el usuario pase la tabla a su cuenta de Cloudflare.
+
 > ## 🔓 TOXI TAXI (#122) Y ALIEN DUCE INVADERS (#124): PROBADOS, SE INTEGRAN (2026-12-22)
 >
 > Estuvieron frenados desde el 2026-12-18 (*"no los probe bien aun"*). El 2026-12-22 el usuario dio el visto: *"ya probe
