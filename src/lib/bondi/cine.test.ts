@@ -30,7 +30,11 @@ test('hay una cinemática antes de cada cuadra, y una más para el final', () =>
   assert.equal(cineAntesDe(banco.niveles.length), null, 'después de la última no hay otra cuadra que presentar');
   assert.ok(CINES.final.length >= 3, 'el final se cuenta en más de un plano');
   assert.equal(vistas.size + 1, TODAS.length, 'no queda ninguna función escrita que nadie pase');
-  assert.equal(CUADRAS.length, banco.niveles.length, 'cada cuadra tiene su nombre');
+  assert.deepEqual(
+    CUADRAS.map((c) => c.id),
+    banco.niveles.map((n) => n.id),
+    'cada cuadra tiene su nombre, y en el mismo orden',
+  );
 });
 
 test('cada plano tiene su línea, y no sobra ninguna', () => {

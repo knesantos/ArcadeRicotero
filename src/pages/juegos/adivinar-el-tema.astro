@@ -23,7 +23,8 @@ import '../../styles/tokens.css';
 import '../../styles/juego.css';
 import '../../styles/sitio.css';
 import { catalogo, type Manifiesto } from '../../lib/tema/catalogo.ts';
-import { PANTALLA_0, PARTIDA } from '../../lib/tema/copy.ts';
+import { PANTALLA_0, PARTIDA, SIN_FIN } from '../../lib/tema/copy.ts';
+import { LLEVATELO } from '../../lib/sin-conexion/copy.ts';
 import Cabeza from '../../components/Cabeza.astro';
 import FranjaEnX from '../../components/FranjaEnX.astro';
 import PieImprenta from '../../components/PieImprenta.astro';
@@ -36,6 +37,8 @@ import { ESCALERA } from '../../lib/tema/escalera.ts';
 import manifiesto from '../../data/adivinar-tema.json';
 import cancionero from '../../data/cancionero.json';
 import setlistfm from '../../data/setlistfm.json';
+import spotify from '../../data/spotify.json';
+import type { EscuchasCitadas } from '../../lib/escuchas.ts';
 import type { ConteoCitado } from '../../lib/en-vivo.ts';
 import { catalogoPorFuera, POZO_POR_FUERA, type DatosPorFuera } from '../../lib/tema/por-fuera.ts';
 import porFuera from '../../data/por-fuera.json';
@@ -50,7 +53,10 @@ const conLetra = (cancionero as { temas: Array<{ slug: string; titulo: string }>
 // son Faciles. Las vistas de YouTube ya no entran a este juego: son otra cuenta.
 const conteo: ConteoCitado = (setlistfm as { conteo: ConteoCitado }).conteo;
 
-const cat = catalogo(manifiesto as unknown as Manifiesto, conLetra, conteo);
+// `D-99`: y las reproducciones de Spotify que cita kworb, combinadas por puesto.
+const escuchas: EscuchasCitadas = spotify.escuchas;
+
+const cat = catalogo(manifiesto as unknown as Manifiesto, conLetra, conteo, escuchas);
 const hayAudio = cat.jugables > 0;
 
 // `D-109`: el nivel "Por fuera de la banda" — los Fundamentalistas, Skay y los inéditos. Su
@@ -209,7 +215,13 @@ const bajadaCorta = (() => {
                     lector de pantalla, que asi se entera cuando la eleccion cambia. */}
                 <p id="cuantos" class="solo-lector" aria-live="polite">{PANTALLA_0.hay(cat.jugables)}</p>
                 <button id="jugar" class="primario" type="button">{PANTALLA_0.boton}</button>
+                {/* `D-98`: el modo sin fin. Va al lado de "Empezá" y no en otra pantalla: es el
+                    mismo juego con otra regla de salida, y la regla entra en un renglón. */}
+                <button id="jugar-sin-fin" class="secundario sin-fin-boton" type="button" aria-describedby="sin-fin-regla">{SIN_FIN.boton}</button>
+                <p id="sin-fin-regla" class="sin-fin-regla">{SIN_FIN.regla}</p>
               </div>
+              {/* Debajo del botón y no arriba: la primera pantalla está medida (`UX-24`). */}
+              <a class="sin-senal" href="/llevatelo/">{LLEVATELO.puertaTema}</a>
             </>
           ) : (
             <div class="feedback no falta-audio">
@@ -312,12 +324,30 @@ const bajadaCorta = (() => {
        * juego que promete dos minutos. Pegado abajo, el que entra y toca "Empeza" sin
        * mirar la lista juega con todos los discos, que es el default correcto.
        */
+      /* `D-98`: el segundo botón va pegado al primero, más bajo, y la regla debajo en chico. */
+      .sin-fin-boton {
+        min-height: var(--toque-min);
+        margin-top: 0;
+      }
+      .sin-fin-regla {
+        margin: 4px 0 0;
+        font-size: 0.8rem;
+        color: var(--texto-tenue);
+        text-align: center;
+      }
       .arranque {
         position: sticky;
         bottom: 0;
         z-index: 3;
         padding-bottom: var(--espacio-1);
         background: var(--fondo);
+      }
+      .sin-senal {
+        display: block;
+        min-height: var(--toque-min);
+        line-height: var(--toque-min);
+        text-align: center;
+        color: var(--texto-tenue);
       }
       /* La tecla de arrancar, como las de la partida: al apretar baja 2 px y la tinta se
          aclara un poco. Sin canto debajo (`D-64`, la sombra salió de todos lados). */

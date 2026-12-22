@@ -194,6 +194,7 @@ import {
 } from '../lib/skayboy/escena.ts';
 import { cargarAvance, guardarPasado } from '../lib/skayboy/avance.ts';
 import { armarEfectos, sonar } from '../lib/skayboy/sonido.ts';
+import { prepararMusica, sostenerMusica } from '../lib/audio/ocho-bits.ts';
 import { despertarSalida } from '../lib/audio/contexto.ts';
 import { ruidosPrendidos, sonarEfecto, type Efecto as Ruido } from '../lib/audio/efectos.ts';
 import { armarInterruptorDeRuidos } from './jugo.ts';
@@ -216,6 +217,7 @@ import {
   actualDelMenu,
   enLaFila,
   fichasDelMenu,
+  ladoDelNumero,
   finDeNivel,
   momentoDe,
   mostrarFinDeNivel,
@@ -461,14 +463,13 @@ function escucharTeclas(): void {
    El sonido: se arma con el primer toque de la partida (`CTR-17`)
    ========================================================================== */
 
+/** La música va directo al parlante, de fondo: los efectos pasan por arriba. */
+const NIVEL_MUSICA = 0.33;
+
 /**
- * Los tres efectos suenan desde el primer toque, sin interruptor.
- *
- * Hasta el 2026-10-01 se armaban con la cinta y se soltaban con ella (`CTR-17.5`): con la
- * cinta apagada este juego se jugaba en silencio entero. La cinta se sacó del sitio, y
- * dejarlo como estaba con ella apagada era dejarlo mudo para siempre. Así que suena como
- * sonaba con la cinta prendida —los efectos, sin la cama abajo— y **no hay un control propio
- * para callarlo**: si hace falta, es una decisión que todavía no se tomó.
+ * Los tres efectos y la música de 8 bits (`D-101`) suenan desde el primer toque. La tecla de sonido
+ * del menú calla todo junto. La música se sostiene desde el tic de la partida: en el menú y en pausa
+ * no suena.
  *
  * El contexto se construye acá, **adentro del gesto**, con `despertarSalida()`: ningún
  * navegador deja sonar nada que no haya pedido una persona, y `sonido.ts` solo mira el que
@@ -480,6 +481,8 @@ function escucharTeclas(): void {
 function engancharEfectos(): void {
   const eventos = ['pointerup', 'keydown'] as const;
   const despertar = (): void => {
+    // Con el sonido apagado la música no se baja: se prepara si lo prende (abajo, en el menú).
+    if (ruidosPrendidos()) prepararMusica();
     void despertarSalida().then((estado) => {
       // Corriendo, o sin Web Audio: un toque más no cambia nada, y se deja de escuchar.
       if (estado === null || estado === 'running') {
@@ -905,6 +908,19 @@ async function arrancar(): Promise<void> {
     }
   }
 
+  /** Da vuelta la lista: se ven los nueve niveles de ese lado y se marca su pestaña. */
+  function mostrarLado(lado: number): void {
+    for (const renglon of menu?.querySelectorAll<HTMLElement>('.fichas > li') ?? []) {
+      renglon.hidden = renglon.dataset.lado !== String(lado);
+    }
+    for (const pestana of menu?.querySelectorAll<HTMLElement>('.lado-niveles') ?? []) {
+      pestana.setAttribute('aria-pressed', String(pestana.dataset.lado === String(lado)));
+    }
+  }
+  for (const pestana of menu?.querySelectorAll<HTMLButtonElement>('.lado-niveles') ?? []) {
+    pestana.addEventListener('click', () => mostrarLado(Number(pestana.dataset.lado)));
+  }
+
   /** De dónde se abrió el menú: al cerrarlo, el foco vuelve ahí si sigue a la vista. */
   let abiertoDesde: HTMLElement | null = null;
 
@@ -912,6 +928,8 @@ async function arrancar(): Promise<void> {
     if (menu === null || menuAbierto()) return;
     soltarTodas();
     pintarMenu();
+    // Abre del lado del nivel que juega el botón grande.
+    mostrarLado(ladoDelNumero(enLaFila(banco.niveles, nivelDelBotonGrande(mundo, banco.niveles))?.numero ?? 1));
     esconderRotulo();
     abiertoDesde = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     menu.hidden = false;
@@ -1093,6 +1111,7 @@ async function arrancar(): Promise<void> {
       if (vidriera !== null) sentirGolpes(sentir(memoria, vidriera.mundo, avanzarVidriera(vidriera, k.dt())), false);
       return;
     }
+    if (ruidosPrendidos()) sostenerMusica(NIVEL_MUSICA);
     // Las teclas se leen una vez por tic y valen para todos los cuadros de ese tic (ADR-09.1).
     const mandos = {
       [COLUMNA.izquierda]: mandoDe('izquierda'),
@@ -1137,7 +1156,11 @@ async function arrancar(): Promise<void> {
   // sus palabras. Lo hace la hoja con esta clase; con movimiento reducido queda prendido de una.
   document.querySelector('.fichin')?.classList.add('fichin--prendido');
   // La tecla de los ruidos, en el tablero del menú: el mismo interruptor de los otros juegos.
-  menu?.querySelector('.menu-accion')?.append(armarInterruptorDeRuidos({ apagar: MENU.ruidosApagar, prender: MENU.ruidosPrender }));
+  const teclaDeSonido = armarInterruptorDeRuidos({ apagar: MENU.ruidosApagar, prender: MENU.ruidosPrender });
+  teclaDeSonido.addEventListener('click', () => {
+    if (ruidosPrendidos()) prepararMusica();
+  });
+  menu?.querySelector('.menu-accion')?.append(teclaDeSonido);
   // Y el juego abre con el menú (`D-61` punto 1): el nivel ya está armado y dibujado atrás, y el
   // botón grande lo juega.
   abrirMenu();

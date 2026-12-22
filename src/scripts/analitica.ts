@@ -20,4 +20,13 @@
  */
 import { inject } from '@vercel/analytics';
 
-if (import.meta.env.PROD) inject({ mode: 'production', framework: 'astro' });
+/**
+ * Se mide una de cada diez páginas abiertas: cada vista se cobra, y con el sitio lleno medirlas
+ * todas era de lo que más costaba. Para leer el tablero, las vistas van por diez; el orden de
+ * las pantallas y de dónde llega la gente se sigue viendo igual. Con 1 se mide todo.
+ */
+const PARTE_QUE_SE_MIDE = 0.1;
+
+if (import.meta.env.PROD && Math.random() < PARTE_QUE_SE_MIDE) {
+  inject({ mode: 'production', framework: 'astro' });
+}

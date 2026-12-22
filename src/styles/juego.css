@@ -741,6 +741,25 @@ a.secundario {
   );
 }
 
+/* Las fichas de la corrida sin fin (`D-98`). Son monedas de fichín: redondas, y llenas con la
+   tinta del disco de la sección, no con la del acierto — una ficha en la mano no es un tema
+   sacado. La que se fue se tacha con la raya del error: forma además de tinta (`UX-01`). */
+.vuelta-casillas--fichas .vuelta-casilla {
+  width: 0.9rem;
+  height: 0.9rem;
+  border-radius: 50%;
+  rotate: 0deg;
+}
+
+.vuelta-casillas--fichas .vuelta-casilla--ok {
+  border-color: var(--tinte-tecla, var(--cat-mitologia));
+  background: var(--tinte-tecla, var(--cat-mitologia));
+}
+
+.vuelta-casillas--fichas .vuelta-casilla--no {
+  border-style: dashed;
+}
+
 /* ---- Los renglones de lo que ya gastaste ----
    Papel con renglones, que es idioma del sitio: cada intento es una linea que se
    escribe. Cada renglon lleva a la derecha el audio con el que se jugo, que es lo que lo
@@ -10948,6 +10967,236 @@ body:has(.juego-completar > #partida:not([hidden])) {
   color: var(--texto);
   font-size: 0.9rem;
 }
+
+/* ======================================================================================
+ * El reto de "Adiviná el tema" (`D-97`)
+ *
+ * Mismo idioma que el resto: sello de goma, borde grueso, giro a mano, tinta plana. Sin
+ * sombra (`D-64`). Acierto y error no se disfrazan: lo que ganaste va en `--acento-3`, lo que
+ * perdiste en `--acento-4`, y siempre con su símbolo y su palabra al lado. Va antes de
+ * "Ponelos en fila" por lo mismo que "Más o menos": el test de `BR-22` lee de `.ponelos {`
+ * al final y ahí no admite esos dos.
+ * ====================================================================================== */
+
+/* La portada de un reto: el reto ya trae sus temas, así que ni el disco ni «Jugá sin fin» van. */
+.portada--reto :is(.elegi, .pozos--todos, .pozos-plegado, .sin-fin-boton, .sin-fin-regla) {
+  display: none;
+}
+
+/* Quién te reta: la línea que canta, estampada como un sello grande. */
+.reto-reta {
+  justify-self: start;
+  width: fit-content;
+  margin: var(--espacio-1) 0 0;
+  padding: 0.2rem 0.7rem;
+  border: var(--linea) solid var(--marca-rojo);
+  border-radius: 3px;
+  color: var(--marca-rojo);
+  font-family: var(--fuente-rotulada);
+  font-size: 1.6rem;
+  line-height: 1.2;
+  text-transform: uppercase;
+  rotate: -3deg;
+}
+
+.reto-propia {
+  text-align: center;
+}
+
+/* La largada: la cuenta tapa la portada entera, sobre el fondo de tinta. */
+.largada {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  background: var(--fondo);
+}
+
+.largada-numero {
+  margin: 0;
+  color: var(--texto);
+  font-family: var(--fuente-rotulada);
+  font-size: clamp(7rem, 45vw, 14rem);
+  line-height: 1;
+  rotate: -4deg;
+}
+
+.largada-numero--ya {
+  padding: 0 0.15em;
+  border: calc(var(--linea) * 3) solid var(--marca-rojo);
+  border-radius: 3px;
+  color: var(--marca-rojo);
+  text-transform: uppercase;
+  rotate: 3deg;
+}
+
+/* El reloj a la vista, debajo de la cabecera: vos contra la marca. */
+.reloj-reto {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--espacio-1);
+  margin: 0 0 var(--espacio-2);
+  font-family: var(--fuente-rotulada);
+  font-size: 1.4rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.reloj-reto-vos {
+  min-width: 5.5ch;
+}
+
+.reloj-reto-quien {
+  font-family: var(--fuente);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--texto-tenue);
+}
+
+.reloj-reto-rival {
+  margin-left: auto;
+  color: var(--texto-tenue);
+  font-size: 1.1rem;
+}
+
+/* El duelo, arriba del resultado. */
+.duelo {
+  margin: var(--espacio-2) 0;
+  padding: var(--espacio-2);
+  border: var(--linea) solid var(--borde);
+  border-radius: 3px;
+  rotate: -0.6deg;
+}
+
+.duelo--vos { border-color: var(--acento-3); }
+.duelo--rival { border-color: var(--acento-4); }
+
+.duelo-veredicto {
+  margin: 0;
+  font-family: var(--fuente-rotulada);
+  font-weight: 400;
+  font-size: 1.9rem;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.duelo--vos .duelo-veredicto { color: var(--acento-3); }
+.duelo--rival .duelo-veredicto { color: var(--acento-4); }
+
+.duelo-por,
+.duelo-regla {
+  margin: 0.3rem 0 0;
+  color: var(--texto-tenue);
+  font-size: 0.9rem;
+}
+
+.duelo-marcas {
+  display: grid;
+  gap: 0.3rem;
+  margin: var(--espacio-2) 0;
+}
+
+.duelo-lado {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 var(--espacio-1);
+  padding: 0.3rem 0.5rem;
+  border: 2px solid var(--borde);
+  border-radius: 3px;
+}
+
+.duelo-lado--gana {
+  border-color: currentColor;
+}
+
+.duelo-quien {
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.duelo-marca {
+  margin: 0;
+  font-family: var(--fuente-rotulada);
+  font-variant-numeric: tabular-nums;
+}
+
+.duelo-temas {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.duelo-tema {
+  padding: 0.4rem 0;
+  border-bottom: 2px solid var(--borde);
+}
+
+.duelo-tema-cabeza {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--espacio-1);
+  margin: 0 0 0.15rem;
+}
+
+.duelo-tema-titulo {
+  color: var(--tinta-disco, var(--texto));
+  font-weight: 700;
+}
+
+.duelo-tema-quien {
+  flex: none;
+  padding: 0 0.4rem;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  rotate: 2deg;
+}
+
+.duelo-tema--vos .duelo-tema-quien { color: var(--acento-3); }
+.duelo-tema--rival .duelo-tema-quien { color: var(--acento-4); }
+.duelo-tema--empate .duelo-tema-quien { color: var(--texto-tenue); }
+
+.duelo-tema-lado {
+  margin: 0;
+  color: var(--texto-tenue);
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Mandar el reto: el nombre, opcional, y el botón. */
+.reto-mandar {
+  display: grid;
+  gap: 0.35rem;
+  width: 100%;
+}
+
+.reto-nombre-rotulo {
+  color: var(--texto-tenue);
+  font-size: 0.85rem;
+}
+
+.reto-nombre {
+  min-height: var(--toque-min);
+  padding: 0 0.6rem;
+  border: var(--linea) solid var(--borde);
+  border-radius: 3px;
+  background: var(--fondo);
+  color: var(--texto);
+  font: inherit;
+}
+
+.reto-nombre:focus-visible {
+  outline: var(--linea) solid var(--acento);
+  outline-offset: 2px;
+}
+
 
 /* ==========================================================================
    Más o menos: las fichas (ronda de pulida, 2026-11-20).

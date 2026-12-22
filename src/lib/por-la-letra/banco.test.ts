@@ -21,6 +21,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import Ajv2020 from 'ajv/dist/2020.js';
 import { repartirEnTercios, type ConteoCitado } from '../en-vivo.ts';
+import { combinarConteos, type EscuchasCitadas } from '../escuchas.ts';
 import { ORDEN_DIFICULTAD } from '../escalonar.ts';
 import { armarRonda, FACILES_POR_RONDA, LARGO_RONDA } from './ronda.ts';
 
@@ -43,6 +44,11 @@ const leerJson = <T>(ruta: string): T => JSON.parse(readFileSync(ruta, 'utf-8'))
 
 const BANCO = leerJson<Banco>('src/data/por-la-letra.json');
 const CONTEO = leerJson<{ conteo: ConteoDelArchivo }>('src/data/setlistfm.json').conteo;
+/** `D-99`: las escuchas de Spotify que cita kworb, combinadas por puesto con el conteo. */
+const ESCUCHAS = leerJson<{ escuchas: EscuchasCitadas }>('src/data/spotify.json').escuchas;
+/** Las escuchas sin la línea de un tema, para los casos en que un tema pierde su número en las dos fuentes. */
+const escuchasSin = (slug: string): EscuchasCitadas => ({ ...ESCUCHAS, temas: ESCUCHAS.temas.filter((t) => t.slug !== slug) });
+
 
 /** Una copia profunda del banco real, para tocarla en un solo campo. */
 const copia = (): Banco => structuredClone(BANCO);
@@ -57,7 +63,7 @@ const CUOTA_FACILES = 15;
  * Lo que distingue un banco al día de uno viejo o tocado a mano. Lista vacía = el banco es
  * exactamente lo que da la regla con el conteo vigente.
  */
-function problemasDelBanco(banco: Banco, conteo: ConteoDelArchivo): string[] {
+function problemasDelBanco(banco: Banco, conteo: ConteoDelArchivo, escuchas: EscuchasCitadas = ESCUCHAS): string[] {
   const problemas: string[] = [];
   const correr = ' Corré `npm run generar-por-la-letra`.';
 
@@ -68,7 +74,8 @@ function problemasDelBanco(banco: Banco, conteo: ConteoDelArchivo): string[] {
     );
   }
 
-  const regla = repartirEnTercios(new Set(banco.items.map((i) => i.slug)), conteo);
+  const pozo = new Set(banco.items.map((i) => i.slug));
+  const regla = repartirEnTercios(pozo, combinarConteos(pozo, conteo, escuchas));
   const sinConteo = new Set(regla.sinConteo);
   for (const i of banco.items) {
     const debe = regla.porSlug.get(i.slug);
@@ -108,7 +115,7 @@ test('t14 en rojo: un tema que perdió su línea en el conteo pasa a dificil y s
   // Se saca del conteo la línea de un Fácil: la regla lo manda a Difícil y lo marca.
   const facil = BANCO.items.find((i) => i.dificultad === 'facil')!;
   const sinLinea = { ...CONTEO, temas: CONTEO.temas.filter((l) => l.slug !== facil.slug) };
-  const dice = problemasDelBanco(BANCO, sinLinea).join('\n');
+  const dice = problemasDelBanco(BANCO, sinLinea, escuchasSin(facil.slug)).join('\n');
   assert.match(dice, new RegExp(`dice en-vivo y tendría que decir sin-conteo`));
   assert.equal(repartirEnTercios(new Set([facil.slug]), sinLinea).porSlug.get(facil.slug), 'dificil');
 });

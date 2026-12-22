@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ricotaarcade.local/schema/taxi/1",
+  "title": "D-95 — La ciudad de Toxi Taxi",
+  "comment": "Lo que este schema NO hace: no sabe si un caracter del mapa está en la leyenda, ni si cada lugar aparece una sola vez y tiene una calle al lado, ni si la ciudad tiene un callejón sin salida. Eso vive en `src/lib/taxi/ciudad.ts` (`problemasDeLaCiudad`). Y si la partida se puede jugar y termina lo contesta el piloto (`src/lib/taxi/piloto.ts`), jugándola.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["juego", "version", "tema", "leyenda", "lugares", "arranque", "jaula", "mapa"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "juego": { "const": "taxi" },
+    "version": { "const": 1 },
+    "tema": {
+      "comment": "El slug del tema del cancionero del que sale el juego.",
+      "const": "toxi-taxi"
+    },
+    "leyenda": {
+      "comment": "Qué es cada caracter del mapa. Es para el que lee el mapa: el juego no la usa.",
+      "type": "object",
+      "minProperties": 3,
+      "propertyNames": { "type": "string", "minLength": 1, "maxLength": 1 },
+      "additionalProperties": { "type": "string", "minLength": 1 }
+    },
+    "lugares": {
+      "comment": "Los lugares donde sube y baja el pasaje. La letra es la del mapa; el nombre que se lee vive en `taxi/copy.ts`, por el id.",
+      "type": "array",
+      "minItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["letra", "id"],
+        "properties": {
+          "letra": { "type": "string", "pattern": "^[A-Z]$" },
+          "id": { "enum": ["terminal", "zoo", "optica", "bodegon", "plaza", "kiosco", "cancha", "mercado"] }
+        }
+      }
+    },
+    "arranque": {
+      "comment": "El id del lugar donde espera el taxi al empezar.",
+      "type": "string"
+    },
+    "jaula": {
+      "comment": "El id del lugar donde la fiera no sube ni baja nunca: de ahí se escapó.",
+      "type": "string"
+    },
+    "mapa": {
+      "comment": "La ciudad vista desde arriba, un renglón por fila. Todas las filas miden lo mismo.",
+      "type": "array",
+      "minItems": 9,
+      "maxItems": 40,
+      "items": { "type": "string", "minLength": 9, "maxLength": 48 }
+    }
+  }
+}
