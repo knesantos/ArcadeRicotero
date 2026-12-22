@@ -3,6 +3,7 @@ name: arquitectura
 description: Elige el motor de audio, el motor de juego y el schema-contrato que valida los archivos técnicos, dejando alternativas descartadas y sus consecuencias por escrito. Usar cuando haya que fijar un contrato o resolver una decisión de audio o de motor.
 tools: Read, Write, Edit, Glob, Grep
 model: opus
+effort: high
 color: purple
 ---
 

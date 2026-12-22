@@ -18,13 +18,11 @@ export const PANTALLA_0 = {
   titulo: 'Más o menos',
   /**
    * Regla de las dos líneas: el título ya nombra el juego, así que el subtítulo es el que
-   * canta. Primera frase, ocho palabras.
+   * canta. Una frase sola desde `D-93`.
    */
-  subtitulo:
-    'Dos fichas, y una está boca abajo. Decí si la tapada es más o menos que la otra, ' +
-    'y seguí hasta que le erres una.',
-  /** Registro 3: de dónde salen los números, seco y corto (`UX-34` §3.1). */
-  fuentes: 'Los números salen de fichas de investigación, del cancionero del sitio y de setlist.fm, donde la gente anota qué sonó en cada recital.',
+  subtitulo: 'Más o menos, hasta que le erres una.',
+  /** Registro 3: de dónde salen los números (`UX-34` §3.1). Desde `D-93` va en los créditos del pie. */
+  fuentes: 'Los números salen de Wikipedia, del libro del Indio, del cancionero del sitio y de setlist.fm, donde la gente anota qué sonó en cada recital.',
   boton: 'Jugá',
   /**
    * Lo que dice la entrada cuando alguien llega por el desafío de un amigo. La racha es
@@ -190,17 +188,17 @@ export const UNIDADES = {
 
 /** Las líneas de fuente (registro 3) de las familias derivadas. */
 export const FUENTES = {
-  discos: 'la lista de temas de cada disco (ficha RES-20).',
-  duracion: 'lo que dura cada tema en el disco (ficha RES-20).',
+  discos: 'Wikipedia, la lista de temas de cada disco.',
+  duracion: 'Wikipedia, lo que dura cada tema en el disco.',
   /** El total real cargado en setlist.fm, no un número fijo (256 hoy, `RES-90`). */
   enVivo: (totalSetlists: number) => `Según setlist.fm, sobre ${totalSetlists} listas de recitales de los Redondos que cargó la gente.`,
   /** Cuántos de los 105 tienen letra en el cancionero (hoy, 100). */
   palabra: (temasContados: number, total: number) =>
     `Del cancionero del sitio, sobre ${temasContados} de los ${total} temas.`,
-  /** Un dato con ficha: "Fuente: ficha RES-100 de la investigación del sitio." */
-  hecho: (ficha: string) => `${PARTIDA.fuente(`ficha ${ficha} de la investigación del sitio`)}.`,
-  /** Un dato `segun`: nombra a quien lo dijo, y la ficha. */
-  segun: (quien: string, ficha: string) => `${PARTIDA.segun(quien)} (ficha ${ficha} de la investigación del sitio).`,
+  /** Un dato con fuente: "Fuente: Wikipedia." */
+  hecho: (nombres: string) => `${PARTIDA.fuente(nombres)}.`,
+  /** Un dato `segun`: nombra a quien lo dijo, y dónde. */
+  segun: (quien: string, nombres: string) => `${PARTIDA.segun(quien)} (${nombres}).`,
 } as const;
 
 /**

@@ -14,14 +14,17 @@
 import '../../styles/tokens.css';
 import '../../styles/juego.css';
 import '../../styles/sitio.css';
+import '../../styles/escritorio.css';
 import { cargarBanco, type BancoCrudo } from '../../lib/tapa/banco.ts';
-import { IMPRENTA, PANTALLA_0 } from '../../lib/tapa/copy.ts';
+import { IMPRENTA, MODOS_COPY, PANTALLA_0 } from '../../lib/tapa/copy.ts';
+import { MODOS } from '../../lib/tapa/modos.ts';
+import cintas from '../../data/tapa-cintas.json';
 import { estampaDe } from '../../lib/tapa/pasadas.ts';
 import Cabeza from '../../components/Cabeza.astro';
 import PieImprenta from '../../components/PieImprenta.astro';
 import Caratula from '../../components/Caratula.astro';
 import { caratulaDe, tapasConCaratula } from '../../lib/sitio/caratula.ts';
-import { PORTAL, LUGARES } from '../../lib/sitio/copy.ts';
+import { PORTAL } from '../../lib/sitio/copy.ts';
 import { fondoTapa, discosDe } from '../../lib/sitio/arte.ts';
 import crudo from '../../data/tapa.json';
 
@@ -61,14 +64,13 @@ const TITULO = 'Adiviná la tapa — Fichín Ricotero';
         </header>
         <p class="marca"><img src="/marca/fichin-ricotero.svg" alt="Fichín Ricotero" width="1540" height="1450" /></p>
         <h1>{PANTALLA_0.titulo}</h1>
-        <p class="donde-estas">{LUGARES.tapa}</p>
         <p id="subtitulo" class="tenue">{PANTALLA_0.subtitulo}</p>
         <!-- La mesa de serigrafía (ronda de pulida, 2026-11-20): el objeto que nombra la
              acotación. Un bastidor con sus mordazas y, adentro, una hoja con la primera tinta
-             ya puesta; la racleta espera arriba. "Empezá" la pasa: baja y deja la segunda
-             tinta, vuelve y deja la clave. La mesa es un atajo del botón (el mismo gesto,
-             dicho con el objeto): va escondida del lector y fuera del orden de tabulación,
-             porque el botón ya está ahí y dice lo mismo. -->
+             ya puesta; la racleta espera arriba. Elegir un modo (`D-102`) la pasa: baja y deja la
+             segunda tinta, vuelve y deja la clave. La mesa es un atajo de "Mirala imprimirse"
+             (el mismo gesto, dicho con el objeto): va escondida del lector y fuera del orden de
+             tabulación, porque ese botón ya está ahí y dice lo mismo. -->
         <div id="mesa-portada" class="mesa-imprenta mesa-imprenta--portada" aria-hidden="true">
           <div class="bastidor">
             <span class="bastidor-mordaza"></span>
@@ -86,7 +88,17 @@ const TITULO = 'Adiviná la tapa — Fichín Ricotero';
           </div>
           <p class="mesa-cartel">{IMPRENTA.pasala}</p>
         </div>
-        <button id="jugar" class="primario" type="button">{PANTALLA_0.boton}</button>
+        <p class="modos-titulo">{PANTALLA_0.elegi}</p>
+        <ul class="modos">
+          {MODOS.map((m) => (
+            <li>
+              <button class="modo" type="button" data-modo={m}>
+                <span class="modo-boton">{MODOS_COPY[m].boton}</span>
+                <span class="modo-bajada">{MODOS_COPY[m].bajada}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
         <p id="ruidos" class="arranque-ruidos"></p>
       </section>
 
@@ -99,6 +111,7 @@ const TITULO = 'Adiviná la tapa — Fichín Ricotero';
     <PieImprenta disco="ultimo-bondi-a-finisterre" sinPasada tapas={tapasConCaratula(tapasUsadas, caratula)} />
 
     <script type="application/json" id="banco" set:html={JSON.stringify(items)} />
+    <script type="application/json" id="cintas" set:html={JSON.stringify(cintas.cintas)} />
     <script>
       import '../../scripts/partida-tapa.ts';
     </script>

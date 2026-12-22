@@ -65,6 +65,8 @@ if (perfil.startsWith(raiz)) throw new Error('el perfil del navegador no va aden
 mkdirSync(salida, { recursive: true });
 
 const EDGE = [
+  // Donde Edge no levanta sin ventana, cualquier Chrome sirve: el mismo nombre que usa `reels`.
+  process.env.NAVEGADOR ?? '',
   'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
   'C:/Program Files/Microsoft/Edge/Application/msedge.exe',
   'C:/Program Files/Google/Chrome/Application/chrome.exe',
@@ -974,9 +976,9 @@ async function skayboy(ctx) {
   await foto('pantalla-completa-menu');
 
   /*
-   * El final del juego. Pasar el nivel 12 a mano no se puede guionar sin su traza, que no viaja al
+   * El final del juego. Pasar el último nivel a mano no se puede guionar sin su traza, que no viaja al
    * navegador; así que **para la foto se le cambia el orden a la fila**: el nivel 1, que se pasa
-   * caminando, va último. La página es la misma y el banco tiene los mismos doce niveles: lo único
+   * caminando, va último. La página es la misma y el banco tiene los mismos niveles: lo único
    * distinto es cuál es el último. Se hace interceptando el HTML, sin tocar nada del sitio.
    */
   await pagina.setRequestInterception(true);

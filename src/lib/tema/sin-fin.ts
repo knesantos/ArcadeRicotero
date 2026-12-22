@@ -20,12 +20,17 @@
  *
  * ## El orden
  *
- * La cola es el pozo entero, **sin repetir**, escalonado de lo fácil a lo difícil
- * (`escalonar`, `BR-01`): empieza por lo más tocado en vivo y se pone oscuro a medida que
- * avanzás. Si se acaba el pozo con fichas en la mano, la corrida termina igual.
+ * La cola es el pozo entero, **sin repetir**, de lo fácil a lo difícil (`escalonar`,
+ * `BR-01`): se pone oscuro a medida que avanzás. Si se acaba el pozo con fichas en la mano,
+ * la corrida termina igual.
+ *
+ * Desde `D-108` abre con **dos** fáciles y no con todos: con ocho adelante y cinco fichas,
+ * casi toda corrida eran las mismas canciones. Los demás fáciles se mezclan en el tramo del
+ * medio. Y en cada tramo, lo que sonó hace poco en este aparato va al final (`memoria.ts`).
  */
 
-import { escalonar, type Escalonable } from '../escalonar.ts';
+import { escalonar } from '../escalonar.ts';
+import { recientes, type ConSlug } from './memoria.ts';
 import { INTENTOS } from './escalera.ts';
 
 /** Las fichas de una corrida. Cada error se come una; con cero, se termina. */
@@ -34,9 +39,30 @@ export const FICHAS = 5;
 /** Cuántas filas entran en la tarjeta (`tarjeta/plan.ts`, `MAX_FILAS`). */
 export const FILAS_TARJETA = 6;
 
+/** Cuántos fáciles abren la corrida. El resto de los fáciles sale mezclado con los medios. */
+export const FACILES_AL_ABRIR = 2;
+
 /** La cola de la corrida: todo el pozo, sin repetir, de lo fácil a lo difícil. */
-export function armarCola<T extends Escalonable>(pozo: readonly T[], azar: () => number = Math.random): T[] {
-  return escalonar(pozo, pozo.length, azar);
+export function armarCola<T extends ConSlug>(
+  pozo: readonly T[],
+  azar: () => number = Math.random,
+  oidos: readonly string[] = [],
+): T[] {
+  const hace = recientes(pozo, oidos);
+  const despues = (slug: string) => (hace.has(slug) ? 1 : 0);
+  const faciles = escalonar(pozo.filter((t) => t.dificultad === 'facil'), pozo.length, azar, {
+    despues: (t) => despues((t as T).slug),
+  });
+  const abren = new Set(faciles.slice(0, FACILES_AL_ABRIR).map((t) => t.slug));
+  // Para ordenar, un fácil que no abre cuenta como medio. El tema que se devuelve es el de siempre.
+  const fichas = pozo.map((tema) => ({
+    tema,
+    slug: tema.slug,
+    dificultad: tema.dificultad === 'facil' && !abren.has(tema.slug) ? 'media' : tema.dificultad,
+  }));
+  return escalonar(fichas, fichas.length, azar, {
+    despues: (f) => despues((f as (typeof fichas)[number]).slug),
+  }).map((f) => f.tema);
 }
 
 /**

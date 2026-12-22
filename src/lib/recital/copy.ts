@@ -28,9 +28,7 @@ export const PANTALLA_0 = {
    * Registro 3: el mecanismo entero y lo que es. Desde la enmienda de `D-72` es una expresión
    * de deseo —el recital que te gustaría, hoy—, no una noche que pasó, y lo dice.
    */
-  subtitulo:
-    'El recital que te gustaría, esta noche. Elegí dónde —un estadio, un teatro, un descampado o donde digas—, ' +
-    'poné los temas en orden y guardá algunos para los bises. Suena un pedazo de cada uno. No hay lista correcta.',
+  subtitulo: 'Esta noche la lista la escribís vos.',
   boton: 'Elegí dónde',
   /**
    * La hoja en blanco de la portada (ronda de pulida, 2026-11-21): el mecanismo, escrito en la
@@ -205,8 +203,6 @@ export const EN_VIVO = {
     'Lo que tocaron, noche por noche, según lo que la gente anotó. ' +
     'Las listas que el sitio puede copiar van acá, tema por tema: casi todas las pasó alguien de un casete pirata, ' +
     'y nadie las revisó. De las demás noches, lo que más aparece y dónde mirarlas.',
-  /** Registro 3: el renglón de lugar de la Redondopedia (`CNT-13`). */
-  dondeEstas: 'Tenés una entrada vieja en la billetera.',
 
   enteras: {
     /**

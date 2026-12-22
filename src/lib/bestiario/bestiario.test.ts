@@ -270,11 +270,11 @@ test('cada recinto de noche tiene a todos los suyos: el protagonista de tapa y l
 });
 
 test('los cinco de tapa tienen retrato de ficha, encuadrado en sus piezas; los demás siguen con su figura', () => {
-  // Pierre y la drácula no son de tapa pero tienen títere: su ficha también los muestra como en la escena.
+  // Pierre y el drácula no son de tapa pero tienen títere: su ficha también los muestra como en la escena.
   const dePierre = retrato('el-gordo-pierre');
   assert.ok(dePierre && dePierre.svg.includes('pierre-cabeza') && !/NaN/.test(dePierre.caja));
   const deLaDracula = retrato('la-dracula-con-tacones');
-  assert.ok(deLaDracula && deLaDracula.svg.includes('dracula-forro-1') && !/NaN/.test(deLaDracula.caja), 'la drácula no tiene retrato con la capa abierta');
+  assert.ok(deLaDracula && deLaDracula.svg.includes('dracula-forro-1') && !/NaN/.test(deLaDracula.caja), 'el drácula no tiene retrato con la capa abierta');
   for (const id of ['el-lobo-suelto', 'el-cordero-atado', 'ese-perro-que-sigue-alli', 'luzbelito', 'momo']) {
     assert.ok(datos.bestias.some((b) => b.id === id), `${id} no está en el bestiario`);
     const r = retrato(id);
@@ -403,16 +403,16 @@ test('el pincel seco sale igual en cada impresión, y no rompe ningún número',
 });
 
 /*
- * La octava vuelta: la prisión de Barbazul y la drácula con tacones, tallados como la gente de
+ * La octava vuelta: la prisión de Barbazul y el drácula con tacones, tallados como la gente de
  * la tapa de *Oktubre* (`arte-prision.ts`, `grabado.ts`).
  */
 
-test('la drácula es un títere entero: cada pieza que mueve la isla, con su imagen y su bisagra', () => {
+test('el drácula es un títere entero: cada pieza que mueve la isla, con su imagen y su bisagra', () => {
   const marcado = dracula();
   const partes = ['capa-atras', 'pierna-1', 'pierna-2', 'cuerpo', 'cabeza', 'mandibula', 'parpado-1', 'parpado-2', 'forro-1', 'forro-2', 'capa-1', 'capa-2', 'mano', 'pelo'];
-  for (const parte of partes) assert.ok(marcado.includes(`data-parte="${parte}"`), `a la drácula le falta ${parte}`);
+  for (const parte of partes) assert.ok(marcado.includes(`data-parte="${parte}"`), `al drácula le falta ${parte}`);
   const imagenes = [...marcado.matchAll(/href="\/bestiario\/([a-z0-9-]+)\.webp"/g)].map((m) => m[1]!);
-  assert.deepEqual([...imagenes].sort(), PIEZAS_DRACULA.map((p) => p.nombre).sort(), 'la drácula usa piezas que no se imprimen, o le sobra una');
+  assert.deepEqual([...imagenes].sort(), PIEZAS_DRACULA.map((p) => p.nombre).sort(), 'el drácula usa piezas que no se imprimen, o le sobra una');
   const caja = (nombre: string): readonly [number, number, number, number] => PIEZAS_DRACULA.find((p) => p.nombre === nombre)!.caja;
   const adentro = (nombre: string, [x, y]: readonly [number, number]): boolean => {
     const [x0, y0, ancho, alto] = caja(nombre);
@@ -432,7 +432,7 @@ test('la drácula es un títere entero: cada pieza que mueve la isla, con su ima
   for (const m of marcado.matchAll(/data-parte="(capa|forro)-\d"[^>]*>/g)) assert.match(m[0], /data-bisagra="-?\d+"/);
 });
 
-test('la prisión tiene a todos los suyos: la drácula camina por el pasillo, y la fiera más fiera no tiene ojos', () => {
+test('la prisión tiene a todos los suyos: el drácula camina por el pasillo, y la fiera más fiera no tiene ojos', () => {
   const nombres = new Map(datos.bestias.map((b) => [b.id, b.nombre]));
   const escena = escenaPrision(nombres);
   const delRecinto = datos.bestias.filter((b) => b.region === 'la-prision').map((b) => b.id).sort();
@@ -445,13 +445,13 @@ test('la prisión tiene a todos los suyos: la drácula camina por el pasillo, y 
   // La jaula se toca pero no mira: adentro de su grupo no hay ni un ojo.
   const jaula = escena.slice(escena.indexOf(`data-id="${JAULA_VACIA.id}"`), escena.indexOf('</g>', escena.indexOf(`data-id="${JAULA_VACIA.id}"`)));
   assert.ok(!jaula.includes('ojos-'), 'la fiera más fiera no aparece en la estampa: la jaula no tiene ojos');
-  // La drácula camina por el piso del pasillo y no se sale de la escena ni con las alas abiertas a medias.
+  // El drácula camina por el piso del pasillo y no se sale de la escena ni con las alas abiertas a medias.
   const { x0, x1 } = PRISION.fondo;
-  assert.ok(DRACULA.piso > PRISION.fondo.piso && DRACULA.piso < ESCENA.alto, 'la drácula no pisa el piso del pasillo');
+  assert.ok(DRACULA.piso > PRISION.fondo.piso && DRACULA.piso < ESCENA.alto, 'el drácula no pisa el piso del pasillo');
   assert.ok(DRACULA.desde >= DRACULA_ARMADO.punta[0] * DRACULA.escala * 0.6 && DRACULA.hasta <= ESCENA.ancho - DRACULA_ARMADO.punta[0] * DRACULA.escala * 0.6);
   assert.ok(DRACULA.x >= DRACULA.desde && DRACULA.x <= DRACULA.hasta && x0 < x1);
   // Y no se mete en la jaula de adelante.
-  assert.ok(DRACULA.hasta + 130 * DRACULA.escala < PRISION.jaula.x0, 'la drácula camina adentro de la jaula');
+  assert.ok(DRACULA.hasta + 130 * DRACULA.escala < PRISION.jaula.x0, 'el drácula camina adentro de la jaula');
 });
 
 test('la calle de la ventana es la tapa de Oktubre, y las banderas que flamean son las suyas', () => {
@@ -539,17 +539,17 @@ test('Barbazul recibe en la entrada: entero en la escena, sin meterse en la jaul
   const escena = escenaPrision(nombres);
   assert.ok(escena.includes('data-id="barbazul"'), 'Barbazul no se puede tocar');
   assert.ok(!Object.keys(VECINOS_DE_LA_PRISION).includes('barbazul'), 'Barbazul sigue siendo un par de ojos');
-  // Va delante de la drácula (está más cerca) y detrás de la columna de adelante.
+  // Va delante del drácula (está más cerca) y detrás de la columna de adelante.
   const [enDracula, enBarbazul, enColumna] = ['titere--dracula', 'titere--barbazul', 'prision-columna'].map((s) => escena.indexOf(s));
-  assert.ok(enDracula < enBarbazul && enBarbazul < enColumna, 'Barbazul no está entre la drácula y la columna');
-  assert.ok(BARBAZUL.piso > DRACULA.piso && BARBAZUL.piso <= ESCENA.alto, 'Barbazul no está más adelante que la drácula');
+  assert.ok(enDracula < enBarbazul && enBarbazul < enColumna, 'Barbazul no está entre el drácula y la columna');
+  assert.ok(BARBAZUL.piso > DRACULA.piso && BARBAZUL.piso <= ESCENA.alto, 'Barbazul no está más adelante que el drácula');
   // Entero en la escena, con el pelo y el ruedo de la levita adentro.
   const [x0, y0, ancho] = cajaDe(PIEZAS_BARBAZUL.map((p) => p.caja).flatMap(([x, y, w, h]) => [[x, y], [x + w, y + h]] as [number, number][]), 0);
   assert.ok(BARBAZUL.x + x0 * BARBAZUL.escala > -20 && BARBAZUL.x + (x0 + ancho) * BARBAZUL.escala < PRISION.jaula.x0, 'Barbazul se sale de la escena o se mete en la jaula');
   assert.ok(BARBAZUL.piso + y0 * BARBAZUL.escala > 0, 'a Barbazul se le corta la cabeza');
-  // La drácula, con la capa cerrada, nunca le tapa la cara: arranca a la derecha de su barba.
+  // El drácula, con la capa cerrada, nunca le tapa la cara: arranca a la derecha de su barba.
   const caraDerecha = BARBAZUL.x + 58 * BARBAZUL_ARMADO.agranda * BARBAZUL.escala;
-  assert.ok(DRACULA.desde - 128 * DRACULA.escala > caraDerecha, 'la drácula le tapa la cara a Barbazul');
+  assert.ok(DRACULA.desde - 128 * DRACULA.escala > caraDerecha, 'el drácula le tapa la cara a Barbazul');
 });
 
 test('la puerta del cuarto arranca cerrada, y su luz corre por el piso hasta los pies de Barbazul', () => {

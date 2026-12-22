@@ -23,6 +23,7 @@
  * El estado se muta a propósito y en un solo lugar: la isla guarda un objeto y le pide el
  * paso siguiente. No hay nada que sincronizar con el DOM.
  */
+import type { FuentePublica } from '../fuentes-publicas.ts';
 
 import { escalon, lejosParaPar, referenciaNumero, type Azar, type Escala } from './referencia.ts';
 
@@ -79,6 +80,8 @@ export interface Dato {
   readonly techo?: number;
   /** Registro 3: de dónde salió el número. */
   readonly fuente: string;
+  /** Los nombres que trae `fuente` y tienen página, para enlazarlos. */
+  readonly enlaces?: readonly FuentePublica[];
   /** Una línea que se lee al revelar, si el dato la trae. */
   readonly explicacion?: string;
   /** Solo las palabras: qué formas se contaron y en qué temas aparecen. */

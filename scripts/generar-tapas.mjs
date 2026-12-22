@@ -146,10 +146,11 @@ const JUEGO = [
   { slug: 'lobo-suelto', master: 'lobo-suelto-cordero-atado-cd1-frontal.jpg', centro: [0.53, 0.47], nivel: 'dificil' },
   { slug: 'cordero-atado', master: 'lobo-suelto-cordero-atado-cd2-frontal.jpg', centro: [0.68, 0.28], nivel: 'dificil' },
   { slug: 'momo-sampler', master: 'momo-sampler-frontal.jpg', centro: [0.57, 0.48], nivel: 'dificil' },
-  // Sale de la trasera y no del frontal, por el mismo lio de siempre con esta tapa. OJO:
-  // esa cara tiene el titulo dos veces en el lomo y la lista de temas arriba. El centro cae
-  // sobre la olla con el cucharon —el motivo que UX-05 ya habia elegido— y ahi no hay texto.
-  { slug: 'la-mosca-y-la-sopa', master: 'la-mosca-y-la-sopa-trasera.jpg', centro: [0.79, 0.5], nivel: 'dificil' },
+  // Hasta el 2026-12-19 salia de la trasera (la olla con el cucharon) mientras la ficha que se
+  // imprime al acertar ya era el frente rojo: se jugaba con una cara y se revelaba otra. El
+  // zoom sale SIEMPRE del mismo master que la ficha, y `encuadre.test.ts` lo vigila. El centro
+  // cae en el haz de luz sobre la gente, lejos del rotulo y de la mosca, que regalan el disco.
+  { slug: 'la-mosca-y-la-sopa', master: 'la-mosca-y-la-sopa-frontal-real.jpg', centro: [0.79, 0.35], nivel: 'dificil' },
 ];
 
 const kb = (ruta) => fs.statSync(ruta).size / 1024;

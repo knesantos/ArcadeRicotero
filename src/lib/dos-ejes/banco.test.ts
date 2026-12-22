@@ -240,8 +240,9 @@ const VETOS_DE_LAS_OPCIONES: ReadonlyArray<readonly [string, readonly string[]]>
   // "la misa" o "los Redondos" puntúan quién es más de adentro (`BR-36`, la regla en una línea).
   // Los trapos también: BR-38 los pone en la columna «Nunca» de las opciones (lo vio REV-20).
   ['la banda como credencial', ['banda', 'redondos', 'redonditos', 'ricota', 'misa', 'misas', 'ricoter*', 'trapo*']],
-  // La merca está en la noche (`D-62`) como paisaje, nunca como lo que hace quien juega: es la
-  // línea editorial del hilo principal sobre el pedido del usuario, dicha en `D-62`.
+  // La merca está en la noche (`D-62`). Desde `D-105` quien juega puede aceptar o pasar (`EJ-049`:
+  // «Acepto y sigo la fiesta» / «No, gracias, estoy bien»), pero la opción no nombra la sustancia:
+  // la nombra la escena. Si una opción dijera "merca", la manera de ser sería la merca.
   ['la merca como elección', ['merca', 'cocaina', 'falopa', 'saque', 'pala', 'raya', 'rayas', 'tiro', 'tiros']],
 ];
 
@@ -333,8 +334,11 @@ test('lo que se toma o se fuma nunca separa los polos (D-62)', () => {
   // son de la noche. Si una opción toma y la otra no, el eje deja de medir cómo te movés y pasa
   // a medir si tomás, y el que no toma —por salud, por los hijos, porque dejó— cae siempre del
   // mismo lado. La birra y el porro van en la escena, o en las dos opciones, nunca en una sola.
-  // Cuenta palabras, no pronombres: *lo paso y aplaudo* (`EJ-048`) pasa el porro con un "lo" y
-  // la guarda no lo ve. Eso lo lee `revisor` en cada `REV` que toque el banco (`CNT-31` §4, `BR-38`).
+  // Cuenta palabras, no pronombres. Y desde `D-105` (el usuario: *"que la droga se pueda aceptar
+  // todo bien o dejar pasar todo bien también"*) hay tres ítems de convite —el fernet `EJ-029`,
+  // el porro `EJ-048`, la merca `EJ-049`— donde aceptar es luz (sumarse a la ronda) y pasar es
+  // oscuridad (quedarse con lo propio), dichos sin nombrar lo que se toma y sin que ninguna de
+  // las dos suene a la mala. Esta guarda sigue vigilando que la palabra no quede de un solo lado.
   const caidos: string[] = [];
   for (const i of LISTOS) {
     const [a, b] = i.opciones.map((o) => consume(o.texto));

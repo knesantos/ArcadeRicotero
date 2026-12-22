@@ -13,72 +13,72 @@
     "decision": "D-25",
     "items": [
       {
-        "id": "CL-667",
+        "id": "CL-665",
         "verso": "Que iban al [grano]",
         "motivo": "Frase hecha ('ir al grano'), letras.com, contexto sin ninguna anotacion de guitarra alrededor."
       },
       {
-        "id": "CL-671",
+        "id": "CL-669",
         "verso": "Y el carozo del asunto es tu [temor]",
         "motivo": "Cierra un pareado con 'primor' (rima consonante en -or), contexto limpio de letras.com."
       },
       {
-        "id": "CL-1158",
+        "id": "CL-1153",
         "verso": "Dr. Saturno, dame un [turno] !",
         "motivo": "Estribillo que repite el titulo del tema, la linea mas citada de la cancion."
       },
       {
-        "id": "CL-1154",
+        "id": "CL-1149",
         "verso": "Estoy hasta la [pasta] !",
         "motivo": "Frase coloquial muy fijada ('estar hasta la pasta'); dificultad dificil, sin contexto que pueda traer ruido."
       },
       {
-        "id": "CL-307",
+        "id": "CL-308",
         "verso": "Un poco de amor [francés]",
         "motivo": "El hueco cae sobre la palabra del titulo, repetida como estribillo: minimo margen de error de transcripcion."
       },
       {
-        "id": "CL-317",
+        "id": "CL-318",
         "verso": "De esa miel no comen las [hormigas]",
         "motivo": "Imagen animal muy citada del tema, contexto limpio de cifraclub sin marcas de acorde."
       },
       {
-        "id": "CL-510",
+        "id": "CL-509",
         "verso": "Cuando [anochezca]",
         "motivo": "Verbo comun conjugado, contexto limpio, fuera del tramo con rotulos de particion del tema."
       },
       {
-        "id": "CL-297",
+        "id": "CL-296",
         "verso": "Violencia es [mentir]",
         "motivo": "Verso corto y sentencioso, contexto limpio, lejos del tramo con la marca '(Repite Intro)' de la misma fuente."
       },
       {
-        "id": "CL-083",
+        "id": "CL-080",
         "verso": "No mires, por [favor]",
         "motivo": "Frase muy comun ('por favor'), contexto limpio, tema muy conocido de Oktubre."
       },
       {
-        "id": "CL-081",
+        "id": "CL-078",
         "verso": "Y se [ofreció]",
         "motivo": "Verbo comun en preterito, contexto limpio, bajo riesgo de mal oido del transcriptor."
       },
       {
-        "id": "CL-147",
+        "id": "CL-144",
         "verso": "Vencedores [vencidos] !",
         "motivo": "El hueco es la segunda mitad del titulo, cantada como estribillo del tema."
       },
       {
-        "id": "CL-148",
+        "id": "CL-145",
         "verso": "Te has fugado ! me hago [humo] !",
         "motivo": "Frase hecha ('hacerse humo'), contexto limpio, tema muy conocido de Un baion para el ojo idiota."
       },
       {
-        "id": "CL-343",
+        "id": "CL-344",
         "verso": "tu breto y tus ojos [grises] .",
         "motivo": "Imagen fisica concreta (ojos), contexto limpio de cifraclub sin marcas de continuacion."
       },
       {
-        "id": "CL-344",
+        "id": "CL-345",
         "verso": "yo no soy de [aconsejar]",
         "motivo": "Verbo comun en contexto limpio, sin encabezado de seccion ni marca de anotacion cerca."
       },
@@ -88,92 +88,92 @@
         "motivo": "Frase hecha ('irse a pique'); ningun distractor forma una expresion fija con 'a ___ se fue'. Contexto limpio, tema nuevo en el banco (Salando las heridas)."
       },
       {
-        "id": "CL-537",
+        "id": "CL-536",
         "verso": "Llegan buenas nuevas de los [escondidos] ,",
         "motivo": "Unico sustantivo plural entre las opciones (las otras tres no concuerdan en numero con 'de los ___'). Contexto limpio, tema nuevo en el banco (Buenas noticias)."
       },
       {
-        "id": "CL-619",
+        "id": "CL-617",
         "verso": "tanta [infidelidad] .",
         "motivo": "Unico sustantivo femenino singular entre las opciones, concuerda con 'tanta'. Contexto limpio, lejos de la marca de repeticion 'Mate...' del propio tema (El lobo caido)."
       },
       {
-        "id": "CL-646",
+        "id": "CL-644",
         "verso": "Mi racha de novato nunca [cambiará] .",
         "motivo": "Unico verbo conjugado entre las opciones. Contexto limpio, tema nuevo en el banco (Yo canibal); el hueco no coincide con la palabra del titulo (evita el problema de Superlogico/Superrigido)."
       },
       {
-        "id": "CL-657",
+        "id": "CL-655",
         "verso": "él es el [peligro] ,",
         "motivo": "Sustantivo concreto sin competencia fuerte entre las opciones. Contexto limpio, tema nuevo en el banco (Ladron de mi cerebro); el hueco no coincide con ninguna palabra del titulo."
       },
       {
-        "id": "CL-058",
+        "id": "CL-055",
         "verso": "Muchachitas [fatales]",
         "motivo": "Adjetivo que concuerda en genero y numero con 'Muchachitas', unico entre las opciones. Contexto limpio, reemplaza dentro del mismo tema al hueco de 'educaditos' que quedo en espera."
       },
       {
-        "id": "CL-061",
+        "id": "CL-058",
         "verso": "La más hermosa niña del [mundo]",
         "motivo": "Palabra comun bien escrita al cierre del verso; contexto 2+2 limpio y ninguna opcion encaja. Con CL-058 el tema queda en 8 versos visibles (tope de CTR-04.4)."
       },
       {
-        "id": "CL-071",
+        "id": "CL-068",
         "verso": "Saludable y [católica]",
         "motivo": "Adjetivo concreto que concuerda con 'Saludable y' y no tiene rival entre las opciones; contexto 2+2 sin acordes ni marcas de estructura."
       },
       {
-        "id": "CL-082",
+        "id": "CL-079",
         "verso": "Mejor que [nunca]",
         "motivo": "Frase hecha ('mejor que nunca'); contexto 2+2 limpio. Cae entre CL-081 y CL-083: no suma versos visibles al tope de 8 del tema."
       },
       {
-        "id": "CL-145",
+        "id": "CL-142",
         "verso": "la civilización la amaba justo a [tiempo] )",
         "motivo": "Frase hecha ('justo a tiempo') que el tema repite en varios versos; contexto 2+2 limpio, sin la marca 'TEMA (E7):' de ese cancionero."
       },
       {
-        "id": "CL-150",
+        "id": "CL-147",
         "verso": "Ensayo general para la farsa [actual]",
         "motivo": "Estribillo que el tema repite (CL-161 es la misma linea con otra puntuacion); contexto 2+2 limpio. Con CL-147 y CL-148 el tema queda en 8 versos visibles."
       },
       {
-        "id": "CL-005",
+        "id": "CL-006",
         "verso": "Quemás tu [vida] en este día,",
         "motivo": "'Quemas tu vida' se repite en el tema como gancho; contexto 2+2 sin erratas. El error de grafia del tema ('Como te va en estos dias') esta en otra linea y no entra en el contexto."
       },
       {
-        "id": "CL-200",
+        "id": "CL-197",
         "verso": "Y estoy a punto de tirar la [esponja]",
         "motivo": "Frase hecha ('tirar la esponja'); contexto 2+2 limpio y con los acentos bien escritos en todo el tema."
       },
       {
-        "id": "CL-232",
+        "id": "CL-230",
         "verso": "Sos un tipo pan comido, no es tu [culpa] , no.",
         "motivo": "Frase hecha ('no es tu culpa'); contexto 2+2 sin anotaciones de guitarra ni de estructura."
       },
       {
-        "id": "CL-244",
+        "id": "CL-243",
         "verso": "A veces gana, a veces [pierde]",
         "motivo": "Frase hecha ('a veces gana, a veces pierde'); contexto 2+2 limpio. Con CL-246 el tema queda en 7 versos visibles."
       },
       {
-        "id": "CL-246",
+        "id": "CL-245",
         "verso": "Un buen par de ojos de [vidrio] ,",
         "motivo": "Imagen fisica concreta ('ojos de vidrio'); contexto 2+2 limpio. Pegado a CL-244: entre los dos, 7 versos visibles."
       },
       {
-        "id": "CL-295",
+        "id": "CL-294",
         "verso": "Que se abre todos los [días]",
         "motivo": "Frase hecha ('todos los dias'); contexto 2+2 limpio. Con CL-297 el tema queda en 7 versos visibles."
       },
       {
-        "id": "CL-474",
+        "id": "CL-473",
         "verso": "el peligro del gato [matón] .",
         "motivo": "Rima que obliga la palabra: 'raton' (en el verso anterior, a la vista) y 'maton'; contexto 2+2 limpio y acentuado."
       },
       {
-        "id": "CL-476",
+        "id": "CL-475",
         "verso": "y compró matraca nueva, de [ocasión] .",
         "motivo": "Frase hecha ('de ocasion'); contexto 2+2 limpio. Pegado a CL-474: entre los dos, 7 versos visibles."
       },
@@ -183,27 +183,27 @@
         "motivo": "Imagen concreta que el sentido fija ('reyes' y 'camellos'); contexto 2+2 limpio. Las erratas del tema (CL-381, CL-385) estan lejos del contexto."
       },
       {
-        "id": "CL-997",
+        "id": "CL-994",
         "verso": "Tuve temprano entre mis manos mi [boleto] y oí",
         "motivo": "Palabra comun bien escrita; contexto 2+2 limpio y acentuado. La marca 'X2' del tema (CL-991) queda fuera del contexto."
       },
       {
-        "id": "CL-205",
+        "id": "CL-201",
         "verso": "El futuro ya [llegó]",
         "motivo": "Estribillo del tema ('el futuro ya llego'); contexto 1+1 limpio. La anotacion 'Parte 1 de 2 - 4x' queda fuera de este tramo (CL-202 se descarto por eso)."
       },
       {
-        "id": "CL-212",
+        "id": "CL-208",
         "verso": "¿Qué podría ser [peor] ?",
         "motivo": "Frase hecha ('que podria ser peor'); contexto 1+1 limpio."
       },
       {
-        "id": "CL-267",
+        "id": "CL-266",
         "verso": "Mordí el [anzuelo] una vez más",
         "motivo": "Frase hecha ('morder el anzuelo'); contexto 1+1 limpio, sin anotaciones."
       },
       {
-        "id": "CL-274",
+        "id": "CL-273",
         "verso": "Metió, metió mi rock 'n' [roll]",
         "motivo": "Frase fija ('rock and roll') al cierre del verso; contexto 1+1 limpio."
       },
@@ -218,17 +218,17 @@
         "motivo": "Frase hecha ('caida libre'); contexto 1+1 limpio. CL-371 se descarto: su contexto trae 'de que' sin tilde."
       },
       {
-        "id": "CL-546",
+        "id": "CL-545",
         "verso": "para los fugitivos marcados a [fuego]",
         "motivo": "Frase hecha ('marcados a fuego'); contexto 1+1 limpio. Con CL-537 el tema queda en 6 versos visibles."
       },
       {
-        "id": "CL-640",
+        "id": "CL-638",
         "verso": "Se amasan las fortunas, se cargan los [bolsillos] .",
         "motivo": "Frase concreta ('cargar los bolsillos'); contexto 1+1 limpio; no coincide con ninguna palabra del titulo."
       },
       {
-        "id": "CL-642",
+        "id": "CL-640",
         "verso": "Me acaban el cerebro a [mordiscos]",
         "motivo": "Imagen fisica ('a mordiscos'); contexto 1+1 limpio. Con CL-640 y CL-646 el tema queda en 8 versos visibles."
       },
@@ -243,22 +243,22 @@
         "motivo": "La palabra la fija el pasaje ('le prohibieron la manzana... nada mas la prohibicion'); contexto 1+1 limpio."
       },
       {
-        "id": "CL-906",
+        "id": "CL-907",
         "verso": "ha visto tanto hermano [muerto] ,",
         "motivo": "Palabra comun en una enumeracion ('hermano muerto, amigo enloquecido'); contexto 1+1 limpio. La anotacion 'Lick de blues' del tema esta a dos versos y no entra."
       },
       {
-        "id": "CL-908",
+        "id": "CL-909",
         "verso": "que ya no puede [soportar]",
         "motivo": "Verbo comun que cierra la enumeracion; contexto 1+1 limpio. Pegado a CL-906: entre los dos, 5 versos visibles."
       },
       {
-        "id": "CL-1009",
+        "id": "CL-1005",
         "verso": "Que oímos cantar y nunca [vemos]",
         "motivo": "La palabra la fija el sentido ('pajaros que oimos cantar y nunca vemos'); contexto 1+1 limpio. La silaba cortada 'cora__zon' del tema no esta en este tramo."
       },
       {
-        "id": "CL-1011",
+        "id": "CL-1007",
         "verso": "La campana [sonó]",
         "motivo": "Rima con el verso anterior (golpeo/sono); contexto 1+1 limpio, fuera del tramo con 'cora__zon'."
       },
@@ -268,107 +268,107 @@
         "motivo": "Diminutivo comun ('un poquito mas'); contexto 1+1 limpio. Las anotaciones POS-VERSO del tema (CL-018, CL-023) quedan fuera del tramo."
       },
       {
-        "id": "CL-676",
+        "id": "CL-674",
         "verso": "A vivir, que son dos [días]",
         "motivo": "Frase hecha ('a vivir, que son dos dias'); verso solo, tema con los acentos bien escritos."
       },
       {
-        "id": "CL-686",
+        "id": "CL-684",
         "verso": "Tu negocio es muy difícil de [explicar]",
         "motivo": "Par de opuestos ('dificil de explicar / facil de ensenar'): la palabra la fija el sentido. Tema limpio."
       },
       {
-        "id": "CL-705",
+        "id": "CL-702",
         "verso": "Recuerdos que mienten un [poco]",
         "motivo": "Coincide con el titulo del libro 'Recuerdos que mienten un poco' (RES-21), asi que la palabra no depende de una transcripcion dudosa. Tema limpio."
       },
       {
-        "id": "CL-699",
+        "id": "CL-696",
         "verso": "Por primera vez tengo [miedo]",
         "motivo": "Palabra comun ('por primera vez tengo miedo'); tema con los acentos bien escritos."
       },
       {
-        "id": "CL-698",
+        "id": "CL-695",
         "verso": "Ella sí que bailaba en las [llamas]",
         "motivo": "Imagen fisica ('bailaba en las llamas'); la palabra la fija el sentido. Tema limpio."
       },
       {
-        "id": "CL-880",
+        "id": "CL-881",
         "verso": "Llevan el juego en la [sangre] y van.",
         "motivo": "Frase hecha ('llevar el juego en la sangre'); tema con los acentos bien escritos."
       },
       {
-        "id": "CL-879",
+        "id": "CL-880",
         "verso": "Sudar no les cambia la [racha] , no.",
         "motivo": "Frase hecha ('cambiar la racha'); tema limpio."
       },
       {
-        "id": "CL-1190",
+        "id": "CL-1185",
         "verso": "No tiene nada que [perder]",
         "motivo": "Frase hecha ('no tener nada que perder'); tema limpio, opciones sin erratas."
       },
       {
-        "id": "CL-1213",
+        "id": "CL-1208",
         "verso": "Milagro más, milagro [menos]",
         "motivo": "Par de opuestos ('milagro mas, milagro menos'); tema limpio, opciones sin erratas."
       },
       {
-        "id": "CL-1214",
+        "id": "CL-1209",
         "verso": "Otra polilla en [busca] de la luz",
         "motivo": "Frase hecha ('en busca de la luz'); tema limpio, opciones sin erratas."
       },
       {
-        "id": "CL-1048",
+        "id": "CL-1043",
         "verso": "Su princesita, ay, se transformó en [sapito]",
         "motivo": "Cierra una imagen de cuento ('princesita... sapito'), diminutivo comun; tema con los acentos bien escritos."
       },
       {
-        "id": "CL-1054",
+        "id": "CL-1049",
         "verso": "Sabe que la vida es [corta] .",
         "motivo": "Frase hecha ('la vida es corta'); tema limpio."
       },
       {
-        "id": "CL-1055",
+        "id": "CL-1050",
         "verso": "Abróchense los cinturones, mis [queridos] ,",
         "motivo": "Frase hecha ('abrochense los cinturones, mis queridos'); tema limpio."
       },
       {
-        "id": "CL-484",
+        "id": "CL-483",
         "verso": "risas que [duelen] !",
         "motivo": "Estribillo que el tema repite (CL-509 es el mismo verso con una marca de vuelta); el verso va limpio. El tema trae marcas de vuelta y algunas tildes faltantes en otros versos."
       },
       {
-        "id": "CL-501",
+        "id": "CL-500",
         "verso": "Mis penas como [piedras]",
         "motivo": "Imagen concreta ('penas como piedras'); mismo aviso que CL-484 sobre las marcas del tema."
       },
       {
-        "id": "CL-569",
+        "id": "CL-568",
         "verso": "Borra el rastro de tu dolor y ya no te [arrepentís] .",
         "motivo": "Verbo voseado bien escrito ('ya no te arrepentis'); el tema trae anotaciones de guitarra en otras lineas."
       },
       {
-        "id": "CL-568",
+        "id": "CL-567",
         "verso": "canciones tristes, dueñas del [corazón] .",
         "motivo": "Palabra comun del cuerpo ('duenas del corazon'); mismo aviso que CL-569."
       },
       {
-        "id": "CL-1178",
+        "id": "CL-1173",
         "verso": "Dulce cadena, dulce [condena]",
         "motivo": "Rima que obliga la palabra (cadena/condena). El tema trae erratas en otros versos ('mejoria', 'higado', 'Entan') y una opcion con 'ensueguida'; el verso va limpio."
       },
       {
-        "id": "CL-1119",
+        "id": "CL-1114",
         "verso": "La raya que separa vida y [muerte]",
         "motivo": "Frase hecha ('vida y muerte'); el tema trae un tilde faltante en otro verso ('venia')."
       },
       {
-        "id": "CL-1275",
+        "id": "CL-1270",
         "verso": "Pero a veces, muy [pocas] veces",
         "motivo": "Frase hecha ('a veces, muy pocas veces'); el tema trae una anotacion de acordes en otra linea."
       },
       {
-        "id": "CL-1283",
+        "id": "CL-1278",
         "verso": "Dicen que ya no hay [huevos] de oro",
         "motivo": "Frase hecha ('huevos de oro'); el tema trae una anotacion de acordes en otra linea."
       }

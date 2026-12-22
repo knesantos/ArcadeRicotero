@@ -7,7 +7,7 @@
  *
  * - **No es la solución.** La traza grabada de cada nivel no viaja al teléfono (`ADR-09.2`,
  *   regla 10 de `soluciones.test.ts`), y además sería contarle el nivel al que todavía no lo jugó.
- *   Este módulo no importa `soluciones.ts`, y su guion es el mismo para los doce niveles.
+ *   Este módulo no importa `soluciones.ts`, y su guion es el mismo para todos los niveles.
  * - **No es la partida.** Corre sobre **un mundo aparte**, armado con `crearMundo()`; el mundo
  *   que el botón grande va a jugar no se toca, y sigue en el cuadro cero (`momentoDe()` sigue
  *   diciendo `entrada`). Lo que pasa acá no se guarda, no suena y no se le avisa a nadie.

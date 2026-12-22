@@ -2,8 +2,10 @@
 // rápido y erra dos veces; el cordero cierra los ojos, escucha y la saca, y el acierto le corta la soga.
 // Se arma de cero con los recortes de las dos tapas (`titeres.ts`) y el monte impreso; nadie se nombra:
 // se reconocen por la tapa de la que salieron.
-import { CSS_BASE, JS_BASE, cartel, datos, estilosDeTiteres } from './comun.mjs';
-import { CSS_JUEGO, conToques, jsJuego, markupJuego, mezclar, ruidos, sonidosDeTipeo } from './juego.mjs';
+import { conSerie } from './serie.mjs';
+import { CSS_BASE, JS_BASE, cartel, datos, estilosDeTiteres, golpesDelCierre } from './comun.mjs';
+import { ruidosDeSalon } from './tubo.mjs';
+import { CSS_ESCENA, CSS_JUEGO, ESCALERA, ESCENA, conToques, jsJuego, markupJuego, mezclar, ruidos, sonidosDeTipeo } from './juego.mjs';
 import { FFMPEG, FPS, REPO, correr, grabar, juntar, trabajo } from './motor.mjs';
 import { lobo, cordero, imagen } from '../../src/lib/bestiario/titeres.ts';
 import { ARMADO } from '../../src/lib/bestiario/recortes.ts';
@@ -104,23 +106,18 @@ function cuadro(t) {
 
   /* La cámara: el claro entero; se arrima al cordero cuando escucha y lo sigue cuando sale. */
   const cerca = meseta(t, 5.6, 6.4, A + 0.3, A + 1.2);
-  const w = 470 - 110 * cerca;
+  const w = 538 - 168 * cerca;
   let vx = 440 + 75 * cerca + 50 * rampa(t, A + 0.8, A + 3.8);
-  let vy = 318 + 62 * cerca;
+  let vy = 250 + 66 * cerca;
   for (const e of [E1, E2]) { const u = t - e; if (u > 0 && u < 0.3) vx += Math.sin(u * 120) * 5 * (1 - u / 0.3); }
-  return { a, vista: [vx - w / 2, vy - (w * 270) / 332 / 2, w, (w * 270) / 332].map(f).join(' ') };
+  return { a, vista: [vx - w / 2, vy - (w * ESCENA.alto) / ESCENA.ancho / 2, w, (w * ESCENA.alto) / ESCENA.ancho].map(f).join(' ') };
 }
 
 const cuadros = Array.from({ length: Math.round(DURACION * FPS) }, (_, i) => cuadro(i / FPS));
 
 const css = `
 ${estilosDeTiteres()}
-.logo{top:14px;left:14px;width:40px}
-#canta{position:absolute;left:66px;right:14px;top:10px;height:44px;display:flex;align-items:center}
-#canta p{position:absolute;font-family:var(--fuente-rotulada);font-size:1.05rem;line-height:1.1;color:var(--texto);opacity:0}
-#ventana{position:absolute;left:14px;top:62px;width:332px;height:270px;border:3px solid var(--cat-mitologia);border-radius:3px;overflow:hidden;rotate:.6deg;background:var(--fondo)}
-#ventana svg{display:block;width:100%;height:100%}
-#ventana::after{content:'';position:absolute;top:-9px;left:36%;width:74px;height:20px;background:color-mix(in srgb,var(--papel) 40%,transparent);rotate:3deg}
+${CSS_ESCENA}
 #cola{fill:none}
 ${CSS_JUEGO}
 `;
@@ -142,13 +139,13 @@ ${imagen('monte-cerca')}
 <path id="cola" class="bt-trazo-soga" stroke-width="4.5" d=""/>
 ${imagen('monte-frente')}
 </svg></div>
+<div id="abajo"><svg viewBox="250 442 360 104" preserveAspectRatio="xMidYMid slice">${imagen('monte-cerca')}</svg></div>
 ${markupJuego(INTENTOS)}
 ${cartel({
   titulo: 'Adiviná el tema',
   fuente: 'var(--fuente-lobo-suelto)',
   color: 'var(--cat-mitologia)',
   canta: 'Escuchá antes de morder.',
-  nombra: `${datos('adivinar-tema.json').fragmentos.length} temas, de una décima de segundo para arriba. Gratis y sin cuenta, desde el teléfono.`,
   url: 'fichinricotero.com.ar',
 })}`;
 
@@ -163,7 +160,7 @@ window.__cuadro=t=>{
   for(const [id,at] of Object.entries(c.a)){const el=els[id]??=document.getElementById(id); if(!el) continue; for(const [k,v] of Object.entries(at)) el.setAttribute(k,v)}
   ver($('#c1'),t,.2,5.3); ver($('#c2'),t,5.6,${A});
   juego(t);
-  $('#cartel').style.opacity=t>=${CARTEL}?1:0;
+  cierre(t,${CARTEL});
 };`;
 
 const html = `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=360,initial-scale=1"><style>${CSS_BASE}${css}</style></head><body>${cuerpo}<script>${js}</script></body></html>`;
@@ -171,8 +168,11 @@ const video = `${T}/video.mp4`;
 await grabar({ html, local: true, duracion: DURACION, salida: video });
 
 const r = await ruidos(T, correr, FFMPEG);
-const golpes = [...sonidosDeTipeo(INTENTOS, r), [r.nada, E1], [r.nada, E2], [r.bien, A, 0.8], [r.soga, A + 0.05, 0.9], ...SALTOS.map((s) => [r.salto, s, 0.6])];
+const ru = await ruidosDeSalon(T);
+const golpes = [...sonidosDeTipeo(INTENTOS, r), [r.nada, E1], [r.nada, E2], [r.bien, A, 0.8], [r.soga, A + 0.05, 0.9], ...SALTOS.map((s) => [r.salto, s, 0.6]), ...golpesDelCierre(CARTEL, ru)];
 const audio = `${T}/audio.m4a`;
 await mezclar({ fragmento: `${REPO}/public/audio/fragmentos/${TEMA}.mp3`, pasos: PASOS, sigue: { t: A + 0.3, desde: 2, dura: 8 }, golpes, duracion: DURACION, salida: audio, correr, FFMPEG });
-await juntar(video, audio, DESTINO);
+// Los tres escalones y el tema cuando la saca se oyen solos; el resto lo tapa el tema de la serie.
+const suena = [...PASOS.map((p) => [p.t, p.t + ESCALERA[p.paso].s]), [A, A + 8.1]];
+await juntar(video, await conSerie({ serie: 'juegos', reel: DESTINO, responde: [TEMA], audio, suena, duracion: DURACION }), DESTINO);
 console.log(`listo: ${DESTINO}`);
