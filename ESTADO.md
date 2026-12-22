@@ -18,7 +18,7 @@
 >   Los dos bancos de letra se regeneraron. Cambian de nivel 17 temas en "Adiviná el tema" y 21 en "Sacalo por la letra".
 > - **Cotejado con kworb (2026-12-21):** los 104 números de la primera lectura estaban entre 0,15 % y 0,47 % abajo. Se
 >   cargaron los de la tabla real; ningún tema cambió de nivel.
-> - **Verificado (2026-12-21):** `npm test` corrió 2832 (un fallo de orden en `spotify.json`, corregido; `escuchas.test.ts` repasado en verde), `check` sin errores y `build` con 203 páginas. Falta jugar una partida en 375 px.
+> - **Verificado (2026-12-21):** `npm test` corrió 2832 (un fallo de orden en `spotify.json`, corregido; `escuchas.test.ts` repasado en verde), `check` sin errores y `build` con 203 páginas. Suite entera repetida en verde (2832 de 2832) y jugadas en 375 px una partida normal y una «sin fin» (2026-12-22).
 > - **Para decidir:** el rótulo visible de qué mide la dificultad, que no existe en ninguna pantalla (`D-99` consecuencia 3),
 >   y renombrar `dificultadSegun`, que sigue diciendo `en-vivo` (`arquitectura`). Los worktrees `dificultad-spotify` y
 >   `dificultad-spotify-al-dia-040684` quedan hasta que se integre.
