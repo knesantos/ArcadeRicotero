@@ -5,11 +5,19 @@
 >
 > Regla: un estado **nunca baja por inferencia**. Solo el usuario degrada un estado.
 
-**Última actualización:** 2026-12-21
+**Última actualización:** 2026-12-22
+
+> ## 🎸 ¿QUÉ TIPO DE RICOTERO SOS?: RESPUESTAS QUE CONTESTAN (2026-12-21) — `D-105`
+>
+> **En `main`** por el PR #131 (2026-12-22), rama `worktree-ricotero-respuestas`. Pedido del usuario: había respuestas que no se entendían o no tenían que ver
+> con la pregunta, y la de la merca no decía si aceptabas. Vuelta 8 del banco (`src/data/dos-ejes.json`): 28 de 30 ítems
+> reescritos. El fernet, el porro y la merca ahora se aceptan o se pasan de frente, las dos bien (aceptar = luz, pasar =
+> oscuridad). `D-105` enmienda `D-62` puntos 2 y 3 (`D-103` y `D-104` los tomó el PR #130). Falta: que `contenido` ponga
+> al día `CNT-31` si quiere.
 
 > ## 🚌 ÚLTIMO BONDI: CUATRO CUADRAS MÁS, QUEDAN NUEVE (2026-12-19) — `D-94`, `T-549`
 >
-> **Con PR abierto, sin integrar**, desde el worktree `.claude/worktrees/ultimo-bondi` (rama `worktree-ultimo-bondi`).
+> **En `main`** por el PR #132 (2026-12-22), desde el worktree `.claude/worktrees/ultimo-bondi` (rama `worktree-ultimo-bondi`).
 > Pedido del usuario: *"Hace mas niveles de ultimo bondi a finisterre"*.
 >
 > - **Qué hay:** el apagón (`BON-06`), los techos (`BON-07`), la feria (`BON-08`) y la costanera con viento (`BON-09`), cada
