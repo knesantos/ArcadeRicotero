@@ -15,7 +15,7 @@
 > ## 🔀 «ADIVINÁ EL TEMA» YA NO REPITE (2026-12-22) — `D-108`, `T-553`
 >
 > Pedido del usuario: que ni el modo normal ni «sin fin» repitan siempre las mismas canciones en el mismo orden.
-> Rama `temas-sin-repetir`, sobre `origin/main`, en PR aparte y **sin integrar**.
+> **En `main`** por el PR #136 (2026-12-22), rama `temas-sin-repetir`.
 >
 > - **Qué hay:** `src/lib/tema/memoria.ts` recuerda en el teléfono lo que sonó; la mitad más nueva de cada nivel va al
 >   final del sorteo. «Sin fin» abre con 2 fáciles en vez de 8. El reto no cambia.
