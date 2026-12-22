@@ -20,6 +20,7 @@
 import { token } from '../lib/sitio/tokens.ts';
 import { PORTAL } from '../lib/sitio/copy.ts';
 import { REPRODUCTOR } from '../lib/en-x.ts';
+import { APP } from '../lib/sin-conexion/copy.ts';
 
 interface Base {
   /** El titulo de la tarjeta. Suele ser el mismo `<title>` de la pantalla. */
@@ -122,6 +123,10 @@ const reproductorUrl = reproductor && new URL(`${reproductor}?incrustado`, Astro
 
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="/icono-180.png" />
+{/* La app en la pantalla de inicio (`D-100`). El iPhone toma el nombre de abajo del ícono de la
+    segunda etiqueta, y Android lo toma de la ficha. */}
+<link rel="manifest" href="/manifest.webmanifest" />
+<meta name="apple-mobile-web-app-title" content={APP.nombreCorto} />
 
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content={PORTAL.nombre} />
