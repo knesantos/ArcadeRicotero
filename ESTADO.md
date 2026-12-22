@@ -38,7 +38,8 @@
 >   Detalle en la enmienda de `D-95`. **Sigue faltando lo mismo: el dedo y el oído de alguien en un teléfono.**
 > - **Otra ronda (`T-548`, 2026-12-19):** tránsito (toparse con un auto te frena y la sombra se arrima; la bocina los corre),
 >   pantalla completa en el teléfono con «Jugá», parado y de costado, y la portada que se juega sola. Enmienda de `D-95`.
->   De fondo, ahora suena «Ji ji ji» en 8 bits (`D-101`) en lugar del bajo inventado.
+>   De fondo, ahora suena «Motorpsico» en 8 bits, que trajo el usuario, en lugar del bajo inventado.
+>   Pesa 3,2 MB y no entra en la bajada sin señal: falta pasarla a mono con ffmpeg (no hay en la PC).
 > - **Para mirarlo sin jugar:** en `npm run dev`, `window.taxi.pilotar(5)` en la consola maneja solo.
 > - **Ojo con los números:** `T-541` es de `worktree-ultimo-bondi` (pantalla completa del bondi), sin integrar.
 

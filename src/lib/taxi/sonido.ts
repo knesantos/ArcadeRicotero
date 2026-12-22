@@ -6,8 +6,8 @@
  * contexto, o sin Web Audio, todo esto devuelve sin hacer nada y el juego se juega en silencio:
  * el sonido es un adorno, nunca una condición (los molinetes van abiertos).
  *
- * Los efectos son ondas sueltas, agendadas contra el reloj del audio, y de fondo va «Ji ji ji» en
- * 8 bits (`alimentarMusica`, `D-101`). El tema suena una sola vez, cuando se acaba la noche: el recorte que el sitio ya tiene.
+ * Los efectos son ondas sueltas, agendadas contra el reloj del audio, y de fondo va «Motorpsico»
+ * en 8 bits (`alimentarMusica`, `D-101`). El tema suena una sola vez, cuando se acaba la noche: el recorte que el sitio ya tiene.
  */
 
 import { contextoVivo } from '../audio/contexto.ts';
@@ -148,8 +148,9 @@ export function sonar(evento: Evento): boolean {
 // ---- La música -------------------------------------------------------------------------
 
 /**
- * De fondo, mientras se maneja, suena «Ji ji ji» en 8 bits (`D-101`), la de los otros juegos de
- * pixel: el bajo inventado que había antes no le gustó al usuario en el bondi y acá tampoco iba.
+ * De fondo, mientras se maneja, suena «Motorpsico» en 8 bits (`D-101`, `MOTORPSICO`), que trajo el
+ * usuario para el taxi: los otros dos juegos de pixel ya usan «Ji ji ji». El bajo inventado que
+ * había antes no le gustó en el bondi y acá tampoco iba.
  * La isla la sostiene en cada cuadro con el taxi andando; si deja de sostenerla (pausa, tarjeta,
  * pestaña escondida) se calla sola. En los últimos segundos va apurada.
  */

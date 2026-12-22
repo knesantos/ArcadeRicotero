@@ -8631,8 +8631,13 @@ pausa, el final, «Achicá», «Jugá de nuevo» y Escape. Sin errores en la con
 Para otra ronda: una segunda ciudad.
 
 **Y la música (2026-12-21, misma tarea).** Cuando entró `D-101` a `main`, el taxi dejó el bajo inventado
-que sonaba de fondo y pasó a «Ji ji ji» en 8 bits, como los otros dos juegos de pixel: al usuario no le
-gustó la música de fichín inventada, y el taxi la tenía. Suena mientras el taxi anda, apurada en los
+que sonaba de fondo, porque al usuario no le gustó la música de fichín inventada. Pasó a la de 8 bits, pero
+no a «Ji ji ji», que ya suena en los otros dos: el usuario pidió *"agrega musica de 8 bits de los redondos
+que se hay usado menos al juego"* y trajo «Motorpsico» en 8 bits («MOTORPSICO - PATRICIO REY Y SUS
+REDONDITOS DE RICOTA ~ 8 BITS ~ Tribute», sin el nombre de quien la hizo). Es
+`public/audio/8bits/motorpsico.mp3`, tal como llegó: 4:55, estéreo, 3,2 MB. **Pasa el tope de la bajada sin
+señal (2,5 MB), así que sin señal el taxi juega callado**; en la PC no hay ffmpeg para pasarla a mono, y
+recortarla le comía el último minuto. `prepararMusica()` recibe ahora qué tema. Suena mientras el taxi anda, apurada en los
 últimos segundos, y se calla sola en la pausa, en la tarjeta y en la portada que se juega sola. Al final
 sigue sonando el recorte de «Toxi-Taxi». Verificado en el navegador: el primer toque baja el archivo y no
 hay errores. Nadie la escuchó.

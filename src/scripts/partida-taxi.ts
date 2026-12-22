@@ -33,7 +33,7 @@ import { ATRIBUTO, medidaEnElMueble, medidaEnPantalla } from '../lib/taxi/pantal
 import { mandoDelPiloto } from '../lib/taxi/piloto.ts';
 import { armarPlano, pintarCuadro, type Hoja } from '../lib/taxi/pintor.ts';
 import { alimentarMusica, armarSonido, callar, cargarTema, cortarTema, estaCallado, sonar, tocarTema } from '../lib/taxi/sonido.ts';
-import { prepararMusica } from '../lib/audio/ocho-bits.ts';
+import { MOTORPSICO, prepararMusica } from '../lib/audio/ocho-bits.ts';
 import { leerPaleta } from '../lib/taxi/tintas.ts';
 import { botonCompartir } from './compartir.ts';
 
@@ -550,7 +550,7 @@ function arrancar(): void {
   /** El audio se despierta adentro del toque, que es el único lugar donde se puede. */
   let despierto = false;
   $('jugar')?.addEventListener('click', () => {
-    prepararMusica();
+    prepararMusica(MOTORPSICO);
     if (!despierto) {
       despierto = true;
       void despertarSalida().then(() => {
