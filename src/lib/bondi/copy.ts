@@ -11,7 +11,7 @@
  * Los nombres de las tres primeras cuadras son tres pedazos de la letra de «Gualicho», el tema
  * del que sale el juego entero: el Zumba, el bondi a Finisterre, el amor del que raja, el full
  * que cuesta armar, el chaparrón y la tormenta. El sitio no le pone palabras en la boca a nadie:
- * las cita, y dice de dónde son en el pie. Las otras dos cuadras y las cinemáticas (`CINE`,
+ * las cita, y dice de dónde son en el pie. Las otras seis cuadras y las cinemáticas (`CINE`,
  * `T-540`) cuentan esa historia **con palabras propias**: no hay ni un verso copiado ahí, y
  * nadie habla en primera persona.
  */
@@ -19,16 +19,20 @@
 /** El casete del portal: el título nombra y la primera frase de la bajada canta. */
 export const CASETE = {
   titulo: 'Último bondi a Finisterre',
-  baja: 'Rajá del amor y colgate del último. Plataformas por la vereda, de noche: cinco cuadras, tres vidas y una historia.',
+  baja: 'Rajá del amor y colgate del último. Plataformas por la vereda, de noche: nueve cuadras, tres vidas y una historia.',
 } as const;
 
-/** Las cinco cuadras, en orden. El `id` es el del nivel en `bondi.json`. */
+/** Las nueve cuadras, en el orden en que se juegan. El `id` es el del nivel en `bondi.json`. */
 export const CUADRAS = [
   { id: 'BON-01', nombre: 'Rajando del amor' },
   { id: 'BON-02', nombre: 'Puede ser chaparrón' },
   { id: 'BON-03', nombre: 'Pero también tormenta' },
+  { id: 'BON-06', nombre: 'El barrio a oscuras' },
   { id: 'BON-04', nombre: 'Atrás del beso nuevo' },
+  { id: 'BON-07', nombre: 'Por arriba de los techos' },
+  { id: 'BON-08', nombre: 'La feria todavía dormida' },
   { id: 'BON-05', nombre: 'Antes de que aclare' },
+  { id: 'BON-09', nombre: 'Con el viento en la cara' },
 ] as const;
 
 export const PORTADA = {
@@ -101,6 +105,7 @@ export const AVISOS = {
   bocina: 'Arrancó. Colgate.',
   amor: 'Se acabó el reloj: te corre el amor.',
   seFue: 'Se fue sin vos.',
+  viento: 'Viene viento: en el salto te lleva.',
 } as const;
 
 /** La tarjeta de fin de cuadra. */
@@ -119,9 +124,13 @@ export const PERDISTE = {
   titulo: 'Te quedaste en la vereda.',
   hasta: (numero: number, nombre: string) => `Llegaste a la cuadra ${numero}: ${nombre}.`,
   puntos: (puntos: number) => `${puntos} puntos.`,
+  /** Volver a la cuadra en la que se perdió, con tres vidas y los puntos en cero. */
+  desdeAca: 'Seguí desde acá',
+  /** Los puntos y lo que cuesta seguir, en un renglón: la tarjeta tiene que entrar en el tubo. */
+  puntosYSeguir: (puntos: number) => `${puntos} puntos. Si seguís, van a cero.`,
 } as const;
 
-/** La tarjeta del final: las cinco cuadras pasadas, después de la última cinemática. */
+/** La tarjeta del final: las nueve cuadras pasadas, después de la última cinemática. */
 export const FINAL = {
   titulo: 'Llegaste a Finisterre. No la olvidaste.',
   puntos: (puntos: number) => `${puntos} puntos.`,
@@ -174,9 +183,13 @@ export const CINE = {
     // Los entreactos.
     frenazo: 'El chofer te bajó de un frenazo. Y encima llueve.',
     atras: 'Mirás para atrás y te viene siguiendo. Te soltás.',
+    rama: 'Se cortó la luz. La rama no la viste.',
     refugio: 'Paró de llover. Bajo el refugio, un beso nuevo.',
     seFue: 'Ella se fue a tomar el último. Corré.',
+    corte: 'La calle está cortada. Cortás camino por los techos.',
+    chancho: 'Subió el chancho a pedir boleto. No tenés.',
     alfajor: 'Bajaste al kiosco por un alfajor para ella. Arrancó.',
+    rafaga: 'Hay olor a mar. Una ráfaga te arranca de la baranda.',
     // El final.
     llegada: 'Finisterre. Acá da la vuelta el último.',
     hombro: 'Ella apoya la cabeza. Vos mirás el agua.',

@@ -28,6 +28,10 @@ pase de dos renglones de celular (66 letras).
    publicado por la banda. Es el mismo caso que el nivel 2 de `D-22`/`D-23`, pero es el primer tema
    entero que de verdad está en el sitio.
 
+5. **Lo que sumó `T-549` (2026-12-19).** Cuatro planos más, `rama`, `corte`, `chancho` y `rafaga`; los
+   nombres de `BON-06` a `BON-09`; y el aviso `viento` ("Viene viento: en el salto te lleva."). Está
+   todo en el mismo `copy.ts`.
+
 ## Lo que no es de `contenido`
 
 Qué pasa en cada plano y cuánto dura está en `src/lib/bondi/cine.ts` y lo decidió el hilo principal

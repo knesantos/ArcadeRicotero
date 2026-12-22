@@ -8453,6 +8453,47 @@ cada cuadra el Zumba queda un momento atrás de la tecla de caminar, que es tran
 medias. A 568 × 320 (un iPhone SE viejo de costado) los sellos en columna pisan el borde de la tarjeta.
 Y falta el visto de `experiencia` al modo, y pasar por el lienzo las dos medidas del relleno.
 
+### Enmienda del 2026-12-19 (`T-549`): nueve cuadras
+
+Pedido del usuario, textual: *"Hace mas niveles de ultimo bondi a finisterre"*. Cuántas, cuáles y dónde
+van lo decidió el hilo principal.
+
+**Lo que se decide**
+
+1. **Cuatro cuadras nuevas, metidas en el medio.** La noche sigue terminando en el amanecer y en el
+   mismo final. El orden en que se juegan es el del banco, no el del número: `BON-01`, `02`, `03`, `06`,
+   `04`, `07`, `08`, `05`, `09`. Los ids viejos no se corrieron.
+2. **Cada una trae algo propio:**
+   - `BON-06` «El barrio a oscuras»: clima `apagon`. Se ve lo que alumbran el Zumba, los fuegos y el
+     bondi; las ventanas y los faroles están apagados.
+   - `BON-07` «Por arriba de los techos»: terrazas, tanques de agua y sogas con ropa, que se atraviesan
+     de abajo y rebotan como un toldo.
+   - `BON-08` «La feria todavía dormida»: pilas de cajones y toldos encadenados.
+   - `BON-09` «Con el viento en la cara»: clima `viento`. Ciclo fijo de siete segundos: calma, un
+     segundo de aviso y dos de ráfaga, una en contra y la siguiente a favor. Empuja en el salto, apenas
+     al caminar y nada al que está quieto. No hay azar.
+3. **Una cinemática antes de cada una** (`rama`, `corte`, `chancho`, `rafaga`), de un plano y una línea.
+   Las que antes eran `entre-3` y `entre-4` ahora son `entre-4` y `entre-7`, sin cambios adentro.
+4. **Cuatro tramos más de «Gualicho»** en `partes`, calculados por compás. Nadie los escuchó.
+5. **Al perder se puede seguir desde esa cuadra** (2026-12-21, con el visto del usuario: *"Agregalo"*).
+   Desde la segunda cuadra, la tarjeta ofrece primero "Seguí desde acá": tres vidas y los puntos en
+   cero, así la marca sigue midiendo una noche de un tirón. "Jugá de nuevo" vuelve a la primera. No se
+   guarda en el aparato: si se cierra la página, se arranca de nuevo. En esa tarjeta no va "Volvé al
+   fichín", porque con cuatro botones no entra en un teléfono y el enlace ya está arriba.
+
+**Verificado**
+
+- El piloto pasa las nueve y junta los 45 naipes; a tres de ellos llega con un desvío escrito en
+  `mundo.test.ts` (`RUTAS`), porque derecho no los agarra. En `BON-09` pierde una vida.
+- En el navegador, a 375 × 812: `BON-06` y `BON-09` jugadas de punta a punta por el piloto, `BON-07` en
+  juego, el plano del chancho y el paso de la última cuadra al final. Lo demás se miró pintado a PNG.
+- `npm test` (2821), `check` y `build` en verde.
+
+**Lo que queda**
+
+- Nadie las jugó con el dedo ni escuchó los tramos nuevos.
+- Las cuatro líneas nuevas y los cuatro nombres no tienen el visto de `contenido`.
+
 ## D-97 — El reto de «Adiviná el tema»: los mismos temas, una largada y un duelo
 
 - **Fecha:** 2026-12-17
@@ -8612,6 +8653,35 @@ estos de 8 bits para los juegos y para los videos"*.
 toque, para en el menú, retoma donde estaba y se calla con la tecla, con señal y sin señal. `ocho-bits.test.ts`
 cubre lo mismo. Nadie la escuchó todavía: el volumen está puesto por medición.
 
+## D-105 — «¿Qué tipo de ricotero sos?»: cada respuesta contesta la pregunta, y el convite se acepta o se pasa
+
+- **Fecha:** 2026-12-21
+- **Estado:** aceptada — **la pidió el usuario**: *"algunas no se entienden o como que no tienen que ver
+  con lo que se pregunta. Por ejemplo la de la merca, no se entiende si estás aceptando o no, que la droga
+  se pueda aceptar todo bien o dejar pasar todo bien también, que no tenga nunca nada malo. Que sea lógico
+  y fácil de entender."*
+- **Enmienda:** `D-62` puntos 2 y 3. **Consume:** `US-06`, `BR-36`, `BR-38`, `CNT-31`.
+- **Qué cambia.**
+  1. **El convite se contesta de frente.** En los tres ítems donde algo pasa de mano en mano y te llega
+     —el fernet (`EJ-029`), el porro (`EJ-048`), la merca (`EJ-049`)— las opciones dicen si aceptás o
+     pasás: «Tomo y lo paso» / «Lo paso sin tomar», «Pego una y lo paso» / «Lo paso sin probar», «Acepto
+     y sigo la fiesta» / «No, gracias, estoy bien». Aceptar es luz (sumarse a la ronda), pasar es
+     oscuridad (quedarse con lo propio), que es lo que `D-62` punto 2 ya decía con otras palabras. Las
+     dos se dicen con el mismo orgullo: ninguna es la mala, y el resultado nunca juzga.
+  2. **La sustancia la nombra la escena, no la opción.** La guarda de `banco.test.ts` sigue igual: ninguna
+     opción dice merca, birra ni porro. Lo que se retira de `D-62` es la idea de que la merca solo podía
+     ser paisaje y de que el que no toma no podía caer en un polo por eso.
+  3. **Cada respuesta contesta lo que se pregunta.** Vuelta 8 del banco: 28 de los 30 ítems activos
+     cambian el enunciado, una opción o las dos. Lo que se arregló: opciones que no respondían la escena
+     («Le encuentro un detalle», «Me pongo medias gruesas», «Me doy una ducha»), opciones que no se
+     entendían («Le doy el dato justo», «Lo parto en tramos», «Le busco el ritmo»), y `EJ-050`, que
+     estaba en el momento «adentro» y hablaba de mañana. Lo de antes queda en la `notaInterna` de cada ítem.
+- **Lo que no cambia:** los vetos de `BR-36` y `BR-38`, el largo de las opciones (cinco palabras, 28
+  caracteres), los ids, los polos y el sorteo. `CNT-30` y `CNT-31` (carpeta de `contenido`) citan los
+  textos viejos como historia; manda `src/data/dos-ejes.json`.
+- **Verificación:** `node --test src/lib/dos-ejes/*.test.ts` (79 en verde).
+
+---
 
 ## D-106 · Dieciocho niveles en Skayboy y Poligirl, en dos lados
 
