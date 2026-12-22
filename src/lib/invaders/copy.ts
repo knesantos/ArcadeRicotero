@@ -82,6 +82,7 @@ export const CAMBIO = {
 export const AVISOS = {
   tocaron: (quedan: number) => (quedan === 1 ? 'Te tocaron. Te queda una vida.' : `Te tocaron. Te quedan ${quedan} vidas.`),
   bajaron: 'Bajaron hasta la vereda.',
+  bajoElJefe: 'El bondi llegó a la vereda.',
   /** La primera vez en la partida que la racha sube: ahí se aprende la regla. */
   racha: 'Sin errar, cada bicho vale doble.',
   /** La primera vez que un tiro da en el bondi del jefe. */

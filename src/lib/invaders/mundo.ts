@@ -226,7 +226,7 @@ export interface Jefe {
   /** Cuántos ataques lleva en este tramo: dice cuál toca. */
   turno: number;
   rafaga: { quedan: number; reloj: number } | null;
-  /** Cuadros que le quedan al golpe a la vista. */
+  /** Cuadros que faltan para poder mostrar otro golpe: el Zumba se aclara tres veces por segundo, no más. */
   tocado: number;
 }
 
@@ -549,6 +549,9 @@ function moverTuTiro(m: Mundo): void {
   if (m.jefe) pegarleAlJefe(m, m.jefe, t);
 }
 
+/** Cuadros entre destello y destello: tres por segundo como mucho (`UX-41` §4). */
+export const DESTELLO = 20;
+
 /** El Zumba acusa el golpe; la chapa del bondi se come el tiro, y no corta la racha. */
 function pegarleAlJefe(m: Mundo, j: Jefe, t: { x: number; y: number }): void {
   const z = posicionDelZumba(j);
@@ -558,7 +561,7 @@ function pegarleAlJefe(m: Mundo, j: Jefe, t: { x: number; y: number }): void {
     m.puntos += m.curva.jefe.valor * multiplicador(m.racha);
     m.tiro = null;
     j.vida--;
-    j.tocado = 8;
+    if (j.tocado === 0) j.tocado = DESTELLO;
     m.eventos.push('toca');
     if (j.vida > 0 && tramoDelJefe(m) !== tramo) {
       const nuevo = m.curva.jefe.tramos[tramoDelJefe(m)]!;
@@ -764,14 +767,18 @@ export const SE_FUE = 30;
 function derrumbar(m: Mundo, j: Jefe): void {
   if (m.espera <= SE_FUE) return;
   j.y += 0.3;
-  if (m.espera % 8 !== 0) return;
-  m.estallidos.push({
-    x: Math.round(j.x + azar(m) * (ANCHO_JEFE - ANCHO_BICHO)),
-    y: Math.round(j.y + azar(m) * (ALTO_JEFE - ALTO_BICHO + 8)),
-    figura: 'el-zumba',
-    por: 4,
-    edad: 0,
-  });
+  if (m.espera % DESTELLO !== 0) return;
+  // De a dos, uno por mitad: se ve grande sin destellar más seguido.
+  const mitad = ANCHO_JEFE / 2;
+  for (const x of [j.x, j.x + mitad]) {
+    m.estallidos.push({
+      x: Math.round(x + azar(m) * (mitad - ANCHO_BICHO)),
+      y: Math.round(j.y + azar(m) * (ALTO_JEFE - ALTO_BICHO + 8)),
+      figura: 'el-zumba',
+      por: 4,
+      edad: 0,
+    });
+  }
   m.eventos.push('cae');
 }
 
@@ -910,6 +917,12 @@ export function avanzar(m: Mundo, mando: Readonly<Mando>): void {
   }
   moverTuTiro(m);
   if (m.jefe) {
+    // El golpe final manda sobre todo lo que venga en el mismo cuadro: una bala que te toca justo
+    // cuando lo bajás no te saca la partida (`FIND-178`).
+    if (m.jefe.vida <= 0) {
+      caeElJefe(m);
+      return;
+    }
     manejar(m, m.jefe);
   } else {
     marchar(m);
@@ -920,12 +933,7 @@ export function avanzar(m: Mundo, mando: Readonly<Mando>): void {
   moverTirosDeBichos(m);
 
   if (m.fase !== 'jugando') return;
-  if (m.jefe) {
-    if (m.jefe.vida <= 0) {
-      caeElJefe(m);
-      return;
-    }
-  } else if (vivos(m) === 0) {
+  if (!m.jefe && vivos(m) === 0) {
     m.eventos.push('limpia');
     m.tiro = null;
     m.tirosBichos = [];

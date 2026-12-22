@@ -8,6 +8,7 @@ import {
   ANCHO_JEFE,
   AVISO_JEFE,
   BONO_POR_NAVE,
+  DESTELLO,
   ESCALONES_DE_RACHA,
   ESPERA,
   LINEA_INVASION,
@@ -339,6 +340,44 @@ test('el jefe cambia de tramo a cada tercio, y el último trae el premio y el bo
   assert.equal(m.fase, 'ganado');
 });
 
+test('el golpe final gana aunque una bala te toque en el mismo cuadro (FIND-178)', () => {
+  for (const vidas of [1, VIDAS]) {
+    const m = conJefe();
+    m.vidas = vidas;
+    m.jefe!.vida = 1;
+    m.tirosBichos.push({ x: m.nave.x + 8, x0: m.nave.x + 8, edad: 0, y: NAVE_Y + 2, vel: 1, clase: 'recto' });
+    tirarle(m, 'zumba');
+    assert.equal(m.fase, 'cierre');
+    assert.equal(m.vidas, vidas);
+    assert.equal(m.puntos, CURVA.jefe.valor + CURVA.jefe.premio + vidas * BONO_POR_NAVE);
+    jugar(m, ESPERA.cierre);
+    assert.equal(m.fase, 'ganado');
+  }
+});
+
+test('el jefe no destella más de tres veces por segundo (UX-41 §4, FIND-179)', () => {
+  const m = conJefe();
+  const prende: number[] = [];
+  for (let i = 0; i < 60; i++) {
+    const antes = m.jefe!.tocado;
+    if (i % 6 === 0) tirarle(m, 'zumba');
+    else avanzar(m, MANDO_SUELTO);
+    if (m.jefe!.tocado > antes) prende.push(i);
+  }
+  assert.ok(prende.length > 1);
+  prende.slice(1).forEach((c, i) => assert.ok(c - prende[i]! >= DESTELLO, `${prende}`));
+
+  m.jefe!.vida = 1;
+  tirarle(m, 'zumba');
+  const nacen: number[] = [];
+  while (m.fase === 'cierre') {
+    avanzar(m, MANDO_SUELTO);
+    if (m.estallidos.some((e) => e.edad === 0)) nacen.push(m.cuadro);
+  }
+  assert.ok(nacen.length >= 3, 'el derrumbe se ve');
+  nacen.slice(1).forEach((c, i) => assert.ok(c - nacen[i]! >= DESTELLO, `${nacen}`));
+});
+
 test('el jefe avisa antes de atacar, y el abanico va a buscar a la nave', () => {
   const m = conJefe();
   m.nave.x = 2;
@@ -389,7 +428,7 @@ test('el que apunta y no esquiva no baja al jefe ni con las tres naves', () => {
   for (const b of m.bichos) b.vivo = false;
   pilotear(m, sinEsquivar);
   assert.equal(m.fase, 'terminado');
-  assert.ok(tramoDelJefe(m) >= 1, 'pero le hace daño');
+  assert.equal(tramoDelJefe(m), CURVA.jefe.tramos.length - 1, 'llega al último tramo');
 });
 
 test('la marcha se apura a medida que caen bichos', () => {

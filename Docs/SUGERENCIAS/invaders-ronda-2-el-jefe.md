@@ -15,12 +15,14 @@
 - El marcador dice `Final` donde va la oleada.
 - La vida del jefe es una barra de tres pedazos arriba del área, sin texto. Los avisos la tapan dos segundos.
 - El aviso de ataque son las luces violetas del techo del bondi, 26 cuadros antes.
+- El lector de pantalla no recibe la vida del jefe ni el cambio de tramo (`REV-26`, diferido): falta decidir si hace falta.
 - Con movimiento reducido el bondi aparece en su lugar, no echa humo que se mueva y no gira las ruedas.
 
 ## Para `contenido`
 
 - `JEFE.titulo`: «Del Bondi a Finisterre», el verso que sigue al de la séptima. Encima, `JEFE.numero`: «Queda uno.»
 - `AVISOS.chapa`: «La chapa aguanta. Tirale al zumba.» Una vez por partida, la primera que un tiro da en el bondi.
+- `AVISOS.bajoElJefe`: «El bondi llegó a la vereda.» Cuando se pierde porque el bondi baja del todo.
 - `PERDISTE.hastaElJefe`: «Llegaste al último bondi.» · `GANASTE.jefe`: «El zumba se bajó del bondi.»
 - `RESULTADO.paraCompartirJefe`: «Bajé 90 bichos y me pasó por arriba el último bondi. ¿Lo parás vos?»
 - `JEFE.lugar`, en la tarjeta para compartir: «El último bondi».

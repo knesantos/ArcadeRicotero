@@ -24,6 +24,7 @@ import {
   ANCHO_JEFE,
   ANCHO_NAVE,
   AVISO_JEFE,
+  DESTELLO,
   ESPERA,
   NAVE_Y,
   SE_FUE,
@@ -208,8 +209,10 @@ function pintarJefe(pincel: Pincel, taller: Taller, t: Trazo, m: Mundo, j: Jefe,
     poner(pincel, taller.zumba, 0, z.x, Math.min(VEREDA - ALTO_ZUMBA, z.y + cae * cae * 0.03));
     return;
   }
-  const e = j.tocado > 3 ? taller.zumbaTocado : taller.zumba;
-  poner(pincel, e, j.tocado > 3 || quieto ? 0 : Math.floor(m.cuadro / 14), z.x + x - Math.round(j.x), z.y);
+  // Quieto, el golpe se lee en la barra: nada destella.
+  const claro = !quieto && j.tocado > DESTELLO - 5;
+  const e = claro ? taller.zumbaTocado : taller.zumba;
+  poner(pincel, e, claro || quieto ? 0 : Math.floor(m.cuadro / 14), z.x + x - Math.round(j.x), z.y);
   if (m.fase !== 'entrando') pintarVida(t, m, j);
 }
 
@@ -231,6 +234,7 @@ export function pintarCuadro(pincel: Pincel, taller: Taller, m: Mundo, op: Opcio
     poner(pincel, e, b.pica ? Math.floor(m.cuadro / 8) : paso + b.fila, p.x + (op.quieto ? 0 : faltaParaEntrar(m, b.fila)), p.y);
   }
   for (const est of m.estallidos) {
+    if (op.quieto && m.fase === 'cierre') break;
     const e = taller.estallidos[est.figura];
     if (e) poner(pincel, e, est.edad < ESPERA.estallido / 2 ? 0 : 1, est.x, est.y);
   }

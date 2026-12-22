@@ -67,6 +67,9 @@
 >   - Después de la séptima viene el último bondi con el Zumba colgado del estribo. Solo le duele el Zumba.
 >   - El piloto lo baja en 22 a 24 segundos; el que no esquiva pierde en el último tramo.
 >   - Falta que lo ratifiquen `producto`, `experiencia` y `contenido`: `Docs/SUGERENCIAS/invaders-ronda-2-el-jefe.md`.
+> - **`REV-26`, sobre las rondas 1 y 2 (2026-12-21):** uno bloqueaba, uno mayor y uno menor (`FIND-177` a `FIND-179`).
+>   - Los tres están cerrados en código con su test. El que bloqueaba dejaba el pedazo de diez segundos en vez del tema
+>     entero después de la primera partida.
 > - **Pendiente:**
 >   - La prueba en un teléfono de verdad: la tira de mando con el dedo y el tema sonando.
 >   - Calibrar con gente cuánto dura cada oleada.

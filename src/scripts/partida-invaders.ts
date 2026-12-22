@@ -34,6 +34,7 @@ import {
   type Mando,
   type Mundo,
 } from '../lib/invaders/mundo.ts';
+import { cortarFondo, crearFondo, pasoDelFondo, pedirFondo, seguirFondo } from '../lib/invaders/fondo.ts';
 import { armarTaller, pintarCuadro, pintarNaveSuelta, type Hoja, type Taller } from '../lib/invaders/pintor.ts';
 import {
   armarSonido,
@@ -138,9 +139,6 @@ function arrancar(): void {
   let objetivo: number | null = null;
   let dedoX = 0;
   let dedo: number | null = null;
-
-  /** El tema está pedido y todavía no arrancó (el `<audio>` tarda en tener con qué). */
-  let temaPendiente = false;
 
   /** Cada partida, una semilla: el mundo es puro, pero dos partidas no tienen por qué ser iguales. */
   function semillaNueva(): number {
@@ -322,7 +320,7 @@ function arrancar(): void {
     const lineas = ganada
       ? [GANASTE.jefe, GANASTE.puntos(puntos), PERDISTE.bichos(bichos), ...racha]
       : [
-          ...(mundo.motivo === 'invasion' ? [AVISOS.bajaron] : []),
+          ...(mundo.motivo === 'invasion' ? [conJefe ? AVISOS.bajoElJefe : AVISOS.bajaron] : []),
           conJefe ? PERDISTE.hastaElJefe : PERDISTE.hasta(oleada, OLEADAS[tema] ?? ''),
           PERDISTE.bichos(bichos),
           ...racha,
@@ -361,41 +359,26 @@ function arrancar(): void {
     });
   }
 
-  /**
-   * Si el tema entero no arrancó a los cinco segundos de pedido (no bajó, o el navegador no lo
-   * quiso), la partida sigue con el pedazo de diez segundos en vuelta: no se queda muda.
-   */
-  const ESPERA_DEL_ENTERO = 300;
-  let repuesto = !ENTERO;
-  let esperandoTema = 0;
-  const conPedazo = (): boolean => repuesto && !!PEDAZO;
+  /** La música: el tema entero o, si no arranca en cinco segundos, el pedazo (`invaders/fondo.ts`). */
+  const fondo = crearFondo(!!ENTERO);
 
   /** Arranca el tema desde el principio del tramo; si todavía no puede, lo prueba cada cuadro. */
   function arrancarTema(): void {
     cortarTema(0.1);
-    temaPendiente = true;
-    esperandoTema = 0;
+    pedirFondo(fondo);
   }
 
   /** Lo llama cada cuadro de juego: arranca lo pendiente y sostiene el tramo o el pedazo. */
   function sostenerTema(): void {
-    if (!repuesto) {
-      if (temaPendiente && tocarParte(curva.suena)) temaPendiente = false;
-      latirTema();
-      esperandoTema++;
-      if (esperandoTema > ESPERA_DEL_ENTERO && !suenaElTema() && PEDAZO) {
-        repuesto = true;
-        temaPendiente = true;
-        void cargarTema(PEDAZO);
-      }
-    } else if (conPedazo() && temaPendiente && !suenaElTema()) {
-      // Sin el tema entero, el pedazo de diez segundos va en vuelta.
-      tocarTema(PEDAZO!);
-    }
+    const orden = pasoDelFondo(fondo, suenaElTema());
+    if (orden === 'entero' && tocarParte(curva.suena)) fondo.pendiente = false;
+    if (orden === 'cargar' && PEDAZO) void cargarTema(PEDAZO);
+    if (orden === 'pedazo' && PEDAZO) tocarTema(PEDAZO);
+    if (!fondo.repuesto) latirTema();
   }
 
   function callarTema(seg: number): void {
-    temaPendiente = false;
+    cortarFondo(fondo);
     cortarTema(seg);
   }
 
@@ -435,6 +418,8 @@ function arrancar(): void {
     tarjeta!.hidden = true;
     rachaDicha = false;
     chapaDicha = false;
+    // El aviso de la partida anterior no sigue en esta.
+    if (avisoVisible) avisoVisible.hidden = true;
     ponerEstado('jugando');
     rotular(0);
     arrancarTema();
@@ -449,12 +434,12 @@ function arrancar(): void {
       avisar(SELLOS.enPausa);
       soltarDedo();
       // El tema entero se para donde iba; el pedazo, que dura diez segundos, vuelve a empezar.
-      if (conPedazo()) callarTema(0.1);
+      if (fondo.repuesto) callarTema(0.1);
       else suspenderTema(true);
     } else if (!si && estado === 'pausa') {
       ponerEstado('jugando');
       antes = 0;
-      if (conPedazo()) temaPendiente = true;
+      if (fondo.repuesto) seguirFondo(fondo);
       else suspenderTema(false);
       if (avisoVisible) avisoVisible.hidden = true;
       decir(SELLOS.sigue);
@@ -482,7 +467,7 @@ function arrancar(): void {
           rachaDicha = true;
           break;
         case 'invasion':
-          avisar(AVISOS.bajaron);
+          avisar(mundo.jefe ? AVISOS.bajoElJefe : AVISOS.bajaron);
           break;
         case 'chapa':
           if (!chapaDicha) avisar(AVISOS.chapa);
