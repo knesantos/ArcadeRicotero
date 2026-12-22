@@ -11347,6 +11347,15 @@ body:has(.juego-completar > #partida:not([hidden])) {
   line-clamp: 4;
 }
 
+/* Lo que se compara se lee de lejos: un nombre corto va más grande que uno largo. */
+.mesa:not(.mesa--quieta) .ficha-mm-sujeto[data-largo='corto'] {
+  font-size: clamp(0.7rem, 13cqw, 1.7rem);
+}
+
+.mesa:not(.mesa--quieta) .ficha-mm-sujeto[data-largo='medio'] {
+  font-size: clamp(0.62rem, 10.5cqw, 1.35rem);
+}
+
 /* En el dorso, el nombre va en una etiqueta de papel pegada: no se lee sobre la trama. */
 .ficha-mm-dorso .ficha-mm-sujeto {
   padding: 1.6cqw 3cqw;
@@ -11713,22 +11722,22 @@ body:has(.juego-completar > #partida:not([hidden])) {
 }
 
 /* ---- La pregunta y la mesa ---- */
+/* La pregunta acompaña y las fichas mandan (2026-12-21): lo que se compara está en la mesa. */
 .juego-mas-o-menos #pregunta .enunciado {
   margin-bottom: var(--espacio-2);
-  font-size: clamp(1.2rem, 5.4vw, 1.55rem);
-  line-height: 1.22;
+  font-size: clamp(1.08rem, 4.7vw, 1.25rem);
+  line-height: 1.28;
 }
 
 /* El cuerpo depende del largo (`data-largo`, que escribe la isla): una pregunta larga baja uno
    o dos cuerpos y no empuja la mesa. Con más peso que las reglas de pantalla de más abajo, a
    propósito: el largo manda sobre el tamaño de la ventana. */
 .juego-mas-o-menos #partida #pregunta .enunciado[data-largo='medio'] {
-  font-size: clamp(1.1rem, 4.9vw, 1.4rem);
+  font-size: clamp(1.05rem, 4.5vw, 1.2rem);
 }
 
 .juego-mas-o-menos #partida #pregunta .enunciado[data-largo='largo'] {
-  font-size: clamp(1rem, 4.3vw, 1.2rem);
-  line-height: 1.28;
+  font-size: clamp(1rem, 4.2vw, 1.12rem);
 }
 
 /* Lo que cae estampado en el borde derecho (la chapa de la mejor racha) no ensancha la hoja. */
@@ -11858,6 +11867,21 @@ body:has(.juego-completar > #partida:not([hidden])) {
   text-transform: uppercase;
 }
 
+/* Mientras tu ficha está boca abajo, el medio dice qué es esto: una contra la otra. */
+.mesa-signo:has(> .mesa-signo-contra) {
+  visibility: visible;
+  min-width: 0;
+  padding: 0.3rem 0.5rem;
+  rotate: -4deg;
+}
+
+.mesa-signo-contra {
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
 .mesa-signo--puesto {
   visibility: visible;
   animation: sello-golpe var(--duracion-pasada) var(--curva-cinta) both;
@@ -11947,6 +11971,27 @@ body:has(.juego-completar > #partida:not([hidden])) {
 
 .juego-mas-o-menos .masomenos-opciones .opcion.es-elegida {
   border-color: var(--acento-4);
+}
+
+/* Contra qué se compara, en el segundo renglón de la tecla: "que «gato»", "de 1990". */
+.opcion-contra {
+  display: -webkit-box;
+  overflow: hidden;
+  margin-top: 0.15rem;
+  font-family: var(--fuente);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.2;
+  text-transform: none;
+  text-wrap: balance;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+.masomenos-opciones--cerradas .opcion-contra {
+  display: none;
 }
 
 /* La flecha del teclado que aprieta cada tecla: solo donde hay teclado y puntero fino. */
@@ -12290,7 +12335,7 @@ body:has(.juego-completar > #partida:not([hidden])) {
   }
 
   .juego-mas-o-menos #partida:not(.partida--revelada) #pregunta .enunciado {
-    margin-block: auto;
+    margin-block: auto 0;
     padding-block: 0.4rem;
   }
 
@@ -12304,7 +12349,7 @@ body:has(.juego-completar > #partida:not([hidden])) {
 }
 
 /* Teléfono alto: sobra ventana. La pila de la cabecera crece (es el corazón del juego), la
-   pregunta sube un cuerpo y el paño le da más aire a las fichas. */
+   paño le da más aire a las fichas. */
 @media (max-width: 45.99rem) and (min-height: 46rem) {
   .tablero-fichas {
     min-height: 4.4rem;
@@ -12317,10 +12362,6 @@ body:has(.juego-completar > #partida:not([hidden])) {
   .tablero-fichas .apilada {
     --canto-pila: 9px;
     --ancho-pila: 2.1rem;
-  }
-
-  .juego-mas-o-menos #pregunta .enunciado {
-    font-size: clamp(1.3rem, 6.2vw, 1.8rem);
   }
 
   .juego-mas-o-menos #partida:not(.partida--revelada) .mesa {
@@ -12375,8 +12416,12 @@ body:has(.juego-completar > #partida:not([hidden])) {
 
 /* La compu, a escala: las fichas y las teclas crecen, y la pregunta sube un cuerpo. */
 @media (min-width: 46rem) {
-  .juego-mas-o-menos #pregunta .enunciado {
-    font-size: 1.75rem;
+  .juego-mas-o-menos #partida #pregunta .enunciado[data-largo] {
+    font-size: 1.35rem;
+  }
+
+  .opcion-contra {
+    font-size: 1.1rem;
   }
 
   .mesa {

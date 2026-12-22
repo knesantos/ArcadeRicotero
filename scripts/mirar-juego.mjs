@@ -1951,10 +1951,10 @@ async function masOMenos(ctx) {
   /** Cuál es la tecla buena, leyendo la pantalla como la lee quien juega: la pregunta y la ficha a la vista. */
   const elDeAhora = async () => {
     const visto = await pagina.evaluate(() => ({
-      enunciado: document.querySelector('#pregunta .enunciado')?.textContent,
+      enunciado: document.querySelector('#pregunta .enunciado')?.dataset.dato,
       referencia: document.querySelector('#pregunta .ficha-mm--vista .ficha-mm-numero')?.textContent,
     }));
-    const dato = pozo.find((d) => d.pregunta === visto.enunciado);
+    const dato = pozo.find((d) => d.id === visto.enunciado);
     if (!dato) throw new Error(`no encuentro en el pozo «${visto.enunciado}»`);
     const texto = visto.referencia ?? '';
     const referencia =

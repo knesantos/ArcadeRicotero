@@ -7,6 +7,16 @@
 
 **Última actualización:** 2026-12-18
 
+> ## 🎴 MÁS O MENOS: UNA CONTRA LA OTRA (2026-12-21)
+>
+> Rama `worktree-mas-o-menos-claro`, desde `main`, **sin integrar**. Pedido del usuario: no se entendía contra qué se
+> compara y la pregunta pesaba de más. En un duelo la pregunta nombra las dos cosas (`DUELO`, en `copy.ts`), cada ficha
+> dice qué es, en el medio va «contra» y cada tecla dice contra qué. Los duelos salen 3 de cada 4 veces (antes, la mitad).
+> Se reescribieron las preguntas que no decían de quién hablaban o se apoyaban en otra; ningún número cambió.
+> **Falta:** mirarlo en pantalla (`npm run build`, `astro preview --port 4340`, `scripts/mirar-juego.mjs mas-o-menos`,
+> también con `--peor`), la batería entera y `npm run check`; tomar un `D-` libre (el 107 y el 109 están usados), y
+> avisar a `arquitectura` y `producto` que `CTR-20` y el PRD todavía dicen "la mitad de las veces".
+
 > ## 📲 EL FICHÍN EN EL BOLSILLO (2026-12-18) — `D-100`, `D-101`, `T-547`
 >
 > **En `main`** por el PR #129 (fusión `e1e5f3e`, 2026-12-20), rama `worktree-sin-conexion`. El sitio se pone en la pantalla de inicio como una app y los once juegos

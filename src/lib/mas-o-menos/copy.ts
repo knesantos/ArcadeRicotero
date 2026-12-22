@@ -21,10 +21,10 @@ export const PANTALLA_0 = {
    * canta. Primera frase, ocho palabras.
    */
   subtitulo:
-    'Tirás una ficha y no sabés cuál sale. Un número contra otro: decís más o menos, ' +
-    'y seguís hasta la primera que erres.',
+    'Dos fichas, y una está boca abajo. Decí si la tapada es más o menos que la otra, ' +
+    'y seguí hasta que le erres una.',
   /** Registro 3: de dónde salen los números, seco y corto (`UX-34` §3.1). */
-  fuentes: 'Los números salen de fichas de investigación, del cancionero del sitio y de setlist.fm.',
+  fuentes: 'Los números salen de fichas de investigación, del cancionero del sitio y de setlist.fm, donde la gente anota qué sonó en cada recital.',
   boton: 'Jugá',
   /**
    * Lo que dice la entrada cuando alguien llega por el desafío de un amigo. La racha es
@@ -42,11 +42,12 @@ export const PARTIDA = {
   antes: 'Antes',
   despues: 'Después',
   /**
-   * El nombre accesible del botón: "Más que 12 años", "Antes de 1990". `antes`/`después`
-   * van con "de"; `más`/`menos`, con "que".
+   * El renglón de abajo de cada tecla, que dice contra qué se compara: "que «gato»", "que 12
+   * años", "de 1990". `antes`/`después` van con "de" cuando enfrente hay un año pelado
+   * ("antes de 1990") y con "que" cuando hay algo con nombre ("antes que «Oktubre»").
    */
-  nombreBoton: (boton: RotuloBoton, referenciaTexto: string): string =>
-    `${boton} ${boton === 'Antes' || boton === 'Después' ? 'de' : 'que'} ${referenciaTexto}`,
+  contraQue: (boton: RotuloBoton, contra: string, conNombre: boolean): string =>
+    `${!conNombre && (boton === 'Antes' || boton === 'Después') ? 'de' : 'que'} ${contra}`.trim(),
   /** La racha en curso, chica y siempre a la vista. */
   racha: (n: number) => `Racha: ${n}`,
   /** El único grito del sitio es el acierto (`D-33`). */
@@ -59,6 +60,25 @@ export const PARTIDA = {
   /** Para `firmeza: "segun"`: "Según Clarín". */
   segun: (quien: string) => `Según ${quien}`,
 } as const;
+
+/**
+ * La pregunta de un duelo entre dos datos con nombre, por medida (`CTR-20.2`): las dos cosas
+ * van nombradas en la frase, así se entiende qué se compara contra qué sin mirar la mesa.
+ * `a` es la ficha tapada y `b` la que está a la vista; ya llegan con sus comillas si las llevan.
+ * `pozo.test.ts` falla si una medida compartida no tiene la suya.
+ */
+export const DUELO: Readonly<Record<string, (a: string, b: string) => string>> = {
+  'anio-disco': (a, b) => `¿El disco ${a} salió antes o después que ${b}?`,
+  'temas-disco': (a, b) => `¿El disco ${a} tiene más o menos temas que ${b}?`,
+  duracion: (a, b) => `¿El tema ${a} dura más o menos que ${b}?`,
+  'en-vivo': (a, b) => `¿El tema ${a} figura en más o menos listas de recitales de los Redondos que ${b}?`,
+  palabra: (a, b) => `¿La palabra ${a} aparece en más o menos temas de los Redondos que ${b}?`,
+  'anio-nacimiento': (a, b) => `¿Nació ${a} antes o después que ${b}?`,
+  'edad-lozanazo': (a, b) => `La noche del Lozanazo, en 1977, ¿tenía ${a} más o menos años que ${b}?`,
+  'edad-gulp': (a, b) => `En 1985, el año de «Gulp!», ¿cumplió ${a} más o menos años que ${b}?`,
+  'anio-show': (a, b) => `En la historia de los Redondos, ¿fue ${a} antes o después que ${b}?`,
+  'asistentes-recital': (a, b) => `¿Fue más o menos gente a ver a los Redondos a ${a} que a ${b}?`,
+};
 
 /** El nombre corto de cada familia: el sello neutro de la cabecera (`UX-34` §3.2). */
 export const FAMILIAS: Readonly<Record<Familia, string>> = {
@@ -122,6 +142,12 @@ export const FICHAS = {
   leerMas: 'Leé más',
   /** La chapa de la cabecera: la marca a pasar, en corto. Registro 3. */
   mejorCorta: (n: number) => `Mejor: ${n}`,
+  /** Entre las dos fichas, mientras la tuya está boca abajo. */
+  contra: 'contra',
+  /** El nombre de tu ficha cuando el dato no tiene uno propio: es el número que se pregunta. */
+  laRespuesta: 'La respuesta',
+  /** El nombre de la otra ficha cuando el número lo pone el juego. */
+  laMesa: 'La mesa dice',
   /** Lo que lee el lector de pantalla donde la vista ve el dorso de la ficha. */
   tapada: 'Ficha boca abajo.',
   /** Lo que lee el lector de la pila de la cabecera. */
@@ -150,7 +176,7 @@ export const EN_VIVO = {
    * antes de responder le regalaría la respuesta al que lo toca (`REV-16`, `FIND-84`; la
    * enmienda de `BR-18` (b) en `PRD-mas-o-menos.md`).
    */
-  enCaja: (fecha: string) => `Según setlist.fm, consultado el ${fecha}.`,
+  enCaja: (fecha: string) => `Son las listas de temas que la gente carga en setlist.fm. Consultado el ${fecha}.`,
   enlace: 'Mirá el conteo en setlist.fm',
   /** `fecha` ya viene como día-mes-año. */
   consultado: (fecha: string) => `Consultado el ${fecha}.`,
@@ -159,22 +185,22 @@ export const EN_VIVO = {
 /** Cómo se dice el número con su unidad, cuidando el singular (`CNT-25`). */
 export const UNIDADES = {
   temas: ['tema', 'temas'],
-  setlists: ['setlist', 'setlists'],
+  listas: ['lista', 'listas'],
 } as const satisfies Record<string, readonly [string, string]>;
 
 /** Las líneas de fuente (registro 3) de las familias derivadas. */
 export const FUENTES = {
-  discos: 'RES-20, los tracklists de cada disco.',
-  duracion: 'RES-20, la duración de cada tema en el disco.',
+  discos: 'la lista de temas de cada disco (ficha RES-20).',
+  duracion: 'lo que dura cada tema en el disco (ficha RES-20).',
   /** El total real cargado en setlist.fm, no un número fijo (256 hoy, `RES-90`). */
-  enVivo: (totalSetlists: number) => `Según setlist.fm, sobre ${totalSetlists} setlists cargados.`,
+  enVivo: (totalSetlists: number) => `Según setlist.fm, sobre ${totalSetlists} listas de recitales de los Redondos que cargó la gente.`,
   /** Cuántos de los 105 tienen letra en el cancionero (hoy, 100). */
   palabra: (temasContados: number, total: number) =>
     `Del cancionero del sitio, sobre ${temasContados} de los ${total} temas.`,
-  /** Un dato con ficha: "Fuente: RES-100." */
-  hecho: (ficha: string) => `${PARTIDA.fuente(ficha)}.`,
+  /** Un dato con ficha: "Fuente: ficha RES-100 de la investigación del sitio." */
+  hecho: (ficha: string) => `${PARTIDA.fuente(`ficha ${ficha} de la investigación del sitio`)}.`,
   /** Un dato `segun`: nombra a quien lo dijo, y la ficha. */
-  segun: (quien: string, ficha: string) => `${PARTIDA.segun(quien)} (${ficha}).`,
+  segun: (quien: string, ficha: string) => `${PARTIDA.segun(quien)} (ficha ${ficha} de la investigación del sitio).`,
 } as const;
 
 /**
@@ -185,26 +211,26 @@ export const FUENTES = {
  */
 export const PLANTILLAS: Plantillas = {
   anioDisco: {
-    pregunta: (disco) => `¿En qué año salió «${disco}»?`,
-    fuente: FUENTES.hecho(FUENTES.discos.replace(/\.$/, '')),
+    pregunta: (disco) => `¿En qué año salió el disco «${disco}»?`,
+    fuente: PARTIDA.fuente(FUENTES.discos),
   },
   temasDisco: {
-    pregunta: (disco) => `¿Cuántos temas tiene «${disco}»?`,
-    fuente: FUENTES.hecho(FUENTES.discos.replace(/\.$/, '')),
+    pregunta: (disco) => `¿Cuántos temas tiene el disco «${disco}»?`,
+    fuente: PARTIDA.fuente(FUENTES.discos),
     unidad: UNIDADES.temas,
   },
   duracion: {
-    pregunta: (tema) => `¿Cuánto dura «${tema}»?`,
-    fuente: FUENTES.hecho(FUENTES.duracion.replace(/\.$/, '')),
+    pregunta: (tema) => `¿Cuánto dura el tema «${tema}», en el disco?`,
+    fuente: PARTIDA.fuente(FUENTES.duracion),
   },
   enVivo: {
     /** "Figura en" y no "se tocó": son setlists que carga la gente (`D-48`, `RES-90`). */
-    pregunta: (tema) => `¿En cuántos setlists de setlist.fm figura «${tema}»?`,
+    pregunta: (tema) => `¿En cuántas listas de recitales de los Redondos figura el tema «${tema}»?`,
     fuente: FUENTES.enVivo,
-    unidad: UNIDADES.setlists,
+    unidad: UNIDADES.listas,
   },
   palabra: {
-    pregunta: (palabra) => `¿En cuántos temas aparece «${palabra}»?`,
+    pregunta: (palabra) => `¿En cuántos temas de los Redondos aparece la palabra «${palabra}»?`,
     fuente: FUENTES.palabra,
     unidad: UNIDADES.temas,
   },
