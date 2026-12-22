@@ -3,7 +3,7 @@
   "contratoVersion": 2,
   "juego": "por-la-letra",
   "modoRespuesta": "buscador",
-  "actualizado": "2026-09-25",
+  "actualizado": "2026-12-18",
   "sensibleA": [
     "letra"
   ],
@@ -53,7 +53,7 @@
         "Tu loca voluntad humeando,",
         "graznando fiero y sin estilo."
       ],
-      "dificultad": "facil",
+      "dificultad": "media",
       "dificultadSegun": "en-vivo",
       "fuente": {
         "sitio": "cifraclub.com",
@@ -76,7 +76,7 @@
         "el vitricida el gordo Pierre",
         "y rompio el vidrio el gordo Pierre, Pierre, Pierre"
       ],
-      "dificultad": "media",
+      "dificultad": "dificil",
       "dificultadSegun": "en-vivo",
       "fuente": {
         "sitio": "lacuerda.net",
@@ -98,7 +98,7 @@
         "Todo este estúpido viaje mi amor",
         "Por los astros sólidos, sólidos bólidos"
       ],
-      "dificultad": "facil",
+      "dificultad": "media",
       "dificultadSegun": "en-vivo",
       "fuente": {
         "sitio": "lacuerda.net",
@@ -120,7 +120,7 @@
         "si quieres puedes apostar.",
         "hay alegrias y alegrias"
       ],
-      "dificultad": "facil",
+      "dificultad": "media",
       "dificultadSegun": "en-vivo",
       "fuente": {
         "sitio": "cifraclub.com",
@@ -212,7 +212,7 @@
         "El infierno esta encantador",
         "este infierno esta embriagador"
       ],
-      "dificultad": "media",
+      "dificultad": "facil",
       "dificultadSegun": "en-vivo",
       "fuente": {
         "sitio": "cifraclub.com",
@@ -235,7 +235,7 @@
         "Casi ya no llora,",
         "¡atrapado en libertad!"
       ],
-      "dificultad": "media",
+      "dificultad": "facil",
       "dificultadSegun": "en-vivo",
       "fuente": {
         "sitio": "lacuerda.net",
@@ -325,7 +325,7 @@
         "(fichando de más...).",
         "Mi dios no juega dados, quizás..."
       ],
-      "dificultad": "media",
+      "dificultad": "facil",
       "dificultadSegun": "en-vivo",
       "fuente": {
         "sitio": "lacuerda.net",
@@ -439,7 +439,7 @@
         "detenganloooos",
         "detenganme"
       ],
-      "dificultad": "facil",
+      "dificultad": "media",
       "dificultadSegun": "en-vivo",
       "fuente": {
         "sitio": "lacuerda.net",
@@ -553,7 +553,7 @@
         "Es lo que puede ofrecer papeles tristes y sed",
         "De boca floja y perdón para su lengua (La-la-la-la-la-la)"
       ],
-      "dificultad": "facil",
+      "dificultad": "media",
       "dificultadSegun": "en-vivo",
       "fuente": {
         "sitio": "cifraclub.com",
@@ -621,7 +621,7 @@
         "Las nuevas supersticiones",
         "la bobera del nuevo pac-man."
       ],
-      "dificultad": "facil",
+      "dificultad": "media",
       "dificultadSegun": "en-vivo",
       "fuente": {
         "sitio": "cifraclub.com",
@@ -849,7 +849,7 @@
         "Estoy perdido sin mi estupidez.",
         "Un auto guapo va a venir por vos"
       ],
-      "dificultad": "media",
+      "dificultad": "facil",
       "dificultadSegun": "en-vivo",
       "fuente": {
         "sitio": "cifraclub.com",
@@ -895,7 +895,7 @@
         "Y vos alli en tu remolque",
         "Sin luz, como un polizon"
       ],
-      "dificultad": "media",
+      "dificultad": "facil",
       "dificultadSegun": "en-vivo",
       "fuente": {
         "sitio": "cifraclub.com",
@@ -987,7 +987,7 @@
         "Das un paso mas y sos carne muerta ois!?",
         "esta calle es mas angosta de lo que pensas"
       ],
-      "dificultad": "media",
+      "dificultad": "dificil",
       "dificultadSegun": "en-vivo",
       "fuente": {
         "sitio": "lacuerda.net",
@@ -1124,7 +1124,7 @@
         "Todavia su amor me da descargas",
         "(Nunca tuvo higo seco junto a mi)"
       ],
-      "dificultad": "dificil",
+      "dificultad": "media",
       "dificultadSegun": "en-vivo",
       "fuente": {
         "sitio": "cifraclub.com",
@@ -1353,7 +1353,7 @@
         "dibujadas, adormilado,",
         "ventanas muy abiertas"
       ],
-      "dificultad": "media",
+      "dificultad": "dificil",
       "dificultadSegun": "en-vivo",
       "fuente": {
         "sitio": "cifraclub.com",
@@ -1376,7 +1376,7 @@
         "Como una hoja",
         "derivó en tu mismo turbio rio."
       ],
-      "dificultad": "dificil",
+      "dificultad": "media",
       "dificultadSegun": "en-vivo",
       "fuente": {
         "sitio": "lacuerda.net",
@@ -1467,7 +1467,7 @@
         "No vino hasta éste mundo",
         "a caerte en gracia a vos."
       ],
-      "dificultad": "media",
+      "dificultad": "dificil",
       "dificultadSegun": "en-vivo",
       "fuente": {
         "sitio": "cifraclub.com",
@@ -1490,7 +1490,7 @@
         "Llevan el juego en la sangre y van.",
         "Descarados, lindos, varoncitos de oro."
       ],
-      "dificultad": "media",
+      "dificultad": "dificil",
       "dificultadSegun": "en-vivo",
       "fuente": {
         "sitio": "cifraclub.com",
@@ -1559,7 +1559,7 @@
         "De la tarde y zumba feo algún moscón",
         "Voy sangrando, Limón"
       ],
-      "dificultad": "dificil",
+      "dificultad": "media",
       "dificultadSegun": "en-vivo",
       "fuente": {
         "sitio": "cifraclub.com",
@@ -1628,7 +1628,7 @@
         "sedas de sedas",
         "Que guarda nombres en tu cora__zón"
       ],
-      "dificultad": "media",
+      "dificultad": "facil",
       "dificultadSegun": "en-vivo",
       "fuente": {
         "sitio": "cifraclub.com",
@@ -1696,7 +1696,7 @@
         "apretado en las manos",
         "las despedidas son"
       ],
-      "dificultad": "dificil",
+      "dificultad": "media",
       "dificultadSegun": "en-vivo",
       "fuente": {
         "sitio": "lacuerda.net",

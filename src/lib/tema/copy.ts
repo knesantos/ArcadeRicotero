@@ -43,6 +43,12 @@ export const PANTALLA_0 = {
   /** Cuántos temas hay para sortear en lo que el jugador eligió. */
   hay: (n: number) => (n === 1 ? '1 tema' : `${n} temas`),
   sinAudio: 'Sin audio todavía',
+  /**
+   * `D-109`: el pozo de la subida. La línea que nombra, sin vueltas: lo de adentro no es de
+   * Patricio Rey. El renglón chico dice quiénes, para que nadie entre engañado (`BR-46`).
+   */
+  porFuera: 'Por fuera de la banda',
+  porFueraQuienes: 'El Indio con los Fundamentalistas, Skay y los inéditos.',
   /** El estado honesto cuando no hay ni un fragmento en disco. */
   faltaAudio:
     'Todavía no hay audio cargado, así que no hay con qué jugar. Los fragmentos se ' +
@@ -192,6 +198,10 @@ export const REVELACION = {
    * Decirlo dos veces, una arriba de la otra, era ruido.
    */
   fichaCorta: (anio: number, pista: number) => `${anio} · pista ${pista}`,
+  /** `D-109`: un inédito no tiene disco ni pista: dice qué es y, si se sabe, el año. */
+  fichaInedito: (anio: number) => (anio > 0 ? `Inédito de la banda (${anio})` : 'Inédito de la banda'),
+  /** El sello de un inédito sin fuente (`D-14`). Mismo texto que el resto del sitio. */
+  leyenda: 'LEYENDA',
   puntos: (n: number) => (n === 1 ? '1 punto' : `${n} puntos`),
   /**
    * El segundo sello del acierto: lo que sumaste, grande. Va aparte de `puntos` porque
