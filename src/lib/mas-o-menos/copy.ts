@@ -22,7 +22,7 @@ export const PANTALLA_0 = {
    */
   subtitulo: 'Más o menos, hasta que le erres una.',
   /** Registro 3: de dónde salen los números (`UX-34` §3.1). Desde `D-93` va en los créditos del pie. */
-  fuentes: 'Los números salen de fichas de investigación, del cancionero del sitio y de setlist.fm.',
+  fuentes: 'Los números salen de Wikipedia, del libro del Indio, del cancionero del sitio y de setlist.fm.',
   boton: 'Jugá',
   /**
    * Lo que dice la entrada cuando alguien llega por el desafío de un amigo. La racha es
@@ -162,17 +162,17 @@ export const UNIDADES = {
 
 /** Las líneas de fuente (registro 3) de las familias derivadas. */
 export const FUENTES = {
-  discos: 'RES-20, los tracklists de cada disco.',
-  duracion: 'RES-20, la duración de cada tema en el disco.',
+  discos: 'Wikipedia, los tracklists de cada disco.',
+  duracion: 'Wikipedia, la duración de cada tema en el disco.',
   /** El total real cargado en setlist.fm, no un número fijo (256 hoy, `RES-90`). */
   enVivo: (totalSetlists: number) => `Según setlist.fm, sobre ${totalSetlists} setlists cargados.`,
   /** Cuántos de los 105 tienen letra en el cancionero (hoy, 100). */
   palabra: (temasContados: number, total: number) =>
     `Del cancionero del sitio, sobre ${temasContados} de los ${total} temas.`,
-  /** Un dato con ficha: "Fuente: RES-100." */
-  hecho: (ficha: string) => `${PARTIDA.fuente(ficha)}.`,
-  /** Un dato `segun`: nombra a quien lo dijo, y la ficha. */
-  segun: (quien: string, ficha: string) => `${PARTIDA.segun(quien)} (${ficha}).`,
+  /** Un dato con fuente: "Fuente: Wikipedia." */
+  hecho: (nombres: string) => `${PARTIDA.fuente(nombres)}.`,
+  /** Un dato `segun`: nombra a quien lo dijo, y dónde. */
+  segun: (quien: string, nombres: string) => `${PARTIDA.segun(quien)} (${nombres}).`,
 } as const;
 
 /**

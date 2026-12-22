@@ -8284,3 +8284,378 @@ lo hizo protagonista: está en la portada, viaja a la partida, y el resultado se
   bajada larga que la propuesta quería cortar ya era solo para el lector de pantalla. Esa sí quedó en una frase.
 - Las leyendas de teclas de *Skayboy* no estaban repetidas: la frase larga es solo para el lector de pantalla, y la del menú
   aparece solo en pantalla completa con mouse, cuando las teclas dibujadas se esconden.
+
+### Ningún código interno en pantalla (2026-12-21)
+
+- Pedido del usuario, textual: *"En la poda de textos entra todo lo que suene como codigo interno, como RES-05 o algo asi, si es
+  una fuente que haya un link a la redondopedia o lo que sea pero en ningun lado de la pagina nada de codigos internos"*.
+- **Los datos siguen guardando la ficha.** Lo que se imprime sale de `src/lib/fuentes-publicas.ts`: cada ficha, con el nombre de
+  su fuente pública y el enlace que la investigación ya citaba. Un libro va sin enlace. Una ficha sin fuente declarada rompe el
+  build, y `codigos.test.ts` falla si un código vuelve al texto de los datos.
+- Cambia la Redondopedia, el bestiario, «Más o menos», cuatro notas de «En vivo», dos datos de «Criminal Mambo» y tres
+  explicaciones de «Adiviná la tapa».
+- **No cambia** el reporte de corrección que se manda por correo: lleva el código de la ficha porque es para quien lo arregla.
+
+## D-94 — Último bondi a Finisterre: un plataformas de vereda sobre «Gualicho»
+
+- **Fecha:** 2026-12-09
+- **Estado:** activa. Pedido del usuario, textual: *"diseñar y construir el juego "Ultimo bondi a
+  finisterre" basado en la letra de gualicho, el zumba recorre plataformas con el objetivo de llegar al
+  final del nivel para "colgarse del bondi" como en el tema. El juego transcurre en una vereda argentina,
+  paradas de bondi, linyeras, birra, faso, todo eso presente, puntos y vidas."*, y el criterio de fin:
+  *"que el juego se pueda jugar entero y se vea lindo"*. La escribe el hilo principal en la rama
+  `worktree-ultimo-bondi`, sobre `main` en `7f9dc01`. La tarea es `T-539`. Antes de numerar se miraron
+  las ramas remotas: `D-93` y `T-538` son de `worktree-poda-textos`, sin integrar.
+- **Consume:** `IDEA-04` (el backlog de producto), `D-41` (pixel adentro del canvas, imprenta afuera),
+  `D-54` (la carátula), `D-19` (la mezcla: viste *Último bondi*), `diseno-marca.md`, `voz-ricotera.md`
+  y el criterio del usuario del 2026-11-21 (juegos de nicho: no se ablandan por el novato).
+
+### La idea
+
+El tema cuenta a alguien que raja del amor y se cuelga del último bondi. El juego es eso y nada más:
+el Zumba corre una cuadra de noche, de izquierda a derecha, y al final hay una parada. El bondi arranca
+apenas lo ve, así que no se lo espera: se lo corre. Colgarse de la baranda de atrás pasa la cuadra;
+caerle al techo desde un toldo o un balcón vale el triple.
+
+### Lo que se decide
+
+1. **Tres cuadras, una por clima**, con el nombre sacado de la letra: `BON-01` «Rajando del amor»
+   (noche), `BON-02` «Puede ser chaparrón» (charcos que patinan) y `BON-03` «Pero también tormenta»
+   (rayos que avisan antes de caer). Relojes: `BON-01` 120 s, `BON-02` 130 s, `BON-03` 140 s.
+2. **Lo que hay en la vereda**, que es lo que pidió el usuario: paradas con refugio, linyeras con su
+   fueguito (son el punto de vuelta), birra (puntos), faso (cae despacio siete segundos), el gualicho
+   (ocho segundos sin que lo toquen), ratas y palomas que se pisan, perros que solo se asustan, macetas
+   que se caen de los balcones, vidrios, pozos con caballetes, cajones, volquetes, autos, toldos que
+   rebotan y balcones.
+3. **Puntos y vidas.** Tres vidas, tope de cinco. Cinco naipes por cuadra arman un full: 2000 puntos y
+   una vida. Colgarse 1000, el techo 3000, y 10 por cada segundo que sobró. Si el reloj llega a cero no
+   se pierde: aparece el amor (un corazón) y lo corre. La mejor marca queda en `localStorage`.
+4. **Motor propio y chico, no un genérico vestido.** `BR-15` pide adoptar un motor hecho; acá se hizo
+   lo mismo que en Skayboy: un mundo puro de paso fijo (`src/lib/bondi/mundo.ts`, sin DOM y sin azar)
+   que se juega solo en los tests. Es original en sus niveles, sus personajes y su dibujo: no copia
+   ningún juego existente.
+5. **El dibujo es código, no archivos.** Las figuras son grillas de caracteres (`figuras.ts`) y la
+   cuadra la pinta `pintor.ts` con rectángulos. Las tintas son 85 `--bn-*` nuevas en `tokens.css`; la
+   baldosa es la plata de la tapa. Ni un hex fuera de la hoja: `dibujo.test.ts` pinta las tres cuadras
+   con un pincel de mentira y falla si aparece una tinta ajena.
+6. **Excepción declarada al degradado:** adentro del tubo, el cono de luz de los faroles y el del faro
+   del bondi son tinta plana con alfa. Afuera del tubo no hay sombra ni degradado.
+7. **El sonido es sintetizado** (`sonido.ts`), por el contexto compartido del sitio: efectos y una
+   rueda de acordes propia. No usa ninguna grabación de la banda, y se puede apagar.
+8. **Se juega con tres teclas en pantalla o con el teclado** (flechas o A/D, y arriba, W o la barra;
+   P o Escape pausa). Las dos de caminar son una sola zona, para correr el pulgar sin levantarlo.
+9. **Casete nuevo en el portal**, quinto, pegado a Skayboy, con el detalle ampliado de la tapa
+   (`/tapas/detalle/ultimo-bondi-a-finisterre-zoom.jpg`), que no usaba nadie (`D-49`).
+
+### Verificado
+
+- `src/lib/bondi/mundo.test.ts`: el piloto (`piloto.ts`) pasa las tres cuadras y alcanza los quince
+  naipes, con las mismas tres teclas que la gente.
+- En el navegador, a 375 × 812: las tres cuadras jugadas por el piloto de punta a punta, la colgada, la
+  tarjeta de cuadra pasada, la del final y la de la vereda. A 1280 × 800, con la carátula.
+- `npm test` (2752), `npm run check` y `npm run build`, en verde.
+
+### Lo que queda
+
+- **Nadie lo jugó con el dedo en un teléfono** ni escuchó el sonido: todo lo visto fueron capturas, y
+  lo que jugó fue el piloto. La dificultad está sin calibrar con gente.
+- **Las tintas `--bn-*` no pasaron por el lienzo** de marca, y la pantalla no tiene `UX-` ni los
+  textos el visto de `contenido` (`src/lib/bondi/copy.ts`; `voz.test.ts` sí los audita).
+- **`IDEA-04` sigue en el backlog de `producto`** sin historia `US-`: la nota está en
+  `Docs/SUGERENCIAS/ultimo-bondi-para-producto.md`.
+- Sin probar con lector de pantalla ni adentro de `?incrustado`.
+
+### Enmienda del 2026-12-09 (`T-540`): cinco cuadras, la historia contada y un final
+
+Pedido del usuario, textual: *"extendelo y armale unas cinematicas con el tema que expliqeun el juego
+y la historia. Que tenga un final con su nuevo amor pero no pudiendo olvidar"*. No toma un `D-`
+nuevo: cambia tres puntos de esta decisión y le suma uno. Antes de tomar `T-540` se volvieron a mirar
+las ramas remotas (`main` sigue en `7f9dc01`; `worktree-poda-textos` llega hasta `T-538`).
+
+1. **El punto 1 pasa a cinco cuadras.** Se suman `BON-04` «Atrás del beso nuevo» (clima `madrugada`:
+   paró de llover, luna baja y niebla; 140 s) y `BON-05` «Antes de que aclare» (clima `amanecer`: el
+   cielo en bandas y el sol asomando; 150 s). Son más largas y el bondi avisa antes y empuja más. Los
+   dos climas nuevos solo cambian el dibujo: ni charcos ni rayos.
+2. **El punto 5 pasa a 95 tintas**: diez `--bn-*` nuevas para el alba y el mar.
+3. **El punto 7 deja de ser cierto entero.** Los efectos y la música de la partida siguen
+   sintetizados. El menú y las cinemáticas, en cambio, tocan **el tema entero, por tramos**. El
+   usuario lo trajo el mismo día (*"estoy descargando el tema entero"*) y pidió: *"usemos varias
+   partes del tema en diferentes partes, que el menú tenga solo el inicio por ejemplo"*.
+   - **El archivo** es `public/audio/temas/gualicho.mp3` (`D-22`), y el manifiesto lo marca
+     (`entero: true` en `adivinar-tema.json`). Es el mp3 del usuario **tal cual**: 320 kbps, 11 MB,
+     4:48. No pasó por `generar-fragmentos` porque en esta PC no hay `ffmpeg`; la carpeta pide
+     128 kbps y volumen emparejado, y eso queda como deuda.
+   - **Los tramos** están en `bondi.json` (`partes`), en segundos, para poder correrlos sin tocar
+     código. Cada uno arranca en el primer tiempo de un compás, medido sobre el audio (un compás
+     son 2,46 s) y cruzado con los tiempos de los versos de LRCLIB (la ficha `20878050`, la misma
+     de `bestiario-sincro.json`; se usaron los tiempos, no la letra).
+     | Momento | Tramo | Qué es |
+     |---|---|---|
+     | menú | 0:02 → 0:29, en bucle | el arranque: ambiente, casi sin volumen, por eso va levantado 3,5 veces |
+     | entrada | 0:32,6 → 1:03 | el riff; la banda entra justo con el plano del bondi y la voz un segundo después |
+     | antes de la 2.ª | 2:11,5 → 2:16,5 | el arranque del solo |
+     | antes de la 3.ª | 2:21,5 → 2:27 | el solo |
+     | antes de la 4.ª | 2:46 → 2:56 | el puente bajo para el beso, y la banda vuelve cuando ella se va |
+     | antes de la 5.ª | 2:31,4 → 2:37 | el solo |
+     | final | 3:53 → el fin | el último verso; el cierre entra con el último plano y el tema termina atrás de la tarjeta |
+   - **El menú** es la portada (desde el primer toque adentro del juego: antes ningún navegador
+     deja sonar) y las tarjetas de cuadra pasada y de vereda.
+   - **Cómo suena:** un `<audio>` que baja lo que toca y nada más (pide por rangos; no se precarga),
+     enchufado al volumen maestro del juego, así que el sello de sonido lo calla y no abre otra
+     sesión. Con la pestaña escondida se corta.
+   - **El repuesto:** si el tema entero no está, suenan los dos pedazos de diez segundos que el
+     sitio ya servía (el riff de `/audio/fragmentos/gualicho.mp3` y el verso de
+     `/audio/bestiario/el-zumba.mp3`), como en la primera versión de esta enmienda.
+4. **Punto nuevo, las cinemáticas** (`src/lib/bondi/cine.ts`). Seis funciones, catorce planos: la
+   entrada (cinco planos, que dicen de qué se raja y qué son el reloj, el gualicho, los naipes y el
+   bondi), una antes de cada cuadra desde la segunda (por qué está otra vez a pie: el frenazo; mira
+   para atrás y se suelta; el beso nuevo bajo el refugio; bajó por un alfajor y el bondi arrancó con
+   ella) y el final en Finisterre: llegan, ella apoya la cabeza, él abre la mano con el gualicho que
+   no hizo nada, y el corazón que lo corrió todo el juego queda sentado al lado en el murallón.
+   - **Están hechas con el juego**: las de la calle arman el mundo a mano y lo pinta el mismo pintor
+     de la partida. Solo la pieza, la costa y la gente nueva tienen dibujo propio.
+   - **Cada plano lleva una sola línea**, abajo del área, en la letra del sistema, y el lector la oye
+     por la región viva. Los textos son propios (`CINE` en `copy.ts`): no citan la letra, y el sitio
+     no habla por la banda. El amor viejo es el rosa del corazón; el nuevo, celeste y ámbar.
+   - **Se pasan** de a un plano ("Seguí", Enter, la barra o la flecha) o enteras ("Pasá de largo",
+     Escape). La entrada se ve sola la primera vez; después "Jugá" va derecho a la vereda y queda el
+     botón "Mirá la historia" (`localStorage`, clave `fichin.bondi.historia`).
+   - **Con movimiento reducido** cada plano es un cuadro quieto y no pasa solo.
+   - **Excepción de `D-73`/`D-92`, declarada:** adentro del tubo las cinemáticas se mueven solas,
+     porque ahí el movimiento es el contenido. Afuera del tubo no se anima nada.
+
+**Verificado:** `cine.test.ts` (el guion: una función por cuadra, cada plano con su línea, que se lea
+en lo que dura, que la función se juegue sola), `dibujo.test.ts` (los catorce planos pintados a tres
+anchos, en movimiento y quietos, solo con tintas de la paleta) y `mundo.test.ts` (el piloto pasa las
+cinco cuadras y alcanza los veinticinco naipes). En el navegador, a 375 × 812: los catorce planos
+mirados uno por uno, y el recorrido real de la primera cuadra a su cinemática y a la segunda, y de la
+quinta al final y a la tarjeta. `npm test` (2768), `npm run check` y `npm run build`, en verde.
+
+**Verificado del tema por tramos:** en el navegador, cada tramo arranca en su segundo, el de un
+intermedio se para solo donde termina, el del menú vuelve a empezar, y el del final sigue sonando
+atrás de la tarjeta (se leyó por dónde iba el `<audio>`, que pedía por rangos). `cine.test.ts`
+comprueba que ningún tramo se termine antes que su cinemática, que no se pisen, y que en la entrada
+la voz llegue con el plano del bondi.
+
+**Queda:** **nadie escuchó nada de esto.** Los cortes están puestos por medición, no por oído: hay
+que oír si cada tramo entra y sale bien, si el menú levantado no sopla, y si el volumen del tema
+contra los efectos es el justo (`NIVEL_ENTERO` en `sonido.ts`). El archivo pesa 11 MB a 320 kbps:
+falta pasarlo a 128 kbps con el volumen emparejado. El panel del navegador estaba oculto, así que el
+ritmo de los planos se vio cuadro por cuadro y no corrido; sin probar con el teléfono acostado, con lector de pantalla ni con movimiento reducido de
+verdad. Los textos no tienen el visto de `contenido`
+(`Docs/SUGERENCIAS/ultimo-bondi-cinematicas-para-contenido.md`).
+
+### Enmienda del 2026-12-09 (`T-541`): la pantalla completa, y el mando encima del área
+
+Pedido del usuario, textual: *"agrega tambien que en mobile ocupe toda la pantalla y tenga para poder
+jugar en pantalla completa con el control integrado en la pantalla medio translucido para poder jugar
+bien en mobile"*.
+
+**Qué se decidió.** El mismo camino que ya abrió Skayboy (`ADR-10`, `UX-33 §1`), con atributo propio
+porque `ADR-10.6` deja `data-pantalla` para `skayboy.css`:
+
+1. **Es un modo de la página, no otra página.** La isla pone `data-bondi-pantalla="completa"` en
+   `<html>` (`src/lib/bondi/pantalla.ts`) y `bondi.css` es la única hoja que lo lee: clava el mueble a
+   la ventana, corta los gestos del navegador y la página deja de desplazar.
+2. **En un teléfono se entra con "Jugá"** (y con "Mirá la historia"): donde el puntero es un dedo, el
+   juego ocupa la ventana sin pedirle nada al sistema. En cualquier lado se entra con el sello
+   `Pantalla completa`, que además le pide al sistema la suya **sobre el mueble, nunca sobre el canvas**,
+   y la orientación de costado si el sistema la dio. En un iPhone no existe ninguna de las dos: queda el
+   modo, que alcanza. Adentro del modo ese sello dice `Agrandá` (pide la del sistema) y a su lado está
+   `Achicá`, que sale. Las otras dos puertas de salida: `Escape` sin sistema, y el sistema cuando termina
+   la suya.
+3. **Parado**, el mueble es una columna: marcador, área de borde a borde, sellos, y las teclas abajo,
+   más altas. Sobra alto, así que ahí nada tapa nada y las teclas no son transparentes.
+4. **De costado**, el área es la ventana entera y todo va encima: el marcador arriba a la izquierda, los
+   sellos arriba a la derecha, caminar abajo a la izquierda, saltar abajo a la derecha, y la línea de la
+   cinemática al pie con un botón a cada lado. **Medio transparentes** como en Skayboy: `--fondo` con el
+   alfa bajado por `color-mix`, nunca desenfoque; el borde y la figura, opacos, con dos anillos
+   (`--papel` afuera, `--fondo` adentro). Las teclas van al 56 % y lo que lleva palabra al 70 %: son los
+   mínimos que dejan 3:1 y 4,5:1 sobre la tinta más clara del área, que es el rayo.
+5. **El área llena su caja.** `medidaEnPantalla()` manda por el alto y estira el ancho hasta 400 pixeles
+   propios (el mueble topea en 320, y un teléfono 20:9 de costado pide 391). El pixel cae entero en el
+   aparato solo si cuesta menos del 6 % del alto; si no, se llena la caja. Afuera del modo la medida es
+   la de siempre.
+6. **Mientras se corre, dos sellos**: `Pará` y `Achicá`. El del sonido y el de agrandar vuelven con la
+   pausa. El marcador, de costado, solo se ve jugando. Con una tarjeta en el medio, los sellos van en
+   columna contra el borde: en un renglón le tapaban el título (visto a 740 × 360).
+7. **Entrar, salir o girar el teléfono frena la partida** y suelta las teclas: el mando cambia de lugar
+   abajo de los dedos.
+
+**Descartado.** Pedirle al sistema la pantalla completa en el "Jugá" de un teléfono: gira el aparato de
+prepo y muestra el cartel del navegador sin que nadie lo haya pedido; queda a un toque, en el sello.
+Girar el área con CSS cuando el teléfono está parado: los dedos quedarían cruzados con lo que ven.
+Subir la transparencia de las teclas por debajo del 56 %: la figura deja de dar 3:1 sobre el rayo.
+
+**Verificado.** `src/lib/bondi/pantalla.test.ts` (las medidas en ocho ventanas y el modo jugado con
+utilería: las tres puertas, el pedido sobre el mueble, el iPhone sin API), los controles nuevos de
+`estilos.test.ts` (la página quieta, el relleno medido contra las 85 tintas `--bn-*`, los anillos
+opacos, el modo leído solo por `bondi.css`) y `dibujo.test.ts` a 400 de ancho. En el navegador, con
+teléfono emulado: 375 × 812 parado, 740 × 360 y 667 × 375 de costado —el área ocupa 740 × 352 y
+667 × 375—, la pausa, la tarjeta de vereda, la del final, una cinemática en cada orientación, la salida
+con `Achicá`, y el escritorio a 1024 × 768. `npm test` (2791), `check` y `build` en verde.
+
+**Queda.** **Nadie lo jugó con el dedo en un teléfono de verdad**: ni la pantalla del sistema ni el giro
+de Android, ni la barra de Safari en iPhone, ni si las teclas de costado quedan cómodas. Al arrancar
+cada cuadra el Zumba queda un momento atrás de la tecla de caminar, que es transparente pero lo tapa a
+medias. A 568 × 320 (un iPhone SE viejo de costado) los sellos en columna pisan el borde de la tarjeta.
+Y falta el visto de `experiencia` al modo, y pasar por el lienzo las dos medidas del relleno.
+
+## D-97 — El reto de «Adiviná el tema»: los mismos temas, una largada y un duelo
+
+- **Fecha:** 2026-12-17
+- **Estado:** activa. Pedido del usuario, textual: *"te reto a adivinar las mismas que yo a ver quién
+  es más rápido"* y *"que haya como una largada porque la gente está muy manija"*. La escribe el hilo
+  principal en la rama `worktree-reto-tema`, sobre `main` en `dc3813b`. La tarea es `T-545`. Antes de
+  numerar se miraron las ramas remotas: `D-93` es de `worktree-poda-textos`, `D-95` y `T-541`…`T-544`
+  de `worktree-toxi-taxi`, sin integrar. `D-96` no aparece en ninguna rama remota y queda sin usar.
+- **Consume:** `ADR-02` (el desafío por link y la limpieza del nombre), `ADR-06` (la carga va en el
+  fragmento), `D-72` (el recital, otra partida entera que viaja fuera de la unión `Desafio`), `D-14`
+  (un link roto no deja a nadie en la puerta), `voz-ricotera.md` §5.
+
+### Lo que se decide
+
+1. **El reto lleva la vuelta entera, no un número.** El desafío de siempre manda un puntaje y el otro
+   juega una vuelta sorteada de nuevo. El reto manda los temas, en orden, y lo que hizo el que retó en
+   cada uno: el escalón en que lo sacó (0 si no salió) y el tiempo en décimas. Forma:
+   `?g=tema#t=1.<slugs con ~>.<un dígito por tema>.<décimas con ~>&n=<nombre>`
+   (`armarLinkReto` y `leerReto` en `src/lib/desafio.ts`).
+2. **Viaja por slug, no por índice.** El pozo crece con cada fragmento nuevo; un índice corrido haría
+   jugar otros temas que los que dice el link. Si un slug ya no está, la portada lo dice en registro 3
+   y el juego abre como siempre.
+3. **Gana el que suma más puntos; si empatan, el más rápido** (`duelo()` en `src/lib/tema/reto.ts`).
+   El reloj solo no puede decidir: pasar los seis escalones sin escuchar es el camino más rápido, y
+   ganaría siempre. Entre dos que la clavan parejo decide el reloj, que es lo que se pidió.
+4. **El reto se mide en décimas**, solo en su pantalla: 27,4 contra 27,9 no es un empate.
+5. **La largada:** "Largá" dispara 3, 2, 1, Ya, y recién ahí arranca el reloj. Durante la cuenta baja
+   el primer fragmento, así que el reloj no le cobra a nadie la conexión lenta.
+6. **Durante la partida hay dos relojes**, el propio y la marca del otro. Al final, el duelo arriba del
+   resultado: veredicto, por qué (puntos o reloj), las dos marcas, tema por tema con símbolo y palabra
+   (nunca solo color), y la regla al pie. Después, "Devolvele el reto" (o "Retá a alguien" en una
+   vuelta común), con el nombre opcional guardado en `localStorage`.
+7. **Las marcas no se pueden confiar**, como el puntaje de `ADR-02`: cualquiera edita la URL. Se dicen
+   como lo que el otro *dice* que hizo.
+
+### Verificado
+
+- `src/lib/tema/reto.test.ts`: el link de ida y vuelta, los links rotos o imposibles, y el duelo
+  (puntos, desempate por reloj, empate, tema por tema).
+- En el navegador (Edge sin ventana, `puppeteer-core`, 430 × 860 táctil, sitio compilado): el link roto
+  abre el juego con el aviso; la portada del reto ("Santi te reta", la marca, "Largá", la salida a una
+  vuelta propia); la cuenta 3, 2, 1, Ya; los dos relojes; una vuelta entera pasando escalones; el duelo
+  ("Le ganaste a Santi. Mismos puntos: decidió el reloj."); y "Devolvele el reto", que copia un link
+  nuevo con los mismos temas, las marcas propias y el nombre.
+- Al mirarlo apareció un defecto y se arregló: en el reto, el bloque del nombre quedaba entre la
+  tarjeta que asoma y "Compartí", y la tarjeta (que se asoma con margen negativo detrás del botón que
+  la sigue) tapaba el rótulo. Ahora el bloque va arriba de la tarjeta.
+- `npm test` (2782), `npm run check` y `npm run build`, en verde.
+
+### Lo que queda
+
+No se probó un duelo con aciertos de los dos lados en el navegador (lo cubre el test del duelo), ni en
+un teléfono de verdad con sonido, ni el `navigator.share` real: en Edge sin ventana se lo sacó para ver
+el respaldo del portapapeles. Los textos de `RETO` en `src/lib/tema/copy.ts` no tienen el visto de
+`contenido`.
+
+## D-98 — «Jugá sin fin»: Adiviná el tema hasta gastar cinco fichas
+
+- **Fecha:** 2026-12-18. **Tarea:** `T-546`. **Lo escribe:** el hilo principal, en la rama
+  `worktree-tema-infinito`, sobre `main` en `dc3813b`. Antes de tomar los números se miraron las ramas
+  remotas y los worktrees: `D-96` es del matamarcianos, `D-97` del reto de `worktree-reto-tema` (sin
+  integrar, y toca la misma isla), y `T-545` era el último.
+- **Pedido del usuario, textual:** *"Agregar un modo infinito, que te siga tirando temas para adivinar
+  hasta que erres 5 veces. Cada vez que pasas ganas menos puntos pero la gracia es mas que nada ver que
+  tan lejos llegan."*
+- **Qué es:** un segundo botón en la portada de «Adiviná el tema», **«Jugá sin fin»**, debajo de
+  «Empezá», con la regla en un renglón. Usa el mismo pozo (todos los discos, o el elegido) y la misma
+  pantalla de partida. La lógica está en `src/lib/tema/sin-fin.ts`, con su test.
+- **Cómo se leyó el pedido** (decidido por el hilo principal, que el usuario lo corrija si no era):
+  1. **"Errar" es arriesgar mal**, y cada error se come una de **cinco fichas** (las monedas del fichín,
+     dibujadas redondas en la cabecera). También se come una el tema que se cierra sin salir por haber
+     pasado en el último escalón; si el último intento fue un error, es esa misma ficha, no dos.
+  2. **"Pasar" no gasta fichas: baja lo que vale el tema**, que es la escalera de siempre (100, 80, 60,
+     40, 20, 10). Así "cada vez que pasás ganás menos puntos" ya estaba en el juego, y el que llega sin
+     idea puede pedir hasta el resto de cada tema perdiendo, como mucho, una ficha por tema: molinete
+     abierto.
+  3. **Lo que se mide es hasta dónde llegás**: la cifra grande del resultado es la cantidad de temas
+     sacados; abajo, cuántos sonaron y los puntos. La mejor corrida de cada pozo se guarda en el aparato
+     (`localStorage`, `arcade.tema.sin-fin.mejor[.<disco>]`, como `D-48` en Más o menos).
+- **El orden:** la cola es el pozo entero **sin repetir**, escalonado de lo más tocado en vivo a lo más
+  oscuro (`escalonar`, `BR-01`): la corrida se pone difícil a medida que avanza. Si se acaba el pozo con
+  fichas en la mano, termina con su propia línea («Sonaron todos y seguías ahí.»).
+- **Compartir:** la tarjeta lleva «Llegué a N temas» y los seis temas mejor sacados (la tarjeta tiene
+  seis filas, `MAX_FILAS`). El enlace es la página pelada, sin el desafío de `ADR-02`: ese dice "x de y
+  puntos" y una corrida no tiene techo; lo que se cuenta va en el texto.
+- **Los textos los puso el hilo principal** (`SIN_FIN` en `tema/copy.ts`), en la voz de
+  `voz-ricotera.md`: los tramos cantan una noche de recital (irse antes del bis, quedarse hasta el
+  último). Deuda declarada, la misma del resto de ese archivo: falta el visto de `contenido`.
+- **Descartado:** contar como error cada pase (cinco pases son un tema y medio: el modo duraría dos
+  temas); puntos que bajan con cada tema que avanzás (el pedido dice que la gracia es la distancia, no
+  el puntaje, y la escalera ya castiga pedir audio); y una pantalla aparte para el modo (es el mismo
+  juego con otra regla de salida).
+## D-100 — El fichín en el bolsillo: el ícono en la pantalla de inicio y los juegos sin señal
+
+**Fecha:** 2026-12-18 · **Tarea:** `T-547` · **Decide:** el usuario (el pedido) y el hilo principal (cómo).
+
+Pedido del usuario, textual: *"hay que hacer un video para instagram de como hacer para guardarla en
+favorito y que parezca una app, tambien hay que pensar en la funcionalidad de poder jugar sin
+conexion [...] poder jugar sin conexion al adivina el tema seria muy bueno"*.
+
+1. **Se instala como una app.** El sitio trae su ficha (`/manifest.webmanifest`) y los íconos de
+   Android. Antes tenía solo el ícono del iPhone y se abría como una pestaña más. El nombre de abajo
+   del ícono es «Fichín».
+2. **`/llevatelo/`** muestra los pasos de cada teléfono, con los nombres que usa el teléfono, y
+   tiene el botón que baja los juegos. Se entra desde la tercera cinta del portal y desde abajo del
+   botón de «Adiviná el tema».
+3. **Se bajan los once juegos**, no solo «Adiviná el tema»: son 15 MB, 7,6 de los recortes de ese juego
+   y 2,4 de la música de 8 bits (`D-101`). Quedan afuera los temas enteros, la Redondopedia, el bestiario y las letras con acordes.
+   «Último bondi» suena con sus dos pedazos de repuesto.
+4. **Se baja solo si la persona lo pide.** Nadie gasta 15 MB de datos por entrar. Y el guardián
+   (`/sw.js`, un *service worker*) se instala recién ahí: quien no lo pidió no lo tiene, así que un
+   error en esa pieza no le puede romper el sitio.
+5. **La lista sale del build** (`src/integraciones/sin-conexion.ts`): parte de las pantallas de juego
+   y sigue lo que nombran. Un juego o un recorte nuevo entra solo.
+6. **Con señal se ve siempre lo último.** Las pantallas van primero a la red; la copia sale si no hay
+   red o si tarda más de cuatro segundos. Cuando el sitio cambia, se baja solo lo que cambió.
+7. **En iPhone la bajada se hace desde el ícono**, no desde Safari: la app de la pantalla de inicio
+   guarda sus cosas aparte (https://webkit.org/blog/14403/updates-to-storage-policy/), y lo bajado en
+   Safari no aparecería. La pantalla lo dice y ahí no muestra el botón.
+
+**Molinetes (`D-14`):** nada de esto hace falta para jugar, y no pide cuenta ni tienda.
+
+**Consecuencia para `D-14`:** lo que alguien bajó queda en su teléfono aunque el sitio se dé de baja.
+`BAJAR-EL-SITIO.md` dice cómo se borra también de ahí.
+
+**Verificado** con `chrome-headless-shell` a 375 × 812: se bajaron los juegos, se apagó el servidor, y
+abrieron los once; «Adiviná el tema» se jugó entero (los recortes sonaron y las tapas se vieron). Con
+una versión nueva en la que cambió una pantalla, se pidió solo esa. `sin-conexion.test.ts` cubre la
+lista, el modo sin red y el audio por pedazos que exige Safari.
+
+**Queda:** probarlo en un iPhone y en un Android de verdad, que desde acá no se puede. Los textos no
+tienen el visto de `contenido`.
+
+## D-101 — Los juegos de pixel y el reel suenan con «Ji ji ji» en 8 bits
+
+**Fecha:** 2026-12-18 · **Tarea:** `T-547` · **Decide:** el usuario (que sea un 8 bits de verdad) y el hilo principal (cuál y dónde).
+
+Al usuario no le gustó la música de fichín inventada (*"creo que es mejor o dejar un tema o armar un 8bits
+o buscar un 8bits real de los redondos"*), encontró una compilación en YouTube y pidió *"usemos un tema de
+estos de 8 bits para los juegos y para los videos"*.
+
+1. **El tema es «Ji ji ji»**, el más reconocible de los ocho de la compilación. Es
+   `public/audio/8bits/jijiji.mp3`: 3:56, mono, 2,4 MB.
+2. **Suena en los dos juegos de pixel**, mientras se juega. En «Último bondi» reemplaza el arpegio que
+   armaba el sitio (cambia ese punto de `D-94`); el menú y las cinemáticas siguen con «Gualicho». En
+   «Skayboy y Poligirl» es nueva: desde que se sacó la cinta no tenía música.
+3. **Se calla con lo que ya había**: el sello de sonido de «Último bondi» y la tecla del menú de
+   «Skayboy», que ahora dice «Apagá el sonido» porque calla todo. En pausa y en el menú no suena.
+4. **«Adiviná el tema» no la usa**: ahí la grabación original es el juego.
+5. **También sin señal**: entra en la bajada de `D-100`.
+6. **El reel `DIF-33`** usa el mismo archivo, sin pitidos encima.
+
+**Procedencia:** «Redondos en 8 Bit, Pixel Art & Chiptune Compilation!», de YouTube, bajada por el usuario.
+**Falta el nombre del canal** para darle crédito. Si llega un reclamo, se baja (`D-14`).
+
+**Verificado** en `chrome-headless-shell` con la política de sonido de un teléfono: arranca con el primer
+toque, para en el menú, retoma donde estaba y se calla con la tecla, con señal y sin señal. `ocho-bits.test.ts`
+cubre lo mismo. Nadie la escuchó todavía: el volumen está puesto por medición.

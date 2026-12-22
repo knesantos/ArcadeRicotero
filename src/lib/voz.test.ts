@@ -16,6 +16,8 @@ import * as skayboy from './skayboy/copy.ts';
 import * as masOMenos from './mas-o-menos/copy.ts';
 import * as recital from './recital/copy.ts';
 import * as bestiario from './bestiario/copy.ts';
+import * as bondi from './bondi/copy.ts';
+import * as sinConexion from './sin-conexion/copy.ts';
 import { FILAS } from './ponelos/filas.ts';
 import { textosVisibles as textosDeLasRedes, type Calendario } from './difusion/calendario.ts';
 
@@ -74,6 +76,8 @@ const MODULOS: ReadonlyArray<readonly [string, Record<string, unknown>]> = [
   // que es la leccion de `dos-ejes`: un modulo que llega tarde al barrido pasa un tiempo
   // pareciendo auditado sin estarlo. Las cadenas salen de `CNT-17`..`CNT-19`.
   ['skayboy', skayboy],
+  // `D-94`, "Último bondi a Finisterre". Entra con el juego, por la misma lección.
+  ['bondi', bondi],
   // `US-10`, el del 2026-09-25. Entra con el juego, por la misma lección. Las cadenas son
   // de `CNT-25`; las preguntas de los datos a mano viven en el JSON y las mira el recolector
   // del banco, más abajo.
@@ -83,6 +87,8 @@ const MODULOS: ReadonlyArray<readonly [string, Record<string, unknown>]> = [
   ['recital', recital],
   // `D-73`: el bestiario redondo. Entra con la página, por la lección de `dos-ejes`.
   ['bestiario', bestiario],
+  // `D-100`: ponerlo en el teléfono y jugar sin señal.
+  ['sin-conexion', sinConexion],
 ];
 
 /*

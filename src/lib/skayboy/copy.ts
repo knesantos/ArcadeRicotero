@@ -210,9 +210,10 @@ export const MENU = {
   /**
    * La tecla de los ruidos, en el tablero del menú (ronda de pulida, 2026-11-18). Dice lo que hace
    * el toque, en voseo, igual que en los otros juegos: es el mismo interruptor (`efectos.ts`).
+   * Acá dice "el sonido" porque calla todo: los ruidos, los efectos del juego y la música (`D-101`).
    */
-  ruidosApagar: 'Apagá los ruidos',
-  ruidosPrender: 'Prendé los ruidos',
+  ruidosApagar: 'Apagá el sonido',
+  ruidosPrender: 'Prendé el sonido',
   /**
    * El `aria-label` de cada ficha (`CNT-40` §1.1): `Nivel {n}, {nombre}. {estado}.`, donde el estado
    * es lo que dicen los sellos de esa ficha —`Pasado`, `Acá estás` o `Pasado, acá estás`—, y sin

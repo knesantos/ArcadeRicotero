@@ -11,6 +11,7 @@
  */
 import Base from '../layouts/Base.astro';
 import { PORTAL, JUEGOS, LADO_B, ALMANAQUE, REDONDOPEDIA, type Casete } from '../lib/sitio/copy.ts';
+import { LLEVATELO } from '../lib/sin-conexion/copy.ts';
 import { arteDeCasete, conRecorteReal, discoDeRecorte, materialDeCasete, medidas, recorte } from '../lib/sitio/arte.ts';
 import { segunLaPartida } from '../lib/sitio/portal.ts';
 import { cumpleDelDia, cumpleDelMes, fechasDelMes, MESES, type FichaCruda } from '../lib/sitio/almanaque.ts';
@@ -127,8 +128,7 @@ const lados: Array<{ titulo: string; lado: 'a' | 'b'; casetes: readonly Casete[]
  *
  * **La función ya no vive acá**: `primeraOracion` está en `lib/sitio/caratula.ts` desde el
  * ciclo 17, porque la carátula de cada juego (`D-54`) corta la bajada con la misma regla y una
- * regla escrita dos veces se desincroniza. Allá también vive `restoDeLaBajada`, lo que el
- * escritorio suma, y `pistaDe`, el número de la tapita.
+ * regla escrita dos veces se desincroniza. Allá también vive `pistaDe`, el número de la tapita.
  */
 
 /*
@@ -242,7 +242,7 @@ const tapasUsadas = [
     />
     <h1 class="marca-grande"><img src="/marca/fichin-ricotero.svg" alt="Fichín Ricotero" width="1540" height="1450" /></h1>
     <p class="bajada-portal">{PORTAL.bajada}</p>
-    {/* Las dos cintas (2026-11-04): la bajada las nombra, y acá se tocan. Dos tiras de cinta
+    {/* Las dos cintas (2026-11-04): los dos lados de la casetera, para tocarlos de una. Dos tiras de cinta
         adhesiva que llevan a cada lado de la casetera sin pasar por el afiche del mes —medido
         a 375 × 812, el lado A arrancaba en 900 px y el lado B en 1850—. Son anclas: sin
         JavaScript, y el que baja despacio ve el afiche igual. */}
@@ -264,6 +264,11 @@ const tapasUsadas = [
         })
       }
     </nav>
+    {/* La tercera tira, suelta abajo (`D-100`): ponerlo en el teléfono y jugar sin señal. */}
+    <a class="cinta cinta--bolsillo" href="/llevatelo/">
+      <strong class="cinta-lado">{LLEVATELO.puerta}</strong>
+      <span class="cinta-para">{LLEVATELO.puertaPara}</span>
+    </a>
   </header>
 
   {/* El afiche del mes (`D-84`). Están todos en el documento y se ve el del mes que la cabeza
@@ -324,11 +329,6 @@ const tapasUsadas = [
       mes del modo, en lugar de la multitud. Va fijo a la ventana, y al bajar la chapa se corre
       más lento que la hoja: vas adentro del bondi y el bondi avanza. */}
   {conModo.map((a) => <div class:list={['casco', `casco--${a.mes}`]} aria-hidden="true" />)}
-
-  {/* El rodillo separa la franja de marca de la casetera (`UX-22` §9): la veta que deja
-      un rodillo entintado, no una linea. Es decoracion sin contenido, y por eso se
-      esconde del lector de pantalla. */}
-  <hr class="rodillo" aria-hidden="true" />
 
   {
     conArte.map((lado) => (

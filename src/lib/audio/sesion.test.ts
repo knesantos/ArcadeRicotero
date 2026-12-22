@@ -90,9 +90,14 @@ function codigo(ruta: URL): string {
 
 test('🔴 "Adiviná el tema" pide la sesión en el toque de "Empezá", antes de despertar el motor', () => {
   const isla = codigo(new URL('../../scripts/partida-tema.ts', import.meta.url));
-  const inicio = isla.indexOf("$('jugar').addEventListener('click'");
-  assert.ok(inicio >= 0, 'no encontré el toque de "Empezá" en partida-tema.ts');
-  const manejador = isla.slice(inicio, isla.indexOf('});', inicio));
+  // `D-98`: "Empezá" y "Jugá sin fin" arrancan por el mismo `empezar()`; el pedido vive ahí.
+  const inicio = isla.indexOf('function empezar(');
+  assert.ok(inicio >= 0, 'no encontré el arranque de la partida en partida-tema.ts');
+  const manejador = isla.slice(inicio, isla.indexOf('\n}\n', inicio));
+  for (const boton of ['jugar', 'jugar-sin-fin']) {
+    const toque = isla.search(new RegExp(`'${boton}'\\)\\??\\.addEventListener\\('click'`));
+    assert.ok(toque >= 0 && /empezar\(\)/.test(isla.slice(toque, isla.indexOf('});', toque))), `el toque de #${boton} no pasa por empezar()`);
+  }
   const pedido = manejador.indexOf('sonarAunqueEsteEnSilencio(');
   const despertar = manejador.indexOf('reproductor.despertar(');
   assert.ok(pedido >= 0, 'el toque de "Empezá" no pide la sesión: con la llave puesta el juego no suena');

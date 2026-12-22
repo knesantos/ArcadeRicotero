@@ -52,3 +52,5 @@ tmp/
 
 # El lote de las redes se regenera con `npm run redes -- lote` (D-81)
 Docs/DIFUSION/lote/
+# Los temas de los Redondos en 8 bits, que suenan en los juegos de pixel y en los videos (`D-101`).
+!public/audio/8bits/*.mp3
