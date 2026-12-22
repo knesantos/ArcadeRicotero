@@ -5,7 +5,7 @@
 >
 > Regla: un estado **nunca baja por inferencia**. Solo el usuario degrada un estado.
 
-**Última actualización:** 2026-12-21
+**Última actualización:** 2026-12-22
 
 > ## ✂️ LA PODA DE TEXTO (2026-12-03, al día el 2026-12-21) — `D-93`, `T-538`
 >
@@ -17,6 +17,9 @@
 > Sumado el 2026-12-21, a pedido del usuario: **ningún código interno (`RES-05`) en pantalla.** Cada fuente se nombra y se
 > enlaza (`src/lib/fuentes-publicas.ts`); una ficha nueva sin fuente declarada rompe el build. Falta que el usuario mire si
 > los nombres y enlaces elegidos le sirven, y que `contenido` los revise.
+>
+> Sumado el 2026-12-22, con el OK del usuario: tres recortes más (la línea de los naipes en la portada de *Último bondi*, la
+> regla de *Jugá sin fin* y la explicación de *Llevate el fichín*).
 >
 > Detalle en `D-93`. Rama `worktree-poda-textos`, con PR abierto y **sin integrar**.
 

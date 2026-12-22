@@ -372,7 +372,7 @@ export const SIN_FIN = {
   /** El botón de la portada, al lado de «Empezá». */
   boton: 'Jugá sin fin',
   /** La línea que nombra, debajo del botón. Registro 3: dice la regla y se calla. */
-  regla: 'Temas hasta gastar cinco fichas. Cada error se come una; pedir más audio, no.',
+  regla: 'Cinco fichas. Cada error se come una.',
   /** La cabecera: no hay «de N», porque no hay N. */
   progreso: (n: number) => `Tema ${n}`,
   fichas: (n: number) => (n === 0 ? 'No te quedan fichas' : n === 1 ? 'Te queda 1 ficha' : `Te quedan ${n} fichas`),

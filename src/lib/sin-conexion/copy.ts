@@ -27,7 +27,6 @@ export const LLEVATELO = {
   puertaTema: 'Jugalo sin señal',
 
   poner: 'Ponelo en la pantalla de inicio',
-  ponerQueEs: 'Queda con su ícono y se abre como una app. No hay que bajar nada de una tienda.',
   instalar: 'Instalá el fichín',
   iphone: 'En iPhone, con Safari',
   pasosIphone: [

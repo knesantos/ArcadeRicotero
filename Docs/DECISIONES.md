@@ -8296,6 +8296,13 @@ lo hizo protagonista: está en la portada, viaja a la partida, y el resultado se
   explicaciones de «Adiviná la tapa».
 - **No cambia** el reporte de corrección que se manda por correo: lleva el código de la ficha porque es para quien lo arregla.
 
+### Tres recortes en las pantallas que llegaron después (2026-12-22)
+
+- Aprobados por el usuario, textual: *"Sumá los tres"*.
+- *Último bondi*: la portada deja qué hacer y saca la línea de los naipes (la cinemática del gualicho la sigue contando).
+- *Jugá sin fin*: la regla queda en *"Cinco fichas. Cada error se come una."*.
+- *Llevate el fichín*: sale la frase que explicaba qué es ponerlo en la pantalla de inicio. Los pasos quedan.
+
 ## D-94 — Último bondi a Finisterre: un plataformas de vereda sobre «Gualicho»
 
 - **Fecha:** 2026-12-09
