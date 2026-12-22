@@ -355,8 +355,6 @@
 > - **Falta:** probarlo en un teléfono con sonido y con `navigator.share` de verdad, y el visto de `contenido` a los
 >   textos de `RETO`.
 
-> ## ♾️ «JUGÁ SIN FIN» EN ADIVINÁ EL TEMA (`D-98`, `T-546`, 2026-12-18)
-
 > ## 🚕 TOXI TAXI, EL FICHÍN DE TAXI (2026-12-10) — `D-95`, `T-542`, `T-543`, `T-544`, `T-548`, `T-551`, `T-552`
 >
 > **En `main`** por el PR #122 (2026-12-22, el usuario ya lo probó): rama `worktree-toxi-taxi`, sobre `main` en `dc3813b` (worktree
@@ -424,25 +422,6 @@
 >   por día a las 21 hasta el 5/1, sin el 24, 25, 31 ni el 1. Calendario, carpetas (numeradas en orden) y docs coinciden.
 >   Cuando salga uno, su carpeta va a `Ya salieron`.
 > - **Nada publicado por Claude**: no hay clave de Buffer; lo sube el usuario. Lo ya publicado no se puede reemplazar.
-
-> ## 🏁 EL RETO DE «ADIVINÁ EL TEMA» (2026-12-17) — `D-97`, `T-545`
->
-> **Entra a `main` por el PR #123** (2026-12-18), rama `worktree-reto-tema`, a pedido del usuario (*"Probalo e integralo"*).
-> Al juntarlo con «Jugá sin fin» (`D-98`): la portada del reto no ofrece ese modo, y la corrida sin fin no ofrece "Retá".
-> Pedido del usuario: *"te reto a adivinar las mismas que yo a ver quién es más rápido"*, con una largada.
->
-> - **Qué hay:** al terminar una vuelta, "Retá a alguien" arma un link con los mismos temas, en orden, el escalón y el
->   tiempo en décimas de cada uno, y el nombre opcional. Quien lo abre ve "Santi te reta", toca "Largá" (3, 2, 1, Ya),
->   juega con los dos relojes a la vista y termina en el duelo: gana el que suma más puntos y, si empatan, el más rápido.
->   Después, "Devolvele el reto". Código en `src/lib/desafio.ts` (el link), `src/lib/tema/reto.ts` (el duelo),
->   `RETO` en `src/lib/tema/copy.ts`, la isla `src/scripts/partida-tema.ts` y `src/styles/juego.css`.
-> - **Verificado:** `reto.test.ts`; el recorrido entero en Edge sin ventana a 430 × 860 (link roto, portada, cuenta,
->   relojes, duelo, link de vuelta copiado). Ahí apareció la tarjeta que asoma tapando el rótulo del nombre, y se arregló.
->   `npm test` (2782), `check` y `build` en verde.
-> - **Al integrar (2026-12-18):** ida y vuelta entera a 375 × 812 en Chromium sin ventana, con aciertos de los dos lados:
->   ganar, perder, desempatar por reloj, devolver el reto, links rotos y "Otra vuelta". `npm test` (2819), `check` y `build`.
-> - **Falta:** probarlo en un teléfono con sonido y con `navigator.share` de verdad, y el visto de `contenido` a los
->   textos de `RETO`.
 
 > ## 🕹️ LOS REELS DE JUEGOS Y EL DEL BESTIARIO, EN EL IDIOMA DE `DIF-32` (2026-12-17)
 >
