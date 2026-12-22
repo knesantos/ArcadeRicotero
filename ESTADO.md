@@ -12,6 +12,16 @@
 > Estuvieron frenados desde el 2026-12-18 (*"no los probe bien aun"*). El 2026-12-22 el usuario dio el visto: *"ya probe
 > los juegos"*. Entran a `main` cada uno por su PR.
 
+> ## 🔀 «ADIVINÁ EL TEMA» YA NO REPITE (2026-12-22) — `D-108`, `T-553`
+>
+> Pedido del usuario: que ni el modo normal ni «sin fin» repitan siempre las mismas canciones en el mismo orden.
+> **En `main`** por el PR #136 (2026-12-22), rama `temas-sin-repetir`.
+>
+> - **Qué hay:** `src/lib/tema/memoria.ts` recuerda en el teléfono lo que sonó; la mitad más nueva de cada nivel va al
+>   final del sorteo. «Sin fin» abre con 2 fáciles en vez de 8. El reto no cambia.
+> - **Medido (simulación):** de los primeros 5 temas de «sin fin», repetidos de la corrida anterior: 3,1 antes, 0 ahora.
+> - **Con el PR #127:** probados juntos sin subirlo; el único choque es este archivo.
+
 > ## 👾 ALIEN DUCE INVADERS, FASES 0 A 4 Y RONDAS 1 A 3 (2026-12-17 AL 22) — `IDEA-17`, `D-96`, `US-13`
 >
 > **En `main`** por el PR #124 (2026-12-22), rama `worktree-matamarcianos`. Pedido del usuario: *"Agrega una idea de juego con bastante

@@ -9274,6 +9274,37 @@ cubre lo mismo. Nadie la escuchó todavía: el volumen está puesto por medició
 
 ---
 
+## D-108 — «Adiviná el tema» se acuerda de lo que sonó: no repetir de una partida a la otra
+
+- **Fecha:** 2026-12-22
+- **Estado:** activa. Pedido del usuario, textual: *"mucha gente lo esta jugando muy seguido, es importante
+  que el modo infinito y el normal no sean repetitivos, osea que no salgan siempre las mismas canciones en
+  el mismo orden"*. La escribe el hilo principal en la rama `temas-sin-repetir`, sobre `main` en `250c057`.
+  La tarea es `T-553`. **Enmienda `D-98`** en el orden de «Jugá sin fin».
+- **Números:** `D-102` … `D-107` y hasta `T-552` estaban tomados en ramas remotas sin integrar.
+
+**El problema, medido.** El sorteo ya barajaba, pero sin memoria, y «sin fin» ponía los 8 fáciles
+adelante: con cinco fichas, de los primeros cinco temas de una corrida se repetían en promedio 3,1 de la
+anterior.
+
+**Lo que se decide.**
+1. El aparato guarda en `localStorage` (`arcade.tema.oidos`) los temas que sonaron, del más viejo al más
+   nuevo. No sale del teléfono. Sin dónde guardar, dura lo que dure la página.
+2. En el sorteo, **por nivel**, la mitad que sonó más recién queda al final. La mitad y no todo lo
+   escuchado, para que con pocos temas no se termine saliendo siempre en el mismo orden.
+3. «Jugá sin fin» abre con **2 fáciles** y no con todos. Los otros salen mezclados en el tramo del medio.
+4. El reto (`D-97`) no cambia: los dos juegan los temas que viajan en el link. Lo que suena en un reto
+   también queda anotado.
+
+**Lo que cambia de `D-98` y de `BR-01`.** En «sin fin», un fácil puede salir entre medios. La cola sigue
+siendo el pozo entero sin repetir, y los difíciles siguen al final. La alternativa era dejar los otros
+fáciles afuera de la corrida, que respetaba el orden a costa de que un disco solo dejara temas sin sonar.
+
+**Lo que no cambia.** La vuelta de cuatro sigue siendo un fácil y tres entre medios y difíciles, en la
+misma proporción. Ningún tema sale del pozo. No se tocó ningún texto.
+
+---
+
 ## D-109 — "Adiviná el tema" sube un escalón: por fuera de la banda
 
 - **Fecha:** 2026-12-18
