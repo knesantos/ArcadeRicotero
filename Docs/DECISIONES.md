@@ -8612,6 +8612,34 @@ estos de 8 bits para los juegos y para los videos"*.
 toque, para en el menú, retoma donde estaba y se calla con la tecla, con señal y sin señal. `ocho-bits.test.ts`
 cubre lo mismo. Nadie la escuchó todavía: el volumen está puesto por medición.
 
+## D-105 — «¿Qué tipo de ricotero sos?»: cada respuesta contesta la pregunta, y el convite se acepta o se pasa
+
+- **Fecha:** 2026-12-21
+- **Estado:** aceptada — **la pidió el usuario**: *"algunas no se entienden o como que no tienen que ver
+  con lo que se pregunta. Por ejemplo la de la merca, no se entiende si estás aceptando o no, que la droga
+  se pueda aceptar todo bien o dejar pasar todo bien también, que no tenga nunca nada malo. Que sea lógico
+  y fácil de entender."*
+- **Enmienda:** `D-62` puntos 2 y 3. **Consume:** `US-06`, `BR-36`, `BR-38`, `CNT-31`.
+- **Qué cambia.**
+  1. **El convite se contesta de frente.** En los tres ítems donde algo pasa de mano en mano y te llega
+     —el fernet (`EJ-029`), el porro (`EJ-048`), la merca (`EJ-049`)— las opciones dicen si aceptás o
+     pasás: «Tomo y lo paso» / «Lo paso sin tomar», «Pego una y lo paso» / «Lo paso sin probar», «Acepto
+     y sigo la fiesta» / «No, gracias, estoy bien». Aceptar es luz (sumarse a la ronda), pasar es
+     oscuridad (quedarse con lo propio), que es lo que `D-62` punto 2 ya decía con otras palabras. Las
+     dos se dicen con el mismo orgullo: ninguna es la mala, y el resultado nunca juzga.
+  2. **La sustancia la nombra la escena, no la opción.** La guarda de `banco.test.ts` sigue igual: ninguna
+     opción dice merca, birra ni porro. Lo que se retira de `D-62` es la idea de que la merca solo podía
+     ser paisaje y de que el que no toma no podía caer en un polo por eso.
+  3. **Cada respuesta contesta lo que se pregunta.** Vuelta 8 del banco: 28 de los 30 ítems activos
+     cambian el enunciado, una opción o las dos. Lo que se arregló: opciones que no respondían la escena
+     («Le encuentro un detalle», «Me pongo medias gruesas», «Me doy una ducha»), opciones que no se
+     entendían («Le doy el dato justo», «Lo parto en tramos», «Le busco el ritmo»), y `EJ-050`, que
+     estaba en el momento «adentro» y hablaba de mañana. Lo de antes queda en la `notaInterna` de cada ítem.
+- **Lo que no cambia:** los vetos de `BR-36` y `BR-38`, el largo de las opciones (cinco palabras, 28
+  caracteres), los ids, los polos y el sorteo. `CNT-30` y `CNT-31` (carpeta de `contenido`) citan los
+  textos viejos como historia; manda `src/data/dos-ejes.json`.
+- **Verificación:** `node --test src/lib/dos-ejes/*.test.ts` (79 en verde).
+
 ## D-108 — «Adiviná el tema» se acuerda de lo que sonó: no repetir de una partida a la otra
 
 - **Fecha:** 2026-12-22
