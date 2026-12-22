@@ -68,6 +68,8 @@ for (const archivo of [
   'skayboy-soluciones',
   // `D-94`: los niveles de "Último bondi a Finisterre".
   'bondi',
+  // `D-95`: la ciudad de "Toxi Taxi".
+  'taxi',
   // `US-10` (`CTR-20`), el 2026-09-25: el banco de "Más o menos", con los datos a mano de la
   // banda y las palabras. Lo derivado no está en el archivo y el schema no lo deja entrar.
   'mas-o-menos',

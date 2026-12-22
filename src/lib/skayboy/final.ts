@@ -7,7 +7,7 @@
  * lado va la capa. No decide nada de la partida: el mundo ya terminó.
  *
  * **Los créditos son los niveles.** Un fichín de fans no tiene elenco que nombrar —y el pie de
- * homenaje ya dice quién no tuvo nada que ver (`CNT-17`)—; lo que se hizo fueron doce salas con
+ * homenaje ya dice quién no tuvo nada que ver (`CNT-17`)—; lo que se hizo fueron dieciocho salas con
  * nombre, y esos nombres son lo que sube. Salen del banco sembrado, no de una lista escrita acá.
  */
 
