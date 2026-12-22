@@ -1,7 +1,7 @@
 # INV-420 — Solistas e inéditos: el Indio con los Fundamentalistas, Skay y sus bandas, y los inéditos de los Redondos
 
 - **Rol:** `investigador`, 2026-12-18. La guardó el hilo principal tal cual la entregó el rol (`D-12`: `investigador` no escribe archivos).
-- **Para:** el nivel "Por fuera de la banda" de "Adiviná el tema" (`D-98`, `BR-41`). Lo que se cargó de acá está en `src/data/por-fuera.json`.
+- **Para:** el nivel "Por fuera de la banda" de "Adiviná el tema" (`D-109`, `BR-46`). Lo que se cargó de acá está en `src/data/por-fuera.json`.
 - **Fecha de consulta de todas las fuentes:** 2026-12-18.
 - **Convención:** los títulos van como los da la fuente citada (Wikipedia en español, wikitexto con `action=raw`). Wikipedia no es pareja con mayúsculas ni con signos: antes de tomar un título como respuesta correcta, hay que compararlo con la carátula o con Discogs, que el rol no pudo abrir (duda 2).
 

@@ -77,7 +77,7 @@ for (const archivo of [
   'bestiario',
   // `D-78`, el 2026-10-20: el segundo del verso de cada bestia y su recorte.
   'bestiario-sincro',
-  // `D-98`, el 2026-12-18: lo que entra al nivel "Por fuera de la banda" de Adiviná el tema.
+  // `D-109`, el 2026-12-18: lo que entra al nivel "Por fuera de la banda" de Adiviná el tema.
   'por-fuera',
 ] as const) {
   test(`${archivo}.json valida contra su schema`, () => {

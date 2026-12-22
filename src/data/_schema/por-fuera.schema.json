@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://ricotaarcade.local/schema/por-fuera/1",
-  "title": "D-98 — Los temas de 'Por fuera de la banda' en Adiviná el tema",
-  "description": "Lo que no es de Patricio Rey y entra al nivel aparte de Adiviná el tema (BR-41): los discos de Indio Solari y los Fundamentalistas, los de Skay con sus bandas y los inéditos de los Redonditos. Sale de INV-420. Que ningún título pise uno de los 105 de RES-20 lo controla src/lib/tema/por-fuera.ts en build, porque necesita la otra lista.",
+  "title": "D-109 — Los temas de 'Por fuera de la banda' en Adiviná el tema",
+  "description": "Lo que no es de Patricio Rey y entra al nivel aparte de Adiviná el tema (BR-46): los discos de Indio Solari y los Fundamentalistas, los de Skay con sus bandas y los inéditos de los Redonditos. Sale de INV-420. Que ningún título pise uno de los 105 de RES-20 lo controla src/lib/tema/por-fuera.ts en build, porque necesita la otra lista.",
   "type": "object",
   "additionalProperties": false,
   "required": ["fuente", "actualizado", "bandas", "ineditos"],

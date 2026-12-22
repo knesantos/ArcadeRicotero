@@ -1,5 +1,5 @@
 /**
- * "Por fuera de la banda" (`D-98`, `BR-41`): lo que garantiza el build.
+ * "Por fuera de la banda" (`D-109`, `BR-46`): lo que garantiza el build.
  *
  * Lo que se prueba es lo que protege al que se sabe los 105: que nada de acá pise un tema
  * de la banda, que cada tema diga de quién es y que un inédito sin fuente entre como leyenda.
@@ -90,7 +90,7 @@ const MINIMO: DatosPorFuera = {
   ineditos: [],
 };
 
-test('un título de afuera que pisa uno de los 105 tira el build (BR-41)', () => {
+test('un título de afuera que pisa uno de los 105 tira el build (BR-46)', () => {
   const datos: DatosPorFuera = {
     ...MINIMO,
     ineditos: [{ titulo: 'Mariposa Pontiac - Rock del país', anio: 1982, rotulo: 'leyenda', res: null, nota: 'x' }],

@@ -1,6 +1,6 @@
 /**
  * "Por fuera de la banda": el nivel de "Adiviná el tema" que suma lo que no es de Patricio
- * Rey (`D-98`, `BR-41`).
+ * Rey (`D-109`, `BR-46`).
  *
  * Entran tres cosas: los discos de Indio Solari y los Fundamentalistas del Aire
  * Acondicionado, los de Skay con sus bandas (solista, los Seguidores de la Diosa Kali, los
@@ -13,7 +13,7 @@
  *
  * `PRD-redondopedia.md` §3 lo dejó escrito: si un tema de los Fundamentalistas sale en la
  * vuelta de siempre, el que se sabe los 105 contesta "eso no es de los Redondos" y el juego
- * se lo marca error. `D-98` lo abre por la única puerta que esa regla dejó: **una categoría
+ * se lo marca error. `D-109` lo abre por la única puerta que esa regla dejó: **una categoría
  * separada y rotulada**. Por eso este módulo garantiza tres cosas, y las garantiza en build:
  *
  * 1. **Ningún título de acá pisa uno de los 105.** Si pisa, el build se cae: o es el mismo
@@ -122,7 +122,7 @@ export function catalogoPorFuera(
     if (slugsDeLaBanda.has(slug)) {
       throw new CatalogoInvalido(
         `"${titulo}" (${donde}) tiene el slug "${slug}", que ya es de uno de los 105 temas de ` +
-          `RES-20. Si es el mismo tema, no es "por fuera" (D-98); si es otro, hace falta un ` +
+          `RES-20. Si es el mismo tema, no es "por fuera" (D-109); si es otro, hace falta un ` +
           `título que los distinga, porque el slug nombra el mp3.`,
       );
     }
@@ -206,7 +206,7 @@ export function catalogoPorFuera(
   }
 
   // El audio: el mismo control que el de los 105, contra los slugs de esta lista.
-  const fragmentos = indexarFragmentos(manifiesto, new Set(vistos.keys()), 'ninguno de los temas de la lista de D-98 (por-fuera.json)');
+  const fragmentos = indexarFragmentos(manifiesto, new Set(vistos.keys()), 'ninguno de los temas de la lista de D-109 (por-fuera.json)');
   const conAudio = temas.map((t) => {
     const f = fragmentos.get(t.slug);
     if (!f) return t;

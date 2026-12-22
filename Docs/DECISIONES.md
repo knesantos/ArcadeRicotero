@@ -8397,7 +8397,7 @@ ritmo de los planos se vio cuadro por cuadro y no corrido; sin probar con el tel
 verdad. Los textos no tienen el visto de `contenido`
 (`Docs/SUGERENCIAS/ultimo-bondi-cinematicas-para-contenido.md`).
 
-## D-98 — "Adiviná el tema" sube un escalón: por fuera de la banda
+## D-109 — "Adiviná el tema" sube un escalón: por fuera de la banda
 
 - **Fecha:** 2026-12-18
 - **Estado:** aceptada. **El nivel está armado y se ve, pero no se juega: falta el audio.**
@@ -8437,11 +8437,12 @@ verdad. Los textos no tienen el visto de `contenido`
   `INV-420`. El audio tiene su manifiesto aparte, `src/data/adivinar-tema-por-fuera.json`, para que
   las seis pantallas que leen el de los 105 nunca vean un tema que no es de la banda. Los mp3 van en
   las mismas carpetas (`public/audio/fragmentos`, `public/audio/temas`), con el slug del título.
-- **Números:** `D-98` y no `D-97`, que lo usa la rama `worktree-reto-tema` (el reto de este mismo
-  juego, sin integrar). `BR-41` (la pega `producto`), `RES-420` a `RES-433` (`INV-420`).
+- **Números:** nació como `D-98` y `BR-41`; al integrar (2026-12-22) pasó a `D-109` y `BR-46`, porque `D-98` es
+  de «Jugá sin fin» y `BR-41` de Alien Duce invaders. `D-109` y no `D-97`, que lo usa la rama `worktree-reto-tema` (el reto de este mismo
+  juego, sin integrar). `BR-46` (la pega `producto`), `RES-420` a `RES-433` (`INV-420`).
 - **Consecuencias:**
   - `PRD-redondopedia.md` §3 queda reabierta, en la dirección que ella misma previó. Lo que tiene que
-    escribir `producto` está en `Docs/SUGERENCIAS/HILO-para-producto-br-41-por-fuera-de-la-banda.md`.
+    escribir `producto` está en `Docs/SUGERENCIAS/HILO-para-producto-br-46-por-fuera-de-la-banda.md`.
   - **La respuesta correcta sigue siendo lo único estricto.** Los títulos salen de Wikipedia, y
     `INV-420` avisa que los signos y las mayúsculas no son parejos. **Antes de que un tema tenga
     audio**, `revisor` lo coteja contra su carátula (duda 2 de `INV-420`). Que el buscador perdone una

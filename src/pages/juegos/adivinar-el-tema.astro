@@ -53,7 +53,7 @@ const conteo: ConteoCitado = (setlistfm as { conteo: ConteoCitado }).conteo;
 const cat = catalogo(manifiesto as unknown as Manifiesto, conLetra, conteo);
 const hayAudio = cat.jugables > 0;
 
-// `D-98`: el nivel "Por fuera de la banda" — los Fundamentalistas, Skay y los inéditos. Su
+// `D-109`: el nivel "Por fuera de la banda" — los Fundamentalistas, Skay y los inéditos. Su
 // lista y su audio viven aparte de los 105, y `catalogoPorFuera` tira el build si un título
 // pisa uno de la banda. Al navegador viajan juntos: la isla los separa por `origen`.
 const fuera = catalogoPorFuera(
@@ -158,7 +158,7 @@ const bajadaCorta = (() => {
                     <span class="pozo-dato">{PANTALLA_0.hay(cat.jugables)}</span>
                   </button>
                 </li>
-                {/* `D-98`: la subida, a la vista y sin candado (el molinete es para entrar, no
+                {/* `D-109`: la subida, a la vista y sin candado (el molinete es para entrar, no
                     para la dificultad). Dice quién está adentro, porque ahí está la trampa:
                     nada de esto es de Patricio Rey, y el que juega tiene que saberlo antes. */}
                 {fuera.total > 0 && (
@@ -374,7 +374,7 @@ const bajadaCorta = (() => {
         color: var(--texto);
         overflow-wrap: anywhere;
       }
-      /* `D-98`: el pozo de la subida dice quiénes están adentro, en un renglón chico. */
+      /* `D-109`: el pozo de la subida dice quiénes están adentro, en un renglón chico. */
       .pozo-quienes {
         display: block;
         font-family: var(--fuente);

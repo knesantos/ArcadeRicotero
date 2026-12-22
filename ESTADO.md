@@ -7,7 +7,7 @@
 
 **Última actualización:** 2026-12-18
 
-> ## 🎚️ "ADIVINÁ EL TEMA" POR FUERA DE LA BANDA (`D-98`, 2026-12-18) — armado, **falta el audio**
+> ## 🎚️ "ADIVINÁ EL TEMA" POR FUERA DE LA BANDA (`D-109`, 2026-12-18) — armado, **falta el audio**
 >
 > Rama `worktree-tema-por-fuera` (worktree `.claude/worktrees/tema-por-fuera`), sobre `main` en `dc3813b`, **sin
 > PR**. Pedido del usuario: *"meter temas del indio solari y los fundamentalistas, skay y los ineditos al adivina el
@@ -24,8 +24,8 @@
 > - **Del usuario:** los mp3. Se copian con el slug del título a `public/audio/fragmentos/` (y a `temas/` si va el
 >   tema entero), y después se corre `npm run ingerir-fragmentos` y `npm run medir-fragmentos -- --por-fuera`.
 > - **Antes de cargar audio:** `revisor` coteja los títulos contra las carátulas (duda 2 de `INV-420`: los títulos
->   salen de Wikipedia). `producto` pega `BR-41` y la enmienda de `PRD-redondopedia.md` §3
->   (`Docs/SUGERENCIAS/HILO-para-producto-br-41-por-fuera-de-la-banda.md`).
+>   salen de Wikipedia). `producto` pega `BR-46` y la enmienda de `PRD-redondopedia.md` §3
+>   (`Docs/SUGERENCIAS/HILO-para-producto-br-46-por-fuera-de-la-banda.md`).
 > - **Choque previsto con `worktree-reto-tema`** (`D-97`, el reto de este mismo juego, sin integrar): las dos
 >   ramas tocan `src/scripts/partida-tema.ts`.
 > - **Verificado:** `npm test` (2779), `npm run check` y `npm run build` en verde, y el HTML generado con el pozo

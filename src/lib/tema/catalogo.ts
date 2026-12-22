@@ -139,7 +139,7 @@ export interface TemaConLetra {
 export function indexarFragmentos(
   manifiesto: Manifiesto,
   slugsValidos: ReadonlySet<string>,
-  /** Contra qué lista se valida, para el mensaje. Por defecto, los 105 (`D-98` suma otra). */
+  /** Contra qué lista se valida, para el mensaje. Por defecto, los 105 (`D-109` suma otra). */
   lista = 'ninguno de los 105 temas de RES-20 (D-13)',
 ): ReadonlyMap<string, Fragmento> {
   const indice = new Map<string, Fragmento>();

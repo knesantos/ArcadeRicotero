@@ -89,7 +89,7 @@ interface Tema extends TemaBuscable {
    */
   readonly dificultad: string;
   /**
-   * `D-98`: solo los temas del nivel "Por fuera de la banda" lo traen (`fundamentalistas`,
+   * `D-109`: solo los temas del nivel "Por fuera de la banda" lo traen (`fundamentalistas`,
    * `skay`, `inedito`). Los 105 de Patricio Rey no: su ausencia es lo que los distingue.
    */
   readonly origen?: string;
@@ -340,7 +340,7 @@ $('jugar').addEventListener('click', () => {
 
 /** Los temas que pueden salir sorteados con lo que el jugador eligió. */
 function pozo(): Tema[] {
-  // `D-98`: la subida sortea solo lo de afuera; todo lo demás, solo lo de la banda.
+  // `D-109`: la subida sortea solo lo de afuera; todo lo demás, solo lo de la banda.
   if (discoElegido === POR_FUERA) return catalogo.filter((t) => t.jugable && !esDeLaBanda(t));
   return catalogo.filter(
     (t) => t.jugable && esDeLaBanda(t) && (discoElegido === null || t.disco === discoElegido),
@@ -350,8 +350,8 @@ function pozo(): Tema[] {
 /**
  * Los temas que ofrece el buscador: los del disco elegido, tengan audio o no.
  *
- * En la subida (`D-98`) ofrece **todo**: los 105 y los de afuera. Esa es la gracia —y la
- * protección de `BR-41`—: el que cree que suena a *Oktubre* lo puede arriesgar, y si era del
+ * En la subida (`D-109`) ofrece **todo**: los 105 y los de afuera. Esa es la gracia —y la
+ * protección de `BR-46`—: el que cree que suena a *Oktubre* lo puede arriesgar, y si era del
  * Indio solista el juego le dice que no con la verdad, no con una lista que ya lo delataba.
  */
 function buscables(): Tema[] {
@@ -1590,7 +1590,7 @@ function pintarRevelacion(tema: Tema, acerto: boolean, ganados: number): void {
     acreditarTapas([tema.discoTitulo]);
   }
   revelacion.append(el('h2', 'revelacion-titulo', `${REVELACION.eraEl} ${tema.titulo}`));
-  // `D-98`: un tema de afuera dice primero de quién es. Es lo que tiene que saber el que lo
+  // `D-109`: un tema de afuera dice primero de quién es. Es lo que tiene que saber el que lo
   // arriesgó como de los Redondos, y es registro 3: el nombre entero y nada más.
   if (!esDeLaBanda(tema) && tema.banda) {
     revelacion.append(el('p', 'revelacion-banda', tema.banda));

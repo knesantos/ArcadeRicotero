@@ -23,7 +23,7 @@
  *   npm run medir-fragmentos -- --aplicar no mide: vuelve a aplicar la regla a las
  *                                         envolventes ya guardadas (si cambió un umbral)
  *   npm run medir-fragmentos -- --tabla   no escribe nada: imprime la tabla
- *   npm run medir-fragmentos -- --por-fuera   lo mismo, para el nivel de `D-98` (se suma a
+ *   npm run medir-fragmentos -- --por-fuera   lo mismo, para el nivel de `D-109` (se suma a
  *                                         cualquiera de las tres)
  *
  * No instala nada y no deja nada corriendo: el servidor se cierra al recibir la medición.
@@ -46,7 +46,7 @@ import {
 import { ESCALERA, ventana } from '../src/lib/tema/escalera.ts';
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..');
-// `D-98`: con `--por-fuera` mide el nivel "Por fuera de la banda", que tiene su manifiesto y
+// `D-109`: con `--por-fuera` mide el nivel "Por fuera de la banda", que tiene su manifiesto y
 // sus envolventes aparte: guardarlas en el mismo archivo pisaría las de los 105.
 const POR_FUERA = process.argv.includes('--por-fuera');
 const MANIFIESTO = join(RAIZ, POR_FUERA ? 'src/data/adivinar-tema-por-fuera.json' : 'src/data/adivinar-tema.json');
