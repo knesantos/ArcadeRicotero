@@ -45,6 +45,7 @@ import { conUnidad, numeroEnPantalla } from '../lib/mas-o-menos/formato.ts';
 import type { PozoDeLaIsla } from '../lib/mas-o-menos/datos.ts';
 import {
   DETALLE_PALABRA,
+  DUELO,
   EN_VIVO,
   FAMILIAS,
   FICHAS,
@@ -176,16 +177,40 @@ function rotuloDe(eleccion: Eleccion, dato: Dato): RotuloBoton {
   return eleccion === 'mas' ? PARTIDA.mas : PARTIDA.menos;
 }
 
+/** Las familias cuyo nombre es un título o una palabra: van entre comillas. Una persona, no. */
+const ENTRE_COMILLAS: ReadonlySet<string> = new Set(['los-discos', 'lo-que-dura', 'en-vivo', 'las-palabras']);
+
+/** Cómo se nombra un dato: «gato», «Oktubre», el Indio Solari. */
+function nombrar(dato: Dato): string | undefined {
+  if (!dato.sujeto) return undefined;
+  return ENTRE_COMILLAS.has(dato.familia) ? `«${dato.sujeto}»` : dato.sujeto;
+}
+
+/** La pregunta tal como se lee: en un duelo nombra las dos cosas; si no, es la del dato. */
+function preguntaDe(p: Paso): string {
+  if (p.referencia.clase !== 'par') return p.dato.pregunta;
+  const a = nombrar(p.dato);
+  const b = nombrar(p.referencia.dato);
+  return a && b ? (DUELO[p.dato.medida]?.(a, b) ?? p.dato.pregunta) : p.dato.pregunta;
+}
+
 /* ------------------------------------------------------------------ las fichas */
+
+/** El rótulo de una ficha: de qué es el número. Los cortos van más grandes (la hoja). */
+function rotuloDeFicha(texto: string): HTMLElement {
+  const rotulo = el('span', 'ficha-mm-sujeto', texto);
+  rotulo.dataset.largo = texto.length > 26 ? 'largo' : texto.length > 14 ? 'medio' : 'corto';
+  return rotulo;
+}
 
 /**
  * La cara de una ficha: de quién es el número, el número grande y su unidad. El número y la
  * unidad son los de `formato.ts`, partidos en dos renglones; juntos se leen igual que
  * `conUnidad` ("13 temas").
  */
-function escribirCara(cara: HTMLElement, valor: number, dato: Dato, sujeto?: string): void {
+function escribirCara(cara: HTMLElement, valor: number, dato: Dato, sujeto: string): void {
   cara.replaceChildren();
-  if (sujeto) cara.append(el('span', 'ficha-mm-sujeto', `«${sujeto}»`));
+  cara.append(rotuloDeFicha(sujeto));
   const numero = numeroEnPantalla(valor, dato.escala);
   const cifra = el('span', 'ficha-mm-numero', numero);
   // Cuántas letras tiene el número: la hoja le da el cuerpo que entra en la ficha.
@@ -197,7 +222,7 @@ function escribirCara(cara: HTMLElement, valor: number, dato: Dato, sujeto?: str
 }
 
 /** Una ficha boca arriba, con su número a la vista. */
-function fichaALaVista(valor: number, dato: Dato, sujeto: string | undefined, clase: string): HTMLElement {
+function fichaALaVista(valor: number, dato: Dato, sujeto: string, clase: string): HTMLElement {
   const ficha = el('div', `ficha-mm ${clase}`);
   const cara = el('p', 'ficha-mm-cara');
   escribirCara(cara, valor, dato, sujeto);
@@ -209,11 +234,11 @@ function fichaALaVista(valor: number, dato: Dato, sujeto: string | undefined, cl
  * Una ficha boca abajo: el dorso, con su trama y la medalla de la marca del fichín (dibujo de
  * la hoja). La cara está vacía hasta que se da vuelta.
  */
-function fichaTapada(sujeto: string | undefined, clase: string): HTMLElement {
+function fichaTapada(sujeto: string, clase: string): HTMLElement {
   const ficha = el('div', `ficha-mm ficha-mm--tapada ${clase}`);
   const cara = el('p', 'ficha-mm-cara');
   const dorso = el('p', 'ficha-mm-dorso');
-  if (sujeto) dorso.append(el('span', 'ficha-mm-sujeto', `«${sujeto}»`));
+  dorso.append(rotuloDeFicha(sujeto));
   dorso.prepend(dibujo('span', 'ficha-mm-trama'));
   dorso.append(dibujo('span', 'ficha-mm-medalla'), el('span', 'solo-lector', FICHAS.tapada));
   ficha.append(cara, dorso);
@@ -224,7 +249,7 @@ function fichaTapada(sujeto: string | undefined, clase: string): HTMLElement {
 function darVuelta(ficha: HTMLElement, valor: number, dato: Dato): void {
   const cara = ficha.querySelector<HTMLElement>('.ficha-mm-cara');
   if (!cara || !ficha.classList.contains('ficha-mm--tapada')) return;
-  escribirCara(cara, valor, dato, dato.sujeto);
+  escribirCara(cara, valor, dato, nombrar(dato) ?? FICHAS.laRespuesta);
   ficha.querySelector('.ficha-mm-dorso')?.setAttribute('aria-hidden', 'true');
   ficha.classList.remove('ficha-mm--tapada', 'jugo-pega');
   void ficha.offsetWidth;
@@ -241,12 +266,13 @@ function armarMesa(p: Paso, revelada: boolean): { mesa: HTMLElement; tuya: HTMLE
   mesa.append(el('span', 'categoria mesa-familia', FAMILIAS[dato.familia]));
 
   const tuya = revelada
-    ? fichaALaVista(dato.valor, dato, dato.sujeto, 'ficha-mm--tuya')
-    : fichaTapada(dato.sujeto, 'ficha-mm--tuya');
-  const sujetoRef = referencia.clase === 'par' ? referencia.dato.sujeto : undefined;
+    ? fichaALaVista(dato.valor, dato, nombrar(dato) ?? FICHAS.laRespuesta, 'ficha-mm--tuya')
+    : fichaTapada(nombrar(dato) ?? FICHAS.laRespuesta, 'ficha-mm--tuya');
+  const sujetoRef = (referencia.clase === 'par' ? nombrar(referencia.dato) : undefined) ?? FICHAS.laMesa;
   const vista = fichaALaVista(valorDeReferencia(referencia), dato, sujetoRef, 'ficha-mm--vista');
   const signo = dibujo('span', 'mesa-signo');
   if (revelada) ponerElSigno(signo, p);
+  else signo.append(el('span', 'mesa-signo-contra', FICHAS.contra));
   mesa.append(tuya, signo, vista);
   return { mesa, tuya };
 }
@@ -258,7 +284,8 @@ function armarMesa(p: Paso, revelada: boolean): { mesa: HTMLElement; tuya: HTMLE
  */
 function ponerElSigno(signo: Element | null | undefined, p: Paso): void {
   if (!signo || signo.classList.contains('mesa-signo--puesto')) return;
-  const palabras = PARTIDA.nombreBoton(rotuloDe(p.correcta, p.dato), '').trim();
+  const rotulo = rotuloDe(p.correcta, p.dato);
+  const palabras = `${rotulo} ${PARTIDA.contraQue(rotulo, '', p.referencia.clase === 'par')}`;
   signo.replaceChildren(
     el('span', 'mesa-signo-simbolo', p.correcta === 'mas' ? '>' : '<'),
     el('span', 'mesa-signo-palabras', palabras),
@@ -272,7 +299,8 @@ function ponerElSigno(signo: Element | null | undefined, p: Paso): void {
  * recién en el revelado.
  */
 function lineaDeSetlist(p: Paso): HTMLElement | null {
-  if (p.referencia.clase === 'par' && p.referencia.dato.familia === 'en-vivo' && isla.enVivo) {
+  // Va también cuando el número lo pone la mesa: dice de qué listas habla la pregunta.
+  if (p.dato.familia === 'en-vivo' && isla.enVivo) {
     return el('p', 'masomenos-sujeto mesa-nota', EN_VIVO.enCaja(diaMesAnio(isla.enVivo.consultado)));
   }
   return null;
@@ -538,9 +566,12 @@ function pintarPaso(): void {
   zonaPregunta.replaceChildren();
   zonaRevelado.replaceChildren();
 
-  const enunciado = el('h2', 'enunciado', dato.pregunta);
+  const pregunta = preguntaDe(paso);
+  const enunciado = el('h2', 'enunciado', pregunta);
+  // Qué dato es, para `mirar-juego.mjs`: en un duelo la pregunta no es la del pozo.
+  enunciado.dataset.dato = dato.id;
   // El cuerpo de la pregunta depende de su largo (la hoja): una larga no empuja la mesa.
-  enunciado.dataset.largo = dato.pregunta.length > 84 ? 'largo' : dato.pregunta.length > 46 ? 'medio' : 'corto';
+  enunciado.dataset.largo = pregunta.length > 84 ? 'largo' : pregunta.length > 46 ? 'medio' : 'corto';
   zonaPregunta.append(enunciado);
 
   // La mesa: las dos fichas se reparten, primero la que está a la vista y después la tuya.
@@ -556,7 +587,9 @@ function pintarPaso(): void {
   if (nota) zonaPregunta.append(nota);
 
   // Las dos teclas. Para un año, "Antes" y "Después" (`D-48` punto 3), en ese orden.
+  // Cada una dice contra qué: "Más / que «gato»", "Antes / de 1990".
   const textoRef = comoSeLee(valorDeReferencia(referencia), dato);
+  const nombreRef = referencia.clase === 'par' ? nombrar(referencia.dato) : undefined;
   const esAnio = dato.escala === 'anio';
   const botones: readonly [Eleccion, RotuloBoton][] = esAnio
     ? [
@@ -575,7 +608,9 @@ function pintarPaso(): void {
     b.dataset.eleccion = eleccion;
     // La flecha del teclado que la aprieta: se ve solo donde hay puntero fino (la hoja).
     b.append(dibujo('span', 'opcion-flecha', lista.childElementCount === 0 ? '←' : '→'), rotulo);
-    b.setAttribute('aria-label', PARTIDA.nombreBoton(rotulo, textoRef));
+    const contra = PARTIDA.contraQue(rotulo, nombreRef ?? textoRef, nombreRef !== undefined);
+    b.append(el('span', 'opcion-contra', contra));
+    b.setAttribute('aria-label', `${rotulo} ${contra}${nombreRef ? `, ${textoRef}` : ''}`);
     b.addEventListener('pointerdown', () => {
       conPuntero = true;
     });
@@ -778,7 +813,7 @@ function loQueDice(p: Paso, acerto: boolean, enPartida: boolean): { dice: HTMLEl
   // número de la referencia, y tiene derecho a saber de dónde salió.
   const ref = p.referencia;
   if (ref.clase === 'par' && ref.dato.fuente !== dato.fuente) {
-    dice.append(lineaDeFuente(`«${ref.dato.sujeto ?? ''}»: ${ref.dato.fuente}`, ref.dato.enlaces));
+    dice.append(lineaDeFuente(`${nombrar(ref.dato) ?? ''}: ${ref.dato.fuente}`, ref.dato.enlaces));
   }
 
   // setlist.fm: el enlace y la fecha en el mismo bloque que el número (`RNF-CTR-19-A`).
@@ -1149,7 +1184,7 @@ function pintarResultado(quienCorto: Paso | null): void {
     mesa.classList.add('mesa--quieta');
     tuya.append(dibujo('span', 'sello-marca sello-marca--no', '✕︎'));
     const texto = el('div', 'corte-dice');
-    texto.append(el('p', 'masomenos-pregunta', quienCorto.dato.pregunta), loQueDice(quienCorto, false, false).dice);
+    texto.append(el('p', 'masomenos-pregunta', preguntaDe(quienCorto)), loQueDice(quienCorto, false, false).dice);
     const nota = lineaDeSetlist(quienCorto);
     if (nota) texto.append(nota);
     fila.append(mesa, texto);

@@ -7,6 +7,7 @@ import { fueraDeEnVivo, MINIMO_EN_VIVO, esMedidaPropia } from './datos.ts';
 import { leerDiscos, leerDuraciones } from '../letra/temas.ts';
 import { azarConSemilla, nuevaPartida, responder, siguientePaso, FAMILIAS } from './partida.ts';
 import { referenciaNumero } from './referencia.ts';
+import { DUELO } from './copy.ts';
 
 /**
  * El pozo que se publica, contra los archivos de verdad (`US-10`, `BR-32`, `BR-33`, `CTR-20`).
@@ -99,6 +100,24 @@ test('una partida perfecta sobre el pozo real recorre las siete familias y termi
   assert.equal(estado.ganada, true);
   const conDatos = FAMILIAS.filter((f) => POZO.some((d) => d.familia === f));
   assert.deepEqual([...vistas].sort(), [...conDatos].sort());
+});
+
+test('todo duelo nombra las dos cosas en la pregunta: cada medida compartida tiene su frase', () => {
+  const compartidas = [...new Set(POZO.filter((d) => !esMedidaPropia(d.medida)).map((d) => d.medida))];
+  assert.deepEqual(Object.keys(DUELO).sort(), compartidas.sort());
+  for (const [medida, frase] of Object.entries(DUELO)) {
+    const texto = frase('«uno»', '«otro»');
+    assert.ok(texto.indexOf('«uno»') >= 0 && texto.indexOf('«uno»') < texto.indexOf('«otro»'), `${medida}: ${texto}`);
+    assert.match(texto, /más o menos|antes o después/, `${medida}: la frase no dice las dos teclas`);
+  }
+});
+
+test('cada pregunta se entiende sola: dice de quién habla y no se apoya en otra pregunta', () => {
+  const deQuien = /Redond|Indio|Skay|Poli|«|Lozanazo/;
+  for (const d of POZO) {
+    assert.match(d.pregunta, deQuien, `${d.id}: no dice de quién habla: ${d.pregunta}`);
+    assert.doesNotMatch(d.pregunta, /\bes[ae] mism[ao]\b|\bes[ae] formación\b|setlist/i, `${d.id}: ${d.pregunta}`);
+  }
 });
 
 // ─── Los datos a mano (`BR-32`) ───────────────────────────────────────────────────────

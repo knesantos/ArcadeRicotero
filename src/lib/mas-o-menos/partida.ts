@@ -120,10 +120,11 @@ export function valorDeReferencia(r: Referencia): number {
 }
 
 /**
- * La probabilidad de que un paso vaya de par cuando se puede. La mitad: los dos formatos
- * se alternan sin patrón, y ninguno se vuelve el único.
+ * La probabilidad de que un paso vaya de par cuando se puede. Tres de cada cuatro desde el
+ * 2026-12-21 (era la mitad): una cosa contra otra es la forma que mejor se entiende y la que
+ * más gustó. El número que pone la mesa queda para variar.
  */
-export const CHANCE_DE_PAR = 0.5;
+export const CHANCE_DE_PAR = 0.75;
 
 export function nuevaPartida(pozo: readonly Dato[]): EstadoPartida {
   const ids = new Set<string>();

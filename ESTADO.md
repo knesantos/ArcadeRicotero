@@ -236,6 +236,14 @@
 >
 > Detalle en `D-93`. **En `main`** por el PR #135 (2026-12-22), rama `worktree-poda-textos`.
 
+> ## 🎴 MÁS O MENOS: UNA CONTRA LA OTRA (2026-12-21) — `D-110`
+>
+> **En `main`** por el PR #137 (2026-12-22), rama `worktree-mas-o-menos-claro`. Pedido del usuario: no se entendía contra qué se
+> compara y la pregunta pesaba de más. En un duelo la pregunta nombra las dos cosas (`DUELO`, en `copy.ts`), cada ficha
+> dice qué es, en el medio va «contra» y cada tecla dice contra qué. Los duelos salen 3 de cada 4 veces (antes, la mitad).
+> Se reescribieron las preguntas que no decían de quién hablaban o se apoyaban en otra; ningún número cambió.
+> **Falta:** avisar a `arquitectura` y `producto` que `CTR-20` y el PRD todavía dicen "la mitad de las veces".
+
 > ## 📲 EL FICHÍN EN EL BOLSILLO (2026-12-18) — `D-100`, `D-101`, `T-547`
 >
 > **En `main`** por el PR #129 (fusión `e1e5f3e`, 2026-12-20), rama `worktree-sin-conexion`. El sitio se pone en la pantalla de inicio como una app y los once juegos

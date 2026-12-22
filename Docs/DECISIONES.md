@@ -9362,3 +9362,15 @@ misma proporción. Ningún tema sale del pozo. No se tocó ningún texto.
   `public/audio/temas/`, y después correr `npm run ingerir-fragmentos` y
   `npm run medir-fragmentos -- --por-fuera`. `generar-fragmentos` (el que recorta con ffmpeg desde
   los discos) todavía no conoce esta lista.
+
+---
+
+## D-110 — «Más o menos»: una contra la otra, y la pregunta nombra las dos
+
+- **Fecha:** 2026-12-21, numerada al integrar el 2026-12-22 (el 107 y el 109 ya eran de otros).
+- **Estado:** activa. Pedido del usuario: no se entendía contra qué se compara y la pregunta pesaba de más.
+- **Qué se decide:** en un duelo la pregunta nombra las dos cosas (`DUELO`, en `src/lib/mas-o-menos/copy.ts`), cada ficha
+  dice qué es, en el medio va «contra» y cada tecla dice contra qué. Los duelos salen 3 de cada 4 veces; antes, la mitad.
+  Se reescribieron las preguntas que no decían de quién hablaban. Ningún número cambió.
+- **Con `D-93`:** la bajada es la de la poda (una frase) y las fuentes se nombran sin códigos internos.
+- **Pendiente:** `CTR-20` (`arquitectura`) y el PRD (`producto`) todavía dicen "la mitad de las veces".
