@@ -22,7 +22,7 @@
  * | Título y año de cada disco | `FICHAS`, de `cancionero/banco.ts` |
  * | Qué temas tienen audio | `src/data/adivinar-tema.json`, que escribe `scripts/generar-fragmentos.mjs` |
  * | El enlace a la letra | el cancionero, cruzado por título normalizado |
- * | **La dificultad de cada tema** | el conteo citado de setlist.fm (`src/data/setlistfm.json`), por el corte de 8 Fáciles y los tercios del resto de `en-vivo.ts` (`D-45`, `BR-30`, `CTR-19.5`) |
+ * | **La dificultad de cada tema** | el conteo citado de setlist.fm (`src/data/setlistfm.json`) combinado por puesto con las reproducciones de Spotify citadas de kworb (`src/data/spotify.json`, `D-99`), por el corte de 8 Fáciles y los tercios del resto de `en-vivo.ts` (`D-45`, `BR-30`, `CTR-19.5`) |
  *
  * La dificultad salía de las vistas de YouTube (`D-27`, `CTR-03.11`) hasta el ciclo 16, y
  * nunca llegó a medir nada: la clave no se cargó. `D-45` la movió a lo más tocado en vivo.
@@ -41,6 +41,7 @@ import { slugDeTitulo } from '../texto.ts';
 import type { TemaBuscable } from './buscador.ts';
 import { DURACION_FRAGMENTO_SEG, ESCALERA } from './escalera.ts';
 import { repartirEnVivo, type ConteoCitado, type NivelDificultad } from '../en-vivo.ts';
+import { combinarConteos, type EscuchasCitadas } from '../escuchas.ts';
 
 export class CatalogoInvalido extends Error {}
 
@@ -139,14 +140,16 @@ export interface TemaConLetra {
 export function indexarFragmentos(
   manifiesto: Manifiesto,
   slugsValidos: ReadonlySet<string>,
+  /** Contra qué lista se valida, para el mensaje. Por defecto, los 105 (`D-109` suma otra). */
+  lista = 'ninguno de los 105 temas de RES-20 (D-13)',
 ): ReadonlyMap<string, Fragmento> {
   const indice = new Map<string, Fragmento>();
 
   for (const f of manifiesto.fragmentos) {
     if (!slugsValidos.has(f.slug)) {
       throw new CatalogoInvalido(
-        `el fragmento "${f.slug}.mp3" no corresponde a ninguno de los 105 temas de RES-20 ` +
-          `(D-13). Revisá el nombre del archivo o el alias en letra/temas.ts.`,
+        `el fragmento "${f.slug}.mp3" no corresponde a ${lista}. ` +
+          `Revisá el nombre del archivo o el alias en letra/temas.ts.`,
       );
     }
     if (indice.has(f.slug)) {
@@ -195,6 +198,7 @@ export function catalogo(
   manifiesto: Manifiesto,
   temasConLetra: readonly TemaConLetra[] = [],
   conteo: ConteoCitado | null = null,
+  escuchas: EscuchasCitadas | null = null,
 ): Catalogo {
   const delDisco = leerTemas();
 
@@ -230,7 +234,8 @@ export function catalogo(
     return f !== undefined && f.sorteo !== false;
   };
   const elPozo = new Set(conSlug.filter((t) => fragmentos.has(t.slug)).map((t) => t.slug));
-  const corte = repartirEnVivo(elPozo, conteo);
+  // `D-99`: el conteo en vivo y las escuchas de Spotify, combinados por puesto en este pozo.
+  const corte = repartirEnVivo(elPozo, combinarConteos(elPozo, conteo, escuchas));
 
   const temas: TemaDelJuego[] = conSlug.map((t) => {
     const ficha = porFicha.get(t.disco);

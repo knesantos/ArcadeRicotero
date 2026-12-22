@@ -16,13 +16,15 @@ import type { DesafioDeQuery } from '../desafio.ts';
 
 /** A1, A2, A3, A4 — Pantalla 0. */
 export const PANTALLA_0 = {
-  titulo: 'Entrá, sepas lo que sepas.',
-  /** `CNT-41` A2', primera mitad: qué es. Es lo que reemplaza un desafío. */
+  /** El nombre del casete, como los otros juegos (`D-93`): era "Entrá, sepas lo que sepas.". */
+  titulo: 'Preguntas ricoteras',
+  /** `CNT-41` A2', primera mitad: qué es. Desde `D-93` no se imprime: queda para la descripción
+   *  de la página, y el hueco de la portada solo se llena cuando llega un desafío. */
   subtitulo: 'Preguntas sobre los Redondos.',
   botón: 'JUGÁ',
   /** `CNT-41` A2', segunda mitad: cómo se juega, al lado de las tres fichas (`D-71`). Va
    *  aparte del subtítulo para que siga a la vista cuando un desafío lo reemplaza. */
-  comoSeJuega: 'Tenés tres vidas: arranca fácil y se pone bravo.',
+  comoSeJuega: 'Tenés tres vidas.',
 } as const;
 
 /**

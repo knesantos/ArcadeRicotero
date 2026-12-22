@@ -8248,6 +8248,61 @@ lo hizo protagonista: está en la portada, viaja a la partida, y el resultado se
 - **La rama `worktree-pulida-jugabilidad`** (`T-531` a `T-536`) toca los mismos archivos de cuatro
   juegos. La que se integre segunda va a tener choques.
 
+## D-93 — La poda de texto: una línea que nombra, una que canta, y nada más antes del botón
+
+- **Fecha:** 2026-12-03
+- **Estado:** activa. Pedido del usuario, textual: *"Hay que hacer una pulida a las interfaces, tiene mucho texto al pedo,
+  las bajadas son muy largas, sobre todo en los juegos y en el home"*. El hilo principal midió cada portada y propuso qué
+  borrar; el usuario aceptó todo, *"con una pequeña corrección: Entrá, que los molinetes están abiertos."*. Rama
+  `worktree-poda-textos`, sobre `main` en `7f9dc01`. La tarea es `T-538`. Antes de numerar se miraron todas las ramas:
+  `D-92` era la última.
+- **Deshace:** los renglones de lugar de `CNT-13` (y su undécimo, `CNT-26`), y el resto de la bajada que el escritorio
+  sumaba en los casetes (`UX-35` §2).
+- **Consume:** `voz-ricotera.md` §5 (la regla de las dos líneas), la memoria *texto mínimo en piezas*.
+
+### Qué salió
+
+- **Los renglones de lugar, en todas las pantallas** ("La aguja te tiembla sobre el surco.", "Estás en la puerta, con las
+  dos cintas.", los del lado B, el bestiario y la noche en vivo). Eran una segunda línea que canta al lado de la bajada, y
+  `CNT-13` ya decía que el sitio se entendía igual sin ellos. En *Completá la letra* el paño de la pared no quedó vacío:
+  ahí va pintada la bajada, que pasa a ser el `#subtitulo` del juego.
+- **El home:** la bajada queda en *"Entrá, que los molinetes están abiertos."* (lo demás pasa a `PORTAL.descripcion`, que
+  solo lee la pestaña y la tarjeta al compartir); los casetes muestran la primera oración también en la computadora; el
+  afiche del mes pierde la línea que contaba, que repetía los tacos.
+- **Los juegos, una frase cada uno:** las tablas de puntos de *Adiviná el tema* y *Sacalo por la letra* (se aprende
+  jugando), los contadores de temas sueltos, la segunda frase de cada bajada, el "arranca fácil y se pone bravo" del quiz y de
+  la tapa. El aviso de sonido queda en *"Sin sonido no se juega: subí el volumen."*.
+- **El quiz se llama como su casete:** el `h1` es *Preguntas ricoteras* (era *"Entrá, sepas lo que sepas."*), y el
+  subtítulo ya no se imprime: el hueco solo se llena cuando llega un desafío.
+- **Al desplegable de créditos** (`PieImprenta`, prop `nota`): de dónde salen los números de *Más o menos*.
+
+### Qué no salió, y por qué
+
+- **El pie de homenaje de *Skayboy y Poligirl*** se queda a la vista: `BR-26` pide que esté *"visible sin tocar nada… No
+  detrás de un `<details>`"*, y la propuesta lo mandaba a los créditos. Si se quiere mover, primero se enmienda `BR-26`.
+- **La hoja de *Armá tu recital*** (los cuatro pasos escritos en la lista, de `D-92`) se queda: es el objeto del juego, y la
+  bajada larga que la propuesta quería cortar ya era solo para el lector de pantalla. Esa sí quedó en una frase.
+- Las leyendas de teclas de *Skayboy* no estaban repetidas: la frase larga es solo para el lector de pantalla, y la del menú
+  aparece solo en pantalla completa con mouse, cuando las teclas dibujadas se esconden.
+
+### Ningún código interno en pantalla (2026-12-21)
+
+- Pedido del usuario, textual: *"En la poda de textos entra todo lo que suene como codigo interno, como RES-05 o algo asi, si es
+  una fuente que haya un link a la redondopedia o lo que sea pero en ningun lado de la pagina nada de codigos internos"*.
+- **Los datos siguen guardando la ficha.** Lo que se imprime sale de `src/lib/fuentes-publicas.ts`: cada ficha, con el nombre de
+  su fuente pública y el enlace que la investigación ya citaba. Un libro va sin enlace. Una ficha sin fuente declarada rompe el
+  build, y `codigos.test.ts` falla si un código vuelve al texto de los datos.
+- Cambia la Redondopedia, el bestiario, «Más o menos», cuatro notas de «En vivo», dos datos de «Criminal Mambo» y tres
+  explicaciones de «Adiviná la tapa».
+- **No cambia** el reporte de corrección que se manda por correo: lleva el código de la ficha porque es para quien lo arregla.
+
+### Tres recortes en las pantallas que llegaron después (2026-12-22)
+
+- Aprobados por el usuario, textual: *"Sumá los tres"*.
+- *Último bondi*: la portada deja qué hacer y saca la línea de los naipes (la cinemática del gualicho la sigue contando).
+- *Jugá sin fin*: la regla queda en *"Cinco fichas. Cada error se come una."*.
+- *Llevate el fichín*: sale la frase que explicaba qué es ponerlo en la pantalla de inicio. Los pasos quedan.
+
 ## D-94 — Último bondi a Finisterre: un plataformas de vereda sobre «Gualicho»
 
 - **Fecha:** 2026-12-09
@@ -8494,6 +8549,226 @@ van lo decidió el hilo principal.
 - Nadie las jugó con el dedo ni escuchó los tramos nuevos.
 - Las cuatro líneas nuevas y los cuatro nombres no tienen el visto de `contenido`.
 
+## D-95 — Toxi Taxi: un fichín de taxi visto de arriba, sobre «Toxi-Taxi»
+
+- **Fecha:** 2026-12-10
+- **Estado:** activa. Pedido del usuario, textual: *"arma diseña y construi crazy toxi taxi el juego de
+  la cancion toxi taxi una parodia del juego crazy taxi."* La escribe el hilo principal en la rama
+  `worktree-toxi-taxi`, sobre `main` en `dc3813b`. La tarea es `T-542`. Antes de numerar se miraron las
+  ramas remotas: `D-93` y `T-538` son de `worktree-poda-textos`, y `T-541` lo tomó
+  `worktree-ultimo-bondi` (la pantalla completa del bondi), las dos sin integrar.
+- **Consume:** `D-94` (el molde: mundo puro, piloto, pintor con tintas de la hoja), `D-41` (pixel
+  adentro del canvas, imprenta afuera), `D-54` (la carátula), `D-19` (la mezcla: viste *La mosca y la
+  sopa*), `D-17`, `D-49`, `diseno-marca.md`, `voz-ricotera.md` y el criterio del 2026-11-21 (juegos de
+  nicho: no se ablandan por el novato).
+
+### La idea
+
+Un taxi de noche por una ciudad chica, vista de arriba. Se levanta pasaje, se lo lleva y se cobra, con
+el reloj corriendo; cada viaje cobrado le suma segundos. Es el género del taxi contra reloj, y nada más
+que el género.
+
+### Lo que se decide
+
+1. **Se llama «Toxi Taxi», y es un juego propio.** Del pedido toma el género (levantar, llevar, cobrar,
+   contra reloj) y la broma del título, que ya es de la banda. No toma el nombre del juego de las
+   maquinitas, ni su vista, ni sus personajes, ni su ciudad: acá la ciudad es una grilla de manzanas
+   vista de arriba y las reglas salen del tema. `D-17` además no deja un título en inglés.
+2. **La letra no se copia.** Las mecánicas salen de sus imágenes y los textos están escritos de nuevo;
+   el pie dice de qué tema viene. Al terminar suena el recorte de diez segundos que el sitio ya tenía
+   (`/audio/fragmentos/toxi-taxi.mp3`), no el tema entero.
+3. **Las cinco reglas**, una por imagen del tema:
+   - **La sombra.** Un taxi oscuro repite tu camino unos metros atrás. Si frenás contra una pared, te
+     enredás o volvés sobre tus pasos, te alcanza: ocho segundos menos.
+   - **Las moscas.** Enjambres que vagan por las calles; adentro de uno el taxi anda a menos de la mitad.
+   - **El toque.** La bocina: clava a la sombra un rato y espanta a las moscas cercanas. Hay tres, tope
+     cinco, y cada viaje cobrado devuelve una.
+   - **Cada noche se ve menos.** Cada tres viajes cae una noche: el círculo de luz se achica, la sombra
+     viene más pegada, cada viaje suma menos segundos y hay un enjambre más.
+   - **La fiera.** Uno de cada cuatro pasajes: paga el triple, el taxi va más rápido, y nunca sube ni
+     baja en el zoológico.
+4. **Reloj y plata.** Arranca en 60 segundos con el primer movimiento y termina cuando llega a cero. La
+   tarifa es la distancia por la calle; llegar antes del par deja propina de la mitad. La mejor marca
+   queda en `localStorage`. No hay vidas.
+5. **Motor propio y chico**, como en `D-94`: `src/lib/taxi/mundo.ts` es puro, de paso fijo y con azar de
+   semilla, y `piloto.ts` lo juega solo en los tests. La ciudad es dato: `src/data/taxi.json`, con su
+   schema; `problemasDeLaCiudad` falla el build si hay un callejón sin salida o un lugar sin vereda.
+   **El JSON y el schema los escribió el hilo principal**, por el precedente de `D-94`.
+6. **El dibujo es código.** `pintor.ts` pinta con rectángulos y 31 tintas `--tx-*` nuevas en
+   `tokens.css`; `dibujo.test.ts` falla si aparece una tinta ajena. **Excepción declarada, adentro del
+   tubo:** la noche es un círculo de luz con el borde tramado en damero, no un degradado.
+7. **Sonido sintetizado**, por el contexto compartido del sitio, y se puede apagar.
+8. **Se juega con una cruz y un botón en pantalla, deslizando el dedo sobre el área, o con el teclado**
+   (flechas o WASD, barra o X para el toque, P o Escape pausa). El giro se pide antes de la esquina y el
+   taxi dobla cuando puede.
+9. **Casete nuevo en el portal**, sexto, pegado al del bondi, con el detalle ampliado de la tapa de
+   *La mosca y la sopa* (`/tapas/detalle/la-mosca-y-la-sopa-zoom.jpg`), que no usaba nadie (`D-49`).
+
+### Verificado
+
+- `src/lib/taxi/mundo.test.ts` (15) y `dibujo.test.ts` (7): la ciudad es válida, el piloto juega
+  partidas enteras y cobra viajes, y cada regla de arriba tiene su test.
+- En el navegador, a 375 × 812: portada, partida jugada por el piloto hasta la noche 4, la tarjeta del
+  final, «Jugá de nuevo», el teclado, la cruz, el toque y la pausa. El casete en la portada del sitio,
+  y la pantalla a ancho de escritorio. Sin errores en la consola.
+- `npm test` (2791), `npm run check` y `npm run build`, en verde.
+
+### Lo que queda
+
+- **Nadie lo jugó con el dedo en un teléfono ni escuchó el sonido.** Las partidas enteras las jugó el
+  piloto; a mano se probó cada control, no una partida. La dificultad está sin calibrar con gente.
+- **Las tintas `--tx-*` no pasaron por el lienzo**, la pantalla no tiene `UX-`, los textos
+  (`src/lib/taxi/copy.ts`) no tienen el visto de `contenido` y no hay `IDEA-` ni `US-` en `producto`.
+- Sin probar con el teléfono acostado, con lector de pantalla, con movimiento reducido de verdad ni
+  adentro de `?incrustado`.
+
+### Enmienda del 2026-12-10 (`T-543`): elegir pasaje, la racha y el jugo
+
+Pedido del usuario, textual: *"megjoralo mucho"*. No toma un `D-` nuevo: cambia los puntos 3 y 4 de
+esta decisión y le suma tres. Primera ronda, hecha por el hilo principal en la misma rama.
+
+1. **Hay que elegir.** Ya no espera un pasaje sino **tres a la vez**, cada uno en su parada. Sobre la
+   cabeza llevan una, dos o tres monedas según lo lejos que van (menos de 16 cuadras, de 16 a 23, 24 o
+   más). El que va lejos paga más y suma más segundos; el reloj ya no suma lo mismo por cualquier viaje
+   (`bono(noche, cuadras)`). Si al bajar uno hay otro esperando en esa parada, sube de una.
+2. **Nadie espera toda la noche.** Cada pasaje aguanta 24 segundos (la fiera, 16); los últimos 6
+   titila, él y su flecha. Si se va, a un segundo y medio aparece otro en otra parada.
+3. **La fiera cambia** (punto 3 de arriba): es uno de cada cinco pasajes que *aparecen*, no el cuarto
+   viaje. Se la ve esperando y hay que decidir si se va por ella antes de que se canse.
+4. **La racha.** Cada viaje cobrado sin que alcance la sombra hace valer un 20 % más el siguiente,
+   hasta el doble. La sombra la corta. Se ve como un sello al lado de los sellos del mueble.
+5. **La propina se gana**: el par bajó de 1,4 a 1,2 veces el viaje derecho, y una barrita sobre el taxi
+   muestra cuánto queda.
+6. **El jugo** (`src/lib/taxi/jugo.ts`, aparte del mundo y sin reglas): monedas que saltan al cobrar,
+   el número cobrado y los segundos subiendo en una letra propia de 3 × 5, el pasaje que se baja y
+   camina a su puerta, humo del caño (fuego con la fiera), el anillo del bocinazo, el sacudón cuando
+   alcanza la sombra (y la vibración del teléfono), la luz adelantada hacia donde va el taxi y la noche
+   que baja de a poco en vez de saltar. Con movimiento reducido no se pinta nada de eso salvo los
+   números, quietos.
+7. **La ciudad de noche**: sendas peatonales en las bocas de cada esquina, un farol por esquina y los
+   carteles de los lugares prendidos, que se ven aunque esté oscuro. El taxi tiene ruedas y luz de
+   freno; las luces de la sombra se ponen azules cuando un toque la clava.
+8. **Un pulso de fondo** (`latir()` en `sonido.ts`): un bajo propio de ocho notas, sintetizado, que
+   acelera cada noche, sube una quinta con la fiera y suma un tic en los últimos diez segundos.
+9. **El final dice más en menos**: una chapa según la plata (de «Peón de una noche» a «El que no
+   frena»), la cuenta en una línea y la mejor racha. Entra en el área sin correrla.
+
+Sin tintas nuevas: todo se pinta con las 31 que había.
+
+**Calibrado con el piloto** (30 semillas): entre 2 y 3 minutos por partida y de 8.000 a 18.000 de
+guita. El piloto no frena nunca, así que una persona va a quedar bastante abajo.
+
+**Verificado.** `mundo.test.ts` (19) y `dibujo.test.ts` (10). En el navegador a 375 × 812: los tres
+pasajes con sus monedas, las flechas, la racha, los números, la noche 5 con faroles y carteles, el
+final con la chapa, teclado y bocina. `npm test` (2798), `check` y `build` en verde.
+
+**Queda.** Lo mismo de arriba, y más fuerte: **el pulso de fondo no lo escuchó nadie** (puede cansar o
+tapar los efectos; el nivel es `NIVEL_PULSO`), y elegir pasaje, la paciencia y la racha están
+calibrados con el piloto, no con gente. Para la próxima ronda, en orden: probarlo con el dedo y ajustar
+dificultad y volumen; tránsito o cortes de calle que obliguen a cambiar de camino; una pantalla de
+arranque que muestre las reglas dibujadas en vez de escritas; y una segunda ciudad.
+
+### Enmienda del 2026-12-17 (T-544): la pasada antes de integrar
+
+Pedido del usuario: *"en que estado quedo el juego? Ahora ya tiene mas costo subir juegos que no esten muy
+bien pulidos. Exploto de gente"*. No se integra hasta pasar una vuelta de pulido: se jugó en el navegador
+a 375 × 812, acostado y en la computadora, y un revisor en frío (subagente) leyó el código buscando lo que
+sufre un teléfono.
+
+1. **Se lee lo que hay que hacer.** El que espera para el taxi con el brazo en alto y lo agita (más
+   ligero si se está por ir); la fiera para las orejas. Las monedas de lo que paga van adentro de la
+   marca, donde frena el taxi: arriba del pasajero pisaban el cartel del lugar. Las flechas, dibujadas a
+   mano en ocho poses: la cuenta de triángulos daba manchas que no apuntaban a ningún lado.
+2. **La primera noche se ve la ciudad entera** (`LUZ_ENTERA`). Con el taxi contra un borde, media
+   pantalla negra parecía un juego roto. Desde la segunda noche oscurece como antes, corrido una noche, y
+   baja en unos tres segundos en vez de diecisiete.
+3. **El sonido vuelve** después de bloquear el teléfono: «Seguí» y «Jugá de nuevo» vuelven a despertar
+   la salida, que iOS suspende y no devuelve sola.
+4. **Acostado, el área se queda con el alto que dejan** el marcador, el rumbo, los sellos y el pie, en
+   vez de un porcentaje fijo que tiraba los sellos bajo el pliegue.
+5. **Las animaciones van por el reloj**, no por la cuenta de cuadros: a 120 Hz titilaban al doble. Fuera
+   de la partida se pinta a 15 cuadros por segundo, no a 60.
+6. Detalles: una notebook con pantalla táctil conserva la cruz y la bocina; el pulgar apoyado no
+   selecciona ni abre la lupa; P o Escape apretadas no alternan la pausa; el dedo que se suelta afuera
+   del área no queda armado; el sello de racha se va en la tarjeta final; el botón de sonido no dice
+   además "pulsado"; el piloto de desarrollo maneja una sola partida.
+
+**Queda, y es lo que importa:** jugarlo con el dedo en un teléfono de verdad y escucharlo. Eso no lo
+puede hacer el hilo principal.
+
+### Enmienda del 2026-12-19 (`T-548`): tránsito, pantalla completa y la portada que se juega sola
+
+Pedido del usuario: *"continua mejorando el juego."* (`T-547` es de `sin-conexion`, sin integrar.)
+
+1. **Tránsito.** Autos y colectivos que andan por su mano: tres la primera noche, uno más por noche, ocho
+   a lo sumo, uno de cada tres colectivo. Toparse con uno deja al taxi al 30 % medio segundo (un colectivo,
+   tres cuartos), y ahí la sombra se acerca. **Nunca traba:** el topado se corre al cordón y el taxi sigue.
+   La bocina los corre antes. Parado no se topa con nadie. Entre ellos hacen fila y ceden en el cruce, con
+   un tope de espera. No corta la racha. De noche se les ven los faros, blancos: los rojos son de la sombra.
+2. **Pantalla completa**, el modo del bondi (`T-541`) con atributo propio (`data-taxi-pantalla`):
+   `montarPantalla()` recibe el atributo y lo demás es lo mismo. En un teléfono se entra con «Jugá». **Nada
+   va encima del área**, al revés que en el bondi: acá se va para los cuatro lados y un pasaje tapado por el
+   mando no se ve. De costado, el mando y el marcador van en las dos columnas que sobran. Lo que se gana de
+   pantalla se gasta en ver más ciudad (`medidaEnPantalla`, hasta la ciudad entera), no en agrandar el pixel.
+3. **La portada se juega sola.** Maneja el piloto, callado, y la tarjeta queda en un renglón y el botón. Las
+   reglas escritas bajan a dos frases. **Excepción declarada a «nada se mueve en bucle»** (`diseno-marca.md`):
+   el movimiento es el juego mismo, no un adorno; el sello «Pará» la frena y con movimiento reducido no arranca.
+4. **Lo que había dejado anotado la revisión:** la barra apretada al terminar ya no toca «Jugá de nuevo» (el
+   foco va a la tarjeta); un arrastre en diagonal no dobla hasta que un eje gana claro; el recorte del tema
+   que tardó en bajar no suena en la partida siguiente, y si falló se vuelve a pedir; las flechas no corren la
+   página en pausa; Escape solo frena, y se sigue con P o con el sello.
+
+**Calibrado con el piloto** (200 semillas): de 96 a 162 segundos, mediana 131; 10.164 de guita y 3 topadas de
+mediana. **Verificado** con `transito.test.ts` y `pantalla.test.ts`, y en el navegador con teléfono emulado
+(375 × 812 y 740 × 360, puntero táctil) y a 1280 × 800: la portada, «Jugá», la cruz y la bocina tocadas, la
+pausa, el final, «Achicá», «Jugá de nuevo» y Escape. Sin errores en la consola.
+
+**Queda.** El dedo y el oído de alguien en un teléfono de verdad, incluida la pantalla del sistema y el giro.
+Para otra ronda: una segunda ciudad.
+
+**Y la música (2026-12-21, misma tarea).** Cuando entró `D-101` a `main`, el taxi dejó el bajo inventado
+que sonaba de fondo, porque al usuario no le gustó la música de fichín inventada. Pasó a la de 8 bits, pero
+no a «Ji ji ji», que ya suena en los otros dos: el usuario pidió *"agrega musica de 8 bits de los redondos
+que se hay usado menos al juego"* y trajo «Motorpsico» en 8 bits («MOTORPSICO - PATRICIO REY Y SUS
+REDONDITOS DE RICOTA ~ 8 BITS ~ Tribute», sin el nombre de quien la hizo). Es
+`public/audio/8bits/motorpsico.mp3`, tal como llegó: 4:55, estéreo, 3,2 MB. **Pasa el tope de la bajada sin
+señal (2,5 MB), así que sin señal el taxi juega callado**; en la PC no hay ffmpeg para pasarla a mono, y
+recortarla le comía el último minuto. `prepararMusica()` recibe ahora qué tema. Suena mientras el taxi anda, apurada en los
+últimos segundos, y se calla sola en la pausa, en la tarjeta y en la portada que se juega sola. Al final
+sigue sonando el recorte de «Toxi-Taxi». Verificado en el navegador: el primer toque baja el archivo y no
+hay errores. Nadie la escuchó.
+
+**Las obras y una revisión en frío (`T-551`, 2026-12-21).** Pedido del usuario: *"continua mejorando el
+juego"*. Desde la tercera noche, **cada noche cortan una calle más, hasta cuatro**: una valla amarilla y
+negra atravesada en una cuadra recta, con baliza que titila y que se ve en lo oscuro. La segunda noche no,
+porque ya oscurece y dos cambios juntos eran mucho. Una obra nunca va en una esquina, ni a menos de tres
+baldosas de una parada, ni a menos de cinco del taxi, ni encima de un auto o de las moscas, y nunca deja
+una calle sin salida: `obras.test.ts` lo prueba en treinta semillas, y el piloto termina igual. Con obras,
+las partidas del piloto duran de 96 a 161 s, con mediana de 128 (antes, 131).
+Una revisión de `revisor` con contexto fresco no encontró nada grave. Se corrigieron sus cuatro detalles:
+- el foco vuelve a «Jugá» al parar en la portada;
+- los avisos que caen juntos se leen todos;
+- un segundo dedo no corta el deslizamiento del primero;
+- el área no se pasa del tubo con algunas densidades de pantalla.
+
+Además, la cruz y el toque andan con un clic sin puntero, el de un lector de pantalla o del teclado.
+
+**En el celu, el dedo es el mando (`T-552`, 2026-12-21).** Pedido del usuario: *"que en el celu funcione
+con swaps para jugar en vez de el teclado y doble toque para el "toque" asi se puede jugar en pantalla
+completa re facil"*. Donde hay pantalla táctil (`pointer: coarse`) ya no se dibujan la cruz ni el botón de
+bocina:
+- **deslizar dobla** hacia donde va el dedo;
+- **dos toques seguidos**, en menos de 340 ms y a menos de 60 px uno de otro, tocan bocina;
+- un toque solo no hace nada.
+
+En pantalla completa vale cualquier lugar menos los sellos y la tarjeta. Fuera de ella, solo el área,
+para que el resto deje correr la página. Al empezar, un aviso dice cómo se maneja, y la portada trae la
+línea del celu. Para un lector de pantalla, la cruz y la bocina quedan recortadas a un pixel.
+Verificado en el navegador emulando un teléfono: deslizar dobló, el doble toque gastó un toque y uno solo
+no hizo nada. Falta probarlo con un dedo de verdad: el tiempo del doble toque puede necesitar ajuste.
+
+---
+
 ## D-96 — El matamarcianos del bondi: los bichos del disco, 8 bits con *Alien Duce* y tres vidas
 
 - **Fecha:** 2026-12-17
@@ -8701,6 +8976,8 @@ un teléfono de verdad con sonido, ni el `navigator.share` real: en Edge sin ven
 el respaldo del portapapeles. Los textos de `RETO` en `src/lib/tema/copy.ts` no tienen el visto de
 `contenido`.
 
+---
+
 ## D-98 — «Jugá sin fin»: Adiviná el tema hasta gastar cinco fichas
 
 - **Fecha:** 2026-12-18. **Tarea:** `T-546`. **Lo escribe:** el hilo principal, en la rama
@@ -8737,6 +9014,72 @@ el respaldo del portapapeles. Los textos de `RETO` en `src/lib/tema/copy.ts` no 
   temas); puntos que bajan con cada tema que avanzás (el pedido dice que la gracia es la distancia, no
   el puntaje, y la escalera ya castiga pedir audio); y una pantalla aparte para el modo (es el mismo
   juego con otra regla de salida).
+
+---
+
+## D-99 — La dificultad de los juegos con canciones combina lo tocado en vivo y lo escuchado en Spotify
+
+- **Fecha:** 2026-12-18
+- **Estado:** aceptada — decisión directa del usuario. Textual: *"Quiero que marquemos la
+  'dificultad' o que tan conocidos son los temas de los redondos por las cantidades de escuchas
+  en spotify"*. Puesto a elegir entre reemplazar el conteo en vivo, combinarlo o solo mostrar las
+  escuchas como sello, contestó: *"Se combina"*. **Enmienda `D-46`**, que sigue vigente en su
+  principio.
+- **Consume:** `D-27`, `D-46`, `RES-51`, `RES-440` (`INV-440`), `CTR-19`. **Crea:** `CTR-21`
+  (`src/data/_schema/spotify.schema.json`).
+- **Números:** `D-99` y no `D-98`, que lo usan dos PR abiertos (#125, el modo sin fin, y #126,
+  por fuera de la banda). `RES-440` … `RES-459` (`INV-440`) porque `RES-420` … `RES-439` los
+  reservó #126. Nació como `D-98`/`RES-420` y se renumeró antes de subir.
+
+- **Contexto.** `D-46` llevó la dificultad de todo juego con canciones al conteo citado de
+  setlist.fm. Spotify estaba cerrado por `RES-51`: la API nunca publicó reproducciones y desde
+  febrero de 2026 tampoco el índice `popularity`. `RES-440` encontró la vía que faltaba, que es la
+  misma de `D-45`: la página de canciones de kworb.net publica las reproducciones acumuladas en
+  Spotify de cada tema, y se citan a mano con URL y fecha. Cubre 104 de los 105 temas; falta
+  `pianito-jam`. Y corrige a `RES-51`, que había mirado la página equivocada de kworb.
+
+- **Decisión.** La dificultad de "Adiviná el tema", "Sacalo por la letra" y "Completá la letra"
+  sale de **las dos medidas a la vez, por puesto**:
+  1. En cada fuente, cada tema del pozo tiene un **alcance**: cuántos temas del pozo tienen al
+     menos tanto como él (la misma medida que ya usaban los tercios de `CTR-19.15`).
+  2. El tema vale la suma de sus dos alcances. **Las dos fuentes pesan igual.** Los números
+     crudos no se suman nunca: 101 veces en setlist.fm y 97 millones de reproducciones no son
+     cosas que se puedan sumar (`CTR-07.7`, `CTR-19`).
+  3. Un tema que una fuente no lista toma ahí el **peor puesto** (*"sin escucha por ahora es
+     difícil"*, `D-27`, aplicado a cada mitad). Uno que no figura en ninguna queda `dificil`.
+  4. Con ese puntaje se reparte con las reglas de siempre, sin cambiarles una línea: el corte de
+     8 Fáciles de `US-02` y los tercios de `US-07` y `US-03`, con empates que bajan enteros.
+
+- **Dónde vive.** `src/lib/escuchas.ts` (`combinarConteos()`, pura, con sus tests en
+  `escuchas.test.ts`) arma un conteo combinado para cada pozo, y lo reciben `catalogo()`,
+  `scripts/generar-por-la-letra.mjs` y `scripts/generar-letra.mjs`. `en-vivo.ts` no cambió. Los
+  datos están en `src/data/spotify.json` (`CTR-21`), escrito a mano desde la ficha. Ningún script
+  lee kworb.
+
+- **Por qué combinar y no reemplazar.** Las dos miden lo conocido desde lados distintos. El
+  recital es donde la gente aprendió los temas (`D-46`), y Spotify es donde los escucha hoy el que
+  llegó después. Y no dicen lo mismo: *Un poco de amor francés* es el más escuchado en Spotify y
+  queda 32.º de 99 en los setlists; *Ñam fri fruli fali fru* es el segundo de los setlists y queda
+  31.º de 104 en Spotify. Cada una sola deja afuera algo que la gente sabe.
+
+- **Lo que movió.** "Adiviná el tema": 17 temas cambiaron de nivel. "Sacalo por la letra": 21
+  (los Fáciles siguen siendo 30). "Completá la letra": se regeneró con `--reanclar`. Las confirmaciones a mano siguen
+  apuntando al mismo verso que se eligió; lo que se corrió fue el id.
+
+- **Consecuencias.**
+  1. **`D-46` consecuencia 3 sigue en pie**: las vistas de YouTube (`CTR-07`) no entran.
+  2. **El campo `dificultadSegun` de los bancos sigue diciendo `en-vivo`** aunque ahora mida las
+     dos cosas. Cambiarle el nombre es un cambio de contrato (`CTR-09`, `CTR-04`) y es de
+     `arquitectura`. Hoy no se lee en ninguna pantalla.
+  3. **El rótulo de `D-46` consecuencia 4** ("lo más tocado en vivo según los setlists") no llegó
+     nunca a una pantalla. Si se escribe, tiene que nombrar las dos fuentes y decir que el número
+     de Spotify es de kworb y no de Spotify. Registro 3, sin "el más popular".
+  4. **Los números se cotejaron el 2026-12-21** contra la tabla real de kworb (`RES-440` salvedad
+     3): los de la primera lectura estaban todos un poco abajo y se corrigieron, sin mover ningún
+     nivel. La vigencia es de 180 días, como la del conteo.
+
+---
+
 ## D-100 — El fichín en el bolsillo: el ícono en la pantalla de inicio y los juegos sin señal
 
 **Fecha:** 2026-12-18 · **Tarea:** `T-547` · **Decide:** el usuario (el pedido) y el hilo principal (cómo).
@@ -8778,6 +9121,8 @@ lista, el modo sin red y el audio por pedazos que exige Safari.
 **Queda:** probarlo en un iPhone y en un Android de verdad, que desde acá no se puede. Los textos no
 tienen el visto de `contenido`.
 
+---
+
 ## D-101 — Los juegos de pixel y el reel suenan con «Ji ji ji» en 8 bits
 
 **Fecha:** 2026-12-18 · **Tarea:** `T-547` · **Decide:** el usuario (que sea un 8 bits de verdad) y el hilo principal (cuál y dónde).
@@ -8803,6 +9148,8 @@ estos de 8 bits para los juegos y para los videos"*.
 **Verificado** en `chrome-headless-shell` con la política de sonido de un teléfono: arranca con el primer
 toque, para en el menú, retoma donde estaba y se calla con la tecla, con señal y sin señal. `ocho-bits.test.ts`
 cubre lo mismo. Nadie la escuchó todavía: el volumen está puesto por medición.
+
+---
 
 ## D-105 — «¿Qué tipo de ricotero sos?»: cada respuesta contesta la pregunta, y el convite se acepta o se pasa
 
@@ -8831,3 +9178,87 @@ cubre lo mismo. Nadie la escuchó todavía: el volumen está puesto por medició
   caracteres), los ids, los polos y el sorteo. `CNT-30` y `CNT-31` (carpeta de `contenido`) citan los
   textos viejos como historia; manda `src/data/dos-ejes.json`.
 - **Verificación:** `node --test src/lib/dos-ejes/*.test.ts` (79 en verde).
+
+---
+
+## D-106 · Dieciocho niveles en Skayboy y Poligirl, en dos lados
+
+- **Fecha:** 2026-12-19
+- **Pedido del usuario, textual:** *"Hace mas niveles y puli skay boy y poli girl"*.
+- **Los seis nuevos** (`NIV-13` a `NIV-18`, escalón 3), todos de a dos: «Vos por abajo, yo por arriba»,
+  «Un paso vos, un paso yo», «Tirámela desde arriba», «Abajo no hay nada», «El que llega primero,
+  espera» y «Cerrá la puerta cuando salgas». Cada uno tiene su traza grabada (`CTR-18`) y cumple la
+  tolerancia de cuatro cuadros (`BR-29`); entre los dos se abren paso la misma cantidad de veces
+  (`BR-23.1`). No se tocó ninguno de los doce de antes.
+- **Las trazas largas se graban con guion.** La búsqueda ciega de `resolver-niveles.mjs` agota su
+  presupuesto en `NIV-16`, `NIV-17` y `NIV-18`. `scripts/guiar-nivel.mjs` la lleva por tramos y
+  graba el mismo renglón; el test las vuelve a jugar enteras, igual que a las otras.
+- **El menú muestra nueve niveles por vez, «Lado A» y «Lado B».** Los dieciocho juntos no entraban
+  en un teléfono parado sin desplazar. Abre del lado del nivel que toca. En la computadora, con el
+  tubo a x4, vuelve el nombre de cada nivel al lado del plano.
+- **La compuerta abierta se dibuja solo arriba.** Se dibujaba en cada celda del tramo y quedaba una
+  reja flotando en medio del paso, que parecía cerrada; `sala.txt` ya decía que iba una sola.
+- **Los créditos del final** duran 10 s: medio segundo por renglón, como antes, con seis más.
+- **Descartado:** la lista de dieciocho que se desplaza (en la primera pantalla no se ve que hay
+  más), y agrandar el tubo del teléfono parado a una escala que no es entera (rompe el pixel,
+  `ADR-08.3`).
+
+---
+
+## D-109 — "Adiviná el tema" sube un escalón: por fuera de la banda
+
+- **Fecha:** 2026-12-18
+- **Estado:** aceptada. **El nivel está armado y se ve, pero no se juega: falta el audio.**
+- **Pedido del usuario, textual:** *"Hay que meter temas del indio solari y los fundamentalistas,
+  skay y los ineditos al adivina el tema como una subida de dificultad"*. Cuando se le explicó que el
+  audio tenía que salir de sus discos, dijo: *"Armá lo demás"*.
+- **Contexto:** `PRD-redondopedia.md` §3 prohibía usar en los juegos material de los Fundamentalistas,
+  de Skay o de Los Decoradores. El modo de falla era concreto: un tema del Indio solista en la vuelta
+  de siempre, el que se sabe los 105 contesta "eso no es de los Redondos" y el juego se lo marca
+  error. La misma regla dejó una sola forma de abrirla: *una categoría separada y rotulada*, con una
+  `BR-` explícita. Por ahí entra esto.
+- **Decisión:**
+  1. **Un pozo más en la portada, "Por fuera de la banda"**, abajo de "Todos los discos". Se ve
+     siempre y no tiene candado: el molinete es para entrar, no para la dificultad (`D-14`). Un
+     renglón chico dice quiénes están adentro: el Indio con los Fundamentalistas, Skay y los inéditos.
+  2. **No se mezcla.** Con ese pozo se sortean solo temas de afuera; con cualquier otro, solo los 105.
+     Ningún tema de afuera aparece en la vuelta de siempre ni en su buscador.
+  3. **En la subida, el buscador ofrece todo**, los 105 y los de afuera. Así el que cree que suena a
+     *Oktubre* lo puede arriesgar, y si era del Indio solista el juego le dice que no con la verdad.
+     Si el desplegable ofreciera solo los de afuera, sería la respuesta.
+  4. **Al revelar, el tema dice de quién es**, entero y en registro 3: "Indio Solari y los
+     Fundamentalistas del Aire Acondicionado", "Skay y los Fakires", o la banda madre si es un
+     inédito. Un inédito además cuenta qué se sabe; si no tiene fuente, va con el sello `◆ LEYENDA`.
+  5. **Todo el nivel es Difícil.** No hay Fácil que abra la vuelta: es la subida.
+  6. **Entra la obra de estudio entera de los dos**: los cinco discos de los Fundamentalistas (66
+     temas) y los ocho de Skay (86). Se decidió incluir toda la obra de Skay, no solo la etapa con los
+     Seguidores de la Diosa Kali (2007–2010): para la gente es todo "lo de Skay". Cada disco firma con
+     el nombre de su etapa (`RES-423`).
+  7. **Los inéditos son los que no están en ningún disco de estudio y no pisan los 105 de `RES-20`.**
+     Entran ocho: siete como hecho (`RES-427` a `RES-430`) y *Un tal Brigitte Bardot* como leyenda
+     (`RES-433`). Quedan afuera *Mariposa Pontiac* (está en *Último bondi*), *El blues del noticiero*
+     (está en el vivo *En directo*) y los falsos inéditos de `RES-432`.
+- **Cómo se hace cumplir:** `src/lib/tema/por-fuera.ts` corre en build y lo tira si pasa cualquiera
+  de estas cosas: un título de afuera da el mismo slug que uno de los 105; dos temas de afuera
+  comparten slug; un inédito está rotulado como hecho sin citar su ficha; o un mp3 no es de la lista.
+  La lista está en `src/data/por-fuera.json`, valida contra `_schema/por-fuera.schema.json` y sale de
+  `INV-420`. El audio tiene su manifiesto aparte, `src/data/adivinar-tema-por-fuera.json`, para que
+  las seis pantallas que leen el de los 105 nunca vean un tema que no es de la banda. Los mp3 van en
+  las mismas carpetas (`public/audio/fragmentos`, `public/audio/temas`), con el slug del título.
+- **Números:** nació como `D-98` y `BR-41`; al integrar (2026-12-22) pasó a `D-109` y `BR-46`, porque `D-98` es
+  de «Jugá sin fin» y `BR-41` de Alien Duce invaders. `D-109` y no `D-97`, que lo usa la rama `worktree-reto-tema` (el reto de este mismo
+  juego, sin integrar). `BR-46` (la pega `producto`), `RES-420` a `RES-433` (`INV-420`).
+- **Consecuencias:**
+  - `PRD-redondopedia.md` §3 queda reabierta, en la dirección que ella misma previó. Lo que tiene que
+    escribir `producto` está en `Docs/SUGERENCIAS/HILO-para-producto-br-46-por-fuera-de-la-banda.md`.
+  - **La respuesta correcta sigue siendo lo único estricto.** Los títulos salen de Wikipedia, y
+    `INV-420` avisa que los signos y las mayúsculas no son parejos. **Antes de que un tema tenga
+    audio**, `revisor` lo coteja contra su carátula (duda 2 de `INV-420`). Que el buscador perdone una
+    mayúscula no tapa un título mal escrito.
+  - **El reto de `D-97` y el nivel nuevo tocan la misma isla** (`partida-tema.ts`). La que llegue
+    segunda a `main` resuelve el choque. El reto con un tema de afuera no está pensado.
+- **Lo que falta, y es del usuario:** el audio. Hay que copiar los mp3 (fragmentos de 15 s y, si se
+  quiere, el tema entero) con el slug del título en `public/audio/fragmentos/` y
+  `public/audio/temas/`, y después correr `npm run ingerir-fragmentos` y
+  `npm run medir-fragmentos -- --por-fuera`. `generar-fragmentos` (el que recorta con ffmpeg desde
+  los discos) todavía no conoce esta lista.

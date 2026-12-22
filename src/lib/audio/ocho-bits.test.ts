@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, statSync } from 'node:fs';
 import { contextoDeAudio } from './contexto.ts';
-import { APURO, OCHO_BITS, SUELTA_MS, prepararMusica, sostenerMusica } from './ocho-bits.ts';
+import { APURO, MOTORPSICO, OCHO_BITS, SUELTA_MS, prepararMusica, sostenerMusica } from './ocho-bits.ts';
 
 /** Un parlante de utilería: anota el último volumen pedido. */
 const ganancias: { valor: number; destino: unknown }[] = [];
@@ -49,6 +49,10 @@ test('el archivo está y entra en lo que se baja para jugar sin señal', () => {
   const ruta = `public${OCHO_BITS}`;
   assert.ok(existsSync(ruta));
   assert.ok(statSync(ruta).size <= 2_500_000, 'pasa el tope de `sin-conexion.ts`: sin señal, los juegos de pixel quedarían sin música');
+});
+
+test('«Motorpsico», la del taxi, está', () => {
+  assert.ok(existsSync(`public${MOTORPSICO}`));
 });
 
 test('se sostiene cuadro a cuadro, se calla sola al soltarla y vuelve al retomarla', async () => {

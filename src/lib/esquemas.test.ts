@@ -68,6 +68,8 @@ for (const archivo of [
   'skayboy-soluciones',
   // `D-94`: los niveles de "Último bondi a Finisterre".
   'bondi',
+  // `D-95`: la ciudad de "Toxi Taxi".
+  'taxi',
   // `US-10` (`CTR-20`), el 2026-09-25: el banco de "Más o menos", con los datos a mano de la
   // banda y las palabras. Lo derivado no está en el archivo y el schema no lo deja entrar.
   'mas-o-menos',
@@ -77,6 +79,10 @@ for (const archivo of [
   'bestiario',
   // `D-78`, el 2026-10-20: el segundo del verso de cada bestia y su recorte.
   'bestiario-sincro',
+  // `D-99`, el 2026-12-18: las reproducciones de Spotify citadas de kworb.net (`CTR-21`).
+  'spotify',
+  // `D-109`, el 2026-12-18: lo que entra al nivel "Por fuera de la banda" de Adiviná el tema.
+  'por-fuera',
   // `D-96`, el 2026-12-17: la curva de las siete oleadas de "Alien Duce invaders".
   'invaders',
 ] as const) {

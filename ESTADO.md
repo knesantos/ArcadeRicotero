@@ -7,9 +7,14 @@
 
 **Última actualización:** 2026-12-22
 
+> ## 🔓 TOXI TAXI (#122) Y ALIEN DUCE INVADERS (#124): PROBADOS, SE INTEGRAN (2026-12-22)
+>
+> Estuvieron frenados desde el 2026-12-18 (*"no los probe bien aun"*). El 2026-12-22 el usuario dio el visto: *"ya probe
+> los juegos"*. Entran a `main` cada uno por su PR.
+
 > ## 👾 ALIEN DUCE INVADERS, FASES 0 A 4 Y RONDAS 1 A 3 (2026-12-17 AL 22) — `IDEA-17`, `D-96`, `US-13`
 >
-> Rama `worktree-matamarcianos`, PR #124, con `main` adentro hasta `38bff6f`. Pedido del usuario: *"Agrega una idea de juego con bastante
+> **En `main`** por el PR #124 (2026-12-22), rama `worktree-matamarcianos`. Pedido del usuario: *"Agrega una idea de juego con bastante
 > prioridad, un space invaders con la nave de bondi a finisterre"*. `producto` la guardó como `IDEA-17` en
 > `PRD-backlog-ideas.md`, con **prioridad alta**: es la primera de las guardadas para pasar a `US-XX`.
 >
@@ -80,7 +85,7 @@
 > - **Pendiente:**
 >   - La prueba en un teléfono de verdad: la tira de mando con el dedo y el tema sonando.
 >   - Calibrar con gente cuánto dura cada oleada.
-> - **Sale a `main` (2026-12-22):** el usuario levantó la espera de la entrada 🔒 para este juego, textual: *"Sale ahora"*.
+> - **Sale a `main` (2026-12-22):** el usuario levantó la espera para este juego, textual: *"Sale ahora"*.
 > - **Presupuesto** (medido contra la sesión de `D-94`): 3 a 5 M de tokens nuevos, 100 a 180 M leídos de caché, 0,6 a 1 M
 >   de salida, en 2 sesiones y 1 a 3 días.
 
@@ -105,6 +110,49 @@
 >   líneas.
 > - **Al integrar:** `worktree-matamarcianos` (#124) también toca `src/lib/bondi/sonido.ts`.
 
+> ## 🚪 SKAYBOY Y POLIGIRL: DIECIOCHO NIVELES (2026-12-19) — `D-106`, `T-550`
+>
+> **En `main`** por el PR #133 (2026-12-22), rama `worktree-skayboy-niveles`. Pedido: *"Hace mas niveles y puli skay boy y poli girl"*.
+>
+> - **Qué hay:** seis niveles nuevos (`NIV-13` a `NIV-18`) con su traza grabada; el menú en «Lado A» y «Lado B»; los
+>   nombres de los niveles a la vista en la computadora; la compuerta abierta dibujada como corresponde.
+> - **Verificado:** los seis jugados en Chromium sin ventana con sus trazas, tecla por tecla, y ganados; el menú en
+>   diez tamaños (entrada, lado B y pausa) y la
+>   pantalla completa en cinco, sin desplazar. Con `main` adentro: `npm test` (2857), `check` y `build` en verde.
+> - **Falta:** jugarlos de a dos en un teléfono de verdad, y el visto de `contenido` a los seis nombres.
+
+> ## 🎧 LA DIFICULTAD SUMA LAS ESCUCHAS DE SPOTIFY (2026-12-18) — `D-99`, `CTR-21`, `RES-440`
+>
+> Pedido del usuario: marcar qué tan conocido es cada tema por las escuchas de Spotify, **combinado** con el conteo en vivo.
+> **En `main`** por el PR #127 (2026-12-22), rama `worktree-dificultad-spotify`.
+>
+> - **Qué hay:** `src/data/spotify.json` (`CTR-21`) con las reproducciones de 104 de los 105 temas, citadas de kworb.net
+>   (`RES-440`, `INV-440`; falta `pianito-jam`). `src/lib/escuchas.ts` combina por puesto las dos fuentes, con el mismo
+>   peso, y alimenta el corte y los tercios de siempre en "Adiviná el tema", "Sacalo por la letra" y "Completá la letra".
+>   Los dos bancos de letra se regeneraron. Cambian de nivel 17 temas en "Adiviná el tema" y 21 en "Sacalo por la letra".
+> - **Cotejado con kworb (2026-12-21):** los 104 números de la primera lectura estaban entre 0,15 % y 0,47 % abajo. Se
+>   cargaron los de la tabla real; ningún tema cambió de nivel.
+> - **Verificado (2026-12-21):** `npm test` corrió 2832 (un fallo de orden en `spotify.json`, corregido; `escuchas.test.ts` repasado en verde), `check` sin errores y `build` con 203 páginas. Suite entera repetida en verde (2832 de 2832) y jugadas en 375 px una partida normal y una «sin fin» (2026-12-22).
+> - **Para decidir:** el rótulo visible de qué mide la dificultad, que no existe en ninguna pantalla (`D-99` consecuencia 3),
+>   y renombrar `dificultadSegun`, que sigue diciendo `en-vivo` (`arquitectura`). Los worktrees `dificultad-spotify` y
+>   `dificultad-spotify-al-dia-040684` quedan hasta que se integre.
+
+> ## ✂️ LA PODA DE TEXTO (2026-12-03, al día el 2026-12-21) — `D-93`, `T-538`
+>
+> Pedido del usuario: *"tiene mucho texto al pedo, las bajadas son muy largas"*. Salieron los renglones de lugar de todas las
+> pantallas, las tablas de puntos, los contadores sueltos, la línea que cuenta del afiche y la segunda frase de cada bajada;
+> el home dice *"Entrá, que los molinetes están abiertos."* y el quiz se llama *Preguntas ricoteras*. El pie de homenaje de
+> Skayboy se quedó a la vista por `BR-26`.
+>
+> Sumado el 2026-12-21, a pedido del usuario: **ningún código interno (`RES-05`) en pantalla.** Cada fuente se nombra y se
+> enlaza (`src/lib/fuentes-publicas.ts`); una ficha nueva sin fuente declarada rompe el build. Falta que el usuario mire si
+> los nombres y enlaces elegidos le sirven, y que `contenido` los revise.
+>
+> Sumado el 2026-12-22, con el OK del usuario: tres recortes más (la línea de los naipes en la portada de *Último bondi*, la
+> regla de *Jugá sin fin* y la explicación de *Llevate el fichín*).
+>
+> Detalle en `D-93`. **En `main`** por el PR #135 (2026-12-22), rama `worktree-poda-textos`.
+
 > ## 📲 EL FICHÍN EN EL BOLSILLO (2026-12-18) — `D-100`, `D-101`, `T-547`
 >
 > **En `main`** por el PR #129 (fusión `e1e5f3e`, 2026-12-20), rama `worktree-sin-conexion`. El sitio se pone en la pantalla de inicio como una app y los once juegos
@@ -121,6 +169,47 @@
 > - **Música de 8 bits (`D-101`):** «Ji ji ji», de una compilación que trajo el usuario, suena en «Último bondi» (la partida),
 >   en «Skayboy y Poligirl» y en el reel. Falta escucharla en un teléfono, para el volumen, y el nombre del canal para el crédito.
 > - De paso: el sello «CINCUENTA» del afiche de diciembre se salía del marco a 375 px; ahora entra.
+
+> ## ♾️ «JUGÁ SIN FIN» EN ADIVINÁ EL TEMA (`D-98`, `T-546`, 2026-12-18)
+>
+> **Entra a `main` por el PR #125** (2026-12-18), rama `worktree-tema-infinito`. Pedido del usuario: *"un modo infinito, que te siga tirando
+> temas para adivinar hasta que erres 5 veces [...] la gracia es más que nada ver qué tan lejos llegan"*.
+>
+> - Segundo botón en la portada, **«Jugá sin fin»**: el pozo entero sin repetir, de lo fácil a lo difícil, hasta
+>   gastar **cinco fichas**. Arriesgar mal se come una; pedir más audio no, solo baja lo que vale el tema; pasar en
+>   el último escalón también se come una. La cifra grande del resultado es cuántos temas sacaste, y la mejor
+>   corrida queda en el aparato (`localStorage`). Lógica en `src/lib/tema/sin-fin.ts` con su test.
+> - Textos del hilo principal (`SIN_FIN` en `tema/copy.ts`), sin el visto de `contenido`.
+> - **Verificado:** `sin-fin.test.ts` (14), `npm test`, `npm run check` y `npm run build` en verde; en el navegador a
+>   375 × 812 (build + vista previa): pasar no cuesta, errar sí, pasar en el último escalón cuesta una sola, la quinta
+>   cierra el tema en el acto, dos aciertos suman 100 + 80, el resultado y la marca guardada. Revisión independiente
+>   (`revisor`, Sonnet): sin bugs de estado; se arreglaron el doble aviso al lector y el texto de compartir con 0 temas.
+> - **Queda:** nadie lo jugó con sonido ni en un teléfono de verdad (el panel estaba oculto: las animaciones no se
+>   vieron correr); la banda pegada de la portada quedó más alta con el segundo botón, sin medir si molesta.
+
+> ## 🎚️ "ADIVINÁ EL TEMA" POR FUERA DE LA BANDA (`D-109`, 2026-12-18) — armado, **falta el audio**
+>
+> **En `main`** por el PR #126 (2026-12-22), rama `worktree-tema-por-fuera`. Nació como `D-98`; se renumeró al integrar. Pedido del usuario: *"meter temas del indio solari y los fundamentalistas, skay y los ineditos al adivina el
+> tema como una subida de dificultad"*, y después *"Armá lo demás"*.
+>
+> - **Un pozo más en la portada, "Por fuera de la banda"**, abajo de "Todos los discos": sortea solo temas de
+>   afuera, y en ese nivel el buscador ofrece los 105 y los de afuera juntos. Al revelar, el tema dice de quién es;
+>   un inédito cuenta qué se sabe, con `◆ LEYENDA` si no tiene fuente. Todo el nivel es Difícil.
+> - **La lista**: 160 temas en `src/data/por-fuera.json`, que sale de `INV-420` (`RES-420`…`RES-433`): los 5 discos
+>   de los Fundamentalistas (66), los 8 de Skay (86) y 8 inéditos. `src/lib/tema/por-fuera.ts` tira el build si un
+>   título pisa uno de los 105.
+> - **El audio va aparte**: el manifiesto es `src/data/adivinar-tema-por-fuera.json` (vacío) y los mp3 van en las
+>   carpetas de siempre. Sin audio, el pozo se ve deshabilitado con "Sin audio todavía".
+> - **Del usuario:** los mp3. Se copian con el slug del título a `public/audio/fragmentos/` (y a `temas/` si va el
+>   tema entero), y después se corre `npm run ingerir-fragmentos` y `npm run medir-fragmentos -- --por-fuera`.
+> - **Antes de cargar audio:** `revisor` coteja los títulos contra las carátulas (duda 2 de `INV-420`: los títulos
+>   salen de Wikipedia). `producto` pega `BR-46` y la enmienda de `PRD-redondopedia.md` §3
+>   (`Docs/SUGERENCIAS/HILO-para-producto-br-46-por-fuera-de-la-banda.md`).
+> - **Choque previsto con `worktree-reto-tema`** (`D-97`, el reto de este mismo juego, sin integrar): las dos
+>   ramas tocan `src/scripts/partida-tema.ts`.
+> - **Verificado:** `npm test` (2779), `npm run check` y `npm run build` en verde, y el HTML generado con el pozo
+>   deshabilitado y 265 temas en el catálogo. **No se probó en el navegador**: el panel de vista previa usa el
+>   `launch.json` del checkout principal, y sin audio no hay vuelta que jugar.
 
 > ## 🏁 EL RETO DE «ADIVINÁ EL TEMA» (2026-12-17) — `D-97`, `T-545`
 >
@@ -141,30 +230,46 @@
 > - **Falta:** probarlo en un teléfono con sonido y con `navigator.share` de verdad, y el visto de `contenido` a los
 >   textos de `RETO`.
 
-> ## 🔒 TOXI TAXI (#122): NO SE INTEGRA TODAVÍA (2026-12-18)
->
-> Decisión del usuario, textual: *"el toxi taxi y el space invader que todavia no sean accesibles al publico, no los probe
-> bien aun"*. El #122 queda abierto y no se fusiona hasta que él lo pruebe y lo pida. Para Alien Duce invaders (#124)
-> levantó la espera el 2026-12-22: *"Sale ahora"*. También sigue sin integrar
-> el #126 (por fuera de la banda: falta el audio, y tiene que cambiar su
-> `D-98`, que ya es de «Jugá sin fin»).
-
 > ## ♾️ «JUGÁ SIN FIN» EN ADIVINÁ EL TEMA (`D-98`, `T-546`, 2026-12-18)
+
+> ## 🚕 TOXI TAXI, EL FICHÍN DE TAXI (2026-12-10) — `D-95`, `T-542`, `T-543`, `T-544`, `T-548`, `T-551`, `T-552`
 >
-> **Entra a `main` por el PR #125** (2026-12-18), rama `worktree-tema-infinito`. Pedido del usuario: *"un modo infinito, que te siga tirando
-> temas para adivinar hasta que erres 5 veces [...] la gracia es más que nada ver qué tan lejos llegan"*.
+> **En `main`** por el PR #122 (2026-12-22, el usuario ya lo probó): rama `worktree-toxi-taxi`, sobre `main` en `dc3813b` (worktree
+> `.claude/worktrees/toxi-taxi`). Pedido del usuario: *"arma diseña y construi crazy toxi taxi el juego de la cancion toxi taxi una parodia del
+> juego crazy taxi."*
 >
-> - Segundo botón en la portada, **«Jugá sin fin»**: el pozo entero sin repetir, de lo fácil a lo difícil, hasta
->   gastar **cinco fichas**. Arriesgar mal se come una; pedir más audio no, solo baja lo que vale el tema; pasar en
->   el último escalón también se come una. La cifra grande del resultado es cuántos temas sacaste, y la mejor
->   corrida queda en el aparato (`localStorage`). Lógica en `src/lib/tema/sin-fin.ts` con su test.
-> - Textos del hilo principal (`SIN_FIN` en `tema/copy.ts`), sin el visto de `contenido`.
-> - **Verificado:** `sin-fin.test.ts` (14), `npm test`, `npm run check` y `npm run build` en verde; en el navegador a
->   375 × 812 (build + vista previa): pasar no cuesta, errar sí, pasar en el último escalón cuesta una sola, la quinta
->   cierra el tema en el acto, dos aciertos suman 100 + 80, el resultado y la marca guardada. Revisión independiente
->   (`revisor`, Sonnet): sin bugs de estado; se arreglaron el doble aviso al lector y el texto de compartir con 0 temas.
-> - **Queda:** nadie lo jugó con sonido ni en un teléfono de verdad (el panel estaba oculto: las animaciones no se
->   vieron correr); la banda pegada de la portada quedó más alta con el segundo botón, sin medir si molesta.
+> - **Qué hay:** `/juegos/toxi-taxi/`, casete sexto del portal, vestido de *La mosca y la sopa*. Un taxi visto de arriba por
+>   una ciudad de manzanas: levantás pasaje, lo llevás y cobrás contra reloj. Las reglas salen del tema: la sombra que repite
+>   tu camino y te alcanza si frenás, las moscas que enredan, el toque (bocina) que las espanta y clava a la sombra, la noche
+>   que cada tres viajes deja ver menos, y la fiera, que paga triple. **Es un juego propio que se llama «Toxi Taxi»**: toma el
+>   género, no el nombre ni el aspecto del juego de las maquinitas, y no copia la letra.
+> - **Mejorado el mismo día (`T-543`, enmienda de `D-95`)**, pedido: *"megjoralo mucho"*. Ahora **esperan tres pasajes a la
+>   vez y hay que elegir**: llevan una, dos o tres monedas según lo lejos que van, y se cansan y se van. **La racha**: cada
+>   viaje cobrado sin que alcance la sombra hace valer más el siguiente, hasta el doble. Y el jugo (`src/lib/taxi/jugo.ts`):
+>   monedas, números que suben, el que se baja caminando, el anillo del bocinazo, el sacudón, faroles y carteles prendidos
+>   en lo oscuro, y un pulso de bajo sintetizado que acelera cada noche. El final sella una chapa según la plata.
+> - **Dónde:** `src/lib/taxi/` (ciudad, mundo puro, piloto, pintor, jugo, tintas, sonido, textos y sus tests), la isla
+>   `src/scripts/partida-taxi.ts`, la hoja `src/styles/taxi.css`, la página `src/pages/juegos/toxi-taxi.astro`, la ciudad en
+>   `src/data/taxi.json` con su schema, y 31 tintas `--tx-*` en `tokens.css`.
+> - **Verificado:** `mundo.test.ts` (19) y `dibujo.test.ts` (10); en el navegador a 375 × 812, la partida jugada por el
+>   piloto hasta la noche 5, el final con la chapa, teclado y bocina; antes de la mejora, también «Jugá de nuevo», la cruz, la
+>   pausa, el casete en la portada y el escritorio. `npm test` (2798), `check` y `build` en verde.
+> - **Falta:** jugarlo con el dedo en un teléfono y escucharlo (nadie lo hizo, y la música de fondo puede tapar los efectos: el nivel es
+>   `NIVEL_MUSICA` en `sonido.ts`); calibrar con gente la dificultad, la paciencia de los pasajes y la racha; pasar las
+>   tintas por el lienzo; `UX-`, el visto de `contenido` a `src/lib/taxi/copy.ts` y una `IDEA-`/`US-` de `producto`.
+> - **Pulido antes de integrar (`T-544`, 2026-12-17)**, porque el sitio se llenó de gente y subir algo a medias ahora
+>   cuesta: pasajeros que paran el taxi con el brazo, flechas que apuntan, la primera noche sin oscuridad, el sonido que
+>   vuelve tras bloquear el teléfono, el teléfono acostado que entra en pantalla, animaciones por reloj y no por cuadro.
+>   Detalle en la enmienda de `D-95`. **Sigue faltando lo mismo: el dedo y el oído de alguien en un teléfono.**
+> - **Otra ronda (`T-548`, 2026-12-19):** tránsito (toparse con un auto te frena y la sombra se arrima; la bocina los corre),
+>   pantalla completa en el teléfono con «Jugá», parado y de costado, y la portada que se juega sola. Enmienda de `D-95`.
+> - **Otra ronda (`T-551`, `T-552`, 2026-12-21):** desde la tercera noche cortan una calle por noche (obras, hasta cuatro);
+>   los detalles de una revisión en frío; y **en el celu se juega con el dedo: deslizar dobla y dos toques tocan bocina**,
+>   sin cruz ni botón, a pedido del usuario. Falta probar el doble toque con un dedo de verdad.
+>   De fondo, ahora suena «Motorpsico» en 8 bits, que trajo el usuario, en lugar del bajo inventado.
+>   Pesa 3,2 MB y no entra en la bajada sin señal: falta pasarla a mono con ffmpeg (no hay en la PC).
+> - **Para mirarlo sin jugar:** en `npm run dev`, `window.taxi.pilotar(5)` en la consola maneja solo.
+> - **Ojo con los números:** `T-541` es de `worktree-ultimo-bondi` (pantalla completa del bondi), sin integrar.
 
 > ## 🚌 ÚLTIMO BONDI A FINISTERRE, EL PLATAFORMAS (2026-12-09) — `D-94`, `T-539`, `T-540`, `T-541`
 >
@@ -175,6 +280,8 @@
 > y la segunda enmienda de `D-94`. Verificado con teléfono emulado (375 × 812, 740 × 360, 667 × 375) y en `npm test` (2791),
 > `check` y `build`. **Falta:** jugarlo con el dedo en un teléfono de verdad (la pantalla del sistema, el giro, la barra de
 > Safari), y el visto de `experiencia`.
+
+> ## 🚌 ÚLTIMO BONDI A FINISTERRE, EL PLATAFORMAS (2026-12-09) — `D-94`, `T-539`, `T-540`
 >
 > **Sin la banda de rodillo (2026-12-09).** En la misma rama, el usuario sacó de todo el sitio la banda de rodillo (*"no me
 > gusta esa banda en ningún lado del sitio"*): la costura que abría el pie de imprenta de cada pantalla y el separador
@@ -192,7 +299,8 @@
 >   `--bn-*` en `tokens.css`.
 > - **Verificado:** el piloto pasa las tres cuadras y alcanza los quince naipes (`src/lib/bondi/mundo.test.ts`); jugado de punta
 >   a punta por el piloto en el navegador a 375 × 812, y mirado a 1280 × 800. `npm test` (2752), `check` y `build` en verde.
-> - **Falta:** jugarlo con el dedo en un teléfono y escucharlo (nadie lo hizo); calibrar la dificultad con gente; pasar las
+> - **Falta:** jugarlo con el dedo en un teléfono y escucharlo (nadie lo hizo, y el pulso de fondo puede cansar: el nivel es
+>   `NIVEL_PULSO` en `sonido.ts`); calibrar con gente la dificultad, la paciencia de los pasajes y la racha; pasar las
 >   tintas por el lienzo; el visto de `contenido` a los textos y el de `producto` a `IDEA-04`
 >   (`Docs/SUGERENCIAS/ultimo-bondi-para-producto.md`). Y subirlo, armar el PR y quitar el worktree.
 > - **Para mirarlo sin jugar:** en `npm run dev`, `window.bondi.pilotar(4)` en la consola juega la cuadra sola.
@@ -582,6 +690,7 @@
 > - **Verde:** `npm test` (2239), `npm run check`, `npm run build` (200 páginas). Mirado en el navegador a 375×812 y 1280×800.
 > - **Falta**: la hoja del lienzo (la 18 todavía muestra HURACÁN), probarlo en un teléfono de verdad, y el modo Baión para mayo
 >   (`T-521`): el boceto quedó en la rama local `modo/baion-ojo-idiota`.
+
 > ## 🐒 EL BESTIARIO: LA TIERRA DEL REY Y LA COLA DEL MONITO (2026-10-30) — `T-523`
 >
 > **En `main`** por el PR #102 (fusión `90583d6`), rama `bestiario/ux-navegar`, encima de `T-522`. Lo integró Claude a pedido del usuario (*"Sí, integralo"*), con `main` sin moverse desde la rama y todo verde. Pedido del usuario: *"otra corrida de pulida,
@@ -851,6 +960,7 @@
 >   con el posteo de X armado y la puente probada con un desafío.
 > - **Falta**: publicar, pegar el enlace en un posteo real y mirarlo en iOS, Android y web. Si X no lo muestra, se
 >   queda la tarjeta grande de siempre. Que `investigador` deje la ficha `RES` con lo que el posteo confirme.
+
 > ## 🐐 SIETE QUE ERAN OJOS: EL CHIVATO, LOS GALLOS, LA ANGUILA, LA LECHUZA, EL ANZUELO, LA PIBA Y LAS LOBAS (2026-10-28) — `D-73` (23)
 >
 > **En `main`** por el PR #86 (fusión `b1677df`), desde la rama `bestiario/siete`.
@@ -1220,6 +1330,7 @@
 >   `launch.json` de la carpeta principal. Antes del PR hay que mirarla a 375 px: la rumia, el satélite, la
 >   caída y el camino de la pastura.
 > - **Abierto:** `T-431`, `T-435`, `T-437`/`T-439` (ver la enmienda).
+
 > ## 🗝️ BARBAZUL, TALLADO, CON LA BARBA DE OTRA PLANCHA (2026-10-18) — enmienda (11) de `D-73`, ciclo 25
 >
 > **En main desde el PR #61** (rama `ciclo-25/bestiario`), fusión `e07fe38`. Sacada
@@ -3720,6 +3831,7 @@ páginas**, validador `APTA` con los dos avisos de siempre. Rama `ciclo-13/que-n
 >   temas, piso 60 igual cumplido). No es una pérdida: esa página de cifraclub es casi toda
 >   taller de guitarra, y lo poco de letra que tiene está mangleado por lo de arriba.
 >
+
 > ## 🖨 EL CICLO 13: LA HOJA TERMINA, Y LA TINTA SE ACABA EN VEZ DE CORTARSE
 >
 > **La doctrina quedó en `D-34` y `D-35`.** La primera dice *una capa de fondo es una

@@ -13,6 +13,7 @@
  *   a los títeres que retrata, así que ahí no ahorraría nada.
  */
 import { BESTIARIO, CAMINO } from '../../lib/bestiario/copy.ts';
+import Fuentes from '../Fuentes.astro';
 import { conAudio, etiquetaRotulo, recorteDe, saleEn } from '../../lib/bestiario/fichas.ts';
 import { retrato } from '../../lib/bestiario/titeres.ts';
 import { enEspera } from '../../lib/bestiario/carga.ts';
@@ -90,7 +91,7 @@ const conRetrato = (clase: string): string => {
             <p class={`parrafo parrafo--${c.rotulo}`}>
               {c.rotulo !== 'hecho' && <span class="marca-rotulo">{etiquetaRotulo(c)}</span>}
               {c.texto}
-              {c.fuente && <span class="fuente-chip"> — {c.rotulo === 'hecho' ? 'hecho · ' : ''}{c.fuente}</span>}
+              {c.fuente && <span class="fuente-chip"> — <Fuentes antes={c.rotulo === 'hecho' ? 'hecho' : ''} fichas={c.fuente} /></span>}
             </p>
           ))}
         </>

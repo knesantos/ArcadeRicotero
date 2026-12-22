@@ -120,6 +120,26 @@ export function fichasDelMenu(niveles: readonly Nivel[], avance: Avance, actual:
 }
 
 /**
+ * **Los lados de la lista.** Con dieciocho niveles el menú parado se cortaba y había que
+ * desplazarlo: ahora muestra nueve por vez, `Lado A` y `Lado B`, y cada ficha conserva su nombre.
+ */
+export const NIVELES_POR_LADO = 9;
+
+/** En qué lado está ese nivel, contando desde 1 (el 9 es del primero; el 10, del segundo). */
+export function ladoDelNumero(numero: number): number {
+  return Math.ceil(numero / NIVELES_POR_LADO);
+}
+
+/** Los lados que hacen falta, con el primer y el último nivel de cada uno. Con uno solo, no hay pestañas. */
+export function ladosDelMenu(total: number): { readonly lado: number; readonly desde: number; readonly hasta: number }[] {
+  return Array.from({ length: ladoDelNumero(total) }, (_, i) => ({
+    lado: i + 1,
+    desde: i * NIVELES_POR_LADO + 1,
+    hasta: Math.min(total, (i + 1) * NIVELES_POR_LADO),
+  }));
+}
+
+/**
  * Dónde se retoma, para quien llega sin nada armado: el primero sin pasar, o el primero de la fila
  * si están todos (`CTR-16.11.2`, sin cambios). Es lo mismo que elige `nivelAJugar()` sin pedido.
  */
