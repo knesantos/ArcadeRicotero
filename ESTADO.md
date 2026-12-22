@@ -15,9 +15,7 @@
 > - **Qué hay:** `src/lib/tema/memoria.ts` recuerda en el teléfono lo que sonó; la mitad más nueva de cada nivel va al
 >   final del sorteo. «Sin fin» abre con 2 fáciles en vez de 8. El reto no cambia.
 > - **Medido (simulación):** de los primeros 5 temas de «sin fin», repetidos de la corrida anterior: 3,1 antes, 0 ahora.
-> - **Con el PR #127:** se fusionan solo con choques de documentos (ver el PR).
-
-**Última actualización:** 2026-12-21
+> - **Con el PR #127:** probados juntos sin subirlo; el único choque es este archivo.
 
 > ## 🎸 ¿QUÉ TIPO DE RICOTERO SOS?: RESPUESTAS QUE CONTESTAN (2026-12-21) — `D-105`
 >
