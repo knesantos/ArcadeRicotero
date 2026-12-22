@@ -3,8 +3,9 @@
  * El pie de imprenta: cómo termina una hoja impresa.
  *
  * Toda pantalla del sitio cierra con esta franja, a sangre por los dos costados: la
- * costura de rodillo, la segunda tinta de la serigrafía de su disco subiendo desde el
- * pie, una figura recortada que se corta contra el borde derecho, y el crédito.
+ * segunda tinta de la serigrafía de su disco subiendo desde el pie, una figura recortada
+ * que se corta contra el borde derecho, y el crédito. (Hasta el 2026-12-09 la abría una
+ * costura de rodillo; el usuario la sacó de todo el sitio.)
  *
  * ## Por qué existe
  *
@@ -28,8 +29,8 @@
  *
  * - **No pinta el fondo de la franja con la tinta del disco.** Eso sería la tarjeta gris
  *   sobre fondo gris que la tabla anti-slop veta por nombre, y metería un par
- *   texto/fondo que nadie midió. El fondo es `--fondo`; la tinta vive en la costura, en
- *   la pasada y en la figura.
+ *   texto/fondo que nadie midió. El fondo es `--fondo`; la tinta vive en la pasada y
+ *   en la figura.
  * - **No lleva una `.tapa-fondo`.** La franja no muestra ninguna foto: la pasada entra
  *   como alfa y lo que llega a pantalla es un color medido de `tokens.css`. Así sigue
  *   habiendo como mucho una `.tapa-fondo` por documento, que es lo que el
@@ -41,7 +42,7 @@ import { pasadaDeDisco, figuraDeDisco, multitudDeDisco, medidas, TITULO_DE_DISCO
 interface Props {
   /**
    * De qué disco se viste la franja (mezcla `D-19`). Sin esto la franja sale desnuda:
-   * costura en tinta apagada y nada más. Es lo que corresponde en las pantallas de tono
+   * el pie, el crédito y nada más. Es lo que corresponde en las pantallas de tono
    * grave y en las herramientas.
    */
   disco?: string;

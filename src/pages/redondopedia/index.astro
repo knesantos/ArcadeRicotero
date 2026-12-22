@@ -161,7 +161,6 @@ const ancla = (tipo: TipoArticulo): string => `parte-${tipo}`;
   {
     grupos.map(([tipo, lista], i) => (
       <>
-        {i > 0 && <hr class="rodillo" aria-hidden="true" />}
         <section class="parte" id={ancla(tipo)}>
           <h2 class="lado">{REDONDOPEDIA.secciones[tipo]}</h2>
           {tipo === 'disco' ? (

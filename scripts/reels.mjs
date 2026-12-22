@@ -17,6 +17,7 @@
  *   npm run reels -- sinfin DIF-38      Jugá sin fin: la polilla dice «un tema más y me voy» hasta gastar las cinco fichas (`D-98`)
  *
  *   npm run reels -- estreno DIF-39     Los estrenos: Toxi Taxi, Alien Duce invaders y los niveles nuevos, jugados por sus pilotos
+ *   npm run reels -- bolsillo DIF-33    Llevate el fichín: cómo ponerlo en la pantalla de inicio y jugar sin señal (`D-100`)
  *
  * Deja `public/redes/<DIF-XX>.mp4`, que se publica con el sitio como las piezas de `redes.mjs`.
  * tema, letra y bestiario graban con `astro dev` corriendo; mecha, duelo, molinete, fichin, gracias, reto, sinfin y estreno se arman de cero y no lo necesitan.
@@ -26,7 +27,7 @@
  */
 import { mkdirSync } from 'node:fs';
 
-const REELS = ['tema', 'letra', 'bestiario', 'mecha', 'duelo', 'molinete', 'fichin', 'jugador', 'decima', 'gracias', 'reto', 'sinfin', 'estreno'];
+const REELS = ['tema', 'letra', 'bestiario', 'mecha', 'duelo', 'bolsillo', 'molinete', 'fichin', 'jugador', 'decima', 'gracias', 'reto', 'sinfin', 'estreno'];
 const [cual, id, ...resto] = process.argv.slice(2);
 if (!REELS.includes(cual) || !/^DIF-\d{2,}$/.test(id ?? '')) {
   console.error(`Uso: npm run reels -- <${REELS.join('|')}> DIF-XX [quién]`);

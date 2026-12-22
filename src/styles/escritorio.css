@@ -165,9 +165,8 @@
     margin-top: var(--espacio-3);
   }
 
-  /* Adiviná la tapa y Completá la letra: lo que se mira a la izquierda y lo que se contesta a la
+  /* Completá la letra: lo que se mira a la izquierda y lo que se contesta a la
      derecha. La última fila es la que cede, así la pieza alta no separa los renglones de al lado. */
-  #partida:not([hidden]):has(> .figura-tapa-juego),
   #partida:not([hidden]):has(> .verso-bloque) {
     display: grid;
     grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
@@ -176,17 +175,14 @@
     align-items: start;
   }
 
-  #partida:has(> .figura-tapa-juego) > *,
   #partida:has(> .verso-bloque) > * {
     grid-column: 2;
   }
 
-  #partida:has(> .figura-tapa-juego) > .cabecera,
   #partida:has(> .verso-bloque) > .cabecera {
     grid-column: 1 / -1;
   }
 
-  #partida > .figura-tapa-juego,
   #partida > .verso-bloque {
     grid-column: 1;
     grid-row: 2 / -1;
@@ -196,19 +192,13 @@
     top: var(--espacio-2);
   }
 
-  #partida:not([hidden]):has(> .figura-tapa-juego) {
+  /* Adiviná la tapa: la mesa de imprenta (`D-92`) ya trae sus dos columnas; acá solo crece. */
+  .juego-tapa #partida:not([hidden]) {
     grid-template-columns: min(46%, 68svh) minmax(0, 1fr);
   }
 
-  .tapa-juego,
-  .barra-colores,
-  .figura-tapa-juego .estampa-papel {
-    width: min(100%, 68svh);
-    max-width: none;
-  }
-
-  .barra-colores {
-    height: 14rem;
+  .juego-tapa #partida .bastidor {
+    width: min(100%, 62svh);
   }
 
   .verso-contexto {

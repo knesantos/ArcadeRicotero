@@ -64,6 +64,15 @@ const ESTADOS = [
   '.tramo--bajo',
   '.tramo--medio',
   '.tramo--alto',
+  // La ficha del fichin (ronda de pulida, 2026-11-19): la vida en pie y la ida, lo que se va
+  // al llegar la ficha de la respuesta, y el sello y la marca del cierre.
+  '.vida--viva',
+  '.vida--ida',
+  '.opciones--cerradas',
+  '.sello-cae--ok',
+  '.sello-cae--no',
+  '.sello-marca--ok',
+  '.sello-marca--no',
 ];
 
 test('el acierto y el error no se comunican solo con color', () => {
@@ -383,14 +392,32 @@ const JS_TEMA = leer('src/scripts/partida-tema.ts');
 
 /** Las clases de estado que crea la isla del tema y que tienen que verse distinto. */
 const ESTADOS_TEMA = [
-  '.intento--libre',
+  // "Seguí" sin anillo cuando el tema se cerro con un toque (ronda de pulida, 2026-11-18): el
+  // mismo criterio que "Sacalo por la letra". Con teclado el anillo se ve siempre.
+  '.seguir--sin-anillo',
+  // La lista ya no dibuja renglones vacios (ronda de pulida, 2026-11-17): la escalera la
+  // dibuja la regla, una sola vez, y aca queda solo lo gastado. Por eso salieron
+  // `.intento--libre` y `.intento--actual`, que eran el renglon sin escribir y el que tocaba.
   '.intento--fallado',
   '.intento--pasado',
-  // El renglon que toca (su numero de escalon se enciende) y el ultimo que gastaste, que es
-  // el unico que queda a la vista con el teclado abierto.
-  '.intento--actual',
+  // El ultimo que gastaste: el que se escribe, y el unico a la vista con el teclado abierto.
   '.intento--ultimo',
   '.barra-tramo--abierto',
+  // Lo que hiciste con cada escalon, marcado en su tramo de la regla: cruz o punto.
+  '.barra-tramo--fallo',
+  '.barra-tramo--pasado',
+  '.barra-tramo--acierto',
+  // La pantalla con el tema ya revelado: el reproductor en un renglon y la cabecera con lo
+  // que llevas, en vez de los datos de una partida que ya termino.
+  '.partida--revelada',
+  '.restantes--llevas',
+  // La cinta que se rebobina al empezar un tema nuevo.
+  '.reproductor--rebobina',
+  // Ronda 3: el campo vestido de ficha cuando hay un tema elegido, la cabina del tema entero
+  // y la ficha de la hazana (sacarlo con la primera decima).
+  '.buscador-fila--elegida',
+  '.partida--entero',
+  '.revelacion--hazana',
   // La regla graduada de abajo de la barra: el numero del escalon que ya tenes cambia de
   // tinta igual que su tramo. Sin regla que lo pinte, la regla queda toda del mismo gris
   // y deja de decir donde estas.
@@ -442,10 +469,44 @@ const JS_LETRA = leer('src/scripts/partida-por-la-letra.ts');
 
 /** Las clases de estado que crea la isla de la letra y que tienen que verse distinto. */
 const ESTADOS_LETRA = [
-  '.chip--fallado',
-  '.chip--pasado',
-  // El ultimo intento gastado: el unico chip que queda con el teclado abierto.
-  '.chip--ultimo',
+  // El intento gastado se anota en el papel, sobre el quiebre (ronda de pulida, 2026-11-18):
+  // antes eran chips arriba de la hoja. La ultima es la unica que queda con el teclado abierto.
+  '.nota--fallada',
+  '.nota--pasada',
+  '.nota--ultima',
+  // El doblez que se abre, y el que espera al golpe de un error.
+  '.pliego--nuevo',
+  '.pliego--tras-error',
+  // El resultado marcado sobre el papel, y el papel del tema nuevo que sale del bolsillo.
+  '.hoja-sello--ok',
+  '.hoja-sello--no',
+  '.hoja-versos--sacada',
+  '.hoja-versos--escapada',
+  '.hoja-versos--sale',
+  // Ronda 2: el papel plegado a un renglon con la ficha a la vista, y su canto de dobleces; el
+  // buscador que deja su lugar mientras cae el sello; "Seguí" sin anillo si se llego con el dedo;
+  // el papel que respira mientras espera, y los papeles de la vuelta en el resultado.
+  '.hoja-versos--plegada',
+  '.dobleces--plegado',
+  '.buscador--cerrado',
+  '.seguir--sin-anillo',
+  // Ronda 3: el sello grande del cierre, el canto rayado del papel que sigue, la birome que
+  // anota y el papel usado que se guarda.
+  '.sello-cae--ok',
+  '.sello-cae--no',
+  '.hoja-canto--arriba',
+  '.hoja-canto--abajo',
+  '.hoja-versos--sigue-arriba',
+  '.hoja-versos--sigue-abajo',
+  '.birome--anota',
+  '.hoja-versos--se-guarda',
+  '.resumen--papeles',
+  '.papelito-quiebre--fallo',
+  '.papelito-quiebre--paso',
+  // El buscador de papel del hermano, la racha, la hazana y la cabecera que dice cuanto llevas.
+  '.buscador-fila--elegida',
+  '.restantes--llevas',
+  '.revelacion--hazana',
   // Lo que ya arriesgaste sigue en la lista, tachado y sin poder elegirse.
   '.sugerencia--probada',
   '.verso--nuevo',
@@ -499,6 +560,18 @@ const ESTADOS_PONELOS = [
   '.carta--moviendo',
   '.mazo--moviendo',
   '.filas--editando',
+  // Ronda de pulida (2026-11-19): el disco que suena, la carta que llega, la ficha que viaja y
+  // apoya, la fila que la recibe, la tapa sola en el conjunto que se mira, y la batea mientras
+  // le llega la pila de la portada.
+  '.carta--suena',
+  '.carta--llega',
+  '.pieza--viene',
+  '.pieza--apoya',
+  '.pieza--tapa',
+  '.fila--recibe',
+  '.batea--llega',
+  // Ronda 2: la fila que quedó vacía con la lista cerrada, apagada.
+  '.fila--vacia',
 ];
 
 test('US-08: lo que tenes en la mano no se comunica solo con color', () => {
@@ -648,6 +721,18 @@ const ESTADOS_COMPLETAR = [
   // El hueco que se rellena al contestar: es la recompensa de haber respondido y tiene que
   // distinguirse del resto del verso, que ya estaba ahi.
   '.resuelto',
+  // La pintada (ronda de pulida, 2026-11-18): lo que elegiste y no era queda en la pared con
+  // su cruz y su tachon; el sello del cierre; y la fila de cada verso en la pared del resultado.
+  '.hueco-errada',
+  '.sello-cae--ok',
+  '.sello-cae--no',
+  // Ronda 2: el muro del resultado (cada palabra, sacada o no) y la que era, en su renglon.
+  '.muro-palabra--ok',
+  '.muro-palabra--no',
+  '.la-que-era',
+  // Ronda 3: la marca chica que deja el sello en la pared cuando llega la ficha.
+  '.sello-marca--ok',
+  '.sello-marca--no',
 ];
 
 /** `US-04`. El quiz, mas lo que le pasa al recorte de tapa cuando se abre. */
@@ -670,6 +755,34 @@ const ESTADOS_TAPA = [
   // titulo. Sin regla, la tinta pedida esperaria su turno y la cinta no taparia nada.
   '.pasada--ya',
   '.cinta-titulo',
+  // La mesa de serigrafía (ronda de pulida, 2026-11-20): el pedazo que vuelve a su lugar, la
+  // hoja en una sola tinta, las dos maneras de pasar la racleta, la tinta que se usó, el sello
+  // del cierre y su marca, y las hojas de la soga según cómo salieron.
+  '.tapa-juego--a-su-lugar',
+  '.estampa-papel--prueba',
+  '.racleta-carro--tirada',
+  '.racleta-carro--prueba',
+  '.tinta--puesta',
+  '.sello-cae--ok',
+  '.sello-cae--no',
+  '.sello-marca--ok',
+  '.sello-marca--no',
+  '.colgada--resto',
+  '.colgada--ahora',
+  '.colgada--ok',
+  '.colgada--no',
+  '.colgada--llega',
+  '.colgada-foto--clave',
+  '.mesa-imprenta--imprime',
+  '.tendedero--vuelta',
+  '.puntaje--tirada',
+  // Ronda 2: la hoja que sale de la mesa de la portada, la explicación plegada, la hoja del
+  // resultado que todavía no se colgó, la segunda soga y la cuenta de una vuelta floja.
+  '.mesa-imprenta--sale',
+  '.explicacion--plegada',
+  '.colgada--espera',
+  '.tendedero-soga--segunda',
+  '.puntaje--floja',
 ];
 
 /**
@@ -701,6 +814,28 @@ const ESTADOS_EJES = [
   // la fila no dice nada.
   '.ejes-noche-hoja--pasada',
   '.ejes-noche-hoja--actual',
+  // La ronda de pulida del 2026-11-18. La mitad ya contestada de una casilla de la noche:
+  // sin regla, la marca que vuela no deja nada donde llega.
+  '.ejes-noche-media--hecha',
+  // El pase de hoja: la que se va queda dibujada encima y se corre; la que vuelve, la tapa.
+  // Sin `--fantasma` la hoja vieja empuja a la nueva para abajo en vez de irse.
+  '.ejes-hoja--fantasma',
+  '.ejes-hoja--se-va',
+  '.ejes-hoja--vuelve',
+  // El pase de momento en orden (ronda 2): la hoja nueva espera sin verse y entra al final.
+  '.ejes-hoja--espera',
+  '.ejes-hoja--entra',
+  // El cartel del momento que cae sobre el cielo y se va con su momento; la tapa que se abre.
+  '.ejes-lugar-cartel--cae',
+  '.ejes-lugar-cartel--fuera',
+  '.ejes-tapa--abre',
+  // El guiño que cae en el lugar al elegir, y el lugar que amanece en el resultado.
+  '.ejes-guino--cae',
+  '.ejes-lugar--amanece',
+  '.ejes-lugar--alba',
+  // El plano que espera a que lo vean y se arma: sin regla, el recuadro de la tuya no cae.
+  '.ejes-plano--espera',
+  '.ejes-plano--armado',
 ];
 
 /**
@@ -708,7 +843,48 @@ const ESTADOS_EJES = [
  * cuatro (`UX-34` §3.3), y el panel del revelado. No tiene rótulos de leyenda ni de
  * testimonio: acá un número es hecho o "según", nunca leyenda (`D-48` punto 6).
  */
-const ESTADOS_MAS_O_MENOS = ['.es-correcta', '.es-elegida', '.feedback.ok', '.feedback.no'];
+const ESTADOS_MAS_O_MENOS = [
+  '.es-correcta',
+  '.es-elegida',
+  '.feedback.ok',
+  '.feedback.no',
+  // Las fichas (ronda de pulida, 2026-11-20): la ficha boca abajo y la dada vuelta, la tecla
+  // hundida, la palabra que compara, la pila (vacía, con la que llega, la que cae) y la
+  // cabecera de la racha cortada; el sello del cierre y su marca; la cifra del resultado.
+  '.es-apretada',
+  '.ficha-mm--tapada',
+  '.ficha-mm--dada-vuelta',
+  '.ficha-mm--tuya',
+  '.ficha-mm--vista',
+  '.ficha-mm--vuela',
+  '.mesa-signo--puesto',
+  '.masomenos-opciones--cerradas',
+  '.apilada--vacia',
+  '.apilada--resultado',
+  '.apilada--portada',
+  '.apilada-ficha--llega',
+  '.apilada-ficha--suelta',
+  '.tablero-fichas--cortada',
+  '.sello-cae--ok',
+  '.sello-cae--no',
+  '.sello-marca--ok',
+  '.sello-marca--no',
+  '.cifra-numero--cero',
+  '.cifra-numero--hazana',
+  '.partida--revelada',
+  // Ronda 2: la mesa a la medida de la ventana, la partida apretada y la chapa de la mejor racha.
+  '.mesa--medida',
+  // Ronda 3: el paño reservado para el sello de la hazaña, lo plegado y los tres cierres.
+  '.mesa--con-hazana',
+  '.ficha-respuesta--plegada',
+  '.explicacion--larga',
+  '.cuenta-fichas--cero',
+  '.cuenta-fichas--hazana',
+  '.cifra-numero--puesta',
+  '.partida--apretada',
+  '.partida--mesa-afuera',
+  '.mejor-chapa--pasada',
+];
 
 interface Tablero {
   /** De que juego es, para que el mensaje de error no obligue a abrir el archivo. */
@@ -752,11 +928,21 @@ const ISLAS: Readonly<Record<string, Tablero | SinTablero>> = {
   },
   // `US-09`: el area es un canvas y no tiene clases; lo unico que la isla pinta en el DOM es
   // la tecla que sigue apretada, que `:active` no alcanza a mostrar con cuatro dedos.
+  'jugo.ts': {
+    sinTablero:
+      'los gestos compartidos de la ronda de pulida (golpear, estampar, contar); sus clases no llevan modificador y viven en el bloque "El jugo" de juego.css',
+  },
   'partida-skayboy.ts': {
     juego: 'US-09, skayboy y poligirl',
     fuente: leer('src/scripts/partida-skayboy.ts'),
     estados: ['.tecla--apretada'],
     hoja: 'src/styles/skayboy.css',
+  },
+  'partida-bondi.ts': {
+    juego: 'D-94, último bondi a Finisterre',
+    fuente: leer('src/scripts/partida-bondi.ts'),
+    estados: ['.bondi-tecla--apretada', '.bondi-naipe--tenido', '.bondi-valor--apura'],
+    hoja: 'src/styles/bondi.css',
   },
 
   // Lo que comparten los dos juegos de sacar temas (`US-02` y `US-07`): la columna arriba
@@ -785,7 +971,7 @@ const ISLAS: Readonly<Record<string, Tablero | SinTablero>> = {
   'partida-recital.ts': {
     juego: 'D-72, armá tu recital',
     fuente: leer('src/scripts/partida-recital.ts'),
-    estados: ['.recital-renglon--marcado', '.recital-renglon--sonando', '.recital-renglon--entra'],
+    estados: ['.recital-renglon--marcado', '.recital-renglon--sonando', '.recital-renglon--entra', '.recital-pie--suena', '.recital-noche--escribe', '.recital-renglon--tachado', '.recital-hoja-caja--plegada', '.recital-hoja-caja--pegada', '.recital-funda--abierta', '.recital-renglon--blanco', '.recital-tema-cajon--puesto', '.recital-pista--tilde', '.recital-funda-temas--sueltos'],
   },
   // `D-72`: la página "En vivo" de la Redondopedia, que vive en `sitio.css` como el resto de la
   // Redondopedia. Su único estado es el tema que suena.
@@ -824,8 +1010,10 @@ const ISLAS: Readonly<Record<string, Tablero | SinTablero>> = {
   'cancion.ts': { sinTablero: 'transportar y bajar solo en la ficha de un tema; no hay partida ni respuesta que senalar' },
   'en-x.ts': { sinTablero: 'el posteo de X ya escrito cuando el juego se juega adentro de un posteo (T-513); no crea elementos ni clases' },
   'compartir.ts': { sinTablero: 'el boton de compartir de tapa, letra y dos ejes (con la tarjeta fija de su identidad, D-57); sus tres clases son las de compartir de juego.css' },
+  'llevatelo.ts': { sinTablero: 'los pasos para ponerlo en la pantalla de inicio y la bajada para jugar sin señal (D-100); no es un juego' },
   'correccion.ts': { sinTablero: 'el boton de correccion compartido; abre un formulario, no pinta estado de partida' },
   'diagnostico-audio.ts': { sinTablero: 'pantalla de medicion; sus reglas viven en el <style> de su propia pagina y la cubre la red derivada' },
+  'hoja-recital.ts': { sinTablero: 'pincel de canvas de la hoja de "Armá tu recital" (D-72); dibuja pixeles, no crea nodos con clase' },
   'lamina.ts': { sinTablero: 'pincel de canvas (US-08); dibuja pixeles, no crea nodos con clase' },
   'mosca.ts': { sinTablero: 'la mosca del portal (D-49); su unica clase, la de tomada a mano, vive en sitio.css y la cubre la red derivada' },
   'almanaque.ts': { sinTablero: 'la estampa del cumpleanos en el afiche del mes (D-84); cambia un texto, no crea clases' },
@@ -833,6 +1021,10 @@ const ISLAS: Readonly<Record<string, Tablero | SinTablero>> = {
   'rocola.ts': { sinTablero: 'la rocola de los recitales (D-72); un <audio> que suena en fila, no crea nodos' },
   'spotify.ts': { sinTablero: 'un <a> y nada mas, que es literalmente RQ-B2 de ADR-01' },
   'tarjeta.ts': { sinTablero: 'pincel de canvas (US-02 y US-07); dibuja pixeles, no crea nodos con clase' },
+  'tarjeta-pared.ts': { sinTablero: 'pincel de canvas de la tarjeta de US-03 (el muro de la vuelta); dibuja pixeles, no crea nodos con clase' },
+  'tarjeta-tirada.ts': { sinTablero: 'pincel de canvas de la tarjeta de US-04 (la tirada colgada a secar); dibuja pixeles, no crea nodos con clase' },
+  'tarjeta-fichin.ts': { sinTablero: 'pincel de canvas de la tarjeta de US-01 (la chapa del fichin con la planilla); dibuja pixeles, no crea nodos con clase' },
+  'tarjeta-fichas.ts': { sinTablero: 'pincel de canvas de la tarjeta de US-10 (la racha, la ficha boca abajo y la pila); dibuja pixeles, no crea nodos con clase' },
 };
 
 const esTablero = (i: Tablero | SinTablero): i is Tablero => 'estados' in i;
@@ -1451,4 +1643,150 @@ test('ninguna letra del test de dos ejes baja de 12 px', () => {
 test('ese control sabe encontrar: se prueba contra una letra de 11 px', () => {
   assert.deepEqual(letrasChicasDeEjes('.ejes-plano-nombre { font-size: 0.7rem; } .otra { font-size: 0.5rem; }'), ['.ejes-plano-nombre']);
   assert.deepEqual(letrasChicasDeEjes('.ejes-plano-polo, .x { font-size: 11px; }'), ['.ejes-plano-polo, .x']);
+});
+
+/* ------------------------------------------------------------------
+   La pantalla completa del último bondi (`D-94`, `T-541`)
+
+   El mismo camino que la de Skayboy, con su propio atributo: `ADR-10.6` deja `data-pantalla`
+   para `skayboy.css` y para nadie más.
+   ------------------------------------------------------------------ */
+
+const BONDI = leer('src/styles/bondi.css');
+const MODO_BONDI = "[data-bondi-pantalla='completa']";
+
+/** Lo que el modo del bondi le pide a su hoja, en castellano. Vacío es sano. */
+function problemasDelModoBondi(css: string): string[] {
+  const todas = reglas(css);
+  const problemas: string[] = [];
+  const contenedor = todas
+    .filter((r) => r.selector === `${MODO_BONDI} .juego-bondi .bondi-fichin`)
+    .map((r) => r.cuerpo)
+    .join(' ');
+  for (const [decl, porque] of [
+    [/position:\s*fixed/, 'position: fixed: el mueble no queda clavado a la ventana'],
+    [/inset:\s*0/, 'inset: 0: el mueble no ocupa la ventana entera'],
+    [/touch-action:\s*none/, 'touch-action: none: un gesto de juego desplaza o hace zoom'],
+    [/(?<!-)user-select:\s*none/, 'user-select: none: el dedo que se corre selecciona texto'],
+    [/-webkit-touch-callout:\s*none/, '-webkit-touch-callout: none: el toque largo abre la lupa de Safari'],
+  ] as const) {
+    if (!decl.test(contenedor)) problemas.push(`el contenedor del modo sin ${porque}`);
+  }
+  // Parado y de costado, las dos: cada vez que el modo reparte las filas, la del área baja a cero.
+  const filas = [...contenedor.matchAll(/grid-template-rows:([^;]*)/g)].map((m) => m[1]!);
+  if (filas.length === 0 || !filas.every((f) => /minmax\(\s*0\s*,/.test(f))) {
+    problemas.push('la fila del área sin minmax(0, ...): crece con el canvas y el área se mide a sí misma');
+  }
+  for (const [nombre, selector] of [
+    ['html', `html${MODO_BONDI}`],
+    ['body', `${MODO_BONDI} body`],
+  ] as const) {
+    const texto = todas
+      .filter((r) => r.selector.split(',').some((s) => s.trim() === selector))
+      .map((r) => r.cuerpo)
+      .join(' ');
+    if (!/overflow:\s*hidden/.test(texto)) problemas.push(`${nombre} sin overflow: hidden en el modo: la página se desplaza abajo del juego`);
+    if (!/overscroll-behavior:\s*none/.test(texto)) problemas.push(`${nombre} sin overscroll-behavior: none: tirar para abajo recarga en medio de la cuadra`);
+  }
+  // Los rellenos con alfa se leen solo adentro del modo: el mueble de afuera no es transparente.
+  for (const r of todas) {
+    if (/var\(--(?:mando|sello)-relleno\)/.test(r.cuerpo) && !r.selector.split(',').every((s) => s.includes(MODO_BONDI))) {
+      problemas.push(`«${r.selector}» usa un relleno transparente afuera del modo`);
+    }
+  }
+  return problemas;
+}
+
+test('T-541: en la pantalla completa del bondi la página no se mueve y ningún gesto es del navegador', () => {
+  assert.deepEqual(problemasDelModoBondi(BONDI), []);
+});
+
+for (const [caso, roto, espera] of [
+  ['🔴 sin clavar el mueble', BONDI.replace(/(\.bondi-fichin \{[^}]*?)position: fixed;/, '$1'), 'position: fixed'],
+  ['🔴 con gestos del navegador', BONDI.replace(/(\.bondi-fichin \{[^}]*?)touch-action: none;/, '$1'), 'touch-action'],
+  ['🔴 con la página que rebota', BONDI.replace(/overflow: hidden;\n  overscroll-behavior: none;/, 'overflow: hidden;'), 'overscroll-behavior'],
+  ['🔴 con la fila del área en 1fr a secas', BONDI.replace('grid-template-rows: auto minmax(0, 1fr) auto auto;', 'grid-template-rows: auto 1fr auto auto;'), 'minmax'],
+  ['🔴 con una tecla transparente en el mueble', BONDI + '\n.juego-bondi .bondi-tecla { background: var(--mando-relleno); }', 'afuera del modo'],
+] as const) {
+  test(`ese control sabe encontrar (bondi): ${caso}`, () => {
+    assert.notEqual(roto, BONDI, 'el caso no rompió nada: el reemplazo no encontró lo que buscaba');
+    const problemas = problemasDelModoBondi(roto);
+    assert.ok(problemas.some((p) => p.includes(espera)), `tenía que caer por «${espera}» y dijo:\n${problemas.join('\n') || '(nada)'}`);
+  });
+}
+
+/** Las tintas del área del bondi (`--bn-*`), resueltas: sobre cualquiera de ellas puede caer una tecla. */
+function tintasDelBondi(tokens: string): Map<string, string> {
+  const { valores } = leerDeclaraciones(tokens);
+  const tintas = new Map<string, string>();
+  for (const nombre of valores.keys()) {
+    if (!nombre.startsWith('--bn-')) continue;
+    const r = resolverToken(valores, nombre);
+    if (!('error' in r)) tintas.set(nombre, r.hex);
+  }
+  return tintas;
+}
+
+/** El peor contraste de `--papel` sobre un relleno del bondi, y sobre qué tinta del área. */
+function peorLecturaDelBondi(css: string, relleno: string): { razon: number; sobre: string } | string {
+  const alfa = alfaDelRelleno(css, relleno);
+  if (alfa === undefined) return 'el relleno no es color-mix(in srgb, var(--fondo) N%, transparent): tinta plana con alfa, y nada más';
+  const { valores } = leerDeclaraciones(TOKENS);
+  const fondo = resolverToken(valores, '--fondo');
+  const papel = resolverToken(valores, '--papel');
+  if ('error' in fondo || 'error' in papel) return 'no se resuelven --fondo y --papel en tokens.css';
+  const tintas = tintasDelBondi(TOKENS);
+  if (tintas.size < 40) return `solo se encontraron ${tintas.size} tintas --bn-*: la paleta del área no se leyó entera`;
+  let peor = { razon: Infinity, sobre: '' };
+  for (const [nombre, hex] of tintas) {
+    const f = rgbDeHex(fondo.hex);
+    const debajo = rgbDeHex(hex);
+    const mezcla = hexDeRgb(...([0, 1, 2].map((i) => Math.round(alfa * f[i]! + (1 - alfa) * debajo[i]!)) as [number, number, number]));
+    const razon = contraste(papel.hex, mezcla);
+    if (razon < peor.razon) peor = { razon, sobre: nombre };
+  }
+  return peor;
+}
+
+/** La palabra pide 4,5 y la figura 3 (WCAG 1.4.11), como en Skayboy. */
+const RELLENOS_BONDI = [
+  ['--sello-relleno', 'lo escrito en los sellos, el marcador y la cinemática', 4.5],
+  ['--mando-relleno', 'la figura de las teclas', 3],
+] as const;
+
+test('T-541: lo medio transparente del bondi se lee sobre la tinta más clara de su área', () => {
+  for (const [relleno, que, pide] of RELLENOS_BONDI) {
+    const peor = peorLecturaDelBondi(BONDI, relleno);
+    assert.ok(typeof peor !== 'string', `${relleno}: ${peor as string}`);
+    assert.ok(peor.razon >= pide, `${que} sobre ${peor.sobre} da ${peor.razon.toFixed(2)}:1, y pide ${pide}`);
+  }
+});
+
+test('T-541: en las teclas del bondi el borde y la figura no llevan alfa', () => {
+  const tecla = reglas(BONDI).find((r) => r.selector === `${MODO_BONDI} .juego-bondi .bondi-tecla` && r.cuerpo.includes('--mando-relleno'));
+  assert.ok(tecla, 'no hay regla del modo que le ponga el relleno a las teclas');
+  assert.match(tecla.cuerpo, /border:\s*var\(--anillo\) solid var\(--papel\)/, 'el anillo de afuera no es --papel opaco');
+  assert.match(tecla.cuerpo, /box-shadow:\s*inset 0 0 0 var\(--anillo\) var\(--fondo\)/, 'el anillo de adentro no es --fondo opaco y sin difuminar');
+  assert.match(tecla.cuerpo, /(?<![\w-])color:\s*var\(--papel\)/, 'la figura no es --papel');
+  // Y lo escrito encima del relleno de los sellos va en --papel, que es el par que se mide.
+  for (const pieza of ['.bondi-sello', '.bondi-cine-texto', '.bondi-marcador .bondi-valor']) {
+    const regla = reglas(BONDI).find((r) => r.selector.split(',').some((s) => s.trim() === `${MODO_BONDI} .juego-bondi ${pieza}`) && /(?<![\w-])color:/.test(r.cuerpo));
+    assert.match(regla?.cuerpo ?? '', /(?<![\w-])color:\s*var\(--papel\)/, `${pieza}: lo escrito sobre el relleno no es --papel`);
+  }
+});
+
+for (const [caso, css, relleno, pide] of [
+  ['🔴 con las teclas casi transparentes', BONDI.replace(/(--mando-relleno: color-mix\(in srgb, var\(--fondo\) )[\d.]+%/, '$130%'), '--mando-relleno', 3],
+  ['🔴 con los sellos tan transparentes como las teclas', BONDI.replace(/(--sello-relleno: color-mix\(in srgb, var\(--fondo\) )[\d.]+%/, '$156%'), '--sello-relleno', 4.5],
+] as const) {
+  test(`ese control sabe encontrar (bondi): ${caso}`, () => {
+    assert.notEqual(css, BONDI, 'el caso no rompió nada');
+    const peor = peorLecturaDelBondi(css, relleno);
+    assert.ok(typeof peor !== 'string' && peor.razon < pide, `tenía que dar menos de ${pide}:1 y dio ${typeof peor === 'string' ? peor : peor.razon.toFixed(2)}`);
+  });
+}
+
+test('T-541: el modo del bondi lo lee solo bondi.css', () => {
+  const otras = HOJAS.filter((h) => h !== 'src/styles/bondi.css' && leer(h).includes('data-bondi-pantalla'));
+  assert.deepEqual(otras, []);
 });

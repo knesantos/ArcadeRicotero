@@ -16,6 +16,8 @@ import * as skayboy from './skayboy/copy.ts';
 import * as masOMenos from './mas-o-menos/copy.ts';
 import * as recital from './recital/copy.ts';
 import * as bestiario from './bestiario/copy.ts';
+import * as bondi from './bondi/copy.ts';
+import * as sinConexion from './sin-conexion/copy.ts';
 import { FILAS } from './ponelos/filas.ts';
 import { textosVisibles as textosDeLasRedes, type Calendario } from './difusion/calendario.ts';
 import { textosDeLaSalida, type Salida } from './difusion/salida.ts';
@@ -75,6 +77,8 @@ const MODULOS: ReadonlyArray<readonly [string, Record<string, unknown>]> = [
   // que es la leccion de `dos-ejes`: un modulo que llega tarde al barrido pasa un tiempo
   // pareciendo auditado sin estarlo. Las cadenas salen de `CNT-17`..`CNT-19`.
   ['skayboy', skayboy],
+  // `D-94`, "Último bondi a Finisterre". Entra con el juego, por la misma lección.
+  ['bondi', bondi],
   // `US-10`, el del 2026-09-25. Entra con el juego, por la misma lección. Las cadenas son
   // de `CNT-25`; las preguntas de los datos a mano viven en el JSON y las mira el recolector
   // del banco, más abajo.
@@ -84,6 +88,8 @@ const MODULOS: ReadonlyArray<readonly [string, Record<string, unknown>]> = [
   ['recital', recital],
   // `D-73`: el bestiario redondo. Entra con la página, por la lección de `dos-ejes`.
   ['bestiario', bestiario],
+  // `D-100`: ponerlo en el teléfono y jugar sin señal.
+  ['sin-conexion', sinConexion],
 ];
 
 /*
@@ -360,6 +366,10 @@ test('voz 4.1: la linea grande no pasa de ocho palabras', () => {
     // lo notó `contenido` al escribir el undécimo (`CNT-26`).
     ...Object.entries(sitio.LUGARES).map(([k, v]) => [`lugar ${k}`, v] as [string, string]),
     ...Object.entries(quiz.TRAMOS).map(([k, v]) => [`quiz tramo ${k}`, v.titulo] as [string, string]),
+    // `T-535`: la línea que canta del resultado de "Adiviná el tema" (con la nueva, `oido`) y
+    // las puertas del que sacó poco. Las dos son registro 1 y no estaban en esta lista.
+    ...Object.entries(tema.TRAMOS).map(([k, v]) => [`tema tramo ${k}`, v] as [string, string]),
+    ...Object.entries(sitio.PUERTAS).map(([k, v]) => [`puerta ${k}`, v] as [string, string]),
     // `T-167` del ciclo 10. Los seis `h1` de portada faltaban en esta lista, y no por
     // olvido: sumarlos rompia el build por **una sola linea** — el `h1` del quiz, que
     // tenia diez palabras. Cerrar el auditor dejando afuera al unico que fallaba habria

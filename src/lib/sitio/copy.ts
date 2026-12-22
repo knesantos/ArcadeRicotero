@@ -12,6 +12,7 @@
 
 import type { Disco } from '../letra/discos.ts';
 import type { Mes, RotuloDeTaco } from './almanaque.ts';
+import { CASETE as CASETE_BONDI } from '../bondi/copy.ts';
 import { CASETE as CASETE_SKAYBOY } from '../skayboy/copy.ts';
 import { ENTRADA as ENTRADA_BESTIARIO } from '../bestiario/camino.ts';
 
@@ -251,6 +252,20 @@ export const JUEGOS: readonly Casete[] = [
     accion: 'JUGÁ',
   },
   {
+    // `IDEA-04`, `D-94`: el plataformas de vereda sobre la letra de «Gualicho». La copia vive
+    // en `bondi/copy.ts`, como la de Skayboy: acá se reusa. Va pegado al otro juego de saltar.
+    titulo: CASETE_BONDI.titulo,
+    baja: CASETE_BONDI.baja,
+    // Viste *Último bondi a Finisterre*, que es de donde sale el tema y hasta el nombre: la
+    // variante `discos` es esa tinta (`--cat-discos`).
+    variante: 'discos',
+    // El detalle ampliado de la tapa. El bondi interplanetario ya es de "Adiviná la tapa" y
+    // `D-49` no deja repetir una pieza en el portal.
+    arte: '/tapas/detalle/ultimo-bondi-a-finisterre-zoom.jpg',
+    href: '/juegos/ultimo-bondi/',
+    accion: 'JUGÁ',
+  },
+  {
     titulo: 'Completá la letra',
     baja: 'Lo tenés en la punta de la lengua. Falta una palabra del verso y hay cuatro para elegir.',
     variante: 'letras',
@@ -278,7 +293,10 @@ export const JUEGOS: readonly Casete[] = [
   },
   {
     titulo: 'Preguntas ricoteras',
-    baja: 'Ocho preguntas y ninguna piadosa. Historia, discos, letras y mitología, en dos minutos.',
+    // `T-535`: decía "Ocho preguntas y ninguna piadosa […] en dos minutos". Desde `BR-19` la
+    // partida no son ocho: es el banco entero, hasta que se apagan las tres vidas. La promesa
+    // dice lo que hay, que es además lo que dice la portada del juego (`quiz/copy.ts`, A2').
+    baja: 'Tres vidas y ninguna pregunta piadosa. Historia, discos, letras y mitología: arranca fácil y dura lo que aguantes.',
     variante: 'marca',
     // *Oktubre* entero: es el disco que viste la portada y la sección de marca (`D-19`), y el
     // del mes en que se cambió (`D-49`).
@@ -543,6 +561,19 @@ export const CARATULA = {
   /* "Los otros casetes" decía algo falso: la lista trae también el de la página, marcado
      (`UX-35` §6.5). */
   lista: 'Los casetes',
+} as const;
+
+/**
+ * La puerta del que sacó poco (`T-535`, `lib/puerta.ts`).
+ *
+ * Un resultado bajo no puede ser un callejón: al lado de la línea que canta va un enlace a
+ * algo concreto. Registro 1: imperativo voseado, ocho palabras como techo, sin punto final
+ * porque es un enlace. El primero lleva al artículo del disco de lo que se falló; el segundo,
+ * al juego que se juega mirando, cuando lo que se falló no tiene disco.
+ */
+export const PUERTAS = {
+  alDisco: 'Entrá al disco que se te escapó',
+  aLasTapas: 'Probá con las tapas',
 } as const;
 
 export const REDONDOPEDIA = {

@@ -7,9 +7,17 @@
 
 **Última actualización:** 2026-12-21
 
+> ## 🎸 ¿QUÉ TIPO DE RICOTERO SOS?: RESPUESTAS QUE CONTESTAN (2026-12-21) — `D-105`
+>
+> **Sin integrar**, rama `worktree-ricotero-respuestas`. Pedido del usuario: había respuestas que no se entendían o no tenían que ver
+> con la pregunta, y la de la merca no decía si aceptabas. Vuelta 8 del banco (`src/data/dos-ejes.json`): 28 de 30 ítems
+> reescritos. El fernet, el porro y la merca ahora se aceptan o se pasan de frente, las dos bien (aceptar = luz, pasar =
+> oscuridad). `D-105` enmienda `D-62` puntos 2 y 3 (`D-103` y `D-104` los tomó el PR #130). Falta: que `contenido` ponga
+> al día `CNT-31` si quiere.
+
 > ## 🖥️ LOS JUEGOS EN GRANDE EN LA COMPUTADORA (2026-12-21) — `D-107`
 >
-> **Sin commitear**, rama `difusion/salida`. Pedido del usuario: en streams los juegos y la letra se veían chicos. Desde
+> **En `main`** por el PR #134, rama `difusion/salida`. Pedido del usuario: en streams los juegos y la letra se veían chicos. Desde
 > 64 rem la letra crece con la ventana, la hoja pasa de 608 a 1426 px (a 1920) y cada juego se parte en dos columnas:
 > lo que se mira y lo que se contesta. Skayboy llega a ×8. El teléfono no cambió. Todo en `src/styles/escritorio.css`,
 > más `tokens.css` y `skayboy.css`. Ojo al integrar: `worktree-skayboy-niveles` toca el menú de Skayboy (18 niveles) y
@@ -18,7 +26,7 @@
 
 > ## 🕹️ EL REEL DE LOS ESTRENOS (2026-12-21) — `DIF-39`
 >
-> **Sin commitear**, rama `difusion/salida`. Pedido del usuario: anunciar Toxi Taxi, Alien Duce invaders y los niveles
+> **En `main`** por el PR #134, rama `difusion/salida`. Pedido del usuario: anunciar Toxi Taxi, Alien Duce invaders y los niveles
 > nuevos de otros juegos. `scripts/reels/estreno.mjs` (con `estreno/juegos.ts` y `estreno/armar.mjs`), `npm run reels --
 > estreno DIF-39`, 27,5 s: cada pedazo es el juego corriendo con su piloto, no una captura. Los niveles son las cuatro
 > cuadras de Último bondi (`BON-06` a `09`) y los seis de Skayboy (`NIV-13` a `18`). El código sale de las ramas
@@ -28,13 +36,13 @@
 
 > ## 🖼️ FONDOS PARA HISTORIAS CON LA MARCA (2026-12-21) — `DIF-37`
 >
-> **Sin commitear**, rama `difusion/salida`. Diez fondos de 1080x1920 en `public/redes/fondos/`, que imprime
+> **En `main`** por el PR #134, rama `difusion/salida`. Diez fondos de 1080x1920 en `public/redes/fondos/`, que imprime
 > `node scripts/redes/fondos.mjs`: JUGÁ con hueco para la pegatina de enlace, buzón de ideas, encuesta, tres lisos y
 > cuatro con la tinta de un disco. Para qué es cada uno: `Docs/DIFUSION/DIF-37-fondos-de-historia.md`.
 
 > ## ♾️ EL REEL DE «JUGÁ SIN FIN» (2026-12-21) — `DIF-38`
 >
-> **Sin commitear**, rama `difusion/salida`. Pedido del usuario: anunciar el modo infinito de Adiviná el tema (`D-98`, ya
+> **En `main`** por el PR #134, rama `difusion/salida`. Pedido del usuario: anunciar el modo infinito de Adiviná el tema (`D-98`, ya
 > publicado) para los más manijas. `scripts/reels/sinfin.mjs`, `npm run reels -- sinfin DIF-38`, 28 s: la polilla del
 > bestiario dice «Un tema más y me voy» a la 01:12, saca 23 temas cada vez más rápido y a las 05:45 gastó las cinco
 > fichas. De fondo, Motorpsico en 8 bits donde no suenan los temas. En el calendario, borrador, para el 6/1 a las 21.
@@ -43,7 +51,7 @@
 
 > ## 🎵 TEMAS EN 8 BITS: INVENTARIO Y ROTACIÓN EN LOS REELS DE JUEGOS (2026-12-21)
 >
-> **Sin commitear**, rama `difusion/salida`. Pedido del usuario: tenerlos en el inventario e ir variándolos en los juegos.
+> **En `main`** por el PR #134, rama `difusion/salida`. Pedido del usuario: tenerlos en el inventario e ir variándolos en los juegos.
 > Tres recortes nuevos en `scripts/reels/8bits/`: Motorpsico y otra versión de El pibe de los astilleros (8 Bits Robot) y
 > La bestia pop (Argent 8Bit). `serie.mjs` lista cada versión con su autor y reparte: `DIF-16` El pibe, `34` Motorpsico,
 > `14` La bestia pop, `17` El pibe (la otra), `13` Motorpsico, `10` La bestia pop; un reel nuevo toma el que le toca por
@@ -51,17 +59,9 @@
 > **Los mp4 ya grabados no cambiaron**: siguen con El pibe hasta que se rehagan con `SOLO_AUDIO=1` y se reemplacen en el Drive.
 > Más temas: las listas de `@8bitsrobot`, Rock Nacional en 8 Bit y el disco «Version Arcade (Vol. 1)» de Argent 8Bit.
 
-> ## 🎸 ¿QUÉ TIPO DE RICOTERO SOS?: RESPUESTAS QUE CONTESTAN (2026-12-21) — `D-105`
->
-> **Sin commitear**, rama `difusion/salida`. Pedido del usuario: respuestas que no se entendían o no tenían que ver con
-> la pregunta, y la de la merca no decía si aceptabas. Vuelta 8 del banco (`src/data/dos-ejes.json`): 28 de 30 ítems
-> reescritos. El fernet, el porro y la merca ahora se aceptan o se pasan de frente, las dos bien (aceptar = luz, pasar =
-> oscuridad). `D-105` enmienda `D-62` puntos 2 y 3. 79 tests del juego en verde. Falta: jugarlo en el celular y que
-> `contenido` ponga al día `CNT-31` si quiere.
-
 > ## 🏷️ STICKERS CON QR PARA BARES (2026-12-21)
 >
-> **Sin commitear**, rama `difusion/salida`. `scripts/redes/stickers.mjs` deja las piezas de 10 × 15 cm (más 3 mm de
+> **En `main`** por el PR #134, rama `difusion/salida`. `scripts/redes/stickers.mjs` deja las piezas de 10 × 15 cm (más 3 mm de
 > sangrado) en `public/redes/stickers/{negro,blanco}/`, en PDF vectorial y PNG a 300 ppp. Tres completos (logo,
 > pregunta en la letra de Luzbelito, QR, grito, pie con el logo de Instagram): "Adiviná el tema", el bestiario
 > ("Conocé el universo de Patricio Rey.") y la portada ("¿Cuánto sabés de los Redondos?"). Dos simples (logo, QR y
@@ -73,7 +73,7 @@
 
 > ## 🌀 ADIVINÁ LA TAPA DE CUATRO MANERAS (2026-12-20) — `D-102`
 >
-> Rama `difusion/salida`, commiteado aparte del resto. La portada elige el modo: **imprenta** (la tapa entera tinta por tinta,
+> **En `main`** por el PR #134, rama `difusion/salida`. La portada elige el modo: **imprenta** (la tapa entera tinta por tinta,
 > la más fácil), **detalle** (el zoom de siempre), **remolino** (retorcida) y **colores** (una barra con sus tintas por
 > proporción, la más brava). Una cinta tapa el título en la imprenta (`src/data/tapa-cintas.json`).
 > Código en `src/lib/tapa/{modos,remolino,colores}.ts` y `src/scripts/partida-tapa.ts`. Tests, `check` y `build`
@@ -83,14 +83,55 @@
 
 > ## 🪰 ADIVINÁ LA TAPA: LA MOSCA SE JUEGA Y SE REVELA CON LA MISMA CARA (2026-12-19)
 >
-> **Sin commitear**, rama `difusion/salida`. El usuario vio que `TP-010` mostraba un pedazo de la contratapa y al acertar
+> **En `main`** por el PR #134, rama `difusion/salida`. El usuario vio que `TP-010` mostraba un pedazo de la contratapa y al acertar
 > imprimía el frente rojo. Ahora el zoom sale del frente (el haz de luz sobre la gente), con el crédito "autoría sin
 > confirmar", como en la Redondopedia. `encuadre.test.ts` exige que los diez zooms salgan de la misma imagen que se revela.
 > 2478 tests, `check` y `build` en verde, jugado en 375 px. Sigue abierto `RES-44`: quién firma esa tapa.
 
+> ## 📲 EL FICHÍN EN EL BOLSILLO (2026-12-18) — `D-100`, `D-101`, `T-547`
+>
+> **En `main`** por el PR #129 (fusión `e1e5f3e`, 2026-12-20), rama `worktree-sin-conexion`. El sitio se pone en la pantalla de inicio como una app y los once juegos
+> se bajan (15 MB) para jugar sin señal, «Adiviná el tema» incluido. Todo pasa en `/llevatelo/`; se entra desde la tercera
+> cinta del portal. Solo se baja si la persona toca el botón.
+>
+> - **Falta probarlo en un iPhone y en un Android de verdad.** En iPhone la bajada se hace desde el ícono, no desde Safari.
+> - El reel que lo cuenta es `DIF-33`, en esta misma rama: uno solo para iPhone y Android, a pedido del usuario
+>   (`scripts/reels/bolsillo.mjs`, `public/redes/DIF-33.mp4`, borrador en `calendario.json`). **No puede salir hasta que esto
+>   esté publicado.** La fecha (26-12) es tentativa.
+> - Los pasos para instalarlo se corrigieron el mismo día: la ayuda oficial de Apple y de Chrome no alcanza. Mandan las
+>   pantallas de verdad (fuentes en `src/lib/sin-conexion/copy.ts`): «Ver más» en iPhone, tres rayitas en iOS 27, y
+>   «Agregar a la pantalla principal» → «Instalar» en Android. **Falta seguirlos en un iPhone y un Android reales.**
+> - **Música de 8 bits (`D-101`):** «Ji ji ji», de una compilación que trajo el usuario, suena en «Último bondi» (la partida),
+>   en «Skayboy y Poligirl» y en el reel. Falta escucharla en un teléfono, para el volumen, y el nombre del canal para el crédito.
+> - De paso: el sello «CINCUENTA» del afiche de diciembre se salía del marco a 375 px; ahora entra.
+
+> ## 🔒 TOXI TAXI (#122) Y ALIEN DUCE INVADERS (#124): NO SE INTEGRAN TODAVÍA (2026-12-18)
+>
+> Decisión del usuario, textual: *"el toxi taxi y el space invader que todavia no sean accesibles al publico, no los probe
+> bien aun"*. Los dos PR quedan abiertos y no se fusionan hasta que él los pruebe y lo pida. También sigue sin integrar
+> el #126 (por fuera de la banda: falta el audio, y tiene que cambiar su
+> `D-98`, que ya es de «Jugá sin fin»).
+
+> ## ♾️ «JUGÁ SIN FIN» EN ADIVINÁ EL TEMA (`D-98`, `T-546`, 2026-12-18)
+>
+> **Entra a `main` por el PR #125** (2026-12-18), rama `worktree-tema-infinito`. Pedido del usuario: *"un modo infinito, que te siga tirando
+> temas para adivinar hasta que erres 5 veces [...] la gracia es más que nada ver qué tan lejos llegan"*.
+>
+> - Segundo botón en la portada, **«Jugá sin fin»**: el pozo entero sin repetir, de lo fácil a lo difícil, hasta
+>   gastar **cinco fichas**. Arriesgar mal se come una; pedir más audio no, solo baja lo que vale el tema; pasar en
+>   el último escalón también se come una. La cifra grande del resultado es cuántos temas sacaste, y la mejor
+>   corrida queda en el aparato (`localStorage`). Lógica en `src/lib/tema/sin-fin.ts` con su test.
+> - Textos del hilo principal (`SIN_FIN` en `tema/copy.ts`), sin el visto de `contenido`.
+> - **Verificado:** `sin-fin.test.ts` (14), `npm test`, `npm run check` y `npm run build` en verde; en el navegador a
+>   375 × 812 (build + vista previa): pasar no cuesta, errar sí, pasar en el último escalón cuesta una sola, la quinta
+>   cierra el tema en el acto, dos aciertos suman 100 + 80, el resultado y la marca guardada. Revisión independiente
+>   (`revisor`, Sonnet): sin bugs de estado; se arreglaron el doble aviso al lector y el texto de compartir con 0 temas.
+> - **Queda:** nadie lo jugó con sonido ni en un teléfono de verdad (el panel estaba oculto: las animaciones no se
+>   vieron correr); la banda pegada de la portada quedó más alta con el segundo botón, sin medir si molesta.
+
 > ## 🎬 LOS REELS, ENCUADRADOS PARA EL CELULAR, Y EL DEL RETO (2026-12-18) — `DIF-34`
 >
-> **Sin commitear**, rama `difusion/salida`. Pedido del usuario: *"asegurate que los reels estén bien grabados y
+> **En `main`** por el PR #134, rama `difusion/salida`. Pedido del usuario: *"asegurate que los reels estén bien grabados y
 > encuadrados"*, *"siempre centrado y prolijo"*, *"evitar que tapen textos"*, y *"que grabes el reel de presentación de
 > los retos con el drácula con tacones desafiando a Barbazul"*.
 >
@@ -117,9 +158,28 @@
 >   Cuando salga uno, su carpeta va a `Ya salieron`.
 > - **Nada publicado por Claude**: no hay clave de Buffer; lo sube el usuario. Lo ya publicado no se puede reemplazar.
 
+> ## 🏁 EL RETO DE «ADIVINÁ EL TEMA» (2026-12-17) — `D-97`, `T-545`
+>
+> **Entra a `main` por el PR #123** (2026-12-18), rama `worktree-reto-tema`, a pedido del usuario (*"Probalo e integralo"*).
+> Al juntarlo con «Jugá sin fin» (`D-98`): la portada del reto no ofrece ese modo, y la corrida sin fin no ofrece "Retá".
+> Pedido del usuario: *"te reto a adivinar las mismas que yo a ver quién es más rápido"*, con una largada.
+>
+> - **Qué hay:** al terminar una vuelta, "Retá a alguien" arma un link con los mismos temas, en orden, el escalón y el
+>   tiempo en décimas de cada uno, y el nombre opcional. Quien lo abre ve "Santi te reta", toca "Largá" (3, 2, 1, Ya),
+>   juega con los dos relojes a la vista y termina en el duelo: gana el que suma más puntos y, si empatan, el más rápido.
+>   Después, "Devolvele el reto". Código en `src/lib/desafio.ts` (el link), `src/lib/tema/reto.ts` (el duelo),
+>   `RETO` en `src/lib/tema/copy.ts`, la isla `src/scripts/partida-tema.ts` y `src/styles/juego.css`.
+> - **Verificado:** `reto.test.ts`; el recorrido entero en Edge sin ventana a 430 × 860 (link roto, portada, cuenta,
+>   relojes, duelo, link de vuelta copiado). Ahí apareció la tarjeta que asoma tapando el rótulo del nombre, y se arregló.
+>   `npm test` (2782), `check` y `build` en verde.
+> - **Al integrar (2026-12-18):** ida y vuelta entera a 375 × 812 en Chromium sin ventana, con aciertos de los dos lados:
+>   ganar, perder, desempatar por reloj, devolver el reto, links rotos y "Otra vuelta". `npm test` (2819), `check` y `build`.
+> - **Falta:** probarlo en un teléfono con sonido y con `navigator.share` de verdad, y el visto de `contenido` a los
+>   textos de `RETO`.
+
 > ## 🕹️ LOS REELS DE JUEGOS Y EL DEL BESTIARIO, EN EL IDIOMA DE `DIF-32` (2026-12-17)
 >
-> **Sin commitear**, rama `difusion/salida`. Pedido del usuario: *"actualizá los textos, tipografías y efectos de los
+> **En `main`** por el PR #134, rama `difusion/salida`. Pedido del usuario: *"actualizá los textos, tipografías y efectos de los
 > videos viejos teniendo el de agradecimiento como referencia"*, *"solo los de presentación de juegos"*, *"y del
 > bestiario"*, y *"que en la plantilla del final esté el IG, con un ícono que se note que es de Instagram"*.
 >
@@ -175,7 +235,7 @@
 
 > ## 🧛 GRACIAS POR JUGAR: ES EL POGO MÁS GRANDE DEL MUNDO (2026-12-17) — `DIF-32`
 >
-> **Sin commitear**, rama `difusion/salida`. Pedido del usuario: *"explotó Fichín Ricotero, entre ayer y hoy tuvimos 20 mil
+> **En `main`** por el PR #134, rama `difusion/salida`. Pedido del usuario: *"explotó Fichín Ricotero, entre ayer y hoy tuvimos 20 mil
 > visitantes. Armá un video que diga gracias por jugar"*, *"con la drácula con tacones"*; y después *"que no importe el
 > número, que cuanto más crezca menos importe […] no importa si somos pocos o muchos, es el pogo más grande del mundo"*.
 >
@@ -198,7 +258,7 @@
 
 > ## 🚌 IDEA NUEVA CON PRIORIDAD ALTA: EL MATAMARCIANOS DEL BONDI (2026-12-17) — `IDEA-17`
 >
-> **Sin commitear**, rama `difusion/salida`. Pedido del usuario: *"Agrega una idea de juego con bastante prioridad, un space
+> **En `main`** por el PR #134, rama `difusion/salida`. Pedido del usuario: *"Agrega una idea de juego con bastante prioridad, un space
 > invaders con la nave de bondi a finisterre"*. Guardada por `producto` en `PRD-backlog-ideas.md` y reservada en `Docs/IDS.md`.
 > Es la primera de las guardadas para promover a `US-XX` (`BR-16`). Distinta de `IDEA-04`: allá el bondi es la meta, acá es la
 > nave que dispara. Antes de promoverla: qué son los invasores, el sprite pixel de la nave (`D-41`), controles a una mano,
@@ -210,10 +270,54 @@
 > ficha de `IDEA-17` lo trata como guardado y nombra Kaplay. **Próximo paso:** fase 1 (promover a `US-`, controles, nombre)
 > en una rama nueva sobre `main`, llevando estos cambios, y reusar el molde de `D-94`.
 
+> ## 🚌 ÚLTIMO BONDI A FINISTERRE, EL PLATAFORMAS (2026-12-09) — `D-94`, `T-539`, `T-540`, `T-541`
+>
+> **La pantalla completa (`T-541`, 2026-12-09) — entra a `main` por el PR #121 (2026-12-18).** En la misma rama, después del PR #120: en un teléfono
+> "Jugá" clava el juego a la ventana, y de costado el marcador, los sellos y las teclas van encima del área, medio
+> transparentes. Sello `Pantalla completa` en cualquier lado (pide la del sistema), `Achicá` para salir. Es un modo de la
+> página como el de Skayboy (`ADR-10`), con atributo propio: `src/lib/bondi/pantalla.ts`, el bloque final de `bondi.css`,
+> y la segunda enmienda de `D-94`. Verificado con teléfono emulado (375 × 812, 740 × 360, 667 × 375) y en `npm test` (2791),
+> `check` y `build`. **Falta:** jugarlo con el dedo en un teléfono de verdad (la pantalla del sistema, el giro, la barra de
+> Safari), y el visto de `experiencia`.
+>
+> **Sin la banda de rodillo (2026-12-09).** En la misma rama, el usuario sacó de todo el sitio la banda de rodillo (*"no me
+> gusta esa banda en ningún lado del sitio"*): la costura que abría el pie de imprenta de cada pantalla y el separador
+> `.rodillo` de la portada, la Redondopedia, el bestiario y «en vivo». La regla quedó en la tabla de `diseno-marca.md`.
+> Falta sacarla también del lienzo de marca (hoja 07), que todavía la muestra.
+>
+> **Entra a `main` por el PR #120** (2026-12-09), desde el worktree `.claude/worktrees/ultimo-bondi` (rama `worktree-ultimo-bondi`,
+> sobre `main` en `7f9dc01`). Pedido del usuario: un plataformas sobre la letra de «Gualicho», en una vereda argentina, con
+> puntos y vidas; criterio de fin: *"que el juego se pueda jugar entero y se vea lindo"*.
+>
+> - **Qué hay:** `/juegos/ultimo-bondi/`, casete quinto del portal. Tres cuadras (`BON-01` noche, `BON-02` chaparrón, `BON-03`
+>   tormenta) que terminan colgándose del bondi; tres vidas, naipes que arman un full, birra, faso, gualicho, linyeras con
+>   fueguito como punto de vuelta. Código en `src/lib/bondi/` (mundo puro, niveles, piloto, figuras, pintor, sonido, textos),
+>   la isla `src/scripts/partida-bondi.ts`, la hoja `src/styles/bondi.css`, los niveles en `src/data/bondi.json` y 85 tintas
+>   `--bn-*` en `tokens.css`.
+> - **Verificado:** el piloto pasa las tres cuadras y alcanza los quince naipes (`src/lib/bondi/mundo.test.ts`); jugado de punta
+>   a punta por el piloto en el navegador a 375 × 812, y mirado a 1280 × 800. `npm test` (2752), `check` y `build` en verde.
+> - **Falta:** jugarlo con el dedo en un teléfono y escucharlo (nadie lo hizo); calibrar la dificultad con gente; pasar las
+>   tintas por el lienzo; el visto de `contenido` a los textos y el de `producto` a `IDEA-04`
+>   (`Docs/SUGERENCIAS/ultimo-bondi-para-producto.md`). Y subirlo, armar el PR y quitar el worktree.
+> - **Para mirarlo sin jugar:** en `npm run dev`, `window.bondi.pilotar(4)` en la consola juega la cuadra sola.
+> - **Extendido el mismo día (`T-540`, enmienda de `D-94`)**, pedido: *"extendelo y armale unas cinematicas con el tema que
+>   expliqeun el juego y la historia. Que tenga un final con su nuevo amor pero no pudiendo olvidar"*. Ahora son **cinco
+>   cuadras** (`BON-04` madrugada, `BON-05` amanecer) y **seis cinemáticas de catorce planos** (`src/lib/bondi/cine.ts`): la
+>   entrada que explica la historia y el juego, una antes de cada cuadra y el final en Finisterre, con la nueva al lado y el
+>   corazón viejo sentado en el murallón. **Suena el tema entero, por tramos** (`public/audio/temas/gualicho.mp3`, el mp3 que
+>   trajo el usuario, tal cual: 320 kbps y 11 MB, sin pasar por `generar-fragmentos` porque acá no hay `ffmpeg`): el arranque
+>   en el menú y un tramo distinto en cada cinemática, con los tiempos en `partes` de `bondi.json`. Si el archivo no está,
+>   suenan los dos pedazos de diez segundos de siempre. Una línea por plano, "Seguí" y "Pasá de largo"; la entrada sale
+>   sola la primera vez y después queda "Mirá la historia". `npm test` (2768), `check` y `build` en verde; los catorce
+>   planos mirados a 375 × 812 y el recorrido real probado. **Falta:** escucharlo (los cortes del tema están puestos por medición, no por oído; el
+>   volumen es `NIVEL_ENTERO` en `sonido.ts`), pasar el mp3 a 128 kbps, verlo
+>   corrido en un teléfono, y el visto de `contenido` a los textos
+>   (`Docs/SUGERENCIAS/ultimo-bondi-cinematicas-para-contenido.md`). En desarrollo, `window.bondi.cine('final')` abre una
+>   cinemática suelta, `window.bondi.plano(n, cuadro)` la deja en un plano y `window.bondi.parte('menu')` hace sonar un tramo.
 
 > ## 🎧 ADIVINÁ EL TEMA Y EL BESTIARIO, LAS ESTRELLAS DE LAS REDES (2026-12-03) — `DIF-13`, `DIF-10`, `DIF-15`
 >
-> **Sin commitear**, rama `difusion/salida`. Pedido del usuario: *"no me gustan como quedaron los videos, no se entiende bien
+> **En `main`** por el PR #134, rama `difusion/salida`. Pedido del usuario: *"no me gustan como quedaron los videos, no se entiende bien
 > las letras, que quede más claro, el juego estrella es adiviná el tema, vamos a centrarnos en ese y el bestiario redondo"*.
 >
 > - **`¿La sacás?`, reel nuevo** (`scripts/reels/decima.mjs`, `npm run reels -- decima DIF-XX <slug>`): sin fichín ni pixel,
@@ -234,7 +338,7 @@
 
 > ## 🎮 LOS REELS DEL FICHÍN, SEGUNDA VUELTA (2026-11-27) — `DIF-28` … `DIF-31`
 >
-> **Sin commitear**, rama `difusion/salida`. Pedido: *"mejoralos, primero analizalos… mínimo 10 mejoras sustanciales"*.
+> **En `main`** por el PR #134, rama `difusion/salida`. Pedido: *"mejoralos, primero analizalos… mínimo 10 mejoras sustanciales"*.
 > El análisis encontró hasta 3,8 s de silencio muerto al arranque y un 40 a 45 % de cada reel quieto (el acierto sostenido
 > y el cartel negro). Lo que cambió, en `tubo.mjs`, `jugador.mjs` y `mueble.mjs`:
 > 1. **Fondo de fichín** (`fondoDeSalon`): bajo, arpegio y platillo en onda cuadrada desde el primer cuadro hasta que entra
@@ -258,7 +362,7 @@
 
 > ## 🎮 EL JUEGO ENTERO EN LA PANTALLA DEL FICHÍN, Y DIF-15 CON 122 BICHOS (2026-11-26) — `DIF-15`, `DIF-28` … `DIF-31`
 >
-> **Sin commitear**, rama `difusion/salida`. Pedido del usuario: *"que todo el juego aparezca en el fichin, porque la consigna
+> **En `main`** por el PR #134, rama `difusion/salida`. Pedido del usuario: *"que todo el juego aparezca en el fichin, porque la consigna
 > abajo y el juego haciendose arriba no se entiende bien que esta pasando"*.
 >
 > - `mueble.mjs` gana `mueble({ alta: true })`: tubo de 268x324 sin tarjeta, tablero y puerta más abajo. El de siempre no
@@ -271,6 +375,102 @@
 >   `FFMPEG` = `AppData\Localfmpegfmpeg-master-latest-win64-gplinfmpeg.exe`, y para el bestiario
 >   `SITIO_LOCAL=http://[::1]:4321` con `npm run build` + vista previa.
 > - **Visto**: cuadros sueltos de DIF-15, DIF-28 y DIF-30. **No visto**: los videos enteros con sonido.
+
+> ## 🎯 LA PULIDA DE JUGABILIDAD, RONDAS 0 A 4 (2026-11-19/21) — `REV-24`, `T-531`..`T-535`
+>
+> **Criterio nuevo del usuario (2026-11-21), manda sobre todo lo de abajo:** *"no me gustaría que por querer integrar a los que
+> no saben nada empeoremos los juegos, prefiero que sea más de nicho, si entrás es porque te gustan los Redondos"*. El molinete
+> es acceso (sin cuenta, sin login), **no dificultad**. El usuario revisó cada cambio en el artifact
+> https://claude.ai/artifact/JuTNtKDVYWwrj9Wt2wDke9 (2026-11-30) y **revirtió tres**: vuelve "Te falta escuchar disco." a los
+> errores del quiz (`271c4f6`), el titular del resultado del tema vuelve a ser siempre el tiempo, y sale la salida a otro juego
+> para el que no puede poner sonido (`1ec722a`). **Todo lo demás queda**, incluidas las puertas a la Redondopedia en la
+> derrota, las 8 dificultades reclasificadas, el casete del quiz que ya no promete "ocho preguntas", y en el tema el veredicto
+> por tramos (con "Sacaste pocos, pero de oído."). `T-535` no tuvo crítico fresco.
+> - **`main` fusionado adentro** (`a6a531a`, 2026-11-30), con la pulida visual del PR #119 ya integrada. Choques resueltos: en
+>   `partida.ts` y `partida-tapa.ts` queda la pantalla nueva con los enganches del rebote y del alt (allá la lista es `listaEl`), y
+>   la tarjeta del tema de #119 calculaba el tramo con `tramo()` por su cuenta: ahora pasa por `veredicto.ts`, como la pantalla.
+>   Probado en la vista previa: en la tapa y el quiz nuevos, un clic a los 60 ms de la pregunta no contesta y a los 680 ms sí.
+>
+> **Integrado** en `main` por el PR #118 (rama `worktree-pulida-jugabilidad`, a pedido del usuario el 2026-11-30: *"integra todo"*). Pedido del usuario del 2026-11-19 (la idea está
+> anotada en "Ideas guardadas" del `ESTADO.md` del checkout principal, todavía sin commitear ahí): siete perfiles critican los cuatro juegos; Opus orquesta y audita, Fable construye, un crítico fresco
+> juega cada ronda.
+>
+> - **Ronda 0 (`T-531`, `REV-24`)**: tres críticos Sonnet, siete perfiles anotados por separado, en el build real a 375×812.
+>   Hallazgos, plan de rondas y el arranque medido de los 95 mp3 en `Docs/REVISIONES/REV-24-pulida-jugabilidad/`.
+> - **R1, Completá la letra (`T-532`)**: los distractores de los listos se eligieron a mano para que suenen a la palabra (misma
+>   clase, número, género, sílabas, rima): `src/data/letra-distractores.json`, que manda sobre `generar-letra.mjs` (una corrida
+>   ya no la pisa; sin curar o con `baja`, el verso queda en borrador). **69 listos** (piso de `US-03`: 15); bajaron `CL-274`,
+>   `CL-1158` y `CL-1213` (la respuesta se completaba sola). Una ronda ya no trae dos versos del mismo tema (`armarRonda` con
+>   `grupo`; el quiz sin cambios, medido en 6000 rondas idénticas).
+> - **R2, Adiviná el tema (`T-533`)**: cada corte arranca en su primer sonido real (−30 dB; `inicioSeg` en el manifiesto v3,
+>   medido con `npm run medir-fragmentos`, envolventes en el repo y test que las recalcula). **88 temas en el sorteo**: salen
+>   `sheriff`, `susanita`, `criminal-mambo`, `murga-de-la-virgencita`, `gualicho`, `el-lobo-caido` y `dr-saturno` hasta que se
+>   recorten de los masters. El sexto paso es **"el resto"** (desde el arranque, igual para todos). "Pasá (+0,4 s)" pasó a "Dame
+>   0,4 s más"; el que no puede poner sonido tiene una salida a *Adiviná la tapa*, tocable (48 px).
+> - **R3, lector de pantalla y doble toque (`T-534`)**, cortado para no chocar con `pulida/juegos-ui` (rama **local** de otra
+>   sesión que rediseña las cuatro `partida-*.ts` y **ya trae** `role="status"` en el acierto/error de letra y tapa y el hueco de
+>   la letra leído "falta una palabra": eso no se hizo acá). Entró: los 10 recortes de *Adiviná la tapa* con descripción para quien
+>   no ve, sin nombrar el disco (`CTR-05` v2, test que falla si regala el título); la guarda del rebote (`src/lib/sitio/rebote.ts`:
+>   400 ms sin clic de puntero sobre las opciones nuevas en quiz y tapa; teclado y lector pasan siempre), y el tema que anuncia el
+>   errado y la revelación (`anunciar.ts`). Enganches en las islas: 2, 3 y 6 líneas. El crítico fresco probó el rebote a 50, 300 y
+>   500 ms; corregido después `TP-008` ("pelaje" empujaba al lobo). **Hasta que entre `pulida/juegos-ui`, la tapa y la letra
+>   siguen sin anunciar el acierto en esta rama.** Al fusionar las dos: choques triviales en `partida-tapa.ts` (el alt, y la lista
+>   se llama `listaEl` allá) y en el `append` de `partida.ts`; los tests de enganche fallan si se pierde alguna línea.
+> - **Descartado, con el porqué**: los distractores sinónimos (*toalla* por *esponja*, *aguantar* por *soportar*) **se quedan**:
+>   engañan al que no sabe y nunca al que sabe. Medido: ningún distractor se canta en el mismo tema después de las mismas palabras.
+> - **Verde, con `main` adentro:** `npm test` 2732/2732 (el `D-91/t6` del bestiario ya lo arregló `main`), `astro check` 0
+>   errores, `astro build` 200 páginas. Visto a 375 px en la vista previa; **no oído en un teléfono**.
+> - **Para sus dueños**: Montevideo 1989/1990 (`TP-005` contra `QZ-066`), `TP-010` y `QZ-053` en
+>   `Docs/SUGERENCIAS/HILO-para-investigador-y-contenido-pulida-jugabilidad.md`; CTR-03 v3 y la curaduría de letra, en sus
+>   `HILO-` para `arquitectura` y `contenido`. **Falta un `D-`** que registre "el resto" y la curaduría que manda sobre el generador.
+> - **El top 5 que queda**, en orden: (1) el foco al cambiar de pantalla en letra, tapa y tema (queda en BODY y el lector pierde el
+>   lugar), mejor hecho **sobre** `pulida/juegos-ui` una vez integrada; (2) `T-535` los molinetes del que llega sin idea ("Te falta escuchar
+>   disco", las fáciles que no lo son, el tiempo en grande en el resultado del tema, una salida visible en cada partida); (3)
+>   `T-536` el que vuelve: preferir lo no visto, guardado en el navegador; (4) ganancia por fragmento (hay 15 dB entre temas;
+>   rescata `dr-saturno`); (5) el "Escuchá" que queda en ▶ sin texto al enfocar el buscador (toca `juego.css`, que otra sesión
+>   tiene abierto en `pulida/juegos-ui`).
+
+> ## 🎮 LOS DIEZ JUEGOS, PULIDOS (2026-11-17 a 2026-11-21) — `D-92`, `T-537`
+>
+> **Integrado** en `main` por el PR #119 (rama `pulida/juegos-ui`, sobre `main` en `bea8712`). Pedido del usuario: *"una ronda de pulida y subida de nivel de los juegos, a nivel
+> ui/ux [...] manteniendo la estetica y nuestra alma"*, *"que giren las ruedas del cassete"* y *"al menos 3 rondas por juego"*.
+>
+> - **Tres rondas por juego**, en el orden del menú. Construyó Fable (un agente por juego) y auditó el hilo principal con capturas
+>   antes y después. Una o dos rondas por commit.
+> - **El objeto de cada bajada es el protagonista**: el casete, la noche, el papel, el mueble del fichín, la pintada, la batea, la
+>   ficha, la mesa de serigrafía, las fichas y la hoja del setlist. La tabla está en `D-92`.
+> - **Gramática común**: sello grande que deja la marca chica, ficha con "Seguí" adentro, cierre que se adelanta con `click`,
+>   `.pie-resultado` con tarjeta que asoma, `conPuntero`, interruptor de ruidos (`efectos.ts`) y tarjeta propia por juego.
+> - **Piezas nuevas**: `src/scripts/jugo.ts`, `src/lib/audio/efectos.ts` y `scripts/mirar-juego.mjs` (recorrido por juego, tiras,
+>   ráfagas y diez tamaños). Correlo desde PowerShell: desde Git Bash el navegador dejó de arrancar.
+> - **Lo que hay que saber**:
+>   - Nadie escuchó los ruidos ni jugó con dedo en un teléfono real.
+>   - Hay cuadros largos sin aislar en el quiz, en el recital y en Completá la letra.
+>   - Hay tokens que no pasaron por el lienzo y textos sin el visto de `contenido`.
+>   - Las enmiendas a `D-69`, `D-71`, `D-32`, `UX-22`, `UX-34` y `D-48` están dichas en `D-92`, pero los documentos de cada rol no
+>     se pusieron al día.
+> - **Choque anunciado**: `worktree-pulida-jugabilidad` (`T-531`…`T-536`) toca `partida-tema.ts`, `partida.ts`, `partida-letra.ts`
+>   y `partida-tapa.ts`. La segunda rama que se integre va a tener que resolverlo.
+> - **Verde:** `npm test` 2636/2636 (`D-91/t6` de `aire.test.ts` ahora normaliza los fines de línea: buscaba `'</svg>
+'` y en Windows el archivo llega con CRLF), `npm run check` 0 errores, `npm run build` verde con 200 páginas.
+
+> ## 🔦 EL BESTIARIO, REGIÓN POR REGIÓN, Y EL PLANO CON SUS TÍTERES (2026-11-17) — `D-91`, `T-530`
+>
+> **Sin integrar**: rama `worktree-bestiario-tres-ambientes`, sobre `main` en `57bdae8` (con `main` fusionado en `bea8712`). Pedido
+> del usuario: *"hacer las vueltas en 3 ambientes máximo [...] pulirlos al máximo y luego pasar a otros tres"* y *"pasa a otro
+> entorno [...] hasta que hayan sido auditados todos al menos 1 vez"*. Construyó Fable; el hilo principal auditó cada vuelta con
+> capturas antes y después.
+>
+> - **Las trece regiones pasaron al menos una vuelta**, de a tres: monte, pastura y ruta (4 vueltas); galpón, infierno y mesa (5);
+>   astilleros, Cybersiberia y árbol (4); techos, bajo y templo (3); la prisión (2). El velo de llegada ahora sí es carga.
+> - **El plano** (4 vueltas): dos títeres por zona (*"maximo 2"*, pedido del usuario), los trece protagonistas redibujados en cartón
+>   recortado con pose propia, nubes solo por el borde, la llegada en una línea y el contador, y el cielo que se cierra al tocar una región.
+> - **No toca lo de `T-529`** (rama `claude/bestiario-rocambole-3238c6`): ni los recintos que esa rama reescribió ni `figuras.ts`.
+>   Tests afirman que los lugares de sus títeres siguen libres. Cuando se integre, reimprimir sus pisos y mirar los títeres contra lo nuevo.
+> - **Memoria** de imágenes, contra `main`: entre +1,0 % (Cybersiberia) y +13,1 % (el plano); techo propio +20 %.
+> - **Verde:** `npm test` 2523, `astro check` 0 errores, `astro build` 200 páginas.
+> - **Visto en capturas, no en un teléfono real.** Falta: las trece segundas figuras del plano, el cierre de nubes visto con un toque
+>   real, una medición de cuadros con la PC tranquila (el control casi nunca cayó en banda).
 
 > ## 🎮 CADA JUGADOR JUEGA SU JUEGO EN EL FICHÍN (2026-11-17) — `DIF-28` … `DIF-31`, `DIF-04`
 >
@@ -289,6 +489,28 @@
 > - **Las fotos de perfil** (pedido: *"hacé también las fotos de perfil"*): `perfil.jpg` es la ficha acuñada con la FR coronada y
 >   `banner-x.jpg` la marquesina del mueble (`npm run redes -- perfil`). Reemplazan a la FR redonda sola; vistas a 80 px.
 > - **Verde:** `npm test` 2477, `npm run check` 0 errores, `redes validar` OK.
+
+> ## 🎪 DIEZ ROCAMBOLESCAS: OPUS PLANIFICA Y CRITICA, FABLE DIBUJA (2026-11-16) — `D-73` enmienda 29, `T-529`
+>
+> **Sin integrar**: rama `claude/bestiario-rocambole-3238c6`, sobre `main` en `57bdae8`, PR abierto. Pedido del usuario: *"Hace otra
+> sesion de diseño de bestias con opus como planificador y criticdor y fable como diseñador. Que sea bien creativo y rocambolesco."*
+> Diez que eran ojos o una cosa pintada pasan a títere: la **fiera más fiera** (no se dibuja: un collar de púas flotando en la jaula
+> abierta) y el **pajarito del Lavi-rap** (flaco, pelado, con el precio más grande que él) en la prisión; el **perro manso** (xilofón
+> de costillas numeradas) y el **gato que llamás con silbidos** (linyera en una señal de tren) en los techos; el **ángel guardián**
+> (la lona tendida mirando una percha vacía) en el árbol; los **camellos prestigiosos** (venden nieve en la nieve) en Cybersiberia;
+> el **as del Club París** (un naipe que cabe en la valija) en los astilleros; el **Sheriff** (tiro al blanco sin Alí Babá) en el
+> templo; los **nenes de oro** (dos trofeos de natación) en el bajo, y el **animal que no late** (embalsamado con una radio en el
+> pecho) en el monte.
+>
+> - El hilo principal (Opus) eligió, encargó, pidió dos o tres ideas por bestia, eligió la más fuerte y criticó a PNG en dos vueltas.
+>   Tres subagentes Fable dibujaron, animaron e imprimieron. Lo compartido lo integró el hilo principal.
+> - Se reimprimieron `prision-lejos`, `arbol-piso`, `arbol-lejos`, `cyber-piso`, `astillero-piso` y sus caminos. Del monte no se
+>   reimprimió nada: lo está rehaciendo otra sesión (`D-91`, `T-530`).
+> - **Visto**: cada una a PNG de cerca, en su recinto, en el camino y en la tira del toque, y las diez en el HTML armado con todas sus
+>   piezas. **No visto**: vivas en el navegador (el panel quedó trabado) ni en un teléfono de verdad.
+> - **Verde:** `npm test` 2537, `npm run check` 0 errores, `npm run build` 200 páginas. `elenco.test.ts` pasa de 70 a 80.
+> - **Falta** (`T-529`): mirarlas vivas y en un teléfono, que `contenido` lea las diez estampas, las tintas al lienzo, el roce del tren
+>   del gato con el Atila, los nenes chicos en el bajo. `prision-jaula.webp` y `prision-puerta.webp`, sin uso, se borraron con el OK del usuario.
 
 > ## 🎵 EL FICHÍN, SEGUNDA VUELTA: CADA JUGADOR CON SU TEMA (2026-11-16) — `DIF-04`
 >
@@ -359,7 +581,7 @@
 
 > ## 🧨 DOS REELS DE TÍTERES QUE JUEGAN (2026-11-16) — `D-81`
 >
-> **Sin integrar**: rama `difusion/reels-titeres`, sobre `main` en `57bdae8`. Pedido del usuario: *"videos de difusion que utilicen
+> **Integrada en `main` el 2026-11-16** (PR #115, commit de fusión `bea8712`), desde la rama `difusion/reels-titeres`, sobre `main` en `57bdae8`. Pedido del usuario: *"videos de difusion que utilicen
 > las marionetas y fondos del bestiario pero con una historia [...] mostrar el juego de adivinar el tema con alguna marioneta jugando,
 > errando y festejando"*, *"sin mostrar los nombres se entiendan que bestias son"* y *"armar un video de 0 con esos diseños"*.
 >
@@ -3850,7 +4072,6 @@ páginas**, validador `APTA` con los dos avisos de siempre. Rama `ciclo-13/que-n
 >   aire entre el botón y la franja.** Ya no es un rectángulo muerto —la hoja termina—, pero
 >   si alguna vez molesta, la salida es de maquetado y no de fondo.
 
-
 **Ciclo anterior:** **12 — CERRADO (2026-09-02).** Plan en `Docs/ORQ/ORQ-plan-ciclo-12.md`,
 tareas `T-195`..`T-210`, las dieciséis cerradas y ninguna cancelada. Lo pidió el usuario el
 2026-09-01: *"otro ciclo de ui/UX inmersivo, aún más creativo; tomá la mística y la estética
@@ -5637,7 +5858,6 @@ con `D-22` el archivo existe. **Al ir a buscar el verso apareció un agujero:** 
 letra— y en el mismo disco *Pogo* está igual y *El árbol del gran bonete* casi. Los tres son
 de cifraclub. Es la misma deuda que bloquea `IDEA-11` y que `US-03` ya paga con sus 226
 versos en borrador.
-
 
 ## Bloqueos abiertos
 

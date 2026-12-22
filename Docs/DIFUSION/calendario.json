@@ -320,6 +320,25 @@
         "video": "redes/DIF-39.mp4"
       },
       "alt": "Reel vertical con pedazos de cuatro juegos en pixel. Arranca con la pantalla partida, un taxi arriba y una oleada de invasores abajo, y el cartel «Dos fichines nuevos». En Toxi Taxi, visto desde arriba y de noche, el taxi levanta gente y cobra con una sombra violeta atrás: «No frenes», «Tu sombra viene pegada». En Alien Duce invaders una nave les tira a las filas que bajan: «Estás frito, angelito», y al final aparece un colectivo, «Del bondi a Finisterre». Después, con el sello «4 cuadras más», Último bondi a Finisterre: un pibe salta por los techos, por el barrio a oscuras, por la feria y frente al mar. Y con «6 niveles más», Skayboy y Poligirl, de a dos niveles por pantalla. Cierra con INSERT COIN tachado por una barra roja, «Fichines nuevos», «¿Con cuál arrancás?», la dirección del sitio y la cuenta de Instagram, @fichinricotero."
+    },
+    {
+      "id": "DIF-33",
+      "fecha": "2026-12-26T19:00:00-03:00",
+      "redes": [
+        "instagram",
+        "x"
+      ],
+      "estado": "borrador",
+      "x": "Se cortó la señal y el fichín sigue. Ponelo en la pantalla de inicio, bajá los juegos una vez y jugá sin conexión.\n\nGratis y sin cuenta.\n\nhttps://fichinricotero.com.ar/llevatelo/",
+      "instagram": "Se cortó la señal y el fichín sigue.\n\nAbrí el enlace de la bio en Safari o en Chrome: desde adentro de Instagram no se puede.\n\nEn iPhone: las tres rayitas al lado de la dirección (en iOS 26, los tres puntos), Compartir, Ver más, Agregar a Inicio, Agregar.\nEn Android: los tres puntos, Agregar a la pantalla principal, Instalar.\n\nDespués entrá desde el ícono, tocá Llevate el fichín y bajá los juegos. Son 15 MB, una sola vez, y Adiviná el tema anda sin conexión. Gratis y sin cuenta.\n\n#redondos #patriciorey",
+      "enlace": "https://fichinricotero.com.ar/llevatelo/",
+      "pieza": {
+        "disco": "gulp",
+        "titulo": "Llevate el fichín",
+        "bajada": "En la pantalla de inicio y sin señal.",
+        "video": "redes/DIF-33.mp4"
+      },
+      "alt": "Reel vertical con un teléfono dibujado: suena Adiviná el tema, se cae la señal y el juego sigue. Después muestra los pasos para poner el sitio en la pantalla de inicio, primero en iPhone con Safari y después en Android con Chrome, y cómo bajar los juegos desde el ícono. Cierra con el cartel Llevate el fichín y la dirección fichinricotero.com.ar."
     }
   ]
 }

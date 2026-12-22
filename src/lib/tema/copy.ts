@@ -18,7 +18,7 @@ export const PANTALLA_0 = {
   titulo: 'Adiviná el tema',
   subtitulo:
     'Con una décima te tiene que alcanzar. Si no, te damos más: medio segundo, dos, ' +
-    'cuatro, ocho, diez. Cuanto antes la pegues, más vale.',
+    'cuatro, ocho y el resto. Cuanto antes la pegues, más vale.',
   /**
    * La tabla de lo que vale cada escalón, impresa en la portada.
    *
@@ -68,7 +68,7 @@ export const PARTIDA = {
   escuchar: 'Escuchá',
   parar: 'Pará',
   /** Lo que anuncia el lector de pantalla cuando cambia el paso. */
-  pasoActual: (etiqueta: string) => `Tenés ${etiqueta} de audio`,
+  pasoActual: (deAudio: string) => `Tenés ${deAudio}`,
   buscar: 'Escribí el tema',
   /** El rótulo del botón de la cruz. Solo lo lee quien no ve la pantalla — y va en voseo
    *  igual: `D-17` no distingue entre texto a la vista y texto para el lector. */
@@ -80,11 +80,21 @@ export const PARTIDA = {
   arriesgar: 'Arriesgá',
   pasar: 'Pasá',
   /**
-   * El botón de pasar dice cuánto audio compra (`extraAlPasar`), como el juego de
-   * referencia. Pasar no es rendirse: es pedir más cinta, y el que llega sin idea tiene
-   * que saber que ese botón le da algo antes de apretarlo.
+   * El botón de pedir más audio dice lo que hace y cuánto da (`extraAlPasar`). Pedir no es
+   * rendirse: es pedir más cinta, y el que llega sin idea tiene que saber que ese botón le
+   * da algo antes de apretarlo.
+   *
+   * Decía "Pasá (+0,4 s)", calcado del "Skip (+1s)" del juego de referencia, y la gente que
+   * lo probó (`T-533`) lo leyó como **saltear el tema**: nadie quiere apretar un botón que
+   * parece tirar la pregunta. "Dame" dice quién le da qué a quién, en voseo y en cuatro
+   * palabras.
    */
-  pasarSuma: (extra: string) => `Pasá (+${extra})`,
+  pasarSuma: (extra: string) => `Dame ${extra} más`,
+  /**
+   * Del penúltimo paso al último no se promete una cantidad (`T-533`): lo que falta del
+   * fragmento depende de dónde arranca cada tema. El botón pide lo que hay.
+   */
+  pasarResto: 'Dame el resto',
   /** En el último intento no queda audio que comprar: pasar cierra el tema y lo muestra. */
   rendirse: 'Mirá cuál era',
   /** Lo que vale acertar en el paso en curso. Va al lado del audio que tenés. */
@@ -94,10 +104,27 @@ export const PARTIDA = {
    * elegir: gastar un intento en algo que ya sabés que no es no le sirve a nadie.
    */
   yaProbado: 'Ya lo probaste',
-  pasado: 'Pasaste',
+  /** El renglón de un intento gastado en pedir audio. Va con el botón: "Dame… más". */
+  pasado: 'Pediste más',
   /** El renglón de un intento fallado. El título es el que eligió el jugador. */
   fallado: (titulo: string) => titulo,
   ultimoIntento: 'Último intento',
+  /**
+   * El interruptor de los ruidos de interfaz (las teclas, el golpe, el sello). El botón dice
+   * lo que va a hacer el toque. No apaga la música.
+   */
+  ruidosApagar: 'Apagá los ruidos',
+  ruidosPrender: 'Prendé los ruidos',
+  /**
+   * La racha: dos o más temas sacados uno atrás del otro. Va de sello en la cabecera, al lado
+   * de las casillas. Registro 1, corto: es lo que se dice en la tribuna cuando salen seguidas.
+   */
+  racha: (n: number) => `${n} al hilo`,
+  /**
+   * Lo que dice la cabecera con el tema ya revelado, en el lugar de los intentos que quedan:
+   * cuánto sumaste en la vuelta hasta acá. Registro 3. Al acertar, el número sube hasta ahí.
+   */
+  llevas: (n: number) => (n === 1 ? 'Llevás 1 punto' : `Llevás ${n} puntos`),
   intentosRestantes: (n: number) => (n === 1 ? 'Te queda 1 intento' : `Te quedan ${n} intentos`),
   sinSonido:
     'Ojo: si no escuchás nada, fijate el volumen o poné auriculares. El juego es de oído ' +
@@ -146,6 +173,8 @@ export const SIN_SONIDO = {
 
 export const REVELACION = {
   acerto: '¡La sacaste!',
+  /** El acierto con la primera décima: la hazaña del juego. Es el otro grito del sitio. */
+  hazana: '¡Con una décima!',
   /**
    * `CNT-14` §2.1: la tapa que no sacaste se imprime en una sola tinta, y la línea lo
    * dice sin explicar el truco. Antes: "Se te escapó."
@@ -172,6 +201,11 @@ export const REVELACION = {
   eraEl: 'Era',
   /** Disco y año, para que el que no la sacó se lleve el dato. */
   ficha: (disco: string, anio: number, pista: number) => `${disco} (${anio}), pista ${pista}`,
+  /**
+   * La ficha sin el disco, para cuando la estampa ya lo nombra en su pie: año y pista.
+   * Decirlo dos veces, una arriba de la otra, era ruido.
+   */
+  fichaCorta: (anio: number, pista: number) => `${anio} · pista ${pista}`,
   puntos: (n: number) => (n === 1 ? '1 punto' : `${n} puntos`),
   /**
    * El segundo sello del acierto: lo que sumaste, grande. Va aparte de `puntos` porque
@@ -186,10 +220,16 @@ export const REVELACION = {
    * dos cosas distintas y por eso van juntas y separadas por el punto medio, no sumadas
    * en un número solo.
    */
-  costo: (audio: string, tiempo: string) => `Con ${audio} de audio · ${tiempo} de reloj`,
+  costo: (deAudio: string, tiempo: string) => `Con ${deAudio} · ${tiempo} de reloj`,
   /** Al que no la sacó también le corresponde su tiempo: jugó los seis intentos. */
   tardaste: (tiempo: string) => `${tiempo} de reloj`,
   escucharEntero: 'Escuchalo entero',
+  /** El nombre de la cinta del tema entero, para quien no la ve: es un control de avance. */
+  avanceEntero: 'Avance del tema',
+  /** Por dónde va y cuánto dura, en minutos: `1:23 de 4:56`. Lo ve y lo oye todo el mundo. */
+  tiempoEntero: (va: string, dura: string) => `${va} de ${dura}`,
+  /** Cuando el archivo del tema no carga. Registro 3: dice qué pasó y se calla. */
+  enteroNoCarga: 'No cargó',
   verLetra: 'Mirá la letra y los acordes',
   seguir: 'Seguí',
   ultimo: 'Mirá cómo te fue',
@@ -216,6 +256,8 @@ export const RESULTADO = {
   detalle: 'Los temas de esta vuelta',
   /** Cuántos sacaste, dicho al lado del puntaje: el número que se cuenta en la previa. */
   sacaste: (n: number, total: number) => `${n} de ${total} temas`,
+  /** El sello de la vuelta, al lado de la línea que canta: la misma cuenta, estampada. */
+  selloVuelta: (n: number, total: number) => `${n} de ${total}`,
   denuevo: 'Otra vuelta',
   volver: 'Volvé al fichín',
   compartir: 'Compartí',
@@ -247,8 +289,7 @@ export const TARJETA = {
   juego: 'Adiviná el tema',
   rotuloTiempo: 'Tiempo total',
   /** El renglón de un tema que salió: disco, cuánto audio hizo falta y cuánto tardó. */
-  pieAcierto: (disco: string, audio: string, tiempo: string) =>
-    `${disco} · ${audio} de audio · ${tiempo}`,
+  pieAcierto: (disco: string, deAudio: string, tiempo: string) => `${disco} · ${deAudio} · ${tiempo}`,
   /**
    * El de un tema que no salió. Lleva "no salió" escrito además de la cruz: en una
    * imagen que se mira chiquita, un símbolo solo no alcanza — es `UX-01` aplicado a algo
@@ -257,9 +298,121 @@ export const TARJETA = {
   pieFallo: (disco: string, tiempo: string) => `${disco} · no salió · ${tiempo}`,
 } as const;
 
-/** Los tres tramos del resultado, con la voz del proyecto. Espeja `quiz/copy.ts`. */
+/**
+ * Los tramos del resultado, con la voz del proyecto. Espeja `quiz/copy.ts`.
+ *
+ * **Cuál sale lo decide `veredicto.ts`, no la isla** (`T-535`). «Te falta escuchar disco.» se
+ * queda (`voz-ricotera.md` §4.4 la pone de ejemplo), pero sale solo cuando corresponde: sin
+ * ningún tema sacado, o con pocos y todos a fuerza de audio. Y nunca sola: al lado va
+ * una puerta (`PUERTAS`, en `sitio/copy.ts`).
+ *
+ * `oido` es de `T-535`: el que sacó pocos pero alguno con dos segundos o menos. Antes caía
+ * en `bajo`, y decirle que le falta escuchar disco al que sacó uno con una décima era falso.
+ */
 export const TRAMOS = {
   bajo: 'Te falta escuchar disco.',
+  oido: 'Sacaste pocos, pero de oído.',
   medio: 'Los conocés, tardaste un poco.',
   alto: 'Los tenés de memoria.',
+} as const;
+
+/**
+ * El reto (`D-97`): los mismos temas, en el mismo orden, contra la marca de otro.
+ *
+ * Pedido del usuario (2026-12-17): *"te reto a adivinar las mismas que yo a ver quién es más
+ * rápido [...] que haya como una largada"*. Los tres registros de `voz-ricotera.md` §5: canta
+ * el que reta y el veredicto; nombra la marca; rotula la regla del desempate, seca.
+ *
+ * Las marcas del otro vienen de la URL y se dicen como **lo que dice que hizo**, igual que el
+ * desafío de `ADR-02`: cualquiera la edita.
+ */
+export const RETO = {
+  /** La línea que canta de la portada, en lugar del título de la bajada. */
+  teReta: (nombre?: string) => (nombre ? `${nombre} te reta` : 'Te retaron'),
+  /** La que nombra: qué hay que hacer y contra qué. */
+  marca: (temas: number, tiempo: string, puntos: number) =>
+    `Los mismos ${temas} temas, en el mismo orden. Dice que hizo ${tiempo} y ${puntos} puntos.`,
+  /** El botón de la portada del reto. Arranca la cuenta, no la partida. */
+  largar: 'Largá',
+  /** La cuenta de la largada. La última no lleva signo: grita sola por el tamaño. */
+  cuenta: ['3', '2', '1', 'Ya'] as readonly string[],
+  /** Para el lector de pantalla, antes de la cuenta. */
+  cuentaAnuncio: 'Largada en tres segundos.',
+  /** La salida del reto en la portada: jugar una vuelta sorteada como siempre. */
+  propia: 'Jugá una vuelta tuya',
+  /** El link trae temas que el sitio ya no tiene: registro 3, y el juego abre igual. */
+  roto: 'Ese reto trae temas que ya no están. Jugá una vuelta tuya.',
+  /** El reloj a la vista durante el reto: vos, y la marca del otro. */
+  relojVos: 'Vos',
+  relojRival: (nombre?: string) => nombre ?? 'La marca',
+  /** El veredicto: la línea que canta del duelo. */
+  ganaste: (nombre?: string) => (nombre ? `Le ganaste a ${nombre}.` : 'Ganaste el reto.'),
+  perdiste: (nombre?: string) => (nombre ? `Te ganó ${nombre}.` : 'Perdiste el reto.'),
+  empate: 'Empate clavado.',
+  /** Por qué ganó quien ganó. Registro 3. */
+  porPuntos: 'Gana el que suma más puntos.',
+  porReloj: 'Mismos puntos: decidió el reloj.',
+  /** La regla entera, en el pie del duelo. */
+  regla: 'Gana el que suma más puntos. Si empatan, el más rápido.',
+  vos: 'Vos',
+  rival: (nombre?: string) => nombre ?? 'El otro',
+  /** Un renglón de un lado del duelo: tiempo y puntos. */
+  lado: (tiempo: string, puntos: number) => `${tiempo} · ${puntos} puntos`,
+  /** Un tema del duelo, de un lado: cuánto audio necesitó (o que no salió) y cuánto tardó. */
+  temaLado: (deAudio: string | null, tiempo: string) => (deAudio ? `${deAudio} · ${tiempo}` : `no salió · ${tiempo}`),
+  /** Quién se llevó el tema, al costado. Símbolo y palabra: nunca solo color. */
+  seLoLlevo: { vos: 'tuyo', rival: 'suyo', empate: 'parejo' } as const,
+  /** Los botones para mandar el reto. */
+  retar: 'Retá a alguien',
+  devolver: 'Devolvele el reto',
+  /** El nombre que va en el link, opcional. */
+  nombreRotulo: 'Tu nombre, si querés que figure',
+  /** El texto que acompaña el link al compartir. */
+  textoReto: (temas: number, tiempo: string, puntos: number) =>
+    `Te reto: los mismos ${temas} temas de Adiviná el tema. Yo hice ${tiempo} y ${puntos} puntos.`,
+} as const;
+
+/**
+ * «Jugá sin fin», el modo infinito (`D-98`, `T-546`). La lógica está en `sin-fin.ts`.
+ *
+ * **Deuda declarada, la misma de arriba:** las puso el hilo principal; cuando `contenido`
+ * pase por este juego, se transcriben de su `CNT-XX`.
+ *
+ * Las fichas son las del fichín: las cinco monedas que te dan para jugar hasta que se
+ * acaban. Los tramos cantan una noche de recital —irse antes del bis, quedarse hasta el
+ * último—, que es lo que el modo mide: hasta dónde aguantaste.
+ */
+export const SIN_FIN = {
+  /** El botón de la portada, al lado de «Empezá». */
+  boton: 'Jugá sin fin',
+  /** La línea que nombra, debajo del botón. Registro 3: dice la regla y se calla. */
+  regla: 'Temas hasta gastar cinco fichas. Cada error se come una; pedir más audio, no.',
+  /** La cabecera: no hay «de N», porque no hay N. */
+  progreso: (n: number) => `Tema ${n}`,
+  fichas: (n: number) => (n === 0 ? 'No te quedan fichas' : n === 1 ? 'Te queda 1 ficha' : `Te quedan ${n} fichas`),
+  /** Lo que se le anuncia a quien no ve las fichas cuando se va una. */
+  seFue: (n: number) => (n === 0 ? 'Se fue la última ficha' : `Se fue una ficha. ${n === 1 ? 'Queda 1' : `Quedan ${n}`}`),
+  tramos: {
+    bajo: 'Te fuiste antes del primer bis.',
+    medio: 'Llegaste a la mitad del recital.',
+    alto: 'Te quedaste hasta el último bis.',
+    todos: 'Sonaron todos y seguías ahí.',
+  },
+  rotuloLlegaste: 'Llegaste a',
+  temas: (n: number) => (n === 1 ? '1 tema' : `${n} temas`),
+  pie: (jugados: number, puntos: number) =>
+    `${jugados === 1 ? 'Sonó 1 tema' : `Sonaron ${jugados} temas`} · ${puntos === 1 ? '1 punto' : `${puntos} puntos`}`,
+  /** `localStorage`, clave en `sin-fin.ts` (`claveMejor`). */
+  mejor: (n: number) => `Tu mejor corrida: ${n === 1 ? '1 tema' : `${n} temas`}`,
+  nuevaMejor: 'Es tu mejor corrida',
+  detalle: 'Los temas que sonaron',
+  denuevo: 'Jugá de nuevo',
+  /** Lo que acompaña al enlace cuando se comparte. */
+  paraCompartir: (n: number) =>
+    n === 0
+      ? 'Se me fueron las cinco fichas sin sacar un tema en Adiviná el tema. ¿Hasta dónde llegás vos?'
+      : `Llegué a ${n === 1 ? '1 tema' : `${n} temas`} con cinco fichas en Adiviná el tema. ¿Hasta dónde llegás vos?`,
+  /** La tarjeta: el nombre del juego lleva el modo, para que no se lea como una vuelta de cuatro. */
+  juegoTarjeta: 'Adiviná el tema sin fin',
+  rotuloTarjeta: 'Llegué a',
 } as const;
