@@ -91,6 +91,9 @@ const DERIVADOS = [
   { nombre: 'gulp-pincelada', forma: 'detalle', master: 'gulp-frontal.jpg', caja: [0.62, 0.62, 1.0, 1.0] },
   // El sello manuscrito "Gulp." — el lettering que `D-19` pide para resultado y compartir.
   { nombre: 'gulp-logo', forma: 'detalle', master: 'gulp-trasera.jpg', caja: [0.54, 0.27, 0.72, 0.39] },
+  // `D-96`: la lista "Niveles de estación" de la contratapa, para el casete de "Alien Duce
+  // invaders": los niveles del juego son los temas del disco.
+  { nombre: 'bondi-niveles', forma: 'detalle', master: 'ultimo-bondi-a-finisterre-trasera.jpg', caja: [0.17, 0.24, 0.67, 0.76] },
 
   // --- fondos (detras del contenido, siempre con velo) ---
   // El fondo `oktubre-banderas` del portal salió el 2026-10-04 (`D-63`): el portal pasó a

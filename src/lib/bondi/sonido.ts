@@ -43,7 +43,7 @@ export const VOCES_MAX = 10;
 const SILENCIO = 0.0001;
 
 /** Una nota: onda, de qué tono a qué tono, cuándo arranca, cuánto dura y qué tan fuerte. */
-type Nota = readonly [onda: OscillatorType, desde: number, hasta: number, arranca: number, dura: number, nivel: number];
+export type Nota = readonly [onda: OscillatorType, desde: number, hasta: number, arranca: number, dura: number, nivel: number];
 
 /** Los efectos, uno por cada cosa que pasa en el mundo. */
 export const EFECTOS: Readonly<Record<Evento, readonly Nota[]>> = {
@@ -194,9 +194,16 @@ function tocar(ctx: AudioContext, salida: AudioNode, nota: Nota, t0: number, cue
 /** Suena lo que pasó. Devuelve si sonó. */
 export function sonar(evento: Evento): boolean {
   if (!Object.hasOwn(EFECTOS, evento)) return false;
+  return sonarNotas(EFECTOS[evento]);
+}
+
+/**
+ * Suena un efecto suelto, por el mismo volumen maestro y con el mismo tope de voces. Lo usa
+ * "Alien Duce invaders" (`D-96`), que comparte este motor y tiene sus propios efectos.
+ */
+export function sonarNotas(notas: readonly Nota[]): boolean {
   const ctx = contextoVivo();
   if (!ctx || !maestro || callado) return false;
-  const notas = EFECTOS[evento];
   if (voces + notas.length > VOCES_MAX) return false;
   try {
     for (const nota of notas) tocar(ctx, maestro, nota, ctx.currentTime, true);
@@ -459,6 +466,31 @@ export function latirTema(): void {
     el.pause();
     parte = null;
   }
+}
+
+/**
+ * Para el tramo que suena sin olvidarlo, y lo sigue desde donde quedó: la pausa de un juego que
+ * tiene el tema de fondo (`D-96`). Un tramo cortado con `cortarTema` vuelve desde su principio;
+ * este no.
+ */
+export function suspenderTema(si: boolean): void {
+  const el = disco;
+  if (!el || !parte) return;
+  if (si) {
+    el.pause();
+    return;
+  }
+  const ctx = contextoVivo();
+  void el
+    .play()
+    .then(() => {
+      if (!ctx || !volumenDisco || !parte) return;
+      volumenDisco.gain.cancelScheduledValues(ctx.currentTime);
+      volumenDisco.gain.setTargetAtTime(NIVEL_ENTERO * (parte.nivel ?? 1), ctx.currentTime, 0.05);
+    })
+    .catch(() => {
+      /* sin permiso para sonar: sigue en silencio */
+    });
 }
 
 /** Corta el tramo que suena, bajándolo en `seg`. */

@@ -13,6 +13,7 @@
 import type { Disco } from '../letra/discos.ts';
 import type { Mes, RotuloDeTaco } from './almanaque.ts';
 import { CASETE as CASETE_BONDI } from '../bondi/copy.ts';
+import { CASETE as CASETE_INVADERS } from '../invaders/copy.ts';
 import { CASETE as CASETE_TAXI } from '../taxi/copy.ts';
 import { CASETE as CASETE_SKAYBOY } from '../skayboy/copy.ts';
 import { ENTRADA as ENTRADA_BESTIARIO } from '../bestiario/camino.ts';
@@ -222,6 +223,19 @@ export const JUEGOS: readonly Casete[] = [
     // `D-49` no deja repetir una pieza en el portal.
     arte: '/tapas/detalle/ultimo-bondi-a-finisterre-zoom.jpg',
     href: '/juegos/ultimo-bondi/',
+    accion: 'JUGÁ',
+  },
+  {
+    // `IDEA-17`, `D-96`: el matamarcianos con los bichos del disco. La copia vive en
+    // `invaders/copy.ts` (`CNT-43`), como la del plataformas: acá se reusa. Va pegado a su
+    // hermano del mismo disco.
+    titulo: CASETE_INVADERS.titulo,
+    baja: CASETE_INVADERS.baja,
+    variante: 'discos',
+    // La lista "Niveles de estación" de la contratapa: el detalle de la tapa ya es del
+    // plataformas y el bondi interplanetario de "Adiviná la tapa" (`D-49`).
+    arte: '/tapas/detalle/bondi-niveles.jpg',
+    href: '/juegos/alien-duce-invaders/',
     accion: 'JUGÁ',
   },
   {

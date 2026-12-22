@@ -18,6 +18,7 @@ import * as recital from './recital/copy.ts';
 import * as bestiario from './bestiario/copy.ts';
 import * as bondi from './bondi/copy.ts';
 import * as taxi from './taxi/copy.ts';
+import * as invaders from './invaders/copy.ts';
 import * as sinConexion from './sin-conexion/copy.ts';
 import { FILAS } from './ponelos/filas.ts';
 import { textosVisibles as textosDeLasRedes, type Calendario } from './difusion/calendario.ts';
@@ -81,6 +82,8 @@ const MODULOS: ReadonlyArray<readonly [string, Record<string, unknown>]> = [
   ['bondi', bondi],
   // `D-95`, "Toxi Taxi". Entra con el juego, por la misma lección.
   ['taxi', taxi],
+  // `D-96`, "Alien Duce invaders": los textos de `CNT-43`.
+  ['invaders', invaders],
   // `US-10`, el del 2026-09-25. Entra con el juego, por la misma lección. Las cadenas son
   // de `CNT-25`; las preguntas de los datos a mano viven en el JSON y las mira el recolector
   // del banco, más abajo.
