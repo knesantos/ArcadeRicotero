@@ -894,6 +894,11 @@ html.incrustado #plano .portal .bestiario-marco {
   transform: rotate(1deg);
 }
 
+.cinta--bolsillo {
+  margin: var(--espacio-2) 0 var(--espacio-1);
+  transform: rotate(-0.4deg);
+}
+
 .cinta:focus-visible {
   outline: var(--linea) solid var(--acento-2);
   outline-offset: 3px;
@@ -1003,6 +1008,11 @@ html.incrustado #plano .portal .bestiario-marco {
 
 .afiche--octubre .afiche-sello {
   font-family: var(--fuente-titular);
+}
+
+/* «CINCUENTA» es el sello más largo de los doce: al tamaño común se salía del marco a 375 px. */
+.afiche--diciembre .afiche-sello {
+  font-size: clamp(2.1rem, 11vw, 3.4rem);
 }
 
 /* La estampa del cumpleaños: sello de goma hueco, en la tinta del mes. Va en la rotulada

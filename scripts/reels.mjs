@@ -6,6 +6,7 @@
  *   npm run reels -- bestiario DIF-15   Bestiario redondo: se camina el infierno y se apaga antes
  *   npm run reels -- mecha DIF-16       La mecha corta: el perro de la mecha juega, erra dos veces y estalla de contento
  *   npm run reels -- duelo DIF-17       El duelo: el lobo muerde rápido y erra, el cordero escucha y la saca
+ *   npm run reels -- bolsillo DIF-33    Llevate el fichín: cómo ponerlo en la pantalla de inicio y jugar sin señal (`D-100`)
  *
  * Deja `public/redes/<DIF-XX>.mp4`, que se publica con el sitio como las piezas de `redes.mjs`.
  * tema, letra y bestiario graban con `astro dev` corriendo; mecha y duelo se arman de cero y no lo necesitan.
@@ -14,7 +15,7 @@
  */
 import { mkdirSync } from 'node:fs';
 
-const REELS = ['tema', 'letra', 'bestiario', 'mecha', 'duelo'];
+const REELS = ['tema', 'letra', 'bestiario', 'mecha', 'duelo', 'bolsillo'];
 const [cual, id, ...resto] = process.argv.slice(2);
 if (!REELS.includes(cual) || !/^DIF-\d{2,}$/.test(id ?? '')) {
   console.error(`Uso: npm run reels -- <${REELS.join('|')}> DIF-XX`);
