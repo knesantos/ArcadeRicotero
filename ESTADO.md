@@ -15,8 +15,25 @@
 >   nombres de los niveles a la vista en la computadora; la compuerta abierta dibujada como corresponde.
 > - **Verificado:** los seis jugados en Chromium sin ventana con sus trazas, tecla por tecla, y ganados; el menú en
 >   diez tamaños (entrada, lado B y pausa) y la
->   pantalla completa en cinco, sin desplazar. `npm test` (2850), `check` y `build` en verde.
+>   pantalla completa en cinco, sin desplazar. Con `main` adentro: `npm test` (2857), `check` y `build` en verde.
 > - **Falta:** jugarlos de a dos en un teléfono de verdad, y el visto de `contenido` a los seis nombres.
+
+> ## 📲 EL FICHÍN EN EL BOLSILLO (2026-12-18) — `D-100`, `D-101`, `T-547`
+>
+> **En `main`** por el PR #129 (fusión `e1e5f3e`, 2026-12-20), rama `worktree-sin-conexion`. El sitio se pone en la pantalla de inicio como una app y los once juegos
+> se bajan (15 MB) para jugar sin señal, «Adiviná el tema» incluido. Todo pasa en `/llevatelo/`; se entra desde la tercera
+> cinta del portal. Solo se baja si la persona toca el botón.
+>
+> - **Falta probarlo en un iPhone y en un Android de verdad.** En iPhone la bajada se hace desde el ícono, no desde Safari.
+> - El reel que lo cuenta es `DIF-33`, en esta misma rama: uno solo para iPhone y Android, a pedido del usuario
+>   (`scripts/reels/bolsillo.mjs`, `public/redes/DIF-33.mp4`, borrador en `calendario.json`). **No puede salir hasta que esto
+>   esté publicado.** La fecha (26-12) es tentativa.
+> - Los pasos para instalarlo se corrigieron el mismo día: la ayuda oficial de Apple y de Chrome no alcanza. Mandan las
+>   pantallas de verdad (fuentes en `src/lib/sin-conexion/copy.ts`): «Ver más» en iPhone, tres rayitas en iOS 27, y
+>   «Agregar a la pantalla principal» → «Instalar» en Android. **Falta seguirlos en un iPhone y un Android reales.**
+> - **Música de 8 bits (`D-101`):** «Ji ji ji», de una compilación que trajo el usuario, suena en «Último bondi» (la partida),
+>   en «Skayboy y Poligirl» y en el reel. Falta escucharla en un teléfono, para el volumen, y el nombre del canal para el crédito.
+> - De paso: el sello «CINCUENTA» del afiche de diciembre se salía del marco a 375 px; ahora entra.
 
 > ## 🏁 EL RETO DE «ADIVINÁ EL TEMA» (2026-12-17) — `D-97`, `T-545`
 >

@@ -149,6 +149,25 @@
         "video": "redes/DIF-17.mp4"
       },
       "alt": "Reel vertical armado con los títeres del sitio: un lobo se asoma detrás del monte y un cordero azul pasta atado a un palo, y los dos juegan a adivinar el mismo tema. El lobo arriesga rápido y erra dos veces; el cordero escucha con los ojos cerrados, acierta a los dos segundos, se le corta la soga y se va saltando. Cierra el cartel de Adiviná el tema."
+    },
+    {
+      "id": "DIF-33",
+      "fecha": "2026-12-26T19:00:00-03:00",
+      "redes": [
+        "instagram",
+        "x"
+      ],
+      "estado": "borrador",
+      "x": "Se cortó la señal y el fichín sigue. Ponelo en la pantalla de inicio, bajá los juegos una vez y jugá sin conexión.\n\nGratis y sin cuenta.\n\nhttps://fichinricotero.com.ar/llevatelo/",
+      "instagram": "Se cortó la señal y el fichín sigue.\n\nAbrí el enlace de la bio en Safari o en Chrome: desde adentro de Instagram no se puede.\n\nEn iPhone: las tres rayitas al lado de la dirección (en iOS 26, los tres puntos), Compartir, Ver más, Agregar a Inicio, Agregar.\nEn Android: los tres puntos, Agregar a la pantalla principal, Instalar.\n\nDespués entrá desde el ícono, tocá Llevate el fichín y bajá los juegos. Son 15 MB, una sola vez, y Adiviná el tema anda sin conexión. Gratis y sin cuenta.\n\n#redondos #patriciorey",
+      "enlace": "https://fichinricotero.com.ar/llevatelo/",
+      "pieza": {
+        "disco": "gulp",
+        "titulo": "Llevate el fichín",
+        "bajada": "En la pantalla de inicio y sin señal.",
+        "video": "redes/DIF-33.mp4"
+      },
+      "alt": "Reel vertical con un teléfono dibujado: suena Adiviná el tema, se cae la señal y el juego sigue. Después muestra los pasos para poner el sitio en la pantalla de inicio, primero en iPhone con Safari y después en Android con Chrome, y cómo bajar los juegos desde el ícono. Cierra con el cartel Llevate el fichín y la dirección fichinricotero.com.ar."
     }
   ]
 }

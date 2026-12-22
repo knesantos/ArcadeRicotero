@@ -1,7 +1,7 @@
 /**
  * El sonido de "Último bondi a Finisterre" (`D-94`): los efectos y la musiquita de fondo.
  *
- * **Los efectos y la música de la partida se sintetizan: cero archivos.** Es el camino de
+ * **Los efectos se sintetizan: cero archivos.** Es el camino de
  * `skayboy/sonido.ts` (`CTR-17`): un efecto son dos o tres osciladores que duran un cuarto de
  * segundo, y no hay nada que bajar ni que decodificar.
  *
@@ -23,20 +23,21 @@
  * contexto, o sin Web Audio, todo esto devuelve sin hacer nada y el juego se juega en silencio:
  * el sonido es un adorno, nunca una condición (los molinetes van abiertos).
  *
- * **La música de la partida no es el tema.** Es un bajo y un arpegio de ocho compases sobre una
- * rueda de acordes propia, en onda cuadrada. No cita la melodía de nadie; acompaña y se puede
- * apagar. Mientras suena un pedazo del tema, se calla sola: no se pisan.
+ * **La música de la partida es «Ji ji ji» en 8 bits** (`D-101`, `audio/ocho-bits.ts`), la misma de
+ * los otros juegos de pixel. Hasta el 2026-12-18 era un arpegio propio en onda cuadrada, y al
+ * usuario no le gustaba. Mientras suena un tramo de «Gualicho» se calla sola: no se pisan.
  *
  * Todo se agenda contra el reloj del audio (`ctx.currentTime`), nunca contra el de la pantalla.
  */
 
 import { contextoVivo } from '../audio/contexto.ts';
+import { sostenerMusica } from '../audio/ocho-bits.ts';
 import type { Evento } from './mundo.ts';
 
 /** El volumen de todo el juego. */
 export const GANANCIA = 0.22;
-/** La música, contra los efectos: de fondo de verdad. */
-export const NIVEL_MUSICA = 0.34;
+/** La música de 8 bits, contra el maestro. Pasa de uno porque el maestro está bajo para los osciladores. */
+export const NIVEL_MUSICA = 1.5;
 /** Cuántas voces de efecto suenan a la vez. La que sobra no suena. */
 export const VOCES_MAX = 10;
 const SILENCIO = 0.0001;
@@ -127,11 +128,10 @@ export const EFECTOS: Readonly<Record<Evento, readonly Nota[]>> = {
 };
 
 let maestro: GainNode | null = null;
-let musica: GainNode | null = null;
 let callado = false;
 let voces = 0;
 
-/** Arma los dos volúmenes. **Desde adentro de un toque**, y una sola vez. */
+/** Arma el volumen general. **Desde adentro de un toque**, y una sola vez. */
 export function armarSonido(): boolean {
   if (maestro) return true;
   const ctx = contextoVivo();
@@ -140,13 +140,9 @@ export function armarSonido(): boolean {
     maestro = ctx.createGain();
     maestro.gain.value = callado ? 0 : GANANCIA;
     maestro.connect(ctx.destination);
-    musica = ctx.createGain();
-    musica.gain.value = NIVEL_MUSICA;
-    musica.connect(maestro);
     return true;
   } catch {
     maestro = null;
-    musica = null;
     return false;
   }
 }
@@ -207,66 +203,12 @@ export function sonar(evento: Evento): boolean {
 
 // ---- La música -------------------------------------------------------------------------
 
-/** Semicorcheas por minuto: el paso del bondi. */
-const PASO_SEG = 60 / 132 / 4;
-const PASOS_POR_COMPAS = 16;
-/** Hasta cuánto adelante se agenda. La isla alimenta en cada cuadro. */
-const ADELANTO_SEG = 0.3;
-
-const NOTA = (medioTonosDesdeLa: number): number => 220 * Math.pow(2, medioTonosDesdeLa / 12);
-
-/** La rueda: ocho compases, cada uno con su bajo y las tres notas de su arpegio. */
-const RUEDA: readonly (readonly [bajo: number, a: number, b: number, c: number])[] = [
-  [NOTA(-19), NOTA(5), NOTA(9), NOTA(12)], // re
-  [NOTA(-19), NOTA(5), NOTA(10), NOTA(12)], // re con cuarta
-  [NOTA(-12), NOTA(3), NOTA(7), NOTA(12)], // la menor
-  [NOTA(-21), NOTA(3), NOTA(7), NOTA(10)], // do
-  [NOTA(-17), NOTA(2), NOTA(7), NOTA(10)], // mi menor
-  [NOTA(-14), NOTA(2), NOTA(5), NOTA(10)], // sol
-  [NOTA(-12), NOTA(4), NOTA(7), NOTA(12)], // la
-  [NOTA(-17), NOTA(2), NOTA(7), NOTA(10)], // mi menor
-];
-
-/** El dibujo del arpegio en un compás: qué nota del acorde va en cada semicorchea (`-1`, calla). */
-const DIBUJO = [0, -1, 1, 2, -1, 1, 0, -1, 2, -1, 1, 0, -1, 2, 1, -1] as const;
-/** En qué semicorcheas pega el bajo. */
-const BAJO = [0, 3, 6, 8, 11, 14] as const;
-
-let proximoPaso = 0;
-let cuandoProximo = 0;
-
-/** Arranca la música desde el primer compás. */
-export function arrancarMusica(): void {
-  const ctx = contextoVivo();
-  proximoPaso = 0;
-  cuandoProximo = ctx ? ctx.currentTime + 0.08 : 0;
-}
-
 /**
- * Agenda las notas que caen en el próximo rato. La isla la llama en cada cuadro mientras se
- * juega: si deja de llamarla (pausa, tarjeta, pestaña escondida), la música se calla sola en
- * un tercio de segundo, sin que nadie tenga que acordarse de pararla.
+ * Mantiene sonando la música de la partida. La isla la llama en cada cuadro mientras se juega: si
+ * deja de llamarla (pausa, tarjeta, pestaña escondida) o entra un tramo del tema, se calla sola.
  */
 export function alimentarMusica(apurada = false): void {
-  const ctx = contextoVivo();
-  if (!ctx || !musica || callado) return;
-  const ahora = ctx.currentTime;
-  // Si se atrasó (volvió de una pausa), no recupera lo perdido: sigue desde ahora.
-  if (cuandoProximo < ahora) cuandoProximo = ahora + 0.03;
-  const paso = apurada ? PASO_SEG * 0.82 : PASO_SEG;
-  try {
-    while (cuandoProximo < ahora + ADELANTO_SEG) {
-      const compas = RUEDA[Math.floor(proximoPaso / PASOS_POR_COMPAS) % RUEDA.length]!;
-      const enCompas = proximoPaso % PASOS_POR_COMPAS;
-      const cual = DIBUJO[enCompas]!;
-      if (cual >= 0) tocar(ctx, musica, ['square', compas[cual + 1]!, compas[cual + 1]!, 0, paso * 0.9, 0.32], cuandoProximo, false);
-      if ((BAJO as readonly number[]).includes(enCompas)) tocar(ctx, musica, ['triangle', compas[0], compas[0], 0, paso * 1.8, 1], cuandoProximo, false);
-      cuandoProximo += paso;
-      proximoPaso++;
-    }
-  } catch {
-    /* un navegador que no deja crear un oscilador se queda sin música, y nada más */
-  }
+  if (maestro) sostenerMusica(NIVEL_MUSICA, apurada, maestro);
 }
 
 // ---- El tema: los dos pedazos grabados, para las cinemáticas ---------------------------
@@ -554,9 +496,6 @@ export function reiniciarSonidoParaPruebas(): void {
   volumenTema = null;
   finDelTema = 0;
   maestro = null;
-  musica = null;
   callado = false;
   voces = 0;
-  proximoPaso = 0;
-  cuandoProximo = 0;
 }

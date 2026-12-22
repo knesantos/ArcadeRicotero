@@ -11,6 +11,7 @@
  */
 import Base from '../layouts/Base.astro';
 import { PORTAL, LUGARES, JUEGOS, LADO_B, ALMANAQUE, REDONDOPEDIA, type Casete } from '../lib/sitio/copy.ts';
+import { LLEVATELO } from '../lib/sin-conexion/copy.ts';
 import { arteDeCasete, conRecorteReal, discoDeRecorte, materialDeCasete, medidas, recorte } from '../lib/sitio/arte.ts';
 import { segunLaPartida } from '../lib/sitio/portal.ts';
 import { cumpleDelDia, cumpleDelMes, fechasDelMes, MESES, type FichaCruda } from '../lib/sitio/almanaque.ts';
@@ -267,6 +268,11 @@ const tapasUsadas = [
         })
       }
     </nav>
+    {/* La tercera tira, suelta abajo (`D-100`): ponerlo en el teléfono y jugar sin señal. */}
+    <a class="cinta cinta--bolsillo" href="/llevatelo/">
+      <strong class="cinta-lado">{LLEVATELO.puerta}</strong>
+      <span class="cinta-para">{LLEVATELO.puertaPara}</span>
+    </a>
   </header>
 
   {/* El afiche del mes (`D-84`). Están todos en el documento y se ve el del mes que la cabeza
