@@ -11,9 +11,32 @@ export const TARJETA = { x: 40, y: 466, ancho: 280, alto: 82 };
 export const RANURA = { x: 150, y: 584 };
 export const DEVOLUCION = { x: 214, y: 600 };
 
-/** `marca`: la ruta de la FR para la marquesina (`/marca/fr.svg` en el reel, una URL de archivo al imprimir). */
-export function mueble({ marca = '/marca/fr.svg', pantalla = '' } = {}) {
-  const P = PANTALLA;
+/**
+ * El mueble compacto del reel `Sin ficha` (`DIF-27`): la ranura y la devolución suben al tablero, al lado de los
+ * botones, y la tarjeta se achica, así la ficha y los jugadores quedan arriba de donde Instagram pone el texto.
+ */
+export const COMPACTO = {
+  tarjeta: { x: 40, y: 430, ancho: 280, alto: 58 },
+  ranura: { x: 218, y: 378 },
+  devolucion: { x: 276, y: 384 },
+};
+
+/**
+ * El tubo alto de los reels de cada jugador (`DIF-28` … `DIF-31`): la consigna entra en la pantalla, arriba de la
+ * partida, y la tarjeta de abajo se va. Pedido del usuario: con la consigna afuera no se entendía qué pasaba.
+ */
+export const PANTALLA_ALTA = { ...PANTALLA, alto: 324 };
+
+/**
+ * `marca`: la ruta de la FR para la marquesina (`/marca/fr.svg` en el reel, una URL de archivo al imprimir).
+ * `alta`: el tubo alto, sin tarjeta; el tablero y la puerta bajan y se aprietan.
+ */
+export function mueble({ marca = '/marca/fr.svg', pantalla = '', alta = false, compacto = false } = {}) {
+  if (compacto) return muebleCompacto({ marca, pantalla });
+  const P = alta ? PANTALLA_ALTA : PANTALLA;
+  // El tablero: de 346 a 452 con el tubo bajo; con el alto arranca abajo del bisel y se achica a 84.
+  const t0 = alta ? P.y + P.alto + 24 : 346, k = alta ? 84 / 106 : 1, ty = (y) => Math.round(t0 + (y - 346) * k);
+  const puerta = alta ? ty(452) + 10 : 562, dp = puerta - 562;
   return `<svg class="mueble" viewBox="0 0 360 640" xmlns="http://www.w3.org/2000/svg">
   <style>
     .m-linea{fill:none;stroke:var(--papel);stroke-width:4;stroke-linejoin:round}
@@ -33,20 +56,45 @@ export function mueble({ marca = '/marca/fr.svg', pantalla = '' } = {}) {
   <rect x="${P.x}" y="${P.y}" width="${P.ancho}" height="${P.alto}" fill="var(--px-clave)" stroke="var(--papel-borde)" stroke-width="2"/>
   ${pantalla}
   <!-- El tablero: palanca y dos botones. -->
-  <path class="m-linea" d="M26 346 H334 L342 452 H18 Z"/>
-  <circle class="m-fino" cx="104" cy="404" r="22"/>
-  <line x1="104" y1="404" x2="96" y2="378" stroke="var(--papel)" stroke-width="5" stroke-linecap="round"/>
-  <circle cx="95" cy="374" r="11" fill="var(--marca-rojo)" stroke="var(--papel)" stroke-width="3"/>
-  <circle cx="224" cy="396" r="14" fill="var(--acento-2)" stroke="var(--papel)" stroke-width="3"/>
-  <circle cx="268" cy="410" r="14" fill="var(--marca-rojo)" stroke="var(--papel)" stroke-width="3"/>
-  <text class="m-rot" x="218" y="434" font-size="8">1</text><text class="m-rot" x="262" y="440" font-size="8">2</text>
-  <!-- La tarjeta impresa de abajo del tablero. -->
-  <rect class="m-fino" x="${TARJETA.x}" y="${TARJETA.y}" width="${TARJETA.ancho}" height="${TARJETA.alto}"/>
+  <path class="m-linea" d="M26 ${ty(346)} H334 L342 ${ty(452)} H18 Z"/>
+  <circle class="m-fino" cx="104" cy="${ty(404)}" r="22"/>
+  <g id="palanca" data-x="104" data-y="${ty(404)}">
+    <line x1="104" y1="${ty(404)}" x2="96" y2="${ty(404) - 26}" stroke="var(--papel)" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="95" cy="${ty(404) - 30}" r="11" fill="var(--marca-rojo)" stroke="var(--papel)" stroke-width="3"/>
+  </g>
+  <circle id="boton1" data-x="224" data-y="${ty(396)}" cx="224" cy="${ty(396)}" r="14" fill="var(--acento-2)" stroke="var(--papel)" stroke-width="3"/>
+  <circle id="boton2" data-x="268" data-y="${ty(410)}" cx="268" cy="${ty(410)}" r="14" fill="var(--marca-rojo)" stroke="var(--papel)" stroke-width="3"/>
+  <text class="m-rot" x="218" y="${ty(396) + 32}" font-size="8">1</text><text class="m-rot" x="262" y="${ty(410) + 30}" font-size="8">2</text>
+  ${alta ? '' : `<!-- La tarjeta impresa de abajo del tablero. -->
+  <rect class="m-fino" x="${TARJETA.x}" y="${TARJETA.y}" width="${TARJETA.ancho}" height="${TARJETA.alto}"/>`}
   <!-- La puerta de las fichas. -->
-  <rect class="m-linea" x="110" y="562" width="140" height="62"/>
-  <rect x="${RANURA.x}" y="${RANURA.y - 9}" width="8" height="22" fill="var(--papel)"/>
-  <text class="m-rot" x="122" y="${RANURA.y + 30}" font-size="9">FICHA</text>
-  <rect class="m-fino" x="${DEVOLUCION.x - 18}" y="${DEVOLUCION.y - 10}" width="36" height="20"/>
+  <rect class="m-linea" x="110" y="${puerta}" width="140" height="${alta ? 56 : 62}"/>
+  <rect x="${RANURA.x}" y="${RANURA.y + dp - 9}" width="8" height="22" fill="var(--papel)"/>
+  <text class="m-rot" x="122" y="${RANURA.y + dp + 30}" font-size="9">FICHA</text>
+  <rect class="m-fino" x="${DEVOLUCION.x - 18}" y="${DEVOLUCION.y + dp - 10}" width="36" height="20"/>
+</svg>`;
+}
+
+/** El mismo mueble con el tablero de arriba abajo en 76: palanca y botones a la izquierda, la puerta de la ficha a la derecha. */
+function muebleCompacto({ marca, pantalla }) {
+  const { tarjeta: c, ranura: r, devolucion: d } = COMPACTO;
+  const base = mueble({ marca, pantalla });
+  const desde = base.indexOf('<!-- El tablero'), hasta = base.indexOf('</svg>');
+  return `${base.slice(0, desde)}<!-- El tablero, con la puerta de las fichas adentro. -->
+  <path class="m-linea" d="M26 346 H334 L342 422 H18 Z"/>
+  <circle class="m-fino" cx="72" cy="390" r="19"/>
+  <line x1="72" y1="390" x2="65" y2="368" stroke="var(--papel)" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="64" cy="364" r="10" fill="var(--marca-rojo)" stroke="var(--papel)" stroke-width="3"/>
+  <circle cx="124" cy="380" r="13" fill="var(--acento-2)" stroke="var(--papel)" stroke-width="3"/>
+  <circle cx="162" cy="390" r="13" fill="var(--marca-rojo)" stroke="var(--papel)" stroke-width="3"/>
+  <rect class="m-fino" x="194" y="354" width="118" height="60"/>
+  <rect x="${r.x}" y="${r.y - 14}" width="8" height="24" fill="var(--papel)"/>
+  <text class="m-rot" x="202" y="406" font-size="9">FICHA</text>
+  <rect class="m-fino" x="${d.x - 20}" y="${d.y - 11}" width="40" height="22"/>
+  <!-- La tarjeta impresa. -->
+  <rect class="m-fino" x="${c.x}" y="${c.y}" width="${c.ancho}" height="${c.alto}"/>
+  <!-- La panza del mueble: nada que leer, ahí Instagram pone el texto. -->
+  <rect class="m-linea" x="64" y="506" width="232" height="104"/>
 </svg>`;
 }
 

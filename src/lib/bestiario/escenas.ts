@@ -292,15 +292,15 @@ export function escenaBajo(nombres: ReadonlyMap<string, string>): string {
 }
 
 /* ------------------------------------------------------------------
-   La prisión de Barbazul: la drácula con tacones (octava vuelta)
+   La prisión de Barbazul: el drácula con tacones (octava vuelta)
    ------------------------------------------------------------------
-   La drácula no es de tapa: está tallada en la estética de *Oktubre* (`arte-prision.ts`). Capas,
+   El drácula no es de tapa: está tallado en la estética de *Oktubre* (`arte-prision.ts`). Capas,
    de atrás para adelante: el pasillo con la calle de la tapa en la ventana (`prision-lejos`), las
    banderas de la tapa, que flamean afuera, la reja, los ojos de los demás, la jaula vacía de la
-   fiera (solo el lugar donde se toca), la sombra y la drácula, y lo de adelante: la columna, la
+   fiera (solo el lugar donde se toca), la sombra y el drácula, y lo de adelante: la columna, la
    jaula y su puerta abierta, que se mece.
 
-   Desde la undécima vuelta, Barbazul recibe en la entrada, adelante a la izquierda, delante de la
+   Desde la undécima vuelta, Barbazul recibe en la entrada, adelante a la izquierda, delante del
    drácula y detrás de la columna; y al fondo, su puerta (`prision-hoja`) tapa el cuarto rojo
    (`prision-cuarto`), que se entreabre cuando él hace la reverencia.
 */

@@ -68,10 +68,10 @@ puerta a *press start* ni a *game over*, que siguen afuera:
 | `DIF-21` | **Destacadas**: fichas acuñadas con JUGÁ, BICHOS, LEÉ y NUEVO | `public/redes/salida/destacada-*.jpg` |
 | `DIF-22` | **Hilo de X**: el reel fijado y un tuit por jugador, con su ficha | textos en `salida-textos.md` |
 
-Los jugadores (el usuario cambió al lobo por Barbazul y a la rana por la drácula): **Barbazul**
+Los jugadores (el usuario cambió al lobo por Barbazul y a la rana por el drácula): **Barbazul**
 (*Barbazul versus el amor letal*; Adiviná el tema), **el cordero atado** (*Yo caníbal*; Sacalo por la
-letra), **mi perro dinamita** (*Mi perro dinamita*; Preguntas ricoteras) y **la drácula con tacones**
-(*Preso en mi ciudad*; ¿Qué tipo de ricotero sos?). La drácula todavía no tiene recorte propio en
+letra), **mi perro dinamita** (*Mi perro dinamita*; Preguntas ricoteras) y **el drácula con tacones**
+(*Preso en mi ciudad*; ¿Qué tipo de ricotero sos?). El drácula todavía no tiene recorte propio en
 `public/audio/bestiario/`: en el reel suena el fragmento del tema (`public/audio/fragmentos/`).
 
 Quedan atrás, sin publicar: `DIF-18` (el molinete, `descartado` en el calendario) y `DIF-19`/`DIF-20`
@@ -90,7 +90,7 @@ lo corto, en mayúscula y de 10 pixeles para arriba (a 9 se empasta).
 | `DIF-28` | Barbazul | *Adiviná el tema* con su propio tema: erra en 0,1 y en 0,5, la saca a los 2 segundos | sáb 21/11 |
 | `DIF-29` | El cordero | *Sacalo por la letra* con *Yo caníbal*: versos tachados con una palabra a la vista; erra con uno, la saca con dos | mar 24/11 |
 | `DIF-30` | El perro | *Preguntas ricoteras*: la pregunta que lo nombra (`QZ-050`), con la mecha de reloj | jue 26/11 |
-| `DIF-31` | La drácula | *¿Qué tipo de ricotero sos?*: dos escenas de la vereda (`EJ-046`, `EJ-042`) y su cuadrante, sin puntaje | sáb 28/11 |
+| `DIF-31` | El drácula | *¿Qué tipo de ricotero sos?*: dos escenas de la vereda (`EJ-046`, `EJ-042`) y su cuadrante, sin puntaje | sáb 28/11 |
 
 Se graban con `npm run reels -- jugador DIF-XX <id de la bestia>`. Si cambia un jugador en `salida.json`,
 el reel toma solo su títere, su tema y su juego; la partida de cada juego está escrita en `jugador.mjs`.

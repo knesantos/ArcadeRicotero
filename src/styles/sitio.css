@@ -4771,9 +4771,9 @@ body:has(> .lugar) .marca-chica {
 .vaca-pantalla { fill: var(--bestia-vaca-luz); }
 .vaca-estela { fill: none; stroke: var(--bestia-vaca-lila); stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
 
-/* Octava vuelta (D-73): la prisión de Barbazul y la drácula con tacones, tallados como la gente
+/* Octava vuelta (D-73): la prisión de Barbazul y el drácula con tacones, tallados como la gente
    de *Oktubre*. El párpado es de tinta, con el filo del párpado cerrado en el blanco de la tapa; la
-   sombra que la drácula tira en el piso es plancha negra; el golpe de cada taco, dos cortes blancos
+   sombra que el drácula tira en el piso es plancha negra; el golpe de cada taco, dos cortes blancos
    que la isla prende y apaga. */
 .bt-dracula-parpado { fill: var(--fondo); }
 .bt-dracula-pestana { fill: none; stroke: var(--bestia-dracula-papel); stroke-width: 1.3; stroke-linecap: round; }
@@ -4782,7 +4782,7 @@ body:has(> .lugar) .marca-chica {
 .bestiario-svg .bestia--jaula .toque { fill: transparent; }
 
 /* Undécima vuelta (D-73): Barbazul. Las pupilas son de la página, en la tinta de la plancha y con
-   un brillo de papel, porque la isla las hace mirar; el párpado es de tinta, como el de la drácula. */
+   un brillo de papel, porque la isla las hace mirar; el párpado es de tinta, como el del drácula. */
 .bt-barbazul-pupila { fill: var(--fondo); }
 .bt-barbazul-brillo { fill: var(--bestia-dracula-papel); }
 .bt-barbazul-parpado { fill: var(--fondo); }
@@ -4930,7 +4930,7 @@ body:has(> .lugar) .marca-chica {
 
 /* ⟨el esclavo sensible y chillón⟩ */
 /* Los ojos del pibe preso: la pupila en la tinta de la plancha, con un brillo de papel, porque la isla
-   la hace mirar la calle, a la drácula o a vos; el párpado es de tinta, pesado, como el de los demás
+   la hace mirar la calle, al drácula o a vos; el párpado es de tinta, pesado, como el de los demás
    tallados de la prisión. Abajo, el borde al rojo vivo que pide la letra, y la lágrima, del papel de la
    gente, que la isla asoma y no deja caer. */
 .bt-esclavo-pupila { fill: var(--fondo); }
@@ -5303,7 +5303,7 @@ body:has(> .lugar) .marca-chica {
 /* ⟨/el que no se cayo del cielo⟩ */
 
 /* ⟨el esclavo encadenado⟩ */
-/* La sombra de las rodillas es la tinta del fondo, como la de Barbazul y la drácula. La chispa del eslabón
+/* La sombra de las rodillas es la tinta del fondo, como la de Barbazul y el drácula. La chispa del eslabón
    es el rojo de las banderas de la tapa con rayas de papel, y no se toca: el toque es del que rompe. */
 .titere--encadenado { cursor: pointer; }
 .bt-encadenado-sombra { fill: var(--fondo); }

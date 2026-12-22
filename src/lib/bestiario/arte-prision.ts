@@ -1,12 +1,12 @@
 /**
- * La prisión de Barbazul y la drácula con tacones (`D-73`, octava vuelta).
+ * La prisión de Barbazul y el drácula con tacones (`D-73`, octava vuelta).
  *
  * Pedido del usuario, textual: *"Agrega otro personaje y pulilo a fondo, se creativo que quede
- * como uno de rocambole."* La drácula sale de *"Preso en mi ciudad"*, que es de *Oktubre* (1986),
+ * como uno de rocambole."* El drácula sale de *"Preso en mi ciudad"*, que es de *Oktubre* (1986),
  * y la prisión viste justo *Oktubre* (`D-19`): el personaje y su recinto comparten la técnica de
  * esa tapa, que en el bestiario todavía no estaba. **Es grabado**: la plancha negra y la luz
  * sacada a gubia, como la gente de la tapa (`grabado.ts`). El único color es el rojo de las
- * banderas, y la drácula lo lleva adentro de la capa: cuando la abre, la capa es una bandera.
+ * banderas, y el drácula lo lleva adentro de la capa: cuando la abre, la capa es una bandera.
  *
  * No está en ninguna tapa: se inventa en esa estética (`T-440`), con las caras de *Oktubre* como
  * vara —la cuenca honda, el pómulo blanco, la boca dura— y no con la vampiresa de dibujito.
@@ -531,7 +531,7 @@ function pelo(): string {
    La prisión de Barbazul: el pasillo de celdas, tallado
    ------------------------------------------------------------------
    Los planos de atrás se tallan con el gris que Rocambole agregó a *Oktubre*, y lo de adelante
-   con el blanco: así la drácula, tallada en blanco, se despega de la pared sin un contorno.
+   con el blanco: así el drácula, tallado en blanco, se despega de la pared sin un contorno.
 */
 
 const { fuga: [VX, VY], fondo: F, ventana: V, jaula: J } = PRISION;

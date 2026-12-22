@@ -4851,7 +4851,7 @@ plataformas con `kaplay` y el camino que camina de costado) y se le mostró una 
 textual: *"Dale con el camino con cruces: una página por región, scroll que camina de costado y
 flechas en el cruce. Arrancá por el monte y la pastura como prueba."* La escribe el hilo principal en
 la rama `bestiario/camino-con-cruces`, sobre `main` en `159b1bc`. **Se escribió como novena**
-porque la drácula y la carga de a una, de `ciclo-24/bestiario`, ya se habían escrito como séptima y
+porque el drácula y la carga de a una, de `ciclo-24/bestiario`, ya se habían escrito como séptima y
 octava; **se renumeró a séptima al integrar**, porque esta llegó antes a `main` (PR #54). Las de
 `ciclo-24/bestiario` pasan a octava y novena cuando entren, como dice `integrar.md`.
 
@@ -4917,7 +4917,7 @@ bichos se mueven adentro de las escenas, solo lo que se ve.
 - `T-474`: el cartel del cruce y la puerta "Entrá caminando" al lienzo (hoja 08, componentes). No
   trajeron tintas nuevas: todo sale de `tokens.css`.
 
-### Enmienda del 2026-10-18 (8): la drácula con tacones, tallada, en la prisión de Barbazul
+### Enmienda del 2026-10-18 (8): el drácula con tacones, tallado, en la prisión de Barbazul
 
 Pedido del usuario, textual, el mismo de la sexta vuelta: *"hace otro ciclo sobre el bestiario
 redondo. Agrega otro personaje y pulilo a fondo, se creativo que qeude como uno de rocambole."* Le
@@ -4926,8 +4926,8 @@ encima del #52"*. La escribe el hilo principal en la rama `ciclo-24/bestiario`, 
 `ciclo-23/bestiario` en `b30b481`. Se escribió como séptima enmienda y pasó a octava al integrar:
 el camino con cruces (PR #54) llegó antes a `main` con la séptima (`integrar.md`).
 
-- **Por qué ella.** La prisión de Barbazul viste *Oktubre* (`D-19`), y de los diez que viven ahí la
-  única que sale de un tema de ese disco es la drácula con tacones (*"Preso en mi ciudad"*). Así el
+- **Por qué él.** La prisión de Barbazul viste *Oktubre* (`D-19`), y de los diez que viven ahí el
+  único que sale de un tema de ese disco es el drácula con tacones (*"Preso en mi ciudad"*). Así el
   personaje y su recinto comparten la técnica de la tapa, que en el bestiario todavía no estaba. No
   está en ninguna tapa: se inventa en esa estética (`T-440`).
 - **La técnica es la de la gente de *Oktubre*: grabado** (`lib/bestiario/grabado.ts`). La plancha
@@ -4941,8 +4941,8 @@ el camino con cruces (PR #54) llegó antes a `main` con la séptima (`integrar.m
   salió rayada como una cebra, por exceso de medio tono; la que quedó es la cuarta.
 - **Los colores son los de la tapa.** La plancha es `--fondo`; el blanco de la gente se midió en las
   caras del frente (`--bestia-dracula-papel`); lo de atrás del recinto se talla con el gris que
-  Rocambole contó que agregó (`--disco-oktubre-apoyo`), y así la drácula, tallada en blanco, se
-  despega de la pared sin un contorno. **El único color es el rojo de las banderas**, y ella lo lleva
+  Rocambole contó que agregó (`--disco-oktubre-apoyo`), y así el drácula, tallado en blanco, se
+  despega de la pared sin un contorno. **El único color es el rojo de las banderas**, y él lo lleva
   adentro: la boca, el cuello alto de la capa por dentro y el forro.
 - **Es un títere de papel de trece piezas**: la espalda de la capa con el cuello alto, las dos
   piernas con medias y tacos aguja, el vestido con el escote, la cabeza (con la boca y la mandíbula
@@ -4970,17 +4970,17 @@ el camino con cruces (PR #54) llegó antes a `main` con la séptima (`integrar.m
   la fiera la estás buscando vos): la puerta chirría y va y viene. Los demás del recinto son ojos en
   lo oscuro, como en los otros recintos de noche: Barbazul en su puerta, la guardia en la garita, el
   pichón en el alféizar, el pajarito en su jaula.
-- **La estampa de la drácula dice qué es del dibujo**: la capa y la cara no salen de la letra; la
-  gente y las banderas de la ventana sí son de verdad. La ficha la retrata con la capa abierta.
+- **La estampa del drácula dice qué es del dibujo**: la capa y la cara no salen de la letra; la
+  gente y las banderas de la ventana sí son de verdad. La ficha lo retrata con la capa abierta.
 - **Pulida de la vuelta.** La escala la decidió el navegador: a 0,94 era más alta que las puertas de
   las celdas y quedó en 0,8. La cara se apretó a planos (los ojos redondos le daban cara de asustada;
   ahora el párpado pesa y las cejas bajan en V). El foco se corrió a la derecha porque le quedaba de
   aureola. El fondo pasó de 215 kB a 118 kB: los planos de atrás van sin motas, que lejos no se ven
   y pesan mucho, y se imprime un poco más comprimido (`calidad` en `Pieza`, nuevo). Las 23 piezas
   nuevas pesan 385 kB.
-- **Lo que vigila `bestiario.test.ts`**: que la drácula tenga cada parte que mueve la isla, con su
+- **Lo que vigila `bestiario.test.ts`**: que el drácula tenga cada parte que mueve la isla, con su
   imagen y su bisagra en el hombro; que el forro arranque plegado (sin la isla, la capa está
-  cerrada); que la prisión tenga a sus diez y que la jaula de la fiera no tenga ojos; que la
+  cerrada); que la prisión tenga a sus diez y que la jaula de la fiera no tenga ojos; que el
   drácula camine por el piso del pasillo sin meterse en la jaula; que la calle y las banderas sean
   la tapa de *Oktubre*, con cada asta adentro de la ventana; que la talla salga igual en cada
   impresión y no corte nada donde no hay luz; y que la isla no se lleve `grabado.ts` ni
@@ -5001,7 +5001,7 @@ el camino con cruces (PR #54) llegó antes a `main` con la séptima (`integrar.m
 
 ### Enmienda del 2026-10-18 (9): lo que pesa llega cuando se acerca (`T-445`)
 
-Pedido del usuario: que la tarea `T-445`, propuesta al cerrar la vuelta de la drácula, se hiciera en
+Pedido del usuario: que la tarea `T-445`, propuesta al cerrar la vuelta del drácula, se hiciera en
 la misma sesión (*"Do this task here"*). La escribe el hilo principal en `ciclo-24/bestiario`, encima
 de la octava vuelta. Se escribió como octava enmienda y pasó a novena al integrar, por la misma razón.
 
@@ -5055,9 +5055,9 @@ Pedido del usuario, textual: *"Armá un fondo bien rocambole para cada uno de lo
 redondo [...] un entorno adecuado para cada parte del mapa. Si ya tiene un entorno hecho bien buscá cómo
 mejorarlo."* Y a mitad de camino: *"ahora el bestiario es una especie de aventura scrolleable. Que tus
 fondos lo tengan en cuenta."* La escribe el hilo principal en la rama `bestiario/fondos-rocambole`, sobre
-`main` en `159b1bc`, en paralelo con la drácula (`ciclo-24/bestiario`, que hizo la prisión) y el camino
+`main` en `159b1bc`, en paralelo con el drácula (`ciclo-24/bestiario`, que hizo la prisión) y el camino
 con cruces (`bestiario/camino-con-cruces`). Por eso la prisión no está acá. Es la décima porque el camino entró
-a `main` como la (7) (PR #54), y la drácula y la carga de a una como la (8) y la (9) (PR #56).
+a `main` como la (7) (PR #54), y el drácula y la carga de a una como la (8) y la (9) (PR #56).
 
 - **Cierra `T-443`**: los seis recintos que seguían con las figuras del plano pasan a ser de noche,
   pintados a aerógrafo en tres capas (`lib/bestiario/arte-entornos.ts`). Cada uno viste la tapa de su
@@ -5110,7 +5110,7 @@ Pedido del usuario, textual, el de la sexta y la octava enmienda: *"hace otro ci
 redondo. Agrega otro personaje y pulilo a fondo, se creativo que qeude como uno de rocambole."* La
 escribe el hilo principal en la rama `ciclo-25/bestiario`, sacada de `ciclo-24/bestiario` (PR #56) en
 `82c4453`, como la vuelta anterior se sacó de la suya, y con `origin/main` adentro en `46d36d1`. **El
-número:** en `main` la (7) es el camino con cruces, la (8) y la (9) son la drácula y la carga de a una,
+número:** en `main` la (7) es el camino con cruces, la (8) y la (9) son el drácula y la carga de a una,
 y la (10), los seis entornos (PR #57); esta es la (11). Si otra rama llega antes con la (11), se
 renumera esta al integrar (`integrar.md`).
 
@@ -5132,9 +5132,9 @@ renumera esta al integrar (`integrar.md`).
 - **Es un títere de ocho piezas**: la levita cruzada con los zapatos de punta, la cabeza, la barba
   (que cuelga de la cara), cada brazo en dos tramos y el manojo de llaves, que cuelga del puño. Las
   pupilas y los párpados no están impresos: son de la página, porque la isla los mueve.
-- **Te recibe.** Barbazul está adelante a la izquierda, en la entrada del pasillo, delante de la
+- **Te recibe.** Barbazul está adelante a la izquierda, en la entrada del pasillo, delante del
   drácula y detrás de la columna: es lo primero que se ve, y en el teléfono la escena arranca con él
-  entero. Respira; mira a la drácula cuando taconea, y de a ratos te mira a vos; se alisa la barba con
+  entero. Respira; mira al drácula cuando taconea, y de a ratos te mira a vos; se alisa la barba con
   la mano (un brazo de dos tramos que alcanza la barba de verdad, sin que el codo salte de una solución
   a otra), o sacude el manojo. **La barba y el manojo cuelgan**: llegan tarde a cada movimiento y se
   mecen, con un resorte.
@@ -5142,20 +5142,20 @@ renumera esta al integrar (`integrar.md`).
   cabecea, se lleva la mano al pecho y con la otra te abre el paso, manojo en mano, mirándote por
   debajo de las cejas. **Al fondo, su puerta se entreabre sola**: del cuarto sale el rojo de las
   banderas y la luz corre por el piso en diagonal hasta sus pies, como una alfombra. Lo que hay adentro
-  no se dibuja. La puerta se cierra antes de que él se enderece; y si la drácula está quieta, se da
-  vuelta a mirarlo. La primera prueba derramaba la luz derecho para adelante, y la drácula, que camina
+  no se dibuja. La puerta se cierra antes de que él se enderece; y si el drácula está quieto, se da
+  vuelta a mirarlo. La primera prueba derramaba la luz derecho para adelante, y el drácula, que camina
   por ahí, la tapaba casi siempre.
 - **La llave chiquita del manojo tiene la mancha**: es la del cuento de Perrault, no la de la letra, y
   la estampa lo dice. Las llaves ya no cuelgan del clavo de la pared, al lado de la puerta: el clavo
   quedó vacío.
-- **Se acomodó la prisión**: la drácula camina desde `x` 296 (antes 196), para no taparle la cara; la
+- **Se acomodó la prisión**: el drácula camina desde `x` 296 (antes 196), para no taparle la cara; la
   jaulita del pajarito y los ojos del reo y del esclavo se corrieron para no quedar detrás de él.
 - Las diez piezas nuevas pesan 224 kB y esperan en el `<noscript>` de la prisión como las demás. La
   isla pasa de 27,3 a 31,3 kB.
 - **Lo que vigila `bestiario.test.ts`**: que Barbazul tenga cada parte que mueve la isla, con su imagen
   y cada pivote adentro de su pieza; que la mano alcance la barba y el pecho; que el azul sea solo de la
   barba, corrido, con su token; que el manojo tenga una sola mancha roja; que entre entero en la escena
-  sin meterse en la jaula y que la drácula no le tape la cara; que la puerta arranque cerrada y su luz
+  sin meterse en la jaula y que el drácula no le tape la cara; que la puerta arranque cerrada y su luz
   llegue a sus pies; y que la isla no se lleve `arte-barbazul.ts`.
 
 #### Abierto, sin trabar
@@ -5189,7 +5189,7 @@ alguna entra antes con este número, se renumera al integrar, como dice `integra
   luz roja de ocasión que falla. Él se tira del otro lado de la medianera (lo que baja del canto del muro no
   se ve: `atila-pared`), y lo delata el vaho, que va afuera del recorte y sube igual. Después asoman el funyi
   y los ojos, miran para los dos lados, y vuelve. **Tocado, abre el gabán como un vendedor de vereda**, con
-  las dos hojas que giran en la costura como la capa de la drácula. En el forro tiene relojes, cucharitas,
+  las dos hojas que giran en la costura como la capa del drácula. En el forro tiene relojes, cucharitas,
   una llave, un eslabón de la cadena del lobo (por algo anda suelto), la dentadura del caníbal desdentado
   (por eso enseña a masticar sin dientes) y la sirena de la cana, que se prende (por eso compró matraca
   nueva, de ocasión). Y guiña. La ficha lo retrata así, abierto.
@@ -5436,13 +5436,13 @@ partes; en el bajo, el rato molhado; en el templo, el Morta; en la prisión, el 
   Se bambolea a estribor como un resorte flojo y gotea aceite en una mancha que crece y se seca. **Tocado, relincha de
   más**: tira la cabeza para arriba con el grito del interior del disco, se le escapa un chorro de aceite, brinca y cae
   escorado (*"brinca y cae levemente hacia su estribor"*). Hubo cinco vueltas.
-- **El esclavo sensible y chillón, tallado, preso en su celda** (*Preso en mi ciudad*, *Oktubre*, el tema de la
+- **El esclavo sensible y chillón, tallado, preso en su celda** (*Preso en mi ciudad*, *Oktubre*, el tema del
   drácula). Está tallado como la gente de la tapa (`grabado.ts`), y la vara es el pibe del flequillo del frente: cara
   blanca, párpado pesado, pelo negro tupido y la mitad de la cara comida por la sombra. Vive en la celda del fondo a la
   derecha, al lado de la ventana, detrás de su reja, que se vuelve a tallar delante de él, idéntica a la del fondo. Está
   sentado en un catre, abrazado a las rodillas, con grillete y cadena. Su único color es el rojo de *"ojos al rojo
   vivo"*, el que la tapa le pone en el ojo al hombre de barba del frente. Mira la calle por la reja de la ventana.
-  **Casi llora**: le dan tres hipos, y la lágrima baja y no cae (*"ahora ya casi no llora"*). Cuando la drácula taconea
+  **Casi llora**: le dan tres hipos, y la lágrima baja y no cae (*"ahora ya casi no llora"*). Cuando el drácula taconea
   cerca, pega un respingo con cada taco: *fácil para el gatillo*, sin armas. **Tocado, chilla**: se agarra del barrote,
   echa la cabeza atrás, y el chillido se le corta de golpe; te mira, traga y vuelve a abrazarse las rodillas. La cuenta
   trae un testimonio del memoir sobre *atrapado en libertad* (`RES-21`, pp. 210-211). El tono, pedido en el brief: un
@@ -5904,7 +5904,7 @@ ramas: la última era `T-511`.
 #### Cuáles, y por qué esos
 
 Uno por entorno con pocos títeres para los bichos que tiene, entre los que seguían siendo ojos o una silueta pintada en el piso.
-Se descartaron la drácula con tacones y el lobo suelto, que ya eran títeres de las primeras vueltas.
+Se descartaron el drácula con tacones y el lobo suelto, que ya eran títeres de las primeras vueltas.
 
 - **El chivato** (la prisión, *Murga purga*, *Momo sampler*): un chivito murguero parado en dos patas, con levita de lentejuelas,
   galera entre los cuernos, la oreja pegada a la reja de la celda del reo, la libretita y el lápiz atrás de la oreja. La palabra
@@ -6696,7 +6696,7 @@ scrollear rápido y la llave de silencio del iPhone.
 ### Lo que queda afuera, y por qué
 
 - **Los recintos de títeres no se alargaron.** Su arte es de 900 y sus títeres caminan por lugares
-  fijos (la drácula por el pasillo, Pierre en el agua). Alargarlos pide pintar de nuevo cada fondo; el
+  fijos (el drácula por el pasillo, Pierre en el agua). Alargarlos pide pintar de nuevo cada fondo; el
   usuario dijo que lo chico por naturaleza está bien que no se camine.
 - **El plano todavía muestra los recintos uno debajo del otro**, en el flujo de la página (`T-491`).
 - **Los diez personajes nuevos** de la sesión que corre al mismo tiempo (`bestiario/diez`) entran a
@@ -6707,7 +6707,7 @@ scrollear rápido y la llave de silencio del iPhone.
 
 `npm test` (1707), `npm run check` (0 errores) y `npm run build` (179 páginas). En el navegador del
 panel, a 375×812: la prisión, el galpón, la mesa, la ruta, Cybersiberia, el monte y la pastura de
-punta a punta, con el cruce al final; la drácula tocada abre la capa y su ficha flota abajo. A
+punta a punta, con el cruce al final; el drácula tocado abre la capa y su ficha flota abajo. A
 1280×800, la ruedita camina de costado en la mesa sin mover la página. El plano arma sus recintos con
 el módulo nuevo. **No se oyó** nada: el panel no tiene parlantes (`T-490`).
 
@@ -7720,7 +7720,7 @@ además la luz (el cono del farol) y lo que cruza lejos, y la escena sigue enter
 
 - **Los barrotes de la prisión** ya no cruzan la cara de nadie: son una reja a la que le limaron el
   medio. Arriba cuelgan los cabos, abajo quedan los tocones, y el medio queda libre. **El
-  reflector** está clavado lejos de donde se para la drácula y barre más ligero: las rayas le pasan.
+  reflector** está clavado lejos de donde se para el drácula y barre más ligero: las rayas le pasan.
 - **Ninguna pieza de adelante tapa más de un quinto del alto**, y lo mide un test en la imagen
   impresa de todas las regiones: en ventanas del ancho de un dedo, el alto medio de lo opaco (así una
   hoja de pasto fina no cuenta y una tira ancha sí). La losa del monte era otra vez la tira alta de lo
@@ -7785,7 +7785,7 @@ y que el motor recibe los pedidos, no cómo suena.
   sitio (`--acento-2`) y más gruesa; el de los títeres, un contorno entero de 3 px despegado del
   dibujo (era una raya punteada fina). Sigue siendo una forma y no solo un color.
 - **Los títeres grandes tampoco se mueven si no se ven** (`vigia.ts`): Luzbelito, Momo, Pierre y
-  Barbazul. Se miran en la misma tanda que el elenco. La drácula no: anda por el pasillo, y quieta
+  Barbazul. Se miran en la misma tanda que el elenco. El drácula no: anda por el pasillo, y quieto
   fuera de la vista no volvería.
 - **El lobo de la pastura mira** igual que el del monte.
 
@@ -7797,14 +7797,14 @@ cuadro sí y uno no, y el alfa se reescribe con menos frecuencia. Lo que queda e
 componer cuatro capas grandes más la luz sobre una escena que sola ya gasta 11; bajarlo de verdad es
 sacar capas, y para eso está el alivio. El monte quedó en 9,9 ms y 60 cuadros por segundo.
 
-**Lo que no entró**: la mirada y la respiración de Barbazul, la drácula y Limón.
+**Lo que no entró**: la mirada y la respiración de Barbazul, el drácula y Limón.
 
 `aire.test.ts` queda en 29 y `mirada.test.ts` en 5. `npm test` 2337, `npm run check`,
 `npm run build` (200 páginas).
 
 ### Enmienda — sexta ronda (2026-11-13): el canto a medida, la nevisca, las ofrendas y tres que miran
 
-Pedido de la auditoría de la quinta: bajar Cybersiberia, el filo a medida, mirada para Barbazul, la
+Pedido de la auditoría de la quinta: bajar Cybersiberia, el filo a medida, mirada para Barbazul, el
 drácula y Limón, el piso de tres regiones, la franja muerta y el haz liso del templo, y el doble toque.
 
 1. **Cybersiberia: una capa menos, y no alcanzó.** La nevada y la ventisca se fundieron en una sola
@@ -7830,8 +7830,8 @@ drácula y Limón, el piso de tres regiones, la franja muerta y el haz liso del 
    0,9 en el esclavo; 0,6 en Dinamita) pero **se ve poco**: es un borde de dos unidades, blanco sobre
    grabado blanco en la prisión y lila bajo la lluvia en los techos. En los astilleros el botija queda
    fuera del cono y no se lo vio prendido. El templo no tiene títeres de piezas bajo el foco.
-3. **Barbazul, la drácula y Limón miran y respiran** (`recintos.ts`). Barbazul deja de mirar a la
-   drácula y te sigue con las pupilas, levantando los párpados; la drácula, parada, vuelve la cabeza
+3. **Barbazul, el drácula y Limón miran y respiran** (`recintos.ts`). Barbazul deja de mirar al
+   drácula y te sigue con las pupilas, levantando los párpados; el drácula, parado, vuelve la cabeza
    y abre los ojos; Limón, cuando no corre, mira de reojo al dedo. Los dos de la prisión crecen apenas
    desde los pies al tomar aire; Limón se hincha desde donde apoya, a los tirones cuando jadea.
 4. **El piso del árbol, la mesa y el galpón** (`arte-suelo.ts`). El árbol, aerógrafo: montoncitos de
@@ -7869,7 +7869,7 @@ buscaba la primera capa del templo, que ahora son las ofrendas. Cinco tests nuev
    con medio haz encima ya está prendido. Dos arreglos de medición: a los títeres altos no les tocaba
    nunca (se medía el ángulo a la coronilla; ahora al medio del cuerpo) y se los descartaba por altos.
    En los astilleros el cono se inclinó 24° hacia el agua (`rumbo`), que es para donde mira el brazo
-   del farol, y ahora cruza al botija. **Visto:** la drácula, prendida en rojo, clara. El botija se
+   del farol, y ahora cruza al botija. **Visto:** el drácula, prendido en rojo, claro. El botija se
    prende a 0,2 o 0,25: el cono le pasa por encima pero el canto naranja sobre él **casi no se
    distingue** en la captura.
 3. **Las seis luces con el haz nuevo, miradas en escena.** Astilleros, Cybersiberia, techos, galpón y
@@ -8015,6 +8015,54 @@ de esta decisión** (era una animación de CSS adentro de un dibujo, previa), y 
 pegado a la cámara subió más que un quinto de la pantalla hubo que bajarlo**; por eso ahora lo mide
 un test en la imagen.
 
+---
+
+## D-96 — El matamarcianos del bondi: los bichos del disco, efectos y tres vidas
+
+- **Fecha:** 2026-12-17
+- **Estado:** aceptada — decidida por el usuario en la fase 0 de `IDEA-17`, eligiendo entre tres
+  opciones por pregunta. La escribe el hilo principal en la rama `difusion/salida`. Antes de numerar
+  se miraron las ramas remotas: `main` llega a `D-94` y `worktree-toxi-taxi` tiene `D-95`.
+- **Consume:** `IDEA-17` (`PRD-backlog-ideas.md`), `D-94` (el plataformas de *Último bondi*, ya en
+  `main`), `D-73` (bestiario), `D-37` punto 4 y `D-50` (ningún tema suena adentro de un juego),
+  `D-41`, `D-19`, y el criterio del usuario del 2026-11-21 (juegos de nicho: no se ablandan).
+
+### Lo que se decide
+
+1. **Los invasores son los 17 bichos del bestiario que salen de temas de *Último bondi a
+   Finisterre*.** Cada oleada es un tema del disco: el Alien Duce con Porco Rex y el gavilán, los
+   buitres de la tele y los camellos prestigiosos, Drogocop, el Capitán Buscapina con el Rey
+   Garufa, Súper Wálter, Comboman y la princesita sapito, el señor de los cielos, el bicho del
+   gran bonete y el jocker burlón, el angelito frito, la pequeña novia del carioca y el Zumba.
+   Todo queda adentro del disco de la nave. Se pixelan de nuevo (`D-41`): el dibujo del
+   bestiario es la referencia, no el sprite.
+2. **Suenan solo efectos propios, sintetizados:** disparo, explosión, cambio de oleada y un
+   pulso de marcha que se acelera a medida que bajan los invasores. **Ningún tema**, así que
+   `D-37` punto 4 y `D-50` quedan como están. Se puede apagar, como en `D-94`.
+3. **Tres vidas y récord local.** Se pierde cuando se acaban las naves o los invasores llegan
+   abajo. La mejor marca queda en `localStorage`, sin cuenta. Las oleadas se calibran para que
+   una partida dure dos o tres minutos.
+
+### Alternativas descartadas
+
+- **Todo el bestiario (122 bichos)** como invasores: más variedad, pero pierde la unidad con el
+  disco de la nave y multiplica el dibujo. **Los de *Último bondi* más un jefe final**: queda
+  abierto para una enmienda si el juego lo pide, no para la primera versión.
+- **El tema de la oleada al terminar** y **un tema de fondo en loop**: los dos reabrían la regla de
+  que ninguna pantalla de juego pone temas.
+- **Una vida** (más corta y más dura de entrada) y **oleadas fijas sin perder** (blanda: va contra
+  el criterio de juegos de nicho).
+
+### Lo que queda
+
+- **El nombre del juego.** *Último bondi a Finisterre* ya es el título del plataformas de `D-94`:
+  este necesita otro. Es de `contenido`.
+- **La ficha de `IDEA-17` quedó vieja en dos puntos** porque se escribió sobre una rama atrasada
+  respecto de `main`: trata a `IDEA-04` como guardada (en `main` ya es el juego de `D-94`) y da
+  Kaplay como motor, cuando `D-94` eligió un mundo propio de paso fijo con figuras en grilla y
+  sonido sintetizado, que es el molde que conviene reusar acá. Lo corrige `producto` al promoverla.
+- Promover `IDEA-17` a `US-XX` con su piso de oleadas (`BR-16`).
+
 ## D-102 — Adiviná la tapa de cuatro maneras: imprenta, detalle, remolino y colores
 
 - **Fecha:** 2026-12-20
@@ -8057,3 +8105,58 @@ un test en la imagen.
 - `UX-13` y la ficha de palabras del juego no nombran los modos. Está pedido a `experiencia` y a
   `contenido` en `Docs/SUGERENCIAS/HILO-para-experiencia-y-contenido-modos-de-la-tapa.md`.
 - La cinta se ubicó mirando las diez, no la vigila un test. Si cambia una ficha de `public/tapas/`, se vuelve a mirar.
+
+## D-105 — «¿Qué tipo de ricotero sos?»: cada respuesta contesta la pregunta, y el convite se acepta o se pasa
+
+- **Fecha:** 2026-12-21
+- **Estado:** aceptada — **la pidió el usuario**: *"algunas no se entienden o como que no tienen que ver
+  con lo que se pregunta. Por ejemplo la de la merca, no se entiende si estás aceptando o no, que la droga
+  se pueda aceptar todo bien o dejar pasar todo bien también, que no tenga nunca nada malo. Que sea lógico
+  y fácil de entender."*
+- **Enmienda:** `D-62` puntos 2 y 3. **Consume:** `US-06`, `BR-36`, `BR-38`, `CNT-31`.
+- **Qué cambia.**
+  1. **El convite se contesta de frente.** En los tres ítems donde algo pasa de mano en mano y te llega
+     —el fernet (`EJ-029`), el porro (`EJ-048`), la merca (`EJ-049`)— las opciones dicen si aceptás o
+     pasás: «Tomo y lo paso» / «Lo paso sin tomar», «Pego una y lo paso» / «Lo paso sin probar», «Acepto
+     y sigo la fiesta» / «No, gracias, estoy bien». Aceptar es luz (sumarse a la ronda), pasar es
+     oscuridad (quedarse con lo propio), que es lo que `D-62` punto 2 ya decía con otras palabras. Las
+     dos se dicen con el mismo orgullo: ninguna es la mala, y el resultado nunca juzga.
+  2. **La sustancia la nombra la escena, no la opción.** La guarda de `banco.test.ts` sigue igual: ninguna
+     opción dice merca, birra ni porro. Lo que se retira de `D-62` es la idea de que la merca solo podía
+     ser paisaje y de que el que no toma no podía caer en un polo por eso.
+  3. **Cada respuesta contesta lo que se pregunta.** Vuelta 8 del banco: 28 de los 30 ítems activos
+     cambian el enunciado, una opción o las dos. Lo que se arregló: opciones que no respondían la escena
+     («Le encuentro un detalle», «Me pongo medias gruesas», «Me doy una ducha»), opciones que no se
+     entendían («Le doy el dato justo», «Lo parto en tramos», «Le busco el ritmo»), y `EJ-050`, que
+     estaba en el momento «adentro» y hablaba de mañana. Lo de antes queda en la `notaInterna` de cada ítem.
+- **Lo que no cambia:** los vetos de `BR-36` y `BR-38`, el largo de las opciones (cinco palabras, 28
+  caracteres), los ids, los polos y el sorteo. `CNT-30` y `CNT-31` (carpeta de `contenido`) citan los
+  textos viejos como historia; manda `src/data/dos-ejes.json`.
+- **Verificación:** `node --test src/lib/dos-ejes/*.test.ts` (79 en verde).
+
+## D-107 — En la computadora el juego se juega en grande
+
+- **Fecha:** 2026-12-21
+- **Estado:** aceptada — **la pidió el usuario**: *"que en desktop aproveche todo el espacio posible, que se
+  lean las cosas en grande y que sea cómodo de leer y jugar. Pasó que lo jugaron en algunos streams y los
+  juegos y letras quedaban medio chicos en desktop"*.
+- **Enmienda:** `D-54` (carátula y tablero de 38 rem), que había descartado agrandar el teléfono. La evidencia
+  nueva es el stream: ahí la ventana se ve achicada, y una letra de 11 px no se lee.
+- **Qué cambia**, desde 64 rem de ancho y solo en las pantallas de juego:
+  1. **La letra crece con la ventana.** El cuerpo base va de 16 a 36 px según ancho y alto. A 1920 × 950 es de
+     23: la pregunta pasa a 44 px y las opciones a 32.
+  2. **La hoja ocupa lo que hay.** De 608 a 1426 px a 1920 de ancho; la carátula baja a 15 rem.
+  3. **Dos columnas donde hay dos cosas**: de un lado lo que se mira, del otro lo que se contesta. La
+     respuesta aparece al lado, sin bajar a buscarla.
+  4. **La lista del buscador abre para abajo.** En el teléfono sigue abriendo para arriba, por el teclado.
+  5. **Skayboy sigue en múltiplos enteros** (`UX-28`), con cuatro escalones más, de ×5 a ×8, y el menú y las
+     teclas crecen con él.
+- **Lo que no cambia:** el teléfono (medido a 375 × 812: los mismos cuerpos de letra), la portada, la
+  Redondopedia y la pieza que se incrusta en X.
+- **Dónde vive:** `src/styles/escritorio.css`, que cada juego importa al final; las dos medidas, en
+  `tokens.css`; Skayboy, en `skayboy.css`.
+- **Lo que queda más largo que la ventana:** Ponelos en fila con todos los temas, las listas de Armá tu
+  recital y el resultado de «¿Qué tipo de ricotero sos?». Son listas: se bajan.
+- **Pendiente:** llevarlo al lienzo y a `UX-10`, `UX-28` y `UX-35`
+  (`Docs/SUGERENCIAS/HILO-para-experiencia-escritorio-en-grande.md`).
+- **Número:** la `D-106` está tomada en la rama `worktree-skayboy-niveles`.

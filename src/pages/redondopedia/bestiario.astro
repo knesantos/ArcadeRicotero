@@ -88,7 +88,7 @@ const recintos = RECORRIDO.map((id) => {
   }
   const region = regionDe.get(id)!;
   // Los recintos de noche (D-73): los de protagonista de tapa, el bajo, con el gordo Pierre
-  // pintado en la estética de *Gulp!*, y la prisión, con la drácula tallada como *Oktubre*. Cada
+  // pintado en la estética de *Gulp!*, y la prisión, con el drácula tallado como *Oktubre*. Cada
   // uno con su escena por capas. La décima vuelta suma los seis entornos que seguían con las
   // figuras del plano, cada uno en la tapa de su disco.
   // `foco`: dónde arranca mirando la escena cuando no entra entera (el perro entra por el borde).
@@ -98,7 +98,7 @@ const recintos = RECORRIDO.map((id) => {
     'el-infierno': { escena: escenaInfierno, foco: LUZBELITO.x },
     'el-templo': { escena: escenaTemplo, foco: MOMO.argolla.x },
     'el-bajo': { escena: escenaBajo, foco: PIERRE.x - 60 },
-    // La prisión arranca con Barbazul entero, que te recibe en la entrada, y la drácula enfrente.
+    // La prisión arranca con Barbazul entero, que te recibe en la entrada, y el drácula enfrente.
     'la-prision': { escena: escenaPrision, foco: BARBAZUL.x + 110 },
     ...ENTORNOS_DE_NOCHE,
   };

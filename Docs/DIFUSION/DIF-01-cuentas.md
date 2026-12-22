@@ -8,10 +8,18 @@
 
 | Red | Usuario | Nombre visible |
 |---|---|---|
-| Instagram | `@fichinricotero` (si está tomado: `@fichin.ricotero`) | Fichín Ricotero |
-| X | `@fichinricotero` (14 letras: entra en el tope de 15) | Fichín Ricotero |
+| Instagram | `@fichinricotero` (confirmado por el usuario, 2026-12-17) | Fichín Ricotero |
+| X | **sin cuenta propia**: se postea desde la cuenta personal del usuario | — |
 
 Es el dominio sin el punto, así alcanza con acordarse de uno.
+
+**Cambio del 2026-12-17, decisión del usuario:** *"en tw voy a usar mi cuenta personal para subir cosas, que ya fue la
+que quedó relacionada al juego, y mandar a seguir a la cuenta de instagram"*. Instagram es la única cuenta del sitio. En
+X no se abre `@fichinricotero`. **Los enlaces van siempre al fichín**, desde las dos redes, nunca a otra página (el
+usuario, el mismo día: *"la idea es siempre mandar al fichín, no a otra página"*). Cuando un texto de X invita a seguir el
+Instagram, lo nombra sin arroba ni enlace (`Seguilo en Instagram: fichinricotero.`, como `DIF-32`): en X,
+`@fichinricotero` sería un enlace a una cuenta de X con ese nombre, que no es la nuestra. Lo de
+abajo sobre la bio, el banner y Buffer para X queda como historia: X no tiene perfil del sitio que armar.
 
 ## El perfil
 

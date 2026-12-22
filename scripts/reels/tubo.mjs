@@ -1,41 +1,33 @@
-// La base de los reels que pasan en el fichín (`DIF-04`): el mueble, el tubo en pixel, la tarjeta impresa, el
-// cierre con INSERT COIN tachado y el sonido de salón. La usan los reels de cada jugador (`jugador.mjs`).
+// La base de los reels que pasan en el fichín (`DIF-04`): el mueble de tubo alto, la pantalla en pixel con la
+// consigna arriba y la partida abajo, el cierre con INSERT COIN cruzado en pixel y el sonido de salón. La usan los reels de cada jugador (`jugador.mjs`).
 // `fichin.mjs`, el reel de presentación, nació antes y trae su propia copia de estas piezas.
 //
-// Pixel adentro, imprenta afuera (`D-41`): el tubo es un lienzo de 134x102 agrandado sin suavizar, y cada cuadro se
+// Todo el juego pasa en la pantalla (pedido del usuario, 2026-11-26: con la consigna impresa abajo y la partida arriba
+// no se entendía qué pasaba). Pixel adentro, imprenta afuera (`D-41`): el tubo es un lienzo de 134x162 agrandado sin
+// suavizar; las 58 filas de arriba son la consigna y las 102 de abajo la partida, y cada cuadro se
 // lleva a las quince tintas `--px-*` de `tokens.css`. Los títeres entran como sprites: solos, con la silueta cortada
 // a pelo, un contorno de luz y la luz levantada solo en lo oscuro.
 import { existsSync } from 'node:fs';
 import { estilosDeTiteres } from './comun.mjs';
-import { FFMPEG, REPO, correr } from './motor.mjs';
-import { PANTALLA, TARJETA, mueble } from './mueble.mjs';
+import { FFMPEG, REPO, correr, juntar } from './motor.mjs';
+import { PANTALLA_ALTA as PANTALLA, mueble } from './mueble.mjs';
 
 export const W = PANTALLA.ancho / 2;
-export const H = PANTALLA.alto / 2;
+/** Alto de la pantalla entera, y de la partida: la partida dibuja en 0..H y se corre `GY` filas hacia abajo. */
+export const HT = PANTALLA.alto / 2;
+export const H = 102;
+export const GY = HT - H;
+
+/** El mueble va corrido hacia abajo: el nombre de la marquesina queda a la vista, debajo de la cámara del teléfono. */
+export const BAJA = 32;
 
 /** El recorte del bestiario arranca en el verso que nombra a la bestia; si todavía no lo tiene, va el fragmento del tema. */
 export const audioDe = (bestia, tema) => [`bestiario/${bestia}`, `fragmentos/${tema}`].map((r) => `${REPO}/public/audio/${r}.mp3`).find(existsSync);
 
 export const CSS_TUBO = `
-.mueble{position:absolute;left:0;top:0;width:360px;height:640px}
-#tubo{position:absolute;left:${PANTALLA.x}px;top:${PANTALLA.y}px;width:${PANTALLA.ancho}px;height:${PANTALLA.alto}px;image-rendering:pixelated}
-#tarjeta{position:absolute;left:${TARJETA.x}px;top:${TARJETA.y}px;width:${TARJETA.ancho}px;height:${TARJETA.alto}px;padding:7px 12px;display:flex;flex-direction:column;justify-content:center;gap:3px;overflow:hidden}
-#tarjeta .t1{font-family:var(--fuente-rotulada);font-size:.58rem;letter-spacing:.12em;color:var(--texto-tenue)}
-#tarjeta .t2{font-family:var(--fuente-rotulada);font-size:1.1rem;line-height:1.05}
-#tarjeta .t2.largo{font-family:var(--fuente);font-size:.74rem;line-height:1.25;color:var(--texto)!important}
-#tarjeta .t3{font-family:var(--fuente-marca-firma);font-size:.9rem;rotate:-1.5deg;transform-origin:left}
-/* Un verso tachado: cada palabra es una barra de tinta, menos la que queda a la vista. */
-#tarjeta .verso{display:flex;flex-wrap:wrap;align-items:center;gap:3px 5px;font-family:var(--fuente);font-size:.68rem;line-height:1.1;margin-bottom:4px}
-#tarjeta .verso i{font-style:normal;color:transparent;background:var(--texto-tenue);border-radius:2px}
-#tarjeta .verso i.ve{color:var(--texto);background:none}
-#cartel{position:absolute;inset:0;background:var(--fondo);opacity:0;z-index:20;padding:190px 30px 0}
-#cartel .logo{position:static;width:84px;display:block;margin-bottom:44px}
-.coin{position:relative;display:inline-block}
-#coin{font-family:var(--fuente-rotulada);font-size:2.35rem;line-height:1;color:var(--papel);letter-spacing:.02em;white-space:nowrap}
-.coin svg{position:absolute;left:-8px;top:-6px;width:calc(100% + 16px);height:calc(100% + 12px);overflow:visible}
-#tachon{fill:none;stroke:var(--marca-rojo);stroke-width:9;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
-#juego{font-family:var(--fuente-rotulada);font-size:1.7rem;line-height:1.05;margin-top:30px;opacity:0;text-wrap:balance}
-#url{display:block;width:max-content;margin-top:30px;font-family:var(--fuente-rotulada);font-size:1.02rem;padding:10px 14px;border:3px solid var(--acento-2);color:var(--acento-2);border-radius:3px;rotate:-2deg;opacity:0}
+.mueble{position:absolute;left:0;top:${BAJA}px;width:360px;height:640px}
+#tubo{position:absolute;left:${PANTALLA.x}px;top:${PANTALLA.y + BAJA}px;width:${PANTALLA.ancho}px;height:${PANTALLA.alto}px;image-rendering:pixelated}
+.mueble #palanca,.mueble #boton1,.mueble #boton2{transform-box:view-box}
 /* Para fotografiar a los títeres: todo lo demás se esconde y el fondo queda transparente. */
 #retratos{position:absolute;left:0;top:700px;z-index:200}
 #retratos div{width:160px;height:160px}
@@ -46,25 +38,18 @@ html.foto body>*:not(#retratos){visibility:hidden}
 ${estilosDeTiteres()}
 `;
 
-/** `retratos`: [{ caja, svg }] de los títeres que van al tubo. `juego`: el título que nombra el cierre, en `tinta`. */
-export function cuerpoTubo({ retratos, juego, tinta }) {
+/** `retratos`: [{ caja, svg }] de los títeres que van al tubo. El cierre lo escribe el tubo; acá va el calco. */
+export function cuerpoTubo({ retratos }) {
   return `
-${mueble()}
-<canvas id="tubo" width="${W}" height="${H}"></canvas>
-<div id="tarjeta"><span class="t1" id="t1"></span><span class="t2" id="t2"></span><span class="t3" id="t3"></span></div>
+${mueble({ alta: true })}
+<canvas id="tubo" width="${W}" height="${HT}"></canvas>
 <div id="retratos">${retratos.map((r, i) => `<div id="r${i}"><svg viewBox="${r.caja}" preserveAspectRatio="xMidYMid meet">${r.svg}</svg></div>`).join('')}</div>
-<section id="cartel">
-  <img class="logo" src="/marca/fr.svg" alt="">
-  <div class="coin"><span id="coin">INSERT COIN</span>
-    <svg viewBox="0 0 300 70" preserveAspectRatio="none"><path id="tachon" d="M4 52 C 70 40, 150 30, 296 14" pathLength="1"/></svg></div>
-  <div id="juego" style="color:var(${tinta})">${juego}</div>
-  <div class="url" id="url">fichinricotero.com.ar</div>
-</section>`;
+`;
 }
 
 /** Lo que el tubo sabe hacer: la paleta, la letra cortada a pelo, los sprites y el cierre. Va después de `JS_BASE`. */
 export const JS_TUBO = `
-const W=${W},H=${H};
+const W=${W},H=${H},HT=${HT},GY=${GY};
 const tubo=$('#tubo'), ctx=tubo.getContext('2d');
 ctx.imageSmoothingEnabled=false;
 const raizCss=getComputedStyle(document.documentElement);
@@ -74,16 +59,23 @@ const PAL=NOMBRES.map(n=>hex(raizCss.getPropertyValue(n).trim()));
 const C=Object.fromEntries(NOMBRES.map((n,i)=>[n.slice(5),'rgb('+PAL[i].join(',')+')']));
 const cerca=(r,g,b,sinClave)=>{let m=1e9,k=0;for(let p=sinClave?1:0;p<PAL.length;p++){const a=r-PAL[p][0],c=g-PAL[p][1],e=b-PAL[p][2],d=a*a*2+c*c*4+e*e*3;if(d<m){m=d;k=p}}return PAL[k]};
 function cuantizar(){
-  const im=ctx.getImageData(0,0,W,H),d=im.data;
+  const im=ctx.getImageData(0,0,W,HT),d=im.data;
   for(let i=0;i<d.length;i+=4){const p=cerca(d[i],d[i+1],d[i+2]);d[i]=p[0];d[i+1]=p[1];d[i+2]=p[2];d[i+3]=255}
   ctx.putImageData(im,0,0);
 }
-const limpiar=()=>{ctx.fillStyle=C.clave;ctx.fillRect(0,0,W,H)};
-const aux=document.createElement('canvas');aux.width=W;aux.height=H;const ax=aux.getContext('2d');
-function texto(s,x,y,tam,color,al='center'){
-  ax.clearRect(0,0,W,H);ax.font=tam+'px "Archivo Black"';ax.textAlign=al;ax.textBaseline='top';ax.fillStyle='#fff';ax.fillText(s,x,y);
-  const im=ax.getImageData(0,0,W,H),d=im.data;ctx.fillStyle=color;
-  for(let i=0;i<d.length;i+=4) if(d[i+3]>110){const p=i/4;ctx.fillRect(p%W,(p/W)|0,1,1)}
+const limpiar=()=>{ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle=C.clave;ctx.fillRect(0,0,W,HT);ctx.restore()};
+const aux=document.createElement('canvas');aux.width=W;aux.height=HT;const ax=aux.getContext('2d');
+/*
+ * Todo lo que se lee en el tubo va en las letras de pixel de 5x7 (\`letrasPx\`, en comun.mjs): una fuente común
+ * achicada a pixel se empastaba. \`tam\` es el tamaño de antes: de 30 para arriba va a pixel cuádruple (el número
+ * grande), de 12 a 29 en negrita y lo demás en la letra simple. \`f\` quedó por compatibilidad y no se usa.
+ */
+const LEER='';
+const escalaDe=tam=>tam>=30?{e:4,n:false}:tam>=12?{e:1,n:true}:{e:1,n:false};
+const medir=(s,tam)=>{const {e,n}=escalaDe(tam);return anchoPx(s,e,n)};
+function texto(s,x,y,tam,color,al='center',f){
+  const {e,n}=escalaDe(tam),an=anchoPx(s,e,n),x0=al==='center'?x-an/2:al==='right'?x-an:x;
+  letrasPx(ctx,s,Math.round(x0),y+2,e,color,n);
 }
 /* Un texto en renglones de hasta \`largo\` letras. Devuelve cuántos renglones ocupó. */
 function parrafo(s,x,y,tam,color,largo,al='left'){
@@ -106,30 +98,95 @@ function sprite(img,lado){
     if((x0>0&&lleno[k-1])||(x0<lado-1&&lleno[k+1])||(y>0&&lleno[k-lado])||(y<lado-1&&lleno[k+lado])){const i=k*4;d[i]=L[0];d[i+1]=L[1];d[i+2]=L[2];d[i+3]=255}}
   x.putImageData(im,0,0);return c;
 }
-const SP={chico:[],grande:[]};
-window.__prepararSprites=()=>{for(const img of window.__retratos){SP.chico.push(sprite(img,26));SP.grande.push(sprite(img,58))}};
+const SP={chico:[],grande:[],enorme:[]};
+window.__prepararSprites=()=>{for(const img of window.__retratos){SP.chico.push(sprite(img,26));SP.grande.push(sprite(img,58));SP.enorme.push(sprite(img,78))}};
 /* El títere reacciona: salta cuando acierta (desde \`si\`) y se sacude cuando erra (cada tiempo de \`no\`). */
-function titere(i,x,y,t,{si=1e9,no=[]}={}){
+function titere(i,x,y,t,{si=1e9,no=[],enorme=false,alto=9}={}){
   let dx=0,dy=0;
-  if(t>=si){const u=t-si;dy=-Math.abs(Math.sin(u*9))*9*Math.exp(-u*1.6)}
+  if(t>=si){const u=t-si;dy=-Math.abs(Math.sin(u*9))*alto*Math.exp(-u*1.6)}
   for(const n of no){const u=t-n;if(u>=0&&u<.45)dx=Math.round(Math.sin(u*60)*2.5*(1-u/.45))}
-  if(SP.grande[i])ctx.drawImage(SP.grande[i],Math.round(x+dx),Math.round(y+dy));
+  const sp=(enorme?SP.enorme:SP.grande)[i];if(sp)ctx.drawImage(sp,Math.round(x+dx),Math.round(y+dy));
 }
-const t1=$('#t1'),t2=$('#t2'),t3=$('#t3');
-function tarjeta(a,b,c,col,largo){
-  t1.textContent=a;t3.textContent=c||'';
-  if(typeof b==='string'){t2.textContent=b}else if(t2.dataset.k!==b.k){t2.innerHTML=b.html;t2.dataset.k=b.k}
-  if(typeof b==='string')t2.dataset.k='';
-  t2.className='t2'+(largo?' largo':'');t2.style.color=col;t3.style.color=col;
+/* Renglones medidos: corta por ancho real de la letra, no por cantidad de letras. */
+function renglones(s,tam,ancho,f){
+  const rs=[];let r='';
+  for(const p of s.split(' ')){const prueba=(r+' '+p).trim();if(r&&medir(prueba,tam)>ancho){rs.push(r);r=p}else r=prueba}
+  if(r)rs.push(r);return rs;
 }
-/* El cierre: INSERT COIN titila, una raya roja lo tacha, y abajo el juego y la dirección. */
-function cierre(t,t0){
-  $('#cartel').style.opacity=t>=t0?1:0;
-  const tacha=t0+1;
-  $('#coin').style.opacity=t<tacha&&Math.floor((t-t0)*3)%2===1?0:1;
-  $('#tachon').style.strokeDashoffset=1-suave((t-tacha)/.22);
-  $('#tachon').style.opacity=t>=tacha?1:0;
-  ver($('#juego'),t,tacha+.45);ver($('#url'),t,tacha+.9);
+/*
+ * La consigna, en las filas de arriba del tubo: un rótulo chico, lo que hay que leer y, si hace falta, una tercera
+ * línea. \`b\` es un texto corto (va grande), { texto } (un enunciado, va en renglones) o { versos } (tachados, con
+ * una palabra a la vista). La partida queda abajo de una raya.
+ */
+let CONSIGNA=null;
+/* El paso entre renglones de la consigna: 12 si entran arriba de la raya, y si no, se aprietan hasta 9. */
+const paso_=(n,y)=>Math.max(9,Math.min(12,Math.floor((GY-5-y)/Math.max(1,n))));
+const tarjeta=(a,b,c,col)=>{CONSIGNA={a,b,c,tenue:typeof col==='string'&&col.includes('tenue')}};
+function consigna(){
+  if(!CONSIGNA)return;const {a,b,c,tenue}=CONSIGNA, X=5, ANCHO=W-10;
+  ctx.save();ctx.setTransform(1,0,0,1,0,0);
+  for(let x=2;x<W-2;x+=3){ctx.fillStyle=C['skay-3'];ctx.fillRect(x,GY-3,2,1)}
+  // El rótulo va en renglones: un nombre de juego largo se cortaba contra el borde del tubo.
+  const ra=a?renglones(a,10,ANCHO):[];ra.forEach((l,i)=>texto(l,X,2+i*10,10,C['skay-3'],'left',LEER));
+  let y=a?6+ra.length*10:4;
+  if(typeof b==='string'){const rs=renglones(b,12,ANCHO);rs.forEach((l,i)=>texto(l,X,y+i*14,12,tenue?C['skay-3']:C.tesoro,'left'));y+=rs.length*14}
+  else if(b.texto){const rs=renglones(b.texto,10,ANCHO),paso=paso_(rs.length,y);rs.forEach((l,i)=>texto(l,X,y+i*paso,10,C.luz,'left'));y+=rs.length*paso}
+  else if(b.versos){
+    // Primero se acomodan las palabras en filas y después se elige el paso: si no entran a 12, se aprietan.
+    const esp=4,filas=[];
+    for(const [ps,ve] of b.versos){let x=X,f=[];filas.push(f);
+      ps.forEach((w,i)=>{const an=medir(w,10);if(x+an>X+ANCHO&&f.length){x=X;f=[];filas.push(f)}f.push([w,x,an,i===ve||ve<0,ve<0]);x+=an+esp})}
+    const paso=paso_(filas.length,y);
+    filas.forEach((f,k)=>{const yy=y+k*paso;for(const [w,x,an,ver,oro] of f){
+      if(ver)texto(w,x,yy,10,oro?C.tesoro:C.luz,'left');else{ctx.fillStyle=C['skay-2'];ctx.fillRect(x,yy+3,an,5)}}});
+    y+=filas.length*paso;
+  }
+  if(c){const rs=renglones(c,10,ANCHO,LEER);rs.forEach((l,i)=>texto(l,X,Math.min(y+1+i*12,GY-14),10,C.tesoro,'left',LEER))}
+  ctx.restore();
+}
+/*
+ * El cierre, adentro del fichín, así el último cuadro empalma con el primero cuando el reel da la vuelta: INSERT COIN
+ * titila en el tubo en letras de pixel y una barra roja lo cruza de a saltos, como en DIF-32 (los molinetes abiertos: acá
+ * no se paga); el jugador queda
+ * parado con el nombre de su juego y abajo la cuenta de Instagram y la dirección, todo en la pantalla, arriba de donde tapa el texto del posteo.
+ */
+function cierreTubo(t,t0,juego){
+  if(t<t0)return false;
+  limpiar();
+  // En dos renglones, INSERT arriba y COIN abajo, como en la placa de un fichín: en uno solo no entra a pixel doble.
+  for(const [pal,y] of [['INSERT',4],['COIN',21]])insertCoin(ctx,t-t0,Math.round((W-anchoPx(pal,2))/2),y,2,C.luz,C['skay-3'],C.infierno,pal);
+  const fin=t0+CRUZA+PASOS_BARRA*PASO_BARRA;
+  // Salta apenas: más alto, pisaba COIN.
+  titere(0,W/2-29,40,t,{si:fin+.05,alto:2});
+  if(t>=fin+.3){const rs=renglones(juego.toUpperCase(),12,W-12);rs.forEach((l,i)=>texto(l,W/2,99+i*14,12,C.tesoro))}
+  if(t>=fin+.6)texto('fichinricotero.com.ar',W/2,HT-15,10,C.luz,'center',LEER);
+  if(t>=fin+.9){
+    // La cuenta de Instagram, con la camarita en pixel: cuadrado de esquinas comidas, lente y punto.
+    const an=medir('@fichinricotero',10),x0=Math.round((W-an-13)/2),y0=HT-29;
+    ctx.fillStyle=C.luz;
+    ctx.fillRect(x0+2,y0,5,1);ctx.fillRect(x0+2,y0+8,5,1);ctx.fillRect(x0,y0+2,1,5);ctx.fillRect(x0+8,y0+2,1,5);
+    ctx.fillRect(x0+1,y0+1,1,1);ctx.fillRect(x0+7,y0+1,1,1);ctx.fillRect(x0+1,y0+7,1,1);ctx.fillRect(x0+7,y0+7,1,1);
+    ctx.fillRect(x0+3,y0+3,3,1);ctx.fillRect(x0+3,y0+5,3,1);ctx.fillRect(x0+3,y0+4,1,1);ctx.fillRect(x0+5,y0+4,1,1);
+    ctx.fillRect(x0+6,y0+2,1,1);
+    texto('@fichinricotero',x0+13,y0-1,10,C.luz,'left',LEER);
+  }
+  return true;
+}
+/* El tubo reacciona a la partida: se enmarca en oro cuando acierta y en rojo, temblando, cuando erra. */
+function temblor(t,no){for(const n of no){const u=t-n;if(u>=0&&u<.35)return Math.round(Math.sin(u*70)*2*(1-u/.35))}return 0}
+function marco(t,si,no){
+  let col=null;
+  if(t>=si&&t<si+.6&&Math.floor((t-si)*10)%2===0)col=C.tesoro;
+  for(const n of no)if(t>=n&&t<n+.45&&Math.floor((t-n)*12)%2===0)col=C.infierno;
+  if(col)caja(0,0,W,HT,col,2);
+}
+/* El mueble también juega: la palanca se inclina y el botón 1 se hunde cuando el jugador hace algo. */
+function mandos(t,palanca,boton){
+  let ang=0;for(const [t0,dir] of palanca)if(t>=t0&&t<t0+.22)ang=dir*18;
+  const pa=$('#palanca'),b1=$('#boton1'),bx=+b1.dataset.x,by=+b1.dataset.y;
+  pa.setAttribute('transform','rotate('+ang+' '+pa.dataset.x+' '+pa.dataset.y+')');
+  const hundido=boton.some(b=>t>=b&&t<b+.18);
+  b1.setAttribute('transform',hundido?'translate('+bx+' '+by+') scale(.82) translate('+(-bx)+' '+(-by)+')':'');
 }
 `;
 
@@ -187,11 +244,10 @@ export async function bandaDeSonido({ golpes, musica, duracion, salida }) {
   ];
   const etiquetas = [...golpes.map((_, i) => `[g${i}]`), ...musica.map((_, k) => `[m${k}]`)];
   await correr(FFMPEG, ['-y', '-f', 'lavfi', '-i', `anullsrc=r=44100:cl=stereo:d=${duracion}`, ...entradas.flatMap((r) => ['-i', r]),
-    '-filter_complex', `${capas.join(';')};[0:a]${etiquetas.join('')}amix=inputs=${etiquetas.length + 1}:normalize=0:duration=first,alimiter=limit=0.95[out]`,
+    '-filter_complex', `${capas.join(';')};[0:a]${etiquetas.join('')}amix=inputs=${etiquetas.length + 1}:normalize=0:duration=first,alimiter=limit=0.9:level=disabled,loudnorm=I=-14:TP=-2:LRA=11,aresample=44100[out]`,
     '-map', '[out]', '-ac', '2', '-c:a', 'aac', '-b:a', '192k', salida]);
 }
 
 export async function juntarConSonido(video, audio, destino) {
-  await correr(FFMPEG, ['-y', '-i', video, '-i', audio, '-vf', 'scale=out_range=tv,format=yuv420p', '-c:v', 'libx264', '-crf', '18', '-c:a', 'aac', '-b:a', '192k',
-    '-shortest', '-movflags', '+faststart', destino]);
+  await juntar(video, audio, destino);
 }

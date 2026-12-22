@@ -11,9 +11,11 @@
 // claro, como un sprite. La ficha, la tarjeta y el mueble son impresos.
 // Los jugadores y su juego salen de `Docs/DIFUSION/salida.json`; los temas, del bestiario y del cancionero.
 import { existsSync, readFileSync } from 'node:fs';
+import { conSerie } from './serie.mjs';
 import { CSS_BASE, JS_BASE, estilosDeTiteres } from './comun.mjs';
-import { FFMPEG, REPO, correr, grabar, trabajo } from './motor.mjs';
-import { DEVOLUCION, PANTALLA, RANURA, TARJETA, ficha, mueble } from './mueble.mjs';
+import { FFMPEG, REPO, correr, grabar, juntar, trabajo } from './motor.mjs';
+import { COMPACTO, PANTALLA, ficha, mueble } from './mueble.mjs';
+import { BAJA } from './tubo.mjs';
 import { JUEGOS } from '../../src/lib/sitio/copy.ts';
 import { retrato } from '../../src/lib/bestiario/titeres.ts';
 import { TINTA, titereSolo } from '../redes/salida.mjs';
@@ -43,16 +45,20 @@ CURSOR.push([VUELVE, ELEGIDO]);
 const CONFIRMA = VUELVE + 0.35, ELEGIDO_T = CONFIRMA + 0.6, CARTEL = ELEGIDO_T + 1.6;
 const TACHA = CARTEL + 1.1, URL = TACHA + 0.5, DURACION = CARTEL + 4.2;
 
+// El mueble compacto, corrido hacia abajo como en los reels de cada jugador: lo que se lee queda en la zona segura.
+const correrse = (p) => ({ ...p, y: p.y + BAJA });
+const [TARJETA, RANURA, DEVOLUCION] = [COMPACTO.tarjeta, COMPACTO.ranura, COMPACTO.devolucion].map(correrse);
+
 // El tubo: 134x102 pixeles de verdad, agrandados al doble (cada uno son 6 del video).
 const W = PANTALLA.ancho / 2, H = PANTALLA.alto / 2;
 
 const css = `
-.mueble{position:absolute;left:0;top:0;width:360px;height:640px}
-#tubo{position:absolute;left:${PANTALLA.x}px;top:${PANTALLA.y}px;width:${PANTALLA.ancho}px;height:${PANTALLA.alto}px;image-rendering:pixelated}
-#tarjeta{position:absolute;left:${TARJETA.x}px;top:${TARJETA.y}px;width:${TARJETA.ancho}px;height:${TARJETA.alto}px;padding:8px 12px;display:flex;flex-direction:column;justify-content:center;gap:3px}
+.mueble{position:absolute;left:0;top:${BAJA}px;width:360px;height:640px}
+#tubo{position:absolute;left:${PANTALLA.x}px;top:${PANTALLA.y + BAJA}px;width:${PANTALLA.ancho}px;height:${PANTALLA.alto}px;image-rendering:pixelated}
+#tarjeta{position:absolute;left:${TARJETA.x}px;top:${TARJETA.y}px;width:${TARJETA.ancho}px;height:${TARJETA.alto}px;padding:4px 10px;display:flex;flex-direction:column;justify-content:center;gap:2px}
 #tarjeta .t1{font-family:var(--fuente-rotulada);font-size:.6rem;letter-spacing:.12em;color:var(--texto-tenue)}
-#tarjeta .t2{font-family:var(--fuente-rotulada);font-size:1.15rem;line-height:1.05}
-#tarjeta .t3{font-family:var(--fuente-marca-firma);font-size:.95rem;rotate:-1.5deg;transform-origin:left}
+#tarjeta .t2{font-family:var(--fuente-rotulada);font-size:1.1rem;line-height:1.05}
+#tarjeta .t3{font-family:var(--fuente-luzbelito);font-size:.9rem;line-height:1.1;white-space:nowrap;rotate:-.8deg;transform-origin:left}
 #ficha{position:absolute;left:0;top:0;width:34px;height:34px;opacity:0}
 #ficha svg{display:block}
 #cartel{position:absolute;inset:0;background:var(--fondo);opacity:0;z-index:20;padding:190px 30px 0}
@@ -73,7 +79,7 @@ ${estilosDeTiteres()}
 `;
 
 const cuerpo = `
-${mueble()}
+${mueble({ compacto: true })}
 <canvas id="tubo" width="${W}" height="${H}"></canvas>
 <div id="tarjeta"><span class="t1" id="t1">MODO DEMO</span><span class="t2" id="t2">Fichín Ricotero</span><span class="t3" id="t3"></span></div>
 <div id="ficha">${ficha({ tam: 34 })}</div>
@@ -104,12 +110,11 @@ function cuantizar(){
   for(let i=0;i<d.length;i+=4){const p=cerca(d[i],d[i+1],d[i+2]);d[i]=p[0];d[i+1]=p[1];d[i+2]=p[2];d[i+3]=255}
   ctx.putImageData(im,0,0);
 }
-// La letra del tubo: la rotulada a pocos pixeles, cortada a pelo.
-const aux=document.createElement('canvas');aux.width=W;aux.height=H;const ax=aux.getContext('2d');
+// La letra del tubo: las de pixel de 5x7 de comun.mjs (una fuente común achicada a pixel se empastaba). \`tam\` es
+// el tamaño de antes: de 20 para arriba va triple, de 15 doble, de 12 en negrita y lo demás simple.
 function texto(s,x,y,tam,color,al='center'){
-  ax.clearRect(0,0,W,H);ax.font=tam+'px "Archivo Black"';ax.textAlign=al;ax.textBaseline='top';ax.fillStyle='#fff';ax.fillText(s,x,y);
-  const im=ax.getImageData(0,0,W,H),d=im.data;ctx.fillStyle=color;
-  for(let i=0;i<d.length;i+=4) if(d[i+3]>110){const p=i/4;ctx.fillRect(p%W,(p/W)|0,1,1)}
+  const e=tam>=20?3:tam>=15?2:1,n=tam>=12&&tam<15,an=anchoPx(s,e,n),x0=al==='center'?x-an/2:al==='right'?x-an:x;
+  letrasPx(ctx,s,Math.round(x0),y+(e>1?3:2),e,color,n);
 }
 /*
  * Un títere hecho sprite: se achica promediando, la silueta se corta a pelo (sin medio tono contra el
@@ -142,9 +147,9 @@ function demo(t){
   ctx.fillStyle=C.clave;ctx.fillRect(0,0,W,H);
   ctx.fillStyle=C.infierno;ctx.fillRect(0,86,W,16);
   ctx.fillStyle=C['infierno-2'];for(let x=(-Math.floor(t*24))%8;x<W;x+=8)ctx.fillRect(x,86,4,4),ctx.fillRect(x+4,90,4,4);
-  ctx.fillStyle=C.cielo;for(let i=0;i<6;i++){const x=((i*37-t*6)%(W+20)+W+20)%(W+20)-10;ctx.fillRect(Math.round(x),8+(i*13)%20,10,3)}
+  ctx.fillStyle=C.cielo;for(let i=0;i<6;i++){const x=((i*37-t*6)%(W+20)+W+20)%(W+20)-10;ctx.fillRect(Math.round(x),1+(i*13)%6,10,3)}
   texto('FICHÍN',W/2,14,22,C.tesoro);texto('RICOTERO',W/2,40,13,C.luz);
-  if(Math.floor(t*2.5)%2===0)texto('INSERT COIN',W/2,57,10,C.luz);
+  if(Math.floor(t*2.5)%2===0)texto('INSERT COIN',W/2,51,10,C.luz);
   const x=-20+((t*34)%(W+60));corre(hoja.skay,x,62,t);corre(hoja.poli,x-26,62,t+.05);
 }
 function aviso(){ctx.fillStyle=C.clave;ctx.fillRect(0,0,W,H);texto('NO HACE',W/2,28,17,C.luz);texto('FALTA',W/2,52,17,C.luz)}
@@ -173,7 +178,7 @@ function moverFicha(t){
   fichaEl.style.opacity=1;
   if(t<${CLINC}){
     const k=suave((t-${FICHA_ENTRA})/(${CLINC}-${FICHA_ENTRA}));
-    const x=380+(R.x+4-17-380)*k, y=560+(R.y-17-560)*k-Math.sin(k*Math.PI)*60;
+    const x=380+(R.x+4-17-380)*k, y=470+(R.y-17-470)*k-Math.sin(k*Math.PI)*60;
     fichaEl.style.transform='translate('+x+'px,'+y+'px) rotate('+(k*300)+'deg) scaleX('+(1-.75*cl((k-.8)/.2))+')';
     return;
   }
@@ -231,12 +236,10 @@ async function antes(page) {
 const video = `${T}/video.mp4`;
 await grabar({ html, local: true, duracion: DURACION, salida: video, antes });
 
-// El sonido: la musiquita del demo, la ficha, el rechazo, el blip del cursor y, en cada jugador, su tema.
+// El sonido: el tema de la serie en el demo, la ficha, el rechazo, el blip del cursor y, en cada jugador, su tema.
 const ond = (expr, d) => `aevalsrc='${expr}':s=44100:d=${d}`;
 const cuadrada = (f) => `gt(sin(2*PI*${f}*t),0)*2-1`;
-const NOTA = '220*pow(2,(eq(mod(floor(t*8),8),1)*4+eq(mod(floor(t*8),8),2)*7+eq(mod(floor(t*8),8),3)*12+eq(mod(floor(t*8),8),4)*7+eq(mod(floor(t*8),8),5)*4+eq(mod(floor(t*8),8),6)*9+eq(mod(floor(t*8),8),7)*7)/12)';
 const sonidos = {
-  demo: ond(`0.07*(${cuadrada(NOTA)})*(0.6+0.4*exp(-mod(t,0.125)*30))+0.06*(${cuadrada('55*pow(2,eq(mod(floor(t*2),2),1)*5/12)')})`, CLINC - 0.1),
   clinc: ond('0.5*sin(2*PI*3100*t)*exp(-t*25)+0.35*sin(2*PI*4700*t)*exp(-t*35)', 0.4),
   no: ond(`0.16*(${cuadrada('98')})*lt(t,0.18)+0.16*(${cuadrada('82')})*gte(t,0.2)`, 0.45),
   cae: ond('0.4*sin(2*PI*2600*t)*exp(-t*40)+0.3*(random(0)*2-1)*exp(-t*90)', 0.25),
@@ -247,7 +250,7 @@ const sonidos = {
 const ruta = {};
 for (const [n, src] of Object.entries(sonidos)) {
   ruta[n] = `${T}/${n}.wav`;
-  await correr(FFMPEG, ['-y', '-f', 'lavfi', '-i', src, '-af', n === 'demo' ? 'lowpass=f=3500' : 'anull', '-ac', '2', ruta[n]]);
+  await correr(FFMPEG, ['-y', '-f', 'lavfi', '-i', src, '-af', 'anull', '-ac', '2', ruta[n]]);
 }
 // Los temas: dos segundos de cada uno con el cursor encima; el elegido, del regreso del cursor hasta el final.
 const temasQueSuenan = [
@@ -255,7 +258,7 @@ const temasQueSuenan = [
   { archivo: JUG[ELEGIDO].audio, desde: VUELVE, dura: DURACION - VUELVE - 0.1 },
 ];
 const golpes = [
-  [ruta.demo, 0, 1], [ruta.clinc, CLINC, 1], [ruta.no, CLINC + 0.3, 1], [ruta.cae, ESCUPE + 0.25, 0.9], [ruta.cae, ESCUPE + 0.5, 0.5],
+  [ruta.clinc, CLINC, 1], [ruta.no, CLINC + 0.3, 1], [ruta.cae, ESCUPE + 0.25, 0.9], [ruta.cae, ESCUPE + 0.5, 0.5],
   ...CURSOR.map(([t0]) => [ruta.blip, t0, 0.8]), [ruta.si, CONFIRMA, 1], [ruta.tacho, TACHA, 0.9],
 ];
 const entradas = [...golpes.map(([r]) => r), ...temasQueSuenan.map((x) => x.archivo)];
@@ -274,6 +277,5 @@ const audio = `${T}/audio.m4a`;
 await correr(FFMPEG, ['-y', '-f', 'lavfi', '-i', `anullsrc=r=44100:cl=stereo:d=${DURACION}`, ...entradas.flatMap((r) => ['-i', r]),
   '-filter_complex', `${capas.join(';')};[0:a]${etiquetas.join('')}amix=inputs=${etiquetas.length + 1}:normalize=0:duration=first,alimiter=limit=0.95[out]`,
   '-map', '[out]', '-ac', '2', '-c:a', 'aac', '-b:a', '192k', audio]);
-await correr(FFMPEG, ['-y', '-i', video, '-i', audio, '-vf', 'scale=out_range=tv,format=yuv420p', '-c:v', 'libx264', '-crf', '18', '-c:a', 'aac', '-b:a', '192k',
-  '-shortest', '-movflags', '+faststart', DESTINO]);
+await juntar(video, await conSerie({ serie: 'fichin', audio, suena: [[temasQueSuenan[0].desde, DURACION]], duracion: DURACION }), DESTINO);
 console.log(`listo: ${DESTINO} (${DURACION.toFixed(1)} s)`);

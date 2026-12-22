@@ -814,12 +814,12 @@ function resorte(r: Resorte, meta: number, dt: number, rigidez: number, freno: n
 
 /**
  * Barbazul recibe en la entrada de su prisión, adelante a la izquierda. Respira, parpadea y mira
- * a la drácula cuando taconea por el pasillo, y de a ratos te mira a vos. Cada tanto se alisa la
+ * al drácula cuando taconea por el pasillo, y de a ratos te mira a vos. Cada tanto se alisa la
  * barba con la mano, o sacude el manojo, que se mece colgado del puño. Tocado, **hace la
  * reverencia del anfitrión**: inclina la cabeza, se lleva la mano al pecho y con la otra te abre
  * el paso, manojo en mano, mirándote por debajo de las cejas. Y al fondo, detrás de él, la puerta
  * de su cuarto se entreabre sola: sale una luz roja que se derrama por el piso, y se cierra antes
- * de que él se enderece. Si la drácula está quieta, se da vuelta a mirarlo (`alSaludar`).
+ * de que él se enderece. Si el drácula está quieto, se da vuelta a mirarlo (`alSaludar`).
  */
 function barbazulDeLaPrision(svg: Raiz, ctx: Contexto, laDracula: () => number, alSaludar: () => void): { pintar(t: number, dt: number): void; reverencia(t: number): void } {
   const g = svg.querySelector<SVGGElement>('.titere--barbazul')!;
@@ -868,11 +868,11 @@ function barbazulDeLaPrision(svg: Raiz, ctx: Contexto, laDracula: () => number, 
 
   let proximo = 4 + Math.random() * 3;
   let parpadeo = 2;
-  // A quién mira: a la drácula (1) o a vos (0). Cambia cada tanto.
-  let aElla = 1;
+  // A quién mira: al drácula (1) o a vos (0). Cambia cada tanto.
+  let alDracula = 1;
   let cambiaMirada = 3;
   let mirada = 0;
-  // La mirada al dedo (`D-90`, sexta ronda): si le pasan cerca, deja de mirar a la drácula y te mira.
+  // La mirada al dedo (`D-90`, sexta ronda): si le pasan cerca, deja de mirar al drácula y te mira.
   const ojo = { x: 0, y: 0, cerca: 0 };
   const barba: Resorte = { v: 0, p: 0 };
   const manojo: Resorte = { v: 0, p: 0 };
@@ -895,17 +895,17 @@ function barbazulDeLaPrision(svg: Raiz, ctx: Contexto, laDracula: () => number, 
     const respira = Math.sin(t * 1.15);
     entero.setAttribute('transform', `translate(${bx} ${(piso + respira * 0.6).toFixed(2)}) rotate(${(2.6 * k).toFixed(2)}) scale(${escala} ${(escala * (1 + respira * 0.007)).toFixed(4)})`);
 
-    // La mirada: a la drácula o a vos; en la reverencia, a vos, de abajo para arriba.
+    // La mirada: al drácula o a vos; en la reverencia, a vos, de abajo para arriba.
     if (t > cambiaMirada) {
-      aElla = aElla ? 0 : 1;
-      cambiaMirada = t + (aElla ? 5 + Math.random() * 4 : 2.5 + Math.random() * 2.5);
+      alDracula = alDracula ? 0 : 1;
+      cambiaMirada = t + (alDracula ? 5 + Math.random() * 4 : 2.5 + Math.random() * 2.5);
     }
-    const haciaElla = Math.min(1, Math.max(-1, (laDracula() - bx) / 360));
+    const haciaEl = Math.min(1, Math.max(-1, (laDracula() - bx) / 360));
     const m = k ? { dx: 0, dy: 0, cerca: 0 } : miradaDe(entero, AB.cuello[0], AB.cuello[1] - 80, 320);
     ojo.x = seguir(ojo.x, m.dx, dt, 5);
     ojo.y = seguir(ojo.y, m.dy, dt, 5);
     ojo.cerca = seguir(ojo.cerca, m.cerca, dt, 3);
-    const meta = k ? 0 : aElla * haciaElla * (1 - ojo.cerca) + ojo.x * ojo.cerca;
+    const meta = k ? 0 : alDracula * haciaEl * (1 - ojo.cerca) + ojo.x * ojo.cerca;
     mirada = dt ? hacia(mirada, meta, dt * (2.2 + 3 * ojo.cerca)) : meta;
     const [mx, my] = AB.mira;
     const pupila = `translate(${(mirada * mx).toFixed(2)} ${(-my * 0.9 * k + Math.sin(t * 0.4) * 0.3 * (1 - ojo.cerca) + ojo.y * my * ojo.cerca).toFixed(2)})`;
@@ -1000,11 +1000,11 @@ function barbazulDeLaPrision(svg: Raiz, ctx: Contexto, laDracula: () => number, 
 }
 
 /* ------------------------------------------------------------------
-   La drácula con tacones, en la prisión de Barbazul (octava vuelta)
+   El drácula con tacones, en la prisión de Barbazul (octava vuelta)
    ------------------------------------------------------------------ */
 
 /**
- * La drácula taconea por el pasillo de las celdas: camina un tramo, se para, mira, parpadea, y
+ * El drácula taconea por el pasillo de las celdas: camina un tramo, se para, mira, parpadea, y
  * vuelve a caminar; cada taco que apoya suena en el piso con dos cortes blancos. Tocada, abre la
  * capa como dos puertas de papel —la mitad negra se achica contra el hombro y del otro lado se
  * despliega el forro, rojo como las banderas de la ventana— y muestra los colmillos. Afuera, las
@@ -1208,7 +1208,7 @@ function recintoDeLaPrision(svg: Raiz, ctx: Contexto): Vida {
       tocar();
     }
   });
-  // Barbazul, en la entrada: mira a la drácula por dónde va, y cuando saluda, ella lo mira a él.
+  // Barbazul, en la entrada: mira al drácula por dónde va, y cuando saluda, el drácula lo mira a él.
   const barbazul = barbazulDeLaPrision(svg, ctx, () => x, () => {
     if (modo === 'para') {
       mira = -1;
@@ -1221,8 +1221,8 @@ function recintoDeLaPrision(svg: Raiz, ctx: Contexto): Vida {
     mover: (t, dt) => {
       deMapa.mover(t, dt);
       pintar(t, dt);
-      // Barbazul está parado en la entrada: si no se lo ve, no se mueve. La drácula sí: anda por el
-      // pasillo, y quieta fuera de la vista no volvería nunca.
+      // Barbazul está parado en la entrada: si no se lo ve, no se mueve. El drácula sí: anda por el
+      // pasillo, y quieto fuera de la vista no volvería nunca.
       if (dt === 0 || veBarbazul()) barbazul.pintar(t, dt);
     },
     reaccionar: (id, t) => {

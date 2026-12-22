@@ -137,7 +137,7 @@ test('está preso adentro de la celda del fondo a la derecha, con la reja de la 
   const reos = VECINOS_DE_LA_PRISION['los-reos-de-la-sociedad']!;
   assert.ok(ESCLAVO.asiento + 14 * ESCLAVO.escala < reos[1] - 6, 'el catre les tapa los ojos a los reos');
   // Es del tamaño de la gente de la prisión: sentado, de la cabeza al asiento, mide algo más de la mitad
-  // de lo que mediría parado en ese fondo. La vara es la drácula: la coronilla en -573 de su títere, y
+  // de lo que mediría parado en ese fondo. La vara es el drácula: la coronilla en -573 de su títere, y
   // lo que ocupa del piso al techo donde camina.
   const delTecho = (u: number): number => 640 - 240 * u - 70 * u;
   const proporcion = (573 * DRACULA.escala) / delTecho((640 - DRACULA.piso) / 240);
@@ -158,9 +158,9 @@ test('no le tapa la cara a nadie: los demás de la prisión siguen a la vista', 
   const [cx0, , cw] = PIEZAS_ESCLAVO.find((p) => p.nombre === 'esclavo-cadena')!.caja;
   const reos = VECINOS_DE_LA_PRISION['los-reos-de-la-sociedad']!;
   assert.ok(alRecinto([cx0 + cw, 0])[0] < reos[0] - 6 - 4, 'la cadena les pasa por encima de los ojos a los reos');
-  // Ni Barbazul ni la drácula pasan por su celda: la drácula camina por adelante, y no le tapa la cara
+  // Ni Barbazul ni el drácula pasan por su celda: el drácula camina por adelante, y no le tapa la cara
   // salvo cuando abre la capa, que tapa todo.
-  assert.ok(DRACULA.hasta + 64 * DRACULA.escala < x0, 'la drácula, cerrada, le tapa la celda');
+  assert.ok(DRACULA.hasta + 64 * DRACULA.escala < x0, 'el drácula, cerrado, le tapa la celda');
 });
 
 test('chilla: se agarra del barrote, abre la boca con los ojos apretados, y se le corta de golpe', () => {
@@ -222,7 +222,7 @@ function juguete(atributos: Map<string, string>, dataset: Record<string, string>
   };
 }
 
-/** El marco con el títere, y una drácula de mentira que el test mueve. */
+/** El marco con el títere, y un drácula de mentira que el test mueve. */
 function domDeJuguete(html: string) {
   const partes: Juguete[] = [];
   for (const m of html.matchAll(/<(?:g|ellipse|path)\b([^>]*\bdata-parte="([^"]+)"[^>]*)>/g)) {
@@ -277,18 +277,18 @@ test('la pose quieta de la isla es la del HTML, con y sin movimiento', () => {
   assert.equal(xDeLaDracula(null), null);
 });
 
-test('vive: mira la calle, casi llora, se esconde en las rodillas, y sigue a la drácula cuando taconea cerca', () => {
+test('vive: mira la calle, casi llora, se esconde en las rodillas, y sigue al drácula cuando taconea cerca', () => {
   const dom = domDeJuguete(marcado);
   const { esc, poner } = escenario(false);
   const vivo = armarEsclavoCon([dom.marco], esc, azar(11));
   const vistos = new Set<string>();
   let lagrimaMax = 0;
-  let miraElla = 0;
+  let miraAlDracula = 0;
   let cadenaMax = 0;
   for (let i = 1; i <= 60 * 150; i++) {
     const t = i / 60;
     poner(t);
-    // Entre el minuto y el minuto y medio, la drácula taconea hacia su lado y vuelve.
+    // Entre el minuto y el minuto y medio, el drácula taconea hacia su lado y vuelve.
     if (t > 60 && t < 90) {
       const x = 440 + 140 * Math.sin(((t - 60) / 30) * Math.PI);
       dom.dracula.setAttribute('transform', `translate(${x.toFixed(1)} ${DRACULA.piso}) rotate(0) scale(${DRACULA.escala})`);
@@ -299,13 +299,13 @@ test('vive: mira la calle, casi llora, se esconde en las rodillas, y sigue a la 
     const e = vivo.estado();
     vistos.add(e.modo);
     lagrimaMax = Math.max(lagrimaMax, e.lagrima);
-    if (t > 61 && t < 89 && e.mira[0] < -0.3 && e.mira[1] > 0 && e.mira[1] < 0.5) miraElla++;
+    if (t > 61 && t < 89 && e.mira[0] < -0.3 && e.mira[1] > 0 && e.mira[1] < 0.5) miraAlDracula++;
     cadenaMax = Math.max(cadenaMax, Math.abs(Number(/rotate\((-?[\d.]+)/.exec(dom.parte('cadena').getAttribute('transform')!)![1])));
     for (const p of dom.partes) assert.doesNotMatch(p.getAttribute('transform') ?? p.getAttribute('opacity') ?? '', /NaN|undefined|Infinity/, `${p.dataset.parte} se rompió`);
   }
   for (const m of ['quieto', 'sollozo', 'rodillas']) assert.ok(vistos.has(m), `en dos minutos y medio no hizo «${m}»`);
   assert.ok(lagrimaMax > 0.7 && lagrimaMax <= 0.76, `la lágrima llegó a ${lagrimaMax.toFixed(2)}`);
-  assert.ok(miraElla > 60 * 4, 'no sigue a la drácula con los ojos');
+  assert.ok(miraAlDracula > 60 * 4, 'no sigue al drácula con los ojos');
   assert.ok(vivo.estado().respingos > 10, `pegó ${vivo.estado().respingos} respingos con los tacos`);
   assert.ok(cadenaMax > 0.5 && cadenaMax <= 9, `la cadena se mece ${cadenaMax.toFixed(1)}°`);
 });

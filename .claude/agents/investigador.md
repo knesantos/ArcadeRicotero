@@ -4,6 +4,7 @@ description: Trae hechos externos verificables con URL y fecha, discografía, cr
 tools: Read, Glob, Grep, WebSearch, WebFetch
 disallowedTools: Write, Edit
 model: sonnet
+effort: medium
 color: cyan
 ---
 

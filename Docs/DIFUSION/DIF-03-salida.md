@@ -60,7 +60,7 @@ borradores que ya estaban (ninguno se había publicado: se corrieron de fecha, n
 | sáb 21/11 | `DIF-28` | Barbazul juega a *Adiviná el tema* |
 | mar 24/11 | `DIF-29` | El cordero juega a *Sacalo por la letra* |
 | jue 26/11 | `DIF-30` | El perro juega a *Preguntas ricoteras* |
-| sáb 28/11 | `DIF-31` | La drácula juega a *¿Qué tipo de ricotero sos?* |
+| sáb 28/11 | `DIF-31` | El drácula juega a *¿Qué tipo de ricotero sos?* |
 | mar 01/12 | `DIF-17` | Reel *El duelo* (lobo y cordero) |
 | jue 03/12 | `DIF-14` | Reel *Sacalo por la letra* |
 | sáb 05/12 | `DIF-12` | Cartel *Adiviná la tapa* |

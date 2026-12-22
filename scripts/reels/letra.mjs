@@ -1,11 +1,13 @@
 // Reel 2 — Sacalo por la letra: los versos llegan tachados con fibra; se ve una palabra por renglón.
-import { cartel, datos, pagina } from './comun.mjs';
+import { conSerie } from './serie.mjs';
+import { cartel, datos, golpesDelCierre, pagina } from './comun.mjs';
+import { ruidosDeSalon } from './tubo.mjs';
 import { FFMPEG, correr, grabar, juntar, trabajo } from './motor.mjs';
 
 const DESTINO = process.argv[2];
 if (!DESTINO) throw new Error('Uso: npm run reels -- letra <destino.mp4>');
 const T = trabajo();
-const DURACION = 14.5;
+const DURACION = 15.6;
 // Una palabra suelta por renglón, de los ocho versos que el juego da de "Un Pacman en el Savoy".
 // [tachado antes, palabra, tachado después] en px. La última va tachada entera.
 const RENGLONES = [
@@ -15,18 +17,20 @@ const RENGLONES = [
 // Cuándo se tacha cada renglón: 1, 2, 4, 8 versos, como la escalera del juego.
 const CUANDO = [1.4, 3.0, 4.7, 4.95, 6.6, 6.85, 7.1, 7.35];
 const PASOS = [{ t: 1.2 }, { t: 2.8 }, { t: 4.5 }, { t: 6.4 }];
+const CARTEL = 11.2;
 
 const css = `
-#grito{position:absolute;left:24px;right:24px;top:96px;height:60px;color:var(--disco-momo-sampler-tinta);font-family:var(--fuente-marca-firma);font-size:2.4rem;line-height:1}
+.logo{top:88px;width:46px}
+#grito{position:absolute;left:84px;right:20px;top:88px;height:60px;color:var(--disco-momo-sampler-tinta);font-family:var(--fuente-marca-firma);font-size:1.95rem;line-height:1}
 #grito p{position:absolute;opacity:0}
-.premios{top:168px}
-#hoja{position:absolute;left:26px;top:258px;width:308px;height:300px;background:var(--papel);border:2px solid var(--papel-borde);rotate:1.6deg;padding:22px 18px 0;
-  background-image:repeating-linear-gradient(transparent 0 32px,var(--papel-borde) 32px 33px);background-position:0 21px}
+.premios{top:164px}
+#hoja{position:absolute;left:34px;top:256px;width:292px;height:256px;background:var(--papel);border:2px solid var(--papel-borde);rotate:1.6deg;padding:18px 14px 0;
+  background-image:repeating-linear-gradient(transparent 0 27px,var(--papel-borde) 27px 28px);background-position:0 17px}
 #hoja::before{content:'';position:absolute;top:-12px;left:38%;width:76px;height:22px;background:color-mix(in srgb,var(--papel) 35%,transparent);rotate:-4deg;border-radius:2px}
-.renglon{height:33px;display:flex;align-items:center;gap:6px;opacity:0}
+.renglon{height:28px;display:flex;align-items:center;gap:6px;opacity:0}
 .renglon b{display:block;height:17px;background:var(--fondo);border-radius:2px;width:0;
   -webkit-mask-image:var(--textura-tinta);mask-image:var(--textura-tinta);-webkit-mask-size:240px;mask-size:240px}
-.renglon span{font-family:var(--fuente-rotulada);font-size:.95rem;color:var(--fondo);opacity:0}
+.renglon span{font-family:var(--fuente-luzbelito);font-size:1.1rem;color:var(--fondo);opacity:0}
 `;
 
 const cuerpo = `
@@ -40,12 +44,11 @@ ${cartel({
   fuente: 'var(--fuente-marca-firma)',
   color: 'var(--disco-momo-sampler-tinta)',
   canta: 'Un papel arrugado te pesa en el bolsillo.',
-  nombra: `${datos('por-la-letra.json').items.length} temas. Un verso te tiene que alcanzar; si no, te damos más. Gratis y sin cuenta.`,
   url: 'fichinricotero.com.ar',
 })}`;
 
 const js = `
-const CUANDO=${JSON.stringify(CUANDO)}, PASOS=${JSON.stringify(PASOS)};
+const CUANDO=${JSON.stringify(CUANDO)}, PASOS=${JSON.stringify(PASOS)}, CARTEL=${CARTEL};
 const renglones=[...document.querySelectorAll('.renglon')];
 const celdas=[...document.querySelectorAll('.premios tr')].map(tr=>[...tr.querySelectorAll('td')]);
 window.__cuadro=t=>{
@@ -60,19 +63,23 @@ window.__cuadro=t=>{
     a.style.width=(+a.dataset.w*k1)+'px'; s.style.opacity=t>=t0+.12?1:0; d.style.width=(+d.dataset.w*k2)+'px';
   });
   $('#hoja').style.opacity=t>=1.1?1:0;
-  $('#cartel').style.opacity=t>=11.2?1:0;
+  cierre(t,CARTEL);
 };`;
 
 const video = `${T}/video.mp4`;
 const audio = `${T}/audio.m4a`;
-await grabar({ html: pagina(css, cuerpo, js), duracion: DURACION, salida: video });
+await grabar({ html: pagina(css, cuerpo, js), local: true, duracion: DURACION, salida: video });
 
-// El sonido: una fibra raspando el papel por renglón, sobre el silencio de una pieza.
+// El sonido: una fibra raspando el papel por renglón, sobre el tema de la serie; al cierre, los blips de la barra.
+const ru = await ruidosDeSalon(T);
+const golpes = golpesDelCierre(CARTEL, ru);
 const trazos = CUANDO.map((t, i) => {
   const ms = Math.round(t * 1000);
   return `anoisesrc=d=0.34:c=pink:r=44100:a=0.5:seed=${i + 3},bandpass=f=${2600 + i * 180}:w=1800,afade=t=in:d=0.04,afade=t=out:st=0.24:d=0.1,volume=70,aformat=channel_layouts=stereo,adelay=${ms}|${ms}[m${i}]`;
 });
-const filtro = `${trazos.join(';')};anoisesrc=d=${DURACION}:c=brown:r=44100:a=0.02,aformat=channel_layouts=stereo[piso];[piso]${CUANDO.map((_, i) => `[m${i}]`).join('')}amix=inputs=${CUANDO.length + 1}:normalize=0:duration=first[out]`;
-await correr(FFMPEG, ['-y', '-filter_complex', filtro, '-map', '[out]', '-c:a', 'aac', '-b:a', '192k', audio]);
-await juntar(video, audio, DESTINO);
+const blips = golpes.map(([, t, v], i) => { const ms = Math.round(t * 1000); return `[${i}:a]volume=${v},adelay=${ms}|${ms}[b${i}]`; });
+const todas = [...CUANDO.map((_, i) => `[m${i}]`), ...golpes.map((_, i) => `[b${i}]`)];
+const filtro = `${trazos.join(';')};${blips.join(';')};anoisesrc=d=${DURACION}:c=brown:r=44100:a=0.02,aformat=channel_layouts=stereo[piso];[piso]${todas.join('')}amix=inputs=${todas.length + 1}:normalize=0:duration=first[out]`;
+await correr(FFMPEG, ['-y', ...golpes.flatMap(([g]) => ['-i', g]), '-filter_complex', filtro, '-map', '[out]', '-c:a', 'aac', '-b:a', '192k', audio]);
+await juntar(video, await conSerie({ serie: 'juegos', reel: DESTINO, responde: ['un-pacman-en-el-savoy'], audio, suena: [], duracion: DURACION, vol: 1 }), DESTINO);
 console.log(`listo: ${DESTINO}`);

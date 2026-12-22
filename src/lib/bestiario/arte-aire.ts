@@ -624,7 +624,7 @@ function prisionFrio(c: CapaDeAire): string {
  * Los barrotes de la celda de enfrente (cuarta ronda): se mira desde adentro, por una reja a la que
  * le limaron el medio. Arriba cuelgan los cabos y abajo quedan los tocones, cada uno cortado a su
  * altura y al sesgo; el travesaño de arriba y el de abajo los unen. **El medio queda libre**: antes los
- * barrotes iban enteros y uno pasaba justo por la cara de la drácula.
+ * barrotes iban enteros y uno pasaba justo por la cara del drácula.
  */
 function prisionRejas(c: CapaDeAire): string {
   const rnd = azar(1117);
