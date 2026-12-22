@@ -2844,6 +2844,9 @@ body:has(> .lugar) .marca-chica {
   color: inherit;
   text-decoration: underline;
   text-underline-offset: 0.15em;
+  /* La zona de toque: el renglón chico mide 15 px y con esto el dedo tiene 28. El relleno de un
+     elemento en línea no mueve el texto. */
+  padding: 0.55em 0.1em;
 }
 
 .ficha .fuente-chip {

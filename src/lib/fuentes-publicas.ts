@@ -59,7 +59,6 @@ const FICHAS: Record<string, readonly FuentePublica[]> = {
   'RES-21': [LIBRO],
   'RES-22': [LIBRO],
   'RES-47': [wiki('Indio_Solari_y_los_Fundamentalistas_del_Aire_Acondicionado')],
-  'RES-48': [{ nombre: 'prensa y blogs de fans' }],
   'RES-64': [wiki('Skay_Beilinson')],
   'RES-100': [BANDA],
   'RES-101': [BANDA],
@@ -93,7 +92,10 @@ const FICHAS: Record<string, readonly FuentePublica[]> = {
   'RES-383': [{ nombre: '«Fuimos reyes»' }],
 };
 
-/** Fichas que juntan varios temas: en cada artículo vale la página de **ese** tema. */
+/**
+ * Fichas que juntan varios temas: en cada artículo vale la página de **ese** tema. `RES-48` no tiene
+ * fuente general a propósito: un artículo nuevo que la cite tiene que declarar la suya acá.
+ */
 const POR_ARTICULO: Record<string, Record<string, readonly FuentePublica[]>> = {
   'criminal-mambo': {
     'RES-48': [
@@ -112,6 +114,17 @@ const POR_ARTICULO: Record<string, Record<string, readonly FuentePublica[]>> = {
       },
     ],
   },
+  'ropa-sucia': {
+    'RES-48': [
+      { nombre: 'Esa Vieja Cultura Frita', url: 'https://esaviejaculturafrita.blogspot.com/2011/11/ropa-sucia.html' },
+      { nombre: 'Montesco Jeans', url: 'https://montescojeans.com.ar/patricio-rey-y-sus-redonditos-de-ricota-ropa-sucia/' },
+    ],
+  },
+  'mi-perro-dinamita': { 'RES-48': [LIBRO, { nombre: 'el documental «Tsunami», de Mario Pergolini' }] },
+  susanita: { 'RES-48': [LIBRO] },
+  // En los discos, el párrafo manda a leer el artículo del tema: esa es la fuente.
+  gulp: { 'RES-48': [{ nombre: '«Criminal Mambo», en la Redondopedia', url: '/redondopedia/criminal-mambo/' }] },
+  'bang-bang-estas-liquidado': { 'RES-48': [{ nombre: '«Ropa sucia», en la Redondopedia', url: '/redondopedia/ropa-sucia/' }] },
   'los-decoradores': { 'RES-47': [wiki('Los_Decoradores')] },
   'skay-y-los-fakires': { 'RES-47': [wiki('Skay_y_los_Fakires')] },
 };
@@ -136,7 +149,11 @@ export function fuentesPublicas(cadena: string, slug = ''): FuentePublica[] {
     if (!fuentes) throw new Error(`fuentes-publicas.ts: la ficha ${ficha} no tiene fuente pública declarada`);
     for (const f of fuentes) {
       const nombrada = f === LIBRO && pagina ? { nombre: `${f.nombre}, ${pagina}` } : f;
-      if (!salida.some((s) => s.nombre === nombrada.nombre && s.url === nombrada.url)) salida.push(nombrada);
+      // Dos páginas de la misma casa se leen iguales («Wikipedia, Wikipedia»): queda una, y entre
+      // la general de la banda y la del tema, la del tema.
+      const igual = salida.findIndex((s) => s.nombre === nombrada.nombre);
+      if (igual < 0) salida.push(nombrada);
+      else if (salida[igual]!.url === BANDA.url) salida[igual] = nombrada;
     }
   }
   for (const [, titulo] of cadena.matchAll(/artículo «([^»]+)»/g)) {
