@@ -149,5 +149,18 @@
         { "figura": "el-zumba", "mueve": "ola", "tira": "zigzag" }
       ]
     }
-  ]
+  ],
+  "jefe": {
+    "vida": 24,
+    "valor": 50,
+    "premio": 3000,
+    "arriba": 22,
+    "baja": 4,
+    "apuro": 1.35,
+    "tramos": [
+      { "velocidad": 0.5, "cadencia": 88, "cambia": 0, "balas": 3, "ataques": ["abanico", "rafaga"] },
+      { "velocidad": 0.7, "cadencia": 74, "cambia": 210, "balas": 3, "ataques": ["suelta", "abanico", "rafaga"] },
+      { "velocidad": 0.95, "cadencia": 58, "cambia": 150, "balas": 5, "ataques": ["abanico", "suelta", "rafaga"] }
+    ]
+  }
 }

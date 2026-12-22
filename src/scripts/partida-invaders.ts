@@ -20,7 +20,7 @@
 
 import { despertarSalida } from '../lib/audio/contexto.ts';
 import { leerPaleta } from '../lib/bondi/tintas.ts';
-import { AVISOS, CAMBIO, CASETE, GANASTE, MARCA, MARCADOR, OLEADAS, PERDISTE, PORTADA, RESULTADO, SELLOS } from '../lib/invaders/copy.ts';
+import { AVISOS, CAMBIO, CASETE, GANASTE, JEFE, MARCA, MARCADOR, OLEADAS, PERDISTE, PORTADA, RESULTADO, SELLOS } from '../lib/invaders/copy.ts';
 import {
   ANCHO,
   ANCHO_NAVE,
@@ -175,7 +175,7 @@ function arrancar(): void {
 
   function actualizarMarcador(): void {
     const por = multiplicador(mundo.racha);
-    const firma = `${mundo.vidas}|${mundo.puntos}|${mundo.indice}|${por}`;
+    const firma = `${mundo.vidas}|${mundo.puntos}|${mundo.indice}|${por}|${mundo.jefe ? 'j' : ''}`;
     if (firma === pintado) return;
     pintado = firma;
     if (hudPuntos) hudPuntos.textContent = String(mundo.puntos).padStart(5, '0');
@@ -184,7 +184,7 @@ function arrancar(): void {
       hudPor.textContent = MARCADOR.por(por);
     }
     if (hudVidas) hudVidas.textContent = String(mundo.vidas);
-    if (hudOleada) hudOleada.textContent = `${mundo.indice + 1}/${TOTAL}`;
+    if (hudOleada) hudOleada.textContent = mundo.jefe ? JEFE.corto : `${mundo.indice + 1}/${TOTAL}`;
     if (hudMarca) hudMarca.textContent = String(Math.max(marcaGuardada(), 0));
     if (hudNaves) {
       const naves = Array.from({ length: Math.max(0, mundo.vidas) }, () => {
@@ -197,7 +197,10 @@ function arrancar(): void {
       });
       hudNaves.replaceChildren(...naves);
     }
-    marcador?.setAttribute('aria-label', MARCADOR.dicho(mundo.vidas, mundo.puntos, mundo.indice + 1, TOTAL));
+    marcador?.setAttribute(
+      'aria-label',
+      mundo.jefe ? JEFE.dicho(mundo.vidas, mundo.puntos) : MARCADOR.dicho(mundo.vidas, mundo.puntos, mundo.indice + 1, TOTAL),
+    );
   }
 
   // ---- Los avisos y el rótulo de la oleada ----------------------------------------------
@@ -228,12 +231,15 @@ function arrancar(): void {
     }, 2000);
   }
 
-  /** El número y el verso de la oleada que entra (`UX-41` §3.3): aparece y se va, sin fundido. */
+  /**
+   * El número y el verso de la oleada que entra (`UX-41` §3.3): aparece y se va, sin fundido.
+   * Después de la última viene el jefe.
+   */
   function rotular(indice: number): void {
-    const tema = curva.oleadas[indice]?.tema ?? '';
-    const numero = CAMBIO.entra(indice + 1, TOTAL);
-    const verso = OLEADAS[tema] ?? '';
-    if (avisoLector) avisoLector.textContent = `${numero}: ${verso}.`;
+    const oleada = curva.oleadas[indice];
+    const numero = oleada ? CAMBIO.entra(indice + 1, TOTAL) : JEFE.numero;
+    const verso = oleada ? (OLEADAS[oleada.tema] ?? '') : JEFE.titulo;
+    if (avisoLector) avisoLector.textContent = oleada ? `${numero}: ${verso}.` : `${numero} ${verso}.`;
     if (!rotulo) return;
     rotulo.replaceChildren(el('span', 'bondi-rotulo-cuadra-numero', numero), el('span', 'bondi-rotulo-cuadra-nombre', verso));
     rotulo.hidden = false;
@@ -260,6 +266,7 @@ function arrancar(): void {
     const puntos = mundo.puntos;
     const oleada = mundo.indice + 1;
     const bichos = mundo.abatidos;
+    const conJefe = mundo.jefe !== null;
     // La marca se guarda en el momento del fin, no en el toque de un botón (`UX-41` §3.7).
     const vieja = marcaGuardada();
     const esMarca = puntos > vieja;
@@ -281,7 +288,7 @@ function arrancar(): void {
       titulo: ganada ? GANASTE.titulo : PERDISTE.titulo,
       puntos,
       rotuloPuntos: MARCADOR.puntos,
-      oleada: MARCADOR.oleada(oleada, TOTAL),
+      oleada: conJefe ? JEFE.lugar : MARCADOR.oleada(oleada, TOTAL),
       // La línea que canta (`CNT-43` §4): la bajada del casete si llegó a la séptima o la limpió;
       // si no, el verso de la oleada donde cayó.
       canta: ganada || oleada === TOTAL ? CASETE.baja : `«${OLEADAS[temaFinal] ?? ''}»`,
@@ -297,7 +304,11 @@ function arrancar(): void {
       .catch(() => undefined);
 
     const { boton: compartir, salida } = botonCompartir(RESULTADO, () => ({
-      texto: ganada ? RESULTADO.paraCompartirCompleta(puntos) : RESULTADO.paraCompartirCorta(bichos, oleada),
+      texto: ganada
+        ? RESULTADO.paraCompartirCompleta(puntos)
+        : conJefe
+          ? RESULTADO.paraCompartirJefe(bichos)
+          : RESULTADO.paraCompartirCorta(bichos, oleada),
       url: new URL(window.location.pathname, window.location.origin).href,
       archivo,
     }));
@@ -309,10 +320,10 @@ function arrancar(): void {
     // La racha se cuenta si llegó a multiplicar: antes de eso no dice nada.
     const racha = multiplicador(mundo.mejorRacha) > 1 ? [PERDISTE.racha(mundo.mejorRacha)] : [];
     const lineas = ganada
-      ? [GANASTE.puntos(puntos), PERDISTE.bichos(bichos), ...racha]
+      ? [GANASTE.jefe, GANASTE.puntos(puntos), PERDISTE.bichos(bichos), ...racha]
       : [
           ...(mundo.motivo === 'invasion' ? [AVISOS.bajaron] : []),
-          PERDISTE.hasta(oleada, OLEADAS[tema] ?? ''),
+          conJefe ? PERDISTE.hastaElJefe : PERDISTE.hasta(oleada, OLEADAS[tema] ?? ''),
           PERDISTE.bichos(bichos),
           ...racha,
           PERDISTE.puntos(puntos),
@@ -423,6 +434,7 @@ function arrancar(): void {
     pintado = '';
     tarjeta!.hidden = true;
     rachaDicha = false;
+    chapaDicha = false;
     ponerEstado('jugando');
     rotular(0);
     arrancarTema();
@@ -453,6 +465,8 @@ function arrancar(): void {
 
   /** Si en esta partida ya se explicó la racha: se dice una vez, la primera que sube. */
   let rachaDicha = false;
+  /** Lo mismo con la chapa del jefe. */
+  let chapaDicha = false;
 
   function atender(eventos: readonly Evento[]): void {
     for (const e of eventos) {
@@ -470,9 +484,12 @@ function arrancar(): void {
         case 'invasion':
           avisar(AVISOS.bajaron);
           break;
+        case 'chapa':
+          if (!chapaDicha) avisar(AVISOS.chapa);
+          chapaDicha = true;
+          break;
         case 'limpia':
-          if (mundo.fase === 'cambio') rotular(mundo.indice + 1);
-          else if (avisoLector) avisoLector.textContent = CAMBIO.limpia;
+          rotular(mundo.indice + 1);
           break;
         default:
           break;
@@ -526,9 +543,9 @@ function arrancar(): void {
       sobra = jugado.sobra;
       atender(jugado.eventos);
       sostenerTema();
-      // Al perder, la música se corta en el golpe; al ganar, se va cuando cae el último (`UX-41` §3.5).
+      // Al perder, la música se corta en el golpe; al ganar, se va cuando cae el jefe (`UX-41` §3.5).
       if (jugado.eventos.includes('invasion') || (jugado.eventos.includes('golpe') && mundo.vidas === 0)) callarTema(0.15);
-      if (jugado.eventos.includes('limpia') && mundo.fase === 'cierre') callarTema(0.4);
+      if (jugado.eventos.includes('derrumbe')) callarTema(0.4);
       if (mundo.fase === 'terminado' || mundo.fase === 'ganado') {
         callarTema(0.15);
         ponerEstado('fin');

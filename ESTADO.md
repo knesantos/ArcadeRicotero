@@ -5,9 +5,9 @@
 >
 > Regla: un estado **nunca baja por inferencia**. Solo el usuario degrada un estado.
 
-**Última actualización:** 2026-12-19
+**Última actualización:** 2026-12-21
 
-> ## 👾 ALIEN DUCE INVADERS, FASES 0 A 4 Y RONDA 1 (2026-12-17 AL 19) — `IDEA-17`, `D-96`, `US-13`
+> ## 👾 ALIEN DUCE INVADERS, FASES 0 A 4 Y RONDAS 1 Y 2 (2026-12-17 AL 21) — `IDEA-17`, `D-96`, `US-13`
 >
 > Rama `worktree-matamarcianos`, PR #124, con `main` adentro hasta `86dec34`. Pedido del usuario: *"Agrega una idea de juego con bastante
 > prioridad, un space invaders con la nave de bondi a finisterre"*. `producto` la guardó como `IDEA-17` en
@@ -63,6 +63,10 @@
 >     novia, formación que entra por los costados y sacudida al perder una nave.
 >   - El sello «Marca nueva» no se leía sobre el papel: corregido.
 >   - Falta que `experiencia` y `contenido` la ratifiquen: `Docs/SUGERENCIAS/invaders-ronda-1-para-experiencia-y-contenido.md`.
+> - **Ronda 2, hecha (2026-12-21), enmienda de `D-96`: el jefe final.** Pedido: *"Armá la ronda 2"*.
+>   - Después de la séptima viene el último bondi con el Zumba colgado del estribo. Solo le duele el Zumba.
+>   - El piloto lo baja en 22 a 24 segundos; el que no esquiva pierde en el último tramo.
+>   - Falta que lo ratifiquen `producto`, `experiencia` y `contenido`: `Docs/SUGERENCIAS/invaders-ronda-2-el-jefe.md`.
 > - **Pendiente:**
 >   - La prueba en un teléfono de verdad: la tira de mando con el dedo y el tema sonando.
 >   - Calibrar con gente cuánto dura cada oleada.

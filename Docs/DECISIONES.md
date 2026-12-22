@@ -8554,6 +8554,28 @@ su lugar. No se agregó ninguna tinta.
 **Calibración:** el piloto limpia las siete con las tres semillas del test; con la 1996 tarda 2:09 (antes, 1:56).
 El que apunta y no esquiva sigue sin llegar a la séptima. Con gente no se midió.
 
+### Enmienda del 2026-12-21: el jefe final
+
+El hilo principal lo propuso al cerrar la ronda 1 y el usuario lo aprobó, textual: *"Armá la ronda 2"*.
+**Cambia el alcance de `US-13`**, que lo dejaba afuera salvo enmienda. Las armas que mejoran, las naves de
+regalo, el modo infinito y el ranking siguen afuera.
+
+1. **Quién es.** El último bondi, grande, con el Zumba colgado del estribo: *«El zumba se colgó / del Bondi
+   a Finisterre»*. Viene después de la séptima, en el mismo amanecer, y su rótulo es el verso que sigue.
+2. **Cómo se le gana.** Solo le duele el Zumba. La chapa del bondi se come el tiro y no corta la racha: hay
+   que apuntar, como desde la ronda 1. Aguanta 24 tiros, en tres tramos.
+3. **Qué hace.** Abre un abanico de balas hacia la nave, el Zumba tira ráfagas de tres y desde el segundo
+   tramo el bondi suelta zumbas en picada y él se pasa de estribo. En cada tramo va más rápido. Antes de
+   atacar prende las luces del techo casi medio segundo: el aviso se ve, no solo se oye.
+4. **También se pierde por invasión** (`BR-43`): baja un poco en cada borde.
+5. **El final.** El bondi se cae a los estallidos y el Zumba queda parado en la vereda. El bono por nave
+   (`BR-41`) se cobra acá y no al limpiar la séptima.
+6. **La curva vive en datos** (`BR-42`): `jefe` en `invaders.json`. Ninguna tinta nueva.
+
+**Calibración:** el piloto lo baja en 22 a 24 segundos con las seis semillas probadas, y la partida entera le
+lleva entre 2:13 y 2:34. El que apunta y no esquiva pierde las tres naves en el último tramo. Con gente no
+se midió.
+
 ## D-97 — El reto de «Adiviná el tema»: los mismos temas, una largada y un duelo
 
 - **Fecha:** 2026-12-17

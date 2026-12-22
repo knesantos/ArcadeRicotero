@@ -18,6 +18,11 @@
  * que se va por arriba, o una nave rota, la corta. Es lo que hace que soltar el dedo y guardarse
  * el tiro (`UX-41` §1) sea una decisión.
  *
+ * **El jefe** (`D-96`, enmienda del 2026-12-21): limpia la séptima, viene el último bondi, grande,
+ * con el Zumba colgado del estribo. La chapa se come los tiros; el que duele es el Zumba. Baja un
+ * poco cada vez que toca un borde, así que también se puede perder por invasión. Lo que cambia de
+ * tramo en tramo está en `invaders.json` (`jefe`).
+ *
  * Las medidas son las de `UX-41` §2: un área de 160 × 208 nativos, celdas de 16.
  */
 
@@ -45,7 +50,7 @@ export const VEL_NAVE = 1.6;
 export const VEL_TIRO = 4;
 
 export const VIDAS = 3;
-/** Lo que vale cada nave que sobra al limpiar la séptima (`BR-41`). */
+/** Lo que vale cada nave que sobra cuando cae el jefe (`BR-41`). */
 export const BONO_POR_NAVE = 1000;
 
 /** Cuántos seguidos hacen falta para que cada bicho valga ×2, ×3 y ×4. */
@@ -61,6 +66,19 @@ export const RAFAGA = { balas: 3, cada: 9 } as const;
 /** El tiro que se mece: cuánto se abre a cada lado, y qué tan rápido va y viene. */
 const MECIDA = { ancho: 9, giro: 0.085 } as const;
 
+/** El bondi del jefe, sin contar al que cuelga. */
+export const ANCHO_JEFE = 64;
+export const ALTO_JEFE = 28;
+/** El Zumba grande: cuelga de un estribo, y las piernas pasan por abajo del bondi. */
+export const ANCHO_ZUMBA = 14;
+export const ALTO_ZUMBA = 24;
+/** Cuánto más abajo que el techo del bondi arranca el Zumba. */
+export const CUELGA = 15;
+/** Los dos estribos, desde el costado izquierdo: son simétricos, así el bondi puede dar la vuelta. */
+export const ESTRIBOS = [7, ANCHO_JEFE - ANCHO_ZUMBA - 7] as const;
+/** Cuántos cuadros prende las luces del techo antes de atacar: es el aviso. */
+export const AVISO_JEFE = 26;
+
 /** Cuántos cuadros dura cada espera. */
 export const ESPERA = {
   /** La nave rota: el juego se congela (`UX-41` §3.4, ~0,8 s). */
@@ -73,8 +91,8 @@ export const ESPERA = {
   entrada: 40,
   /** Un bicho llegó abajo: el último cuadro queda quieto un segundo. */
   invasion: 60,
-  /** El último bicho de la séptima cae, y la tarjeta viene después. */
-  cierre: 50,
+  /** El jefe se viene abajo a los estallidos, y la tarjeta viene después. */
+  cierre: 110,
   /** Lo que dura la explosión de un bicho, en cuadros. */
   estallido: 14,
 } as const;
@@ -118,6 +136,35 @@ export interface Oleada {
   readonly filas: readonly FilaDeOleada[];
 }
 
+/** `abanico`: balas abiertas, la del medio a la nave. `rafaga`: tres del Zumba. `suelta`: un zumba en picada. */
+export type Ataque = 'abanico' | 'rafaga' | 'suelta';
+
+/** Un tramo de la vida del jefe: se reparten la vida en partes iguales. */
+export interface TramoDeJefe {
+  /** Píxeles por cuadro, de lado a lado. */
+  readonly velocidad: number;
+  /** Cuadros entre ataque y ataque. */
+  readonly cadencia: number;
+  /** Cada cuántos cuadros el Zumba se pasa al otro estribo. 0: se queda. */
+  readonly cambia: number;
+  /** Cuántas balas abre el abanico. */
+  readonly balas: number;
+  /** Los ataques, que van en este orden y vuelven a empezar. */
+  readonly ataques: readonly Ataque[];
+}
+
+export interface CurvaDelJefe {
+  readonly vida: number;
+  /** Lo que vale cada golpe, antes de la racha, y lo que vale bajarlo. */
+  readonly valor: number;
+  readonly premio: number;
+  readonly arriba: number;
+  /** Cuánto baja cada vez que toca un borde. */
+  readonly baja: number;
+  readonly apuro: number;
+  readonly tramos: readonly TramoDeJefe[];
+}
+
 export interface Curva {
   readonly juego: 'invaders';
   readonly version: number;
@@ -126,6 +173,7 @@ export interface Curva {
   readonly suena: { readonly desdeSeg: number; readonly hastaSeg: number; readonly vuelve: boolean };
   readonly tiros: Readonly<Record<Tiro, number>>;
   readonly oleadas: readonly Oleada[];
+  readonly jefe: CurvaDelJefe;
 }
 
 // ---- El estado -----------------------------------------------------------------------------
@@ -160,6 +208,26 @@ export interface TiroDeBicho {
   y: number;
   readonly vel: number;
   readonly clase: Tiro;
+  /** Lo que se abre por cuadro, si salió de un abanico. */
+  readonly abre?: number;
+}
+
+export interface Jefe {
+  /** La esquina de arriba a la izquierda del bondi. */
+  x: number;
+  y: number;
+  dir: 1 | -1;
+  vida: number;
+  /** El estribo del que cuelga, y dónde está el Zumba contra el bondi mientras se pasa. */
+  estribo: 0 | 1;
+  cuelgaX: number;
+  cambiaReloj: number;
+  ataqueReloj: number;
+  /** Cuántos ataques lleva en este tramo: dice cuál toca. */
+  turno: number;
+  rafaga: { quedan: number; reloj: number } | null;
+  /** Cuadros que le quedan al golpe a la vista. */
+  tocado: number;
 }
 
 export interface Estallido {
@@ -188,7 +256,13 @@ export type Evento =
   | 'oleada'
   | 'invasion'
   | 'fin'
-  | 'ganado';
+  | 'ganado'
+  | 'jefe'
+  | 'toca'
+  | 'chapa'
+  | 'avisa'
+  | 'enoja'
+  | 'derrumbe';
 
 export interface Formacion {
   x: number;
@@ -223,6 +297,8 @@ export interface Mundo {
   tirosBichos: TiroDeBicho[];
   formacion: Formacion;
   bichos: Bicho[];
+  /** El último bondi, cuando ya se limpiaron las siete. */
+  jefe: Jefe | null;
   estallidos: Estallido[];
   /** Por qué terminó: sin naves, o porque llegaron abajo. */
   motivo: 'naves' | 'invasion' | null;
@@ -265,6 +341,28 @@ function armarOleada(m: Mundo, indice: number): void {
   m.tirosBichos = [];
 }
 
+/** Entra el jefe: el cielo queda para él, y el índice sigue en la séptima (es su paisaje). */
+function armarJefe(m: Mundo): void {
+  const c = m.curva.jefe;
+  m.bichos = [];
+  m.tiro = null;
+  m.tirosBichos = [];
+  m.formacion.rafaga = null;
+  m.jefe = {
+    x: (ANCHO - ANCHO_JEFE) / 2,
+    y: c.arriba,
+    dir: 1,
+    vida: c.vida,
+    estribo: 0,
+    cuelgaX: ESTRIBOS[0],
+    cambiaReloj: c.tramos[0]!.cambia,
+    ataqueReloj: c.tramos[0]!.cadencia,
+    turno: 0,
+    rafaga: null,
+    tocado: 0,
+  };
+}
+
 export function crearMundo(curva: Curva, semilla = 1996): Mundo {
   const m: Mundo = {
     curva,
@@ -282,6 +380,7 @@ export function crearMundo(curva: Curva, semilla = 1996): Mundo {
     tirosBichos: [],
     formacion: { x: 0, y: 0, dir: 1, pasos: 0, reloj: 0, tiroReloj: 0, picaReloj: 0, rafaga: null },
     bichos: [],
+    jefe: null,
     estallidos: [],
     motivo: null,
     semilla,
@@ -300,6 +399,7 @@ export function clonar(m: Mundo): Mundo {
     tirosBichos: m.tirosBichos.map((t) => ({ ...t })),
     formacion: { ...m.formacion, rafaga: m.formacion.rafaga ? { ...m.formacion.rafaga } : null },
     bichos: m.bichos.map((b) => ({ ...b, pica: b.pica ? { ...b.pica } : null })),
+    jefe: m.jefe ? { ...m.jefe, rafaga: m.jefe.rafaga ? { ...m.jefe.rafaga } : null } : null,
     estallidos: m.estallidos.map((e) => ({ ...e })),
     eventos: [],
   };
@@ -330,6 +430,25 @@ export function faltaParaEntrar(m: Mundo, fila: number): number {
   if (m.fase !== 'entrando') return 0;
   const k = m.espera / ESPERA.entrada;
   return Math.round((fila % 2 === 0 ? -1 : 1) * ANCHO * k * k);
+}
+
+/** En qué tramo de su vida va el jefe, desde 0. */
+export function tramoDelJefe(m: Mundo): number {
+  const { vida, tramos } = m.curva.jefe;
+  if (!m.jefe) return 0;
+  return Math.min(tramos.length - 1, Math.floor(((vida - m.jefe.vida) * tramos.length) / vida));
+}
+
+/** Cuánto le falta al jefe para llegar a su lugar: entra manejando, desde la izquierda. */
+export function faltaParaElJefe(m: Mundo): number {
+  if (m.fase !== 'entrando') return 0;
+  const k = m.espera / ESPERA.entrada;
+  return Math.round(-ANCHO * k * k);
+}
+
+/** La esquina de arriba a la izquierda del Zumba que cuelga. */
+export function posicionDelZumba(j: Jefe): { x: number; y: number } {
+  return { x: Math.round(j.x + j.cuelgaX), y: Math.round(j.y) + CUELGA };
 }
 
 /** La figura de un bicho, como la nombra la curva. */
@@ -380,15 +499,18 @@ function cortarRacha(m: Mundo): void {
   m.racha = 0;
 }
 
+/** Un tiro que dio donde tenía que dar. */
+function sumarRacha(m: Mundo): void {
+  const antes = multiplicador(m.racha);
+  m.racha++;
+  m.mejorRacha = Math.max(m.mejorRacha, m.racha);
+  if (multiplicador(m.racha) > antes) m.eventos.push('racha');
+}
+
 /** `conTiro`: lo bajaste vos. El que se estrella contra la nave suma sus puntos, pero no racha. */
 function derribar(m: Mundo, b: Bicho, conTiro: boolean): void {
   const p = posicionDe(m, b);
-  if (conTiro) {
-    const antes = multiplicador(m.racha);
-    m.racha++;
-    m.mejorRacha = Math.max(m.mejorRacha, m.racha);
-    if (multiplicador(m.racha) > antes) m.eventos.push('racha');
-  }
+  if (conTiro) sumarRacha(m);
   m.puntos += puntosDe(m, b);
   m.abatidos++;
   m.estallidos.push({ x: p.x, y: p.y, figura: figuraDe(m, b), por: multiplicador(m.racha), edad: 0 });
@@ -423,6 +545,32 @@ function moverTuTiro(m: Mundo): void {
       m.tiro = null;
       return;
     }
+  }
+  if (m.jefe) pegarleAlJefe(m, m.jefe, t);
+}
+
+/** El Zumba acusa el golpe; la chapa del bondi se come el tiro, y no corta la racha. */
+function pegarleAlJefe(m: Mundo, j: Jefe, t: { x: number; y: number }): void {
+  const z = posicionDelZumba(j);
+  if (tocan(t.x, t.y, 2, 5, z.x + 1, z.y + 1, ANCHO_ZUMBA - 2, ALTO_ZUMBA - 2)) {
+    const tramo = tramoDelJefe(m);
+    sumarRacha(m);
+    m.puntos += m.curva.jefe.valor * multiplicador(m.racha);
+    m.tiro = null;
+    j.vida--;
+    j.tocado = 8;
+    m.eventos.push('toca');
+    if (j.vida > 0 && tramoDelJefe(m) !== tramo) {
+      const nuevo = m.curva.jefe.tramos[tramoDelJefe(m)]!;
+      j.turno = 0;
+      j.cambiaReloj = nuevo.cambia;
+      j.ataqueReloj = nuevo.cadencia;
+      j.rafaga = null;
+      m.eventos.push('enoja');
+    }
+  } else if (tocan(t.x, t.y, 2, 5, j.x + 1, j.y + 2, ANCHO_JEFE - 2, ALTO_JEFE - 4)) {
+    m.tiro = null;
+    m.eventos.push('chapa');
   }
 }
 
@@ -518,6 +666,115 @@ function seLarganEnPicada(m: Mundo): void {
   m.eventos.push('pica');
 }
 
+// ---- El jefe -------------------------------------------------------------------------------
+
+/** Cuánto se abre cada bala del abanico respecto de la de al lado, por cuadro. */
+const ABRE = 0.42;
+
+/** Lo más que se tuerce una bala para ir a buscarte. */
+const TUERCE = 1.1;
+
+/** Cuánto se tiene que abrir una bala que sale de acá para llegar adonde está la nave ahora. */
+function apuntar(m: Mundo, x: number, y: number, clase: Tiro): number {
+  const cuadros = (NAVE_Y - y) / (m.curva.tiros[clase] * m.curva.jefe.apuro);
+  return Math.max(-TUERCE, Math.min(TUERCE, (m.nave.x + ANCHO_NAVE / 2 - x) / Math.max(1, cuadros)));
+}
+
+function tiraElJefe(m: Mundo, x: number, y: number, clase: Tiro, abre = 0): void {
+  m.tirosBichos.push({ x, x0: x, edad: 0, y, vel: m.curva.tiros[clase] * m.curva.jefe.apuro, clase, abre });
+}
+
+function atacar(m: Mundo, j: Jefe, tramo: TramoDeJefe): void {
+  const cual = tramo.ataques[j.turno++ % tramo.ataques.length]!;
+  if (cual === 'abanico') {
+    const x = j.x + ANCHO_JEFE / 2;
+    const y = j.y + ALTO_JEFE;
+    const medio = apuntar(m, x, y, 'lento');
+    for (let i = 0; i < tramo.balas; i++) tiraElJefe(m, x, y, 'lento', medio + (i - (tramo.balas - 1) / 2) * ABRE);
+    m.eventos.push('tiro');
+  } else if (cual === 'rafaga') {
+    j.rafaga = { quedan: RAFAGA.balas, reloj: 1 };
+  } else {
+    // Se larga uno del bondi: es un zumba de la séptima, en picada.
+    const x = j.x + ANCHO_JEFE - ANCHO_BICHO - j.cuelgaX;
+    m.bichos.push({ fila: oleadaDe(m).filas.length - 1, col: 0, vivo: true, pica: { x, y: j.y + ALTO_JEFE - ALTO_BICHO } });
+    m.eventos.push('pica');
+  }
+}
+
+/** Un cuadro del jefe: anda, se pasa de estribo, avisa y ataca. */
+function manejar(m: Mundo, j: Jefe): void {
+  const c = m.curva.jefe;
+  const tramo = c.tramos[tramoDelJefe(m)]!;
+  if (j.tocado > 0) j.tocado--;
+  m.bichos = m.bichos.filter((b) => b.vivo);
+
+  j.x += j.dir * tramo.velocidad;
+  if (j.x < 2 || j.x > ANCHO - ANCHO_JEFE - 2) {
+    j.x = Math.max(2, Math.min(ANCHO - ANCHO_JEFE - 2, j.x));
+    j.dir = j.dir > 0 ? -1 : 1;
+    j.y += c.baja;
+  }
+
+  if (tramo.cambia > 0 && --j.cambiaReloj <= 0) {
+    j.cambiaReloj = tramo.cambia;
+    j.estribo = j.estribo === 0 ? 1 : 0;
+  }
+  const falta = ESTRIBOS[j.estribo] - j.cuelgaX;
+  j.cuelgaX += Math.max(-1, Math.min(1, falta));
+
+  // El motor: el mismo pulso de la marcha, más seguido en cada tramo.
+  if (--m.formacion.reloj <= 0) {
+    m.formacion.reloj = Math.round(12 / tramo.velocidad);
+    m.formacion.pasos++;
+    m.eventos.push('marcha');
+  }
+
+  if (j.rafaga && --j.rafaga.reloj <= 0) {
+    const z = posicionDelZumba(j);
+    const x = z.x + ANCHO_ZUMBA / 2;
+    tiraElJefe(m, x, z.y + ALTO_ZUMBA, 'recto', apuntar(m, x, z.y + ALTO_ZUMBA, 'recto'));
+    m.eventos.push('tiro');
+    j.rafaga.reloj = RAFAGA.cada;
+    if (--j.rafaga.quedan <= 0) j.rafaga = null;
+  }
+  j.ataqueReloj--;
+  if (j.ataqueReloj === AVISO_JEFE) m.eventos.push('avisa');
+  if (j.ataqueReloj <= 0) {
+    j.ataqueReloj = tramo.cadencia;
+    atacar(m, j, tramo);
+  }
+}
+
+/** El Zumba se soltó: el premio, el bono por nave y el bondi que se viene abajo. */
+function caeElJefe(m: Mundo): void {
+  m.puntos += m.curva.jefe.premio + m.vidas * BONO_POR_NAVE;
+  m.abatidos++;
+  m.tiro = null;
+  m.tirosBichos = [];
+  m.bichos = [];
+  m.fase = 'cierre';
+  m.espera = ESPERA.cierre;
+  m.eventos.push('derrumbe');
+}
+
+/** Hasta cuándo se ve el bondi que cae: después quedan los estallidos solos. */
+export const SE_FUE = 30;
+
+function derrumbar(m: Mundo, j: Jefe): void {
+  if (m.espera <= SE_FUE) return;
+  j.y += 0.3;
+  if (m.espera % 8 !== 0) return;
+  m.estallidos.push({
+    x: Math.round(j.x + azar(m) * (ANCHO_JEFE - ANCHO_BICHO)),
+    y: Math.round(j.y + azar(m) * (ALTO_JEFE - ALTO_BICHO + 8)),
+    figura: 'el-zumba',
+    por: 4,
+    edad: 0,
+  });
+  m.eventos.push('cae');
+}
+
 function golpear(m: Mundo): void {
   m.vidas--;
   cortarRacha(m);
@@ -536,7 +793,8 @@ function moverPicadas(m: Mundo): void {
     const dx = centro - (b.pica.x + ANCHO_BICHO / 2);
     b.pica.x += Math.max(-0.55, Math.min(0.55, dx * 0.03));
     if (b.pica.y > ALTO) {
-      // Pasó de largo: vuelve a su lugar en la formación.
+      // Pasó de largo: vuelve a su lugar en la formación. El que soltó el jefe no tiene a dónde.
+      if (m.jefe) b.vivo = false;
       b.pica = null;
       continue;
     }
@@ -555,6 +813,7 @@ function moverTirosDeBichos(m: Mundo): void {
     const t = m.tirosBichos[i]!;
     t.y += t.vel;
     t.edad++;
+    if (t.abre) t.x += t.abre;
     if (t.clase === 'mecido') t.x = t.x0 + Math.sin(t.edad * MECIDA.giro) * MECIDA.ancho;
     if (t.y > VEREDA) {
       m.tirosBichos.splice(i, 1);
@@ -568,6 +827,7 @@ function moverTirosDeBichos(m: Mundo): void {
 }
 
 function llegaronAbajo(m: Mundo): boolean {
+  if (m.jefe) return posicionDelZumba(m.jefe).y + ALTO_ZUMBA >= LINEA_INVASION;
   return enFormacion(m).some((b) => posicionDe(m, b).y + ALTO_BICHO >= LINEA_INVASION);
 }
 
@@ -583,6 +843,11 @@ function cumplirEspera(m: Mundo): void {
       m.tiro = null;
       m.tirosBichos = [];
       for (const b of m.bichos) b.pica = null;
+      if (m.jefe) {
+        m.bichos = [];
+        m.jefe.rafaga = null;
+        m.jefe.ataqueReloj = m.curva.jefe.tramos[tramoDelJefe(m)]!.cadencia;
+      }
       if (m.vidas <= 0) {
         m.fase = 'terminado';
         m.motivo = 'naves';
@@ -595,10 +860,15 @@ function cumplirEspera(m: Mundo): void {
       }
       break;
     case 'cambio':
-      armarOleada(m, m.indice + 1);
       m.fase = 'entrando';
       m.espera = ESPERA.entrada;
-      m.eventos.push('oleada');
+      if (m.indice + 1 < m.curva.oleadas.length) {
+        armarOleada(m, m.indice + 1);
+        m.eventos.push('oleada');
+      } else {
+        armarJefe(m);
+        m.eventos.push('jefe');
+      }
       break;
     case 'entrando':
       m.fase = 'jugando';
@@ -627,6 +897,7 @@ export function avanzar(m: Mundo, mando: Readonly<Mando>): void {
   if (m.fase !== 'jugando') {
     // Entre oleada y oleada la nave se acomoda: no tira, pero tampoco queda clavada.
     if (m.fase === 'cambio' || m.fase === 'entrando') moverNave(m, mando);
+    if (m.fase === 'cierre' && m.jefe) derrumbar(m, m.jefe);
     if (--m.espera <= 0) cumplirEspera(m);
     return;
   }
@@ -638,25 +909,28 @@ export function avanzar(m: Mundo, mando: Readonly<Mando>): void {
     m.eventos.push('disparo');
   }
   moverTuTiro(m);
-  marchar(m);
-  tiranLosBichos(m);
-  seLarganEnPicada(m);
+  if (m.jefe) {
+    manejar(m, m.jefe);
+  } else {
+    marchar(m);
+    tiranLosBichos(m);
+    seLarganEnPicada(m);
+  }
   moverPicadas(m);
   moverTirosDeBichos(m);
 
   if (m.fase !== 'jugando') return;
-  if (vivos(m) === 0) {
+  if (m.jefe) {
+    if (m.jefe.vida <= 0) {
+      caeElJefe(m);
+      return;
+    }
+  } else if (vivos(m) === 0) {
     m.eventos.push('limpia');
     m.tiro = null;
     m.tirosBichos = [];
-    if (m.indice + 1 >= m.curva.oleadas.length) {
-      m.puntos += m.vidas * BONO_POR_NAVE;
-      m.fase = 'cierre';
-      m.espera = ESPERA.cierre;
-    } else {
-      m.fase = 'cambio';
-      m.espera = ESPERA.cambio;
-    }
+    m.fase = 'cambio';
+    m.espera = ESPERA.cambio;
     return;
   }
   if (llegaronAbajo(m)) {

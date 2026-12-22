@@ -7,7 +7,7 @@
  * Una curva con problemas rompe el build con el renglón exacto, como `bondi/niveles.ts`.
  */
 
-import { ANCHO, CELDA, LINEA_INVASION, type Curva } from './mundo.ts';
+import { ALTO_ZUMBA, ANCHO, CELDA, CUELGA, LINEA_INVASION, type Curva } from './mundo.ts';
 
 export function problemasDeLaCurva(curva: Curva, figuras: ReadonlySet<string>): string[] {
   const problemas: string[] = [];
@@ -25,5 +25,13 @@ export function problemasDeLaCurva(curva: Curva, figuras: ReadonlySet<string>): 
     if (pica && o.picada <= 0) problemas.push(`${donde}: una fila pica y la oleada no dice cada cuánto`);
     if (!pica && o.picada > 0) problemas.push(`${donde}: dice cada cuánto pican y ninguna fila pica`);
   });
+  const j = curva.jefe;
+  if (j.arriba + CUELGA + ALTO_ZUMBA > LINEA_INVASION - 3 * CELDA) problemas.push('jefe: arranca a menos de tres filas de la nave');
+  if (j.vida % j.tramos.length !== 0) problemas.push(`jefe: ${j.vida} de vida no se reparten entre ${j.tramos.length} tramos`);
+  for (let i = 1; i < j.tramos.length; i++) {
+    if (j.tramos[i]!.velocidad < j.tramos[i - 1]!.velocidad || j.tramos[i]!.cadencia > j.tramos[i - 1]!.cadencia) {
+      problemas.push(`jefe: el tramo ${i + 1} aprieta menos que el anterior`);
+    }
+  }
   return problemas;
 }

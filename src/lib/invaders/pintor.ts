@@ -14,21 +14,30 @@
 import type { Fabrica, Hoja, Pincel } from '../bondi/pintor.ts';
 import type { Paleta, Tinta } from '../bondi/tintas.ts';
 import { ESCENAS, pintarEscena, pintarVivo, trazo } from './escenas.ts';
-import { FIGURAS, NAVE, TIRO_BICHO, TIRO_CORAZON, TIRO_NAVE, TIRO_RAFAGA, estallido, type Figura } from './figuras.ts';
+import { BONDI_JEFE, BONDI_JEFE_LUCES, FIGURAS, NAVE, TIRO_BICHO, TIRO_CORAZON, TIRO_NAVE, TIRO_RAFAGA, ZUMBA_JEFE, espejo, estallido, type Figura } from './figuras.ts';
 import {
   ALTO,
   ALTO_BICHO,
+  ALTO_ZUMBA,
   ANCHO,
   ANCHO_BICHO,
+  ANCHO_JEFE,
   ANCHO_NAVE,
+  AVISO_JEFE,
   ESPERA,
   NAVE_Y,
+  SE_FUE,
+  VEREDA,
+  faltaParaElJefe,
   faltaParaEntrar,
   figuraDe,
   multiplicador,
   oleadaDe,
   posicionDe,
+  posicionDelZumba,
+  tramoDelJefe,
   type Escena,
+  type Jefe,
   type Mundo,
 } from './mundo.ts';
 
@@ -67,6 +76,11 @@ export interface Taller {
   readonly tiroBicho: Estampa;
   readonly tiroRafaga: Estampa;
   readonly tiroCorazon: Estampa;
+  /** El bondi del jefe, yendo a la derecha y a la izquierda; con las luces, está por atacar. */
+  readonly bondi: { readonly derecha: Estampa; readonly izquierda: Estampa };
+  readonly bondiLuces: { readonly derecha: Estampa; readonly izquierda: Estampa };
+  readonly zumba: Estampa;
+  readonly zumbaTocado: Estampa;
   /** El fondo quieto de cada paisaje (cielo, lejos y vereda), pintado una vez. */
   readonly fondos: Readonly<Record<Escena, Hoja>>;
 }
@@ -78,6 +92,10 @@ export function armarTaller(paleta: Paleta, fabrica: Fabrica): Taller {
     bichos[nombre] = estampar(figura, paleta, fabrica);
     estallidos[nombre] = estampar(estallido(figura), paleta, fabrica);
   }
+  const deLosDosLados = (f: Figura) => ({
+    derecha: estampar(f, paleta, fabrica),
+    izquierda: estampar(espejo(f), paleta, fabrica),
+  });
   const fondos = {} as Record<Escena, Hoja>;
   for (const escena of ESCENAS) {
     fondos[escena] = fabrica(ANCHO, ALTO);
@@ -93,6 +111,10 @@ export function armarTaller(paleta: Paleta, fabrica: Fabrica): Taller {
     tiroBicho: estampar(TIRO_BICHO, paleta, fabrica),
     tiroRafaga: estampar(TIRO_RAFAGA, paleta, fabrica),
     tiroCorazon: estampar(TIRO_CORAZON, paleta, fabrica),
+    bondi: deLosDosLados(BONDI_JEFE),
+    bondiLuces: deLosDosLados(BONDI_JEFE_LUCES),
+    zumba: estampar(ZUMBA_JEFE, paleta, fabrica),
+    zumbaTocado: estampar(estallido(ZUMBA_JEFE), paleta, fabrica),
     fondos,
   };
 }
@@ -128,11 +150,76 @@ function pintarChispas(t: (tinta: Tinta, x: number, y: number, w: number, h: num
   }
 }
 
+type Trazo = (tinta: Tinta, x: number, y: number, w: number, h: number) => void;
+
+/** Las dos ventanillas del medio: se rompe una por tramo. Desde la cola del bondi, de 8 de ancho. */
+const ROTAS = [32, 23] as const;
+
+/** Lo que le queda: una barra por tramo, arriba de todo. */
+function pintarVida(t: Trazo, m: Mundo, j: Jefe): void {
+  const { vida, tramos } = m.curva.jefe;
+  const porTramo = vida / tramos.length;
+  const ancho = 26;
+  const x0 = Math.round((ANCHO - tramos.length * (ancho + 2)) / 2);
+  for (let i = 0; i < tramos.length; i++) {
+    const x = x0 + i * (ancho + 2);
+    const queda = Math.max(0, Math.min(1, (j.vida - i * porTramo) / porTramo));
+    t('tinta', x - 1, 5, ancho + 2, 6);
+    t('gris-sombra', x, 6, ancho, 4);
+    if (queda > 0) {
+      t('rojo', x, 6, Math.ceil(ancho * queda), 4);
+      t('rojo-luz', x, 6, Math.ceil(ancho * queda), 1);
+    }
+  }
+}
+
+/**
+ * El jefe: el último bondi y el Zumba que cuelga. Con las luces violetas del techo avisa que
+ * ataca; cada tramo le rompe ventanillas y le saca humo. Al caer, el Zumba se suelta y queda
+ * parado en la vereda.
+ */
+function pintarJefe(pincel: Pincel, taller: Taller, t: Trazo, m: Mundo, j: Jefe, quieto: boolean): void {
+  const cayo = m.fase === 'cierre' || m.fase === 'ganado';
+  const x = Math.round(j.x) + (quieto ? 0 : faltaParaElJefe(m));
+  const y = Math.round(j.y);
+  const lado = j.dir > 0 ? 'derecha' : 'izquierda';
+  const tramo = cayo ? m.curva.jefe.tramos.length - 1 : tramoDelJefe(m);
+
+  if (!cayo || (m.fase === 'cierre' && m.espera > SE_FUE)) {
+    // El humo sale de la cola y sube; quieto, son dos bocanadas fijas.
+    for (let i = 0; i < tramo * 3; i++) {
+      const edad = quieto ? 8 + i * 6 : (m.cuadro + i * 11) % 33;
+      const cola = j.dir > 0 ? x + 3 - edad * 0.4 : x + ANCHO_JEFE - 5 + edad * 0.4;
+      t(i % 2 === 0 ? 'humo' : 'gris-sombra', cola, y + 2 - edad * 0.5, edad < 16 ? 3 : 2, edad < 16 ? 3 : 2);
+    }
+    const avisa = m.fase === 'jugando' && j.ataqueReloj <= AVISO_JEFE;
+    poner(pincel, (avisa ? taller.bondiLuces : taller.bondi)[lado], quieto ? 0 : Math.floor(m.cuadro / 6), x, y);
+    for (const desde of ROTAS.slice(0, tramo)) {
+      const v = j.dir > 0 ? desde : ANCHO_JEFE - desde - 8;
+      t('tinta', x + v, y + 7, 8, 6);
+      t('celeste', x + v, y + 7, 2, 2);
+      t('celeste', x + v + 6, y + 11, 2, 2);
+    }
+  }
+
+  const z = posicionDelZumba(j);
+  if (cayo) {
+    const cae = ESPERA.cierre - (m.fase === 'ganado' ? 0 : m.espera);
+    poner(pincel, taller.zumba, 0, z.x, Math.min(VEREDA - ALTO_ZUMBA, z.y + cae * cae * 0.03));
+    return;
+  }
+  const e = j.tocado > 3 ? taller.zumbaTocado : taller.zumba;
+  poner(pincel, e, j.tocado > 3 || quieto ? 0 : Math.floor(m.cuadro / 14), z.x + x - Math.round(j.x), z.y);
+  if (m.fase !== 'entrando') pintarVida(t, m, j);
+}
+
 export function pintarCuadro(pincel: Pincel, taller: Taller, m: Mundo, op: Opciones): void {
   const t = trazo(pincel, taller.paleta);
   const { escena } = oleadaDe(m);
   pincel.drawImage(taller.fondos[escena].lienzo, 0, 0);
   pintarVivo(pincel, taller.paleta, escena, m.cuadro, op.quieto);
+
+  if (m.jefe) pintarJefe(pincel, taller, t, m, m.jefe, op.quieto);
 
   // La formación: cada fila con el cuadro de marcha desfasado del de la fila de al lado.
   const paso = m.formacion.pasos;

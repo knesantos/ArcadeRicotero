@@ -74,6 +74,29 @@ export const EFECTOS: Readonly<Partial<Record<Evento, readonly Nota[]>>> = {
     ['square', 523, 523, 0, 0.06, 0.35],
     ['square', 784, 784, 0.07, 0.1, 0.35],
   ],
+  // El jefe entra: la bocina de un bondi, dos toques con dos notas a la vez.
+  jefe: [
+    ['square', 311, 311, 0, 0.18, 0.4],
+    ['square', 392, 392, 0, 0.18, 0.4],
+    ['square', 311, 311, 0.26, 0.42, 0.4],
+    ['square', 392, 392, 0.26, 0.42, 0.4],
+  ],
+  // El Zumba acusa el golpe.
+  toca: [['square', 520, 180, 0, 0.1, 0.45]],
+  // La chapa se come el tiro: un golpe a lata, agudo y corto.
+  chapa: [['square', 1865, 1480, 0, 0.04, 0.2]],
+  // Se prenden las luces: está por atacar.
+  avisa: [['square', 247, 370, 0, 0.16, 0.25]],
+  // Se rompe algo y acelera.
+  enoja: [
+    ['square', 440, 880, 0.1, 0.2, 0.35],
+    ['sawtooth', 90, 260, 0, 0.35, 0.5],
+  ],
+  // El bondi que se viene abajo.
+  derrumbe: [
+    ['square', 160, 30, 0.1, 0.8, 0.45],
+    ['sawtooth', 320, 40, 0, 0.9, 0.5],
+  ],
   // Oleada limpia: tres notas que suben.
   limpia: [
     ['square', 523, 523, 0, 0.08, 0.4],

@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import { TINTAS } from '../bondi/tintas.ts';
 import * as F from './figuras.ts';
 import { ALTO_BICHO, ANCHO_BICHO, FIGURAS as POR_NOMBRE, LEYENDA, NAVE, bichoDe, estallido, type Figura } from './figuras.ts';
-import type { Curva } from './mundo.ts';
+import { ALTO_JEFE, ALTO_ZUMBA, ANCHO_JEFE, ANCHO_ZUMBA, ESTRIBOS, type Curva } from './mundo.ts';
 
 const CURVA = JSON.parse(readFileSync('src/data/invaders.json', 'utf-8')) as Curva;
 const OLEADAS = CURVA.oleadas;
@@ -113,6 +113,15 @@ test('la nave cabe en una celda y lleva la chapa, el rojo y la luz de adentro de
   assert.ok(NAVE.ancho <= 16 && NAVE.alto <= 16);
   const usadas = new Set(NAVE.cuadros.flatMap((c) => [...c.join('')]).map((c) => NAVE.tintas[c]));
   for (const t of ['chapa', 'tinta', 'interior', 'rojo']) assert.ok(usadas.has(t as never), t);
+});
+
+test('el jefe mide lo que dice el mundo, y los estribos coinciden al espejarlo', () => {
+  for (const f of [F.BONDI_JEFE, F.BONDI_JEFE_LUCES]) assert.deepEqual([f.ancho, f.alto], [ANCHO_JEFE, ALTO_JEFE]);
+  assert.deepEqual([F.ZUMBA_JEFE.ancho, F.ZUMBA_JEFE.alto], [ANCHO_ZUMBA, ALTO_ZUMBA]);
+  assert.equal(ESTRIBOS[0], ANCHO_JEFE - ANCHO_ZUMBA - ESTRIBOS[1]);
+  // El aviso del ataque cambia el dibujo (las luces del techo), no solo el sonido.
+  assert.notDeepEqual(F.BONDI_JEFE.cuadros[0], F.BONDI_JEFE_LUCES.cuadros[0]);
+  assert.deepEqual(F.espejo(F.espejo(F.BONDI_JEFE)).cuadros, F.BONDI_JEFE.cuadros);
 });
 
 test('el estallido marca el impacto por forma: silueta llena y después rayitas', () => {

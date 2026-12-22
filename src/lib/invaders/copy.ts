@@ -34,6 +34,19 @@ export const OLEADAS: Readonly<Record<string, string>> = {
   gualicho: 'El zumba se colgó',
 };
 
+/**
+ * El jefe (`D-96`, enmienda del 2026-12-21). El título es el verso que sigue al de la séptima:
+ * «El zumba se colgó / del Bondi a Finisterre».
+ */
+export const JEFE = {
+  numero: 'Queda uno.',
+  titulo: 'Del Bondi a Finisterre',
+  /** En el marcador, donde va la oleada. */
+  corto: 'Final',
+  lugar: 'El último bondi',
+  dicho: (vidas: number, puntos: number) => `${vidas} vidas, ${puntos} puntos, el último bondi.`,
+} as const;
+
 export const PORTADA = {
   /** La que canta. */
   acotacion: 'Bajan de a uno y de a muchos.',
@@ -63,7 +76,6 @@ export const MARCADOR = {
 /** El rótulo que se ve entre oleada y oleada. */
 export const CAMBIO = {
   entra: (n: number, total: number) => `Oleada ${n} de ${total}`,
-  limpia: 'Oleada limpia.',
 } as const;
 
 /** Lo que el juego avisa mientras se juega: una línea, y se va sola. */
@@ -72,6 +84,8 @@ export const AVISOS = {
   bajaron: 'Bajaron hasta la vereda.',
   /** La primera vez en la partida que la racha sube: ahí se aprende la regla. */
   racha: 'Sin errar, cada bicho vale doble.',
+  /** La primera vez que un tiro da en el bondi del jefe. */
+  chapa: 'La chapa aguanta. Tirale al zumba.',
 } as const;
 
 /** Los sellos del mueble. Dicen lo que hace el toque. */
@@ -87,18 +101,20 @@ export const SELLOS = {
   tira: 'Tira de mando: arrastrá para moverte, apoyá para disparar',
 } as const;
 
-/** La tarjeta de cuando se acaba la partida sin limpiar las siete. */
+/** La tarjeta de cuando se acaba la partida sin bajar al jefe. */
 export const PERDISTE = {
   titulo: 'Se acabó la función.',
   hasta: (n: number, titulo: string) => `Llegaste a la oleada ${n}: ${titulo}.`,
+  hastaElJefe: 'Llegaste al último bondi.',
   bichos: (b: number) => (b === 0 ? 'Ningún bicho abajo.' : b === 1 ? 'Un bicho abajo.' : `${b} bichos abajo.`),
   puntos: (p: number) => `${p} puntos.`,
   racha: (n: number) => `${n} seguidos sin errar.`,
 } as const;
 
-/** La tarjeta de cuando se limpian las siete. */
+/** La tarjeta de cuando se limpian las siete y cae el jefe. */
 export const GANASTE = {
   titulo: 'Limpiaste el disco.',
+  jefe: 'El zumba se bajó del bondi.',
   puntos: (p: number) => `${p} puntos.`,
 } as const;
 
@@ -116,6 +132,7 @@ export const RESULTADO = {
   copiado: 'Se copió el enlace.',
   aManoTitulo: 'Copiá esto y mandalo',
   paraCompartirCorta: (bichos: number, n: number) => `Bajé ${bichos} bichos del último bondi y caí en la oleada ${n}. ¿Llegás más lejos?`,
+  paraCompartirJefe: (bichos: number) => `Bajé ${bichos} bichos y me pasó por arriba el último bondi. ¿Lo parás vos?`,
   paraCompartirCompleta: (p: number) => `Limpié el disco: ${p} puntos. ¿Llegás?`,
 } as const;
 

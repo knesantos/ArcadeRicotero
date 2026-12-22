@@ -2,7 +2,7 @@
  * El piloto: una máquina que juega "Alien Duce invaders" (`BR-45`, `US-13` criterio 9).
  *
  * Existe para contestar en el build lo que mirando la curva no se contesta: **¿las siete
- * oleadas se pueden limpiar?** No llega al teléfono de nadie: lo usan los tests. Juega con las
+ * oleadas y el jefe se pueden limpiar?** No llega al teléfono de nadie: lo usan los tests. Juega con las
  * tres entradas de la gente —izquierda, derecha, disparo— y nunca con el dedo (`hacia`).
  *
  * ## Cómo juega
@@ -20,11 +20,15 @@ import {
   ALTO_BICHO,
   ANCHO_BICHO,
   ANCHO_NAVE,
+  ANCHO_ZUMBA,
+  ALTO_ZUMBA,
   NAVE_Y,
   VEL_TIRO,
   avanzar,
   clonar,
   posicionDe,
+  posicionDelZumba,
+  tramoDelJefe,
   type Mando,
   type Mundo,
 } from './mundo.ts';
@@ -55,6 +59,12 @@ function blanco(m: Mundo): number | null {
     const x = p.x + ANCHO_BICHO / 2 + adelanto;
     const costo = Math.abs(x - yo) - (b.pica ? 60 : 0) - p.y * 0.3;
     if (!mejor || costo < mejor.costo) mejor = { x, costo };
+  }
+  if (!mejor && m.jefe) {
+    // Al jefe se le tira al Zumba, adelantándose a lo que anda el bondi mientras vuela el tiro.
+    const z = posicionDelZumba(m.jefe);
+    const vuelo = (NAVE_Y - (z.y + ALTO_ZUMBA)) / VEL_TIRO;
+    return z.x + ANCHO_ZUMBA / 2 + m.jefe.dir * m.curva.jefe.tramos[tramoDelJefe(m)]!.velocidad * vuelo;
   }
   return mejor ? mejor.x : null;
 }
@@ -92,7 +102,7 @@ export interface Corrida {
   /** Las teclas de cada cuadro, para volver a mirarla en la isla. */
   readonly traza: readonly Mando[];
   readonly cuadros: number;
-  /** Cuántos cuadros duró cada oleada, desde que apareció hasta que se limpió. */
+  /** Cuántos cuadros duró cada oleada, desde que apareció hasta que se limpió. La octava es el jefe. */
   readonly porOleada: readonly number[];
 }
 
@@ -106,7 +116,8 @@ export function pilotear(m: Mundo, cabeza: (m: Mundo) => Mando = decidir, tope =
     const mando = m.fase === 'jugando' ? cabeza(m) : QUIETO;
     traza.push(mando);
     avanzar(m, mando);
-    if (m.eventos.includes('limpia')) porOleada.push(traza.length - desde);
+    if (m.eventos.includes('limpia') || m.eventos.includes('derrumbe')) porOleada.push(traza.length - desde);
+    if (m.eventos.includes('jefe')) desde = traza.length;
     if (m.indice !== oleada) {
       oleada = m.indice;
       desde = traza.length;

@@ -5,7 +5,7 @@
   "comment": "Una oleada por tema de Último bondi a Finisterre, en el orden de US-13, y lo que sube de una a otra (BR-42). Lo que este schema NO hace: no sabe si una figura está dibujada, si la formación entra en el área ni si una oleada se puede limpiar. Lo primero y lo segundo los mira `src/lib/invaders/curva.ts` (`problemasDeLaCurva`); lo último lo contesta el piloto (`src/lib/invaders/piloto.ts`), jugándola.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["juego", "version", "historia", "tema", "suena", "tiros", "oleadas"],
+  "required": ["juego", "version", "historia", "tema", "suena", "tiros", "oleadas", "jefe"],
   "properties": {
     "$schema": { "type": "string" },
     "juego": { "const": "invaders" },
@@ -74,6 +74,37 @@
                 "mueve": { "enum": ["fila", "ola", "vaiven", "picada"] },
                 "tira": { "comment": "`rafaga`: tres balas seguidas de la misma columna. `mecido`: baja yendo de lado a lado.", "enum": ["zigzag", "recto", "lento", "rafaga", "mecido"] }
               }
+            }
+          }
+        }
+      }
+    },
+    "jefe": {
+      "comment": "El último bondi con el Zumba colgado, después de la séptima (D-96, enmienda del 2026-12-21). Los tramos se reparten la vida en partes iguales.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["vida", "valor", "premio", "arriba", "baja", "apuro", "tramos"],
+      "properties": {
+        "vida": { "comment": "Cuántos tiros aguanta el Zumba.", "type": "integer", "minimum": 3, "maximum": 60 },
+        "valor": { "comment": "Lo que vale cada golpe, antes de la racha.", "type": "integer", "minimum": 1 },
+        "premio": { "comment": "Lo que vale bajarlo.", "type": "integer", "minimum": 0 },
+        "arriba": { "type": "integer", "minimum": 10, "maximum": 60 },
+        "baja": { "comment": "Cuánto baja cada vez que toca un borde.", "type": "integer", "minimum": 0, "maximum": 16 },
+        "apuro": { "type": "number", "minimum": 0.5, "maximum": 3 },
+        "tramos": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["velocidad", "cadencia", "cambia", "balas", "ataques"],
+            "properties": {
+              "velocidad": { "comment": "Píxeles por cuadro, de lado a lado.", "type": "number", "exclusiveMinimum": 0, "maximum": 2 },
+              "cadencia": { "comment": "Cuadros entre ataque y ataque.", "type": "integer", "minimum": 40, "maximum": 300 },
+              "cambia": { "comment": "Cada cuántos cuadros el Zumba se pasa al otro estribo. 0: se queda.", "type": "integer", "minimum": 0 },
+              "balas": { "comment": "Cuántas balas abre el abanico.", "type": "integer", "minimum": 2, "maximum": 7 },
+              "ataques": { "comment": "Van en este orden y vuelven a empezar.", "type": "array", "minItems": 1, "items": { "enum": ["abanico", "rafaga", "suelta"] } }
             }
           }
         }

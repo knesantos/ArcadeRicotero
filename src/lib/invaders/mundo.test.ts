@@ -5,6 +5,8 @@ import { readFileSync } from 'node:fs';
 import { problemasDeLaCurva } from './curva.ts';
 import { FIGURAS } from './figuras.ts';
 import {
+  ANCHO_JEFE,
+  AVISO_JEFE,
   BONO_POR_NAVE,
   ESCALONES_DE_RACHA,
   ESPERA,
@@ -19,6 +21,8 @@ import {
   faltaParaEntrar,
   multiplicador,
   posicionDe,
+  posicionDelZumba,
+  tramoDelJefe,
   type Curva,
   type Mando,
   type Mundo,
@@ -57,6 +61,8 @@ test('una curva mal escrita se acusa con el renglón (las guardas, en rojo)', ()
   };
   const problemas = problemasDeLaCurva(rota, new Set(Object.keys(FIGURAS)));
   assert.equal(problemas.length, 3, problemas.join(' · '));
+  const jefe = { ...CURVA.jefe, vida: 25, tramos: [...CURVA.jefe.tramos].reverse() };
+  assert.equal(problemasDeLaCurva({ ...CURVA, jefe }, new Set(Object.keys(FIGURAS))).length, 3);
 });
 
 test('la dificultad sube de oleada en oleada (BR-42), y desde la cuarta no todos van en fila', () => {
@@ -252,7 +258,7 @@ test('si un bicho llega a la fila de la nave se pierde de una, aunque queden nav
   assert.equal(m.vidas, VIDAS);
 });
 
-test('limpiar una oleada trae la que sigue, y la séptima cierra con el bono de naves (BR-41)', () => {
+test('limpiar una oleada trae la que sigue, y la séptima trae al jefe', () => {
   const m = crearMundo(CURVA);
   for (const b of m.bichos) b.vivo = false;
   avanzar(m, MANDO_SUELTO);
@@ -269,12 +275,121 @@ test('limpiar una oleada trae la que sigue, y la séptima cierra con el bono de 
 
   m.indice = CURVA.oleadas.length - 1;
   for (const b of m.bichos) b.vivo = false;
-  const antes = m.puntos;
   avanzar(m, MANDO_SUELTO);
+  assert.equal(m.fase, 'cambio');
+  assert.equal(m.jefe, null);
+  jugar(m, ESPERA.cambio);
+  assert.ok(m.eventos.includes('jefe'));
+  jugar(m, ESPERA.entrada);
+  assert.equal(m.fase, 'jugando');
+  assert.equal(m.jefe!.vida, CURVA.jefe.vida);
+  assert.equal(m.indice, CURVA.oleadas.length - 1, 'sigue en el paisaje de la séptima');
+});
+
+/** El jefe ya en su lugar, que no ataca: para probar una regla sola. */
+function conJefe(semilla = 1996): Mundo {
+  const m = crearMundo(CURVA, semilla);
+  m.indice = CURVA.oleadas.length - 1;
+  for (const b of m.bichos) b.vivo = false;
+  jugar(m, 1 + ESPERA.cambio + ESPERA.entrada);
+  assert.ok(m.jefe);
+  m.jefe!.ataqueReloj = 1_000_000;
+  return m;
+}
+
+/** Un tiro tuyo a un paso de darle al Zumba, o a la chapa de al lado. */
+function tirarle(m: Mundo, aQue: 'zumba' | 'chapa'): void {
+  const z = posicionDelZumba(m.jefe!);
+  const x = aQue === 'zumba' ? z.x + 6 : m.jefe!.x + ANCHO_JEFE / 2;
+  m.tiro = { x, y: z.y + (aQue === 'zumba' ? 20 : 10) };
+  avanzar(m, MANDO_SUELTO);
+}
+
+test('al jefe le duele el Zumba; la chapa se come el tiro y no corta la racha', () => {
+  const m = conJefe();
+  tirarle(m, 'zumba');
+  assert.ok(m.eventos.includes('toca'));
+  assert.equal(m.jefe!.vida, CURVA.jefe.vida - 1);
+  assert.equal(m.puntos, CURVA.jefe.valor);
+  assert.equal(m.racha, 1);
+  tirarle(m, 'chapa');
+  assert.ok(m.eventos.includes('chapa'));
+  assert.equal(m.tiro, null);
+  assert.equal(m.jefe!.vida, CURVA.jefe.vida - 1);
+  assert.equal(m.racha, 1);
+});
+
+test('el jefe cambia de tramo a cada tercio, y el último trae el premio y el bono (BR-41)', () => {
+  const m = conJefe();
+  const tercio = CURVA.jefe.vida / CURVA.jefe.tramos.length;
+  let enojos = 0;
+  for (let i = 0; i < CURVA.jefe.vida - 1; i++) {
+    assert.equal(tramoDelJefe(m), Math.floor(i / tercio));
+    tirarle(m, 'zumba');
+    enojos += m.eventos.filter((e) => e === 'enoja').length;
+    m.jefe!.ataqueReloj = 1_000_000;
+  }
+  assert.equal(enojos, CURVA.jefe.tramos.length - 1);
+  const antes = m.puntos;
+  tirarle(m, 'zumba');
+  assert.ok(m.eventos.includes('derrumbe'));
   assert.equal(m.fase, 'cierre');
-  assert.equal(m.puntos, antes + VIDAS * BONO_POR_NAVE);
+  assert.equal(m.puntos - antes, CURVA.jefe.valor * multiplicador(m.racha) + CURVA.jefe.premio + VIDAS * BONO_POR_NAVE);
   jugar(m, ESPERA.cierre);
   assert.equal(m.fase, 'ganado');
+});
+
+test('el jefe avisa antes de atacar, y el abanico va a buscar a la nave', () => {
+  const m = conJefe();
+  m.nave.x = 2;
+  m.jefe!.ataqueReloj = AVISO_JEFE + 1;
+  avanzar(m, MANDO_SUELTO);
+  assert.ok(m.eventos.includes('avisa'));
+  assert.equal(m.tirosBichos.length, 0);
+  jugar(m, AVISO_JEFE);
+  assert.equal(m.tirosBichos.length, CURVA.jefe.tramos[0]!.balas);
+  assert.ok(m.tirosBichos[1]!.abre! < 0, 'la del medio tuerce para el lado de la nave');
+});
+
+test('en el segundo tramo el Zumba se pasa de estribo, y el bondi suelta uno que no vuelve', () => {
+  const m = conJefe();
+  const tramo = CURVA.jefe.tramos[1]!;
+  m.jefe!.vida = CURVA.jefe.vida - CURVA.jefe.vida / CURVA.jefe.tramos.length;
+  m.jefe!.cambiaReloj = 1;
+  const lado = m.jefe!.cuelgaX;
+  jugar(m, 60);
+  assert.notEqual(m.jefe!.cuelgaX, lado);
+
+  m.jefe!.turno = tramo.ataques.indexOf('suelta');
+  m.jefe!.ataqueReloj = 1;
+  avanzar(m, MANDO_SUELTO);
+  assert.equal(m.bichos.length, 1);
+  m.jefe!.ataqueReloj = 1_000_000;
+  m.nave.gracia = 1_000;
+  jugar(m, 200);
+  assert.equal(m.bichos.length, 0);
+});
+
+test('el jefe baja en cada borde, y si llega a la nave se pierde (BR-43)', () => {
+  const m = conJefe();
+  const y = m.jefe!.y;
+  m.jefe!.x = 2;
+  m.jefe!.dir = -1;
+  avanzar(m, MANDO_SUELTO);
+  assert.equal(m.jefe!.y, y + CURVA.jefe.baja);
+  assert.equal(m.jefe!.dir, 1);
+  m.jefe!.y = LINEA_INVASION;
+  avanzar(m, MANDO_SUELTO);
+  assert.equal(m.fase, 'invadido');
+});
+
+test('el que apunta y no esquiva no baja al jefe ni con las tres naves', () => {
+  const m = crearMundo(CURVA);
+  m.indice = CURVA.oleadas.length - 1;
+  for (const b of m.bichos) b.vivo = false;
+  pilotear(m, sinEsquivar);
+  assert.equal(m.fase, 'terminado');
+  assert.ok(tramoDelJefe(m) >= 1, 'pero le hace daño');
 });
 
 test('la marcha se apura a medida que caen bichos', () => {
@@ -298,11 +413,13 @@ test('el mundo no tiene azar suelto: la misma partida sale igual', () => {
 });
 
 for (const semilla of [1996, 7, 42]) {
-  test(`el piloto limpia las siete oleadas (BR-45, semilla ${semilla})`, () => {
+  test(`el piloto limpia las siete oleadas y baja al jefe (BR-45, semilla ${semilla})`, () => {
     const m = crearMundo(CURVA, semilla);
     const corrida = pilotear(m, decidir);
     assert.equal(m.fase, 'ganado', `quedó en la oleada ${m.indice + 1}, ${m.fase}, ${m.motivo}`);
-    assert.equal(corrida.porOleada.length, 7);
+    assert.equal(corrida.porOleada.length, 8);
+    const jefe = corrida.porOleada[7]! / 60;
+    assert.ok(jefe >= 15 && jefe <= 35, `el jefe duró ${jefe} s`);
     // `US-13` criterio 3 pide dos o tres minutos para una persona. El piloto no erra un tiro y no
     // duda, así que es el piso: si él tarda menos de minuto y medio, la partida quedó corta para
     // cualquiera (`FIND-169`). El techo es el de la sesión: tres minutos.
