@@ -5,7 +5,18 @@
 >
 > Regla: un estado **nunca baja por inferencia**. Solo el usuario degrada un estado.
 
-**Última actualización:** 2026-12-18
+**Última actualización:** 2026-12-21
+
+> ## 🚪 SKAYBOY Y POLIGIRL: DIECIOCHO NIVELES (2026-12-19) — `D-106`, `T-550`
+>
+> **Con PR, sin integrar**, rama `worktree-skayboy-niveles`. Pedido: *"Hace mas niveles y puli skay boy y poli girl"*.
+>
+> - **Qué hay:** seis niveles nuevos (`NIV-13` a `NIV-18`) con su traza grabada; el menú en «Lado A» y «Lado B»; los
+>   nombres de los niveles a la vista en la computadora; la compuerta abierta dibujada como corresponde.
+> - **Verificado:** los seis jugados en Chromium sin ventana con sus trazas, tecla por tecla, y ganados; el menú en
+>   diez tamaños (entrada, lado B y pausa) y la
+>   pantalla completa en cinco, sin desplazar. `npm test` (2850), `check` y `build` en verde.
+> - **Falta:** jugarlos de a dos en un teléfono de verdad, y el visto de `contenido` a los seis nombres.
 
 > ## 🏁 EL RETO DE «ADIVINÁ EL TEMA» (2026-12-17) — `D-97`, `T-545`
 >
