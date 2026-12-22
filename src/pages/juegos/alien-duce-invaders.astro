@@ -1,0 +1,150 @@
+---
+/**
+ * "Alien Duce invaders" (`IDEA-17`, `D-96`, `US-13`): el matamarcianos con los bichos de
+ * *Último bondi a Finisterre*. Siete oleadas, una por tema, y la nave de la tapa abajo.
+ *
+ * **Los dos idiomas de `D-41`:** adentro del `<canvas>` es pixel (`invaders/pintor.ts`, con
+ * las tintas `--bn-*`); el marcador, los rótulos, la tarjeta, los sellos y la tira de mando
+ * son la imprenta del sitio, en HTML. El mueble es el del plataformas del mismo disco: la
+ * página lleva las dos clases y reusa `bondi.css`, y `invaders.css` suma lo suyo.
+ *
+ * Arquitectura de islas (`D-02`): HTML estático y una isla, `partida-invaders.ts`. Las reglas
+ * no están en la isla: están en `invaders/mundo.ts`, que juega el piloto en los tests.
+ *
+ * **Molinetes abiertos (`D-14`, `US-13` criterio 1):** la primera oleada ya está dibujada y se
+ * juega con un toque. Sin cuenta, sin menú, sin elegir nada.
+ *
+ * Una curva que no pasa `problemasDeLaCurva()` rompe el build con el renglón exacto.
+ */
+import '../../styles/tokens.css';
+import '../../styles/juego.css';
+import '../../styles/sitio.css';
+import '../../styles/bondi.css';
+import '../../styles/invaders.css';
+import Cabeza from '../../components/Cabeza.astro';
+import Caratula from '../../components/Caratula.astro';
+import PieImprenta from '../../components/PieImprenta.astro';
+import { caratulaDe, tapasConCaratula } from '../../lib/sitio/caratula.ts';
+import { PORTAL } from '../../lib/sitio/copy.ts';
+import { AREA, CASETE, MARCADOR, PIE, PORTADA, SELLOS } from '../../lib/invaders/copy.ts';
+import { problemasDeLaCurva } from '../../lib/invaders/curva.ts';
+import { FIGURAS } from '../../lib/invaders/figuras.ts';
+import { ALTO, ANCHO, VIDAS, type Curva } from '../../lib/invaders/mundo.ts';
+import datos from '../../data/invaders.json';
+import temas from '../../data/adivinar-tema.json';
+import { urlDeFragmento, urlDeTema } from '../../lib/audio/rutas-de-audio.ts';
+
+const CURVA = datos as unknown as Curva;
+const problemas = problemasDeLaCurva(CURVA, new Set(Object.keys(FIGURAS)));
+if (problemas.length > 0) throw new Error(`invaders.json está mal escrito: ${problemas.join(' · ')}`);
+
+const caratula = caratulaDe('/juegos/alien-duce-invaders/');
+const TITULO = `${CASETE.titulo} — Fichín Ricotero`;
+const TOTAL = CURVA.oleadas.length;
+
+// El tema que suena de fondo (`D-96` punto 2): entero si el sitio lo tiene (`D-22`), y si no, el
+// pedazo de diez segundos en vuelta. Lo dice el manifiesto, no el código.
+const ficha = (temas as { fragmentos: { slug: string; entero?: boolean }[] }).fragmentos.find((t) => t.slug === CURVA.tema);
+const AUDIO = {
+  entero: ficha?.entero ? urlDeTema(CURVA.tema) : null,
+  pedazo: urlDeFragmento(CURVA.tema),
+};
+---
+
+<!doctype html>
+<html lang="es-AR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={CASETE.baja} />
+    <title>{TITULO}</title>
+    <Cabeza titulo={TITULO} descripcion={CASETE.baja} />
+  </head>
+  <body class="con-grano juego-bondi juego-invaders">
+    <main id="app" class:list={['disco--ultimo-bondi-a-finisterre', `juego--${caratula.casete.variante}`]}>
+      <section id="portada" class="pantalla">
+        <header class="cabecera-sitio">
+          <a class="volver" href="/">← {PORTAL.volverAlArcade}</a>
+        </header>
+
+        <p class="marca"><img src="/marca/fichin-ricotero.svg" alt="Fichín Ricotero" width="1540" height="1450" /></p>
+        <h1>{CASETE.titulo}</h1>
+        <p class="bondi-como">{PORTADA.como}</p>
+
+        <div class="bondi-fichin">
+          {/* El marcador es para el ojo; el lector de pantalla lo oye entero en su `aria-label`. */}
+          <div id="marcador" class="bondi-marcador invaders-marcador" role="img" aria-label={MARCADOR.dicho(VIDAS, 0, 1, TOTAL)}>
+            <p class="bondi-dato" aria-hidden="true">
+              <span class="bondi-rotulo">{MARCADOR.puntos}</span>
+              <span class="bondi-valor invaders-puntos">
+                <span id="hud-puntos">00000</span>
+                {/* La racha: por cuánto vale cada bicho. Aparece recién cuando multiplica. */}
+                <span id="hud-por" class="invaders-por" hidden></span>
+              </span>
+            </p>
+            <p class="bondi-dato" aria-hidden="true">
+              <span class="bondi-rotulo">{MARCADOR.vidas}</span>
+              <span class="bondi-valor invaders-vidas">
+                <span id="hud-vidas">{VIDAS}</span>
+                <span id="hud-naves" class="invaders-naves"></span>
+              </span>
+            </p>
+            <p class="bondi-dato" aria-hidden="true">
+              <span class="bondi-rotulo">{MARCADOR.marca}</span>
+              <span id="hud-marca" class="bondi-valor">0</span>
+            </p>
+            <p class="bondi-dato" aria-hidden="true">
+              <span class="bondi-rotulo">{MARCADOR.oleadaRotulo}</span>
+              <span id="hud-oleada" class="bondi-valor">1/{TOTAL}</span>
+            </p>
+          </div>
+
+          <div id="tubo" class="bondi-tubo">
+            <div class="bondi-recorte">
+              <canvas id="juego" width={ANCHO} height={ALTO} tabindex="-1" role="img" aria-label={AREA}></canvas>
+              {/* El rótulo de cada oleada y el aviso de lo que pasa: se ven un rato y se van
+                  solos. No toman toques, y el lector los oye por `#aviso-juego`. */}
+              <p id="rotulo-oleada" class="bondi-rotulo-cuadra" hidden aria-hidden="true"></p>
+              <p id="aviso-visible" class="bondi-aviso" hidden aria-hidden="true"></p>
+              <section id="tarjeta" class="bondi-tarjeta" aria-labelledby="tarjeta-titulo">
+                <h2 id="tarjeta-titulo" class="bondi-tarjeta-titulo">{PORTADA.acotacion}</h2>
+                {/* Los controles: la hoja muestra uno solo, según haya dedo o mouse. */}
+                <p class="bondi-tarjeta-linea invaders-con-dedo">{PORTADA.dedo}</p>
+                <p class="bondi-tarjeta-linea invaders-con-teclas">{PORTADA.teclas}</p>
+                <div class="bondi-tarjeta-botones">
+                  <button type="button" id="jugar" class="primario">{PORTADA.boton}</button>
+                </div>
+              </section>
+            </div>
+          </div>
+
+          <div id="sellos" class="bondi-sellos">
+            <button type="button" id="pausa" class="bondi-sello" hidden>{SELLOS.pausa}</button>
+            <button type="button" id="sonido" class="bondi-sello">{SELLOS.sinSonido}</button>
+          </div>
+
+          {/* La tira de mando (`UX-41` §1): el dedo que se corre mueve la nave, el que está
+              apoyado dispara. La nave estampada en el trazo es la única pista del arrastre. */}
+          <div id="tira" class="invaders-tira" role="group" aria-label={SELLOS.tira}>
+            <span class="invaders-riel" aria-hidden="true"></span>
+            <canvas id="tira-nave" class="invaders-tira-nave" width="16" height="12" aria-hidden="true"></canvas>
+          </div>
+
+          <p id="aviso-juego" class="solo-lector" role="status" aria-live="polite"></p>
+          <p class="bondi-pie">{PIE}</p>
+        </div>
+      </section>
+      <Caratula caratula={caratula} />
+    </main>
+
+    <PieImprenta disco="ultimo-bondi-a-finisterre" tapas={tapasConCaratula([], caratula)} />
+
+    <script type="application/json" id="curva-invaders" set:html={JSON.stringify(CURVA)} />
+    <script type="application/json" id="audio-invaders" set:html={JSON.stringify(AUDIO)} />
+
+    <script>
+      // La isla del juego: escucha la tira y el teclado, le pasa el tiempo al mundo y dibuja.
+      import '../../scripts/partida-invaders.ts';
+    </script>
+  </body>
+</html>

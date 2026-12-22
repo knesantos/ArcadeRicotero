@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ricotaarcade.local/schema/invaders/1",
+  "title": "D-96 — La curva de Alien Duce invaders",
+  "comment": "Una oleada por tema de Último bondi a Finisterre, en el orden de US-13, y lo que sube de una a otra (BR-42). Lo que este schema NO hace: no sabe si una figura está dibujada, si la formación entra en el área ni si una oleada se puede limpiar. Lo primero y lo segundo los mira `src/lib/invaders/curva.ts` (`problemasDeLaCurva`); lo último lo contesta el piloto (`src/lib/invaders/piloto.ts`), jugándola.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["juego", "version", "historia", "tema", "suena", "tiros", "oleadas", "bondi", "jefe"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "juego": { "const": "invaders" },
+    "version": { "const": 1 },
+    "historia": { "const": "US-13" },
+    "tema": {
+      "comment": "El tema que suena durante la partida (D-96 punto 2).",
+      "const": "alien-duce"
+    },
+    "suena": {
+      "comment": "El tramo del tema entero que suena de fondo, en segundos del archivo. Con `vuelve`, al llegar a `hastaSeg` arranca de nuevo: se corta medio segundo antes del final para que el reproductor no lo dé por terminado.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["desdeSeg", "hastaSeg", "vuelve"],
+      "properties": {
+        "desdeSeg": { "type": "number", "minimum": 0 },
+        "hastaSeg": { "type": "number", "exclusiveMinimum": 0 },
+        "vuelve": { "type": "boolean" }
+      }
+    },
+    "tiros": {
+      "comment": "Píxeles por cuadro de cada clase de tiro de los bichos, en la primera oleada. Cada oleada los multiplica por su `apuro`.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["zigzag", "recto", "lento", "rafaga", "mecido"],
+      "properties": {
+        "zigzag": { "type": "number", "exclusiveMinimum": 0, "maximum": 4 },
+        "recto": { "type": "number", "exclusiveMinimum": 0, "maximum": 4 },
+        "lento": { "type": "number", "exclusiveMinimum": 0, "maximum": 4 },
+        "rafaga": { "type": "number", "exclusiveMinimum": 0, "maximum": 4 },
+        "mecido": { "type": "number", "exclusiveMinimum": 0, "maximum": 4 }
+      }
+    },
+    "oleadas": {
+      "type": "array",
+      "minItems": 7,
+      "maxItems": 7,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["tema", "escena", "columnas", "arriba", "intervalo", "intervaloMin", "paso", "baja", "cadencia", "apuro", "maxTiros", "valor", "picada", "pasa", "filas"],
+        "properties": {
+          "tema": { "comment": "El slug del tema en `cancionero.json` y en el campo `tema` del bestiario.", "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "escena": { "comment": "El paisaje del fondo, que sale del tema (D-96, enmienda del 2026-12-19). Los dibuja `src/lib/invaders/escenas.ts`.", "enum": ["teles", "antenas", "arbol", "bloques", "mar", "nieve", "alba"] },
+          "columnas": { "type": "integer", "minimum": 1, "maximum": 8 },
+          "arriba": { "comment": "A qué altura arranca la formación, en píxeles nativos.", "type": "integer", "minimum": 0, "maximum": 80 },
+          "intervalo": { "comment": "Cuadros entre paso y paso con la formación entera.", "type": "integer", "minimum": 1, "maximum": 120 },
+          "intervaloMin": { "comment": "Cuadros entre paso y paso cuando queda uno solo.", "type": "integer", "minimum": 1, "maximum": 120 },
+          "paso": { "type": "integer", "minimum": 1, "maximum": 8 },
+          "baja": { "type": "integer", "minimum": 1, "maximum": 16 },
+          "cadencia": { "comment": "Cuadros entre tiro y tiro de los bichos, en promedio.", "type": "integer", "minimum": 8, "maximum": 300 },
+          "apuro": { "type": "number", "minimum": 0.5, "maximum": 3 },
+          "maxTiros": { "type": "integer", "minimum": 1, "maximum": 8 },
+          "valor": { "type": "integer", "minimum": 1 },
+          "picada": { "comment": "Cada cuántos cuadros se larga uno en picada. 0: ninguno.", "type": "integer", "minimum": 0 },
+          "pasa": { "comment": "A los cuántos cuadros de juego cruza el último bondi por arriba (D-96, ronda 3). 0: no pasa.", "type": "integer", "minimum": 0 },
+          "filas": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 5,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["figura", "mueve", "tira"],
+              "properties": {
+                "figura": { "comment": "El id del bicho en el bestiario, con `:arriba` si es la variante de la fila de arriba (UX-41 §4).", "type": "string", "pattern": "^[a-z0-9-]+(:arriba)?$" },
+                "mueve": { "enum": ["fila", "ola", "vaiven", "picada"] },
+                "tira": { "comment": "`rafaga`: tres balas seguidas de la misma columna. `mecido`: baja yendo de lado a lado.", "enum": ["zigzag", "recto", "lento", "rafaga", "mecido"] }
+              }
+            }
+          }
+        }
+      }
+    },
+    "bondi": {
+      "comment": "El último bondi que cruza el cielo una vez por oleada (D-96, ronda 3). Cada vez que le das llega a la final con menos vida.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["valor", "velocidad", "abolla"],
+      "properties": {
+        "valor": { "comment": "Lo que vale darle, antes de la racha.", "type": "integer", "minimum": 1 },
+        "velocidad": { "comment": "Píxeles por cuadro.", "type": "number", "exclusiveMinimum": 0, "maximum": 3 },
+        "abolla": { "comment": "Cuánta vida menos trae el jefe por cada golpe.", "type": "integer", "minimum": 0, "maximum": 4 }
+      }
+    },
+    "jefe": {
+      "comment": "El último bondi con el Zumba colgado, después de la séptima (D-96, enmienda del 2026-12-21). Los tramos se reparten la vida en partes iguales.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["vida", "valor", "premio", "arriba", "baja", "apuro", "tramos"],
+      "properties": {
+        "vida": { "comment": "Cuántos tiros aguanta el Zumba.", "type": "integer", "minimum": 3, "maximum": 60 },
+        "valor": { "comment": "Lo que vale cada golpe, antes de la racha.", "type": "integer", "minimum": 1 },
+        "premio": { "comment": "Lo que vale bajarlo.", "type": "integer", "minimum": 0 },
+        "arriba": { "type": "integer", "minimum": 10, "maximum": 60 },
+        "baja": { "comment": "Cuánto baja cada vez que toca un borde.", "type": "integer", "minimum": 0, "maximum": 16 },
+        "apuro": { "type": "number", "minimum": 0.5, "maximum": 3 },
+        "tramos": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["velocidad", "cadencia", "cambia", "balas", "ataques"],
+            "properties": {
+              "velocidad": { "comment": "Píxeles por cuadro, de lado a lado.", "type": "number", "exclusiveMinimum": 0, "maximum": 2 },
+              "cadencia": { "comment": "Cuadros entre ataque y ataque.", "type": "integer", "minimum": 40, "maximum": 300 },
+              "cambia": { "comment": "Cada cuántos cuadros el Zumba se pasa al otro estribo. 0: se queda.", "type": "integer", "minimum": 0 },
+              "balas": { "comment": "Cuántas balas abre el abanico.", "type": "integer", "minimum": 2, "maximum": 7 },
+              "ataques": { "comment": "Van en este orden y vuelven a empezar.", "type": "array", "minItems": 1, "items": { "enum": ["abanico", "rafaga", "suelta"] } }
+            }
+          }
+        }
+      }
+    }
+  }
+}

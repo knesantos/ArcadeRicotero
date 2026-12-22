@@ -10,7 +10,7 @@
       "slug": "alien-duce",
       "titulo": "Alien duce",
       "duracionSeg": 10.06,
-      "entero": false,
+      "entero": true,
       "inicioSeg": 0.03,
       "sorteo": true
     },

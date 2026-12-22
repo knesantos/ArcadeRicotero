@@ -83,6 +83,8 @@ for (const archivo of [
   'spotify',
   // `D-109`, el 2026-12-18: lo que entra al nivel "Por fuera de la banda" de Adiviná el tema.
   'por-fuera',
+  // `D-96`, el 2026-12-17: la curva de las siete oleadas de "Alien Duce invaders".
+  'invaders',
 ] as const) {
   test(`${archivo}.json valida contra su schema`, () => {
     const errores = erroresDe(archivo, archivo);
