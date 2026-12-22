@@ -10,8 +10,7 @@
 
 export const PANTALLA_0 = {
   titulo: 'Adiviná la tapa',
-  subtitulo:
-    'Rocambole dibujó; vos ponés el disco. Arranca fácil y se pone bravo.',
+  subtitulo: 'Rocambole dibujó; vos ponés el disco.',
   /** Lo que va arriba de los cuatro modos: una instrucción, registro 3. */
   elegi: 'Elegí cómo la mirás',
   /**

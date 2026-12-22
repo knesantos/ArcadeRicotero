@@ -15,6 +15,11 @@
 import { contextoVivo } from './contexto.ts';
 
 export const OCHO_BITS = '/audio/8bits/jijiji.mp3';
+/**
+ * «Motorpsico» en 8 bits, la de «Toxi Taxi»: el usuario la trajo (2026-12-21) para que el taxi no
+ * repita la de los otros dos. Pesa 3,2 MB y no entra en la bajada sin señal: ahí el taxi va callado.
+ */
+export const MOTORPSICO = '/audio/8bits/motorpsico.mp3';
 /** Apurada sube dos semitonos y se acelera en lo mismo, como los fichines cuando falta poco. */
 export const APURO = 2 ** (2 / 12);
 /** Cuánto aguanta sin que la sostengan. */
@@ -31,8 +36,9 @@ let fallo = false;
 /**
  * Deja la música lista. **Desde adentro de un toque, antes de cualquier espera**: en un iPhone un
  * `<audio>` queda habilitado solo si su primer `play()` sale de un gesto. Suena mudo un instante.
+ * `tema` es cuál suena: una sola por pantalla, la primera que se pide.
  */
-export function prepararMusica(): void {
+export function prepararMusica(tema: string = OCHO_BITS): void {
   if (pieza || typeof Audio === 'undefined') return;
   const nueva = new Audio();
   nueva.preload = 'none';
@@ -40,7 +46,7 @@ export function prepararMusica(): void {
   nueva.muted = true;
   // Con el tono atado a la velocidad: el apuro la sube, en vez de estirarla.
   nueva.preservesPitch = false;
-  nueva.src = OCHO_BITS;
+  nueva.src = tema;
   nueva.addEventListener('error', () => {
     fallo = true;
   });

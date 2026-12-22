@@ -1052,13 +1052,6 @@ html.incrustado #plano .portal .bestiario-marco {
   text-wrap: balance;
 }
 
-.afiche-cuenta {
-  margin: 0 0 var(--espacio-1);
-  font-size: 0.85rem;
-  line-height: 1.4;
-  color: var(--texto-tenue);
-}
-
 /* Las fechas: un taco de almanaque por día, cada uno con el borde y el número en la tinta de
    su disco (todas tienen su par AA sobre `--fondo` en `contraste.test.ts`). Tres por renglón
    entran a 320 px. */
@@ -2844,6 +2837,18 @@ body:has(> .lugar) .marca-chica {
    renglón que dice de dónde salió cada dato de una ficha de disco — o sea lo único que
    `D-14` deja estricto. Va con `--papel-tenue`, que es el mismo gesto —tinta apagada—
    hecho para este papel: 5,39:1, par nuevo en `contraste.test.ts`. */
+/* El nombre de la fuente es un enlace (`D-93`): con la tinta del renglón y subrayado, que se ve
+   en los dos fondos y no suma un color. */
+.fuente-chip a,
+.fuente-enlace {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  /* La zona de toque: el renglón chico mide 15 px y con esto el dedo tiene 28. El relleno de un
+     elemento en línea no mueve el texto. */
+  padding: 0.55em 0.1em;
+}
+
 .ficha .fuente-chip {
   color: var(--papel-tenue);
 }
@@ -3233,17 +3238,6 @@ body:has(> .lugar) .marca-chica {
   .casete-baja {
     font-size: 0.86rem;
     line-height: 1.4;
-  }
-}
-
-/* La segunda mitad de la bajada: impresa siempre, a la vista solo desde 80 rem. */
-.casete-baja-resto {
-  display: none;
-}
-
-@media (min-width: 80rem) {
-  .casete-baja-resto {
-    display: inline;
   }
 }
 

@@ -31,14 +31,18 @@ import FranjaEnX from '../../components/FranjaEnX.astro';
 import PieImprenta from '../../components/PieImprenta.astro';
 import Caratula from '../../components/Caratula.astro';
 import { caratulaDe, tapasConCaratula } from '../../lib/sitio/caratula.ts';
-import { PORTAL, LUGARES } from '../../lib/sitio/copy.ts';
+import { PORTAL } from '../../lib/sitio/copy.ts';
 import { fondoTapa, discosDe } from '../../lib/sitio/arte.ts';
 import { claseDisco } from '../../lib/tema/paleta.ts';
-import { ESCALERA } from '../../lib/tema/escalera.ts';
 import manifiesto from '../../data/adivinar-tema.json';
 import cancionero from '../../data/cancionero.json';
 import setlistfm from '../../data/setlistfm.json';
+import spotify from '../../data/spotify.json';
+import type { EscuchasCitadas } from '../../lib/escuchas.ts';
 import type { ConteoCitado } from '../../lib/en-vivo.ts';
+import { catalogoPorFuera, POZO_POR_FUERA, type DatosPorFuera } from '../../lib/tema/por-fuera.ts';
+import porFuera from '../../data/por-fuera.json';
+import manifiestoPorFuera from '../../data/adivinar-tema-por-fuera.json';
 
 const conLetra = (cancionero as { temas: Array<{ slug: string; titulo: string }> }).temas.map(
   (t) => ({ slug: t.slug, titulo: t.titulo }),
@@ -49,8 +53,20 @@ const conLetra = (cancionero as { temas: Array<{ slug: string; titulo: string }>
 // son Faciles. Las vistas de YouTube ya no entran a este juego: son otra cuenta.
 const conteo: ConteoCitado = (setlistfm as { conteo: ConteoCitado }).conteo;
 
-const cat = catalogo(manifiesto as unknown as Manifiesto, conLetra, conteo);
+// `D-99`: y las reproducciones de Spotify que cita kworb, combinadas por puesto.
+const escuchas: EscuchasCitadas = spotify.escuchas;
+
+const cat = catalogo(manifiesto as unknown as Manifiesto, conLetra, conteo, escuchas);
 const hayAudio = cat.jugables > 0;
+
+// `D-109`: el nivel "Por fuera de la banda" — los Fundamentalistas, Skay y los inéditos. Su
+// lista y su audio viven aparte de los 105, y `catalogoPorFuera` tira el build si un título
+// pisa uno de la banda. Al navegador viajan juntos: la isla los separa por `origen`.
+const fuera = catalogoPorFuera(
+  porFuera as unknown as DatosPorFuera,
+  manifiestoPorFuera as unknown as Manifiesto,
+  new Set(cat.temas.map((t) => t.slug)),
+);
 
 const FONDO = 'lobo-tiras';
 const fondo = fondoTapa(FONDO);
@@ -64,7 +80,7 @@ const TITULO = 'Adiviná el tema — Fichín Ricotero';
 /**
  * La bajada, cortada en el punto que el texto ya tiene: la primera oración es la que canta
  * (`voz-ricotera.md` §5), y el resto —"si no, te damos más: medio segundo, dos, cuatro…"—
- * lo dice ahora la tabla de premios, de un vistazo. Es el mismo corte que ya hace el portal
+ * se aprende jugando: la tabla de premios salió con la poda de `D-93`. Es el mismo corte que ya hace el portal
  * con las bajadas de los casetes. El texto entero no se toca: sigue siendo la descripción
  * de la página y lo sigue auditando `voz.test.ts`.
  */
@@ -98,31 +114,8 @@ const bajadaCorta = (() => {
             nada salta cuando llega. Sin audio no hay juego y tampoco hay casete. */}
         {hayAudio && <div id="heroe" class="portada-heroe" aria-hidden="true" />}
         <h1 class="jugo-entra" style="--orden:0">{PANTALLA_0.titulo}</h1>
-        <p class="donde-estas jugo-entra" style="--orden:1">{LUGARES.tema}</p>
         <p id="subtitulo" class="tenue jugo-entra" style="--orden:2">{bajadaCorta}</p>
 
-        {/*
-            **La chapa de puntajes** (`US-02`): lo que vale cada escalón, impreso en papel y
-            pegado con cinta, como la tabla de puntos que trae el mueble de un fichín.
-
-            Reemplaza la mitad de la bajada que contaba la escalera en prosa. Es una tabla
-            de verdad —`th` de fila y de columna— porque es un dato de dos entradas, y así la
-            lee un lector de pantalla: "0,1 s, vale 100". Los números salen de `escalera.ts`,
-            que es la única fuente de la escalera: si mañana cambia, cambia acá sola.
-        */}
-        <table class="premios jugo-pega" style="--orden:3">
-          <caption>{PANTALLA_0.premios.titulo}</caption>
-          <tbody>
-            <tr>
-              <th scope="row">{PANTALLA_0.premios.audio}</th>
-              {ESCALERA.map((p) => <td>{p.etiqueta}</td>)}
-            </tr>
-            <tr>
-              <th scope="row">{PANTALLA_0.premios.vale}</th>
-              {ESCALERA.map((p) => <td>{p.puntos}</td>)}
-            </tr>
-          </tbody>
-        </table>
 
         {
           hayAudio ? (
@@ -148,6 +141,26 @@ const bajadaCorta = (() => {
                     <span class="pozo-dato">{PANTALLA_0.hay(cat.jugables)}</span>
                   </button>
                 </li>
+                {/* `D-109`: la subida, a la vista y sin candado (el molinete es para entrar, no
+                    para la dificultad). Dice quién está adentro, porque ahí está la trampa:
+                    nada de esto es de Patricio Rey, y el que juega tiene que saberlo antes. */}
+                {fuera.total > 0 && (
+                  <li>
+                    <button
+                      class="pozo pozo--por-fuera"
+                      type="button"
+                      data-disco={POZO_POR_FUERA}
+                      aria-pressed="false"
+                      disabled={fuera.jugables === 0}
+                    >
+                      <span class="pozo-titulo">{PANTALLA_0.porFuera}</span>
+                      <span class="pozo-quienes">{PANTALLA_0.porFueraQuienes}</span>
+                      <span class="pozo-dato">
+                        {fuera.jugables === 0 ? PANTALLA_0.sinAudio : PANTALLA_0.hay(fuera.jugables)}
+                      </span>
+                    </button>
+                  </li>
+                )}
               </ul>
               <details class="pozos-plegado jugo-entra" style="--orden:7">
                 <summary class="pozos-abrir">{PANTALLA_0.elegiDisco}</summary>
@@ -205,7 +218,7 @@ const bajadaCorta = (() => {
 
     <PieImprenta disco="lobo-suelto" tapas={tapasConCaratula(tapasUsadas, caratula)} />
 
-    <script type="application/json" id="catalogo" set:html={JSON.stringify(cat.temas)} />
+    <script type="application/json" id="catalogo" set:html={JSON.stringify([...cat.temas, ...fuera.temas])} />
     {
       hayAudio && (
         <script>
@@ -256,9 +269,6 @@ const bajadaCorta = (() => {
        * cinco tableros no tienen once pozos y no necesitan apretarse.
        */
       .cabecera-sitio {
-        margin-bottom: var(--espacio-1);
-      }
-      .donde-estas {
         margin-bottom: var(--espacio-1);
       }
       /* La marca ya no se achica acá (2026-11-04): las ocho carátulas la llevan de la misma
@@ -367,6 +377,14 @@ const bajadaCorta = (() => {
         font-size: 0.8rem;
         color: var(--texto);
         overflow-wrap: anywhere;
+      }
+      /* `D-109`: el pozo de la subida dice quiénes están adentro, en un renglón chico. */
+      .pozo-quienes {
+        display: block;
+        font-family: var(--fuente);
+        font-size: 0.78rem;
+        line-height: 1.3;
+        color: var(--texto-tenue);
       }
       .falta-audio {
         margin-top: var(--espacio-3);

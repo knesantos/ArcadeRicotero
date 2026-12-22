@@ -129,7 +129,7 @@ function tallerDePrueba() {
 const banco = JSON.parse(readFileSync('src/data/bondi.json', 'utf-8')) as Banco;
 const niveles = banco.niveles.map(armarNivel);
 
-test('las cinco cuadras se pintan enteras, y con tintas de la paleta y de ninguna otra', () => {
+test('las nueve cuadras se pintan enteras, y con tintas de la paleta y de ninguna otra', () => {
   const { taller, pincelNuevo, ajenas, cuenta } = tallerDePrueba();
   for (const nivel of niveles) {
     for (const ancho of [168, 232, 320, ANCHO_TOPE_COMPLETA]) {

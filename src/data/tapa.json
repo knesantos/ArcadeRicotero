@@ -91,7 +91,7 @@
       "explicacion": "Esa multitud de caras grises bajo las banderas rojas es el motivo central de la tapa. El título queda fuera del recorte, y vale saber cómo está escrito: con un alfabeto que Rocambole inventó a mano, de aire cirílico y con una B espejada. No deriva de ninguna tipografía existente — venía de su oficio anterior de cartelista.",
       "rotulo": {
         "tipo": "leyenda",
-        "texto": "Que el alfabeto fue un homenaje a la Revolución Rusa de 1917 circula consistente en varias fuentes, pero sale de una entrevista de 1999 sin verificar en fuente primaria (RES-06)."
+        "texto": "Que el alfabeto fue un homenaje a la Revolución Rusa de 1917 circula consistente en varias fuentes, pero sale de una entrevista de 1999 sin verificar en fuente primaria."
       },
       "fuentes": [
         "RES-44",
@@ -440,7 +440,7 @@
       "explicacion": "La edición en CD traía adentro un medallón metálico; una entrevista de 1999 a Rocambole dice que pesaba 38 gramos, aunque en otras versiones circula como 36.",
       "rotulo": {
         "tipo": "leyenda",
-        "texto": "El dato del medallón circula reportado desde una entrevista de 1999 a Rocambole que no pude verificar en fuente primaria (RES-06)."
+        "texto": "El dato del medallón circula reportado desde una entrevista de 1999 a Rocambole que no pude verificar en fuente primaria."
       },
       "fuentes": [
         "RES-44",
