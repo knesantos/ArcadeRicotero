@@ -1,0 +1,183 @@
+---
+/**
+ * Llevate el fichín: ponerlo en la pantalla de inicio y bajarlo para jugar sin señal (`D-100`).
+ *
+ * Los pasos de los dos teléfonos salen impresos y abiertos: sin JavaScript se lee todo. La isla
+ * cierra los del teléfono que no tenés y suma la bajada, que sin ella no existe.
+ *
+ * Molinetes abiertos (`D-14`): nada de esto hace falta para jugar.
+ */
+import Base from '../layouts/Base.astro';
+import { PORTAL } from '../lib/sitio/copy.ts';
+import { LLEVATELO as L } from '../lib/sin-conexion/copy.ts';
+
+const TELEFONOS = [
+  { id: 'pasos-iphone', titulo: L.iphone, pasos: L.pasosIphone, nota: L.notaIphone },
+  { id: 'pasos-android', titulo: L.android, pasos: L.pasosAndroid, nota: L.notaAndroid },
+];
+---
+
+<Base
+  titulo={`${L.titulo} — ${PORTAL.nombre}`}
+  descripcion={L.descripcion}
+  volverA={{ href: '/', texto: PORTAL.volverAlArcade }}
+  discoDelPie="oktubre"
+>
+  <div class="llevatelo">
+    <h1>{L.titulo}</h1>
+    <p class="donde-estas">{L.canta}</p>
+
+    <section aria-labelledby="poner-titulo">
+      <h2 id="poner-titulo">{L.poner}</h2>
+      <p>{L.ponerQueEs}</p>
+      <p id="aviso-poner" class="aviso" role="status" hidden></p>
+      <button id="instalar" class="tecla" type="button" hidden>{L.instalar}</button>
+      <div id="pasos">
+        {
+          TELEFONOS.map((t) => (
+            <details id={t.id} open>
+              <summary>{t.titulo}</summary>
+              <ol>
+                {t.pasos.map((p) => <li>{p}</li>)}
+              </ol>
+              <p class="nota">{t.nota}</p>
+            </details>
+          ))
+        }
+      </div>
+    </section>
+
+    <section aria-labelledby="bajar-titulo">
+      <h2 id="bajar-titulo">{L.bajar}</h2>
+      <p>{L.bajarQueEs}</p>
+      <button id="bajar" class="tecla" type="button" hidden>{L.bajarBoton}</button>
+      <progress id="avance" max="100" value="0" aria-label={L.bajar} hidden></progress>
+      <p id="estado-bajada" class="estado" role="status"></p>
+      <div id="listo" hidden>
+        <a class="tecla" href="/juegos/adivinar-el-tema/">{L.jugar}</a>
+        <button id="borrar" class="borrar" type="button">{L.borrar}</button>
+      </div>
+      <p class="nota">{L.afuera}</p>
+    </section>
+  </div>
+
+  <script>
+    import '../scripts/llevatelo.ts';
+  </script>
+</Base>
+
+<style>
+  .llevatelo {
+    max-width: 34rem;
+  }
+  h1 {
+    margin: var(--espacio-2) 0 var(--espacio-1);
+    font-family: var(--fuente-marca-firma);
+    font-size: 2.6rem;
+    font-weight: normal;
+    line-height: 1;
+    color: var(--disco-oktubre-tinta);
+  }
+  h2 {
+    margin: var(--espacio-4) 0 var(--espacio-1);
+    font-family: var(--fuente-rotulada);
+    font-size: 1.15rem;
+    font-weight: normal;
+    line-height: 1.2;
+    text-transform: uppercase;
+  }
+  details {
+    margin-top: var(--espacio-2);
+    padding: 0 var(--espacio-2);
+    border: var(--linea) solid var(--borde);
+    border-radius: 3px;
+  }
+  summary {
+    min-height: var(--toque-min);
+    line-height: var(--toque-min);
+    font-family: var(--fuente-rotulada);
+    cursor: pointer;
+  }
+  ol {
+    margin: 0;
+    padding-left: 1.4rem;
+  }
+  li {
+    margin-bottom: var(--espacio-1);
+    line-height: 1.45;
+  }
+  li::marker {
+    font-family: var(--fuente-rotulada);
+    color: var(--disco-oktubre-tinta);
+  }
+  .nota {
+    font-size: 0.9rem;
+    color: var(--texto-tenue);
+  }
+  .aviso {
+    padding: var(--espacio-2);
+    border: var(--linea) solid var(--acento-2);
+    border-radius: 3px;
+  }
+  .tecla {
+    display: block;
+    width: 100%;
+    margin: var(--espacio-2) 0;
+    padding: var(--espacio-2);
+    min-height: 3.75rem;
+    font-family: var(--fuente-rotulada);
+    font-size: 1.15rem;
+    line-height: 1.3;
+    text-align: center;
+    text-decoration: none;
+    color: var(--fondo);
+    background: var(--marca-rojo);
+    border: none;
+    border-radius: var(--radio);
+    touch-action: manipulation;
+  }
+  .tecla:active:not(:disabled) {
+    translate: 0 2px;
+    filter: brightness(1.1);
+  }
+  .tecla:disabled {
+    color: var(--texto-tenue);
+    background: var(--borde);
+  }
+  .tecla:focus-visible,
+  .borrar:focus-visible,
+  summary:focus-visible {
+    outline: var(--linea) solid var(--acento-2);
+    outline-offset: 3px;
+  }
+  .borrar {
+    min-height: var(--toque-min);
+    padding: 0;
+    font: inherit;
+    color: var(--texto-tenue);
+    text-decoration: underline;
+    background: none;
+    border: none;
+  }
+  progress {
+    display: block;
+    width: 100%;
+    height: 1.25rem;
+    appearance: none;
+    background: var(--fondo);
+    border: var(--linea) solid var(--borde);
+  }
+  progress::-webkit-progress-bar {
+    background: var(--fondo);
+  }
+  progress::-webkit-progress-value {
+    background: var(--marca-rojo);
+  }
+  progress::-moz-progress-bar {
+    background: var(--marca-rojo);
+  }
+  /* `display: block` le gana al `hidden` del navegador: hay que repetirlo. */
+  [hidden] {
+    display: none;
+  }
+</style>
