@@ -108,7 +108,9 @@ const AUDIO = {
               <p id="aviso-visible" class="bondi-aviso" hidden aria-hidden="true"></p>
               <section id="tarjeta" class="bondi-tarjeta" aria-labelledby="tarjeta-titulo">
                 <h2 id="tarjeta-titulo" class="bondi-tarjeta-titulo">{PORTADA.acotacion}</h2>
-                <p class="bondi-tarjeta-linea">{PORTADA.dedo}</p>
+                {/* Los controles: la hoja muestra uno solo, según haya dedo o mouse. */}
+                <p class="bondi-tarjeta-linea invaders-con-dedo">{PORTADA.dedo}</p>
+                <p class="bondi-tarjeta-linea invaders-con-teclas">{PORTADA.teclas}</p>
                 <div class="bondi-tarjeta-botones">
                   <button type="button" id="jugar" class="primario">{PORTADA.boton}</button>
                 </div>
@@ -131,8 +133,6 @@ const AUDIO = {
           <p id="aviso-juego" class="solo-lector" role="status" aria-live="polite"></p>
           <p class="bondi-pie">{PIE}</p>
         </div>
-
-        <p class="bondi-teclas-compu">{PORTADA.teclas}</p>
       </section>
       <Caratula caratula={caratula} />
     </main>

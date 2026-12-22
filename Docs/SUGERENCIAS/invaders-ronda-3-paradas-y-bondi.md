@@ -24,5 +24,9 @@
 
 ## Para `contenido`
 
+- Los controles, a pedido del usuario (2026-12-22): *"faltaria un tutorial no? o un textito simple para aclarar los
+  controles?"* y *"que sea diferente para desktop y celu"*. Van en la tarjeta de «Jugá» y cada aparato ve solo los suyos.
+  - `PORTADA.dedo`: «Corré el dedo por la tira de abajo para moverte. Mientras lo apoyás, disparás.»
+  - `PORTADA.teclas`: «Flechas para moverte, espacio para disparar y P para parar.» Se fue la línea de abajo de la página.
 - `AVISOS.abolla`: «Lo abollaste para la final.» Una vez por partida, la primera que le das.
 - `AREA`, para el lector: ahora nombra las dos paradas.

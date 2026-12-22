@@ -52,9 +52,10 @@ export const PORTADA = {
   acotacion: 'Bajan de a uno y de a muchos.',
   /** La que nombra: qué hay que hacer. */
   como: 'Movete de lado y disparale a los bichos antes de que lleguen a la vereda.',
-  /** Cómo se mueve la nave con el dedo (`UX-41` §1). */
-  dedo: 'Arrastrá el dedo en la tira para moverte. Mientras lo tenés apoyado, disparás.',
-  teclas: 'En la computadora: flechas o A y D para moverte; espacio para disparar.',
+  /** Los controles van en la tarjeta de «Jugá», y cada aparato lee solo los suyos. En el teléfono: */
+  dedo: 'Corré el dedo por la tira de abajo para moverte. Mientras lo apoyás, disparás.',
+  /** En la computadora: */
+  teclas: 'Flechas para moverte, espacio para disparar y P para parar.',
   boton: 'Jugá',
   sinDibujo: 'Este navegador no deja dibujar el juego.',
 } as const;

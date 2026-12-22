@@ -1342,6 +1342,15 @@ function botonesSinMouse(css: string): string[] {
   return problemas;
 }
 
+test('Alien Duce invaders: cada aparato lee solo sus controles, y la tira se va con los del dedo', () => {
+  const { conMouse, sinMouse } = partirPorMouse(leer('src/styles/invaders.css'));
+  const esconde = (css: string, clase: string) =>
+    reglas(css).some((r) => r.selector.includes(clase) && /display:\s*none/.test(r.cuerpo));
+  assert.ok(esconde(conMouse, '.invaders-con-dedo') && esconde(conMouse, '.invaders-tira'), 'con mouse, solo las teclas');
+  assert.ok(esconde(sinMouse, '.invaders-con-teclas'), 'sin mouse, las teclas no se ven');
+  assert.ok(!esconde(sinMouse, '.invaders-con-dedo'), 'sin mouse, el dedo se ve');
+});
+
 test('D-55: con mouse no hay botones de Skayboy en pantalla; sin mouse, sí', () => {
   assert.deepEqual(botonesSinMouse(SKAYBOY), []);
   // Las letras de la leyenda salen del mismo mapa que aprieta los botones.

@@ -140,10 +140,20 @@
   transform: rotate(-4deg);
 }
 
-/* Donde hay mouse hay teclado: la tira sobra, y la línea dice cuáles son las teclas. */
+/* Los controles en la tarjeta de «Jugá»: el teléfono lee los del dedo; la computadora, las teclas. */
+.juego-invaders .invaders-con-teclas {
+  display: none;
+}
+
+/* Donde hay mouse hay teclado: la tira sobra, y la tarjeta dice cuáles son las teclas. */
 @media (hover: hover) and (pointer: fine) {
-  .juego-invaders .invaders-tira {
+  .juego-invaders .invaders-tira,
+  .juego-invaders .invaders-con-dedo {
     display: none;
+  }
+
+  .juego-invaders .invaders-con-teclas {
+    display: block;
   }
 }
 
