@@ -5,7 +5,24 @@
 >
 > Regla: un estado **nunca baja por inferencia**. Solo el usuario degrada un estado.
 
-**Última actualización:** 2026-12-22
+**Última actualización:** 2026-12-23
+
+> ## 🎲 LOS JUEGOS DE BANCO YA NO SE REPITEN (2026-12-23) — `D-111` A `D-118`, `T-554` A `T-561`
+>
+> Pedido del usuario: *"Que los juegos que no son tipo arcade, no sean repetitivos, que se puedan jugar una y otra vez"*.
+> Rama `sin-repetir`, que junta siete; **sin integrar**. Los arcade no se tocaron.
+>
+> - **Memoria:** `src/lib/memoria.ts` guarda en el teléfono lo que ya salió, y cada juego lo manda al final del sorteo.
+> - **Preguntas ricoteras:** de 44 a 152, y la partida es una tirada de 40. Entró el libro del Indio, como testimonio.
+> - **Completá la letra:** de 69 a unos 300 versos. **Sacalo por la letra:** hasta tres tramos por tema.
+> - **Adiviná la tapa:** cinco recortes por tapa, seis maneras de deformar y el modo «Barajalas».
+> - **Más o menos:** de 273 a 584 preguntas. **¿Qué tipo de ricotero sos?:** de 30 a 80 escenas.
+> - **Ponelos en fila:** el bestiario entero con sus dibujos y filas propuestas. **Armá tu recital:** 36 consignas.
+> - **Al sumar un bicho:** agregar su id al final de `src/lib/ponelos/orden-bestiario.ts` y correr
+>   `scripts/miniaturas-bestiario.mjs`; un test falla si falta.
+> - **Queda para cada rol:** `producto`, `BR-19`, `BR-37` y los pisos de `US-01` y `US-06`; `arquitectura`, `CTR-05` v3,
+>   `CTR-08`, `CTR-09` v3 y el techo de 160 fichas de `ADR-06`; `contenido`, el visto a las preguntas y textos nuevos.
+> - **Ojo:** el PR #140 también usa `D-112`; el que entre segundo a `main` se renumera.
 
 > ## 🏷️ RELEASE v1.1.0: TOXI TAXI Y ALIEN DUCE INVADERS (2026-12-22)
 >
