@@ -53,6 +53,8 @@ export interface Ficha {
   readonly pie: string;
   /** La tapa, cuando la ficha se mira en vez de leerse. `null` es un hueco declarado. */
   readonly imagen: string | null;
+  /** El tema que suena, cuando la ficha no es un tema ni un disco (un personaje, `D-118`). */
+  readonly tema?: string;
 }
 
 /** Cómo se dibuja una ficha de este conjunto. Lo decide el conjunto, nunca la ficha. */
@@ -67,6 +69,8 @@ export interface Conjunto {
   readonly bajada: string;
   readonly formato: FormatoFicha;
   readonly fichas: readonly Ficha[];
+  /** El rótulo de la fuente, cuando quiénes entran sale de un dato citado (`CTR-19`). */
+  readonly fuente?: string;
 }
 
 /** Un número por ficha, en el orden del conjunto. 0 = sin ubicar, 1..n = fila. */

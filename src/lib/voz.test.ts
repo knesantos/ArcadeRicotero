@@ -21,6 +21,7 @@ import * as taxi from './taxi/copy.ts';
 import * as invaders from './invaders/copy.ts';
 import * as sinConexion from './sin-conexion/copy.ts';
 import { FILAS } from './ponelos/filas.ts';
+import { JUEGOS_DE_FILAS } from './ponelos/juegos-de-filas.ts';
 import { textosVisibles as textosDeLasRedes, type Calendario } from './difusion/calendario.ts';
 import { textosDeLaSalida, type Salida } from './difusion/salida.ts';
 
@@ -254,7 +255,8 @@ function cadenasDelQuiz(): string[] {
  * decision de quien las escribio, no porque algo lo verificara.
  */
 function cadenasDeLasFilas(): string[] {
-  return FILAS.map((f) => f.nombre);
+  // Los juegos de filas de `D-118` también se leen en pantalla.
+  return [...FILAS.map((f) => f.nombre), ...JUEGOS_DE_FILAS.flatMap((j) => [...j.filas])];
 }
 
 /**
