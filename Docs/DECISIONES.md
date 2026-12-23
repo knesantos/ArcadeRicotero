@@ -9374,3 +9374,37 @@ misma proporción. Ningún tema sale del pozo. No se tocó ningún texto.
   Se reescribieron las preguntas que no decían de quién hablaban. Ningún número cambió.
 - **Con `D-93`:** la bajada es la de la poda (una frase) y las fuentes se nombran sin códigos internos.
 - **Pendiente:** `CTR-20` (`arquitectura`) y el PRD (`producto`) todavía dicen "la mitad de las veces".
+
+---
+
+## D-112 — «Un pacman en el Savoy»: el fichín de siempre, con la letra y la banda adentro
+
+- **Fecha:** 2026-12-23. El 111 está tomado por otra rama sin integrar.
+- **Estado:** activa. Pedido del usuario, textual: *"Un Pacman en el Savoy esta hecho y jugable, una parodia de el juego
+  "pacman" y la cancion con ese nombre. Esteticamente como un pacman pero rocambolesco. Lleno de detalles sobre el team,
+  manteniendo el gameplay de un pacman. Al menos 5 niveles."* «Team» puede ser «tema»: están los dos, la letra y la banda.
+- **Qué se decide:**
+  1. **Las reglas son las del original:** limpiar el laberinto, cuatro que persiguen (cada uno con la cabeza de los cuatro
+     del original), una pastilla que los da vuelta, un regalo al medio, un túnel, tres vidas y una ficha extra. Lo único
+     agregado es **el mono**: pasa una vez por piso y, si lo agarrás, paga el próximo golpe por vos.
+  2. **De la letra:** redonditos de ricota por puntos, ojos de vidrio por pastillas, «las nuevas supersticiones» por
+     fantasmas (el Sermón, el Ladrido, el Rayo y la Risa rubia), el mono, el casino donde el hambre dura distinto cada vez,
+     y un verso por título de piso. La gorra del pac-man es la del hombre de la tapa.
+  3. **Siete pisos, de menor a mayor:** hall, salón, cocina, casino, piezas, galería y azotea. Entre uno y otro sube el
+     ascensor con uno de la banda y su instrumento, y suena el pedazo del tema; en la azotea están los siete.
+  4. **Qué es invento:** el hotel entero, qué hay en cada piso, la ropa y los disfraces. Queda anotado acá y no en la
+     pantalla (el usuario, textual: *"no hace falta aclarar que el hotel es un invento o cosas asi"*).
+     El sitio no le hace decir nada a nadie de la banda.
+  5. **Motor propio y no uno adoptado**, contra la letra de `BR-15`, por lo mismo que `D-94`: así un piloto lo juega
+     entero en los tests y no suma una dependencia.
+  6. **Quien pierde puede seguir desde el piso donde quedó**, con los puntos en cero y sin anotar marca. Los molinetes
+     abiertos, sin ablandar los pisos.
+- **Cómo se hace cumplir:** `src/lib/savoy/mundo.test.ts` (un piloto limpia los siete pisos con cinco semillas),
+  `dibujo.test.ts` (cada tinta existe y se usa), `savoy.schema.json`, y `problemasDelPlano`, que tira el build si un
+  laberinto no se puede recorrer.
+- **El sonido:** en la partida suena la figura de guitarra del tema en 8 bits. En el ascensor suena el tema de verdad:
+  un tramo distinto por piso si el sitio lo tiene entero (`D-22`, mismo mecanismo que *Gualicho* en `D-94`), y si no, el
+  fragmento de diez segundos. Lo pidió el usuario, textual (2026-12-23): *"Me gusta que los juegos de canciones tengan
+  recortes de sus temas"*. Los cortes están en `savoy.json`, en `partes`.
+- **Pendiente:** la historia `US-14` y sacar `IDEA-07` del backlog (`producto`), y las tintas `--sv-*` en el lienzo. Está en
+  `Docs/SUGERENCIAS/HILO-pacman-en-el-savoy.md`.
