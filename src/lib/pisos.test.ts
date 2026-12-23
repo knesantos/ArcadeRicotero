@@ -41,32 +41,32 @@ function contar(valores: readonly string[]): Readonly<Record<string, number>> {
 }
 
 /**
- * `US-01`, piso 40. No alcanza con el total: el piso de `producto` tiene tres condiciones
+ * `US-01`, piso 150 desde `D-112` (era 40): la partida es una tirada de 40, y sin un banco
+ * de más de tres partidas vuelve a hacer siempre las mismas preguntas. No alcanza con el total: el piso de `producto` tiene tres condiciones
  * y las tres se pueden romper por separado sin que el total se mueva.
- *  1. 40 items jugables.
- *  2. Minimo 10 por cada una de las cuatro categorias.
- *  3. Minimo 10 faciles, 15 medias y 15 dificiles — para que `BR-01` pueda escalonar.
- * Cerrado en el ciclo 7 con las 10 preguntas de `letras` (`CNT-08`).
+ *  1. 150 items jugables.
+ *  2. Minimo 35 por cada una de las cuatro categorias.
+ *  3. Minimo 50 faciles, 50 medias y 45 dificiles — para que `BR-01` pueda escalonar.
  */
-test('US-01: el piso de 40 preguntas sigue cumplido, con su reparto', () => {
+test('US-01: el piso de 150 preguntas sigue cumplido, con su reparto', () => {
   const { items } = leer<{ items: readonly ItemQuiz[] }>('quiz');
   const jugables = items.filter((i) => i.estado === 'listo');
 
-  assert.ok(jugables.length >= 40, `el piso de US-01 es 40 y hay ${jugables.length} jugables`);
+  assert.ok(jugables.length >= 150, `el piso de US-01 es 150 y hay ${jugables.length} jugables`);
 
   const porCategoria = contar(jugables.map((i) => i.categoria));
   for (const categoria of ['historia', 'discos', 'letras', 'mitologia']) {
     assert.ok(
-      (porCategoria[categoria] ?? 0) >= 10,
-      `la categoria ${categoria} tiene ${porCategoria[categoria] ?? 0} y el piso pide 10`,
+      (porCategoria[categoria] ?? 0) >= 35,
+      `la categoria ${categoria} tiene ${porCategoria[categoria] ?? 0} y el piso pide 35`,
     );
   }
 
   const porNivel = contar(jugables.map((i) => i.dificultad));
   for (const [nivel, minimo] of [
-    ['facil', 10],
-    ['media', 15],
-    ['dificil', 15],
+    ['facil', 50],
+    ['media', 50],
+    ['dificil', 45],
   ] as const) {
     assert.ok(
       (porNivel[nivel] ?? 0) >= minimo,

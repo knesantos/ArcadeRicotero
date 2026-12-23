@@ -214,7 +214,7 @@ function cadenasDelBanco(): string[] {
 /**
  * El banco del quiz: enunciados, opciones, explicaciones y rótulos de leyenda (`FIND-149`).
  *
- * Es el texto visible más largo del sitio —44 preguntas, 176 opciones— y hasta `REV-22`
+ * Es el texto visible más largo del sitio —152 preguntas, 608 opciones— y hasta `REV-22`
  * ninguna de las reglas de la sección 8 lo miraba: `banco.test`, `fugas.test` y `ronda.test`
  * lo leen por estructura, no por voz. Así pasaron dos «show» en el ciclo 20. Mismo criterio
  * que el banco de dos ejes: solo lo `listo`, y nada de identificadores (`QZ-…`, `facil`).
