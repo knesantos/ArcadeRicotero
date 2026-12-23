@@ -150,6 +150,13 @@ export interface OpcionesRonda<T> {
    * una ronda corta por respetar esto seria romper la partida por un banco chico.
    */
   readonly grupo?: (item: T) => string;
+
+  /**
+   * Quien entra antes adentro de su nivel: el numero mas chico primero, y entre iguales manda
+   * el barajado. Es para dejar atras lo que salio hace poco en este aparato (`D-111`,
+   * `lib/memoria.ts`). No cambia cuantos items salen de cada nivel.
+   */
+  readonly despues?: (item: T) => number;
 }
 
 /**
@@ -162,12 +169,12 @@ function unoPorGrupo<T>(
   items: readonly T[],
   grupo: (item: T) => string,
   tomados: ReadonlySet<string>,
-  azar: () => number,
+  sortear: (xs: readonly T[]) => T[],
 ): { readonly unicos: T[]; readonly sobrantes: T[] } {
   const vistos = new Set(tomados);
   const unicos: T[] = [];
   const sobrantes: T[] = [];
-  for (const it of barajar(items, azar)) {
+  for (const it of sortear(items)) {
     const g = grupo(it);
     if (vistos.has(g)) sobrantes.push(it);
     else {
@@ -184,7 +191,8 @@ function unoPorGrupo<T>(
  * @param items     el banco jugable
  * @param largo     cuantas preguntas tiene la ronda (`US-01` criterio 1: 8)
  * @param azar      fuente de aleatoriedad, inyectable para los tests
- * @param opciones  `grupo`, para no repetir tema en la ronda (`T-532`)
+ * @param opciones  `grupo`, para no repetir tema en la ronda (`T-532`); `despues`, para no
+ *                  repetir de una partida a la otra (`D-111`)
  */
 export function armarRonda<T extends Jugable>(
   items: readonly T[],
@@ -202,8 +210,12 @@ export function armarRonda<T extends Jugable>(
     throw new RondaImposible('BR-01 punto 1: no hay ningun item facil para abrir la partida');
   }
 
+  // `sort` es estable: entre los que valen lo mismo queda el orden del barajado.
+  const despues = opciones.despues ?? (() => 0);
+  const sortear = (xs: readonly T[]) => barajar(xs, azar).sort((a, b) => despues(a) - despues(b));
+
   // Punto 1: el primero sale del pozo de faciles, barajado -> no es siempre el mismo.
-  const primero = barajar(faciles, azar)[0]!;
+  const primero = sortear(faciles)[0]!;
 
   // Punto 2: el resto se ordena por dificultad ascendente. Dentro de cada nivel se
   // baraja, para que dos partidas seguidas no sean identicas.
@@ -211,13 +223,13 @@ export function armarRonda<T extends Jugable>(
 
   // `T-532`: un item por grupo. Lo que sobra vuelve solo si sin eso la ronda queda corta.
   if (opciones.grupo) {
-    const { unicos, sobrantes } = unoPorGrupo(resto, opciones.grupo, new Set([opciones.grupo(primero)]), azar);
+    const { unicos, sobrantes } = unoPorGrupo(resto, opciones.grupo, new Set([opciones.grupo(primero)]), sortear);
     resto = [...unicos, ...sobrantes.slice(0, Math.max(0, largo - 1 - unicos.length))];
   }
   const porNivel: Record<Dificultad, T[]> = {
-    facil: barajar(resto.filter((i) => i.dificultad === 'facil'), azar),
-    media: barajar(resto.filter((i) => i.dificultad === 'media'), azar),
-    dificil: barajar(resto.filter((i) => i.dificultad === 'dificil'), azar),
+    facil: sortear(resto.filter((i) => i.dificultad === 'facil')),
+    media: sortear(resto.filter((i) => i.dificultad === 'media')),
+    dificil: sortear(resto.filter((i) => i.dificultad === 'dificil')),
   };
 
   // El primero ya gasto un lugar del pozo facil, asi que el cupo lo cuenta con el +1.
