@@ -104,7 +104,7 @@
       "bajada": "Con las botamangas que ya vieron barro, un cambio te abre otro y cada uno te alegra. Pero cuando alguien quiere saber el rumbo, a vos te toca averiguarlo en el celular.",
       "otrasBajadas": [
         "Te vas detrás de un ruido, de un perro, de una ventana prendida, y algo encontrás. Pero cuando querés contar cómo llegaste, te falta la mitad.",
-        "No le pedís permiso a la noche: te alcanza con lo puesto y las ganas. Pero la llave, cuándo no, quedó en la otra campera.",
+        "No le pedís permiso a la noche: te alcanza con lo puesto y las ganas. Pero la llave quedó en la otra campera.",
         "La noche te lleva de la manga y vos te dejás, sin avisar y sin apuro. Pero cuando te buscan, hay que adivinar para qué lado saliste."
       ],
       "estado": "listo"
@@ -1311,16 +1311,16 @@
       "enunciado": "Pintan un trapo en el patio. Hay mugre de pintura hasta la puerta.",
       "opciones": [
         {
-          "texto": "Agarro un pincel y ayudo",
+          "texto": "Reparto pinceles",
           "polo": "luz"
         },
         {
-          "texto": "Veo aparecer las letras",
+          "texto": "Pinto una letra aparte",
           "polo": "oscuridad"
         }
       ],
       "estado": "listo",
-      "notaInterna": "Nuevo (T-560, D-117). Mide: hacerlo con los que están, o mirarlo por cuenta propia."
+      "notaInterna": "Nuevo (T-560, D-117), corregido tras la lectura de revisor (2026-12-23)."
     },
     {
       "id": "EJ-060",
@@ -1332,16 +1332,16 @@
       "enunciado": "En la cocina arman sánguches para llevar. Falta un rato.",
       "opciones": [
         {
-          "texto": "Ayudo a armar",
+          "texto": "Unto y hago chistes",
           "polo": "luz"
         },
         {
-          "texto": "Me llevo uno afuera",
+          "texto": "Envuelvo tarareando bajito",
           "polo": "oscuridad"
         }
       ],
       "estado": "listo",
-      "notaInterna": "Nuevo (T-560, D-117). Mide: quedarse en la cocina con los demás, o llevarse el rato afuera."
+      "notaInterna": "Nuevo (T-560, D-117), corregido tras la lectura de revisor (2026-12-23)."
     },
     {
       "id": "EJ-061",
@@ -1395,16 +1395,16 @@
       "enunciado": "Arman un truco en la vereda, con cartas gastadas y porotos.",
       "opciones": [
         {
-          "texto": "Me anoto para la próxima",
+          "texto": "Pido jugar la próxima",
           "polo": "luz"
         },
         {
-          "texto": "Miro la mano sin hablar",
+          "texto": "Prefiero mirar de afuera",
           "polo": "oscuridad"
         }
       ],
       "estado": "listo",
-      "notaInterna": "Nuevo (T-560, D-117). Mide: sumarse al juego, o seguirlo en silencio."
+      "notaInterna": "Nuevo (T-560, D-117), corregido tras la lectura de revisor (2026-12-23)."
     },
     {
       "id": "EJ-064",
@@ -1416,16 +1416,16 @@
       "enunciado": "Pararon por una goma pinchada. Alrededor hay campo y nada.",
       "opciones": [
         {
-          "texto": "Me pongo a conversar",
+          "texto": "Propongo una adivinanza",
           "polo": "luz"
         },
         {
-          "texto": "Me pierdo mirando el campo",
+          "texto": "Aprovecho para dormitar",
           "polo": "oscuridad"
         }
       ],
       "estado": "listo",
-      "notaInterna": "Nuevo (T-560, D-117). Mide: llenar la espera con los demás, o con el paisaje."
+      "notaInterna": "Nuevo (T-560, D-117), corregido tras la lectura de revisor (2026-12-23)."
     },
     {
       "id": "EJ-065",
@@ -1458,16 +1458,16 @@
       "enunciado": "Del asiento de atrás sale un mate lavado. Te llega.",
       "opciones": [
         {
-          "texto": "Tomo uno y cebo",
+          "texto": "Tomo y cebo al resto",
           "polo": "luz"
         },
         {
-          "texto": "Tomo uno y miro afuera",
+          "texto": "Tomo y me cuelgo pensando",
           "polo": "oscuridad"
         }
       ],
       "estado": "listo",
-      "notaInterna": "Nuevo (T-560, D-117). Mide: quedarse en la ronda, o tomar y volver a la ventanilla; las dos toman."
+      "notaInterna": "Nuevo (T-560, D-117), corregido tras la lectura de revisor (2026-12-23)."
     },
     {
       "id": "EJ-067",
@@ -1584,16 +1584,16 @@
       "enunciado": "Una nena mira la fila entera desde los hombros del padre.",
       "opciones": [
         {
-          "texto": "La miro y la saludo",
+          "texto": "La saludo con la mano",
           "polo": "luz"
         },
         {
-          "texto": "Busco qué está mirando ella",
+          "texto": "Imagino qué estará pensando",
           "polo": "oscuridad"
         }
       ],
       "estado": "listo",
-      "notaInterna": "Nuevo (T-560, D-117). Mide: hacerle un gesto, o mirar lo mismo que ella."
+      "notaInterna": "Nuevo (T-560, D-117), corregido tras la lectura de revisor (2026-12-23)."
     },
     {
       "id": "EJ-073",
@@ -1602,19 +1602,19 @@
       ],
       "eje": "luz-oscuridad",
       "momento": "vereda",
-      "enunciado": "Sale la luna atrás del paredón, entre el humo de los puestos.",
+      "enunciado": "Entre el humo de los puestos, un perro se echa en la fila.",
       "opciones": [
         {
-          "texto": "Aviso para que la miren",
+          "texto": "Le buscamos un nombre",
           "polo": "luz"
         },
         {
-          "texto": "La miro sin decir nada",
+          "texto": "Lo acaricio sin hablar",
           "polo": "oscuridad"
         }
       ],
       "estado": "listo",
-      "notaInterna": "Nuevo (T-560, D-117). Mide: la luna se avisa, o se mira en silencio."
+      "notaInterna": "Nuevo (T-560, D-117), corregido tras la lectura de revisor (2026-12-23)."
     },
     {
       "id": "EJ-074",
@@ -1672,12 +1672,12 @@
           "polo": "luz"
         },
         {
-          "texto": "Abrazo corto y sigo oyendo",
+          "texto": "Abrazo fuerte y sigo oyendo",
           "polo": "oscuridad"
         }
       ],
       "estado": "listo",
-      "notaInterna": "Nuevo (T-560, D-117). Mide: quedarse con el amigo, o volver a la música; las dos lo abrazan."
+      "notaInterna": "Nuevo (T-560, D-117), corregido tras la lectura de revisor (2026-12-23)."
     },
     {
       "id": "EJ-077",
@@ -1689,7 +1689,7 @@
       "enunciado": "Un trapo enorme pasa por encima de las cabezas.",
       "opciones": [
         {
-          "texto": "Doy una mano para pasarlo",
+          "texto": "Canto con los de abajo",
           "polo": "luz"
         },
         {
@@ -1698,7 +1698,7 @@
         }
       ],
       "estado": "listo",
-      "notaInterna": "Nuevo (T-560, D-117). Mide: hacerlo pasar con los demás, o mirarlo."
+      "notaInterna": "Nuevo (T-560, D-117), corregido tras la lectura de revisor (2026-12-23)."
     },
     {
       "id": "EJ-078",
@@ -1710,16 +1710,16 @@
       "enunciado": "Empieza el tema que venías esperando toda la noche.",
       "opciones": [
         {
-          "texto": "Lo mando en un audio",
+          "texto": "Abrazo a mis amigos",
           "polo": "luz"
         },
         {
-          "texto": "Apago el teléfono y respiro",
+          "texto": "Lo sigo sin pestañear",
           "polo": "oscuridad"
         }
       ],
       "estado": "listo",
-      "notaInterna": "Nuevo (T-560, D-117). Mide: compartirlo con el que no está, o guardárselo."
+      "notaInterna": "Nuevo (T-560, D-117), corregido tras la lectura de revisor (2026-12-23)."
     },
     {
       "id": "EJ-079",
@@ -1794,16 +1794,16 @@
       "enunciado": "Vaciás los bolsillos: un papel con barro y una tapita.",
       "opciones": [
         {
-          "texto": "Los dejo a la vista",
+          "texto": "Se los muestro a alguien",
           "polo": "luz"
         },
         {
-          "texto": "Van derecho al cajón",
+          "texto": "Me quedo mirándolos",
           "polo": "oscuridad"
         }
       ],
       "estado": "listo",
-      "notaInterna": "Nuevo (T-560, D-117). Mide: los recuerdos se muestran, o se guardan."
+      "notaInterna": "Nuevo (T-560, D-117), corregido tras la lectura de revisor (2026-12-23)."
     },
     {
       "id": "EJ-083",
@@ -1812,19 +1812,19 @@
       ],
       "eje": "luz-oscuridad",
       "momento": "vuelta",
-      "enunciado": "Al otro día te preguntan por qué tenés esa cara.",
+      "enunciado": "Al otro día, en el kiosco, suena un tema de anoche.",
       "opciones": [
         {
-          "texto": "Me largo a hablar",
+          "texto": "Se lo canto al kiosquero",
           "polo": "luz"
         },
         {
-          "texto": "Digo que dormí poco",
+          "texto": "Lo oigo hasta el final",
           "polo": "oscuridad"
         }
       ],
       "estado": "listo",
-      "notaInterna": "Nuevo (T-560, D-117). Mide: contarla, o quedársela con una sonrisa."
+      "notaInterna": "Nuevo (T-560, D-117), corregido tras la lectura de revisor (2026-12-23)."
     },
     {
       "id": "EJ-084",
@@ -1878,7 +1878,7 @@
       "enunciado": "El teléfono tiene media carga y la noche es larga.",
       "opciones": [
         {
-          "texto": "Lo cargo antes de salir",
+          "texto": "Lo cargo hasta que salgo",
           "polo": "orden"
         },
         {
@@ -1887,7 +1887,7 @@
         }
       ],
       "estado": "listo",
-      "notaInterna": "Nuevo (T-560, D-117). Mide: prever la batería, o salir con la que hay."
+      "notaInterna": "Nuevo (T-560, D-117), corregido tras la lectura de revisor (2026-12-23)."
     },
     {
       "id": "EJ-087",
@@ -1920,7 +1920,7 @@
       "enunciado": "La mochila tiene mugre de otra salida: papeles, una media, una púa.",
       "opciones": [
         {
-          "texto": "La vacío y empiezo",
+          "texto": "La vacío y la rearmo",
           "polo": "orden"
         },
         {
@@ -1929,7 +1929,7 @@
         }
       ],
       "estado": "listo",
-      "notaInterna": "Nuevo (T-560, D-117). Mide: empezar la mochila de cero, o sumarle encima."
+      "notaInterna": "Nuevo (T-560, D-117), corregido tras la lectura de revisor (2026-12-23)."
     },
     {
       "id": "EJ-089",
@@ -1941,16 +1941,16 @@
       "enunciado": "Dicen que hay un corte en la ruta. Se puede ir por otra.",
       "opciones": [
         {
-          "texto": "Averiguo y recién salgo",
+          "texto": "Averiguo cuál conviene",
           "polo": "orden"
         },
         {
-          "texto": "Agarramos una y probamos",
+          "texto": "Agarramos otra y probamos",
           "polo": "caos"
         }
       ],
       "estado": "listo",
-      "notaInterna": "Nuevo (T-560, D-117). Mide: averiguar primero, o probar en el camino."
+      "notaInterna": "Nuevo (T-560, D-117), corregido tras la lectura de revisor (2026-12-23)."
     },
     {
       "id": "EJ-090",
@@ -1959,19 +1959,19 @@
       ],
       "eje": "orden-caos",
       "momento": "ida",
-      "enunciado": "Paran un rato. El baño tiene cola y el piso, mugre.",
+      "enunciado": "Paran un rato en la ruta. Hay sombra y olor a pasto.",
       "opciones": [
         {
-          "texto": "Voy directo y vuelvo",
+          "texto": "Pregunto cuánto paramos",
           "polo": "orden"
         },
         {
-          "texto": "Doy una vuelta antes",
+          "texto": "Me pierdo por ahí",
           "polo": "caos"
         }
       ],
       "estado": "listo",
-      "notaInterna": "Nuevo (T-560, D-117). Mide: ir a lo que se fue, o ver qué hay."
+      "notaInterna": "Nuevo (T-560, D-117), corregido tras la lectura de revisor (2026-12-23)."
     },
     {
       "id": "EJ-091",
@@ -1980,19 +1980,19 @@
       ],
       "eje": "orden-caos",
       "momento": "ida",
-      "enunciado": "Salen tarde y todavía falta pasar a buscar a uno.",
+      "enunciado": "Van a llegar con horas de sobra, entre humo y bocinas.",
       "opciones": [
         {
-          "texto": "Calculo cuándo llegamos",
+          "texto": "Ya sé a dónde ir",
           "polo": "orden"
         },
         {
-          "texto": "Llegamos cuando lleguemos",
+          "texto": "Que surja allá",
           "polo": "caos"
         }
       ],
       "estado": "listo",
-      "notaInterna": "Nuevo (T-560, D-117). Mide: rehacer la cuenta, o dejar que llegue."
+      "notaInterna": "Nuevo (T-560, D-117), corregido tras la lectura de revisor (2026-12-23)."
     },
     {
       "id": "EJ-092",
@@ -2004,16 +2004,16 @@
       "enunciado": "Te toca ir adelante, al lado de quien maneja.",
       "opciones": [
         {
-          "texto": "Voy siguiendo el recorrido",
+          "texto": "Voy marcando el camino",
           "polo": "orden"
         },
         {
-          "texto": "Voy leyendo los carteles",
+          "texto": "Me cuelgo con las nubes",
           "polo": "caos"
         }
       ],
       "estado": "listo",
-      "notaInterna": "Nuevo (T-560, D-117). Mide: seguir el recorrido, o leer lo que aparece."
+      "notaInterna": "Nuevo (T-560, D-117), corregido tras la lectura de revisor (2026-12-23)."
     },
     {
       "id": "EJ-093",
@@ -2064,10 +2064,10 @@
       ],
       "eje": "orden-caos",
       "momento": "vereda",
-      "enunciado": "Hay dos filas para entrar y las dos pisan barro.",
+      "enunciado": "Hay dos filas iguales y las dos pisan barro.",
       "opciones": [
         {
-          "texto": "Pregunto cuál me toca",
+          "texto": "Cuento cuál avanza más",
           "polo": "orden"
         },
         {
@@ -2076,7 +2076,7 @@
         }
       ],
       "estado": "listo",
-      "notaInterna": "Nuevo (T-560, D-117). Mide: averiguar cuál es, o probar suerte."
+      "notaInterna": "Nuevo (T-560, D-117), corregido tras la lectura de revisor (2026-12-23)."
     },
     {
       "id": "EJ-096",
@@ -2127,19 +2127,19 @@
       ],
       "eje": "orden-caos",
       "momento": "vereda",
-      "enunciado": "Antes de entrar te piden abrir la mochila. ¿Qué hay adentro?",
+      "enunciado": "Los tuyos quieren una foto antes de entrar, con barro y todo.",
       "opciones": [
         {
-          "texto": "Cada cosa en su bolsillo",
+          "texto": "Los acomodo y saco",
           "polo": "orden"
         },
         {
-          "texto": "Un revuelto que yo entiendo",
+          "texto": "Saco mientras se mueven",
           "polo": "caos"
         }
       ],
       "estado": "listo",
-      "notaInterna": "Nuevo (T-560, D-117). Mide: cada cosa asignada, o un revuelto propio; las dos se dicen con gracia."
+      "notaInterna": "Nuevo (T-560, D-117), corregido tras la lectura de revisor (2026-12-23)."
     },
     {
       "id": "EJ-099",
@@ -2148,19 +2148,19 @@
       ],
       "eje": "orden-caos",
       "momento": "adentro",
-      "enunciado": "Está por empezar. ¿Dónde te ponés?",
+      "enunciado": "Falta un minuto y el humo tapa el escenario.",
       "opciones": [
         {
-          "texto": "Donde ya había elegido",
+          "texto": "Cuento si estamos completos",
           "polo": "orden"
         },
         {
-          "texto": "Donde me lleve la noche",
+          "texto": "Que empiece como venga",
           "polo": "caos"
         }
       ],
       "estado": "listo",
-      "notaInterna": "Nuevo (T-560, D-117). Mide: haberlo elegido, o que se dé."
+      "notaInterna": "Nuevo (T-560, D-117), corregido tras la lectura de revisor (2026-12-23)."
     },
     {
       "id": "EJ-100",
@@ -2169,19 +2169,19 @@
       ],
       "eje": "orden-caos",
       "momento": "adentro",
-      "enunciado": "Se te desató un cordón y es puro barro.",
+      "enunciado": "Se te llenó de barro la zapatilla.",
       "opciones": [
         {
-          "texto": "Lo ato antes de seguir",
+          "texto": "La limpio con un papel",
           "polo": "orden"
         },
         {
-          "texto": "Lo ato cuando me acuerde",
+          "texto": "Que junte historia",
           "polo": "caos"
         }
       ],
       "estado": "listo",
-      "notaInterna": "Nuevo (T-560, D-117). Mide: arreglarlo primero, o cuando se dé."
+      "notaInterna": "Nuevo (T-560, D-117), corregido tras la lectura de revisor (2026-12-23)."
     },
     {
       "id": "EJ-101",
@@ -2193,16 +2193,16 @@
       "enunciado": "¿Van diez temas o quince? Nadie de los tuyos se acuerda.",
       "opciones": [
         {
-          "texto": "Los vengo anotando",
+          "texto": "Los llevo en la cabeza",
           "polo": "orden"
         },
         {
-          "texto": "Perdí la cuenta enseguida",
+          "texto": "Ni idea, se me fueron",
           "polo": "caos"
         }
       ],
       "estado": "listo",
-      "notaInterna": "Nuevo (T-560, D-117). Mide: llevar la cuenta, o perderla; no pide saber los nombres."
+      "notaInterna": "Nuevo (T-560, D-117), corregido tras la lectura de revisor (2026-12-23)."
     },
     {
       "id": "EJ-102",
@@ -2260,12 +2260,12 @@
           "polo": "orden"
         },
         {
-          "texto": "La dejo para otro día",
+          "texto": "La guardo tal cual",
           "polo": "caos"
         }
       ],
       "estado": "listo",
-      "notaInterna": "Nuevo (T-560, D-117). Mide: resolverla ahora, o cuando se dé."
+      "notaInterna": "Nuevo (T-560, D-117), corregido tras la lectura de revisor (2026-12-23)."
     },
     {
       "id": "EJ-105",
@@ -2274,19 +2274,19 @@
       ],
       "eje": "orden-caos",
       "momento": "vuelta",
-      "enunciado": "Llegás con hambre y en la cocina no hay casi nada.",
+      "enunciado": "Uno de los tuyos se queda a dormir, con la ropa llena de humo.",
       "opciones": [
         {
-          "texto": "Me había guardado algo",
+          "texto": "Le había dejado un colchón",
           "polo": "orden"
         },
         {
-          "texto": "Invento algo con eso",
+          "texto": "Armamos algo con frazadas",
           "polo": "caos"
         }
       ],
       "estado": "listo",
-      "notaInterna": "Nuevo (T-560, D-117). Mide: haberlo previsto, o improvisar."
+      "notaInterna": "Nuevo (T-560, D-117), corregido tras la lectura de revisor (2026-12-23)."
     },
     {
       "id": "EJ-106",
@@ -2319,16 +2319,16 @@
       "enunciado": "Volviste con un buzo que no es tuyo.",
       "opciones": [
         {
-          "texto": "Busco a su dueño",
+          "texto": "Busco al dueño hoy",
           "polo": "orden"
         },
         {
-          "texto": "Lo uso mientras tanto",
+          "texto": "Ya aparecerá el dueño",
           "polo": "caos"
         }
       ],
       "estado": "listo",
-      "notaInterna": "Nuevo (T-560, D-117). Mide: averiguarlo ya, o dejar que aparezca."
+      "notaInterna": "Nuevo (T-560, D-117), corregido tras la lectura de revisor (2026-12-23)."
     },
     {
       "id": "EJ-108",
