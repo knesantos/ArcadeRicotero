@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://ricotaarcade.local/schema/tapa/2",
+  "$id": "https://ricotaarcade.local/schema/tapa/3",
   "title": "CTR-05 — Banco de adivinar la tapa",
   "type": "object",
   "additionalProperties": false,
@@ -16,7 +16,7 @@
       "const": "CTR-05"
     },
     "contratoVersion": {
-      "const": 2
+      "const": 3
     },
     "juego": {
       "const": "adivinar-tapa"
@@ -42,7 +42,7 @@
         "us",
         "dificultad",
         "imagen",
-        "opciones",
+        "parecidos",
         "fuentes",
         "sensibleA",
         "estado"
@@ -70,27 +70,15 @@
         "imagen": {
           "$ref": "#/$defs/imagen"
         },
-        "opciones": {
+        "parecidos": {
+          "$comment": "D-115. Los discos que mas se confunden con el de este item, del que mas al que menos. Los distractores se sortean en cada partida (sorteo.ts): en una tapa dificil salen los tres de aca.",
           "type": "array",
-          "minItems": 4,
-          "maxItems": 4,
+          "minItems": 3,
+          "maxItems": 6,
           "uniqueItems": true,
           "items": {
-            "$ref": "#/$defs/opcion"
-          },
-          "contains": {
-            "type": "object",
-            "required": [
-              "correcta"
-            ],
-            "properties": {
-              "correcta": {
-                "const": true
-              }
-            }
-          },
-          "minContains": 1,
-          "maxContains": 1
+            "$ref": "#/$defs/tituloDeDisco"
+          }
         },
         "explicacion": {
           "type": "string",
@@ -171,30 +159,6 @@
           }
         },
         {
-          "$comment": "US-04, 2026-08-28. Reemplaza a la regla anterior —«encuadre detalle implica dificultad media o dificil»— que codificaba un modelo que ya no existe: ahi «detalle» era la excepcion y la tapa entera el caso normal, asi que un recorte no podia ser lo mas facil. Hoy es al reves y por pedido del usuario: el juego funciona como los juegos de splash, ninguna tapa se muestra entera y lo que escalona es el LADO del zoom (facil 0.40 del master, media 0.26, dificil 0.22), no si hay recorte o no. La regla vieja bloqueaba justamente los tres faciles. El lado del zoom vive en scripts/generar-tapas.mjs; esta regla solo garantiza que nunca vuelva a jugarse una tapa entera, que es donde estaba la fuga: ocho de las diez tapas traen el titulo impreso.",
-          "if": {
-            "required": [
-              "estado"
-            ],
-            "properties": {
-              "estado": {
-                "const": "listo"
-              }
-            }
-          },
-          "then": {
-            "properties": {
-              "imagen": {
-                "properties": {
-                  "encuadre": {
-                    "const": "detalle"
-                  }
-                }
-              }
-            }
-          }
-        },
-        {
           "if": {
             "required": [
               "rotulo"
@@ -205,28 +169,6 @@
               "explicacion"
             ]
           }
-        },
-        {
-          "$comment": "CTR-05 v2, T-534. Un item que se juega trae la descripcion de su recorte: sin ella el juego no se puede jugar sin ver. Un borrador puede no tenerla todavia. Es lo que sube la version: un item listo de la v1 deja de validar.",
-          "if": {
-            "required": [
-              "estado"
-            ],
-            "properties": {
-              "estado": {
-                "const": "listo"
-              }
-            }
-          },
-          "then": {
-            "properties": {
-              "imagen": {
-                "required": [
-                  "descripcion"
-                ]
-              }
-            }
-          }
         }
       ]
     },
@@ -234,28 +176,13 @@
       "type": "object",
       "additionalProperties": false,
       "required": [
-        "archivo",
-        "encuadre",
         "disco",
         "edicion",
         "auditoria",
-        "credito"
+        "credito",
+        "encuadres"
       ],
       "properties": {
-        "archivo": {
-          "type": "string",
-          "maxLength": 60,
-          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
-          "not": {
-            "pattern": "-(detalle|fondo)$"
-          }
-        },
-        "encuadre": {
-          "enum": [
-            "entera",
-            "detalle"
-          ]
-        },
         "cara": {
           "enum": [
             "frontal",
@@ -265,12 +192,6 @@
         },
         "disco": {
           "$ref": "#/$defs/tituloDeDisco"
-        },
-        "descripcion": {
-          "$comment": "CTR-05 v2, T-534 (2026-11-20). Que se ve en el recorte, para quien no lo ve: es el alt de la imagen mientras se juega. Registro 3. No nombra el disco ni usa una palabra con peso del titulo de ninguna de las cuatro opciones del item; eso no se puede decir en JSON Schema y lo hace cumplir fugasDeDescripcion en src/lib/tapa/banco.ts, que corre en el build.",
-          "type": "string",
-          "minLength": 30,
-          "maxLength": 240
         },
         "edicion": {
           "type": "string",
@@ -308,6 +229,53 @@
               ]
             }
           }
+        },
+        "encuadres": {
+          "$comment": "CTR-05 v3, D-115. Los recortes de la tapa que juegan en el modo detalle: de cada partida sale uno. scripts/generar-tapas.mjs los imprime con estos mismos centro y lado, y el reveal los usa para llevar el pedazo a su lugar. La descripcion es el alt mientras se juega: no nombra ninguno de los diez discos (eso lo hace cumplir fugasDeDescripcion en el build).",
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 8,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "archivo",
+              "centro",
+              "lado",
+              "descripcion"
+            ],
+            "properties": {
+              "archivo": {
+                "type": "string",
+                "maxLength": 60,
+                "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+                "not": {
+                  "pattern": "-(detalle|fondo)$"
+                }
+              },
+              "centro": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              },
+              "lado": {
+                "type": "number",
+                "minimum": 0.18,
+                "maximum": 0.45
+              },
+              "descripcion": {
+                "$comment": "CTR-05 v2, T-534 (2026-11-20). Que se ve en el recorte, para quien no lo ve: es el alt de la imagen mientras se juega. Registro 3. No nombra el disco ni usa una palabra con peso del titulo de ninguna de las cuatro opciones del item; eso no se puede decir en JSON Schema y lo hace cumplir fugasDeDescripcion en src/lib/tapa/banco.ts, que corre en el build.",
+                "type": "string",
+                "minLength": 30,
+                "maxLength": 240
+              }
+            }
+          }
         }
       },
       "allOf": [
@@ -335,26 +303,6 @@
           }
         }
       ]
-    },
-    "opcion": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "texto",
-        "correcta"
-      ],
-      "properties": {
-        "texto": {
-          "$ref": "#/$defs/tituloDeDisco"
-        },
-        "correcta": {
-          "type": "boolean"
-        },
-        "nota": {
-          "type": "string",
-          "maxLength": 200
-        }
-      }
     },
     "rotulo": {
       "type": "object",

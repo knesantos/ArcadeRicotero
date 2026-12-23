@@ -11,6 +11,7 @@ import {
   type BancoCrudo,
   type ItemCrudo,
 } from './banco.ts';
+import { opcionesDe } from './sorteo.ts';
 import { armarRonda, cumpleBR01 } from '../quiz/ronda.ts';
 
 const CRUDO = JSON.parse(readFileSync('src/data/tapa.json', 'utf-8')) as BancoCrudo;
@@ -21,20 +22,20 @@ const base: ItemCrudo = {
   us: ['US-04'],
   dificultad: 'facil',
   imagen: {
-    archivo: 'oktubre',
-    encuadre: 'entera',
     disco: 'Oktubre',
-    descripcion: 'Dibujo en blanco y negro de una multitud de caras, con banderas rojas arriba.',
     edicion: 'LP argentino, 1986',
     auditoria: 'original confirmada',
     credito: { autor: 'Rocambole (Ricardo Cohen)' },
+    encuadres: [
+      {
+        archivo: 'oktubre-zoom',
+        centro: [0.5, 0.83],
+        lado: 0.4,
+        descripcion: 'Dibujo en blanco y negro de una multitud de caras, con banderas rojas arriba.',
+      },
+    ],
   },
-  opciones: [
-    { texto: 'Oktubre', correcta: true },
-    { texto: 'Gulp!', correcta: false },
-    { texto: 'Luzbelito', correcta: false },
-    { texto: 'Momo Sampler', correcta: false },
-  ],
+  parecidos: ['Gulp!', 'Luzbelito', 'Momo Sampler'],
   fuentes: ['RES-44'],
   sensibleA: ['tapa'],
   estado: 'listo',
@@ -51,18 +52,15 @@ test('el banco real carga sin romper ninguna invariante', () => {
   assert.doesNotThrow(() => cargarBanco(CRUDO));
 });
 
-test('BR-04: cuatro opciones, ni tres ni cinco', () => {
-  const tres = base.opciones.slice(0, 3);
-  assert.throws(() => verificarInvariantes([con({ opciones: tres })]), BancoInvalido);
-  const cinco = [...base.opciones, { texto: 'Gulp!', correcta: false }];
-  assert.throws(() => verificarInvariantes([con({ opciones: cinco })]), BancoInvalido);
-});
-
-test('tiene que haber exactamente una opcion correcta', () => {
-  const ninguna = base.opciones.map((o) => ({ ...o, correcta: false }));
-  assert.throws(() => verificarInvariantes([con({ opciones: ninguna })]), BancoInvalido);
-  const dos = base.opciones.map((o, i) => ({ ...o, correcta: i < 2 }));
-  assert.throws(() => verificarInvariantes([con({ opciones: dos })]), BancoInvalido);
+test('hacen falta tres parecidos distintos, de los diez, y ninguno el propio disco', () => {
+  for (const parecidos of [
+    ['Gulp!', 'Luzbelito'],
+    ['Gulp!', 'Gulp!', 'Luzbelito'],
+    ['Oktubre', 'Gulp!', 'Luzbelito'],
+    ['Gulp!', 'Luzbelito', 'Kind of Blue'],
+  ]) {
+    assert.throws(() => verificarInvariantes([con({ parecidos })]), BancoInvalido, parecidos.join(', '));
+  }
 });
 
 test('D-21: ninguna tapa entra sin credito a Rocambole', () => {
@@ -98,20 +96,15 @@ test('no se repiten los ids', () => {
 
 test('el payload no le manda al navegador las notas internas', () => {
   // Mismo criterio que el quiz (FIND-16): lo que ninguna pantalla muestra, no viaja.
-  const conNotas = con({
-    notaInterna: 'ojo con la edicion de este',
-    opciones: base.opciones.map((o) => ({ ...o, nota: 'por que es falso' })),
-  });
+  const conNotas = con({ notaInterna: 'ojo con la edicion de este' });
   const p = aPayload(conNotas);
   const serializado = JSON.stringify(p);
   assert.ok(!serializado.includes('ojo con la edicion'), 'la nota interna llego al cliente');
-  assert.ok(!serializado.includes('por que es falso'), 'la nota del distractor llego al cliente');
 });
 
 test('el payload real del banco no filtra ninguna nota interna', () => {
   const serializado = JSON.stringify(cargarBanco(CRUDO));
   assert.ok(!serializado.includes('notaInterna'), 'hay notas internas en el payload');
-  assert.ok(!serializado.includes('"nota"'), 'hay notas de distractor en el payload');
 });
 
 test('los borradores y los retirados no llegan al jugador', () => {
@@ -123,15 +116,17 @@ test('los borradores y los retirados no llegan al jugador', () => {
   assert.deepEqual(items.map((i) => i.id), ['TP-999']);
 });
 
+/** El banco como lo juega la isla: con las opciones ya sorteadas. */
+const jugables = (azar: () => number) => cargarBanco(CRUDO).map((i) => ({ ...i, opciones: opcionesDe(i, azar) }));
+
 test('la ruta de la imagen sale de donde generar-tapas.mjs la deja', () => {
-  assert.equal(rutaImagen({ archivo: 'oktubre', encuadre: 'entera' }), '/tapas/oktubre.jpg');
-  assert.equal(rutaImagen({ archivo: 'mosca-olla', encuadre: 'detalle' }), '/tapas/detalle/mosca-olla.jpg');
+  assert.equal(rutaImagen('mosca-olla'), '/tapas/detalle/mosca-olla.jpg');
 });
 
 test('toda imagen del banco real existe de verdad en public/', () => {
   // Una tapa que no carga deja al jugador con una pregunta sin pregunta.
   const faltan = cargarBanco(CRUDO)
-    .map((i) => i.imagen.ruta)
+    .flatMap((i) => i.imagen.encuadres.map((e) => e.ruta))
     .filter((r) => {
       try {
         readFileSync(`public${r}`);
@@ -146,9 +141,9 @@ test('toda imagen del banco real existe de verdad en public/', () => {
 test('BR-01: la ronda de US-04 abre facil y no baja de dificultad', () => {
   // El juego reusa el armado del quiz en vez de copiarlo, asi que hereda el barajado
   // de opciones. Esto verifica que la herencia funciona con este banco.
-  const items = cargarBanco(CRUDO);
   let azar = 0;
   const secuencia = () => ((azar = (azar * 9301 + 49297) % 233280) / 233280);
+  const items = jugables(secuencia);
   for (let i = 0; i < 20; i++) {
     const ronda = armarRonda(items, 6, secuencia);
     assert.equal(ronda.length, 6);
@@ -158,9 +153,9 @@ test('BR-01: la ronda de US-04 abre facil y no baja de dificultad', () => {
 
 test('la correcta no cae siempre en la misma posicion', () => {
   // El defecto que documenta ronda.ts: tocar siempre la primera no puede ganar.
-  const items = cargarBanco(CRUDO);
   let azar = 7;
   const secuencia = () => ((azar = (azar * 9301 + 49297) % 233280) / 233280);
+  const items = jugables(secuencia);
   const posiciones = new Set<number>();
   for (let i = 0; i < 30; i++) {
     for (const it of armarRonda(items, 6, secuencia)) {

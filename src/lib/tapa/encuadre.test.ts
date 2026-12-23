@@ -21,18 +21,18 @@
  * los diez.
  *
  * **Lo que este test NO puede ver** es que el recorte caiga sobre el titulo: eso hay que
- * mirarlo. Los diez estan mirados uno por uno el 2026-08-28, y los centros viven en
- * `scripts/generar-tapas.mjs`, no aca.
+ * mirarlo. Los cincuenta estan mirados uno por uno (`D-115`), y sus centros viven en
+ * `src/data/tapa.json`, no aca.
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { rutaImagen } from './banco.ts';
+import { slugDeRecorte } from './pasadas.ts';
 
 interface Item {
   readonly id: string;
-  readonly dificultad: 'facil' | 'media' | 'dificil';
-  readonly imagen: { readonly archivo: string; readonly encuadre: 'entera' | 'detalle' };
+  readonly imagen: { readonly disco: string; readonly encuadres: readonly { readonly archivo: string }[] };
   readonly estado: string;
 }
 
@@ -41,42 +41,32 @@ const items: readonly Item[] = (
 ).items.filter((i) => i.estado === 'listo');
 
 test('US-04: ningun item muestra la tapa entera — todos juegan con un zoom', () => {
-  const enteras = items.filter((i) => i.imagen.encuadre !== 'detalle');
-  assert.deepEqual(
-    enteras.map((i) => `${i.id} (${i.imagen.archivo})`),
-    [],
-    'estos items muestran la tapa entera: ocho de las diez traen el titulo impreso, asi que se contestan leyendo',
+  const malos = items.flatMap((i) =>
+    i.imagen.encuadres
+      .filter((e) => !/-zoom(-\d+)?$/.test(e.archivo))
+      .map((e) => `${i.id} (${e.archivo}): no es un zoom de scripts/generar-tapas.mjs`),
   );
+  assert.deepEqual(malos, []);
 });
 
-test('el zoom de cada item sale del generador, no de un archivo suelto', () => {
+test('los recortes de una tapa son todos de esa tapa', () => {
   for (const i of items) {
-    assert.ok(
-      i.imagen.archivo.endsWith('-zoom'),
-      `${i.id} usa «${i.imagen.archivo}»: la imagen que juega tiene que ser un zoom de ` +
-        `scripts/generar-tapas.mjs, no un recorte decorativo del sistema visual`,
-    );
+    const slugs = new Set(i.imagen.encuadres.map((e) => slugDeRecorte(e.archivo)));
+    assert.equal(slugs.size, 1, `${i.id} mezcla recortes de ${[...slugs].join(' y ')}`);
+    assert.ok(![...slugs].includes(null), `${i.id}: un recorte no delata su disco`);
   }
 });
 
 test('el zoom sale de la misma imagen que se imprime al acertar', () => {
-  // *La mosca y la sopa* se jugaba con la contratapa y se revelaba con el frente rojo.
+  // *La mosca y la sopa* se jugaba con la contratapa y se revelaba con el frente rojo. El
+  // generador ya no tiene una columna `master` aparte: la saca de `FICHAS`.
   const generador = readFileSync('scripts/generar-tapas.mjs', 'utf-8');
-  const bloque = /const FICHAS = \{([\s\S]*?)\n?\};/.exec(generador)![1]!;
-  const fichas = new Map([...bloque.matchAll(/'?([a-z-]+)'?: '([^']+)'/g)].map((m) => [m[1]!, m[2]!]));
-  const zooms = [...generador.matchAll(/\{ slug: '([^']+)', master: '([^']+)'/g)];
-  assert.equal(zooms.length, items.length);
-  for (const [, slug, master] of zooms) {
-    assert.equal(master, fichas.get(slug!), `${slug}: se juega con ${master} y se revela otra cara`);
-  }
+  assert.match(generador, /master: FICHAS\[discoDe\(e\.archivo\)\]/);
 });
 
 test('la imagen que el item promete existe en disco', () => {
-  for (const i of items) {
-    const ruta = rutaImagen(i.imagen);
-    assert.ok(
-      existsSync(`public${ruta}`),
-      `${i.id} apunta a ${ruta} y ese archivo no existe: la pantalla mostraria un hueco`,
-    );
+  for (const e of items.flatMap((i) => i.imagen.encuadres)) {
+    const ruta = rutaImagen(e.archivo);
+    assert.ok(existsSync(`public${ruta}`), `falta ${ruta}: la pantalla mostraria un hueco`);
   }
 });
