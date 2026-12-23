@@ -68,6 +68,7 @@ import {
 } from '../lib/ponelos/conjuntos.ts';
 import { ELECCION, PARTIDA, LAMINA, IMPRESO } from '../lib/ponelos/copy.ts';
 import { JUEGOS_DE_FILAS, JUEGOS_DEL_BESTIARIO, juegoDe, sortearJuego, type JuegoDeFilas } from '../lib/ponelos/juegos-de-filas.ts';
+import { palabraMasLarga } from '../lib/ponelos/datos.ts';
 import { abrirMemoria, guardadoDelAparato, recientes } from '../lib/memoria.ts';
 import { claseDisco } from '../lib/tema/paleta.ts';
 import { rutaFicha } from '../lib/tapa/pasadas.ts';
@@ -1449,7 +1450,9 @@ function pintarCarta(i: number): HTMLElement {
   }
   carta.append(funda);
   const cuerpo = el('div', 'carta-cuerpo');
-  cuerpo.append(el('span', 'carta-titulo', f.titulo));
+  const titulo = el('span', 'carta-titulo', f.titulo);
+  titulo.style.setProperty('--palabra', String(palabraMasLarga(f.titulo)));
+  cuerpo.append(titulo);
   cuerpo.append(el('span', 'carta-pie', pieDeLaCarta(f)));
   // En una ficha de disco suena uno de sus temas: este renglón dice cuál.
   if (!esTema(f)) {

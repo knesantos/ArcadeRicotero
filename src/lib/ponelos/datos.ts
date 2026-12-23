@@ -61,3 +61,8 @@ export interface BestiaDelCatalogo {
 export function temasConClase(bestias: readonly BestiaDelCatalogo[], clase: string): ReadonlySet<string> {
   return new Set(bestias.flatMap((b) => (b.clase === clase && b.tema ? [b.tema] : [])));
 }
+
+/** Cuántos signos tiene la palabra más larga de un nombre: con eso se achica el cuerpo para no cortarla. */
+export function palabraMasLarga(nombre: string): number {
+  return Math.max(...nombre.split(/[\s-]+/).map((p) => Array.from(p).length));
+}
