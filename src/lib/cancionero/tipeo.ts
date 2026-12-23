@@ -129,6 +129,7 @@ export const PALABRAS: ReadonlyMap<string, string> = new Map([
 
 /** Lo mismo, cuando hace falta la frase para saber qué va. */
 export const FRASES: readonly (readonly [string, string])[] = [
+  ['Es tipa vino', 'Esa tipa vino'],
   ['me cai del cielo', 'me caí del cielo'],
   ['que no esta tan', 'que no está tan'],
   ['infierno esta ', 'infierno está '],

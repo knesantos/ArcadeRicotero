@@ -18406,7 +18406,7 @@
         "anio": 1991
       },
       "hueco": {
-        "antes": "Es tipa vino a",
+        "antes": "Esa tipa vino a",
         "respuesta": "consolarte",
         "despues": ""
       },
@@ -18426,16 +18426,16 @@
           "correcta": false
         },
         {
+          "texto": "matarla",
+          "correcta": false
+        },
+        {
           "texto": "asustarte",
           "correcta": false
         },
         {
           "texto": "consolarte",
           "correcta": true
-        },
-        {
-          "texto": "morderla",
-          "correcta": false
         }
       ],
       "fuentes": [
@@ -18476,7 +18476,7 @@
       },
       "contexto": {
         "antes": [
-          "Es tipa vino a consolarte",
+          "Esa tipa vino a consolarte",
           "Un poco de amor francés"
         ],
         "despues": [
@@ -19141,7 +19141,7 @@
         ],
         "despues": [
           "Como te gusta a vos",
-          "Es tipa vino a consolarte"
+          "Esa tipa vino a consolarte"
         ]
       },
       "opciones": [
@@ -19204,7 +19204,7 @@
           "Una tipa rapaz"
         ],
         "despues": [
-          "Es tipa vino a consolarte",
+          "Esa tipa vino a consolarte",
           "Quiere, si quiere más"
         ]
       },
