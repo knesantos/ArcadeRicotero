@@ -79,10 +79,10 @@ test('en rojo: las anotaciones que se veían en el juego se reconocen', () => {
 });
 
 test('los paréntesis cantados y las palabras corrientes se quedan', () => {
-  for (const verso of ['(dejó)', 'De boca floja (¡Vamos!)', 'A  linda jaula', 'siempre igual, todo igual']) {
+  for (const verso of ['(dejó)', 'De boca floja (¡Vamos!)', 'A linda jaula', 'siempre igual, todo igual']) {
     assert.ok(!esNotaDeTablatura(verso), verso);
     assert.equal(limpiarNotas(verso), verso);
   }
   assert.equal(limpiarNotas('¿qué va a ser de mí?... X2'), '¿qué va a ser de mí?');
-  assert.equal(limpiarNotas('La Ruta esta repleta [pesadilla]'), 'La Ruta esta repleta');
+  assert.equal(limpiarNotas('La Ruta esta repleta [pesadilla]'), 'La ruta está repleta');
 });

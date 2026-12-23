@@ -97,8 +97,9 @@ test('la lista sale en el orden del cancionero, sin repetir un tema', () => {
 });
 
 test('una variante de tilde sin clasificar se avisa; clasificada de cualquier lado, no', () => {
-  assert.deepEqual(variantesSinDeclarar({ formas: ['corazón'] }, CORPUS), ['corazon']);
-  assert.deepEqual(variantesSinDeclarar({ formas: ['corazón', 'corazon'] }, CORPUS), []);
+  // «corazon» ya no llega: lo corrige `tipeo.ts` antes de contar.
+  assert.deepEqual(variantesSinDeclarar({ formas: ['corazón'] }, CORPUS), []);
+  assert.deepEqual(variantesSinDeclarar({ formas: ['está', 'esta'] }, CORPUS), []);
   assert.deepEqual(variantesSinDeclarar({ formas: ['está'] }, CORPUS), ['esta']);
   assert.deepEqual(variantesSinDeclarar({ formas: ['está'], noCuentan: [{ forma: 'esta' }] }, CORPUS), []);
 });

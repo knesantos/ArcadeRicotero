@@ -109,7 +109,7 @@
     },
     {
       "tema": "vencedores-vencidos",
-      "verso": "Te has fugado ! me hago [humo] !",
+      "verso": "Te has fugado! me hago [humo] !",
       "clase": "sustantivo",
       "numero": "sg",
       "distractores": [
@@ -214,9 +214,6 @@
         "consuelo",
         "pañuelo",
         "cordero"
-      ],
-      "fuera": [
-        "pañuelo"
       ]
     },
     {
@@ -410,7 +407,9 @@
         "desterrados",
         "prometidos"
       ],
-      "fuera": ["desterrados"]
+      "fuera": [
+        "desterrados"
+      ]
     },
     {
       "tema": "buenas-noticias",
@@ -948,7 +947,7 @@
     },
     {
       "tema": "el-infierno-esta-encantador-esta-noche",
-      "verso": "este infierno esta [embriagador]",
+      "verso": "este infierno está [embriagador]",
       "clase": "adjetivo",
       "numero": "sg",
       "genero": "m",
@@ -979,7 +978,7 @@
     },
     {
       "tema": "el-infierno-esta-encantador-esta-noche",
-      "verso": "cuantos cuernos tiene el [diablo]",
+      "verso": "cuántos cuernos tiene el [diablo]",
       "clase": "sustantivo",
       "numero": "sg",
       "genero": "m",
@@ -1200,7 +1199,7 @@
     },
     {
       "tema": "vamos-las-bandas",
-      "verso": "Y cuanto valen todas tus [enfermeras] ?",
+      "verso": "¿Y cuánto valen todas tus [enfermeras] ?",
       "clase": "sustantivo",
       "numero": "pl",
       "genero": "f",
@@ -1217,7 +1216,7 @@
     },
     {
       "tema": "vamos-las-bandas",
-      "verso": "Y cuanto valen tus ojos [maquillados] ?",
+      "verso": "¿Y cuánto valen tus ojos [maquillados] ?",
       "clase": "adjetivo",
       "numero": "pl",
       "genero": "m",
@@ -1234,7 +1233,7 @@
     },
     {
       "tema": "vamos-las-bandas",
-      "verso": "y meditar con eter [perfumado] ?",
+      "verso": "y meditar con éter [perfumado] ?",
       "clase": "adjetivo",
       "numero": "sg",
       "genero": "m",
@@ -1394,7 +1393,7 @@
     },
     {
       "tema": "nadie-es-perfecto",
-      "verso": "Que ruido Crack! hasta [astillar]",
+      "verso": "Qué ruido Crack! hasta [astillar]",
       "clase": "infinitivo",
       "distractores": [
         "reventar",
@@ -1472,7 +1471,8 @@
         "cobrar",
         "juntar"
       ],
-      "fuera": ["juntar", 
+      "fuera": [
+        "juntar",
         "cobrar"
       ]
     },
@@ -1788,7 +1788,7 @@
     },
     {
       "tema": "un-angel-para-tu-soledad",
-      "verso": "Es tan simple así (no podes [elegir] )",
+      "verso": "Es tan simple así (no podés [elegir] )",
       "clase": "infinitivo",
       "distractores": [
         "escapar",
@@ -2166,7 +2166,7 @@
     },
     {
       "tema": "noticias-de-ayer",
-      "verso": "¡ A tragar sin [culpa] !",
+      "verso": "¡A tragar sin [culpa] !",
       "clase": "sustantivo",
       "numero": "sg",
       "genero": "f",
@@ -2355,7 +2355,7 @@
     },
     {
       "tema": "ropa-sucia",
-      "verso": "¿Donde usas los dientes mi [amor] ?",
+      "verso": "¿Dónde usas los dientes mi [amor] ?",
       "clase": "sustantivo",
       "numero": "sg",
       "genero": "m",
@@ -2435,7 +2435,7 @@
     },
     {
       "tema": "blues-de-la-artilleria",
-      "verso": "debiste poner en Rio ese [restorán]",
+      "verso": "debiste poner en Río ese [restorán]",
       "clase": "sustantivo",
       "numero": "sg",
       "genero": "m",
@@ -2551,7 +2551,7 @@
     },
     {
       "tema": "susanita",
-      "verso": "Asi es este [amor]",
+      "verso": "Así es este [amor]",
       "clase": "sustantivo",
       "numero": "sg",
       "genero": "m",
@@ -2563,7 +2563,7 @@
     },
     {
       "tema": "la-hija-del-fletero",
-      "verso": "Volvio a Madrid donde parece que es [feliz]",
+      "verso": "Volvió a Madrid donde parece que es [feliz]",
       "clase": "adjetivo",
       "numero": "sg",
       "distractores": [
@@ -2572,8 +2572,7 @@
         "capaz"
       ],
       "fuera": [
-        "audaz",
-        "capaz"
+        "audaz"
       ]
     },
     {
@@ -2593,7 +2592,7 @@
     },
     {
       "tema": "la-hija-del-fletero",
-      "verso": "Fueron juntandose y no tengo el [valor]",
+      "verso": "Fueron juntándose y no tengo el [valor]",
       "clase": "sustantivo",
       "numero": "sg",
       "genero": "m",
@@ -2609,7 +2608,7 @@
     },
     {
       "tema": "la-hija-del-fletero",
-      "verso": "Y deje huerfano todo su [penar]",
+      "verso": "Y dejé huérfano todo su [penar]",
       "clase": "sustantivo",
       "numero": "sg",
       "genero": "m",
@@ -2693,7 +2692,8 @@
         "tejado",
         "puente"
       ],
-      "fuera": ["puente", 
+      "fuera": [
+        "puente",
         "balcón",
         "tejado"
       ]
@@ -3019,7 +3019,8 @@
         "llegó"
       ],
       "fuera": [
-        "borró"
+        "borró",
+        "calló"
       ]
     },
     {
@@ -3145,7 +3146,7 @@
     },
     {
       "tema": "sorpresa-de-shangai",
-      "verso": "risas que [duelen] ! ...",
+      "verso": "risas que [duelen] !...",
       "clase": "verbo",
       "distractores": [
         "arden",
@@ -3169,8 +3170,7 @@
       ],
       "fuera": [
         "fugaz",
-        "audaz",
-        "capaz"
+        "audaz"
       ]
     },
     {
@@ -3226,7 +3226,7 @@
     },
     {
       "tema": "gran-lady",
-      "verso": "paredes de carton piedra, un [lujo]",
+      "verso": "paredes de cartón piedra, un [lujo]",
       "clase": "sustantivo",
       "numero": "sg",
       "genero": "m",
@@ -3267,7 +3267,6 @@
         "bombo"
       ],
       "fuera": [
-        "tambor",
         "bombo"
       ]
     },
@@ -3503,7 +3502,7 @@
     },
     {
       "tema": "rock-yugular",
-      "verso": "caen [desnudandote]",
+      "verso": "caen [desnudándote]",
       "clase": "gerundio",
       "distractores": [
         "quemándote",
@@ -3531,7 +3530,7 @@
     },
     {
       "tema": "rock-yugular",
-      "verso": "-Te vez en el pequenio espejo del [mundo] hoy",
+      "verso": "-Te ves en el pequeño espejo del [mundo] hoy",
       "clase": "sustantivo",
       "numero": "sg",
       "genero": "m",
@@ -3660,7 +3659,7 @@
     },
     {
       "tema": "la-pequena-novia-del-carioca",
-      "verso": "que ayudo a pasar un buen [rato]",
+      "verso": "que ayudó a pasar un buen [rato]",
       "clase": "sustantivo",
       "numero": "sg",
       "genero": "m",
@@ -3675,7 +3674,7 @@
     },
     {
       "tema": "la-pequena-novia-del-carioca",
-      "verso": "brillo una copa [rota]",
+      "verso": "brilló una copa [rota]",
       "clase": "adjetivo",
       "numero": "sg",
       "genero": "f",
@@ -3765,7 +3764,7 @@
     },
     {
       "tema": "templo-de-momo",
-      "verso": "Sali del letargo veni a [desfilar]",
+      "verso": "Salí del letargo, vení a [desfilar]",
       "clase": "infinitivo",
       "distractores": [
         "desfogar",
@@ -3802,14 +3801,15 @@
         "gastar",
         "juntar"
       ],
-      "fuera": ["juntar", 
+      "fuera": [
+        "juntar",
         "zafar",
         "gastar"
       ]
     },
     {
       "tema": "la-murga-de-los-renegados",
-      "verso": "entre sopores,modorras [ciegas]",
+      "verso": "entre sopores, modorras [ciegas]",
       "clase": "adjetivo",
       "numero": "pl",
       "genero": "f",
@@ -3825,7 +3825,7 @@
     },
     {
       "tema": "la-murga-de-los-renegados",
-      "verso": "que lleva [siglos] asi",
+      "verso": "que lleva [siglos] así",
       "clase": "sustantivo",
       "numero": "pl",
       "genero": "m",
@@ -3937,7 +3937,7 @@
     },
     {
       "tema": "dr-saturno",
-      "verso": "El higado crece, el cerebro [envejece]",
+      "verso": "El hígado crece, el cerebro [envejece]",
       "clase": "verbo",
       "distractores": [
         "encoge",
@@ -4069,7 +4069,7 @@
     },
     {
       "tema": "pool-averna-y-papusa",
-      "verso": "pero ensueguida le bajo el [pulgar]",
+      "verso": "pero enseguida le bajó el [pulgar]",
       "clase": "sustantivo",
       "numero": "sg",
       "genero": "m",
@@ -4099,7 +4099,7 @@
     },
     {
       "tema": "murga-purga",
-      "verso": "Ya no hay mas [propina]",
+      "verso": "Ya no hay más [propina]",
       "clase": "sustantivo",
       "numero": "sg",
       "genero": "f",
@@ -4235,7 +4235,6 @@
       ],
       "fuera": [
         "asesino",
-        "kamikaze",
         "homicida"
       ]
     },
@@ -4263,7 +4262,6 @@
         "fuego"
       ],
       "fuera": [
-        "dato",
         "faso"
       ]
     },
@@ -4316,7 +4314,7 @@
     },
     {
       "tema": "rato-molhado",
-      "verso": "mandinga lo [pone] asi",
+      "verso": "mandinga lo [pone] así",
       "clase": "verbo",
       "distractores": [
         "deja",
@@ -4370,7 +4368,7 @@
     },
     {
       "tema": "el-infierno-esta-encantador-esta-noche",
-      "verso": "en labios que besan [frio]",
+      "verso": "en labios que besan [frío]",
       "clase": "adverbio",
       "distractores": [
         "fuerte",
@@ -4407,9 +4405,6 @@
       "distractores": [
         "beso",
         "chiste",
-        "dato"
-      ],
-      "fuera": [
         "dato"
       ]
     },

@@ -9,7 +9,7 @@
   ],
   "filtro": {
     "regla": "CNT-11",
-    "version": 11
+    "version": 12
   },
   "conteo": {
     "ficha": "RES-90",
@@ -61,16 +61,16 @@
       "titulo": "Roto y mal parado",
       "tramos": [
         {
-          "desde": 2,
+          "desde": 3,
           "versos": [
-            "Quemás, Quemás, Quemás...",
             "Quemás, Quemás, Quemás... tu vida.",
             "¿Cómo te va en estos días?",
             "¡Fuego, fuego!",
             "¡Fuego, fuego! mentiras.",
             "Tu loca voluntad humeando,",
             "graznando fiero y sin estilo.",
-            "mentiras"
+            "mentiras",
+            "mentiras mentiras mentirass..."
           ]
         }
       ],
@@ -91,13 +91,13 @@
           "desde": 1,
           "versos": [
             "\"es un viticida...\"",
-            "y rompio el vidrio el gordo Pierre",
+            "y rompió el vidrio el gordo Pierre",
             "como rajó el gordo Pierre",
             "y como tose el gordo Pierre, Pierre, Pierre",
-            "y como se rie el gordo Pierre",
+            "y como se ríe el gordo Pierre",
             "y como tose el gordo Pierre",
             "el vitricida el gordo Pierre",
-            "y rompio el vidrio el gordo Pierre, Pierre, Pierre"
+            "y rompió el vidrio el gordo Pierre, Pierre, Pierre"
           ]
         }
       ],
@@ -143,12 +143,12 @@
           "desde": 1,
           "versos": [
             "no pases de todo",
-            "que no esta tan mal",
+            "que no está tan mal",
             "Pero si de un bar muy triste",
             "Nena,",
             "nena hay mucho olor a gato",
             "si quieres puedes apostar.",
-            "hay alegrias y alegrias",
+            "hay alegrías y alegrías",
             "hay mucho vino malicioso"
           ]
         }
@@ -250,14 +250,14 @@
         {
           "desde": 2,
           "versos": [
-            "pueden acaso vever el vino",
-            "por ustedes enbasado",
+            "pueden acaso beber el vino",
+            "por ustedes envasado",
             "Puede alguien decirme",
             "me voy a comer tu dolor",
             "y repetirme",
             "te voy a salvar esta noche",
-            "El infierno esta encantador",
-            "este infierno esta embriagador"
+            "El infierno está encantador",
+            "este infierno está embriagador"
           ]
         }
       ],
@@ -333,7 +333,7 @@
             "su estilo desprecia mi soñar",
             "con ella soy rico, gratis.",
             "La veo casi como un demonio",
-            "y rasco la alfombra por su amor ( Ay )",
+            "y rasco la alfombra por su amor (Ay)",
             "Saludable y católica",
             "no le gusta que ande solo",
             "se ha montado en mi nariz",
@@ -361,7 +361,7 @@
             "bu buuu",
             "Si no me protege el empleado mayor",
             "que proyecta todo el tiempo",
-            "MI televisor",
+            "Mi televisor",
             "Ser, promovido para navidad",
             "Como no se nos ocurrió.",
             "Voy a exagerar, mi fiebre no es tan"
@@ -374,7 +374,7 @@
             "ciegas",
             "Al planeta un bombazo le vamos a dar",
             "para que no nos moleste nunca",
-            "nunca mas",
+            "nunca más",
             "Seré promovido para Navidad",
             "No vas a esperar, que enfríen a tu",
             "amigo"
@@ -516,26 +516,26 @@
           "desde": 2,
           "versos": [
             "con pastillita en tren gladiador",
-            "puso un huevo y la cosa exploto",
+            "puso un huevo y la cosa explotó",
             "Rock fuerte en el puticlub",
-            "cambio la suerte del puticlub",
-            "Buena faena de tajo y talon",
+            "cambió la suerte del puticlub",
+            "Buena faena de tajo y talón",
             "ruedan los dientes del negro canon",
             "su mala leche no siente dolor",
-            "y arroja entranas en todo el salon"
+            "y arroja entrañas en todo el salón"
           ]
         },
         {
           "desde": 6,
           "versos": [
-            "Buena faena de tajo y talon",
+            "Buena faena de tajo y talón",
             "ruedan los dientes del negro canon",
             "su mala leche no siente dolor",
-            "y arroja entranas en todo el salon",
+            "y arroja entrañas en todo el salón",
             "los impacientes del puticlub",
-            "perdian el tiempo y la salud",
-            "el gas coreano de pronto arribo",
-            "llego del norte y todo acabo"
+            "perdían el tiempo y la salud",
+            "el gas coreano de pronto arribó",
+            "llegó del norte y todo acabó"
           ]
         }
       ],
@@ -561,7 +561,7 @@
             "bien iluminados",
             "las monjas verdes revolucionarias",
             "para gran consumo.",
-            "Se desgracio el campeon del hiper futbol",
+            "Se desgració el campeón del hiperfútbol",
             "primero en el ranking"
           ]
         },
@@ -571,9 +571,9 @@
             "los guerrilleros eran saharauíes",
             "abajo en la tabla",
             "Interminables cadenas de video",
-            "A  presion sujetan",
+            "A presión sujetan",
             "Buenas noticias, sabrosas telefotos",
-            "¡ A tragar sin culpa!",
+            "¡A tragar sin culpa!",
             "Rock maravilla para todo el mundo",
             "que gocen los ratones"
           ]
@@ -583,12 +583,12 @@
           "versos": [
             "las monjas verdes revolucionarias",
             "para gran consumo.",
-            "Se desgracio el campeon del hiper futbol",
+            "Se desgració el campeón del hiperfútbol",
             "primero en el ranking",
             "los guerrilleros eran saharauíes",
             "abajo en la tabla",
             "Interminables cadenas de video",
-            "A  presion sujetan"
+            "A presión sujetan"
           ]
         }
       ],
@@ -608,14 +608,14 @@
         {
           "desde": 0,
           "versos": [
-            "si esta carcel sigue asi",
+            "si esta cárcel sigue así",
             "reos de la sociedad",
             "el ascensor ya sube",
-            "tu confesion ya sube",
-            "detenganlos",
-            "detenganloooos",
-            "detenganme",
-            "detengalooooos"
+            "tu confesión ya sube",
+            "deténganlos",
+            "deténganloooos",
+            "deténganme",
+            "deténgalooooos"
           ]
         }
       ],
@@ -635,7 +635,7 @@
           "desde": 2,
           "versos": [
             "Un mudo con tu voz y un ciego como yo",
-            "Te has fugado ! me hago humo!",
+            "Te has fugado! me hago humo!",
             "den la alarma!",
             "Ensayo general para la farsa actual",
             "teatro antidisturbio",
@@ -664,8 +664,8 @@
             "teatros antidisturbio.",
             "En este rollo de, monos de polvo",
             "hemos perdido el rastro, unos minutos",
-            "un par de monos mas unos terrícolas",
-            "¡Buena suerte! y mas que suerte! sin alarma",
+            "un par de monos más unos terrícolas",
+            "¡Buena suerte! y más que suerte! sin alarma",
             "Me voy corriendo a ver, que escribe en mi pared",
             "la tribu de mi calle."
           ]
@@ -688,13 +688,13 @@
           "desde": 4,
           "versos": [
             "Rajen del cielo",
-            "Y cuanto vale tu estomago crispado?",
+            "¿Y cuánto vale tu estómago crispado?",
             "y tus narices temblando por el miedo?",
-            "Y cuanto vale todo lo registrado?",
+            "¿Y cuánto vale todo lo registrado?",
             "si el sueño llega la imagen te condena",
-            "Y cuanto valen todas tus enfermeras?",
+            "¿Y cuánto valen todas tus enfermeras?",
             "y tus temblores de moco supercaro?",
-            "Y cuanto valen satelites espias?"
+            "¿Y cuánto valen satélites espías?"
           ]
         }
       ],
@@ -745,7 +745,7 @@
             "Veámoslo un poco con tus ojos",
             "El futuro ya llegó",
             "Yo voy en trenes",
-            "No tengo donde ir",
+            "No tengo dónde ir",
             "Algo me late",
             "Y no es mi corazón",
             "¿Cómo no sentirme así"
@@ -754,7 +754,7 @@
         {
           "desde": 5,
           "versos": [
-            "No tengo donde ir",
+            "No tengo dónde ir",
             "Algo me late",
             "Y no es mi corazón",
             "¿Cómo no sentirme así",
@@ -881,7 +881,7 @@
             "Tímidamente moja el Suavestar.",
             "Y atrapa migajas de rock maravilla para este mundo.",
             "Y traga esas migas indescriptibles.",
-            "Y traga esas migas indescriptibles  trucos de placer..."
+            "Y traga esas migas indescriptibles trucos de placer..."
           ]
         },
         {
@@ -903,7 +903,7 @@
             "Tímidamente moja el Suavestar.",
             "Y atrapa migajas de rock maravilla para este mundo.",
             "Y traga esas migas indescriptibles.",
-            "Y traga esas migas indescriptibles  trucos de placer...",
+            "Y traga esas migas indescriptibles trucos de placer...",
             "Un tecno-duque trabajó,",
             "nuevos gemidos para el show.",
             "Su industria de la diversión quebró.",
@@ -958,7 +958,7 @@
             "(Quiso ir a las series)",
             "Quiso deslizar patés",
             "Le hizo Crack! el hueso al final",
-            "Que ruido Crack! hasta astillar",
+            "Qué ruido Crack! hasta astillar",
             "Nunca nada especial",
             "Cañito de metal de acero cromo-níquel"
           ]
@@ -966,13 +966,13 @@
         {
           "desde": 10,
           "versos": [
-            "Y a nuestro heroe fiel",
+            "Y a nuestro héroe fiel",
             "Un ex pilar de Rugby",
             "Jarabe de la nuca untó",
             "Ahora el tipo arropa como un bolchevique",
             "Y con la soga al cuello va",
             "Un viejo limón le banca la parada",
-            "(El del bisnes ya no es el)",
+            "(El del bisnes ya no es él)",
             "Nunca, nunca nada"
           ]
         },
@@ -980,11 +980,11 @@
           "desde": 5,
           "versos": [
             "Le hizo Crack! el hueso al final",
-            "Que ruido Crack! hasta astillar",
+            "Qué ruido Crack! hasta astillar",
             "Nunca nada especial",
             "Cañito de metal de acero cromo-níquel",
             "(Toda una oportunidad)",
-            "Y a nuestro heroe fiel",
+            "Y a nuestro héroe fiel",
             "Un ex pilar de Rugby",
             "Jarabe de la nuca untó"
           ]
@@ -1087,12 +1087,12 @@
           "versos": [
             "El tango que ocultamos mejor",
             "(Del que preferimos no hablar)",
+            "es el que nos tiene anarcotizados.",
             "Vivir, solo cuesta vida",
-            "Andas dando guerra y temblas",
+            "Andás dando guerra y temblás",
             "gastándote en relámpagos",
             "(tu estómago gruñe como enjaulado)",
-            "\"Ahora mismo.....",
-            "Tu gracia me da miedo, mi amor"
+            "\"Ahora mismo..."
           ]
         }
       ],
@@ -1184,8 +1184,8 @@
             "No es sincera, pero te gusta oírla",
             "Es una linda ración",
             "Con un defecto (con uno o dos)",
-            "Y es un cocktel que no se mezcla solo",
-            "Quiere, si quiere mas"
+            "Y es un cóctel que no se mezcla solo",
+            "Quiere, si quiere más"
           ]
         },
         {
@@ -1193,9 +1193,9 @@
           "versos": [
             "Es una linda ración",
             "Con un defecto (con uno o dos)",
-            "Y es un cocktel que no se mezcla solo",
-            "Quiere, si quiere mas",
-            "Ya no la engatuzas",
+            "Y es un cóctel que no se mezcla solo",
+            "Quiere, si quiere más",
+            "Ya no la engatusas",
             "Es una copa de lo mejor",
             "Cuando se ríe",
             "El lujo es vulgaridad"
@@ -1219,8 +1219,8 @@
           "desde": 6,
           "versos": [
             "No es culo mojado",
-            "¡no! quizá  algún fueguito...",
-            "Aquí y allá  algún fueguito ensaya mi perro",
+            "¡no! quizá algún fueguito...",
+            "Aquí y allá algún fueguito ensaya mi perro",
             "y gruñe ¡no! Rechaza ¡no!",
             "No mueve el rabo con docilidad",
             "y aúlla este rock'n roll!",
@@ -1249,7 +1249,7 @@
             "tu breto y tus ojos grises.",
             "yo no soy de aconsejar",
             "pero estás jodiendo al personal",
-            "debiste poner en Rio ese restorán",
+            "debiste poner en Río ese restorán",
             "que te quitó el sueño, el sueño.",
             "Pero cabe todo lo tuyo en una maldita valija",
             "de líder dealer sin freno."
@@ -1258,7 +1258,7 @@
         {
           "desde": 5,
           "versos": [
-            "debiste poner en Rio ese restorán",
+            "debiste poner en Río ese restorán",
             "que te quitó el sueño, el sueño.",
             "Pero cabe todo lo tuyo en una maldita valija",
             "de líder dealer sin freno.",
@@ -1300,7 +1300,7 @@
           "versos": [
             "Y nada va a cambiar.",
             "Vas a vivir en el delta en un lanchón",
-            "Buscando de que reír.",
+            "Buscando de qué reír.",
             "Con las piernas más bonitas.",
             "Las más lindas piernas que vi.",
             "Y un juego rico de amores.",
@@ -1317,7 +1317,7 @@
             "Un auto guapo va a venir por vos",
             "Y nada va a cambiar.",
             "Vas a vivir en el delta en un lanchón",
-            "Buscando de que reír.",
+            "Buscando de qué reír.",
             "Con las piernas más bonitas."
           ]
         }
@@ -1340,11 +1340,11 @@
           "versos": [
             "Se hizo el torbellino que hoy suena en la radio",
             "La ceniza no caía desde su cigarro",
-            "Y estaba en sus ojos desarmandote",
+            "Y estaba en sus ojos desarmándote",
             "Alquiló una rana rubia, tibia y haragana",
             "Se moría de ganas de matarla",
             "Una linda damita de Concordia",
-            "El más bello fuselaje que jamás lustro",
+            "El más bello fuselaje que jamás lustró",
             "Le hizo un par de promesas imprudentes"
           ]
         },
@@ -1366,7 +1366,7 @@
           "versos": [
             "Se moría de ganas de matarla",
             "Una linda damita de Concordia",
-            "El más bello fuselaje que jamás lustro",
+            "El más bello fuselaje que jamás lustró",
             "Le hizo un par de promesas imprudentes",
             "Y así fue que de ella se aburrió",
             "Las minitas aman los payasos",
@@ -1385,6 +1385,33 @@
       }
     },
     {
+      "slug": "nueva-roma",
+      "titulo": "Nueva Roma",
+      "tramos": [
+        {
+          "desde": 0,
+          "versos": [
+            "Mi vieja crió un idiota de coooooorazón lunático,",
+            "dicen mil rockanroles por los satélites,",
+            "dicen mil rockanroles desde los satélites.",
+            "A un perro se lo cura como (ay) se cura a un perro,",
+            "¡Te cura o te mata!",
+            "¡ya está!",
+            "Locura de locuras, porfiar dados trucados,",
+            "Las máquinas vigías pasan volando el mundo,"
+          ]
+        }
+      ],
+      "dificultad": "media",
+      "dificultadSegun": "en-vivo",
+      "fuente": {
+        "sitio": "cifraclub.com",
+        "url": "https://www.cifraclub.com/los-redonditos-de-ricota/nueva-roma/",
+        "consultado": "2026-08-24",
+        "ficha": "RES-49"
+      }
+    },
+    {
       "slug": "salando-las-heridas",
       "titulo": "Salando las heridas",
       "tramos": [
@@ -1394,37 +1421,37 @@
             "De la pista a respirar",
             "A reclutar, bien maquillado",
             "Y ocultando tu lunar",
-            "Un dia el bote volco",
+            "Un día el bote volcó",
             "Y el premio a pique se fue",
             "Todos te daban por muerto",
-            "Y vos alli en tu remolque",
-            "Sin luz, como un polizon"
+            "Y vos allí en tu remolque",
+            "Sin luz, como un polizón"
           ]
         },
         {
           "desde": 9,
           "versos": [
             "Mira que tipo espeso",
-            "Sumiso como un guiso mas",
+            "Sumiso como un guiso más",
             "Un vago de mil caravanas",
             "A punto de quedar a pie",
             "Fundiendo plomo logras",
             "Chorros de oro cochino",
-            "En besos de lo mas desnudos",
-            "Pero el cafe con tu suerte"
+            "En besos de lo más desnudos",
+            "Pero el café con tu suerte"
           ]
         },
         {
           "desde": 18,
           "versos": [
             "Apuntamos a tu nariz",
-            "Undimos tus pomulos",
-            "Y vos resplandecias",
-            "No te quedo",
+            "Hundimos tus pómulos",
+            "Y vos resplandecías",
+            "No te quedó",
             "Sueño por vengar",
             "Y ya no esperas",
             "Que te jueguen",
-            "Limpio nunca mas!"
+            "Limpio nunca más!"
           ]
         }
       ],
@@ -1451,7 +1478,7 @@
             "que cuidan por vos las puertas del nuevo cielo.",
             "El bronceador \"Charlotte\" te cuida de la radiación",
             "rematan el electro de Elvis al morir",
-            "fijate de que lado de la mecha te encontrás"
+            "fijate de qué lado de la mecha te encontrás"
           ]
         }
       ],
@@ -1511,7 +1538,7 @@
         {
           "desde": 13,
           "versos": [
-            "¿A quien le importa?",
+            "¿A quién le importa?",
             "Están contando chistes",
             "detrás de las paredes",
             "si de reír se trata, creo,",
@@ -1541,11 +1568,11 @@
             "Tengo buenas y malas noticias para vos",
             "la belleza es lo que te da felicidad",
             "Un desayuno de campeones ordenas",
-            "y con tu propia lenga te extrangulas",
+            "y con tu propia lengua te estrangulas",
             "Una coctelera no es una maraca gil!",
             "aprende del que pone a tu gata el cascabel",
-            "Das un paso mas y sos carne muerta ois!?",
-            "esta calle es mas angosta de lo que pensas"
+            "Das un paso más y sos carne muerta ois!?",
+            "esta calle es más angosta de lo que pensás"
           ]
         }
       ],
@@ -1564,7 +1591,7 @@
         {
           "desde": 1,
           "versos": [
-            "Y vas a andar está ruta hoy",
+            "Y vas a andar esta ruta hoy",
             "Cuando anochezca",
             "Tu esqueleto te trajo hasta aquí",
             "Con un cuerpo hambriento veloz",
@@ -1575,29 +1602,29 @@
           ]
         },
         {
-          "desde": 11,
+          "desde": 12,
           "versos": [
-            "Es tan simple así (no podes elegir)",
+            "Es tan simple así (no podés elegir)",
             "Claro que no siempre, ¿Ves?",
             "Resulta bien",
             "Atado con doble cordel",
             "(El de simular)",
+            "No querés girar maniatado",
             "Querés faulear",
-            "Y arremolinar",
-            "Medís tu acrobacia y saltas"
+            "Y arremolinar"
           ]
         },
         {
-          "desde": 22,
+          "desde": 20,
           "versos": [
+            "Medís tu acrobacia y saltas",
+            "Tu secreto es",
+            "La suerte Del principiante",
+            "No puede fallar",
+            "Alguna vez, quizá",
             "Se te ve la mano",
             "Y las llamas en pena",
-            "Invaden tu cuerpo",
-            "Y caes en manos",
-            "Y él ¡Gracias a Dios!",
-            "Tampoco cree en lo que oye",
-            "Por mis penas, bailar",
-            "Y por tu soledad"
+            "Invaden tu cuerpo"
           ]
         }
       ],
@@ -1621,7 +1648,7 @@
             "prometidos de carne, lánguidos, impalpables",
             "son mis amantes...",
             "Llegan buenas nuevas de los escondidos,",
-            "de los convalescientes para los sonados.",
+            "de los convalecientes para los sonados.",
             "Mi aliento ya no espera",
             "(no hay fiera en mi colmillo)",
             "pero devoro, herido"
@@ -1658,13 +1685,13 @@
           "desde": 0,
           "versos": [
             "(una nena que tu padre trajo)",
-            "vino un gato y festejo a la nena",
+            "vino un gato y festejó a la nena",
             "que tu padre trajo",
-            "Asi es este amor",
-            "(no television)",
+            "Así es este amor",
+            "(no televisión)",
             "Su pelo endulza",
             "(y a nadie le amarga un dulce)",
-            "vino un gato y festejo lo dulce"
+            "vino un gato y festejó lo dulce"
           ]
         }
       ],
@@ -1711,12 +1738,12 @@
         {
           "desde": 1,
           "versos": [
-            "y alli la conoci..",
+            "y allí la conocí..",
             "en un tugurio de frontera",
-            "visteando en portuñol .",
+            "visteando en portuñol.",
             "Lionel Ritchie en el Bar Princesa",
             "soñaba en soñador",
-            "en una hamaca tibia al sol .",
+            "en una hamaca tibia al sol.",
             "todo bonito y barato",
             "playeras marca \"top\""
           ]
@@ -1727,7 +1754,7 @@
             "es un instante de belleza muy cruel",
             "mira tu suerte en los bulzios",
             "quita la sal de tus mejillas, feliz.",
-            "paredes de carton piedra, un lujo",
+            "paredes de cartón piedra, un lujo",
             "y el milagro sensual",
             "de mujeres fantasmas gringas",
             "y morenas joyon",
@@ -1751,13 +1778,13 @@
         {
           "desde": 1,
           "versos": [
-            "Ese dia me mando al descenso",
-            "Recuerdo como su mirada me volteo",
+            "Ese día me mandó al descenso",
+            "Recuerdo cómo su mirada me volteó",
             "Pero dos que se quieren se dicen cualquier cosa",
             "Ay! si pudieras recordar sin rencor",
-            "En mi buzon hay un par de cartas suyas",
-            "Fueron juntandose y no tengo el valor",
-            "Todavia su amor me da descargas",
+            "En mi buzón hay un par de cartas suyas",
+            "Fueron juntándose y no tengo el valor",
+            "Todavía su amor me da descargas",
             "(Nunca tuvo higo seco junto a mi)"
           ]
         }
@@ -1778,40 +1805,40 @@
         {
           "desde": 1,
           "versos": [
+            "Que no escuchaba más.",
             "entre tanto montaje sonso",
             "tanta infidelidad.",
-            "\"Maté... y maté... y maté!.....y maté\"",
+            "\"Maté... y maté... y maté!...y maté\"",
             "Muy mucha merca, poco bongó",
-            "y el mal gusto encallo",
-            "frío de visturí....",
-            "La Ruta esta repleta",
-            "de caricaturas"
+            "y el mal gusto encalló",
+            "frío de bisturí...",
+            "La ruta está repleta"
           ]
         },
         {
-          "desde": 11,
+          "desde": 12,
           "versos": [
             "\"Maté... y maté... y maté!",
             "\"Los chicos de las columnas (dije)..",
-            "gustarian tener",
+            "gustarían tener",
             "mucha manteca y la miel de toda..",
             "tetita cruel..",
             "\"Tu careta y es injusta lobo...",
-            "la moldearon alli",
-            "en la colina mas alta, dije"
+            "la moldearon allí",
+            "en la colina más alta, dije"
           ]
         },
         {
           "desde": 5,
           "versos": [
-            "y el mal gusto encallo",
-            "frío de visturí....",
-            "La Ruta esta repleta",
+            "Muy mucha merca, poco bongó",
+            "y el mal gusto encalló",
+            "frío de bisturí...",
+            "La ruta está repleta",
             "de caricaturas",
             "que si pierden el bondi... lobo",
             "ni se van a enterar.",
-            "\"Maté... y maté... y maté!",
-            "\"Los chicos de las columnas (dije).."
+            "\"Maté... y maté... y maté!"
           ]
         }
       ],
@@ -1882,16 +1909,16 @@
       "titulo": "Ladrón de mi cerebro",
       "tramos": [
         {
-          "desde": 2,
+          "desde": 1,
           "versos": [
+            "...Datos feos, por eso brindamos",
+            "El mejor testigo se puede contradecir",
+            "Por eso brindamos...",
             "Trato hecho sobre un tapete",
             "comodines y las jotas abren",
             "Ella es bailarina de la caja musical",
             "él es el peligro,",
-            "No quiero que me digas nada",
-            "si es tan duro vivir como un duro",
-            "Si corres peligro con solo venir aquí",
-            "no me digas nada,"
+            "No quiero que me digas nada"
           ]
         }
       ],
@@ -2017,11 +2044,11 @@
         {
           "desde": 1,
           "versos": [
-            "La hormiga se le durmio",
+            "La hormiga se le durmió",
             "Dios ya no quiere que baile me dijo",
-            "Me dijo y me sofoco",
+            "Me dijo y me sofocó",
             "Vamos negrita baila hasta el fin",
-            "Vamos negrita hacelo por mi",
+            "Vamos negrita hacelo por mí",
             "La curva no se ha mojado",
             "Ni patinó mi animal",
             "Morena, vi tu camisa colgada"
@@ -2049,8 +2076,8 @@
             "se agitan y mojan",
             "Al comprar el 'pajarito'",
             "debieron preguntar, tal vez,",
-            "cuanto costaba",
-            "A  linda jaula",
+            "cuánto costaba",
+            "A linda jaula",
             "Onambolicos asteroides"
           ]
         },
@@ -2058,12 +2085,12 @@
           "desde": 17,
           "versos": [
             "Si el pajarito da la buena",
-            "van al Tortoni o al castelar",
+            "van al Tortoni o al Castelar",
             "y suman un buen",
             "baño turco",
             "El ultimo show no murió",
             "casi nadie,",
-            "se fue vacio el furgon de",
+            "se fue vacío el furgón de",
             "los fiambres"
           ]
         }
@@ -2100,7 +2127,7 @@
             "Aún ayer no ligaba el amor,",
             "y no enceraba nunca el bastón,",
             "su boca olía como un cenicero.",
-            "Tuvo un golpe de audacia y se dió",
+            "Tuvo un golpe de audacia y se dio",
             "de timbero fogoso y feroz",
             "de los que nunca muestran todo el mazo.",
             "Y hoy come la real manzana y no deja ni pepita,",
@@ -2193,24 +2220,24 @@
             "a él, que era rey de esta jungla,",
             "se le soltó un patín...",
             "Su corazón no, no era un hotel",
-            "aunque corria ese rumor",
+            "aunque corría ese rumor",
             "y hoy tiene una entre otras cruces",
             "en este bosque siempre cruel.",
-            "Como una hoja",
-            "derivó en tu mismo turbio rio."
+            "Dejó un billete que pide a gritos que lo gasten",
+            "Como una hoja"
           ]
         },
         {
           "desde": 9,
           "versos": [
+            "derivó en tu mismo turbio río.",
             "Entre amuletos y talismanes su destino desafió",
-            "si nariz crecia de tamaño, prometía más.",
+            "si nariz crecía de tamaño, prometía más.",
             "No le robaba nunca nada a nadie,",
             "a nadie en especial",
             "ganó un orzuelo de tercer ojo",
             "y su nariz sangró.",
-            "No hubo caricias para su celo moro",
-            "y ahora mira crecer las flores desde abajo."
+            "No hubo caricias para su celo moro"
           ]
         },
         {
@@ -2218,12 +2245,12 @@
           "versos": [
             "y hoy tiene una entre otras cruces",
             "en este bosque siempre cruel.",
+            "Dejó un billete que pide a gritos que lo gasten",
             "Como una hoja",
-            "derivó en tu mismo turbio rio.",
+            "derivó en tu mismo turbio río.",
             "Entre amuletos y talismanes su destino desafió",
-            "si nariz crecia de tamaño, prometía más.",
-            "No le robaba nunca nada a nadie,",
-            "a nadie en especial"
+            "si nariz crecía de tamaño, prometía más.",
+            "No le robaba nunca nada a nadie,"
           ]
         }
       ],
@@ -2245,9 +2272,9 @@
             "La vida sin problemas es matar el tiempo a lo bobo",
             "Si un dios bobeta -Bim bum bam! toca tu roncanrol lacrimógeno",
             "Estos ojos...de quién son? de quién son mis deseos de hoy?",
-            "Y éste insomnio de quién es? (Luzbelito pregunta una y otra vez...)",
+            "Y este insomnio de quién es? (Luzbelito pregunta una y otra vez...)",
             "Luzbelito sabe que su destino es de soledad",
-            "De tambien que los demas se dan cuenta de la risa que le da",
+            "De también que los demás se dan cuenta de la risa que le da",
             "Un par de culos va a patear de los que le juran más lealtad",
             "Y llorará su corazón como un nazareno del Cuzco"
           ]
@@ -2275,7 +2302,7 @@
             "que se tragan mal.",
             "por pura cortesía\".",
             "El Himno de tangópolis",
-            "le dice (como al oido...)",
+            "le dice (como al oído...)",
             "que sus aventuras"
           ]
         },
@@ -2296,7 +2323,7 @@
           "desde": 13,
           "versos": [
             "El Himno de tangópolis",
-            "le dice (como al oido...)",
+            "le dice (como al oído...)",
             "que sus aventuras",
             "pegan mal y anuncian poco.",
             "El tipo maduró pronto",
@@ -2354,7 +2381,7 @@
             "arrastrando los pies.",
             "Ni cuando robó el fuego",
             "tuvo esa rapidez.",
-            "No vino hasta éste mundo",
+            "No vino hasta este mundo",
             "a caerte en gracia a vos.",
             "Le prohibieron la manzana"
           ]
@@ -2367,15 +2394,15 @@
             "El cuerpo del delito",
             "se esconde en su corazón",
             "Luzbelito está creído",
-            "que fué él que nació en Belén.",
+            "que fue él que nació en Belén.",
             "Demonio de lengua de oro",
-            "(Dios en tan poco cortés)"
+            "(Dios es tan poco cortés)"
           ]
         },
         {
           "desde": 7,
           "versos": [
-            "No vino hasta éste mundo",
+            "No vino hasta este mundo",
             "a caerte en gracia a vos.",
             "Le prohibieron la manzana",
             "solo entonces la mordió",
@@ -2413,7 +2440,7 @@
           ]
         },
         {
-          "desde": 13,
+          "desde": 14,
           "versos": [
             "Retiran mientras van ganando.",
             "Ésa es su dulce macumba,",
@@ -2432,10 +2459,10 @@
             "Sudar no les cambia la racha, no.",
             "Llevan el juego en la sangre y van.",
             "Descarados, lindos, varoncitos de oro.",
+            "Viven temiendo despertar de sus sueños",
             "Van de vampiros de arrabal",
             "Adidas digitales",
-            "Pepsi inyectable (dame más, dame más)",
-            "Qué milagroso día el de hoy."
+            "Pepsi inyectable (dame más, dame más)"
           ]
         }
       ],
@@ -2482,14 +2509,14 @@
         {
           "desde": 3,
           "versos": [
-            "¿como bancás ese infierno?",
+            "¿cómo bancás ese infierno?",
             "Soñás la hoguera donde siempre sos la leña.",
+            "¿Cuánto tiempo más vas a estar",
             "Esclavizado así",
-            "estas hundido a fondo a fondo",
+            "estás hundido a fondo a fondo",
             "Estás tomando de más",
             "y estás tolerando todo.",
-            "Lastimas tu corazón",
-            "porque ella te ha abandonado."
+            "Lastimas tu corazón"
           ]
         },
         {
@@ -2499,10 +2526,10 @@
             "esa suave flor judoka,",
             "la va de maga zulú",
             "y combina tus venenos",
-            "haciendose la ingenioso, odiosa siempre fiel.",
+            "haciéndose la ingenioso, odiosa siempre fiel.",
             "Mientras la vida se va",
             "Ay, mientras la vida pasa",
-            "sin darte cuenta ahí estas"
+            "sin darte cuenta ahí estás"
           ]
         }
       ],
@@ -2563,39 +2590,39 @@
           "desde": 1,
           "versos": [
             "-Dame... dame tu vida.",
-            "Dame y tendras mi piedad.",
+            "Dame y tendrás mi piedad.",
             "dame la sed de tus ojos acorazados",
-            "y dame tu insolencia tambien.",
+            "y dame tu insolencia también.",
             "-Rara vez esta vida tiene sentido, amor",
-            "y asi ves que hasta mi sombra brilla",
+            "y así ves que hasta mi sombra brilla",
             "en esta ciudad.",
-            "-Caen, caen al fin, caen los disfrases"
+            "-Caen, caen al fin, caen los disfraces"
           ]
         },
         {
           "desde": 10,
           "versos": [
             "mientras unos fantasmas, fieles amigos",
-            "rien de vos y se roban tu fe.",
-            "-Vas copiando tu herida sobre un paniuelo rojo",
+            "ríen de vos y se roban tu fe.",
+            "-Vas copiando tu herida sobre un pañuelo rojo",
             "y ya sabes que jugando al borrego te van a carnear",
-            ".......dos veses.",
+            "...dos veces.",
             "-Risas en el taller del diablo",
-            "trampas para tu soniar",
-            "no vas a ser esclava del paraiso"
+            "trampas para tu soñar",
+            "no vas a ser esclava del paraíso"
           ]
         },
         {
           "desde": 5,
           "versos": [
             "-Rara vez esta vida tiene sentido, amor",
-            "y asi ves que hasta mi sombra brilla",
+            "y así ves que hasta mi sombra brilla",
             "en esta ciudad.",
-            "-Caen, caen al fin, caen los disfrases",
-            "caen desnudandote",
+            "-Caen, caen al fin, caen los disfraces",
+            "caen desnudándote",
             "mientras unos fantasmas, fieles amigos",
-            "rien de vos y se roban tu fe.",
-            "-Vas copiando tu herida sobre un paniuelo rojo"
+            "ríen de vos y se roban tu fe.",
+            "-Vas copiando tu herida sobre un pañuelo rojo"
           ]
         }
       ],
@@ -2615,18 +2642,18 @@
         {
           "desde": 1,
           "versos": [
-            "Me obseciona tu prisión",
             "Me obsesiona tu prisión",
             "¡Ay! Mariposa pontiac, ¿qué va a ser de mí?",
             "Sin tus caricias, nena, ¿qué va a ser de mí?",
             "Me vine a ver un recital de rocanrol del país",
             "Y miren toda la cacona que juntaron aquí",
             "Será que pueden calentarnos el pavito aún más, para gastarlo!",
-            "Verte feliz no es nada"
+            "Verte feliz no es nada",
+            "Es sólo un rocanrol del país"
           ]
         },
         {
-          "desde": 6,
+          "desde": 5,
           "versos": [
             "Y miren toda la cacona que juntaron aquí",
             "Será que pueden calentarnos el pavito aún más, para gastarlo!",
@@ -2656,26 +2683,26 @@
           "desde": 2,
           "versos": [
             "Ondeando, luzca el Sol o no",
+            "Banderas rojas, banderas negras",
             "De lienzo blanco, en tu corazón",
             "Perfume al filo del dolor",
             "Así, invisible",
             "Licor venéreo del amor",
             "Que está en las pieles",
-            "sedas de sedas",
-            "Que guarda nombres en tu corazón"
+            "sedas de sedas"
           ]
         },
         {
-          "desde": 6,
+          "desde": 10,
           "versos": [
-            "Licor venéreo del amor",
-            "Que está en las pieles",
-            "sedas de sedas",
             "Que guarda nombres en tu corazón",
-            "Son pájaros  de la noche",
+            "Son pájaros de la noche",
             "Que oímos cantar y nunca vemos",
             "Cuando el granizo golpeó",
-            "La campana sonó"
+            "La campana sonó",
+            "Despertó sus tristezas",
+            "Atronando sus nidos",
+            "Esperando allí nomás, en el camino"
           ]
         }
       ],
@@ -2750,7 +2777,7 @@
           "versos": [
             "Miren lo que este bicho logró",
             "al confiar en sus sueños.",
-            "Soy jocker comodín,",
+            "Soy joker comodín,",
             "en la \"Estrella del Sur\".",
             "Sacudido del árbol cayó",
             "un fruto dulce muy raro,",
@@ -2761,14 +2788,14 @@
         {
           "desde": 10,
           "versos": [
-            "Soy un jocker burlón",
+            "Soy un joker burlón",
             "de la \"Estrella del Sur\".",
             "Pida lo que usted quiera, Señor",
-            "el limite es el cielo, Señor...",
+            "el límite es el cielo, Señor...",
             "de un dios nuevo, mejor hecho",
             "y bajo nuestro pulgar.",
             "Volveré a sumergirme, Señor",
-            "en este rio loco?"
+            "en este río loco?"
           ]
         }
       ],
@@ -2844,7 +2871,7 @@
             "Va escribiendo su evangelio",
             "en los tickets de Carrefour",
             "Es el pequeño gran matón de la Internet",
-            "que no quiere estar jamas en la TV",
+            "que no quiere estar jamás en la TV",
             "Lo sobrevuela un gavilán",
             "que se hace pasar por él."
           ]
@@ -2866,14 +2893,14 @@
         {
           "desde": 4,
           "versos": [
-            "y el rió quedo, al fin, quieto.",
+            "y el río quedó, al fin, quieto.",
             "Solo un cuento fue",
-            "que ayudo a pasar un buen rato",
+            "que ayudó a pasar un buen rato",
             "Un castillo de",
-            "naipes que callo",
+            "naipes que cayó",
             "y palabras baratas.",
             "En el aire entre los dos",
-            "brillo una copa rota"
+            "brilló una copa rota"
           ]
         },
         {
@@ -2884,8 +2911,8 @@
             "fue la mala idea loca",
             "te vas a enterar por esta canción",
             "para el carioca!",
-            "No sueño mas con vos",
-            "ya cayo otra flor, del cielo",
+            "No sueño más con vos",
+            "ya cayó otra flor, del cielo",
             "te voy a robar esta canción de amor"
           ]
         },
@@ -2936,7 +2963,7 @@
             "Como eras antes, no.",
             "Me voy a ir junto a vos",
             "Bien lejos de este mundo.",
-            "LA buena felicidad",
+            "La buena felicidad",
             "Dicen que no se nota.",
             "Hoy todos somos gente del pasado",
             "Y la alucineta es que nadie quiere volver"
@@ -2958,12 +2985,12 @@
         {
           "desde": 2,
           "versos": [
-            "LA armada buscapina",
+            "La armada buscapina",
             "ahora va a pirar",
-            "acabaran sus dia de cohiba",
+            "acabarán sus días de cohiba",
             "en muerte sexy",
-            "sexy demas.",
-            "tu diablo.....",
+            "sexy de más.",
+            "tu diablo...",
             "la sole se fue",
             "de lo linda que era"
           ]
@@ -2984,13 +3011,13 @@
         {
           "desde": 2,
           "versos": [
-            "Santo fumador, de alla de La Plata",
-            "Sali del letargo veni a desfilar",
-            "Ademas, de tu sonrisa",
-            "ademas, de tus dolores",
+            "Santo fumador, de allá de La Plata",
+            "Salí del letargo, vení a desfilar",
+            "Además, de tu sonrisa",
+            "además, de tus dolores",
             "vas a copiar del templo del Momo,",
             "Un amor salvaje y al pulso del trip.",
-            "Tambien hay pastel de ponsoña salada",
+            "También hay pastel de ponzoña salada",
             "Licor y baladas para embaucar..."
           ]
         },
@@ -2999,12 +3026,12 @@
           "versos": [
             "aquel rubio que se tragaba cien lucas",
             "hace lo que puede para vivir",
-            "ademas, si!... de como mentir",
+            "además, sí!... de cómo mentir",
             "vas a copiar desde Momo-Sampler",
             "viejas medicinas para soñar...",
             "Vienen tambaleando, gallos sofocados",
             "y la 'quetejedi' prepara el festín.",
-            "(a veces funciona, otra veces no)"
+            "(a veces funciona, otras veces no)"
           ]
         }
       ],
@@ -3041,7 +3068,7 @@
             "ya se le ha mojado todo el serrín",
             "Ya ya, es todo, ya ya no quiere esperar su suerte más",
             "Va bombeando su guita en trolas coquetas",
-            "que llenan de mentiras se oreja desde un celular",
+            "que llenan de mentiras su oreja desde un celular",
             "En ese bulo que no cierra sus puertas, allí está su cuartel",
             "Flota en un baño de burbujas en su loquero de amor",
             "Ta-tartamudea y cubre su rabo con un gran toallón"
@@ -3076,14 +3103,14 @@
         {
           "desde": 1,
           "versos": [
-            "entre sopores,modorras ciegas",
+            "entre sopores, modorras ciegas",
             "y oscuridad de bodega sin luz",
             "va esa murga desencantada",
-            "que lleva siglos asi",
+            "que lleva siglos así",
             "putas serenas que son tan lindas",
             "que dan miedo cuando las miras",
             "para vos ellas son capaces",
-            "de erirte con su dolor"
+            "de herirte con su dolor"
           ]
         },
         {
@@ -3092,9 +3119,9 @@
             "putas serenas que son tan lindas",
             "que dan miedo cuando las miras",
             "para vos ellas son capaces",
-            "de erirte con su dolor",
+            "de herirte con su dolor",
             "destino armado por bingo tongo",
-            "(tanta medula que enveneno)",
+            "(tanta médula que envenenó)",
             "un bobo lava y un tonto enjuaga",
             "y la murga nos vuelve a gritar..."
           ]
@@ -3134,9 +3161,9 @@
             "Y ecos de Reputalandia trip",
             "No marcho en mi vieja murga",
             "(En las calles no me muestro más)",
-            "Entán mis muertos tan, tan lejos!",
+            "Están mis muertos tan, tan lejos!",
             "De la pantalla en que vos te mirás",
-            "El higado crece, el cerebro envejece"
+            "El hígado crece, el cerebro envejece"
           ]
         },
         {
@@ -3200,7 +3227,7 @@
             "Y también para su tren fantasma",
             "Con la boquita seca",
             "Será el propio buen dios",
-            "Quien toca asi el tambior",
+            "Quien toca así el tambor",
             "Y que ahuyenta su clientela",
             "Y la aflige con tristezas"
           ]
@@ -3222,12 +3249,12 @@
         {
           "desde": 1,
           "versos": [
-            "puteando por lo bajo se marcho",
-            "dejo sonando como confesion",
+            "puteando por lo bajo se marchó",
+            "dejó sonando como confesión",
             "Sin bulchitear a nobody, man",
             "una corazonada fue esta vez...",
             "lo puso en la ruta...(bie bie!)",
-            "con pases de chabona y lagrimas.",
+            "con pases de chabona y lágrimas.",
             "Con un platino de American Express",
             "trucho, pero un lindo 'camaleon'."
           ]
@@ -3235,27 +3262,27 @@
         {
           "desde": 9,
           "versos": [
-            "Se despidio del negro Burgundy",
-            "pero ensueguida le bajo el pulgar",
-            "brindo tambien con el flaco Merlin",
-            "y vacaciones dio a su corazon...",
+            "Se despidió del negro Burgundy",
+            "pero enseguida le bajó el pulgar",
+            "brindó también con el flaco Merlín",
+            "y vacaciones dio a su corazón...",
             "No hay quien le quite a ese gallo el espolon!",
             "Que ruede la bola! El 'zumba' se va! (bie bie!).",
             "Bendita sea su vieja pick-up",
-            "lo hecho de la cabina y se desvio"
+            "lo echó de la cabina y se desvió"
           ]
         },
         {
           "desde": 5,
           "versos": [
             "lo puso en la ruta...(bie bie!)",
-            "con pases de chabona y lagrimas.",
+            "con pases de chabona y lágrimas.",
             "Con un platino de American Express",
             "trucho, pero un lindo 'camaleon'.",
-            "Se despidio del negro Burgundy",
-            "pero ensueguida le bajo el pulgar",
-            "brindo tambien con el flaco Merlin",
-            "y vacaciones dio a su corazon..."
+            "Se despidió del negro Burgundy",
+            "pero enseguida le bajó el pulgar",
+            "brindó también con el flaco Merlín",
+            "y vacaciones dio a su corazón..."
           ]
         }
       ],
@@ -3276,7 +3303,7 @@
           "desde": 1,
           "versos": [
             "Vos bola de mierda",
-            "Ya no hay mas propina",
+            "Ya no hay más propina",
             "Un borracho malo,",
             "Carne que camina",
             "Parida con un pedo triste.",
@@ -3302,14 +3329,14 @@
         {
           "desde": 1,
           "versos": [
-            "si ali baba se va!",
-            "todo en su sitio asi",
+            "si Alí Babá se va!",
+            "todo en su sitio así",
             "son tres tiros a un peso",
             "y la guita es miel...",
             "sos como el fuego en un cañaveral!",
-            "un kamikase que amenisa la funcion!",
-            "tarde en la noche plaza constitucion!",
-            "hay sangre rancia de trmontina tajeador!......."
+            "un kamikaze que ameniza la función!",
+            "tarde en la noche plaza Constitución!",
+            "hay sangre rancia de tramontina tajeador!..."
           ]
         }
       ],
@@ -3382,10 +3409,10 @@
         {
           "desde": 1,
           "versos": [
-            "mira vos que tan lejos llego",
-            "va por un golpe mas de borbon",
+            "mira vos que tan lejos llegó",
+            "va por un golpe más de borbón",
             "y a la plaza Irlanda a guapear",
-            "roseado con kenzo yangler",
+            "rociado con kenzo yangler",
             "moldeado por internova",
             "desayuno en la cama con dios",
             "para el chino chipero que es",
@@ -3410,10 +3437,10 @@
           "versos": [
             "lo acarician... Es feliz",
             "Los tiros no duelen mucho",
-            "el sabe que solo arden",
+            "él sabe que solo arden",
             "meta conga risa y cascabel",
             "con la manga seca su nariz",
-            "mandinga lo pone asi",
+            "mandinga lo pone así",
             "siniestro pero gentil",
             "una sombra chinesca que"
           ]

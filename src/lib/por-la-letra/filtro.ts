@@ -45,8 +45,9 @@ import { normalizarDuro } from '../texto.ts';
  * y hay versos que no pueden abrir un tramo (`arranques.ts`).
  *
  * **v11 (2026-12-23):** `notas.ts` saca tambien el credito del transcriptor y la marca de seccion suelta.
+ * **v12:** los versos salen con la ortografia corregida (`cancionero/tipeo.ts`).
  */
-export const VERSION_FILTRO = 11;
+export const VERSION_FILTRO = 12;
 
 export interface VersoDelTema {
   readonly texto: string;

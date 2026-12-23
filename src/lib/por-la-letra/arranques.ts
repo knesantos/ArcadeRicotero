@@ -1,9 +1,12 @@
+import { corregirTipeo } from '../cancionero/tipeo.ts';
+
 /**
  * Versos que no pueden abrir un tramo (`D-114`): son la segunda mitad de una frase, y como primer
  * verso de la escalera no se entienden. Elegidos leyendo los tramos con su renglón de antes.
  * Adentro de un tramo se quedan.
  */
-export const NO_ABREN: ReadonlySet<string> = new Set([
+export const NO_ABREN: ReadonlySet<string> = new Set(
+  [
   'te va a gustar.',
   "¿porque, si es su rock'n roll?",
   'recuperando palitos, corriendo a lo bobo',
@@ -93,13 +96,16 @@ export const NO_ABREN: ReadonlySet<string> = new Set([
   'De la pantalla en que vos te mirás',
   'De cucharangos que hacen temblar',
   'Sin que la trampera la aplaste',
-]);
+  ].map(corregirTipeo),
+);
 
 /** Versos que la fuente trae comidos (les falta el principio): no van en ningún banco (`D-114`). */
-export const VERSOS_COMIDOS: ReadonlySet<string> = new Set([
+export const VERSOS_COMIDOS: ReadonlySet<string> = new Set(
+  [
   'as, lo tuyo no es el Rock',
   'en un manantial frí dije',
   'dudas? RMT y para vos sol i love you',
   // Casi canta el título entero de «Todo preso es político».
   'si tu preso es politico uoooooooo',
-]);
+  ].map(corregirTipeo),
+);

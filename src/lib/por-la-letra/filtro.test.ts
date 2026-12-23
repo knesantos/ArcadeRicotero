@@ -126,7 +126,8 @@ test('VERSION_FILTRO acompana cada endurecimiento de CNT-11', () => {
   // Subio a 8 (`D-114`) con las anotaciones de `cancionero/notas.ts` y los arranques vetados.
   // Subio a 9: el primer verso no canta el titulo, y afuera el verso comido.
   // Subio a 11: afuera el credito del transcriptor y las marcas de seccion sueltas (`notas.ts`).
-  assert.equal(VERSION_FILTRO, 11);
+  // Subio a 12: los versos salen con la ortografia corregida (`tipeo.ts`).
+  assert.equal(VERSION_FILTRO, 12);
 });
 
 test('FIND-30: el ruido que se colaba por una palabra suelta ahora se caza', () => {
@@ -164,7 +165,7 @@ test('y el endurecimiento no se lleva puesto ningun verso cantado', () => {
 // Queda dicho: en `pierre-el-vitricida` la fuente canta «es un viticida...», que casi es el título
 // sin ser ninguna de sus palabras, y es el único arranque sin «Pierre» que tiene el tema.
 test('D-114: el primer verso de cada tramo no canta el título', () => {
-  const sinPeso = new Set('el la los las un una lo del de a en con por y no yo me te mi todo es era ella esta esa'.split(' '));
+  const sinPeso = new Set('el la los las un una lo del de a en con por y no yo me te mi tu todo es era ella esta esa'.split(' '));
   const palabras = (s: string) =>
     (s.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').match(/[a-z0-9]+/g) ?? []).map((p) => p.replace(/(?<=.{3})s$/, ''));
   const banco = JSON.parse(readFileSync(new URL('../../data/por-la-letra.json', import.meta.url), 'utf8')) as {
