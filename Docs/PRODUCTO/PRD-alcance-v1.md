@@ -2059,6 +2059,11 @@ quiere otra («otra noche») y qué se descartó para estabilizarlo, con el porq
 
 ### Regla 3 — Nada se acumula entre noches, y nada se guarda entre visitas
 
+> **[Enmendada 2026-12-23 por `D-117`.]** El piso pasó a ocho escenas por celda y la isla **sí recuerda entre
+> visitas** qué escenas, líneas que cantan y bajadas ya mostró (`arcade.dos-ejes.vistos`, en el teléfono). Ocho
+> noches seguidas no repiten ninguna escena, aunque se recargue. Sigue en pie lo demás: no se guarda qué se eligió ni
+> qué manera salió, no hay historial y la pantalla no lo cuenta.
+
 - **La visita es la página abierta.** La isla recuerda qué escenas sirvió **en memoria**
   (`vistos`). Se pierde al recargar o al entrar por otra ruta —de una postal al juego, por
   ejemplo—. **Una recarga es otra visita** y puede traer escenas que ya salieron: no es un
