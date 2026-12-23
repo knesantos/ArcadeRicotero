@@ -126,6 +126,12 @@ test('US-03: el piso de 15 versos jugables sigue cumplido', () => {
   // `BR-01` necesita con que abrir la partida. Sin un solo facil, `armarRonda` tira.
   const faciles = jugables.filter((i) => i.dificultad === 'facil').length;
   assert.ok(faciles >= 1, 'US-03 no tiene ningun verso facil: BR-01 no puede abrir la partida');
+
+  // `D-113`: para poder jugarlo muchas veces sin que vuelva lo mismo.
+  assert.ok(jugables.length >= 300, `D-113 pide 300 versos jugables y hay ${jugables.length}`);
+  for (const [nivel, hay] of Object.entries(contar(jugables.map((i) => i.dificultad)))) {
+    assert.ok(hay >= 90, `D-113 pide 90 versos en ${nivel} y hay ${hay}`);
+  }
 });
 
 /**
