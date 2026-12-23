@@ -60,6 +60,8 @@ const FICHAS: Record<string, readonly FuentePublica[]> = {
   'RES-22': [LIBRO],
   'RES-47': [wiki('Indio_Solari_y_los_Fundamentalistas_del_Aire_Acondicionado')],
   'RES-64': [wiki('Skay_Beilinson')],
+  // Sin enlace: el repo no lleva URLs de setlist.fm en el código (`RES-73.1`).
+  'RES-74': [{ nombre: 'setlist.fm' }],
   'RES-100': [BANDA],
   'RES-101': [BANDA],
   'RES-102': [BANDA],
@@ -68,11 +70,16 @@ const FICHAS: Record<string, readonly FuentePublica[]> = {
     { nombre: 'La Nación', url: 'https://www.lanacion.com.ar/espectaculos/luzbelito-un-espejo-dramatico-para-vernos-nid168752/' },
   ],
   'RES-303': [WIKI_DE_FANS],
+  'RES-310': [BANDA],
   'RES-312': [BANDA, WIKI_DE_FANS],
+  'RES-313': [BANDA],
   'RES-318': [WIKI_DE_FANS],
   'RES-319': [wiki('Sergio_Dawi'), WIKI_DE_FANS],
+  'RES-320': [wiki('Willy_Crook')],
   'RES-321': [WIKI_DE_FANS],
   'RES-322': [WIKI_DE_FANS],
+  'RES-323': [BANDA],
+  'RES-325': [wiki('Enrique_Symns')],
   'RES-328': [WIKI_DE_FANS],
   'RES-329': [LIBRO],
   'RES-333': [BANDA],
@@ -89,7 +96,33 @@ const FICHAS: Record<string, readonly FuentePublica[]> = {
       url: 'https://www.mdzol.com/mundo/la-historia-como-una-vaca-muerta-cuba-termino-siendo-cancion-los-redondos-n1538179',
     },
   ],
+  'RES-362': [
+    {
+      nombre: 'Infobae',
+      url: 'https://www.infobae.com/cultura/2021/07/02/como-nacieron-los-redondos-los-anos-siniestros-las-primeras-grabaciones-y-el-circo-arriba-del-escenario/',
+    },
+  ],
   'RES-383': [{ nombre: '«Fuimos reyes»' }],
+  // Los discos solistas (`por-fuera.json`): el artículo del conjunto, no uno por disco.
+  'RES-420': [wiki('Indio_Solari_y_los_Fundamentalistas_del_Aire_Acondicionado')],
+  'RES-421': [wiki('Indio_Solari_y_los_Fundamentalistas_del_Aire_Acondicionado')],
+  'RES-422': [wiki('Indio_Solari_y_los_Fundamentalistas_del_Aire_Acondicionado')],
+  'RES-423': [wiki('Anexo:Discograf%C3%ADa_de_Skay_Beilinson')],
+  'RES-424': [wiki('Anexo:Discograf%C3%ADa_de_Skay_Beilinson')],
+  'RES-425': [wiki('Anexo:Discograf%C3%ADa_de_Skay_Beilinson')],
+  'RES-426': [wiki('Anexo:Discograf%C3%ADa_de_Skay_Beilinson')],
+  'RES-427': [
+    {
+      nombre: 'Rolling Stone',
+      url: 'https://es.rollingstone.com/arg-lalo-mir-abre-sus-archivos-y-comparte-las-cintas-originales-del-primer-demo-de-los-redondos',
+    },
+  ],
+  'RES-430': [
+    {
+      nombre: 'Forbes Argentina',
+      url: 'https://www.forbesargentina.com/lifestyle/audios-indio-solari-publico-dos-temas-ineditos-luzbelito-n8609',
+    },
+  ],
 };
 
 /**

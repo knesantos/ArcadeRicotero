@@ -84,9 +84,38 @@ export interface Dato {
   readonly enlaces?: readonly FuentePublica[];
   /** Una línea que se lee al revelar, si el dato la trae. */
   readonly explicacion?: string;
+  /** Los números creíbles para esta pregunta: la mesa no pone nada afuera (`D-116`). */
+  readonly rango: readonly [number, number];
+  /** Cuántas letras pueden sumar los dos sujetos de un duelo sin que la pregunta se pase. */
+  readonly cupo?: number;
+  /** Solo va de a dos: el número suelto no se entiende (las palabras de una letra). */
+  readonly soloPar?: boolean;
   /** Solo las palabras: qué formas se contaron y en qué temas aparecen. */
   readonly formas?: readonly string[];
   readonly temas?: readonly TemaDeLaLista[];
+}
+
+/** Lo que se repite entre cientos de datos: viaja una vez por molde y no una vez por dato. */
+export type Molde = Pick<Dato, 'familia' | 'medida' | 'escala' | 'unidad' | 'techo' | 'rango' | 'cupo' | 'soloPar' | 'fuente' | 'enlaces'>;
+
+/** El dato como viaja: su molde por número y, si es una palabra, sus temas por slug (`CTR-20.8`). */
+export type DatoEmpacado = Omit<Dato, keyof Molde | 'temas'> & {
+  readonly m: number;
+  readonly temas?: readonly string[];
+};
+
+export interface PozoEmpacado {
+  readonly datos: readonly DatoEmpacado[];
+  readonly moldes: readonly Molde[];
+  readonly titulos: Readonly<Record<string, string>>;
+}
+
+export function desempacar(p: PozoEmpacado): Dato[] {
+  return p.datos.map(({ m, temas, ...dato }) => ({
+    ...dato,
+    ...p.moldes[m]!,
+    ...(temas ? { temas: temas.map((slug) => ({ slug, titulo: p.titulos[slug]! })) } : {}),
+  }));
 }
 
 export type Eleccion = 'mas' | 'menos';
@@ -112,6 +141,15 @@ export interface EstadoPartida {
   terminada: boolean;
   /** `true` si terminó porque no quedaban preguntas, no por un error. */
   ganada: boolean;
+  /** Lo que salió hace poco en este aparato: entra último (`D-111`). */
+  readonly recientes: ReadonlySet<string>;
+  /** Las familias con que arrancaron las últimas partidas. */
+  readonly arranques: readonly Familia[];
+}
+
+export interface Memorias {
+  readonly recientes?: ReadonlySet<string>;
+  readonly arranques?: readonly Familia[];
 }
 
 /** El valor de la referencia, sea de la clase que sea. */
@@ -126,13 +164,75 @@ export function valorDeReferencia(r: Referencia): number {
  */
 export const CHANCE_DE_PAR = 0.75;
 
-export function nuevaPartida(pozo: readonly Dato[]): EstadoPartida {
+/**
+ * La clase de pregunta dentro de una familia: la medida compartida, o "propia" para los datos
+ * sueltos de la banda. Primero se sortea la clase y después el dato.
+ */
+export function grupoDe(dato: Dato): string {
+  return /^MM-\d+$/.test(dato.medida) ? 'propia' : dato.medida;
+}
+
+/**
+ * Cuánto más grande tiene que ser una letra que la otra para preguntar cuál usa más palabras.
+ * Es lo que menos se puede saber, así que solo diferencias que se notan.
+ */
+export const RAZON_SOLO_PAR = 1.5;
+
+/** Y sale menos de lo que le tocaría por cantidad: cerca de la mitad. */
+export const PESO_DE_LA_CLASE: Readonly<Record<string, number>> = { 'palabras-letra': 0.3 };
+
+function sirveDeRival(dato: Dato, otro: Dato, racha: number): boolean {
+  if (otro.id === dato.id || otro.medida !== dato.medida) return false;
+  if (dato.cupo !== undefined && (dato.sujeto?.length ?? 0) + (otro.sujeto?.length ?? 0) > dato.cupo) return false;
+  // Las letras no siguen la escalera: con la diferencia chica no hay quien lo sepa.
+  if (dato.soloPar) return Math.max(dato.valor, otro.valor) >= Math.min(dato.valor, otro.valor) * RAZON_SOLO_PAR;
+  return lejosParaPar(dato.valor, otro.valor, dato.escala, racha);
+}
+
+/**
+ * El dato de la familia que tocó. La clase de pregunta pesa la raíz de lo que le queda sin
+ * ver: 105 temas no tapan a 8 discos, y 8 discos no salen tanto como para repetirse.
+ */
+function sacarDato(deLaFamilia: readonly Dato[], recientes: ReadonlySet<string>, azar: Azar): Dato {
+  const frescos = deLaFamilia.filter((d) => !recientes.has(d.id));
+  const candidatos = frescos.length > 0 ? frescos : deLaFamilia;
+  const grupos = new Map<string, Dato[]>();
+  for (const d of candidatos) {
+    const g = grupoDe(d);
+    const lista = grupos.get(g);
+    if (lista) lista.push(d);
+    else grupos.set(g, [d]);
+  }
+  const listas = [...grupos.values()];
+  const peso = (l: readonly Dato[]) => Math.sqrt(l.length) * (PESO_DE_LA_CLASE[grupoDe(l[0]!)] ?? 1);
+  let resto = azar() * listas.reduce((suma, l) => suma + peso(l), 0);
+  for (const lista of listas) {
+    resto -= peso(lista);
+    if (resto < 0) return alAzar(lista, azar);
+  }
+  return alAzar(listas[listas.length - 1]!, azar);
+}
+
+/** Cuántas familias de arranque se recuerdan para no empezar igual. */
+export const ARRANQUES_QUE_NO_SE_REPITEN = 3;
+
+export function nuevaPartida(pozo: readonly Dato[], memorias: Memorias = {}): EstadoPartida {
   const ids = new Set<string>();
   for (const d of pozo) {
     if (ids.has(d.id)) throw new Error(`dato repetido en el pozo: ${d.id}`);
     ids.add(d.id);
   }
-  return { pozo, usados: new Set(), racha: 0, ultimaFamilia: null, bolsa: [], terminada: false, ganada: false };
+  return {
+    pozo,
+    usados: new Set(),
+    racha: 0,
+    ultimaFamilia: null,
+    bolsa: [],
+    terminada: false,
+    ganada: false,
+    recientes: memorias.recientes ?? new Set(),
+    arranques: memorias.arranques ?? [],
+  };
 }
 
 function alAzar<T>(lista: readonly T[], azar: Azar): T {
@@ -173,7 +273,9 @@ function sacarFamilia(estado: EstadoPartida, conDatos: readonly Familia[], azar:
  */
 export function siguientePaso(estado: EstadoPartida, azar: Azar): Paso | null {
   if (estado.terminada) return null;
-  const libres = estado.pozo.filter((d) => !estado.usados.has(d.id));
+  const sinUsar = estado.pozo.filter((d) => !estado.usados.has(d.id));
+  // Un dato que solo va de a dos necesita con quién.
+  const libres = sinUsar.filter((d) => !d.soloPar || sinUsar.some((o) => sirveDeRival(d, o, estado.racha)));
   if (libres.length === 0) {
     estado.terminada = true;
     estado.ganada = true;
@@ -182,22 +284,30 @@ export function siguientePaso(estado: EstadoPartida, azar: Azar): Paso | null {
 
   // 1 y 2: primero la familia, del mazo; después el dato, dentro de ella.
   const conDatos = FAMILIAS.filter((f) => libres.some((d) => d.familia === f));
-  const familia = sacarFamilia(estado, conDatos, azar);
+  let familia = sacarFamilia(estado, conDatos, azar);
+  // Que la partida no arranque como las anteriores: la familia que repite vuelve a la bolsa.
+  if (estado.usados.size === 0) {
+    for (let i = 0; i < estado.bolsa.length && estado.arranques.includes(familia); i++) {
+      estado.bolsa.push(familia);
+      familia = estado.bolsa.shift()!;
+    }
+  }
 
-  const dato = alAzar(
+  const dato = sacarDato(
     libres.filter((d) => d.familia === familia),
+    estado.recientes,
     azar,
   );
 
   // El par: otro dato libre de la misma medida, a la distancia del escalón.
-  const rivales = libres.filter(
-    (d) => d.id !== dato.id && d.medida === dato.medida && lejosParaPar(dato.valor, d.valor, dato.escala, estado.racha),
-  );
+  const posibles = sinUsar.filter((d) => sirveDeRival(dato, d, estado.racha));
+  const frescos = posibles.filter((d) => !estado.recientes.has(d.id));
+  const rivales = frescos.length > 0 ? frescos : posibles;
   let referencia: Referencia;
-  if (rivales.length > 0 && azar() < CHANCE_DE_PAR) {
+  if (rivales.length > 0 && (dato.soloPar || azar() < CHANCE_DE_PAR)) {
     referencia = { clase: 'par', dato: alAzar(rivales, azar) };
   } else {
-    referencia = { clase: 'numero', valor: referenciaNumero(dato.valor, dato.escala, estado.racha, azar, dato.techo) };
+    referencia = { clase: 'numero', valor: referenciaNumero(dato.valor, dato.escala, estado.racha, azar, dato.techo, dato.rango) };
   }
 
   estado.usados.add(dato.id);

@@ -12,9 +12,31 @@
 import { readFileSync } from 'node:fs';
 import { leerDiscos, leerDuraciones, leerTemas, slugDeTitulo } from '../letra/temas.ts';
 import { TITULO_DEL_DISCO } from '../letra/discos.ts';
-import { armarCorpus, type TemaContable } from './conteo.ts';
+import { armarCorpus, lineasCantadas, palabrasDe, type TemaContable } from './conteo.ts';
 import { pozoDeLaIsla, type BancoCrudo, type ConteoDeSetlist, type Fuentes, type Plantillas, type PozoDeLaIsla } from './datos.ts';
 import { PLANTILLAS } from './copy.ts';
+
+interface PorFuera {
+  readonly bandas: readonly {
+    readonly origen?: string;
+    readonly nombre: string;
+    readonly discos: readonly {
+      readonly slug: string;
+      readonly titulo: string;
+      readonly anio: number;
+      readonly res: string;
+      readonly temas: readonly unknown[];
+    }[];
+  }[];
+}
+
+/** Los discos solistas, nombrados por quien los firma. */
+function leerSolistas(): Fuentes['solistas'] {
+  return leerJson<PorFuera>('src/data/por-fuera.json').bandas.flatMap((banda) => {
+    const de = banda.nombre.startsWith('Indio') ? 'del Indio' : 'de Skay';
+    return banda.discos.map((d) => ({ slug: d.slug, titulo: d.titulo, de, anio: d.anio, temas: d.temas.length, res: d.res }));
+  });
+}
 
 function leerJson<T>(ruta: string): T {
   return JSON.parse(readFileSync(ruta, 'utf-8')) as T;
@@ -44,6 +66,14 @@ export function fuentesDelSitio(banco: BancoCrudo = leerBanco()): Fuentes {
     tituloDeSlug: new Map(temas.map((t) => [slugDeTitulo(t.titulo), t.titulo])),
     corpus: armarCorpus(cancionero.temas),
     totalDeTemas: temas.length,
+    solistas: leerSolistas(),
+    letras: cancionero.temas
+      .filter((t) => t.contenido === 'letra')
+      .map((t) => ({
+        slug: t.slug,
+        titulo: t.titulo,
+        palabras: new Set(lineasCantadas(t).flatMap(palabrasDe)).size,
+      })),
   };
 }
 
