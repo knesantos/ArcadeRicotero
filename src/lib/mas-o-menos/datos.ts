@@ -21,7 +21,7 @@
  */
 
 import { fuentesPublicas } from '../fuentes-publicas.ts';
-import type { Dato, Familia, TemaDeLaLista } from './partida.ts';
+import type { Dato, DatoEmpacado, Familia, Molde, PozoEmpacado, TemaDeLaLista } from './partida.ts';
 import type { Escala } from './referencia.ts';
 import { temasDe, type Corpus } from './conteo.ts';
 import { slugDeTitulo } from '../texto.ts';
@@ -75,8 +75,27 @@ export interface DiscoConAnio {
 }
 
 export interface TemaConSegundos {
+  readonly disco: string;
   readonly titulo: string;
   readonly segundos: number | null;
+}
+
+/** Un disco de estudio del Indio o de Skay (`src/data/por-fuera.json`). */
+export interface DiscoSolista {
+  readonly slug: string;
+  readonly titulo: string;
+  /** Cómo se lo nombra: "del Indio" o "de Skay". */
+  readonly de: string;
+  readonly anio: number;
+  readonly temas: number;
+  readonly res: string;
+}
+
+/** La letra de un tema, contada: cuántas palabras distintas tiene. */
+export interface LetraContada {
+  readonly slug: string;
+  readonly titulo: string;
+  readonly palabras: number;
 }
 
 export interface FilaDeSetlist {
@@ -100,8 +119,7 @@ export interface ConteoDeSetlist {
  * rótulo necesita — el enlace y la fecha de setlist.fm (`RNF-CTR-19-A`) y cuántos temas se
  * contaron para las palabras (`RNF-CTR-20-C`).
  */
-export interface PozoDeLaIsla {
-  readonly datos: readonly Dato[];
+export interface PozoDeLaIsla extends PozoEmpacado {
   readonly enVivo: { readonly pagina: string; readonly consultado: string; readonly setlistsCargados: number } | null;
   readonly palabras: { readonly contados: number; readonly total: number } | null;
 }
@@ -125,6 +143,43 @@ export interface Plantillas {
     readonly pregunta: (tema: string) => string;
     readonly fuente: string;
   };
+  /** El año del disco que trae un tema. */
+  readonly anioTema: {
+    readonly pregunta: (tema: string) => string;
+    readonly fuente: string;
+  };
+  readonly duracionDisco: {
+    readonly pregunta: (disco: string) => string;
+    readonly fuente: string;
+  };
+  readonly temaLargo: {
+    readonly pregunta: (disco: string) => string;
+    readonly fuente: string;
+    readonly explicacion: (tema: string) => string;
+  };
+  readonly temasLargos: {
+    readonly pregunta: (disco: string) => string;
+    readonly fuente: string;
+    readonly unidad: readonly [string, string];
+  };
+  readonly topeDisco: {
+    readonly pregunta: (disco: string) => string;
+    readonly explicacion: (tema: string) => string;
+  };
+  readonly anioSolista: {
+    readonly pregunta: (disco: string) => string;
+  };
+  readonly temasSolista: {
+    readonly pregunta: (disco: string) => string;
+    readonly unidad: readonly [string, string];
+  };
+  readonly palabrasLetra: {
+    readonly pregunta: (tema: string) => string;
+    readonly fuente: string;
+    readonly unidad: readonly [string, string];
+  };
+  /** Cómo se nombra un disco solista de referencia: «Porco Rex», del Indio. */
+  readonly sujetoSolista: (titulo: string, de: string) => string;
   readonly enVivo: {
     readonly pregunta: (tema: string) => string;
     readonly fuente: (setlistsCargados: number) => string;
@@ -151,6 +206,8 @@ export interface Fuentes {
   readonly corpus: Corpus;
   /** Los temas de la discografía (105, `RES-20`), para decir cuántos se contaron de cuántos. */
   readonly totalDeTemas: number;
+  readonly solistas: readonly DiscoSolista[];
+  readonly letras: readonly LetraContada[];
 }
 
 // ─── Las reglas de qué entra ──────────────────────────────────────────────────────────
@@ -183,10 +240,39 @@ export const MINIMO_EN_VIVO = 3;
 /** Una palabra en un solo tema no tiene lado "menos" (`CTR-20.3`). */
 export const MINIMO_DE_TEMAS_POR_PALABRA = 2;
 
+/**
+ * Discos solistas cuya cantidad de temas no es un número solo: *A través del mar de los
+ * sargazos* (12 o 13 según la fuente) y *Espejismos*, que `RES-47` anota como compilado.
+ */
+export const FUERA_DE_TEMAS_SOLISTA: readonly string[] = ['a-traves-del-mar-de-los-sargazos', 'espejismos'];
+
+/**
+ * Discos que no entran a las sumas de duraciones: a *Cordero atado* le faltan las del vol. 2
+ * (`RES-20`), y *Gulp!* tiene el track oculto (11 o 12 temas).
+ */
+export const FUERA_DE_DURACIONES: readonly string[] = ['gulp', 'cordero-atado'];
+
+/** "Más de cuatro minutos". */
+export const SEGUNDOS_DE_UN_TEMA_LARGO = 240;
+
+/** Una letra de muy pocas palabras (un instrumental con un grito) no se compara. */
+export const MINIMO_DE_PALABRAS_POR_LETRA = 30;
+
 /** Una medida `MM-NN` es la del propio dato; un nombre es compartida y va en par (`CTR-20.2`). */
 export function esMedidaPropia(medida: string): boolean {
   return /^MM-\d{2,3}$/.test(medida);
 }
+
+/** Las medidas que salen de los tracklists de `RES-20`. */
+const DE_LOS_TRACKLISTS = [
+  'anio-disco',
+  'temas-disco',
+  'duracion',
+  'anio-tema',
+  'duracion-disco',
+  'tema-largo',
+  'temas-largos',
+];
 
 function derivado(
   id: string,
@@ -210,7 +296,7 @@ function derivado(
     escala,
     fuente,
     // Los que salen de los tracklists enlazan la misma fuente que su ficha.
-    ...(['anio-disco', 'temas-disco', 'duracion'].includes(medida) ? { enlaces: fuentesPublicas('RES-20') } : {}),
+    ...(DE_LOS_TRACKLISTS.includes(medida) ? { enlaces: fuentesPublicas('RES-20') } : {}),
     ...(unidad ? { unidad } : {}),
     ...(techo !== undefined ? { techo } : {}),
   };
@@ -339,15 +425,115 @@ export function armarPozo(f: Fuentes, p: Plantillas): Dato[] {
     });
   }
 
+  // El año del disco que trae cada tema: la misma ficha, preguntada por el lado del tema.
+  const anioDe = new Map(f.discos.map((d) => [d.disco, d.anio]));
+  for (const t of f.duraciones) {
+    pozo.push(
+      derivado(`tema-anio-${slugDeTitulo(t.titulo)}`, 'los-discos', 'anio-tema', p.anioTema.pregunta(t.titulo), t.titulo, anioDe.get(t.disco)!, 'anio', p.anioTema.fuente),
+    );
+  }
+
+  // Lo que se saca de sumar y mirar las duraciones de cada disco.
+  for (const disco of f.discos) {
+    if (FUERA_DE_DURACIONES.includes(disco.disco)) continue;
+    const titulo = f.titulosDeDisco[disco.disco] ?? disco.disco;
+    const suyos = f.duraciones.filter((t) => t.disco === disco.disco);
+    if (suyos.some((t) => t.segundos === null)) throw new Error(`${disco.disco}: le faltan duraciones`);
+    const total = suyos.reduce((suma, t) => suma + t.segundos!, 0);
+    pozo.push(
+      derivado(`disco-dura-${disco.disco}`, 'los-discos', 'duracion-disco', p.duracionDisco.pregunta(titulo), titulo, total, 'segundos', p.duracionDisco.fuente),
+    );
+    const largo = suyos.reduce((a, b) => (b.segundos! > a.segundos! ? b : a));
+    pozo.push({
+      ...derivado(`largo-${disco.disco}`, 'los-discos', 'tema-largo', p.temaLargo.pregunta(titulo), titulo, largo.segundos!, 'segundos', p.temaLargo.fuente),
+      explicacion: p.temaLargo.explicacion(largo.titulo),
+    });
+    const largos = suyos.filter((t) => t.segundos! > SEGUNDOS_DE_UN_TEMA_LARGO).length;
+    if (largos >= 2) {
+      pozo.push(
+        derivado(`largos-${disco.disco}`, 'los-discos', 'temas-largos', p.temasLargos.pregunta(titulo), titulo, largos, 'entero', p.temasLargos.fuente, p.temasLargos.unidad),
+      );
+    }
+  }
+
+  // El tema de cada disco que más aparece en las listas. Si el disco tiene un tema de conteo
+  // ambiguo, no entra: el más anotado podría ser ese.
+  const discoDe = new Map(f.duraciones.map((t) => [slugDeTitulo(t.titulo), t.disco]));
+  const ambiguos = new Set([...fuera].map((slug) => discoDe.get(slug)));
+  for (const disco of f.discos) {
+    if (ambiguos.has(disco.disco)) continue;
+    const filas = f.setlist.temas.filter((x) => x.slug && discoDe.get(x.slug) === disco.disco);
+    if (filas.length === 0) continue;
+    const tope = filas.reduce((a, b) => (b.veces > a.veces ? b : a));
+    if (tope.veces < MINIMO_EN_VIVO) continue;
+    const titulo = f.titulosDeDisco[disco.disco] ?? disco.disco;
+    pozo.push({
+      ...derivado(`tope-${disco.disco}`, 'los-discos', 'tope-disco', p.topeDisco.pregunta(titulo), titulo, tope.veces, 'entero', fuenteEnVivo, p.enVivo.unidad, f.setlist.setlistsCargados),
+      explicacion: p.topeDisco.explicacion(f.tituloDeSlug.get(tope.slug!)!),
+    });
+  }
+
+  // Los discos del Indio y de Skay.
+  for (const d of f.solistas) {
+    const enlaces = fuentesPublicas(d.res);
+    const fuente = p.fuenteHecho(enlaces.map((x) => x.nombre).join(', '));
+    const nombre = p.sujetoSolista(d.titulo, d.de);
+    pozo.push({
+      ...derivado(`solo-anio-${d.slug}`, 'la-gente', 'anio-solista', p.anioSolista.pregunta(nombre), nombre, d.anio, 'anio', fuente),
+      enlaces,
+    });
+    if (FUERA_DE_TEMAS_SOLISTA.includes(d.slug)) continue;
+    pozo.push({
+      ...derivado(`solo-temas-${d.slug}`, 'la-gente', 'temas-solista', p.temasSolista.pregunta(nombre), nombre, d.temas, 'entero', fuente, p.temasSolista.unidad),
+      enlaces,
+    });
+  }
+
+  // Qué letra usa más palabras. Va solo de a dos: un número suelto no le dice nada a nadie.
+  for (const l of f.letras) {
+    if (l.palabras < MINIMO_DE_PALABRAS_POR_LETRA) continue;
+    pozo.push({
+      ...derivado(`letra-${l.slug}`, 'las-palabras', 'palabras-letra', p.palabrasLetra.pregunta(l.titulo), l.titulo, l.palabras, 'entero', p.palabrasLetra.fuente, p.palabrasLetra.unidad),
+      soloPar: true,
+    });
+  }
+
   return pozo;
+}
+
+function empacar(pozo: readonly Dato[]): PozoEmpacado {
+  const moldes: Molde[] = [];
+  const indices = new Map<string, number>();
+  const titulos: Record<string, string> = {};
+  const datos: DatoEmpacado[] = pozo.map(({ familia, medida, escala, unidad, techo, soloPar, fuente, enlaces, temas, ...dato }) => {
+    const molde: Molde = {
+      familia,
+      medida,
+      escala,
+      fuente,
+      ...(unidad ? { unidad } : {}),
+      ...(techo !== undefined ? { techo } : {}),
+      ...(soloPar ? { soloPar } : {}),
+      ...(enlaces ? { enlaces } : {}),
+    };
+    const clave = JSON.stringify(molde);
+    let m = indices.get(clave);
+    if (m === undefined) {
+      m = moldes.push(molde) - 1;
+      indices.set(clave, m);
+    }
+    for (const t of temas ?? []) titulos[t.slug] = t.titulo;
+    return { ...dato, m, ...(temas ? { temas: temas.map((t) => t.slug) } : {}) };
+  });
+  return { datos, moldes, titulos };
 }
 
 /** El pozo tal como viaja a la isla (`CTR-20.8`). */
 export function pozoDeLaIsla(f: Fuentes, p: Plantillas): PozoDeLaIsla {
   const datos = armarPozo(f, p);
   return {
-    datos,
-    enVivo: datos.some((d) => d.familia === 'en-vivo')
+    ...empacar(datos),
+    enVivo: datos.some((d) => d.familia === 'en-vivo' || d.medida === 'tope-disco')
       ? { pagina: f.setlist.pagina, consultado: f.setlist.consultado, setlistsCargados: f.setlist.setlistsCargados }
       : null,
     palabras: datos.some((d) => d.familia === 'las-palabras')

@@ -76,6 +76,16 @@ export const DUELO: Readonly<Record<string, (a: string, b: string) => string>> =
   'edad-gulp': (a, b) => `En 1985, el año de «Gulp!», ¿cumplió ${a} más o menos años que ${b}?`,
   'anio-show': (a, b) => `En la historia de los Redondos, ¿fue ${a} antes o después que ${b}?`,
   'asistentes-recital': (a, b) => `¿Fue más o menos gente a ver a los Redondos a ${a} que a ${b}?`,
+  'anio-hito': (a, b) => `En la historia de los Redondos, ¿${a} fue antes o después que ${b}?`,
+  'anio-ingreso': (a, b) => `¿${a} entró a los Redondos antes o después que ${b}?`,
+  'anio-solista': (a, b) => `Entre los discos solistas, ¿${a} salió antes o después que ${b}?`,
+  'temas-solista': (a, b) => `Entre los discos solistas, ¿${a} tiene más o menos temas que ${b}?`,
+  'anio-tema': (a, b) => `¿El tema ${a} salió antes o después que ${b}?`,
+  'duracion-disco': (a, b) => `¿El disco ${a} entero dura más o menos que ${b}?`,
+  'tema-largo': (a, b) => `¿El tema más largo del disco ${a} dura más o menos que el más largo de ${b}?`,
+  'temas-largos': (a, b) => `¿El disco ${a} tiene más o menos temas de más de cuatro minutos que ${b}?`,
+  'tope-disco': (a, b) => `¿El tema más anotado de ${a} figura en más o menos listas de recitales que el de ${b}?`,
+  'palabras-letra': (a, b) => `¿La letra de ${a} usa más o menos palabras distintas que la de ${b}?`,
 };
 
 /** El nombre corto de cada familia: el sello neutro de la cabecera (`UX-34` §3.2). */
@@ -184,12 +194,15 @@ export const EN_VIVO = {
 export const UNIDADES = {
   temas: ['tema', 'temas'],
   listas: ['lista', 'listas'],
+  palabras: ['palabra', 'palabras'],
 } as const satisfies Record<string, readonly [string, string]>;
 
 /** Las líneas de fuente (registro 3) de las familias derivadas. */
 export const FUENTES = {
   discos: 'Wikipedia, la lista de temas de cada disco.',
   duracion: 'Wikipedia, lo que dura cada tema en el disco.',
+  duracionSumada: 'Wikipedia, sumando lo que dura cada tema del disco.',
+  letra: 'Del cancionero del sitio, contando cada palabra una sola vez.',
   /** El total real cargado en setlist.fm, no un número fijo (256 hoy, `RES-90`). */
   enVivo: (totalSetlists: number) => `Según setlist.fm, sobre ${totalSetlists} listas de recitales de los Redondos que cargó la gente.`,
   /** Cuántos de los 105 tienen letra en el cancionero (hoy, 100). */
@@ -221,6 +234,41 @@ export const PLANTILLAS: Plantillas = {
     pregunta: (tema) => `¿Cuánto dura el tema «${tema}», en el disco?`,
     fuente: PARTIDA.fuente(FUENTES.duracion),
   },
+  anioTema: {
+    pregunta: (tema) => `¿En qué año salió el disco que trae «${tema}»?`,
+    fuente: PARTIDA.fuente(FUENTES.discos),
+  },
+  duracionDisco: {
+    pregunta: (disco) => `¿Cuánto dura el disco «${disco}», sumando todos sus temas?`,
+    fuente: PARTIDA.fuente(FUENTES.duracionSumada),
+  },
+  temaLargo: {
+    pregunta: (disco) => `¿Cuánto dura el tema más largo del disco «${disco}»?`,
+    fuente: PARTIDA.fuente(FUENTES.duracion),
+    explicacion: (tema) => `Es «${tema}».`,
+  },
+  temasLargos: {
+    pregunta: (disco) => `¿Cuántos temas del disco «${disco}» duran más de cuatro minutos?`,
+    fuente: PARTIDA.fuente(FUENTES.duracion),
+    unidad: UNIDADES.temas,
+  },
+  topeDisco: {
+    pregunta: (disco) => `¿En cuántas listas de recitales figura el tema más anotado de «${disco}»?`,
+    explicacion: (tema) => `Es «${tema}».`,
+  },
+  anioSolista: {
+    pregunta: (disco) => `¿En qué año salió el disco ${disco}?`,
+  },
+  temasSolista: {
+    pregunta: (disco) => `¿Cuántos temas tiene el disco ${disco}?`,
+    unidad: UNIDADES.temas,
+  },
+  palabrasLetra: {
+    pregunta: (tema) => `¿Cuántas palabras distintas tiene la letra de «${tema}»?`,
+    fuente: FUENTES.letra,
+    unidad: UNIDADES.palabras,
+  },
+  sujetoSolista: (titulo, de) => `«${titulo}», ${de}`,
   enVivo: {
     /** "Figura en" y no "se tocó": son setlists que carga la gente (`D-48`, `RES-90`). */
     pregunta: (tema) => `¿En cuántas listas de recitales de los Redondos figura el tema «${tema}»?`,
