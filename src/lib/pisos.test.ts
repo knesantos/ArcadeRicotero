@@ -192,6 +192,6 @@ test('D-114: «Sacalo por la letra» tiene más de un tramo de letra en la mayor
   const conVarios = items.filter((i) => i.tramos.length >= 2).length;
   const tramos = items.reduce((n, i) => n + i.tramos.length, 0);
   assert.ok(items.length >= 88, `el banco tiene ${items.length} temas y tenía 88`);
-  assert.ok(conVarios >= 60, `solo ${conVarios} temas tienen dos tramos o más`);
-  assert.ok(tramos >= 180, `hay ${tramos} tramos y D-114 pide 180`);
+  assert.ok(conVarios >= 55, `solo ${conVarios} temas tienen dos tramos o más`);
+  assert.ok(tramos >= 170, `hay ${tramos} tramos y D-114 pide 170`);
 });

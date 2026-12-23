@@ -436,7 +436,8 @@
         "fugitivos",
         "desterrados",
         "prometidos"
-      ]
+      ],
+      "fuera": ["desterrados"]
     },
     {
       "tema": "buenas-noticias",
@@ -1285,7 +1286,7 @@
     },
     {
       "tema": "vencedores-vencidos",
-      "verso": "­Ovejero que descansa en manto [negro] !",
+      "verso": "¡Ovejero que descansa en manto [negro] !",
       "clase": "adjetivo",
       "numero": "sg",
       "genero": "m",
@@ -1507,7 +1508,7 @@
         "cobrar",
         "juntar"
       ],
-      "fuera": [
+      "fuera": ["juntar", 
         "cobrar"
       ]
     },
@@ -1555,7 +1556,7 @@
     },
     {
       "tema": "mi-perro-dinamita",
-      "verso": "con el hocico [afiebrado] ­no!",
+      "verso": "con el hocico [afiebrado] ¡no!",
       "clase": "adjetivo",
       "numero": "sg",
       "genero": "m",
@@ -2099,20 +2100,6 @@
       ],
       "fuera": [
         "tocar"
-      ]
-    },
-    {
-      "tema": "superlogico",
-      "verso": "Ahí van los machos para [consumar]",
-      "clase": "infinitivo",
-      "distractores": [
-        "cazar",
-        "morder",
-        "triunfar"
-      ],
-      "fuera": [
-        "cazar",
-        "triunfar"
       ]
     },
     {
@@ -2761,18 +2748,6 @@
       ]
     },
     {
-      "tema": "ladron-de-mi-cerebro",
-      "verso": "ladrón de mi [cerebro] ...",
-      "clase": "sustantivo",
-      "numero": "sg",
-      "genero": "m",
-      "distractores": [
-        "bolsillo",
-        "destino",
-        "corazón"
-      ]
-    },
-    {
       "tema": "perdiendo-el-tiempo",
       "verso": "Veo el [ferry] en que te vas",
       "clase": "sustantivo",
@@ -2810,7 +2785,7 @@
         "tejado",
         "puente"
       ],
-      "fuera": [
+      "fuera": ["puente", 
         "balcón",
         "tejado"
       ]
@@ -3262,7 +3237,7 @@
     },
     {
       "tema": "sorpresa-de-shangai",
-      "verso": "risas que [duelen] ! .....6ta",
+      "verso": "risas que [duelen] ! ...",
       "clase": "verbo",
       "distractores": [
         "arden",
@@ -3919,7 +3894,7 @@
         "gastar",
         "juntar"
       ],
-      "fuera": [
+      "fuera": ["juntar", 
         "zafar",
         "gastar"
       ]

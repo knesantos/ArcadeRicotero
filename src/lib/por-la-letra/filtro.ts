@@ -21,6 +21,8 @@
  */
 
 import { sirveComoVerso } from '../cancionero/anotacion.ts';
+import { esNotaDeTablatura, limpiarNotas } from '../cancionero/notas.ts';
+import { NO_ABREN } from './arranques.ts';
 import { sinEtiquetaFinal } from '../cancionero/taller.ts';
 import { normalizarDuro } from '../texto.ts';
 
@@ -38,8 +40,11 @@ import { normalizarDuro } from '../texto.ts';
  * transcriptor —175 renglones—, asi que la entrada del filtro ya viene mas limpia; y
  * `sinAnotacionFinal` ahora corta tambien la etiqueta sin parentesis (`"...le da! Riff 1"`),
  * que perdia ocho renglones del estribillo de *Luzbelito y las sirenas*.
+ *
+ * **v8 (`D-114`):** se leyeron los tramos de a uno. Caen las anotaciones de `cancionero/notas.ts`
+ * y hay versos que no pueden abrir un tramo (`arranques.ts`).
  */
-export const VERSION_FILTRO = 7;
+export const VERSION_FILTRO = 8;
 
 export interface VersoDelTema {
   readonly texto: string;
@@ -193,7 +198,8 @@ function esCredito(texto: string): boolean {
  * un descarte silencioso no se puede auditar.
  */
 export function motivoDescarteVerso(texto: string): string | null {
-  const t = texto.trim();
+  if (esNotaDeTablatura(texto)) return 'anotacion de la tablatura (notas.ts)';
+  const t = limpiarNotas(texto);
   if (!sirveComoVerso(t)) return 'no pasa sirveComoVerso';
   // La regla del schema de CTR-09, espejada aca: una linea que es toda un corchete es
   // del que transcribio, no un verso. Cierra el caso medido `[A  G]`, que ademas venia
@@ -234,7 +240,7 @@ export function motivoDescarteVerso(texto: string): string | null {
 function sinAnotacionFinal(texto: string): string {
   // La misma idea sin paréntesis: `"Ay, ay, ay que risa le da! Riff 1"`. Ocho renglones de
   // *Luzbelito y las sirenas* son eso, y descartarlos enteros perdía el estribillo.
-  const limpio = sinEtiquetaFinal(texto).trim();
+  const limpio = sinEtiquetaFinal(limpiarNotas(texto)).trim();
   const m = /^(.*\S)\s*\(([^()]*)\)\s*\.?\s*$/.exec(limpio);
   if (!m) return limpio;
   const adentro = m[2]!.split(/\s+/).filter(Boolean);
@@ -318,6 +324,7 @@ export function elegirVentana(
   if (sinTitulo.length < 8) return null;
 
   const ultimoArranque = sinTitulo.length - 8;
+  const abre = (i: number) => !NO_ABREN.has(sinTitulo[i]!.texto);
   const puertaA = (i: number) => i > 0;
   const puertaB = (i: number) => sinTitulo[i]!.seccion !== 'estribillo';
   const puertaC = (i: number) => !esInterjectivo(sinTitulo[i]!.texto);
@@ -330,10 +337,10 @@ export function elegirVentana(
   ];
   for (const cumple of cascada) {
     for (let i = 0; i <= ultimoArranque; i++) {
-      if (cumple(i)) return { desde: i, versos: sinTitulo.slice(i, i + 8) };
+      if (abre(i) && cumple(i)) return { desde: i, versos: sinTitulo.slice(i, i + 8) };
     }
   }
-  return null; // inalcanzable: la última etapa de la cascada acepta cualquier arranque
+  return null; // solo si ninguno de los arranques posibles se entiende solo
 }
 
 /** Cuántos tramos de letra puede tener un tema (`D-114`). */
@@ -356,7 +363,7 @@ export function elegirVentanas(utilizables: readonly VersoDelTema[], titulo: str
   const sinTitulo = utilizables.filter((v) => !versoDelataTitulo(v.texto, titulo));
   const salida = [primera];
   const abreBien = (i: number) =>
-    i > 0 && sinTitulo[i]!.seccion !== 'estribillo' && !esInterjectivo(sinTitulo[i]!.texto);
+    i > 0 && !NO_ABREN.has(sinTitulo[i]!.texto) && sinTitulo[i]!.seccion !== 'estribillo' && !esInterjectivo(sinTitulo[i]!.texto);
   for (const separacion of [8, 4]) {
     for (let i = 1; i <= sinTitulo.length - 8 && salida.length < TRAMOS_MAXIMOS; i++) {
       if (!abreBien(i) || salida.some((v) => Math.abs(v.desde - i) < separacion)) continue;

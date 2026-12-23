@@ -121,7 +121,8 @@ test('VERSION_FILTRO acompana cada endurecimiento de CNT-11', () => {
   // regla vieja se haga pasar por filtrado.
   // Subio a 7 con la limpieza de letras: el cancionero se re-ingirio con `taller.ts` y
   // `sinAnotacionFinal` aprendio a cortar la etiqueta sin parentesis.
-  assert.equal(VERSION_FILTRO, 7);
+  // Subio a 8 (`D-114`) con las anotaciones de `cancionero/notas.ts` y los arranques vetados.
+  assert.equal(VERSION_FILTRO, 8);
 });
 
 test('FIND-30: el ruido que se colaba por una palabra suelta ahora se caza', () => {
