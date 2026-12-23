@@ -181,7 +181,7 @@ export function textoParaCompartir(r: Resultado): string {
 /** E1, E2, E3 — el encabezado de cada desenlace (`CNT-10`, registro 1). */
 export const DESENLACES: Record<Resultado['desenlace'], { titulo: string; rotulo: string }> = {
   derrota: { titulo: 'Se te apagaron las tres vidas.', rotulo: 'DERROTA' },
-  victoria: { titulo: 'Llegaste con las tres vidas prendidas.', rotulo: 'VICTORIA' },
+  victoria: { titulo: 'Llegaste al final y seguís en pie.', rotulo: 'VICTORIA' },
   retirada: { titulo: 'Te vas con las vidas que te quedan.', rotulo: 'RETIRADA' },
 };
 
