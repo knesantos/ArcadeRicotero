@@ -4,6 +4,8 @@ import { readFileSync } from 'node:fs';
 import { abrirMemoria, TOPE_VISTOS, type Guardado } from '../memoria.ts';
 import {
   sortearPartida,
+  marcas,
+  parecidos,
   sortearCanta,
   sortearBajada,
   resolverCuadrante,
@@ -91,7 +93,8 @@ test('el orden de los ejes dentro del momento se sortea: la primera no delata la
   const primeros = new Set<string>();
   const patrones = new Set<string>();
   for (let s = 0; s < 60; s++) {
-    const ronda = sortearPartida(sintetico(), azarSemilla(s));
+    // Semillas salteadas: con seguidas, este generador cae siempre del mismo lado en el sorteo 22.
+    const ronda = sortearPartida(sintetico(), azarSemilla(s * 7919));
     primeros.add(ronda[0]!.eje);
     patrones.add(ronda.map((i) => i.eje[0]).join(''));
   }
@@ -234,6 +237,36 @@ test('la memoria entra entera en su tope: escenas, líneas y bajadas (D-111)', (
   const lineas = BANCO.momentos.reduce((n, m) => n + 1 + m.otrasCantan!.length, 0);
   const bajadas = BANCO.cuadrantes.reduce((n, c) => n + 1 + c.otrasBajadas!.length, 0);
   assert.ok(BANCO.items.filter((i) => i.estado === 'listo').length + lineas + bajadas <= TOPE_VISTOS);
+});
+
+test('en una noche no hay dos escenas con la misma palabra fuerte ni dos respuestas casi iguales (D-117)', () => {
+  // Ocho noches que gastan el banco y ocho más con el banco ya visto: lo que choca no se puede
+  // amontonar en la última. El reparto es por tanteo, así que se admite un resto mínimo.
+  const VISITAS = 25;
+  const NOCHES = 16;
+  let conAlguno = 0;
+  for (let s = 0; s < VISITAS; s++) {
+    const vistos: string[] = [];
+    for (let n = 0; n < NOCHES; n++) {
+      const noche = sortearPartida(BANCO, azarSemilla(s * 100 + n), vistos);
+      if (parecidos(noche) > 0) conAlguno++;
+      vistos.push(...noche.map((i) => i.id));
+    }
+  }
+  const parte = conAlguno / (VISITAS * NOCHES);
+  assert.ok(parte <= 0.05, `${(parte * 100).toFixed(1)} % de las noches con algo parecido`);
+});
+
+test('parecidos sabe ver: dos barros y dos respuestas con el mismo verbo', () => {
+  const escena = (enunciado: string, ...textos: string[]) => ({
+    enunciado,
+    opciones: textos.map((texto) => ({ texto, polo: 'luz' as const })),
+  });
+  const a = escena('La zapatilla quedó con barro.', 'Prefiero la sorpresa');
+  assert.equal(parecidos([a, escena('Hay barro en la puerta.', 'Doy la vuelta')]), 1);
+  assert.equal(parecidos([a, escena('Suena un bombo.', 'Prefiero mirar')]), 1);
+  assert.equal(parecidos([a, escena('Suena un bombo.', 'Doy la vuelta')]), 0);
+  assert.ok(marcas(a).has('escena:barr'));
 });
 
 test('una celda vacía falla ruidoso, no sirve una noche coja', () => {

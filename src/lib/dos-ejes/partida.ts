@@ -105,10 +105,80 @@ function barajar<T>(xs: readonly T[], rnd: () => number): T[] {
  * poco (`recientes()`: la mitad más nueva espera). `vistos` va del más viejo al más nuevo.
  */
 function fresco<T>(xs: readonly T[], vistos: readonly string[], idDe: (x: T) => string, rnd: () => number): T {
+  return barajar(frescos(xs, vistos, idDe), rnd)[0]!;
+}
+
+function frescos<T>(xs: readonly T[], vistos: readonly string[], idDe: (x: T) => string): readonly T[] {
   const nuevos = xs.filter((x) => !vistos.includes(idDe(x)));
+  if (nuevos.length > 0) return nuevos;
   const hace = recientes(xs, vistos, idDe);
-  const puede = nuevos.length > 0 ? nuevos : xs.filter((x) => !hace.has(idDe(x)));
-  return barajar(puede, rnd)[0]!;
+  return xs.filter((x) => !hace.has(idDe(x)));
+}
+
+/**
+ * Las palabras que se recuerdan de una escena: dos con la misma en una noche suenan a la misma
+ * escena. Van por raíz, sin tildes (`D-117`).
+ */
+const FUERTES = [
+  'barr', 'mugre', 'humo', 'trapo', 'mate', 'mochila', 'foto', 'papel', 'guitarra', 'parlante', 'cantito', 'remera',
+  'chori', 'sanguch', 'birra', 'buzo', 'amigo', 'telefono', 'hambre', 'silencio', 'zapatilla', 'cocina', 'cabeza',
+];
+
+/** Palabras de cuatro letras o más que dos respuestas pueden compartir sin parecerse. */
+const SIN_PESO = new Set([
+  'para', 'como', 'donde', 'hasta', 'antes', 'cuando', 'algo', 'otra', 'otro', 'cual', 'cuanto', 'entre', 'bien', 'esta',
+]);
+
+const enPalabras = (t: string): string[] =>
+  t.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').split(/[^a-z]+/).filter(Boolean);
+
+/** Lo que una escena no debería compartir con otra de la misma noche: su palabra fuerte y sus respuestas. */
+export function marcas(i: Pick<Item, 'enunciado' | 'opciones'>): Set<string> {
+  const escena = enPalabras(i.enunciado);
+  const respuestas = enPalabras(i.opciones.map((o) => o.texto).join(' '));
+  return new Set([
+    ...FUERTES.filter((f) => escena.some((p) => p.startsWith(f))).map((f) => `escena:${f}`),
+    ...respuestas.filter((p) => p.length >= 4 && !SIN_PESO.has(p)).map((p) => `respuesta:${p.slice(0, 5)}`),
+  ]);
+}
+
+/** Cuántas marcas se repiten entre las escenas de una noche. Cero es lo que se busca. */
+export function parecidos(noche: readonly Pick<Item, 'enunciado' | 'opciones'>[]): number {
+  const todas = noche.flatMap((i) => [...marcas(i)]);
+  return todas.length - new Set(todas).size;
+}
+
+/** Tope de cambios al repartir las noches: casi siempre llega a cero mucho antes. */
+const CAMBIOS = 600;
+
+/**
+ * Reparte lo que queda sin ver en tantas noches como alcance, y va cambiando escenas de noche
+ * hasta que ninguna se parezca a otra de la suya. Se planean todas juntas y no solo la de hoy:
+ * si cada noche se queda con lo que mejor combina, lo que choca se amontona en la última.
+ */
+function repartir(celdas: readonly (readonly Item[])[], rnd: () => number): Item[][] {
+  const cuantas = Math.min(...celdas.map((c) => c.length));
+  const mezcladas = celdas.map((c) => barajar(c, rnd));
+  const noches = Array.from({ length: cuantas }, (_, n) => mezcladas.map((c) => c[n]!));
+  const suyas = new Map(celdas.flat().map((i) => [i, [...marcas(i)]]));
+  const costo = (noche: readonly Item[]): number => {
+    const todas = noche.flatMap((i) => suyas.get(i)!);
+    return todas.length - new Set(todas).size;
+  };
+  const costos = noches.map(costo);
+  for (let paso = 0; paso < CAMBIOS && cuantas > 1; paso++) {
+    const malas = costos.flatMap((x, n) => (x > 0 ? [n] : []));
+    if (malas.length === 0) break;
+    const a = malas[Math.floor(rnd() * malas.length)]!;
+    const b = (a + 1 + Math.floor(rnd() * (cuantas - 1))) % cuantas;
+    const c = Math.floor(rnd() * celdas.length);
+    const cambiar = () => ([noches[a]![c], noches[b]![c]] = [noches[b]![c]!, noches[a]![c]!]);
+    cambiar();
+    const [na, nb] = [costo(noches[a]!), costo(noches[b]!)];
+    if (na + nb <= costos[a]! + costos[b]!) [costos[a], costos[b]] = [na, nb];
+    else cambiar();
+  }
+  return noches;
 }
 
 /** Un texto sorteado entre varias versiones, con el id que se anota en la memoria. */
@@ -140,6 +210,9 @@ export function sortearBajada(c: Cuadrante, vistos: readonly string[], rnd: () =
  * vio; cuando se vio entera, lo que no salió hace poco (`fresco()`). Con ocho por celda, ocho
  * noches seguidas no repiten ninguna escena.
  *
+ * Las noches que quedan se reparten juntas (`repartir()`), para que en ninguna haya dos escenas
+ * con la misma palabra fuerte ni dos respuestas casi iguales. Hoy sale una de ellas, al azar.
+ *
  * **Falla ruidoso si la noche no se puede armar**: si los momentos no son tantos como
  * `preguntasPorEje`, una partida podría salir con un eje par y empatar; si una celda está
  * vacía, la noche saldría con un momento cojo. En los dos casos tira en vez de devolver lo que
@@ -156,14 +229,21 @@ export function sortearPartida(
     );
   }
 
-  const servidos: ItemServido[] = [];
-  for (const momento of banco.momentos) {
-    for (const eje of barajar(EJES, rnd)) {
+  const celdas = banco.momentos.flatMap((momento) =>
+    EJES.map((eje) => {
       const celda = banco.items.filter((i) => i.estado === 'listo' && i.eje === eje && i.momento === momento.id);
       if (celda.length === 0) {
         throw new PartidaImposible(`el momento ${momento.id} no tiene ningún ítem listo del eje ${eje}`);
       }
-      const it = fresco(celda, vistos, (i) => i.id, rnd);
+      return frescos(celda, vistos, (i) => i.id);
+    }),
+  );
+  const noches = repartir(celdas, rnd);
+  const noche = noches[Math.floor(rnd() * noches.length)]!;
+
+  const servidos: ItemServido[] = [];
+  for (const [m, momento] of banco.momentos.entries()) {
+    for (const it of barajar(noche.slice(m * EJES.length, (m + 1) * EJES.length), rnd)) {
       servidos.push({
         id: it.id,
         eje: it.eje,
