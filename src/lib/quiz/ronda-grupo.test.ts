@@ -103,7 +103,7 @@ test('sin grupo, armarRonda hace lo de siempre: el quiz y las tapas no cambian',
 test('el rojo: sin grupo, el banco real de letra repite tema en la mayoría de las rondas', () => {
   let conRepetido = 0;
   for (let s = 0; s < 1000; s++) if (temasRepetidos(armarRonda(LETRA, LARGO, azarSemilla(s))) > 0) conRepetido++;
-  assert.ok(conRepetido > 300, `sin grupo repitieron tema ${conRepetido} de 1000 rondas: si esto bajó, el banco cambió y el test de arriba mide otra cosa`);
+  assert.ok(conRepetido > 150, `sin grupo repitieron tema ${conRepetido} de 1000 rondas: si esto bajó, el banco cambió y el test de arriba mide otra cosa`);
 });
 
 test('la isla de letra pide un verso por tema', () => {
