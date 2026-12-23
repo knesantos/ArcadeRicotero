@@ -960,6 +960,14 @@ const ISLAS: Readonly<Record<string, Tablero | SinTablero>> = {
     estados: ['.invaders-tira--apoyada'],
     hoja: 'src/styles/invaders.css',
   },
+  // `D-112`: "Un pacman en el Savoy". Su único estado es la flecha apretada de la cruz, que se
+  // llena entera: figura en hueco, no solo otro color.
+  'partida-savoy.ts': {
+    juego: 'D-112, un pacman en el Savoy',
+    fuente: leer('src/scripts/partida-savoy.ts'),
+    estados: ['.savoy-flecha--apretada'],
+    hoja: 'src/styles/savoy.css',
+  },
 
   // Lo que comparten los dos juegos de sacar temas (`US-02` y `US-07`): la columna arriba
   // del teclado, las casillas de la vuelta y la escalerita del resultado. Sus estados viven
@@ -1361,6 +1369,15 @@ test('Alien Duce invaders: cada aparato lee solo sus controles, y la tira se va 
   assert.ok(esconde(conMouse, '.invaders-con-dedo') && esconde(conMouse, '.invaders-tira'), 'con mouse, solo las teclas');
   assert.ok(esconde(sinMouse, '.invaders-con-teclas'), 'sin mouse, las teclas no se ven');
   assert.ok(!esconde(sinMouse, '.invaders-con-dedo'), 'sin mouse, el dedo se ve');
+});
+
+test('Un pacman en el Savoy: cada aparato lee solo sus controles, y la cruz se va con los del dedo', () => {
+  const { conMouse, sinMouse } = partirPorMouse(leer('src/styles/savoy.css'));
+  const esconde = (css: string, clase: string) =>
+    reglas(css).some((r) => r.selector.includes(clase) && /display:\s*none/.test(r.cuerpo));
+  assert.ok(esconde(conMouse, '.savoy-con-dedo') && esconde(conMouse, '.savoy-cruz'), 'con mouse, solo las teclas');
+  assert.ok(esconde(sinMouse, '.savoy-con-teclas'), 'sin mouse, las teclas no se ven');
+  assert.ok(!esconde(sinMouse, '.savoy-con-dedo'), 'sin mouse, el dedo se ve');
 });
 
 test('D-55: con mouse no hay botones de Skayboy en pantalla; sin mouse, sí', () => {

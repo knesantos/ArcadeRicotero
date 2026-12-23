@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ricotaarcade.local/schema/savoy/1",
+  "title": "D-112 — Los pisos de Un pacman en el Savoy",
+  "comment": "Un piso por laberinto, de abajo para arriba. Lo que este schema NO hace: no sabe si un laberinto se puede recorrer (lo mira `problemasDelPlano`, en `src/lib/savoy/plano.ts`) ni si se puede limpiar (lo contesta el piloto, jugándolo).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["juego", "version", "historia", "tema", "vidas", "fichaExtra", "partes", "pisos"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "juego": { "const": "savoy" },
+    "version": { "const": 1 },
+    "historia": { "const": "US-14" },
+    "tema": { "const": "un-pacman-en-el-savoy" },
+    "vidas": { "type": "integer", "minimum": 1, "maximum": 5 },
+    "fichaExtra": { "comment": "Con cuántos puntos se gana una vida, una sola vez.", "type": "integer", "minimum": 1000 },
+    "partes": {
+      "comment": "Qué tramo del tema entero suena en cada ascensor (por el piso que se limpió) y al perder. En segundos del archivo. Sin el tema entero, suena el fragmento de siempre.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["hall", "salon", "cocina", "casino", "habitaciones", "galeria", "azotea", "perdiste"],
+      "patternProperties": {
+        "^(hall|salon|cocina|casino|habitaciones|galeria|azotea|perdiste)$": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["desdeSeg", "hastaSeg"],
+          "properties": {
+            "desdeSeg": { "type": "number", "minimum": 0 },
+            "hastaSeg": { "type": "number", "exclusiveMinimum": 0 },
+            "entraSeg": { "type": "number", "minimum": 0 },
+            "nivel": { "type": "number", "exclusiveMinimum": 0, "maximum": 4 }
+          }
+        }
+      }
+    },
+    "pisos": {
+      "type": "array",
+      "minItems": 5,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "quien", "regalo", "pacman", "fantasma", "asustado", "boca", "hambre", "azar", "apuro", "turnos", "salen", "plano"],
+        "properties": {
+          "id": { "enum": ["hall", "salon", "cocina", "casino", "habitaciones", "galeria", "azotea"] },
+          "quien": { "comment": "Quién va en el ascensor al limpiar el piso.", "enum": ["poli", "walter", "semilla", "skay", "dawi", "rocambole", "indio"] },
+          "regalo": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["figura", "valor"],
+            "properties": {
+              "figura": { "enum": ["entrada", "tambor", "bajo", "guitarra", "saxo", "pincel", "anteojos"] },
+              "valor": { "type": "integer", "minimum": 100, "maximum": 5000 }
+            }
+          },
+          "pacman": { "comment": "Las velocidades van en píxeles por cuadro.", "type": "number", "minimum": 0.5, "maximum": 2 },
+          "fantasma": { "type": "number", "minimum": 0.5, "maximum": 2 },
+          "asustado": { "type": "number", "minimum": 0.3, "maximum": 2 },
+          "boca": { "type": "number", "minimum": 0.3, "maximum": 2 },
+          "hambre": { "comment": "Cuadros que dura el ojo de vidrio.", "type": "integer", "minimum": 60, "maximum": 900 },
+          "azar": { "comment": "Si el hambre dura distinto cada vez.", "type": "boolean" },
+          "apuro": { "comment": "Con cuántos redonditos en el piso se apura el Sermón.", "type": "integer", "minimum": 0, "maximum": 100 },
+          "turnos": { "comment": "Cuadros de cada turno, alternando dispersarse y perseguir.", "type": "array", "minItems": 1, "items": { "type": "integer", "minimum": 1 } },
+          "salen": { "comment": "A los cuántos cuadros sale cada superstición del ascensor.", "type": "array", "minItems": 4, "maxItems": 4, "items": { "type": "integer", "minimum": 0 } },
+          "plano": { "comment": "Medio piso: diez columnas de la pared al eje. La otra mitad es el espejo.", "type": "array", "minItems": 21, "maxItems": 21, "items": { "type": "string", "pattern": "^[#.o TPH-]{10}$" } }
+        }
+      }
+    }
+  }
+}

@@ -2441,6 +2441,98 @@
   --bn-niebla: #4a5088; /* la madrugada, después de la tormenta */
 
   /* ------------------------------------------------------------------
+     El hotel de "Un pacman en el Savoy" (`D-112`): las tintas del área de juego. Prefijo `--sv-`,
+     y son de ese juego y de nadie más: lo que pasa adentro del tubo es pixel (`D-41`).
+
+     El hall sale de la tapa de *¡Bang! ¡Bang!… Estás liquidado*: la pared violeta manchada, el
+     marco colorado del cuadro y el ocre de la gorra, mirados sobre `public/tapas/`. El resto
+     se eligió a ojo alrededor de eso: no está medido en ninguna tapa y no dice estarlo. La isla
+     las lee con `getComputedStyle` y `savoy/tintas.ts` lleva la lista.
+     ------------------------------------------------------------------ */
+  --sv-papel-hall: #3f2a55; /* la pared de la tapa */
+  --sv-mota-hall: #5d4478;
+  --sv-borde-hall: #d9532c; /* el marco del cuadro */
+  --sv-suelo-hall: #120b18;
+  --sv-raya-hall: #1d1326;
+  --sv-papel-salon: #541f33;
+  --sv-mota-salon: #7a3349;
+  --sv-borde-salon: #e5a83f;
+  --sv-suelo-salon: #17090f;
+  --sv-raya-salon: #261019;
+  --sv-papel-cocina: #1d474d;
+  --sv-mota-cocina: #2e6a72;
+  --sv-borde-cocina: #ece4cf;
+  --sv-suelo-cocina: #0a1416;
+  --sv-raya-cocina: #122326;
+  --sv-papel-casino: #17492f;
+  --sv-mota-casino: #286b47;
+  --sv-borde-casino: #d8b13a;
+  --sv-suelo-casino: #07130c;
+  --sv-raya-casino: #0f2217;
+  --sv-papel-habitaciones: #2a3769;
+  --sv-mota-habitaciones: #415294;
+  --sv-borde-habitaciones: #d58abb;
+  --sv-suelo-habitaciones: #0a0d1b;
+  --sv-raya-habitaciones: #13182e;
+  --sv-papel-galeria: #553c1b;
+  --sv-mota-galeria: #7c5a2c;
+  --sv-borde-galeria: #ef7a45;
+  --sv-suelo-galeria: #140e07;
+  --sv-raya-galeria: #231a0e;
+  --sv-papel-azotea: #2b3040;
+  --sv-mota-azotea: #454d64;
+  --sv-borde-azotea: #93b9de;
+  --sv-suelo-azotea: #090b12;
+  --sv-raya-azotea: #131722;
+  --sv-pac: #ffd23c;
+  --sv-pac-sombra: #dc9c1e;
+  --sv-gorra: #a8712d; /* la gorra del de la tapa */
+  --sv-gorra-luz: #d29c4b;
+  --sv-gorra-sombra: #6c451c;
+  --sv-ricota: #f8f0da;
+  --sv-ricota-sombra: #cdb98b;
+  --sv-vidrio: #f6f8f4;
+  --sv-iris: #2b9ed2;
+  --sv-iris-luz: #97e0f5;
+  --sv-sermon: #e5372d;
+  --sv-sermon-sombra: #9d1f20;
+  --sv-ladrido: #f78cb4;
+  --sv-ladrido-sombra: #b8527c;
+  --sv-rayo: #45cfe3;
+  --sv-rayo-sombra: #1f8499;
+  --sv-risa: #f4923a;
+  --sv-risa-sombra: #ae5c1c;
+  --sv-rubia: #ffe588;
+  --sv-rubia-sombra: #d8b03a;
+  --sv-susto: #4148dc;
+  --sv-susto-sombra: #2a2f96;
+  --sv-susto-cara: #f7cfa6;
+  --sv-susto-claro: #ebe8f6;
+  --sv-mono: #8c5c36;
+  --sv-mono-cara: #e4b58d;
+  --sv-piel: var(--bn-piel);
+  --sv-piel-sombra: var(--bn-piel-sombra);
+  --sv-pelo: var(--bn-pelo);
+  --sv-pelo-luz: var(--bn-pelo-luz);
+  --sv-cana: #c9c6c2;
+  --sv-blanco: var(--bn-blanco);
+  --sv-gris: var(--bn-gris);
+  --sv-gris-sombra: var(--bn-gris-sombra);
+  --sv-negro: var(--bn-tinta);
+  --sv-rojo: var(--bn-rojo);
+  --sv-rojo-sombra: var(--bn-rojo-sombra);
+  --sv-oro: #f0bf45;
+  --sv-oro-sombra: #a67a20;
+  --sv-madera: var(--bn-madera);
+  --sv-madera-luz: #a86f42;
+  --sv-verde: #3f8f58;
+  --sv-azul: var(--bn-jean);
+  --sv-violeta: #7c4f9e;
+  --sv-noche: #10132c;
+  --sv-luna: var(--bn-luna);
+  --sv-lluvia: var(--bn-lluvia);
+
+  /* ------------------------------------------------------------------
      La noche de "Toxi Taxi" (`D-95`): las tintas del área de juego del taxi. Prefijo `--tx-`,
      y son de ese juego y de nadie más: lo que pasa adentro del tubo es pixel (`D-41`).
 

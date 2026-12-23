@@ -713,7 +713,7 @@
       "slug": "un-pacman-en-el-savoy",
       "titulo": "Un Pacman en el Savoy",
       "duracionSeg": 10.06,
-      "entero": false,
+      "entero": true,
       "inicioSeg": 0.02,
       "sorteo": true
     },
