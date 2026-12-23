@@ -15,6 +15,7 @@ import type { Mes, RotuloDeTaco } from './almanaque.ts';
 import { CASETE as CASETE_BONDI } from '../bondi/copy.ts';
 import { CASETE as CASETE_INVADERS } from '../invaders/copy.ts';
 import { CASETE as CASETE_TAXI } from '../taxi/copy.ts';
+import { CASETE as CASETE_IMPOSTOR } from '../impostor/copy.ts';
 import { CASETE as CASETE_SKAYBOY } from '../skayboy/copy.ts';
 import { ENTRADA as ENTRADA_BESTIARIO } from '../bestiario/camino.ts';
 
@@ -330,6 +331,18 @@ export const JUEGOS: readonly Casete[] = [
     arte: '/tapas/detalle/oktubre-zoom.jpg',
     href: '/juegos/arma-tu-recital/',
     accion: 'ARMÁ',
+  },
+  {
+    // `D-120`: el primero para jugar en ronda con un solo teléfono. La copia vive en
+    // `impostor/copy.ts`. Entra al final, como entran los nuevos.
+    titulo: CASETE_IMPOSTOR.titulo,
+    baja: CASETE_IMPOSTOR.baja,
+    // El muñeco del antifaz, de la tapa de *Un baión para el ojo idiota*: alguien con la cara
+    // tapada. Es la figura entera; el detalle ampliado ya es de "Más o menos" (`D-49`).
+    variante: 'baion',
+    arte: '/arte/muneco-antifaz.png',
+    href: '/juegos/el-impostor/',
+    accion: 'JUGÁ',
   },
 ] as const;
 

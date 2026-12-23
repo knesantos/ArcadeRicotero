@@ -5,7 +5,15 @@
 >
 > Regla: un estado **nunca baja por inferencia**. Solo el usuario degrada un estado.
 
-**Última actualización:** 2026-12-22
+**Última actualización:** 2026-12-23
+
+> ## 🎭 «EL IMPOSTOR»: PARA LA PREVIA, CON UN SOLO TELÉFONO (2026-12-23) — `D-120`, `T-563`
+>
+> **Con PR abierto, sin integrar**, rama `worktree-el-impostor`. De tres a ocho: todos ven el mismo bicho menos uno, tiran una palabra y
+> señalan. La tarjeta es igual para todos y se cierra sola; en la mesa quedan nueve bichos a la vista para el que se
+> olvidó. `src/lib/impostor/`, `src/scripts/partida-impostor.ts`, `src/styles/impostor.css`, retratos en `public/impostor/`.
+> Jugado entero en un navegador sin ventana, en 375 px y en 1280. **Falta jugarlo con gente**, y el visto de `contenido`,
+> `experiencia` y `producto`. Lleva adentro `D-111` (rama `sin-repetir`), también sin integrar.
 
 > ## 🏷️ RELEASE v1.1.0: TOXI TAXI Y ALIEN DUCE INVADERS (2026-12-22)
 >

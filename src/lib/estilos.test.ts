@@ -952,6 +952,10 @@ const ISLAS: Readonly<Record<string, Tablero | SinTablero>> = {
     estados: ['.taxi-tecla--apretada', '.taxi-toque--tenido', '.taxi-valor--apura'],
     hoja: 'src/styles/taxi.css',
   },
+  'partida-impostor.ts': {
+    sinTablero:
+      'D-120, el impostor: cada pantalla se pinta entera y ninguna pieza cambia de estado; y es a propósito, porque una clase de estado en la tarjeta secreta sería una pista. Su hoja es impostor.css',
+  },
   // `D-96`: "Alien Duce invaders". Su único estado es el dedo apoyado en la tira de mando, y no
   // es solo color: es el borde entero el que cambia de tinta.
   'partida-invaders.ts': {
