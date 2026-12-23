@@ -173,7 +173,7 @@ export const CONSIGNAS_TEXTOS = {
   'bis-raro': 'Dejá uno que casi no figura para bis.',
   'tres-raros': 'Sacá tres que casi no figuran.',
   'del-viejo-al-nuevo': 'Tocá del disco viejo al nuevo.',
-  'del-nuevo-al-viejo': 'Empezá por el final y volvé.',
+  'del-nuevo-al-viejo': 'Tocá del disco nuevo al viejo.',
   'sin-pegados': 'Nunca dos seguidos del mismo disco.',
   'cinco-justos': 'Cinco temas, ni uno más.',
   'hoja-llena': 'Llená los veinticuatro renglones.',
