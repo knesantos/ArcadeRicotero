@@ -170,7 +170,7 @@ export function comparacion(r: Resultado, d: DesafioDeQuery): string {
 /** D1 — texto del tuit, uno por desenlace (`CNT-10` S1, S2, S3). */
 export function textoParaCompartir(r: Resultado): string {
   if (r.desenlace === 'victoria') {
-    return `Agoté las ${r.total} preguntas del fichín ricotero sin perder una vida. ¿Vos cuántas aguantás?`;
+    return `Llegué al final de las ${r.total} preguntas del fichín ricotero sin perder una vida. ¿Vos cuántas aguantás?`;
   }
   if (r.desenlace === 'derrota') {
     return `Las tres vidas se me apagaron en la pregunta ${r.pregunta} del fichín ricotero. ¿Vos hasta dónde llegás?`;
@@ -343,7 +343,7 @@ export const FICHIN = {
   ruidosTecla: 'Ruidos',
   /** La salida del resultado, la cinta de siempre. */
   volver: 'Volvé al fichín',
-  /** La hazaña: agotar el banco sin perder una sola vida. */
+  /** La hazaña: terminar la partida sin perder una sola vida. */
   hazana: '¡Sin perder una!',
 } as const;
 

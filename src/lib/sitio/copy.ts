@@ -281,7 +281,7 @@ export const JUEGOS: readonly Casete[] = [
   {
     titulo: 'Preguntas ricoteras',
     // `T-535`: decía "Ocho preguntas y ninguna piadosa […] en dos minutos". Desde `BR-19` la
-    // partida no son ocho: es el banco entero, hasta que se apagan las tres vidas. La promesa
+    // partida no son ocho: es una tirada de 40 (`D-112`), hasta que se apagan las tres vidas. La promesa
     // dice lo que hay, que es además lo que dice la portada del juego (`quiz/copy.ts`, A2').
     baja: 'Tres vidas y ninguna pregunta piadosa. Historia, discos, letras y mitología: arranca fácil y dura lo que aguantes.',
     variante: 'marca',
