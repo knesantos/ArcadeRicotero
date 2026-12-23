@@ -1212,7 +1212,7 @@
       "us": ["US-01"],
       "categoria": "mitologia",
       "dificultad": "facil",
-      "enunciado": "En los recitales, ¿cómo le dice la gente a las banderas?",
+      "enunciado": "En los recitales, ¿cómo les dice la gente a las banderas?",
       "opciones": [
         { "texto": "Trapos", "correcta": true },
         { "texto": "Lienzos", "correcta": false },
@@ -1356,7 +1356,7 @@
         { "texto": "Salir a tocar a otro país", "correcta": false },
         { "texto": "Filmar un videoclip", "correcta": false }
       ],
-      "explicacion": "Crecieron sin firmar con una multinacional, sin aparecer en televisión y sin publicitar los recitales. Igual, la gente se enteraba.",
+      "explicacion": "Crecieron sin tocar en televisión y sin publicitar los recitales. Igual, la gente se enteraba.",
       "fuentes": ["RES-07"],
       "esLeyenda": false,
       "sensibleA": [],
@@ -2180,7 +2180,7 @@
         { "texto": "Brasil", "correcta": false },
         { "texto": "Paraguay", "correcta": false }
       ],
-      "explicacion": "Ya habían cruzado el charco en 1989. En agosto de 2001 fue el último recital, y en noviembre se separaron.",
+      "explicacion": "Fue la última salida del país. En agosto fue el último recital, y en noviembre se separaron.",
       "fuentes": ["RES-05"],
       "esLeyenda": false,
       "sensibleA": [],
