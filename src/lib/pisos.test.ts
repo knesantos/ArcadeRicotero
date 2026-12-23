@@ -186,3 +186,12 @@ test('US-06: el piso de 30 escenas de la noche sigue cumplido', () => {
     }
   }
 });
+
+test('D-114: «Sacalo por la letra» tiene más de un tramo de letra en la mayoría de los temas', () => {
+  const { items } = leer<{ items: readonly { tramos: readonly unknown[] }[] }>('por-la-letra');
+  const conVarios = items.filter((i) => i.tramos.length >= 2).length;
+  const tramos = items.reduce((n, i) => n + i.tramos.length, 0);
+  assert.ok(items.length >= 88, `el banco tiene ${items.length} temas y tenía 88`);
+  assert.ok(conVarios >= 60, `solo ${conVarios} temas tienen dos tramos o más`);
+  assert.ok(tramos >= 180, `hay ${tramos} tramos y D-114 pide 180`);
+});
