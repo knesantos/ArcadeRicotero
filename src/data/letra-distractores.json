@@ -109,18 +109,6 @@
     },
     {
       "tema": "vencedores-vencidos",
-      "verso": "Vencedores [vencidos] !",
-      "clase": "adjetivo",
-      "numero": "pl",
-      "genero": "m",
-      "distractores": [
-        "queridos",
-        "escondidos",
-        "perdidos"
-      ]
-    },
-    {
-      "tema": "vencedores-vencidos",
       "verso": "Te has fugado ! me hago [humo] !",
       "clase": "sustantivo",
       "numero": "sg",
@@ -256,21 +244,6 @@
         "morir",
         "vivir",
         "herir"
-      ]
-    },
-    {
-      "tema": "un-poco-de-amor-frances",
-      "verso": "Un poco de amor [francés]",
-      "clase": "adjetivo",
-      "numero": "sg",
-      "genero": "m",
-      "distractores": [
-        "cortés",
-        "feroz",
-        "burgués"
-      ],
-      "fuera": [
-        "burgués"
       ]
     },
     {
@@ -436,7 +409,8 @@
         "fugitivos",
         "desterrados",
         "prometidos"
-      ]
+      ],
+      "fuera": ["desterrados"]
     },
     {
       "tema": "buenas-noticias",
@@ -872,6 +846,3599 @@
         "dientes",
         "sueños",
         "tiempos"
+      ]
+    },
+    {
+      "tema": "nam-fri-frufi-fali-fru",
+      "verso": "Me llama nene, [doctor]",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "m",
+      "distractores": [
+        "pastor",
+        "señor",
+        "patrón"
+      ],
+      "fuera": [
+        "pastor",
+        "patrón"
+      ]
+    },
+    {
+      "tema": "nam-fri-frufi-fali-fru",
+      "verso": "Cuando empieza a [cabalgar]",
+      "clase": "infinitivo",
+      "distractores": [
+        "galopar",
+        "corcovear",
+        "bostezar"
+      ],
+      "fuera": [
+        "galopar",
+        "corcovear",
+        "bostezar"
+      ]
+    },
+    {
+      "tema": "nam-fri-frufi-fali-fru",
+      "verso": "Voy a cuidar de mi [amorcito]",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "m",
+      "distractores": [
+        "angelito",
+        "perrito",
+        "tesorito"
+      ],
+      "fuera": [
+        "perrito",
+        "tesorito"
+      ]
+    },
+    {
+      "tema": "nam-fri-frufi-fali-fru",
+      "verso": "Me llama nene, [sifón]",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "m",
+      "distractores": [
+        "bufón",
+        "ratón",
+        "melón"
+      ],
+      "fuera": [
+        "bufón",
+        "melón"
+      ]
+    },
+    {
+      "tema": "nam-fri-frufi-fali-fru",
+      "verso": "Cuando me muerda [alocada]",
+      "clase": "adjetivo",
+      "numero": "sg",
+      "genero": "f",
+      "distractores": [
+        "confiada",
+        "enojada",
+        "dopada"
+      ],
+      "fuera": [
+        "confiada",
+        "enojada",
+        "dopada"
+      ]
+    },
+    {
+      "tema": "el-infierno-esta-encantador-esta-noche",
+      "verso": "me voy a comer tu [dolor]",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "m",
+      "distractores": [
+        "temor",
+        "sudor",
+        "corazón"
+      ],
+      "fuera": [
+        "sudor"
+      ]
+    },
+    {
+      "tema": "el-infierno-esta-encantador-esta-noche",
+      "verso": "este infierno esta [embriagador]",
+      "clase": "adjetivo",
+      "numero": "sg",
+      "genero": "m",
+      "distractores": [
+        "abrasador",
+        "seductor",
+        "agotador"
+      ],
+      "fuera": [
+        "abrasador",
+        "seductor",
+        "agotador"
+      ]
+    },
+    {
+      "tema": "el-infierno-esta-encantador-esta-noche",
+      "verso": "para [cerrar] un ojo y ver",
+      "clase": "infinitivo",
+      "distractores": [
+        "guiñar",
+        "abrir",
+        "tapar"
+      ],
+      "fuera": [
+        "guiñar",
+        "abrir"
+      ]
+    },
+    {
+      "tema": "el-infierno-esta-encantador-esta-noche",
+      "verso": "cuantos cuernos tiene el [diablo]",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "m",
+      "distractores": [
+        "toro",
+        "chivo",
+        "bicho"
+      ],
+      "fuera": [
+        "toro",
+        "chivo"
+      ]
+    },
+    {
+      "tema": "musica-para-pastillas",
+      "verso": "Y mucha [cuchillería]",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "f",
+      "distractores": [
+        "peluquería",
+        "artillería",
+        "porquería"
+      ],
+      "fuera": [
+        "peluquería",
+        "artillería",
+        "porquería"
+      ]
+    },
+    {
+      "tema": "semen-up",
+      "verso": "La veo casi como un [demonio]",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "m",
+      "distractores": [
+        "milagro",
+        "fantasma",
+        "vampiro"
+      ]
+    },
+    {
+      "tema": "semen-up",
+      "verso": "y es para mí la mejor [fruta] .",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "f",
+      "distractores": [
+        "droga",
+        "yegua",
+        "presa"
+      ],
+      "fuera": [
+        "droga",
+        "yegua"
+      ]
+    },
+    {
+      "tema": "jijiji",
+      "verso": "El hijo tenaz de tu [enemigo]",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "m",
+      "distractores": [
+        "vecino",
+        "marido",
+        "padrino"
+      ],
+      "fuera": [
+        "vecino",
+        "marido",
+        "padrino"
+      ]
+    },
+    {
+      "tema": "jijiji",
+      "verso": "Se enderezó y [brindó]",
+      "clase": "verbo",
+      "distractores": [
+        "gritó",
+        "cantó",
+        "saltó"
+      ],
+      "fuera": [
+        "cantó"
+      ]
+    },
+    {
+      "tema": "jijiji",
+      "verso": "Este film da una imagen [exquisita]",
+      "clase": "adjetivo",
+      "numero": "sg",
+      "genero": "f",
+      "distractores": [
+        "maldita",
+        "borrosa",
+        "prohibida"
+      ],
+      "fuera": [
+        "borrosa",
+        "prohibida"
+      ]
+    },
+    {
+      "tema": "jijiji",
+      "verso": "Los ojos ciegos bien [abiertos]",
+      "clase": "adjetivo",
+      "numero": "pl",
+      "genero": "m",
+      "distractores": [
+        "cerrados",
+        "hinchados",
+        "pintados"
+      ],
+      "fuera": [
+        "cerrados",
+        "pintados"
+      ]
+    },
+    {
+      "tema": "ya-nadie-va-a-escuchar-tu-remera",
+      "verso": "Es casi [hipnótico]",
+      "clase": "adjetivo",
+      "numero": "sg",
+      "genero": "m",
+      "distractores": [
+        "magnético",
+        "narcótico",
+        "eléctrico"
+      ],
+      "fuera": [
+        "magnético",
+        "narcótico",
+        "eléctrico"
+      ]
+    },
+    {
+      "tema": "ya-nadie-va-a-escuchar-tu-remera",
+      "verso": "ni me moja el [paladar]",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "m",
+      "distractores": [
+        "corazón",
+        "calzón",
+        "pantalón"
+      ],
+      "fuera": [
+        "calzón",
+        "pantalón"
+      ]
+    },
+    {
+      "tema": "ya-nadie-va-a-escuchar-tu-remera",
+      "verso": "Un último [secuestro] ¡No!",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "m",
+      "distractores": [
+        "suspiro",
+        "cigarro",
+        "recuerdo"
+      ]
+    },
+    {
+      "tema": "masacre-en-el-puticlub",
+      "verso": "su mala leche no siente [dolor]",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "m",
+      "distractores": [
+        "temor",
+        "pudor",
+        "rencor"
+      ],
+      "fuera": [
+        "pudor"
+      ]
+    },
+    {
+      "tema": "vamos-las-bandas",
+      "verso": "Rajen del [cielo]",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "m",
+      "distractores": [
+        "barrio",
+        "techo",
+        "baile"
+      ]
+    },
+    {
+      "tema": "vamos-las-bandas",
+      "verso": "y tus narices temblando por el [miedo] ?",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "m",
+      "distractores": [
+        "frío",
+        "humo",
+        "polvo"
+      ]
+    },
+    {
+      "tema": "vamos-las-bandas",
+      "verso": "si el sueño llega la imagen te [condena]",
+      "clase": "verbo",
+      "distractores": [
+        "envenena",
+        "encadena",
+        "despierta"
+      ],
+      "fuera": [
+        "envenena",
+        "despierta"
+      ]
+    },
+    {
+      "tema": "vamos-las-bandas",
+      "verso": "Y cuanto valen todas tus [enfermeras] ?",
+      "clase": "sustantivo",
+      "numero": "pl",
+      "genero": "f",
+      "distractores": [
+        "cocineras",
+        "peluqueras",
+        "secretarias"
+      ],
+      "fuera": [
+        "cocineras",
+        "peluqueras",
+        "secretarias"
+      ]
+    },
+    {
+      "tema": "vamos-las-bandas",
+      "verso": "Y cuanto valen tus ojos [maquillados] ?",
+      "clase": "adjetivo",
+      "numero": "pl",
+      "genero": "m",
+      "distractores": [
+        "colorados",
+        "desvelados",
+        "entornados"
+      ],
+      "fuera": [
+        "colorados",
+        "desvelados",
+        "entornados"
+      ]
+    },
+    {
+      "tema": "vamos-las-bandas",
+      "verso": "y meditar con eter [perfumado] ?",
+      "clase": "adjetivo",
+      "numero": "sg",
+      "genero": "m",
+      "distractores": [
+        "azucarado",
+        "refinado",
+        "destilado"
+      ],
+      "fuera": [
+        "refinado",
+        "destilado"
+      ]
+    },
+    {
+      "tema": "vencedores-vencidos",
+      "verso": "¡Ovejero que descansa en manto [negro] !",
+      "clase": "adjetivo",
+      "numero": "sg",
+      "genero": "m",
+      "distractores": [
+        "rojo",
+        "verde",
+        "claro"
+      ]
+    },
+    {
+      "tema": "vencedores-vencidos",
+      "verso": "Me voy corriendo a ver, que escribe en mi [pared]",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "f",
+      "distractores": [
+        "puerta",
+        "ventana",
+        "piel"
+      ]
+    },
+    {
+      "tema": "vencedores-vencidos",
+      "verso": "la tribu de mi [calle] .",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "f",
+      "distractores": [
+        "cuadra",
+        "esquina",
+        "barra"
+      ],
+      "fuera": [
+        "cuadra",
+        "esquina",
+        "barra"
+      ]
+    },
+    {
+      "tema": "ella-debe-estar-tan-linda",
+      "verso": "con mis ojos de durax [lastimados] .",
+      "clase": "adjetivo",
+      "numero": "pl",
+      "genero": "m",
+      "distractores": [
+        "irritados",
+        "colorados",
+        "empañados"
+      ],
+      "fuera": [
+        "irritados",
+        "colorados",
+        "empañados"
+      ]
+    },
+    {
+      "tema": "ella-debe-estar-tan-linda",
+      "verso": "Y ahora estoy en líos por mi [furia]",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "f",
+      "distractores": [
+        "culpa",
+        "boca",
+        "lengua"
+      ]
+    },
+    {
+      "tema": "todo-un-palo",
+      "verso": "Yo voy en [trenes]",
+      "clase": "sustantivo",
+      "numero": "pl",
+      "genero": "m",
+      "distractores": [
+        "barcos",
+        "micros",
+        "autos"
+      ],
+      "fuera": [
+        "barcos",
+        "micros"
+      ]
+    },
+    {
+      "tema": "todo-un-palo",
+      "verso": "Estás llamando a un gato con [silbidos]",
+      "clase": "sustantivo",
+      "numero": "pl",
+      "genero": "m",
+      "distractores": [
+        "ladridos",
+        "chasquidos",
+        "suspiros"
+      ]
+    },
+    {
+      "tema": "rock-para-los-dientes",
+      "verso": "y nada ni nadie lo puede, lo puede [parar] .",
+      "clase": "infinitivo",
+      "distractores": [
+        "frenar",
+        "domar",
+        "callar"
+      ],
+      "fuera": [
+        "frenar",
+        "domar",
+        "callar"
+      ]
+    },
+    {
+      "tema": "rock-para-los-dientes",
+      "verso": "Estás buscando un pequeño [infierno] para vos",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "m",
+      "distractores": [
+        "paraíso",
+        "invierno",
+        "agujero"
+      ],
+      "fuera": [
+        "invierno",
+        "agujero"
+      ]
+    },
+    {
+      "tema": "rock-para-los-dientes",
+      "verso": "Es endemoniadamente [caro] lo que sos.",
+      "clase": "adjetivo",
+      "numero": "sg",
+      "genero": "m",
+      "distractores": [
+        "raro",
+        "flojo",
+        "turbio"
+      ],
+      "fuera": [
+        "flojo"
+      ]
+    },
+    {
+      "tema": "nadie-es-perfecto",
+      "verso": "Que ruido Crack! hasta [astillar]",
+      "clase": "infinitivo",
+      "distractores": [
+        "reventar",
+        "partir",
+        "quebrar"
+      ],
+      "fuera": [
+        "reventar",
+        "quebrar"
+      ]
+    },
+    {
+      "tema": "nadie-es-perfecto",
+      "verso": "Ahora el tipo arropa como un [bolchevique]",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "m",
+      "distractores": [
+        "mosquetero",
+        "cirujano",
+        "carnicero"
+      ],
+      "fuera": [
+        "mosquetero",
+        "cirujano",
+        "carnicero"
+      ]
+    },
+    {
+      "tema": "nuestro-amo-juega-al-esclavo",
+      "verso": "Y por las carreteras [valladas]",
+      "clase": "adjetivo",
+      "numero": "pl",
+      "genero": "f",
+      "distractores": [
+        "cortadas",
+        "mojadas",
+        "heladas"
+      ],
+      "fuera": [
+        "cortadas",
+        "heladas"
+      ]
+    },
+    {
+      "tema": "nuestro-amo-juega-al-esclavo",
+      "verso": "Escuchás caer tus [lágrimas]",
+      "clase": "sustantivo",
+      "numero": "pl",
+      "genero": "f",
+      "distractores": [
+        "monedas",
+        "cadenas",
+        "bombas"
+      ]
+    },
+    {
+      "tema": "nuestro-amo-juega-al-esclavo",
+      "verso": "De esta tierra que es una [herida]",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "f",
+      "distractores": [
+        "fiesta",
+        "cárcel",
+        "trampa"
+      ]
+    },
+    {
+      "tema": "nuestro-amo-juega-al-esclavo",
+      "verso": "¿Qué botines esperan [ganar] ?",
+      "clase": "infinitivo",
+      "distractores": [
+        "robar",
+        "cobrar",
+        "juntar"
+      ],
+      "fuera": ["juntar", 
+        "cobrar"
+      ]
+    },
+    {
+      "tema": "un-poco-de-amor-frances",
+      "verso": "No muerde su [lengua] , no",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "f",
+      "distractores": [
+        "boca",
+        "mano",
+        "carne"
+      ]
+    },
+    {
+      "tema": "un-poco-de-amor-frances",
+      "verso": "Con un [defecto] (con uno o dos)",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "m",
+      "distractores": [
+        "secreto",
+        "problema",
+        "detalle"
+      ],
+      "fuera": [
+        "detalle"
+      ]
+    },
+    {
+      "tema": "un-poco-de-amor-frances",
+      "verso": "El lujo es [vulgaridad]",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "f",
+      "distractores": [
+        "felicidad",
+        "necesidad",
+        "vanidad"
+      ],
+      "fuera": [
+        "necesidad"
+      ]
+    },
+    {
+      "tema": "mi-perro-dinamita",
+      "verso": "con el hocico [afiebrado] ¡no!",
+      "clase": "adjetivo",
+      "numero": "sg",
+      "genero": "m",
+      "distractores": [
+        "embarrado",
+        "enojado",
+        "colorado"
+      ],
+      "fuera": [
+        "embarrado",
+        "enojado",
+        "colorado"
+      ]
+    },
+    {
+      "tema": "mi-perro-dinamita",
+      "verso": "recuperando palitos, corriendo a lo [bobo]",
+      "clase": "adjetivo",
+      "numero": "sg",
+      "genero": "m",
+      "distractores": [
+        "loco",
+        "tonto",
+        "bruto"
+      ],
+      "fuera": [
+        "bruto"
+      ]
+    },
+    {
+      "tema": "tarea-fina",
+      "verso": "Que echa hielo y brasas en mi [corazón]",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "m",
+      "distractores": [
+        "colchón",
+        "pulmón",
+        "riñón"
+      ],
+      "fuera": [
+        "colchón",
+        "pulmón",
+        "riñón"
+      ]
+    },
+    {
+      "tema": "tarea-fina",
+      "verso": "Estoy perdido sin mi [estupidez] .",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "f",
+      "distractores": [
+        "timidez",
+        "lucidez",
+        "pequeñez"
+      ],
+      "fuera": [
+        "timidez",
+        "lucidez",
+        "pequeñez"
+      ]
+    },
+    {
+      "tema": "tarea-fina",
+      "verso": "Tarea fina perdida en mi [soledad] .",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "f",
+      "distractores": [
+        "ansiedad",
+        "vanidad",
+        "ciudad"
+      ],
+      "fuera": [
+        "ansiedad"
+      ]
+    },
+    {
+      "tema": "tarea-fina",
+      "verso": "Nunca la vi [llorar] .",
+      "clase": "infinitivo",
+      "distractores": [
+        "bailar",
+        "temblar",
+        "rogar"
+      ],
+      "fuera": [
+        "rogar"
+      ]
+    },
+    {
+      "tema": "el-pibe-de-los-astilleros",
+      "verso": "Se moría de ganas de [matarla]",
+      "clase": "infinitivo",
+      "distractores": [
+        "besarla",
+        "morderla",
+        "raptarla"
+      ],
+      "fuera": [
+        "besarla",
+        "raptarla"
+      ]
+    },
+    {
+      "tema": "el-pibe-de-los-astilleros",
+      "verso": "Le hizo un par de promesas [imprudentes]",
+      "clase": "adjetivo",
+      "numero": "pl",
+      "genero": "f",
+      "distractores": [
+        "indecentes",
+        "insolentes",
+        "inocentes"
+      ],
+      "fuera": [
+        "indecentes",
+        "insolentes",
+        "inocentes"
+      ]
+    },
+    {
+      "tema": "el-pibe-de-los-astilleros",
+      "verso": "Las minitas aman los [payasos]",
+      "clase": "sustantivo",
+      "numero": "pl",
+      "genero": "m",
+      "distractores": [
+        "zapatos",
+        "piratas",
+        "magos"
+      ],
+      "fuera": [
+        "zapatos",
+        "magos"
+      ]
+    },
+    {
+      "tema": "el-pibe-de-los-astilleros",
+      "verso": "El pibe de los astilleros nunca se [rendía]",
+      "clase": "verbo",
+      "distractores": [
+        "dormía",
+        "vestía",
+        "reía"
+      ],
+      "fuera": [
+        "dormía",
+        "vestía",
+        "reía"
+      ]
+    },
+    {
+      "tema": "el-pibe-de-los-astilleros",
+      "verso": "Allí estaba el fin [acechándolo]",
+      "clase": "gerundio",
+      "distractores": [
+        "esperándolo",
+        "persiguiéndolo",
+        "acorralándolo"
+      ],
+      "fuera": [
+        "esperándolo",
+        "persiguiéndolo",
+        "acorralándolo"
+      ]
+    },
+    {
+      "tema": "salando-las-heridas",
+      "verso": "Y ocultando tu [lunar]",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "m",
+      "distractores": [
+        "puñal",
+        "collar",
+        "disfraz"
+      ],
+      "fuera": [
+        "puñal",
+        "collar",
+        "disfraz"
+      ]
+    },
+    {
+      "tema": "queso-ruso",
+      "verso": "El bronceador \"Charlotte\" te cuida de la [radiación]",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "f",
+      "distractores": [
+        "infección",
+        "insolación",
+        "explosión"
+      ],
+      "fuera": [
+        "infección",
+        "insolación",
+        "explosión"
+      ]
+    },
+    {
+      "tema": "queso-ruso",
+      "verso": "Quedate con el vuelto, mula de la [enfermedad]",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "f",
+      "distractores": [
+        "oscuridad",
+        "sociedad",
+        "autoridad"
+      ],
+      "fuera": [
+        "autoridad"
+      ]
+    },
+    {
+      "tema": "queso-ruso",
+      "verso": "Y chupás la fruta sin poder [morderla] .",
+      "clase": "infinitivo",
+      "distractores": [
+        "pelarla",
+        "probarla",
+        "tocarla"
+      ],
+      "fuera": [
+        "pelarla",
+        "probarla",
+        "tocarla"
+      ]
+    },
+    {
+      "tema": "rock-para-el-negro-atila",
+      "verso": "Quiero verte hundido en tu [gabán] ,",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "m",
+      "distractores": [
+        "sillón",
+        "diván",
+        "colchón"
+      ],
+      "fuera": [
+        "diván",
+        "colchón"
+      ]
+    },
+    {
+      "tema": "un-angel-para-tu-soledad",
+      "verso": "Preso de tu [ilusión]",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "f",
+      "distractores": [
+        "obsesión",
+        "ambición",
+        "pasión"
+      ],
+      "fuera": [
+        "obsesión",
+        "ambición",
+        "pasión"
+      ]
+    },
+    {
+      "tema": "un-angel-para-tu-soledad",
+      "verso": "Es tan simple así (no podes [elegir] )",
+      "clase": "infinitivo",
+      "distractores": [
+        "escapar",
+        "decidir",
+        "fingir"
+      ],
+      "fuera": [
+        "escapar",
+        "decidir",
+        "fingir"
+      ]
+    },
+    {
+      "tema": "yo-canibal",
+      "verso": "Que no es bien recibido en un [banquete] así.",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "m",
+      "distractores": [
+        "velorio",
+        "bautismo",
+        "convite"
+      ],
+      "fuera": [
+        "velorio",
+        "bautismo",
+        "convite"
+      ]
+    },
+    {
+      "tema": "yo-canibal",
+      "verso": "Me cansé de tanto [esperar] .",
+      "clase": "infinitivo",
+      "distractores": [
+        "aguantar",
+        "remar",
+        "rogar"
+      ],
+      "fuera": [
+        "aguantar",
+        "remar",
+        "rogar"
+      ]
+    },
+    {
+      "tema": "juguetes-perdidos",
+      "verso": "Licor venéreo del [amor]",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "m",
+      "distractores": [
+        "placer",
+        "sabor",
+        "rencor"
+      ],
+      "fuera": [
+        "sabor"
+      ]
+    },
+    {
+      "tema": "juguetes-perdidos",
+      "verso": "Cuando el granizo [golpeó]",
+      "clase": "verbo",
+      "distractores": [
+        "azotó",
+        "llegó",
+        "pegó"
+      ],
+      "fuera": [
+        "azotó",
+        "pegó"
+      ]
+    },
+    {
+      "tema": "juguetes-perdidos",
+      "verso": "Atronando sus [nidos]",
+      "clase": "sustantivo",
+      "numero": "pl",
+      "genero": "m",
+      "distractores": [
+        "techos",
+        "vidrios",
+        "huecos"
+      ],
+      "fuera": [
+        "huecos"
+      ]
+    },
+    {
+      "tema": "juguetes-perdidos",
+      "verso": "La bella señora está [desencarnada]",
+      "clase": "adjetivo",
+      "numero": "sg",
+      "genero": "f",
+      "distractores": [
+        "desesperada",
+        "enamorada",
+        "desencantada"
+      ],
+      "fuera": [
+        "desesperada",
+        "enamorada"
+      ]
+    },
+    {
+      "tema": "juguetes-perdidos",
+      "verso": "Tics de la [revolución]",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "f",
+      "distractores": [
+        "televisión",
+        "generación",
+        "prohibición"
+      ],
+      "fuera": [
+        "generación"
+      ]
+    },
+    {
+      "tema": "juguetes-perdidos",
+      "verso": "Vas a robarle el gorro al [diablo] , así",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "m",
+      "distractores": [
+        "brujo",
+        "santo",
+        "enano"
+      ],
+      "fuera": [
+        "brujo",
+        "enano"
+      ]
+    },
+    {
+      "tema": "roto-y-mal-parado",
+      "verso": "¡Fuego, fuego! [mentiras] .",
+      "clase": "sustantivo",
+      "numero": "pl",
+      "genero": "f",
+      "distractores": [
+        "monedas",
+        "cenizas",
+        "sirenas"
+      ]
+    },
+    {
+      "tema": "roto-y-mal-parado",
+      "verso": "graznando fiero y sin [estilo] .",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "m",
+      "distractores": [
+        "motivo",
+        "permiso",
+        "abrigo"
+      ],
+      "fuera": [
+        "permiso",
+        "abrigo"
+      ]
+    },
+    {
+      "tema": "yo-no-me-cai-del-cielo",
+      "verso": "Nena no quiero [perderte]",
+      "clase": "infinitivo",
+      "distractores": [
+        "quererte",
+        "besarte",
+        "dejarte"
+      ],
+      "fuera": [
+        "quererte",
+        "besarte",
+        "dejarte"
+      ]
+    },
+    {
+      "tema": "yo-no-me-cai-del-cielo",
+      "verso": "Pero si de un bar muy [triste]",
+      "clase": "adjetivo",
+      "numero": "sg",
+      "genero": "m",
+      "distractores": [
+        "sucio",
+        "lleno",
+        "raro"
+      ],
+      "fuera": [
+        "sucio",
+        "lleno"
+      ]
+    },
+    {
+      "tema": "yo-no-me-cai-del-cielo",
+      "verso": "nena hay mucho olor a [gato]",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "m",
+      "distractores": [
+        "vino",
+        "humo",
+        "barro"
+      ]
+    },
+    {
+      "tema": "yo-no-me-cai-del-cielo",
+      "verso": "y poco vino del [mejor] .",
+      "clase": "adjetivo",
+      "numero": "sg",
+      "genero": "m",
+      "distractores": [
+        "bueno",
+        "fino",
+        "puro"
+      ],
+      "fuera": [
+        "fino"
+      ]
+    },
+    {
+      "tema": "te-voy-a-atornillar",
+      "verso": "¿Cómo puede ser que te alboroten mis [placeres] ?",
+      "clase": "sustantivo",
+      "numero": "pl",
+      "genero": "m",
+      "distractores": [
+        "valores",
+        "temores",
+        "sudores"
+      ],
+      "fuera": [
+        "sudores"
+      ]
+    },
+    {
+      "tema": "te-voy-a-atornillar",
+      "verso": "Yo te quisiera [asaltar] .",
+      "clase": "infinitivo",
+      "distractores": [
+        "besar",
+        "robar",
+        "tocar"
+      ],
+      "fuera": [
+        "tocar"
+      ]
+    },
+    {
+      "tema": "superlogico",
+      "verso": "Una hermosa dotación [vital] .",
+      "clase": "adjetivo",
+      "numero": "sg",
+      "genero": "f",
+      "distractores": [
+        "brutal",
+        "fatal",
+        "total"
+      ],
+      "fuera": [
+        "total"
+      ]
+    },
+    {
+      "tema": "superlogico",
+      "verso": "Tal orgía van a [banquetear] .",
+      "clase": "infinitivo",
+      "distractores": [
+        "festejar",
+        "saborear",
+        "merodear"
+      ],
+      "fuera": [
+        "festejar",
+        "saborear",
+        "merodear"
+      ]
+    },
+    {
+      "tema": "noticias-de-ayer",
+      "verso": "perdí mi cupo para gas [nervioso]",
+      "clase": "adjetivo",
+      "numero": "sg",
+      "genero": "m",
+      "distractores": [
+        "barato",
+        "casero",
+        "sabroso"
+      ],
+      "fuera": [
+        "sabroso"
+      ]
+    },
+    {
+      "tema": "noticias-de-ayer",
+      "verso": "buenos atracos perfectos [atentados]",
+      "clase": "sustantivo",
+      "numero": "pl",
+      "genero": "m",
+      "distractores": [
+        "sabotajes",
+        "asesinos",
+        "fusilados"
+      ],
+      "fuera": [
+        "sabotajes",
+        "asesinos",
+        "fusilados"
+      ]
+    },
+    {
+      "tema": "noticias-de-ayer",
+      "verso": "bien [iluminados]",
+      "clase": "adjetivo",
+      "numero": "pl",
+      "genero": "m",
+      "distractores": [
+        "vigilados",
+        "afeitados",
+        "perfumados"
+      ],
+      "fuera": [
+        "vigilados",
+        "afeitados"
+      ]
+    },
+    {
+      "tema": "noticias-de-ayer",
+      "verso": "para gran [consumo] .",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "m",
+      "distractores": [
+        "desgaste",
+        "comercio",
+        "saqueo"
+      ],
+      "fuera": [
+        "desgaste",
+        "comercio",
+        "saqueo"
+      ]
+    },
+    {
+      "tema": "noticias-de-ayer",
+      "verso": "que gocen los [ratones]",
+      "clase": "sustantivo",
+      "numero": "pl",
+      "genero": "m",
+      "distractores": [
+        "ladrones",
+        "leones",
+        "patrones"
+      ],
+      "fuera": [
+        "leones",
+        "patrones"
+      ]
+    },
+    {
+      "tema": "noticias-de-ayer",
+      "verso": "Bandas derviches, mortales [escabeches] ,",
+      "clase": "sustantivo",
+      "numero": "pl",
+      "genero": "m",
+      "distractores": [
+        "venenos",
+        "vinagres",
+        "guisados"
+      ],
+      "fuera": [
+        "guisados"
+      ]
+    },
+    {
+      "tema": "noticias-de-ayer",
+      "verso": "¡ A tragar sin [culpa] !",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "f",
+      "distractores": [
+        "pena",
+        "prisa",
+        "bronca"
+      ],
+      "fuera": [
+        "prisa"
+      ]
+    },
+    {
+      "tema": "heroe-del-whisky",
+      "verso": "Y regresará a su ciudad, En la caja de un [camión]",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "m",
+      "distractores": [
+        "cajón",
+        "vagón",
+        "furgón"
+      ],
+      "fuera": [
+        "cajón",
+        "vagón"
+      ]
+    },
+    {
+      "tema": "heroe-del-whisky",
+      "verso": "Tiene metido hasta las cejas un triste [papel]",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "m",
+      "distractores": [
+        "final",
+        "café",
+        "disfraz"
+      ],
+      "fuera": [
+        "disfraz"
+      ]
+    },
+    {
+      "tema": "heroe-del-whisky",
+      "verso": "No va a morir frente al Dakota, no [alcanzará]",
+      "clase": "verbo",
+      "distractores": [
+        "llegará",
+        "volverá",
+        "zafará"
+      ],
+      "fuera": [
+        "llegará",
+        "volverá",
+        "zafará"
+      ]
+    },
+    {
+      "tema": "un-pacman-en-el-savoy",
+      "verso": "es nada más que tu sermón [fatal] .",
+      "clase": "adjetivo",
+      "numero": "sg",
+      "genero": "m",
+      "distractores": [
+        "brutal",
+        "casual",
+        "trivial"
+      ],
+      "fuera": [
+        "casual",
+        "trivial"
+      ]
+    },
+    {
+      "tema": "un-pacman-en-el-savoy",
+      "verso": "Si tu grito es un [ladrido] ,",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "m",
+      "distractores": [
+        "gemido",
+        "rugido",
+        "silbido"
+      ],
+      "fuera": [
+        "rugido"
+      ]
+    },
+    {
+      "tema": "un-pacman-en-el-savoy",
+      "verso": "y mi cuchillo es un rayo [cruel] .",
+      "clase": "adjetivo",
+      "numero": "sg",
+      "genero": "m",
+      "distractores": [
+        "fiel",
+        "feroz",
+        "vil"
+      ],
+      "fuera": [
+        "vil"
+      ]
+    },
+    {
+      "tema": "un-pacman-en-el-savoy",
+      "verso": "Las nuevas [supersticiones]",
+      "clase": "sustantivo",
+      "numero": "pl",
+      "genero": "f",
+      "distractores": [
+        "religiones",
+        "prohibiciones",
+        "tentaciones"
+      ],
+      "fuera": [
+        "tentaciones"
+      ]
+    },
+    {
+      "tema": "un-pacman-en-el-savoy",
+      "verso": "(como todo [jugador] ).",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "m",
+      "distractores": [
+        "perdedor",
+        "soñador",
+        "ladrón"
+      ],
+      "fuera": [
+        "perdedor"
+      ]
+    },
+    {
+      "tema": "un-pacman-en-el-savoy",
+      "verso": "y tu mirada tiende a [mejorar] .",
+      "clase": "infinitivo",
+      "distractores": [
+        "empeorar",
+        "pestañear",
+        "lagrimear"
+      ],
+      "fuera": [
+        "empeorar",
+        "pestañear",
+        "lagrimear"
+      ]
+    },
+    {
+      "tema": "esa-estrella-era-mi-lujo",
+      "verso": "Nuestra estrella se [agotó]",
+      "clase": "verbo",
+      "distractores": [
+        "apagó",
+        "cayó",
+        "quemó"
+      ],
+      "fuera": [
+        "quemó"
+      ]
+    },
+    {
+      "tema": "esa-estrella-era-mi-lujo",
+      "verso": "Mi héroe [vivo] , ¡bah!",
+      "clase": "adjetivo",
+      "numero": "sg",
+      "genero": "m",
+      "distractores": [
+        "muerto",
+        "preso",
+        "herido"
+      ]
+    },
+    {
+      "tema": "esa-estrella-era-mi-lujo",
+      "verso": "La más linda del [amor]",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "m",
+      "distractores": [
+        "barrio",
+        "mundo",
+        "cuento"
+      ]
+    },
+    {
+      "tema": "ropa-sucia",
+      "verso": "¿Donde usas los dientes mi [amor] ?",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "m",
+      "distractores": [
+        "señor",
+        "doctor",
+        "patrón"
+      ],
+      "fuera": [
+        "patrón"
+      ]
+    },
+    {
+      "tema": "ropa-sucia",
+      "verso": "-clavados en el [cuello] , por hoy...",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "m",
+      "distractores": [
+        "pecho",
+        "labio",
+        "hombro"
+      ],
+      "fuera": [
+        "pecho",
+        "hombro"
+      ]
+    },
+    {
+      "tema": "ropa-sucia",
+      "verso": "dejo de beber tu [licor]",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "m",
+      "distractores": [
+        "sudor",
+        "sabor",
+        "color"
+      ],
+      "fuera": [
+        "sudor",
+        "sabor",
+        "color"
+      ]
+    },
+    {
+      "tema": "ropa-sucia",
+      "verso": "que huele a tormenta de viejo [estilo]",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "m",
+      "distractores": [
+        "perfume",
+        "invierno",
+        "verano"
+      ],
+      "fuera": [
+        "invierno",
+        "verano"
+      ]
+    },
+    {
+      "tema": "blues-de-la-artilleria",
+      "verso": "cierran los [bares] por donde vas,",
+      "clase": "sustantivo",
+      "numero": "pl",
+      "genero": "m",
+      "distractores": [
+        "bancos",
+        "quioscos",
+        "hoteles"
+      ],
+      "fuera": [
+        "bancos",
+        "quioscos"
+      ]
+    },
+    {
+      "tema": "blues-de-la-artilleria",
+      "verso": "debiste poner en Rio ese [restorán]",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "m",
+      "distractores": [
+        "almacén",
+        "hotel",
+        "cabaret"
+      ],
+      "fuera": [
+        "almacén",
+        "cabaret"
+      ]
+    },
+    {
+      "tema": "blues-de-la-artilleria",
+      "verso": "de líder dealer sin [freno] .",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "m",
+      "distractores": [
+        "rumbo",
+        "rastro",
+        "techo"
+      ],
+      "fuera": [
+        "rumbo"
+      ]
+    },
+    {
+      "tema": "blues-de-la-artilleria",
+      "verso": "sos la joya del [lugar]",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "m",
+      "distractores": [
+        "bar",
+        "salón",
+        "taller"
+      ]
+    },
+    {
+      "tema": "blues-de-la-artilleria",
+      "verso": "sos un aristócrata de [cotillón]",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "m",
+      "distractores": [
+        "salón",
+        "balcón",
+        "cartón"
+      ],
+      "fuera": [
+        "balcón"
+      ]
+    },
+    {
+      "tema": "buenas-noticias",
+      "verso": "Pobres tontos, pobres diablos, lunáticos [diamantes]",
+      "clase": "sustantivo",
+      "numero": "pl",
+      "genero": "m",
+      "distractores": [
+        "vagabundos",
+        "navegantes",
+        "atorrantes"
+      ],
+      "fuera": [
+        "vagabundos",
+        "navegantes",
+        "atorrantes"
+      ]
+    },
+    {
+      "tema": "buenas-noticias",
+      "verso": "Mi aliento ya no [espera]",
+      "clase": "verbo",
+      "distractores": [
+        "alcanza",
+        "aguanta",
+        "asoma"
+      ],
+      "fuera": [
+        "asoma"
+      ]
+    },
+    {
+      "tema": "buenas-noticias",
+      "verso": "(no hay fiera en mi [colmillo] )",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "m",
+      "distractores": [
+        "bolsillo",
+        "gatillo",
+        "cuchillo"
+      ]
+    },
+    {
+      "tema": "buenas-noticias",
+      "verso": "y alguno que otro [hechizo]",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "m",
+      "distractores": [
+        "embrujo",
+        "veneno",
+        "conjuro"
+      ],
+      "fuera": [
+        "embrujo",
+        "conjuro"
+      ]
+    },
+    {
+      "tema": "susanita",
+      "verso": "Asi es este [amor]",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "m",
+      "distractores": [
+        "favor",
+        "temor",
+        "rencor"
+      ]
+    },
+    {
+      "tema": "la-hija-del-fletero",
+      "verso": "Volvio a Madrid donde parece que es [feliz]",
+      "clase": "adjetivo",
+      "numero": "sg",
+      "distractores": [
+        "veloz",
+        "audaz",
+        "capaz"
+      ],
+      "fuera": [
+        "audaz",
+        "capaz"
+      ]
+    },
+    {
+      "tema": "la-hija-del-fletero",
+      "verso": "Ay! si pudieras recordar sin [rencor]",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "m",
+      "distractores": [
+        "temor",
+        "pudor",
+        "dolor"
+      ],
+      "fuera": [
+        "pudor"
+      ]
+    },
+    {
+      "tema": "la-hija-del-fletero",
+      "verso": "Fueron juntandose y no tengo el [valor]",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "m",
+      "distractores": [
+        "coraje",
+        "tiempo",
+        "permiso"
+      ],
+      "fuera": [
+        "coraje",
+        "permiso"
+      ]
+    },
+    {
+      "tema": "la-hija-del-fletero",
+      "verso": "Y deje huerfano todo su [penar]",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "m",
+      "distractores": [
+        "orgullo",
+        "llanto",
+        "dolor"
+      ],
+      "fuera": [
+        "orgullo"
+      ]
+    },
+    {
+      "tema": "ladron-de-mi-cerebro",
+      "verso": "Por eso [brindamos] ...",
+      "clase": "verbo",
+      "distractores": [
+        "peleamos",
+        "lloramos",
+        "pagamos"
+      ],
+      "fuera": [
+        "peleamos",
+        "lloramos",
+        "pagamos"
+      ]
+    },
+    {
+      "tema": "ladron-de-mi-cerebro",
+      "verso": "Trato hecho sobre un [tapete]",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "m",
+      "distractores": [
+        "mantel",
+        "colchón",
+        "cajón"
+      ],
+      "fuera": [
+        "mantel",
+        "colchón",
+        "cajón"
+      ]
+    },
+    {
+      "tema": "ladron-de-mi-cerebro",
+      "verso": "si es tan duro [vivir] como un duro",
+      "clase": "infinitivo",
+      "distractores": [
+        "zafar",
+        "ganar",
+        "durar"
+      ],
+      "fuera": [
+        "zafar"
+      ]
+    },
+    {
+      "tema": "perdiendo-el-tiempo",
+      "verso": "Veo el [ferry] en que te vas",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "m",
+      "distractores": [
+        "barco",
+        "tren",
+        "bondi"
+      ],
+      "fuera": [
+        "barco"
+      ]
+    },
+    {
+      "tema": "perdiendo-el-tiempo",
+      "verso": "Va a amanecer y, desde el [muelle]",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "m",
+      "distractores": [
+        "balcón",
+        "tejado",
+        "puente"
+      ],
+      "fuera": ["puente", 
+        "balcón",
+        "tejado"
+      ]
+    },
+    {
+      "tema": "cana-seca-y-un-membrillo",
+      "verso": "Ni patinó mi [animal]",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "m",
+      "distractores": [
+        "corazón",
+        "instinto",
+        "apetito"
+      ],
+      "fuera": [
+        "instinto",
+        "apetito"
+      ]
+    },
+    {
+      "tema": "cana-seca-y-un-membrillo",
+      "verso": "Tum-tum, te agita, [morena]",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "f",
+      "distractores": [
+        "nena",
+        "flaca",
+        "negra"
+      ]
+    },
+    {
+      "tema": "el-arte-del-buen-comer",
+      "verso": "Aún ayer no ligaba el [amor] ,",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "m",
+      "distractores": [
+        "gordo",
+        "nene",
+        "dueño"
+      ],
+      "fuera": [
+        "dueño"
+      ]
+    },
+    {
+      "tema": "el-arte-del-buen-comer",
+      "verso": "y no enceraba nunca el [bastón] ,",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "m",
+      "distractores": [
+        "salón",
+        "balcón",
+        "sillón"
+      ],
+      "fuera": [
+        "balcón"
+      ]
+    },
+    {
+      "tema": "el-arte-del-buen-comer",
+      "verso": "su boca olía como un [cenicero] .",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "m",
+      "distractores": [
+        "zorrino",
+        "establo",
+        "pantano"
+      ],
+      "fuera": [
+        "zorrino",
+        "establo",
+        "pantano"
+      ]
+    },
+    {
+      "tema": "el-arte-del-buen-comer",
+      "verso": "de timbero fogoso y [feroz]",
+      "clase": "adjetivo",
+      "numero": "sg",
+      "genero": "m",
+      "distractores": [
+        "audaz",
+        "tenaz",
+        "mordaz"
+      ],
+      "fuera": [
+        "audaz",
+        "mordaz"
+      ]
+    },
+    {
+      "tema": "el-arte-del-buen-comer",
+      "verso": "de los que nunca muestran todo el [mazo] .",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "m",
+      "distractores": [
+        "naipe",
+        "truco",
+        "fajo"
+      ],
+      "fuera": [
+        "fajo"
+      ]
+    },
+    {
+      "tema": "luzbelito-y-las-sirenas",
+      "verso": "La vida sin problemas es matar el tiempo a lo [bobo]",
+      "clase": "adjetivo",
+      "numero": "sg",
+      "genero": "m",
+      "distractores": [
+        "loco",
+        "gil",
+        "bruto"
+      ],
+      "fuera": [
+        "bruto"
+      ]
+    },
+    {
+      "tema": "cruz-diablo",
+      "verso": "chistando a su mala [sombra]",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "f",
+      "distractores": [
+        "suerte",
+        "racha",
+        "estrella"
+      ]
+    },
+    {
+      "tema": "cruz-diablo",
+      "verso": "No supo repartir sus [fichas]",
+      "clase": "sustantivo",
+      "numero": "pl",
+      "genero": "f",
+      "distractores": [
+        "cartas",
+        "monedas",
+        "balas"
+      ],
+      "fuera": [
+        "balas"
+      ]
+    },
+    {
+      "tema": "cruz-diablo",
+      "verso": "Su boca arde en [maldiciones]",
+      "clase": "sustantivo",
+      "numero": "pl",
+      "genero": "f",
+      "distractores": [
+        "oraciones",
+        "canciones",
+        "traiciones"
+      ]
+    },
+    {
+      "tema": "cruz-diablo",
+      "verso": "Un barro que asfixia esa [anguila]",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "f",
+      "distractores": [
+        "culebra",
+        "serpiente",
+        "iguana"
+      ],
+      "fuera": [
+        "culebra",
+        "serpiente",
+        "iguana"
+      ]
+    },
+    {
+      "tema": "cruz-diablo",
+      "verso": "Demasiados los [moretones]",
+      "clase": "sustantivo",
+      "numero": "pl",
+      "genero": "m",
+      "distractores": [
+        "bastonazos",
+        "puñetazos",
+        "rasguñones"
+      ],
+      "fuera": [
+        "bastonazos",
+        "puñetazos",
+        "rasguñones"
+      ]
+    },
+    {
+      "tema": "cruz-diablo",
+      "verso": "que joden la [sopa] .",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "f",
+      "distractores": [
+        "polenta",
+        "comida",
+        "carne"
+      ],
+      "fuera": [
+        "polenta",
+        "comida"
+      ]
+    },
+    {
+      "tema": "cruz-diablo",
+      "verso": "Zippo, una risa de mil [dientes]",
+      "clase": "sustantivo",
+      "numero": "pl",
+      "genero": "m",
+      "distractores": [
+        "años",
+        "soles",
+        "pesos"
+      ]
+    },
+    {
+      "tema": "blues-de-la-libertad",
+      "verso": "es oración, fastidio y buena [suerte] .",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "f",
+      "distractores": [
+        "racha",
+        "yeta",
+        "vibra"
+      ],
+      "fuera": [
+        "yeta",
+        "vibra"
+      ]
+    },
+    {
+      "tema": "blues-de-la-libertad",
+      "verso": "Es mar gruesa y [oscuridad] .",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "f",
+      "distractores": [
+        "soledad",
+        "tempestad",
+        "libertad"
+      ],
+      "fuera": [
+        "tempestad"
+      ]
+    },
+    {
+      "tema": "la-dicha-no-es-una-cosa-alegre",
+      "verso": "Lastimas tu [corazón]",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "m",
+      "distractores": [
+        "pulmón",
+        "riñón",
+        "tobillo"
+      ],
+      "fuera": [
+        "pulmón",
+        "riñón",
+        "tobillo"
+      ]
+    },
+    {
+      "tema": "la-dicha-no-es-una-cosa-alegre",
+      "verso": "refugiado en tu [soledad] ?",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "f",
+      "distractores": [
+        "ciudad",
+        "oscuridad",
+        "ansiedad"
+      ],
+      "fuera": [
+        "ansiedad"
+      ]
+    },
+    {
+      "tema": "la-dicha-no-es-una-cosa-alegre",
+      "verso": "La mujercita que [amas] ,",
+      "clase": "verbo",
+      "distractores": [
+        "odias",
+        "cuidas",
+        "buscas"
+      ],
+      "fuera": [
+        "odias"
+      ]
+    },
+    {
+      "tema": "la-dicha-no-es-una-cosa-alegre",
+      "verso": "Ay, mientras la vida [pasa]",
+      "clase": "verbo",
+      "distractores": [
+        "vuela",
+        "sangra",
+        "corre"
+      ],
+      "fuera": [
+        "vuela"
+      ]
+    },
+    {
+      "tema": "me-matan-limon",
+      "verso": "La tormenta, [olvidó]",
+      "clase": "verbo",
+      "distractores": [
+        "calló",
+        "borró",
+        "llegó"
+      ],
+      "fuera": [
+        "borró"
+      ]
+    },
+    {
+      "tema": "me-matan-limon",
+      "verso": "Por los techos viene el [bloque]",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "m",
+      "distractores": [
+        "viento",
+        "frente",
+        "rumor"
+      ]
+    },
+    {
+      "tema": "me-matan-limon",
+      "verso": "Ni soñar al [dormir]",
+      "clase": "infinitivo",
+      "distractores": [
+        "reír",
+        "callar",
+        "volver"
+      ],
+      "fuera": [
+        "callar"
+      ]
+    },
+    {
+      "tema": "sorpresa-de-shangai",
+      "verso": "voy a escupir [misiles]",
+      "clase": "sustantivo",
+      "numero": "pl",
+      "genero": "m",
+      "distractores": [
+        "fusiles",
+        "cohetes",
+        "dardos"
+      ],
+      "fuera": [
+        "fusiles",
+        "cohetes",
+        "dardos"
+      ]
+    },
+    {
+      "tema": "sorpresa-de-shangai",
+      "verso": "¡Puro [veneno] ,",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "m",
+      "distractores": [
+        "orgullo",
+        "delirio",
+        "romance"
+      ],
+      "fuera": [
+        "orgullo",
+        "delirio",
+        "romance"
+      ]
+    },
+    {
+      "tema": "sorpresa-de-shangai",
+      "verso": "no tiene [premio] !",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "m",
+      "distractores": [
+        "precio",
+        "cambio",
+        "dueño"
+      ],
+      "fuera": [
+        "dueño"
+      ]
+    },
+    {
+      "tema": "sorpresa-de-shangai",
+      "verso": "Están contando [chistes]",
+      "clase": "sustantivo",
+      "numero": "pl",
+      "genero": "m",
+      "distractores": [
+        "cuentos",
+        "cheques",
+        "versos"
+      ],
+      "fuera": [
+        "cheques"
+      ]
+    },
+    {
+      "tema": "sorpresa-de-shangai",
+      "verso": "detrás de las [paredes]",
+      "clase": "sustantivo",
+      "numero": "pl",
+      "genero": "f",
+      "distractores": [
+        "ventanas",
+        "cortinas",
+        "persianas"
+      ],
+      "fuera": [
+        "cortinas",
+        "persianas"
+      ]
+    },
+    {
+      "tema": "sorpresa-de-shangai",
+      "verso": "ahuecan [corazones] .",
+      "clase": "sustantivo",
+      "numero": "pl",
+      "genero": "m",
+      "distractores": [
+        "pulmones",
+        "riñones",
+        "bolsillos"
+      ],
+      "fuera": [
+        "pulmones",
+        "riñones"
+      ]
+    },
+    {
+      "tema": "sorpresa-de-shangai",
+      "verso": "risas que [duelen] ! ...",
+      "clase": "verbo",
+      "distractores": [
+        "arden",
+        "muerden",
+        "pican"
+      ],
+      "fuera": [
+        "muerden",
+        "pican"
+      ]
+    },
+    {
+      "tema": "espejismo",
+      "verso": "La tierra gira hoy, menos [veloz] ,",
+      "clase": "adjetivo",
+      "numero": "sg",
+      "distractores": [
+        "fugaz",
+        "audaz",
+        "capaz"
+      ],
+      "fuera": [
+        "fugaz",
+        "audaz",
+        "capaz"
+      ]
+    },
+    {
+      "tema": "espejismo",
+      "verso": "Lo mejor de nuestra [piel]",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "f",
+      "distractores": [
+        "alma",
+        "suerte",
+        "sangre"
+      ]
+    },
+    {
+      "tema": "espejismo",
+      "verso": "es que no nos deja [huir] ...",
+      "clase": "infinitivo",
+      "distractores": [
+        "mentir",
+        "caer",
+        "volver"
+      ]
+    },
+    {
+      "tema": "espejismo",
+      "verso": "Contra las cuerdas vas a [desafinar]",
+      "clase": "infinitivo",
+      "distractores": [
+        "resbalar",
+        "derrapar",
+        "tropezar"
+      ],
+      "fuera": [
+        "resbalar",
+        "derrapar",
+        "tropezar"
+      ]
+    },
+    {
+      "tema": "gran-lady",
+      "verso": "es un instante de belleza muy [cruel]",
+      "clase": "adjetivo",
+      "numero": "sg",
+      "distractores": [
+        "gentil",
+        "fugaz",
+        "feroz"
+      ],
+      "fuera": [
+        "fugaz"
+      ]
+    },
+    {
+      "tema": "gran-lady",
+      "verso": "paredes de carton piedra, un [lujo]",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "m",
+      "distractores": [
+        "sueño",
+        "vicio",
+        "asco"
+      ],
+      "fuera": [
+        "vicio",
+        "asco"
+      ]
+    },
+    {
+      "tema": "gran-lady",
+      "verso": "que calma tu [dolor] .",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "m",
+      "distractores": [
+        "temor",
+        "sudor",
+        "rencor"
+      ],
+      "fuera": [
+        "sudor"
+      ]
+    },
+    {
+      "tema": "el-lobo-caido",
+      "verso": "Muy mucha merca, poco [bongó]",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "m",
+      "distractores": [
+        "tambor",
+        "ruido",
+        "bombo"
+      ],
+      "fuera": [
+        "tambor",
+        "bombo"
+      ]
+    },
+    {
+      "tema": "el-lobo-caido",
+      "verso": "ni se van a [enterar] .",
+      "clase": "infinitivo",
+      "distractores": [
+        "avivar",
+        "curar",
+        "salvar"
+      ],
+      "fuera": [
+        "avivar",
+        "curar"
+      ]
+    },
+    {
+      "tema": "es-hora-de-levantarse-querido",
+      "verso": "Muy [profesionales]",
+      "clase": "adjetivo",
+      "numero": "pl",
+      "distractores": [
+        "sentimentales",
+        "intelectuales",
+        "elementales"
+      ],
+      "fuera": [
+        "sentimentales",
+        "intelectuales",
+        "elementales"
+      ]
+    },
+    {
+      "tema": "es-hora-de-levantarse-querido",
+      "verso": "Que soldaste con [primor]",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "m",
+      "distractores": [
+        "candor",
+        "fervor",
+        "rigor"
+      ],
+      "fuera": [
+        "candor",
+        "fervor",
+        "rigor"
+      ]
+    },
+    {
+      "tema": "es-hora-de-levantarse-querido",
+      "verso": "Sentado en tu [dedo]",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "m",
+      "distractores": [
+        "trono",
+        "banco",
+        "cuerno"
+      ],
+      "fuera": [
+        "trono",
+        "banco"
+      ]
+    },
+    {
+      "tema": "es-hora-de-levantarse-querido",
+      "verso": "Nadie quiere tu [secreto] más que vos",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "m",
+      "distractores": [
+        "veneno",
+        "amuleto",
+        "pellejo"
+      ]
+    },
+    {
+      "tema": "es-hora-de-levantarse-querido",
+      "verso": "Enseñando a [masticar]",
+      "clase": "infinitivo",
+      "distractores": [
+        "morder",
+        "tragar",
+        "chupar"
+      ],
+      "fuera": [
+        "chupar"
+      ]
+    },
+    {
+      "tema": "fanfarria-del-cabrio",
+      "verso": "llegó el que no tiene [tiempo]",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "m",
+      "distractores": [
+        "nombre",
+        "miedo",
+        "dueño"
+      ],
+      "fuera": [
+        "dueño"
+      ]
+    },
+    {
+      "tema": "fanfarria-del-cabrio",
+      "verso": "a caerte en [gracia] a vos.",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "f",
+      "distractores": [
+        "desgracia",
+        "justicia",
+        "malicia"
+      ],
+      "fuera": [
+        "desgracia",
+        "justicia",
+        "malicia"
+      ]
+    },
+    {
+      "tema": "fanfarria-del-cabrio",
+      "verso": "Le prohibieron la [manzana]",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "f",
+      "distractores": [
+        "naranja",
+        "ciruela",
+        "serpiente"
+      ],
+      "fuera": [
+        "naranja",
+        "ciruela",
+        "serpiente"
+      ]
+    },
+    {
+      "tema": "fanfarria-del-cabrio",
+      "verso": "se esconde en su [corazón]",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "m",
+      "distractores": [
+        "bolsillo",
+        "colchón",
+        "riñón"
+      ],
+      "fuera": [
+        "colchón",
+        "riñón"
+      ]
+    },
+    {
+      "tema": "nuotatori-professionisti",
+      "verso": "Pagan con promesas los [nenes] de oro.",
+      "clase": "sustantivo",
+      "numero": "pl",
+      "genero": "m",
+      "distractores": [
+        "pibes",
+        "viejos",
+        "flacos"
+      ]
+    },
+    {
+      "tema": "nuotatori-professionisti",
+      "verso": "Cómo brillan sus muecas [festivas]",
+      "clase": "sustantivo",
+      "numero": "pl",
+      "genero": "f",
+      "distractores": [
+        "miradas",
+        "sonrisas",
+        "pestañas"
+      ],
+      "fuera": [
+        "pestañas"
+      ]
+    },
+    {
+      "tema": "nuotatori-professionisti",
+      "verso": "Van de vampiros de [arrabal]",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "m",
+      "distractores": [
+        "suburbio",
+        "boliche",
+        "cabaret"
+      ],
+      "fuera": [
+        "suburbio",
+        "boliche",
+        "cabaret"
+      ]
+    },
+    {
+      "tema": "nuotatori-professionisti",
+      "verso": "Pepsi [inyectable] (dame más, dame más)",
+      "clase": "adjetivo",
+      "numero": "sg",
+      "distractores": [
+        "fumable",
+        "bebible",
+        "infalible"
+      ],
+      "fuera": [
+        "fumable",
+        "bebible",
+        "infalible"
+      ]
+    },
+    {
+      "tema": "nuotatori-professionisti",
+      "verso": "Le hacen precio a los buenos [amigos]",
+      "clase": "sustantivo",
+      "numero": "pl",
+      "genero": "m",
+      "distractores": [
+        "clientes",
+        "parientes",
+        "vecinos"
+      ],
+      "fuera": [
+        "clientes",
+        "parientes",
+        "vecinos"
+      ]
+    },
+    {
+      "tema": "rock-yugular",
+      "verso": "caen [desnudandote]",
+      "clase": "gerundio",
+      "distractores": [
+        "quemándote",
+        "buscándote",
+        "mordiéndote"
+      ],
+      "fuera": [
+        "quemándote",
+        "buscándote"
+      ]
+    },
+    {
+      "tema": "rock-yugular",
+      "verso": "y ya sabes que jugando al borrego te van a [carnear]",
+      "clase": "infinitivo",
+      "distractores": [
+        "cazar",
+        "faenar",
+        "matar"
+      ],
+      "fuera": [
+        "cazar",
+        "faenar"
+      ]
+    },
+    {
+      "tema": "rock-yugular",
+      "verso": "-Te vez en el pequenio espejo del [mundo] hoy",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "m",
+      "distractores": [
+        "barrio",
+        "baile",
+        "diablo"
+      ]
+    },
+    {
+      "tema": "las-increibles-andanzas-del-capitan-buscapina-en-cybersiberia",
+      "verso": "El Capitán Buscapina salda [deudas] .",
+      "clase": "sustantivo",
+      "numero": "pl",
+      "genero": "f",
+      "distractores": [
+        "cuentas",
+        "multas",
+        "trampas"
+      ],
+      "fuera": [
+        "multas"
+      ]
+    },
+    {
+      "tema": "las-increibles-andanzas-del-capitan-buscapina-en-cybersiberia",
+      "verso": "Sentado, en bolas, watcheando la [tele]",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "f",
+      "distractores": [
+        "radio",
+        "pizza",
+        "peli"
+      ],
+      "fuera": [
+        "pizza",
+        "peli"
+      ]
+    },
+    {
+      "tema": "las-increibles-andanzas-del-capitan-buscapina-en-cybersiberia",
+      "verso": "Y vaga con su corazón entre las [manos] .",
+      "clase": "sustantivo",
+      "numero": "pl",
+      "genero": "f",
+      "distractores": [
+        "piernas",
+        "muelas",
+        "cejas"
+      ],
+      "fuera": [
+        "muelas"
+      ]
+    },
+    {
+      "tema": "las-increibles-andanzas-del-capitan-buscapina-en-cybersiberia",
+      "verso": "Es amo de [resacas]",
+      "clase": "sustantivo",
+      "numero": "pl",
+      "genero": "f",
+      "distractores": [
+        "barajas",
+        "tormentas",
+        "visitas"
+      ],
+      "fuera": [
+        "barajas",
+        "visitas"
+      ]
+    },
+    {
+      "tema": "las-increibles-andanzas-del-capitan-buscapina-en-cybersiberia",
+      "verso": "No es perita en [dulce] .",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "m",
+      "distractores": [
+        "barro",
+        "fondo",
+        "resto"
+      ]
+    },
+    {
+      "tema": "alien-duce",
+      "verso": "y en un edificio en llamas te [encanó]",
+      "clase": "verbo",
+      "distractores": [
+        "espantó",
+        "llevó",
+        "cagó"
+      ],
+      "fuera": [
+        "espantó",
+        "llevó"
+      ]
+    },
+    {
+      "tema": "alien-duce",
+      "verso": "Lo sobrevuela un [gavilán]",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "m",
+      "distractores": [
+        "gorrión",
+        "chimango",
+        "halcón"
+      ],
+      "fuera": [
+        "gorrión",
+        "chimango",
+        "halcón"
+      ]
+    },
+    {
+      "tema": "la-pequena-novia-del-carioca",
+      "verso": "Solo un [cuento] fue",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "m",
+      "distractores": [
+        "sueño",
+        "juego",
+        "chiste"
+      ]
+    },
+    {
+      "tema": "la-pequena-novia-del-carioca",
+      "verso": "que ayudo a pasar un buen [rato]",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "m",
+      "distractores": [
+        "trago",
+        "tiempo",
+        "susto"
+      ],
+      "fuera": [
+        "susto"
+      ]
+    },
+    {
+      "tema": "la-pequena-novia-del-carioca",
+      "verso": "brillo una copa [rota]",
+      "clase": "adjetivo",
+      "numero": "sg",
+      "genero": "f",
+      "distractores": [
+        "llena",
+        "sucia",
+        "vacía"
+      ],
+      "fuera": [
+        "vacía"
+      ]
+    },
+    {
+      "tema": "la-pequena-novia-del-carioca",
+      "verso": "te voy a robar esta canción de [amor]",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "m",
+      "distractores": [
+        "baile",
+        "duelo",
+        "sueño"
+      ],
+      "fuera": [
+        "duelo"
+      ]
+    },
+    {
+      "tema": "la-pequena-novia-del-carioca",
+      "verso": "vi tu [espalda]",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "f",
+      "distractores": [
+        "cintura",
+        "mirada",
+        "sonrisa"
+      ],
+      "fuera": [
+        "cintura"
+      ]
+    },
+    {
+      "tema": "la-pequena-novia-del-carioca",
+      "verso": "[Apostamos] mal",
+      "clase": "verbo",
+      "distractores": [
+        "jugamos",
+        "amamos",
+        "pensamos"
+      ],
+      "fuera": [
+        "jugamos",
+        "amamos",
+        "pensamos"
+      ]
+    },
+    {
+      "tema": "la-pequena-novia-del-carioca",
+      "verso": "Serás más feliz [vagabundeando]",
+      "clase": "gerundio",
+      "distractores": [
+        "haraganeando",
+        "sobreviviendo",
+        "desparramando"
+      ],
+      "fuera": [
+        "haraganeando",
+        "sobreviviendo",
+        "desparramando"
+      ]
+    },
+    {
+      "tema": "drogocop",
+      "verso": "y una muy larga [botella] de gin",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "f",
+      "distractores": [
+        "damajuana",
+        "petaca",
+        "copa"
+      ],
+      "fuera": [
+        "damajuana"
+      ]
+    },
+    {
+      "tema": "templo-de-momo",
+      "verso": "Sali del letargo veni a [desfilar]",
+      "clase": "infinitivo",
+      "distractores": [
+        "desfogar",
+        "bailotear",
+        "festejar"
+      ],
+      "fuera": [
+        "desfogar",
+        "bailotear",
+        "festejar"
+      ]
+    },
+    {
+      "tema": "templo-de-momo",
+      "verso": "Licor y baladas para [embaucar] ...",
+      "clase": "infinitivo",
+      "distractores": [
+        "brindar",
+        "coger",
+        "engañar"
+      ],
+      "fuera": [
+        "brindar",
+        "coger",
+        "engañar"
+      ]
+    },
+    {
+      "tema": "templo-de-momo",
+      "verso": "hace lo que puede para [vivir]",
+      "clase": "infinitivo",
+      "distractores": [
+        "zafar",
+        "gastar",
+        "juntar"
+      ],
+      "fuera": ["juntar", 
+        "zafar",
+        "gastar"
+      ]
+    },
+    {
+      "tema": "la-murga-de-los-renegados",
+      "verso": "entre sopores,modorras [ciegas]",
+      "clase": "adjetivo",
+      "numero": "pl",
+      "genero": "f",
+      "distractores": [
+        "mudas",
+        "sordas",
+        "locas"
+      ],
+      "fuera": [
+        "mudas",
+        "sordas"
+      ]
+    },
+    {
+      "tema": "la-murga-de-los-renegados",
+      "verso": "que lleva [siglos] asi",
+      "clase": "sustantivo",
+      "numero": "pl",
+      "genero": "m",
+      "distractores": [
+        "años",
+        "meses",
+        "días"
+      ]
+    },
+    {
+      "tema": "la-murga-de-los-renegados",
+      "verso": "que dan miedo cuando las [miras]",
+      "clase": "verbo",
+      "distractores": [
+        "besas",
+        "tocas",
+        "pisas"
+      ],
+      "fuera": [
+        "pisas"
+      ]
+    },
+    {
+      "tema": "la-murga-de-los-renegados",
+      "verso": "un bobo lava y un tonto [enjuaga]",
+      "clase": "verbo",
+      "distractores": [
+        "escupe",
+        "refriega",
+        "plancha"
+      ],
+      "fuera": [
+        "refriega",
+        "plancha"
+      ]
+    },
+    {
+      "tema": "la-murga-de-los-renegados",
+      "verso": "y la murga nos vuelve a [gritar] ...",
+      "clase": "infinitivo",
+      "distractores": [
+        "callar",
+        "matar",
+        "odiar"
+      ],
+      "fuera": [
+        "callar",
+        "odiar"
+      ]
+    },
+    {
+      "tema": "dr-saturno",
+      "verso": "¿Querés [creer] ? Oh, no!",
+      "clase": "infinitivo",
+      "distractores": [
+        "curar",
+        "zafar",
+        "llorar"
+      ],
+      "fuera": [
+        "curar",
+        "zafar"
+      ]
+    },
+    {
+      "tema": "dr-saturno",
+      "verso": "Te pido una [mejoría]",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "f",
+      "distractores": [
+        "receta",
+        "cirugía",
+        "limosna"
+      ],
+      "fuera": [
+        "receta",
+        "cirugía",
+        "limosna"
+      ]
+    },
+    {
+      "tema": "dr-saturno",
+      "verso": "Me cago en mis [huesos]",
+      "clase": "sustantivo",
+      "numero": "pl",
+      "genero": "m",
+      "distractores": [
+        "dientes",
+        "muertos",
+        "santos"
+      ]
+    },
+    {
+      "tema": "dr-saturno",
+      "verso": "Mojada en vinagre de [nostalgias]",
+      "clase": "sustantivo",
+      "numero": "pl",
+      "genero": "f",
+      "distractores": [
+        "ausencias",
+        "penurias",
+        "tristezas"
+      ],
+      "fuera": [
+        "ausencias",
+        "penurias"
+      ]
+    },
+    {
+      "tema": "dr-saturno",
+      "verso": "El higado crece, el cerebro [envejece]",
+      "clase": "verbo",
+      "distractores": [
+        "encoge",
+        "enloquece",
+        "endurece"
+      ],
+      "fuera": [
+        "encoge",
+        "enloquece"
+      ]
+    },
+    {
+      "tema": "dr-saturno",
+      "verso": "Y hay algo muy raro en mi [plato]",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "m",
+      "distractores": [
+        "pecho",
+        "frasco",
+        "vaso"
+      ],
+      "fuera": [
+        "pecho",
+        "frasco"
+      ]
+    },
+    {
+      "tema": "murga-de-la-virgencita",
+      "verso": "Marita lo hace por la [guita]",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "f",
+      "distractores": [
+        "plata",
+        "merca",
+        "pilcha"
+      ],
+      "fuera": [
+        "pilcha"
+      ]
+    },
+    {
+      "tema": "murga-de-la-virgencita",
+      "verso": "Y su comparsa siempre es [cruel]",
+      "clase": "adjetivo",
+      "numero": "sg",
+      "distractores": [
+        "gentil",
+        "vil",
+        "fiel"
+      ],
+      "fuera": [
+        "vil"
+      ]
+    },
+    {
+      "tema": "murga-de-la-virgencita",
+      "verso": "Los coches van y [vienen]",
+      "clase": "verbo",
+      "distractores": [
+        "pasan",
+        "chocan",
+        "frenan"
+      ],
+      "fuera": [
+        "chocan",
+        "frenan"
+      ]
+    },
+    {
+      "tema": "murga-de-la-virgencita",
+      "verso": "Para ahogar arcadas gusto a [menta]",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "f",
+      "distractores": [
+        "ruda",
+        "canela",
+        "lejía"
+      ],
+      "fuera": [
+        "ruda",
+        "canela",
+        "lejía"
+      ]
+    },
+    {
+      "tema": "murga-de-la-virgencita",
+      "verso": "Para el túnel del [amor]",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "m",
+      "distractores": [
+        "placer",
+        "terror",
+        "deseo"
+      ]
+    },
+    {
+      "tema": "murga-de-la-virgencita",
+      "verso": "Y la aflige con [tristezas]",
+      "clase": "sustantivo",
+      "numero": "pl",
+      "genero": "f",
+      "distractores": [
+        "promesas",
+        "pastillas",
+        "sospechas"
+      ],
+      "fuera": [
+        "sospechas"
+      ]
+    },
+    {
+      "tema": "murga-de-la-virgencita",
+      "verso": "Y santidad de [virgen]",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "f",
+      "distractores": [
+        "puta",
+        "monja",
+        "novia"
+      ],
+      "fuera": [
+        "novia"
+      ]
+    },
+    {
+      "tema": "pool-averna-y-papusa",
+      "verso": "pero ensueguida le bajo el [pulgar]",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "m",
+      "distractores": [
+        "telón",
+        "precio",
+        "párpado"
+      ],
+      "fuera": [
+        "telón",
+        "párpado"
+      ]
+    },
+    {
+      "tema": "murga-purga",
+      "verso": "Buche, [sebo] , buche",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "distractores": [
+        "grasa",
+        "pan",
+        "hueso"
+      ],
+      "fuera": [
+        "grasa"
+      ]
+    },
+    {
+      "tema": "murga-purga",
+      "verso": "Ya no hay mas [propina]",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "f",
+      "distractores": [
+        "rutina",
+        "cocina",
+        "gasolina"
+      ],
+      "fuera": [
+        "rutina",
+        "cocina",
+        "gasolina"
+      ]
+    },
+    {
+      "tema": "murga-purga",
+      "verso": "Carne que [camina]",
+      "clase": "verbo",
+      "distractores": [
+        "ladra",
+        "apesta",
+        "respira"
+      ],
+      "fuera": [
+        "ladra",
+        "apesta",
+        "respira"
+      ]
+    },
+    {
+      "tema": "murga-purga",
+      "verso": "Que quedó [atrapado]",
+      "clase": "adjetivo",
+      "numero": "sg",
+      "genero": "m",
+      "distractores": [
+        "colgado",
+        "encerrado",
+        "olvidado"
+      ],
+      "fuera": [
+        "encerrado",
+        "olvidado"
+      ]
+    },
+    {
+      "tema": "murga-purga",
+      "verso": "Penas del [corazón]",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "m",
+      "distractores": [
+        "penal",
+        "hígado",
+        "riñón"
+      ],
+      "fuera": [
+        "penal",
+        "riñón"
+      ]
+    },
+    {
+      "tema": "sheriff",
+      "verso": "sos como el fuego en un [cañaveral] !",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "m",
+      "distractores": [
+        "gallinero",
+        "monasterio",
+        "polvorín"
+      ],
+      "fuera": [
+        "gallinero",
+        "monasterio",
+        "polvorín"
+      ]
+    },
+    {
+      "tema": "pensando-como-una-acelga",
+      "verso": "Ciego de [felicidad] ,",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "f",
+      "distractores": [
+        "ansiedad",
+        "soledad",
+        "oscuridad"
+      ],
+      "fuera": [
+        "ansiedad"
+      ]
+    },
+    {
+      "tema": "pensando-como-una-acelga",
+      "verso": "Tu cerebro es un [jabón] .",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "m",
+      "distractores": [
+        "melón",
+        "flan",
+        "queso"
+      ],
+      "fuera": [
+        "melón",
+        "flan"
+      ]
+    },
+    {
+      "tema": "pensando-como-una-acelga",
+      "verso": "Con tu flor de [espadas]",
+      "clase": "sustantivo",
+      "numero": "pl",
+      "distractores": [
+        "copas",
+        "bastos",
+        "oros"
+      ],
+      "fuera": [
+        "bastos"
+      ]
+    },
+    {
+      "tema": "pensando-como-una-acelga",
+      "verso": "En plan de chofer [suicida]",
+      "clase": "adjetivo",
+      "numero": "sg",
+      "distractores": [
+        "asesino",
+        "kamikaze",
+        "homicida"
+      ],
+      "fuera": [
+        "asesino",
+        "kamikaze",
+        "homicida"
+      ]
+    },
+    {
+      "tema": "pensando-como-una-acelga",
+      "verso": "Loco por una [colilla]",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "f",
+      "distractores": [
+        "petaca",
+        "moneda",
+        "rubia"
+      ]
+    },
+    {
+      "tema": "pensando-como-una-acelga",
+      "verso": "Y gracias por el [trago] , man.",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "m",
+      "distractores": [
+        "dato",
+        "faso",
+        "fuego"
+      ],
+      "fuera": [
+        "dato",
+        "faso"
+      ]
+    },
+    {
+      "tema": "pensando-como-una-acelga",
+      "verso": "Las reliquias [huelen] mal.",
+      "clase": "verbo",
+      "distractores": [
+        "duran",
+        "pican",
+        "pesan"
+      ],
+      "fuera": [
+        "pican",
+        "pesan"
+      ]
+    },
+    {
+      "tema": "rato-molhado",
+      "verso": "juega siempre a que mata de [amor]",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "m",
+      "distractores": [
+        "susto",
+        "asco",
+        "sueño"
+      ],
+      "fuera": [
+        "susto",
+        "asco"
+      ]
+    },
+    {
+      "tema": "rato-molhado",
+      "verso": "su cara es tan [expresiva]",
+      "clase": "adjetivo",
+      "numero": "sg",
+      "genero": "f",
+      "distractores": [
+        "aburrida",
+        "compradora",
+        "altanera"
+      ],
+      "fuera": [
+        "aburrida",
+        "compradora",
+        "altanera"
+      ]
+    },
+    {
+      "tema": "rato-molhado",
+      "verso": "mandinga lo [pone] asi",
+      "clase": "verbo",
+      "distractores": [
+        "deja",
+        "tiene",
+        "mueve"
+      ]
+    },
+    {
+      "tema": "rato-molhado",
+      "verso": "siniestro pero [gentil]",
+      "clase": "adjetivo",
+      "numero": "sg",
+      "distractores": [
+        "cruel",
+        "vulgar",
+        "feliz"
+      ],
+      "fuera": [
+        "vulgar"
+      ]
+    },
+    {
+      "tema": "roto-y-mal-parado",
+      "verso": "¿Cómo te va en estos [días] ?",
+      "clase": "sustantivo",
+      "numero": "pl",
+      "genero": "m",
+      "distractores": [
+        "meses",
+        "años",
+        "pagos"
+      ],
+      "fuera": [
+        "pagos"
+      ]
+    },
+    {
+      "tema": "yo-no-me-cai-del-cielo",
+      "verso": "si quieres puedes [apostar] .",
+      "clase": "verbo",
+      "distractores": [
+        "arriesgar",
+        "brindar",
+        "probar"
+      ],
+      "fuera": [
+        "arriesgar",
+        "brindar",
+        "probar"
+      ]
+    },
+    {
+      "tema": "el-infierno-esta-encantador-esta-noche",
+      "verso": "en labios que besan [frio]",
+      "clase": "adverbio",
+      "distractores": [
+        "fuerte",
+        "lento",
+        "hondo"
+      ],
+      "fuera": [
+        "lento",
+        "hondo"
+      ]
+    },
+    {
+      "tema": "vencedores-vencidos",
+      "verso": "empañando Ray Bans, mascando un [hueso]",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "m",
+      "distractores": [
+        "chicle",
+        "pucho",
+        "vidrio"
+      ],
+      "fuera": [
+        "chicle",
+        "pucho"
+      ]
+    },
+    {
+      "tema": "esa-estrella-era-mi-lujo",
+      "verso": "Solo un buen [gesto]",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "m",
+      "distractores": [
+        "beso",
+        "chiste",
+        "dato"
+      ],
+      "fuera": [
+        "dato"
+      ]
+    },
+    {
+      "tema": "un-poco-de-amor-frances",
+      "verso": "Es una linda [ración]",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "f",
+      "distractores": [
+        "porción",
+        "ocasión",
+        "canción"
+      ],
+      "fuera": [
+        "porción"
+      ]
+    },
+    {
+      "tema": "perdiendo-el-tiempo",
+      "verso": "De no hacer bien mi [papel]",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "m",
+      "distractores": [
+        "número",
+        "trámite",
+        "truco"
+      ],
+      "fuera": [
+        "número",
+        "trámite"
       ]
     }
   ]

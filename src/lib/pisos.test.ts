@@ -126,6 +126,12 @@ test('US-03: el piso de 15 versos jugables sigue cumplido', () => {
   // `BR-01` necesita con que abrir la partida. Sin un solo facil, `armarRonda` tira.
   const faciles = jugables.filter((i) => i.dificultad === 'facil').length;
   assert.ok(faciles >= 1, 'US-03 no tiene ningun verso facil: BR-01 no puede abrir la partida');
+
+  // `D-113`: para poder jugarlo muchas veces sin que vuelva lo mismo.
+  assert.ok(jugables.length >= 300, `D-113 pide 300 versos jugables y hay ${jugables.length}`);
+  for (const [nivel, hay] of Object.entries(contar(jugables.map((i) => i.dificultad)))) {
+    assert.ok(hay >= 90, `D-113 pide 90 versos en ${nivel} y hay ${hay}`);
+  }
 });
 
 /**
@@ -191,4 +197,13 @@ test('D-115: la tapa tiene diez discos jugables, cuatro recortes por tapa y cinc
   const recortes = items.reduce((n, i) => n + i.imagen.encuadres.length, 0);
   assert.ok(recortes >= 50, `quedan ${recortes} recortes`);
   assert.ok(items.every((i) => i.parecidos.length >= 5), 'con menos de cinco parecidos las opciones difíciles se repiten');
+});
+
+test('D-114: «Sacalo por la letra» tiene más de un tramo de letra en la mayoría de los temas', () => {
+  const { items } = leer<{ items: readonly { tramos: readonly unknown[] }[] }>('por-la-letra');
+  const conVarios = items.filter((i) => i.tramos.length >= 2).length;
+  const tramos = items.reduce((n, i) => n + i.tramos.length, 0);
+  assert.ok(items.length >= 88, `el banco tiene ${items.length} temas y tenía 88`);
+  assert.ok(conVarios >= 53, `solo ${conVarios} temas tienen dos tramos o más`);
+  assert.ok(tramos >= 165, `hay ${tramos} tramos y D-114 pide 165`);
 });

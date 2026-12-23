@@ -33,11 +33,11 @@ import { leerTemas, slugDeTitulo } from '../../lib/letra/temas.ts';
 import { FICHAS } from '../../lib/cancionero/banco.ts';
 import bancoCrudo from '../../data/por-la-letra.json';
 
-/** Lo que viaja del banco: sin `desde` ni `dificultadSegun`, que son de generación. */
+/** Lo que viaja del banco: sin `dificultadSegun`, que es de generación. */
 const items = (bancoCrudo as { items: Array<Record<string, unknown>> }).items.map((i) => ({
   slug: i.slug,
   titulo: i.titulo,
-  versos: i.versos,
+  tramos: i.tramos,
   dificultad: i.dificultad,
   fuente: { sitio: (i.fuente as Record<string, string>).sitio, url: (i.fuente as Record<string, string>).url },
 }));

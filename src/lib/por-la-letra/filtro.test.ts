@@ -9,6 +9,7 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import {
   motivoDescarteVerso,
   versosUtilizables,
@@ -16,6 +17,7 @@ import {
   elegirVentana,
   ventanaValida,
   VERSION_FILTRO,
+  cantaElTitulo,
   type VersoDelTema,
 } from './filtro.ts';
 
@@ -121,7 +123,9 @@ test('VERSION_FILTRO acompana cada endurecimiento de CNT-11', () => {
   // regla vieja se haga pasar por filtrado.
   // Subio a 7 con la limpieza de letras: el cancionero se re-ingirio con `taller.ts` y
   // `sinAnotacionFinal` aprendio a cortar la etiqueta sin parentesis.
-  assert.equal(VERSION_FILTRO, 7);
+  // Subio a 8 (`D-114`) con las anotaciones de `cancionero/notas.ts` y los arranques vetados.
+  // Subio a 9: el primer verso no canta el titulo, y afuera el verso comido.
+  assert.equal(VERSION_FILTRO, 10);
 });
 
 test('FIND-30: el ruido que se colaba por una palabra suelta ahora se caza', () => {
@@ -152,5 +156,46 @@ test('y el endurecimiento no se lleva puesto ningun verso cantado', () => {
     'Nadie puede vivir del amor',
   ]) {
     assert.equal(motivoDescarteVerso(v), null, `perdido: ${JSON.stringify(v)}`);
+  }
+});
+
+// Se compara a mano, sin `cantaElTitulo`, para que el test no repita el error del filtro.
+// Queda dicho: en `pierre-el-vitricida` la fuente canta «es un viticida...», que casi es el título
+// sin ser ninguna de sus palabras, y es el único arranque sin «Pierre» que tiene el tema.
+test('D-114: el primer verso de cada tramo no canta el título', () => {
+  const sinPeso = new Set('el la los las un una lo del de a en con por y no yo me te mi todo es era ella esta esa'.split(' '));
+  const palabras = (s: string) =>
+    (s.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').match(/[a-z0-9]+/g) ?? []).map((p) => p.replace(/(?<=.{3})s$/, ''));
+  const banco = JSON.parse(readFileSync(new URL('../../data/por-la-letra.json', import.meta.url), 'utf8')) as {
+    items: { slug: string; titulo: string; tramos: { versos: string[] }[] }[];
+  };
+  const cantan = banco.items.flatMap((i) => {
+    const titulo = new Set(palabras(i.titulo).filter((p) => !sinPeso.has(p)));
+    return i.tramos.filter((t) => palabras(t.versos[0]!).some((p) => titulo.has(p))).map((t) => `${i.slug}: ${t.versos[0]}`);
+  });
+  assert.deepEqual(cantan, []);
+  const todos = banco.items.flatMap((i) => i.tramos.flatMap((t) => t.versos));
+  assert.ok(!todos.some((v) => v.startsWith('as, lo tuyo')), 'volvió el verso comido');
+});
+
+test('cantaElTitulo: tildes y plurales cuentan, los artículos no', () => {
+  assert.ok(cantaElTitulo('vas a copiar del templo del Momo,', 'Templo de Momo'));
+  assert.ok(cantaElTitulo('Me la dieron, Limón', 'Me matan, Limon!'));
+  assert.ok(cantaElTitulo('cuánto vale ser la banda nueva', 'Vamos las bandas'));
+  assert.ok(!cantaElTitulo('a las tres de la mañana', 'Vamos las bandas'));
+});
+
+test('D-113: en «Completá la letra» la palabra que falta no está en el título', () => {
+  const banco = JSON.parse(readFileSync(new URL('../../data/letra.json', import.meta.url), 'utf8')) as {
+    items: { id: string; estado: string; tema: { titulo: string }; hueco: { respuesta: string } }[];
+  };
+  const regalados = banco.items.filter((i) => i.estado === 'listo' && cantaElTitulo(i.hueco.respuesta, i.tema.titulo));
+  assert.deepEqual(regalados.map((i) => `${i.id} ${i.hueco.respuesta}`), []);
+});
+
+test('D-113, D-114: las palabras cortadas por los acordes no llegan a ningún banco', () => {
+  const todo = ['letra', 'por-la-letra'].map((n) => readFileSync(new URL(`../../data/${n}.json`, import.meta.url), 'utf8')).join();
+  for (const roto of ['ti bles', 'pla cer', 'tiem - po', 'cere-bro', 'frí dije', 'Me est  por', ' qeu ', 'RMT y', 'depronto', 'Aquí¡', 'ñiquel', 'saharalies', 'Comó ']) {
+    assert.ok(!todo.includes(roto), `quedó «${roto}»`);
   }
 });

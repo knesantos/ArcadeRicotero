@@ -27,7 +27,8 @@ import { botonCorreccion } from './correccion.ts';
 import { claseDisco } from '../lib/tema/paleta.ts';
 import { tramo } from '../lib/quiz/tramo.ts';
 import { armarLink, leerDesafio } from '../lib/desafio.ts';
-import { armarRonda } from '../lib/por-la-letra/ronda.ts';
+import { armarRonda, elegirTramo, llaveDeTramo } from '../lib/por-la-letra/ronda.ts';
+import { abrirMemoria, guardadoDelAparato, recientes } from '../lib/memoria.ts';
 import { nombreArchivo } from '../lib/tarjeta/plan.ts';
 import { dibujarTarjeta } from './tarjeta.ts';
 import { despertarSalida } from '../lib/audio/contexto.ts';
@@ -56,7 +57,8 @@ const JUEGO = 'por-la-letra';
 interface ItemDelBanco {
   readonly slug: string;
   readonly titulo: string;
-  readonly versos: readonly string[];
+  /** De uno a tres tramos de la letra: se sortea cuál sale (`D-114`). */
+  readonly tramos: readonly { readonly desde: number; readonly versos: readonly string[] }[];
   readonly dificultad: string;
   readonly fuente: { readonly sitio: string; readonly url: string };
 }
@@ -96,6 +98,9 @@ interface TemaHecho {
 let hechos: TemaHecho[] = [];
 
 let ronda: ItemDelBanco[] = [];
+/** Los ocho versos del tema en curso: el tramo que tocó. */
+let versosDelTema: readonly string[] = [];
+const memoria = abrirMemoria('por-la-letra', guardadoDelAparato());
 let indice = 0;
 let pasoActual = 1;
 /** Un elemento por intento gastado: el tema arriesgado, o `null` si pasó. */
@@ -286,7 +291,9 @@ function armarDobleces(cuantos: number): HTMLElement {
  */
 
 function comenzar(): void {
-  ronda = armarRonda(banco);
+  // Los temas que salieron hace poco en este teléfono quedan atrás en su nivel (`D-114`).
+  const hace = recientes(banco, memoria.vistos(), (t) => t.slug, (t) => t.dificultad);
+  ronda = armarRonda(banco, Math.random, (t) => (hace.has((t as ItemDelBanco).slug) ? 1 : 0));
   indice = 0;
   puntaje = 0;
   racha = 0;
@@ -305,6 +312,12 @@ function abrirTema(): void {
   // El tablero vuelve a ser una columna de alto fijo: el tema anterior lo habia soltado
   // para que la respuesta no le aplastara los versos.
   zonaPartida.classList.remove('partida--revelada');
+  // El tramo que hace más que no sale, y se anota recién ahora, cuando se muestra.
+  const item = ronda[indice]!;
+  const tocado = elegirTramo(item.slug, item.tramos, memoria.vistos());
+  versosDelTema = tocado.versos;
+  memoria.anotar(item.slug);
+  memoria.anotar(llaveDeTramo(item.slug, tocado));
   pintarPantalla();
 }
 
@@ -441,7 +454,6 @@ function pintarPantalla(): void {
  * En el primer escalón no hay nada marcado: no hay con qué contrastar.
  */
 function pintarVersos(trasUnError = false): void {
-  const item = ronda[indice]!;
   const cuantos = pasoDeVersos(pasoActual).versos;
   const primeraVez = versosPintados === 0;
 
@@ -466,7 +478,7 @@ function pintarVersos(trasUnError = false): void {
     const verso = el('p', 'verso');
     if (!primeraVez) verso.classList.add('verso--nuevo');
     // Palabra por palabra, con nodos de texto en el medio: se lee y se copia como un renglon.
-    item.versos[i]!.split(' ').forEach((palabra, k) => {
+    versosDelTema[i]!.split(' ').forEach((palabra, k) => {
       if (k > 0) verso.append(document.createTextNode(' '));
       const trazo = el('span', 'palabra', palabra);
       trazo.style.setProperty('--orden', String(orden++));
@@ -1031,7 +1043,7 @@ function pintarFicha(datos: {
   const ultimoLeido = el('p', 'hoja-ultimo');
   const marca = el('span', `hoja-sello hoja-sello--${acerto ? 'ok' : 'no'}`, acerto ? '✔︎' : '✕︎');
   marca.setAttribute('aria-hidden', 'true');
-  ultimoLeido.append(el('span', 'hoja-ultimo-texto', item.versos[versos - 1] ?? ''), marca);
+  ultimoLeido.append(el('span', 'hoja-ultimo-texto', versosDelTema[versos - 1] ?? ''), marca);
   const plegado = armarDobleces(INTENTOS_VERSOS - 1);
   plegado.classList.add('dobleces--plegado');
   hoja.append(plegado);
@@ -1122,7 +1134,7 @@ function pintarFicha(datos: {
     juego: 'por-la-letra',
     itemId: item.slug,
     ubicacion: 'los versos',
-    dice: `${item.versos.slice(0, versos).join(' / ')} → ${item.titulo}`,
+    dice: `${versosDelTema.slice(0, versos).join(' / ')} → ${item.titulo}`,
     fuente: { sitio: item.fuente.sitio, url: item.fuente.url },
     banco: { contrato: 'CTR-09', version: 1 },
   }));
