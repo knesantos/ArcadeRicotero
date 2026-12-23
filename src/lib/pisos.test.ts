@@ -180,3 +180,15 @@ test('US-06: el piso de 30 escenas de la noche sigue cumplido', () => {
     }
   }
 });
+
+test('D-115: la tapa tiene diez discos jugables, cuatro recortes por tapa y cincuenta en total', () => {
+  const items = leer<{
+    items: readonly { id: string; estado: string; imagen: { encuadres: readonly unknown[] }; parecidos: readonly string[] }[];
+  }>('tapa').items.filter((i) => i.estado === 'listo');
+  assert.ok(items.length >= 10, `quedan ${items.length} tapas`);
+  const flacas = items.filter((i) => i.imagen.encuadres.length < 4).map((i) => i.id);
+  assert.deepEqual(flacas, [], 'tapas con menos de cuatro recortes');
+  const recortes = items.reduce((n, i) => n + i.imagen.encuadres.length, 0);
+  assert.ok(recortes >= 50, `quedan ${recortes} recortes`);
+  assert.ok(items.every((i) => i.parecidos.length >= 5), 'con menos de cinco parecidos las opciones difíciles se repiten');
+});

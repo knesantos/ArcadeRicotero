@@ -546,6 +546,17 @@ canvas.tapa-juego {
   height: 100%;
 }
 
+/* La misma barra con las franjas acostadas: sale una vez sí y otra no (`D-115`). */
+.barra-colores--acostada {
+  flex-direction: column;
+}
+
+.barra-colores--acostada .barra-colores-tinta {
+  width: 100%;
+  min-height: 3px;
+  height: auto;
+}
+
 /* La cinta que tapa el titulo impreso (`UX-13` §1: no se gana leyendo). Papel sobre la
    tapa, apenas torcido, como cinta de embalar pegada a mano. Va encima de todas las tintas
    y se despega al responder. */
