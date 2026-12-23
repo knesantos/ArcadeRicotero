@@ -9374,3 +9374,27 @@ misma proporción. Ningún tema sale del pozo. No se tocó ningún texto.
   Se reescribieron las preguntas que no decían de quién hablaban. Ningún número cambió.
 - **Con `D-93`:** la bajada es la de la poda (una frase) y las fuentes se nombran sin códigos internos.
 - **Pendiente:** `CTR-20` (`arquitectura`) y el PRD (`producto`) todavía dicen "la mitad de las veces".
+
+## D-111 — Ningún juego de banco repite de una partida a la otra
+
+- **Fecha:** 2026-12-23
+- **Estado:** activa. Pedido del usuario, textual: *"Que los juegos que no son tipo arcade, no sean
+  repetitivos, que se puedan jugar una y otra vez sin que se sientan repetitivos"*. La escribe el hilo
+  principal en la rama `sin-repetir`. La tarea es `T-554`. **Extiende `D-108`** a los demás juegos.
+- **Quedan afuera** los arcade: Alien Duce invaders, Skayboy y Poligirl, Toxi Taxi y Último bondi.
+- **Números reservados:** `D-103` y `D-104` son del PR #130. `D-112` quiz, `D-113` Completá la letra,
+  `D-114` Sacalo por la letra, `D-115` Adiviná la tapa, `D-116` Más o menos, `D-117` ¿Qué tipo de
+  ricotero sos?, `D-118` Ponelos en fila y Armá tu recital. Las tareas, de `T-555` a `T-561`, en ese orden.
+
+**El problema, medido sobre `main` en `3db16f5`.** El quiz sirve el banco entero de fácil a difícil, así
+que toda partida abre con las mismas 12 fáciles. «Completá la letra» juega 69 versos de 1.315. «Adiviná la
+tapa» usa 6 de 10 discos por ronda. «¿Qué tipo de ricotero sos?» tiene 3 ítems por casillero. Y salvo
+«Adiviná el tema», ninguno se acuerda de lo que ya salió al recargar la página.
+
+**Lo que se decide.** Cada juego guarda en el teléfono (`arcade.<juego>.vistos`) lo que ya mostró, y en el
+sorteo la mitad más nueva de cada nivel queda al final. El código es uno solo, `src/lib/memoria.ts`, y
+`armarRonda()` y `escalonar()` lo reciben en `despues`. Además cada juego agranda su banco o sus maneras
+de preguntar; eso se decide en la decisión de cada uno.
+
+**Lo que no cambia.** Ningún ítem sale del banco por haberse visto, la dificultad no baja adentro de la
+partida (`BR-01`), y nada sale del teléfono.
