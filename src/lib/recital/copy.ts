@@ -95,7 +95,7 @@ export const ARMADO = {
   sinBises: 'Sin bises. Bajá el último de la lista para que salga a pedido de la gente.',
   /** Registro 3: cuántos y cuánto dura, ya formateado. */
   cuenta: (n: number, dura: string) => `${n} ${n === 1 ? 'tema' : 'temas'} · ${dura}`,
-  faltan: (n: number) => (n === 1 ? 'Falta uno para salir a tocar.' : `Faltan ${n} para salir a tocar.`),
+  faltan: (n: number) => (n === 1 ? 'Falta uno para tocar.' : `Faltan ${n} para tocar.`),
   lleno: 'No entra otro. Sacá alguno para hacer lugar.',
   /** Las acciones del tema marcado. Imperativo voseado con el pronombre pegado. */
   subir: 'Subila',
