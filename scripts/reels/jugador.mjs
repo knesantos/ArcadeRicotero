@@ -90,15 +90,15 @@ function partida(t){
 
   // Sacalo por la letra: un verso, erra; dos versos, la saca. Los versos van tachados y se destapan cuando la saca.
   '/juegos/adivinar-por-la-letra/': () => {
-    const item = dato('por-la-letra.json').items.find((i) => i.slug === bestia.tema);
+    const { versos: letra } = dato('por-la-letra.json').items.find((i) => i.slug === bestia.tema).tramos[0];
     const tachado = (verso) => {
       const ps = verso.split(' ');
       const limpia = (w) => w.replace(/[^\p{L}]/gu, '');
       return [ps, ps.reduce((m, w, i) => (limpia(w).length > limpia(ps[m]).length ? i : m), 0)];
     };
     const V = [O, O + 3.1], ERR = [O + 2.3], SI = O + 5.9;
-    const versos = [1, 2].map((k) => ({ versos: item.versos.slice(0, k).map(tachado) }));
-    const destapados = { versos: item.versos.slice(0, 2).map((v) => [v.split(' '), -1]) };
+    const versos = [1, 2].map((k) => ({ versos: letra.slice(0, k).map(tachado) }));
+    const destapados = { versos: letra.slice(0, 2).map((v) => [v.split(' '), -1]) };
     const intentos = [[ERR[0] - 0.8, cancionero.get('queso-ruso')], [SI - 0.8, TEMA]];
     return {
       fin: SI + 2.4,

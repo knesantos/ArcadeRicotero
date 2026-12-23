@@ -336,6 +336,36 @@ export function elegirVentana(
   return null; // inalcanzable: la última etapa de la cascada acepta cualquier arranque
 }
 
+/** Cuántos tramos de letra puede tener un tema (`D-114`). */
+export const TRAMOS_MAXIMOS = 3;
+
+/**
+ * Las ventanas de un tema (`D-114`): la de `elegirVentana()` y, cuando la letra da, una o dos
+ * más para que un tema que vuelve no muestre lo mismo. Pasan por las mismas reglas —sin el
+ * título, sin abrir en el primer verso, en un estribillo ni en una interjección— y, a
+ * diferencia de la primera, **las puertas no se relajan**: un tramo de más que abre mal no
+ * hace falta.
+ *
+ * Primero se buscan tramos que no compartan ningún verso; si no llegan a tres, se aceptan los
+ * que arrancan a cuatro versos o más de los otros: los tres primeros escalones (1, 2 y 4
+ * versos) muestran letra distinta.
+ */
+export function elegirVentanas(utilizables: readonly VersoDelTema[], titulo: string): Ventana[] {
+  const primera = elegirVentana(utilizables, titulo);
+  if (!primera) return [];
+  const sinTitulo = utilizables.filter((v) => !versoDelataTitulo(v.texto, titulo));
+  const salida = [primera];
+  const abreBien = (i: number) =>
+    i > 0 && sinTitulo[i]!.seccion !== 'estribillo' && !esInterjectivo(sinTitulo[i]!.texto);
+  for (const separacion of [8, 4]) {
+    for (let i = 1; i <= sinTitulo.length - 8 && salida.length < TRAMOS_MAXIMOS; i++) {
+      if (!abreBien(i) || salida.some((v) => Math.abs(v.desde - i) < separacion)) continue;
+      salida.push({ desde: i, versos: sinTitulo.slice(i, i + 8) });
+    }
+  }
+  return salida;
+}
+
 /**
  * La verificación final de una ventana ya cortada, con la firma de `CTR-09.5`.
  *
