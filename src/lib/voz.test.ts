@@ -195,9 +195,9 @@ function cadenasDelBanco(): string[] {
       readonly opciones: readonly { readonly texto: string }[];
       readonly estado: string;
     }[];
-    readonly cuadrantes: readonly { readonly nombre: string; readonly bajada: string }[];
+    readonly cuadrantes: readonly { readonly nombre: string; readonly bajada: string; readonly otrasBajadas: readonly string[] }[];
     /** Los cinco momentos de la noche (`D-57`): el sello y la línea que canta se leen igual. */
-    readonly momentos?: readonly { readonly nombre: string; readonly canta: string }[];
+    readonly momentos?: readonly { readonly nombre: string; readonly canta: string; readonly otrasCantan: readonly string[] }[];
   }
   const banco = JSON.parse(readFileSync('src/data/dos-ejes.json', 'utf-8')) as Crudo;
   const salida: string[] = [];
@@ -206,8 +206,8 @@ function cadenasDelBanco(): string[] {
   for (const i of banco.items.filter((x) => x.estado === 'listo')) {
     salida.push(i.enunciado, ...i.opciones.map((o) => o.texto));
   }
-  for (const c of banco.cuadrantes) salida.push(c.nombre, c.bajada);
-  for (const m of banco.momentos ?? []) salida.push(m.nombre, m.canta);
+  for (const c of banco.cuadrantes) salida.push(c.nombre, c.bajada, ...c.otrasBajadas);
+  for (const m of banco.momentos ?? []) salida.push(m.nombre, m.canta, ...m.otrasCantan);
   return salida;
 }
 

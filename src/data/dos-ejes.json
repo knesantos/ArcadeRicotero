@@ -2,14 +2,59 @@
   "contrato": "CTR-08",
   "contratoVersion": 2,
   "juego": "dos-ejes",
-  "actualizado": "2026-12-21",
+  "actualizado": "2026-12-23",
   "preguntasPorEje": 5,
   "momentos": [
-    { "id": "previa", "nombre": "La previa", "canta": "Botella cortada, guitarra afinando, olor a yerba." },
-    { "id": "ida", "nombre": "La ida", "canta": "Ventanilla empañada, latas rodando, ruta que se estira." },
-    { "id": "vereda", "nombre": "La vereda", "canta": "Pies en el barro y un parlante lejano." },
-    { "id": "adentro", "nombre": "Cuando suena", "canta": "Golpe en el pecho y todos cantan." },
-    { "id": "vuelta", "nombre": "La vuelta", "canta": "Zapatillas embarradas, llave en la puerta." }
+    {
+      "id": "previa",
+      "nombre": "La previa",
+      "canta": "Botella cortada, guitarra afinando, olor a yerba.",
+      "otrasCantan": [
+        "Vasos de plástico, cordón tibio, risas.",
+        "Pan cortado a mano y la radio prendida.",
+        "Mate lavado, zapatillas de batalla, sol cayendo."
+      ]
+    },
+    {
+      "id": "ida",
+      "nombre": "La ida",
+      "canta": "Ventanilla empañada, latas rodando, ruta que se estira.",
+      "otrasCantan": [
+        "Frente contra el vidrio y los postes pasando.",
+        "Termo entre las piernas, banderas en la ventanilla.",
+        "Asfalto caliente y un bolso de almohada."
+      ]
+    },
+    {
+      "id": "vereda",
+      "nombre": "La vereda",
+      "canta": "Pies en el barro y un parlante lejano.",
+      "otrasCantan": [
+        "Humo de chori, trapos atados a la reja.",
+        "Manos en los bolsillos y la fila quieta.",
+        "Paredón frío, bombo lejos, panza vacía."
+      ]
+    },
+    {
+      "id": "adentro",
+      "nombre": "Cuando suena",
+      "canta": "Golpe en el pecho y todos cantan.",
+      "otrasCantan": [
+        "La garganta rota y las manos arriba.",
+        "Tiembla el piso y nadie se suelta.",
+        "Remeras empapadas y un solo grito."
+      ]
+    },
+    {
+      "id": "vuelta",
+      "nombre": "La vuelta",
+      "canta": "Zapatillas embarradas, llave en la puerta.",
+      "otrasCantan": [
+        "Barro seco en las uñas, la calle vacía.",
+        "La voz hecha hilacha y el pan caliente.",
+        "Campera con humo, persiana a medio cerrar."
+      ]
+    }
   ],
   "cuadrantes": [
     {
@@ -18,6 +63,11 @@
       "ordenCaos": "orden",
       "nombre": "Mesa larga a las nueve",
       "bajada": "Hay una hora, un lugar, un chori en la parrilla y gente que te espera: la noche ya sabe adónde va. Pero cuando alguien cambia la hora, a vos te toca rearmar la mesa.",
+      "otrasBajadas": [
+        "Con vos nadie queda colgado: sabés quién viene, quién trae el pan y por qué puerta se entra. Pero cuando la noche se desvía, te cuesta soltar lo arreglado.",
+        "Tu manera de querer es llamar temprano y guardar un asiento. La juntada existe porque alguien la armó, y fuiste vos. Pero cuando falta uno, esa silla vacía te mira.",
+        "Dijiste dónde, dijiste con quiénes, y ahí están, con la boca llena. Pero cuando se van a dormir, a vos te quedan los vasos."
+      ],
       "estado": "listo"
     },
     {
@@ -26,6 +76,11 @@
       "ordenCaos": "caos",
       "nombre": "Ronda en cualquier esquina",
       "bajada": "Te sumás a lo que aparece —una guitarra, un cantito, otra canción— y la noche toma forma. Pero cuando alguien pregunta adónde siguen, a vos te toca elegir ahí mismo.",
+      "otrasBajadas": [
+        "Donde hay tres riéndose, al rato estás vos. Ni sabés cuánto dura ni dónde termina. Pero a la mañana falta la campera, y nadie recuerda en qué casa quedó.",
+        "Saliste a buscar pan y volviste con media cuadra atrás. Pero cuando hay que irse, te falta despedirte de la mitad.",
+        "Una risa te lleva a un patio y ese patio a otra puerta. Pero cuando te esperan en otro lado, el mensaje sale tarde y con disculpas."
+      ],
       "estado": "listo"
     },
     {
@@ -34,6 +89,11 @@
       "ordenCaos": "orden",
       "nombre": "Radio bajita, misma hora",
       "bajada": "Te cosés la noche a medida, puntada por puntada, con un disco y el puesto de siempre. Pero cuando alguien adelanta la salida, a vos te toca mover lo que venía después.",
+      "otrasBajadas": [
+        "Tu noche entra en una pieza chica: un rincón querido, una canción atrás de la otra, nadie que apure. Pero cuando golpean la puerta, te lleva un rato abrir.",
+        "Preparás la noche como otros preparan un asado: con paciencia y con cariño. Pero cuando te corren algo, hay que empezar el dibujo otra vez.",
+        "Llegás temprano para elegir desde dónde se ve la noche completa. Pero cuando ese rincón está ocupado, te toca aprenderte otro."
+      ],
       "estado": "listo"
     },
     {
@@ -42,735 +102,2254 @@
       "ordenCaos": "caos",
       "nombre": "Mochila liviana, sin mapa",
       "bajada": "Con las botamangas que ya vieron barro, un cambio te abre otro y cada uno te alegra. Pero cuando alguien quiere saber el rumbo, a vos te toca averiguarlo en el celular.",
+      "otrasBajadas": [
+        "Te vas detrás de un ruido, de un perro, de una ventana prendida, y algo encontrás. Pero cuando querés contar cómo llegaste, te falta la mitad.",
+        "No le pedís permiso a la noche: te alcanza con lo puesto y las ganas. Pero la llave, cuándo no, quedó en la otra campera.",
+        "La noche te lleva de la manga y vos te dejás, sin avisar y sin apuro. Pero cuando te buscan, hay que adivinar para qué lado saliste."
+      ],
       "estado": "listo"
     }
   ],
   "items": [
     {
       "id": "EJ-001",
-      "us": ["US-06"],
+      "us": [
+        "US-06"
+      ],
       "eje": "luz-oscuridad",
       "enunciado": "Terminó el recital y salís a la calle. ¿Cómo te sentís?",
       "opciones": [
-        { "texto": "Con la sonrisa puesta", "polo": "luz" },
-        { "texto": "Con el cuerpo hecho pomada", "polo": "oscuridad" }
+        {
+          "texto": "Con la sonrisa puesta",
+          "polo": "luz"
+        },
+        {
+          "texto": "Con el cuerpo hecho pomada",
+          "polo": "oscuridad"
+        }
       ],
       "estado": "retirado",
       "notaInterna": "Retirado (T-126): no son alternativas del mismo eje (ánimo contra cuerpo) y la lectura se invierte — salir hecho pomada certifica presencia hasta el final, no lo contrario. Reemplazado por EJ-023."
     },
     {
       "id": "EJ-002",
-      "us": ["US-06"],
+      "us": [
+        "US-06"
+      ],
       "eje": "luz-oscuridad",
       "enunciado": "Se te corta la luz en plena noche. ¿Qué hacés?",
       "opciones": [
-        { "texto": "Aviso a los vecinos", "polo": "luz" },
-        { "texto": "Prendo velas y sigo leyendo", "polo": "oscuridad" }
+        {
+          "texto": "Aviso a los vecinos",
+          "polo": "luz"
+        },
+        {
+          "texto": "Prendo velas y sigo leyendo",
+          "polo": "oscuridad"
+        }
       ],
       "estado": "retirado",
       "notaInterna": "Retirado (T-335, D-57): la partida pasa a ser una noche en cinco momentos y esta escena no es de la noche."
     },
     {
       "id": "EJ-003",
-      "us": ["US-06"],
+      "us": [
+        "US-06"
+      ],
       "eje": "luz-oscuridad",
       "enunciado": "Un perro te sigue por la vereda. ¿Qué hacés?",
       "opciones": [
-        { "texto": "Silbo y seguimos los dos", "polo": "luz" },
-        { "texto": "Apuro el paso y sigo", "polo": "oscuridad" }
+        {
+          "texto": "Silbo y seguimos los dos",
+          "polo": "luz"
+        },
+        {
+          "texto": "Apuro el paso y sigo",
+          "polo": "oscuridad"
+        }
       ],
       "estado": "retirado",
       "notaInterna": "Retirado (T-127): mide condición (miedo a los perros), no temperamento — mismo defecto que EJ-006, en el mismo lote que nadie había revisado. Reemplazado por EJ-026."
     },
     {
       "id": "EJ-004",
-      "us": ["US-06"],
+      "us": [
+        "US-06"
+      ],
       "eje": "luz-oscuridad",
       "enunciado": "Te despierta una tormenta a la madrugada. ¿Qué hacés?",
       "opciones": [
-        { "texto": "Busco compañía y me quedo", "polo": "luz" },
-        { "texto": "Salgo a ver los rayos", "polo": "oscuridad" }
+        {
+          "texto": "Busco compañía y me quedo",
+          "polo": "luz"
+        },
+        {
+          "texto": "Salgo a ver los rayos",
+          "polo": "oscuridad"
+        }
       ],
       "estado": "retirado",
       "notaInterna": "Retirado (T-335, D-57): la partida pasa a ser una noche en cinco momentos y esta escena no es de la noche."
     },
     {
       "id": "EJ-005",
-      "us": ["US-06"],
+      "us": [
+        "US-06"
+      ],
       "eje": "luz-oscuridad",
       "enunciado": "Te encontrás plata tirada en la calle. ¿Qué hacés?",
       "opciones": [
-        { "texto": "Compro algo para compartir", "polo": "luz" },
-        { "texto": "Me lo guardo para mí", "polo": "oscuridad" }
+        {
+          "texto": "Compro algo para compartir",
+          "polo": "luz"
+        },
+        {
+          "texto": "Me lo guardo para mí",
+          "polo": "oscuridad"
+        }
       ],
       "estado": "retirado",
       "notaInterna": "Retirado (T-127): las opciones no son compañía contra soledad, son generoso contra amarrete — un constructo distinto, y el que peor pasa la prueba de decirse en voz alta con el mismo orgullo. Reemplazado por EJ-027."
     },
     {
       "id": "EJ-006",
-      "us": ["US-06"],
+      "us": [
+        "US-06"
+      ],
       "eje": "luz-oscuridad",
       "enunciado": "Se cruza un gato negro en tu camino. ¿Qué pensás?",
       "opciones": [
-        { "texto": "Qué lindo gato, lo saludo", "polo": "luz" },
-        { "texto": "Mal augurio, apuro el paso", "polo": "oscuridad" }
+        {
+          "texto": "Qué lindo gato, lo saludo",
+          "polo": "luz"
+        },
+        {
+          "texto": "Mal augurio, apuro el paso",
+          "polo": "oscuridad"
+        }
       ],
       "estado": "retirado",
       "notaInterna": "Retirado (T-126): mide superstición, no temperamento — la opción B no está disponible para quien no cree, así que su respuesta real vive adentro de la A. Reemplazado por EJ-021."
     },
     {
       "id": "EJ-007",
-      "us": ["US-06"],
+      "us": [
+        "US-06"
+      ],
       "eje": "luz-oscuridad",
       "enunciado": "Es tu cumpleaños. ¿Cómo te gusta pasarlo?",
       "opciones": [
-        { "texto": "Con torta y mesa larga", "polo": "luz" },
-        { "texto": "En pijama, con algo rico", "polo": "oscuridad" }
+        {
+          "texto": "Con torta y mesa larga",
+          "polo": "luz"
+        },
+        {
+          "texto": "En pijama, con algo rico",
+          "polo": "oscuridad"
+        }
       ],
       "estado": "retirado",
       "notaInterna": "Retirado (T-335, D-57): la partida pasa a ser una noche en cinco momentos y esta escena no es de la noche."
     },
     {
       "id": "EJ-008",
-      "us": ["US-06"],
+      "us": [
+        "US-06"
+      ],
       "eje": "luz-oscuridad",
       "enunciado": "Tenés una tarde libre y nada planeado. ¿Qué hacés?",
       "opciones": [
-        { "texto": "Llamo a alguien y salimos", "polo": "luz" },
-        { "texto": "Cierro la puerta y respiro", "polo": "oscuridad" }
+        {
+          "texto": "Llamo a alguien y salimos",
+          "polo": "luz"
+        },
+        {
+          "texto": "Cierro la puerta y respiro",
+          "polo": "oscuridad"
+        }
       ],
       "estado": "retirado",
       "notaInterna": "Retirado (T-335, D-57): la partida pasa a ser una noche en cinco momentos y esta escena no es de la noche."
     },
     {
       "id": "EJ-009",
-      "us": ["US-06"],
+      "us": [
+        "US-06"
+      ],
       "eje": "luz-oscuridad",
       "enunciado": "Se corta la señal del celular. ¿Qué sentís?",
       "opciones": [
-        { "texto": "Me pongo nervioso, la busco", "polo": "luz" },
-        { "texto": "Alivio, nadie me ubica", "polo": "oscuridad" }
+        {
+          "texto": "Me pongo nervioso, la busco",
+          "polo": "luz"
+        },
+        {
+          "texto": "Alivio, nadie me ubica",
+          "polo": "oscuridad"
+        }
       ],
       "estado": "retirado",
       "notaInterna": "Retirado (T-126): asimetría de opciones — el alivio compite con una emoción incómoda nombrada, la B gana sin competir. Reemplazado por EJ-022."
     },
     {
       "id": "EJ-010",
-      "us": ["US-06"],
+      "us": [
+        "US-06"
+      ],
       "eje": "luz-oscuridad",
       "enunciado": "Te desvela algo a la madrugada. ¿Qué hacés?",
       "opciones": [
-        { "texto": "Le escribo a alguien igual", "polo": "luz" },
-        { "texto": "Anoto todo en un cuaderno", "polo": "oscuridad" }
+        {
+          "texto": "Le escribo a alguien igual",
+          "polo": "luz"
+        },
+        {
+          "texto": "Anoto todo en un cuaderno",
+          "polo": "oscuridad"
+        }
       ],
       "estado": "retirado",
       "notaInterna": "Retirado (T-335, D-57): la partida pasa a ser una noche en cinco momentos y esta escena no es de la noche."
     },
     {
       "id": "EJ-011",
-      "us": ["US-06"],
+      "us": [
+        "US-06"
+      ],
       "eje": "orden-caos",
       "enunciado": "Te enterás de un recital para esta noche. ¿Qué hacés?",
       "opciones": [
-        { "texto": "Reviso bien antes de salir", "polo": "orden" },
-        { "texto": "Salgo ya, después veo", "polo": "caos" }
+        {
+          "texto": "Reviso bien antes de salir",
+          "polo": "orden"
+        },
+        {
+          "texto": "Salgo ya, después veo",
+          "polo": "caos"
+        }
       ],
       "estado": "retirado",
       "notaInterna": "Retirado (T-126): el 'sabor ricotero' funciona como credencial de pertenencia, la línea que BR-17 no deja cruzar. Reemplazado por EJ-025."
     },
     {
       "id": "EJ-012",
-      "us": ["US-06"],
+      "us": [
+        "US-06"
+      ],
       "eje": "orden-caos",
       "enunciado": "Organizás un asado con amigos. ¿Cómo lo armás?",
       "opciones": [
-        { "texto": "Con lista y horario fijo", "polo": "orden" },
-        { "texto": "Aviso esa misma mañana", "polo": "caos" }
+        {
+          "texto": "Con lista y horario fijo",
+          "polo": "orden"
+        },
+        {
+          "texto": "Aviso esa misma mañana",
+          "polo": "caos"
+        }
       ],
       "estado": "retirado",
       "notaInterna": "Retirado (T-335, D-57): la partida pasa a ser una noche en cinco momentos y esta escena no es de la noche."
     },
     {
       "id": "EJ-013",
-      "us": ["US-06"],
+      "us": [
+        "US-06"
+      ],
       "eje": "orden-caos",
       "enunciado": "Armás el bolso para un viaje. ¿Cuándo lo hacés?",
       "opciones": [
-        { "texto": "Una semana antes, con lista", "polo": "orden" },
-        { "texto": "La noche antes, nomás", "polo": "caos" }
+        {
+          "texto": "Una semana antes, con lista",
+          "polo": "orden"
+        },
+        {
+          "texto": "La noche antes, nomás",
+          "polo": "caos"
+        }
       ],
       "estado": "retirado",
       "notaInterna": "Retirado (T-335, D-57): la partida pasa a ser una noche en cinco momentos y esta escena no es de la noche."
     },
     {
       "id": "EJ-014",
-      "us": ["US-06"],
+      "us": [
+        "US-06"
+      ],
       "eje": "orden-caos",
       "enunciado": "Tenés que armar un mueble nuevo. ¿Cómo empezás?",
       "opciones": [
-        { "texto": "Leo el manual entero", "polo": "orden" },
-        { "texto": "Pruebo hasta que encastre", "polo": "caos" }
+        {
+          "texto": "Leo el manual entero",
+          "polo": "orden"
+        },
+        {
+          "texto": "Pruebo hasta que encastre",
+          "polo": "caos"
+        }
       ],
       "estado": "retirado",
       "notaInterna": "Retirado (T-335, D-57): la partida pasa a ser una noche en cinco momentos y esta escena no es de la noche."
     },
     {
       "id": "EJ-015",
-      "us": ["US-06"],
+      "us": [
+        "US-06"
+      ],
       "eje": "orden-caos",
       "enunciado": "Alguien te cambia el plan de golpe, ya con todo armado. ¿Qué hacés?",
       "opciones": [
-        { "texto": "Sigo con lo que armé", "polo": "orden" },
-        { "texto": "Me subo al cambio nuevo", "polo": "caos" }
+        {
+          "texto": "Sigo con lo que armé",
+          "polo": "orden"
+        },
+        {
+          "texto": "Me subo al cambio nuevo",
+          "polo": "caos"
+        }
       ],
       "estado": "retirado",
       "notaInterna": "Retirado (T-335, D-57): la partida pasa a ser una noche en cinco momentos y esta escena no es de la noche."
     },
     {
       "id": "EJ-016",
-      "us": ["US-06"],
+      "us": [
+        "US-06"
+      ],
       "eje": "orden-caos",
       "enunciado": "Guardás la ropa limpia recién lavada. ¿Cómo la ponés?",
       "opciones": [
-        { "texto": "Doblada y por color", "polo": "orden" },
-        { "texto": "Toda junta en el cajón", "polo": "caos" }
+        {
+          "texto": "Doblada y por color",
+          "polo": "orden"
+        },
+        {
+          "texto": "Toda junta en el cajón",
+          "polo": "caos"
+        }
       ],
       "estado": "retirado",
       "notaInterna": "Retirado (T-126): prolijo contra desprolijo literal — la opción de caos no describe una manera de guardar, describe no haberlo hecho. Reemplazado por EJ-024."
     },
     {
       "id": "EJ-017",
-      "us": ["US-06"],
+      "us": [
+        "US-06"
+      ],
       "eje": "orden-caos",
       "enunciado": "Cocinás algo para varios. ¿Usás receta?",
       "opciones": [
-        { "texto": "Sí, con gramos y todo", "polo": "orden" },
-        { "texto": "Voy probando y le pongo", "polo": "caos" }
+        {
+          "texto": "Sí, con gramos y todo",
+          "polo": "orden"
+        },
+        {
+          "texto": "Voy probando y le pongo",
+          "polo": "caos"
+        }
       ],
       "estado": "retirado",
       "notaInterna": "Retirado (T-335, D-57): la partida pasa a ser una noche en cinco momentos y esta escena no es de la noche."
     },
     {
       "id": "EJ-018",
-      "us": ["US-06"],
+      "us": [
+        "US-06"
+      ],
       "eje": "orden-caos",
       "enunciado": "Te regalan una planta. ¿Cómo la cuidás?",
       "opciones": [
-        { "texto": "Le pongo un horario fijo", "polo": "orden" },
-        { "texto": "La riego según el momento", "polo": "caos" }
+        {
+          "texto": "Le pongo un horario fijo",
+          "polo": "orden"
+        },
+        {
+          "texto": "La riego según el momento",
+          "polo": "caos"
+        }
       ],
       "estado": "retirado",
       "notaInterna": "Retirado (T-335, D-57): la partida pasa a ser una noche en cinco momentos y esta escena no es de la noche."
     },
     {
       "id": "EJ-019",
-      "us": ["US-06"],
+      "us": [
+        "US-06"
+      ],
       "eje": "orden-caos",
       "enunciado": "Se junta la barra para elegir peli. ¿Vos qué hacés?",
       "opciones": [
-        { "texto": "Propongo una y cierro rápido", "polo": "orden" },
-        { "texto": "Sigo la charla sin apuro", "polo": "caos" }
+        {
+          "texto": "Propongo una y cierro rápido",
+          "polo": "orden"
+        },
+        {
+          "texto": "Sigo la charla sin apuro",
+          "polo": "caos"
+        }
       ],
       "estado": "retirado",
       "notaInterna": "Retirado (T-127): 'Sigo la charla sin apuro' es conducta del eje luz-oscuridad (quedarse con la gente), no de orden-caos — una persona sociable y ordenada la elige por motivos de luz, y el test la corre hacia caos. Reemplazado por EJ-028."
     },
     {
       "id": "EJ-020",
-      "us": ["US-06"],
+      "us": [
+        "US-06"
+      ],
       "eje": "orden-caos",
       "enunciado": "Te mandan a comprar unas cosas para casa. ¿Cómo vas?",
       "opciones": [
-        { "texto": "Anoto todo antes de salir", "polo": "orden" },
-        { "texto": "Compro todo sobre la marcha", "polo": "caos" }
+        {
+          "texto": "Anoto todo antes de salir",
+          "polo": "orden"
+        },
+        {
+          "texto": "Compro todo sobre la marcha",
+          "polo": "caos"
+        }
       ],
       "estado": "retirado",
       "notaInterna": "Retirado (T-335, D-57): la partida pasa a ser una noche en cinco momentos y esta escena no es de la noche."
     },
     {
       "id": "EJ-021",
-      "us": ["US-06"],
+      "us": [
+        "US-06"
+      ],
       "eje": "luz-oscuridad",
       "enunciado": "Arman una sorpresa para alguien y te suman al grupo. ¿Qué hacés?",
       "opciones": [
-        { "texto": "Me sumo a armarla", "polo": "luz" },
-        { "texto": "Preparo mi regalo aparte", "polo": "oscuridad" }
+        {
+          "texto": "Me sumo a armarla",
+          "polo": "luz"
+        },
+        {
+          "texto": "Preparo mi regalo aparte",
+          "polo": "oscuridad"
+        }
       ],
       "estado": "retirado",
       "notaInterna": "Nuevo (T-126), reemplaza a EJ-006. Reescrito en T-127: la opción B contradecía el enunciado ('te enterás' / 'prefiero enterarme después') y ganaba por descarte, no por competir. Ahora la escena es antes del hecho, con dos acciones reales: sumarse al grupo o resolverlo por su cuenta. Retirado (T-335, D-57): la partida pasa a ser una noche en cinco momentos y esta escena no es de la noche."
     },
     {
       "id": "EJ-022",
-      "us": ["US-06"],
+      "us": [
+        "US-06"
+      ],
       "eje": "luz-oscuridad",
       "enunciado": "Te quedás sin batería en el celular, lejos de casa. ¿Qué hacés?",
       "opciones": [
-        { "texto": "Corro a buscar dónde cargar", "polo": "luz" },
-        { "texto": "Aprovecho y camino tranquilo", "polo": "oscuridad" }
+        {
+          "texto": "Corro a buscar dónde cargar",
+          "polo": "luz"
+        },
+        {
+          "texto": "Aprovecho y camino tranquilo",
+          "polo": "oscuridad"
+        }
       ],
       "estado": "retirado",
       "notaInterna": "Nuevo (T-126), reemplaza a EJ-009. Reescrito en T-127: la frase 'nadie me ubica' era la misma que hundió a EJ-009 — se retiró el id y se conservó el problema. Ahora la opción de oscuridad es un plan propio y disfrutable, no un alivio por la desconexión. Retirado (T-335, D-57): la partida pasa a ser una noche en cinco momentos y esta escena no es de la noche."
     },
     {
       "id": "EJ-023",
-      "us": ["US-06"],
+      "us": [
+        "US-06"
+      ],
       "eje": "luz-oscuridad",
       "enunciado": "Se sienta alguien a tu lado en el bondi. ¿Qué hacés?",
       "opciones": [
-        { "texto": "Charlo con quien se sienta", "polo": "luz" },
-        { "texto": "Me pongo música y canto", "polo": "oscuridad" }
+        {
+          "texto": "Charlo con quien se sienta",
+          "polo": "luz"
+        },
+        {
+          "texto": "Me pongo música y canto",
+          "polo": "oscuridad"
+        }
       ],
       "estado": "retirado",
       "notaInterna": "Nuevo (T-126), reemplaza a EJ-001. Ajustado en T-127: el enunciado decía 'con alguien al lado' pero la opción hablaba de 'quien se sienta' — tiempos de dos escenas distintas. Ahora el enunciado queda en el momento en que alguien se sienta, y la opción de oscuridad pasa de solo aislarse a una actividad propia. Retirado (T-335, D-57): la partida pasa a ser una noche en cinco momentos y esta escena no es de la noche."
     },
     {
       "id": "EJ-024",
-      "us": ["US-06"],
+      "us": [
+        "US-06"
+      ],
       "eje": "orden-caos",
       "enunciado": "Vas a salir a una reunión importante. ¿Cómo te preparás?",
       "opciones": [
-        { "texto": "Reviso todo mil veces", "polo": "orden" },
-        { "texto": "Salgo como estoy, ya fue", "polo": "caos" }
+        {
+          "texto": "Reviso todo mil veces",
+          "polo": "orden"
+        },
+        {
+          "texto": "Salgo como estoy, ya fue",
+          "polo": "caos"
+        }
       ],
       "estado": "retirado",
       "notaInterna": "Nuevo (T-126), reemplaza a EJ-016. Corregido en T-127: 'reviso todo y llego tarde' le colgaba a orden el fracaso emblemático de caos (llegar tarde), y ninguna opción se decía con orgullo. Ahora el costo de orden es propio — revisar de más — sin robarle a caos su firma. Retirado (T-335, D-57): la partida pasa a ser una noche en cinco momentos y esta escena no es de la noche."
     },
     {
       "id": "EJ-025",
-      "us": ["US-06"],
+      "us": [
+        "US-06"
+      ],
       "eje": "orden-caos",
       "enunciado": "Te anotás para correr una carrera el mes que viene. ¿Cómo entrenás?",
       "opciones": [
-        { "texto": "Sigo el plan aunque llueva", "polo": "orden" },
-        { "texto": "Corro cuando tengo ganas", "polo": "caos" }
+        {
+          "texto": "Sigo el plan aunque llueva",
+          "polo": "orden"
+        },
+        {
+          "texto": "Corro cuando tengo ganas",
+          "polo": "caos"
+        }
       ],
       "estado": "retirado",
       "notaInterna": "Nuevo (T-126), reemplaza a EJ-011. Corregido en T-127: 'cuando puedo' describía disponibilidad, no carácter — para quien trabaja doble turno era la descripción de su vida. Ahora dice 'cuando tengo ganas', y el costo de orden queda escrito en la opción misma ('aunque llueva'), no solo en este documento. Retirado (T-335, D-57): la partida pasa a ser una noche en cinco momentos y esta escena no es de la noche."
     },
     {
       "id": "EJ-026",
-      "us": ["US-06"],
+      "us": [
+        "US-06"
+      ],
       "eje": "luz-oscuridad",
       "enunciado": "En la plaza se arma una ronda de mate. ¿Qué hacés?",
       "opciones": [
-        { "texto": "Me sumo a la ronda", "polo": "luz" },
-        { "texto": "Me quedo con mi libro", "polo": "oscuridad" }
+        {
+          "texto": "Me sumo a la ronda",
+          "polo": "luz"
+        },
+        {
+          "texto": "Me quedo con mi libro",
+          "polo": "oscuridad"
+        }
       ],
       "estado": "retirado",
       "notaInterna": "Nuevo (T-127), reemplaza a EJ-003 (el perro). Compañía activa contra soledad elegida con una actividad propia, sin condición externa (miedo, alergia) de por medio. Retirado (T-335, D-57): la partida pasa a ser una noche en cinco momentos y esta escena no es de la noche."
     },
     {
       "id": "EJ-027",
-      "us": ["US-06"],
+      "us": [
+        "US-06"
+      ],
       "eje": "luz-oscuridad",
       "enunciado": "Encontrás una playa vacía y hermosa. ¿Qué hacés?",
       "opciones": [
-        { "texto": "Aviso a todos y vuelvo", "polo": "luz" },
-        { "texto": "Vuelvo solo, a disfrutarla", "polo": "oscuridad" }
+        {
+          "texto": "Aviso a todos y vuelvo",
+          "polo": "luz"
+        },
+        {
+          "texto": "Vuelvo solo, a disfrutarla",
+          "polo": "oscuridad"
+        }
       ],
       "estado": "retirado",
       "notaInterna": "Nuevo (T-127), reemplaza a EJ-005 (la plata tirada). Compañía contra soledad elegida frente al mismo hallazgo, sin generosidad ni tacañería de por medio. Retirado (T-335, D-57): la partida pasa a ser una noche en cinco momentos y esta escena no es de la noche."
     },
     {
       "id": "EJ-028",
-      "us": ["US-06"],
+      "us": [
+        "US-06"
+      ],
       "eje": "orden-caos",
       "enunciado": "Cortan la calle de siempre para volver a tu casa. ¿Qué hacés?",
       "opciones": [
-        { "texto": "Reviso el mapa y elijo", "polo": "orden" },
-        { "texto": "Doblo en la primera", "polo": "caos" }
+        {
+          "texto": "Reviso el mapa y elijo",
+          "polo": "orden"
+        },
+        {
+          "texto": "Doblo en la primera",
+          "polo": "caos"
+        }
       ],
       "estado": "retirado",
       "notaInterna": "Nuevo (T-127), reemplaza a EJ-019 (elegir peli). Decisión individual, no de grupo: saca el cruce con el eje luz-oscuridad que traía la escena social. Retirado (T-335, D-57): la partida pasa a ser una noche en cinco momentos y esta escena no es de la noche."
     },
     {
       "id": "EJ-029",
-      "us": ["US-06"],
+      "us": [
+        "US-06"
+      ],
       "eje": "luz-oscuridad",
       "momento": "previa",
       "enunciado": "En la esquina, los tuyos pasan el fernet en una botella cortada. Te llega.",
       "opciones": [
-        { "texto": "Tomo y lo paso", "polo": "luz" },
-        { "texto": "Lo paso sin tomar", "polo": "oscuridad" }
+        {
+          "texto": "Tomo y lo paso",
+          "polo": "luz"
+        },
+        {
+          "texto": "Lo paso sin tomar",
+          "polo": "oscuridad"
+        }
       ],
       "estado": "listo",
       "notaInterna": "Nuevo (D-57, CNT-30); vuelta 5 (D-62, CNT-31); vuelta 6 (CNT-31 §11); vuelta 7 (CNT-31 §12). Antes: «Alguien tuyo te manda un tema.» / «Le contesto con otro» / «Lo escucho bien fuerte» (cuatro vueltas habían sacado el parentesco, el «mío» del lado de luz y los auriculares). La vuelta 5 la hizo la esquina con el fernet en la botella cortada (RES-173, RES-178, leyenda; el mate y el vino que pasan de mano en mano, RES-172): lo sucio está en el enunciado como paisaje y no se elige. Es el ítem de «ir un rato antes a escabiar o no» de D-62 punto 2: las dos opciones son de la previa y ninguna nombra lo que se toma. «Los tuyos» pone al grupo en el enunciado, sin desconocidos (veto 6). Vuelta 6: la B era «Subo mi música» y fallaba en las dos lecturas que tiene: si es el parlante, le impone la música propia a la ronda de los tuyos (un gesto social: cruza a luz); si son auriculares, es aislarse en medio de los tuyos y se dice con menos orgullo, la salida del que no toma. Después fue «Me quedo en el cordón». Vuelta 7: esa B se quedó con el «quedarse» y perdió el «lo propio» de D-62 punto 2 («sumarse a la ronda, que no obliga a tomar, o quedarse con lo propio»): era la única oscuridad de las quince sin nada propio, se definía por no sumarse, y dicha en voz alta en una previa suena a la que quedó afuera de la ronda; como lo único que circula es el fernet, quedar afuera de la ronda se lee como «el que no toma» (el caso «me quedo sobrio contra la ronda» dicho con otras palabras, que la guarda no ve porque ninguna opción nombra consumo). Además el cordón es donde uno se sienta y no es un lugar para quien va en silla de ruedas. La sugerencia del verificador era «Me quedo con la mía», y no la tomé tal cual: con «una botella cortada» en el enunciado, «la mía» se lee como mi botella (el sustantivo está a la vista y es femenino), y su propia explicación («la lata, el mate, la gaseosa») la vuelve la bebida de quien no toma frente al fernet de la ronda: es la opción «contestarle a la botella con otra bebida» que CNT-31 §9 descartó, la forma 2 del quinto lugar, que la guarda no ve porque ninguna opción nombra consumo. Ahora es «Me quedo en la mía»: el modismo rioplatense de quien sigue en lo suyo («yo, en la mía»), con lo suyo a elección de quien juega y sin sustantivo al que agarrarse, así que no puede ser la botella; con el mismo orgullo que pasar la botella. Cinco lugares: nunca fui ✓ (una ronda con una botella y alguien que sigue en lo suyo se imaginan desde cualquier fiesta); sin plata ✓ (se pasa o se sigue en lo propio: nada se compra); silla de ruedas ✓ (ninguna de las dos pide sentarse ni moverse); vuelta de noche sin compañía ✓ (es antes de salir, sin trayecto); no toma ni fuma ✓ (quien no toma pasa la botella —pasarla no obliga a tomar— o sigue en lo suyo, igual que quien toma; ninguna opción nombra consumo ni bebida). Ojo para REV-20: «Lo paso» se refiere al fernet con un pronombre y la guarda CONSUMO no ve pronombres, así que ese caso lo lee el ojo (aviso al hilo principal en la sugerencia). Mide luz = la ronda sigue entre los tuyos; oscuridad = se queda con lo suyo sin dejar de estar en la ronda. Luz sin teléfono. Vuelta 8 (D-105, 2026-12-21, pedido del usuario: que cada respuesta conteste la pregunta y se entienda de una; ninguna es la mala). Antes: «En la esquina, los tuyos pasan el fernet en una botella cortada.» / «Lo paso y sigo charlando» / «Me quedo en la mía»."
     },
     {
       "id": "EJ-030",
-      "us": ["US-06"],
+      "us": [
+        "US-06"
+      ],
       "eje": "luz-oscuridad",
       "momento": "previa",
       "enunciado": "Uno de los tuyos afina una guitarra junto al fogón.",
       "opciones": [
-        { "texto": "Me arrimo y canto", "polo": "luz" },
-        { "texto": "Tamborileo en la rodilla", "polo": "oscuridad" }
+        {
+          "texto": "Me arrimo y canto",
+          "polo": "luz"
+        },
+        {
+          "texto": "Tamborileo en la rodilla",
+          "polo": "oscuridad"
+        }
       ],
       "estado": "listo",
       "notaInterna": "Nuevo (D-57, CNT-30); vuelta 5 (D-62, CNT-31). Antes: «Suena música mientras te preparás.» / «La subo para compartirla» / «Tamborileo en la rodilla» (la vuelta 4 había sacado «La comparto con mi vieja»: un parentesco le cierra la luz a quien no lo tiene). Ahora entran la guitarra y el fogón de la previa (RES-172: guitarra criolla, fogones y mate; RES-161: la previa de días con carpas, hecho en INV-150; RES-172 sí es leyenda). La luz es arrimarse y cantar con quien afina; la B no se toca (el ritmo en la rodilla, un hacer con el cuerpo, sentado). «Uno de los tuyos» evita al desconocido. «Canto» no pide saber la letra: se canta lo que se pueda o se tararea, y la A y la B se dicen con el mismo orgullo. Cinco lugares: nunca fui ✓ (afinar una guitarra junto a un fogón es una reunión cualquiera); sin plata ✓ (cantar y tamborilear no cuestan); silla de ruedas ✓ («me arrimo» es una manera de decir: se hace con la voz); vuelta de noche sin compañía ✓ (es antes de salir); no toma ni fuma ✓ (ni el fogón ni la guitarra son lo que se toma o se fuma). Mide luz = la música se hace con los tuyos; oscuridad = la música se hace con el cuerpo propio. Sin teléfono."
     },
     {
       "id": "EJ-031",
-      "us": ["US-06"],
+      "us": [
+        "US-06"
+      ],
       "eje": "luz-oscuridad",
       "momento": "previa",
       "enunciado": "La plaza huele a birra tibia. Faltan los que llegan tarde.",
       "opciones": [
-        { "texto": "Les escribo: ¿dónde andan?", "polo": "luz" },
-        { "texto": "Leo los calcos del poste", "polo": "oscuridad" }
+        {
+          "texto": "Les escribo: ¿dónde andan?",
+          "polo": "luz"
+        },
+        {
+          "texto": "Leo los calcos del poste",
+          "polo": "oscuridad"
+        }
       ],
       "estado": "listo",
       "notaInterna": "Nuevo (D-57, CNT-30); vuelta 5 (D-62, CNT-31); vuelta 7 (CNT-31 §12). Antes: «Falta un rato para salir.» / «Le escribo a una amiga» / «Tarareo un tema» (la vuelta 3 la había sacado de «¿Dónde te quedás?», que pedía tener casa o cuarto propio; la 4 sacó «Silbo»: contenerse, y una capacidad). Vuelta 7: la B era «Tarareo un tema», y «tararear» estaba en 031 B, 035 B y 037 A: dos tarareos de oscuridad en la misma noche salían 1 vez de cada 9. La B pasa a «Leo los calcos del poste»: un hacer propio, físico y barato de una plaza de barrio (los calcos pegados en los postes), sin música, sin banda nombrada (un calco es un calco) y sin lo que se toma. La A no se toca; 035 B y 037 A siguen con el tarareo, que no puede salir junto (son de la misma celda). Ahora la plaza huele a birra tibia y a yerba (RES-173 y RES-178: birra y chori de la previa; RES-172: el mate, leyenda) y faltan los que llegan tarde: lo sucio es el aire de la escena y nadie lo elige. Cinco lugares: nunca fui ✓ (esperar a los que llegan tarde es de cualquier salida); sin plata ✓ (escribir y leer un calco no cuestan); silla de ruedas ✓ (se hacen sin moverse ni pararse); vuelta de noche sin compañía ✓ (es antes de salir, sin trayecto); no toma ni fuma ✓ (la birra y la yerba son el olor de la plaza: las dos opciones las elige igual quien toma y quien no). Mide luz = el rato se llena con alguien tuyo; oscuridad = con algo propio de la plaza. Luz con teléfono: es la luz posible de la previa para quien fue sin compañía (vuelta 7: con teléfono son cuatro firmes de quince —031, 036, 054, 055— y 053 puede ser en voz alta; el tope de la enmienda 7 es un tercio, cinco de quince). Vuelta 8 (D-105, 2026-12-21, pedido del usuario: que cada respuesta conteste la pregunta y se entienda de una; ninguna es la mala). Antes: «La plaza huele a birra tibia y a yerba. Faltan los que llegan tarde.» / «Le escribo a una amiga» / «Leo los calcos del poste»."
     },
     {
       "id": "EJ-032",
-      "us": ["US-06"],
+      "us": [
+        "US-06"
+      ],
       "eje": "orden-caos",
       "momento": "previa",
       "enunciado": "Zapatillas viejas, campera y mochila. ¿Cuándo las juntás?",
       "opciones": [
-        { "texto": "Las preparo la noche antes", "polo": "orden" },
-        { "texto": "Las agarro al salir", "polo": "caos" }
+        {
+          "texto": "Las preparo la noche antes",
+          "polo": "orden"
+        },
+        {
+          "texto": "Las agarro al salir",
+          "polo": "caos"
+        }
       ],
       "estado": "listo",
       "notaInterna": "Nuevo (D-57, CNT-30); vuelta 5 (D-62, CNT-31). Antes: «Hay cosas para llevar al recital. ¿Cuándo las juntás?». Las opciones no se tocan (la vuelta 3 las alineó con la pregunta; «al vuelo» es el modismo de caos, sin subordinada ni sal-). Ahora las cosas son las de la noche ricotera —zapatillas viejas, campera, mochila (vuelta 6, CNT-31 §11: era «una bolsa para el recital» y no se entendía para qué era; «mochila» se entiende sola)— y las zapatillas viejas dicen barro sin nombrarlo (RES-177 y RES-185: el barro del acceso, leyenda). Cinco lugares: nunca fui ✓ (el enunciado trae las cosas; qué llevar a una salida se imagina); sin plata ✓ (nada se compra: es cuándo, no qué); silla de ruedas ✓ (no pide cuerpo); vuelta de noche sin compañía ✓ (es antes de salir); no toma ni fuma ✓ (ninguna cosa de la lista es lo que se toma o se fuma). Mide orden = tener lo que se lleva junto de antes; caos = juntarlo en el momento. Vuelta 8 (D-105, 2026-12-21, pedido del usuario: que cada respuesta conteste la pregunta y se entienda de una; ninguna es la mala). Antes: «Zapatillas viejas, campera y mochila. ¿Cuándo las juntás?» / «Las dejo juntas desde antes» / «Las agarro al vuelo»."
     },
     {
       "id": "EJ-033",
-      "us": ["US-06"],
+      "us": [
+        "US-06"
+      ],
       "eje": "orden-caos",
       "momento": "previa",
       "enunciado": "Uno de los tuyos te escribe: ¿a qué hora salís?",
       "opciones": [
-        { "texto": "Le paso el dato exacto", "polo": "orden" },
-        { "texto": "Le digo: en un rato", "polo": "caos" }
+        {
+          "texto": "Le paso el dato exacto",
+          "polo": "orden"
+        },
+        {
+          "texto": "Le digo: en un rato",
+          "polo": "caos"
+        }
       ],
       "estado": "listo",
       "notaInterna": "Nuevo (D-57, CNT-30); vuelta 5 (D-62, CNT-31); vuelta 7 (CNT-31 §12). Antes: «Alguien te pregunta cuándo salís.» / «Le doy el dato justo» / «Le digo: en un rato» (la vuelta 4 había sacado «ya voy», la excusa de quien todavía no salió). Las opciones no se tocan: las dos le contestan algo concreto a quien pregunta. La vuelta 5 la puso a los gritos «desde la carpa de al lado» (RES-172), y el verificador vio dos defectos, los dos ciertos: el enunciado iba en plural («te gritan») y las opciones en singular («Le doy», «Le digo»); y la previa de días en carpas es cerca del lugar, pero la ida que sigue es siempre ruta larga, así que la escena corría la previa para atrás. Vuelta 7: ahora grita un vecino desde la ventana de al lado, uno solo, que conoce a quien juega (no un desconocido que se acerca) y que sirve igual en la esquina, en la puerta de casa o en la plaza: la escena no dice si ya saliste. Cinco lugares: nunca fui ✓ (una pregunta a los gritos desde una ventana es de cualquier salida; el enunciado dice quién grita y desde dónde); sin plata ✓ (no cuesta); silla de ruedas ✓ (no pide cuerpo); vuelta de noche sin compañía ✓ (es la salida, sin trayecto); no toma ni fuma ✓ (nada de lo que se toma o se fuma entra en la pregunta ni en las respuestas). Mide orden = dar el dato exacto; caos = dar la respuesta abierta. Las dos le contestan a otra persona. Vuelta 8 (D-105, 2026-12-21, pedido del usuario: que cada respuesta conteste la pregunta y se entienda de una; ninguna es la mala). Antes: «Desde la ventana de al lado, un vecino te grita: ¿cuándo salís?» / «Le doy el dato justo» / «Le digo: en un rato»."
     },
     {
       "id": "EJ-034",
-      "us": ["US-06"],
+      "us": [
+        "US-06"
+      ],
       "eje": "orden-caos",
       "momento": "previa",
       "enunciado": "La ropa del recital va a terminar con barro. ¿Cómo la elegís?",
       "opciones": [
-        { "texto": "La elijo desde antes", "polo": "orden" },
-        { "texto": "Lo primero que encuentro", "polo": "caos" }
+        {
+          "texto": "La elijo desde antes",
+          "polo": "orden"
+        },
+        {
+          "texto": "Lo primero que encuentro",
+          "polo": "caos"
+        }
       ],
       "estado": "listo",
       "notaInterna": "Nuevo (D-57, CNT-30); vuelta 5 (D-62, CNT-31); vuelta 7 (CNT-31 §12). Antes: «Te vestís para el recital.» / «Sé qué me pongo» / «Me visto según el humor» (la vuelta 3 sacó «de antemano»; la 4, el «Ya»). Las opciones no se tocan. Vuelta 7: el enunciado decía «Te vestís para el recital. La ropa va a terminar con barro.» y ponía a quien juega en casa, vistiéndose, mientras las tres luces de la previa pasan afuera (la esquina, el fogón, la plaza): como el motor sortea qué eje va primero dentro del momento, la mitad de las noches la previa iba para atrás (pasás la botella en la esquina y en la hoja siguiente te vestís). Ahora pregunta cómo se elige la ropa de esa noche, sin lugar ni hora: sirve igual antes de salir o ya en la esquina, y «Me visto según el humor» sigue siendo un hábito y no un momento. Ahora el enunciado suma el barro como certeza de la noche (RES-177 y RES-185, leyenda) y no como conducta: no dice qué hace quien juega, la anticipación la pone la opción (regla de CNT-30 §2). Descarté «con lo que no te importe ensuciar»: era la conducta de orden afirmada en el enunciado. Cinco lugares: nunca fui ✓ (vestirse para una salida y la ropa que se ensucia lo imagina cualquiera; no se nombra ninguna prenda); sin plata ✓ (es la ropa que ya hay); silla de ruedas ✓ (no pide cuerpo capaz de algo); vuelta de noche sin compañía ✓ (no dice dónde estás ni hay trayecto); no toma ni fuma ✓. Mide orden = la ropa ya está decidida; caos = se decide vistiéndose. Vuelta 8 (D-105, 2026-12-21, pedido del usuario: que cada respuesta conteste la pregunta y se entienda de una; ninguna es la mala). Antes: «La ropa del recital va a terminar con barro. ¿Cómo la elegís?» / «Sé qué me pongo» / «Me visto según el humor»."
     },
     {
       "id": "EJ-035",
-      "us": ["US-06"],
+      "us": [
+        "US-06"
+      ],
       "eje": "luz-oscuridad",
       "momento": "ida",
       "enunciado": "Olor a chori y a vino en la combi. El camino es largo.",
       "opciones": [
-        { "texto": "Charlo con los míos", "polo": "luz" },
-        { "texto": "Miro por la ventanilla", "polo": "oscuridad" }
+        {
+          "texto": "Charlo con los míos",
+          "polo": "luz"
+        },
+        {
+          "texto": "Miro por la ventanilla",
+          "polo": "oscuridad"
+        }
       ],
       "estado": "listo",
       "notaInterna": "Nuevo (D-57, CNT-30); vuelta 5 (D-62, CNT-31); vuelta 6 (CNT-31 §11). Antes: «El camino se hace largo. ¿Cómo lo llevás?» / «Hablo con los míos» / «Tarareo una que me gusta» (la B ya no es «Miro qué pasa afuera», la ventanilla que la vuelta 1 retiró). Las opciones no se tocan. La vuelta 5 le puso «suena un disco de los Redondos» y el verificador vio dos defectos, los dos ciertos: (1) con el disco de los Redondos sonando, «Tarareo una que me gusta» se lee como tararear una de ese disco, y para eso hay que conocer los temas: conocer la banda empujaba a oscuridad y no conocerla a luz (BR-17, lugar «nunca fui»); (2) la ida era el único momento de la noche sin nada sucio. Ahora la ida es la combi del barrio (RES-174: colectivos y combis del barrio; RES-160: micros y caravanas, hecho en INV-150 y sin cifras; el viaje de Mauro es testimonio y no se usa) con olor a chori y a vino (RES-173, RES-178, RES-172: lo que pasa de mano en mano en la previa y en el viaje, leyenda): es aire de la escena, nadie lo elige, nadie lo tiene en la mano. La banda se muda a EJ-040, donde ninguna opción toca la música, y «una que me gusta» vuelve a ser cualquier canción. Cinco lugares: nunca fui ✓ (una combi con olor a comida y a vino la imagina cualquiera; no se nombra ningún tema ni banda); sin plata ✓ (el chori y el vino son olor: ninguna opción compra ni dice que pagaste, D-62 punto 4); silla de ruedas ✓ (se hacen sentado); vuelta de noche sin compañía ✓ (es la ida y ninguna opción es ir a ningún lado ni hablarle a un desconocido); no toma ni fuma ✓ (el vino es olor y no está en ninguna opción ni en la mano de quien juega). Es la única luz de la celda con compañía presente (los míos); las de 036 y 037 son a distancia o en voz alta (enmienda 7). Mide luz = el camino se llena de gente tuya; oscuridad = de una canción propia. Sin disco ni parlante en el enunciado: ya no se pisa con EJ-039 (dos músicas en la misma ida). Vuelta 8 (D-105, 2026-12-21, pedido del usuario: que cada respuesta conteste la pregunta y se entienda de una; ninguna es la mala). Antes: «Olor a chori y a vino en la combi. El camino es largo.» / «Hablo con los míos» / «Tarareo una que me gusta»."
     },
     {
       "id": "EJ-036",
-      "us": ["US-06"],
+      "us": [
+        "US-06"
+      ],
       "eje": "luz-oscuridad",
       "momento": "ida",
       "enunciado": "Un pasacalle gigante cuelga sobre la ruta. Le sacás una foto.",
       "opciones": [
-        { "texto": "La mando al grupo", "polo": "luz" },
-        { "texto": "La guardo para mí", "polo": "oscuridad" }
+        {
+          "texto": "La mando al grupo",
+          "polo": "luz"
+        },
+        {
+          "texto": "La guardo para mí",
+          "polo": "oscuridad"
+        }
       ],
       "estado": "listo",
       "notaInterna": "Nuevo (D-57, CNT-30); vuelta 5 (D-62, CNT-31). Antes: «Sacás una foto camino al recital.» / «La mando a quien quiero» / «Le encuentro un detalle» (la vuelta 3 sacó los adverbios que le daban a un ítem de luz el sabor de orden-caos; la 4, «mis viejos»: un parentesco). Las opciones no se tocan. Ahora la foto es de un pasacalle sobre la ruta (RES-172: pasacalles y trapos de las caravanas, leyenda; sin texto en el pasacalle: nadie lo lee ni lo firma). Cinco lugares: nunca fui ✓ (un cartel sobre una ruta lo ve cualquiera); sin plata ✓ (sacarla y mandarla no cuesta); silla de ruedas ✓ (se hace sin parar ni caminar); vuelta de noche sin compañía ✓ (es la ida y la luz es a distancia); no toma ni fuma ✓. Mide luz = lo que se ve se manda a los tuyos; oscuridad = lo que se ve se mira de cerca. Luz con teléfono (vuelta 7: cuatro firmes de quince —031, 036, 054, 055—; tope de la enmienda 7, cinco). Vuelta 8 (D-105, 2026-12-21, pedido del usuario: que cada respuesta conteste la pregunta y se entienda de una; ninguna es la mala). Antes: «Un pasacalle gigante cuelga sobre la ruta. Sacás una foto.» / «La mando a quien quiero» / «Le encuentro un detalle»."
     },
     {
       "id": "EJ-037",
-      "us": ["US-06"],
+      "us": [
+        "US-06"
+      ],
       "eje": "luz-oscuridad",
       "momento": "ida",
       "enunciado": "En la parada de ruta, hierven los panchos. Se te viene un tema.",
       "opciones": [
-        { "texto": "Lo cantamos entre varios", "polo": "luz" },
-        { "texto": "Me lo canto para adentro", "polo": "oscuridad" }
+        {
+          "texto": "Lo cantamos entre varios",
+          "polo": "luz"
+        },
+        {
+          "texto": "Me lo canto para adentro",
+          "polo": "oscuridad"
+        }
       ],
       "estado": "listo",
       "notaInterna": "Nuevo (D-57, CNT-30); vuelta 5 (D-62, CNT-31); vuelta 6 (CNT-31 §11). Antes: «Te acordás de un tema.» / «Se lo tarareo a alguien» / «Lo busco y lo escucho» (la vuelta 4 había sacado «Te acordás de quién te mostró un tema»: una escena de ausencia a cuatro meses del 5 de junio). Las opciones no se tocan. La vuelta 5 puso «un pancho frío» y la nota decía «con un pancho frío en la mano»: quien juega comía algo que se compra, y BR-38 («sin plata») pide que el enunciado no dé la plata por hecha. Además el pancho era decorado. Ahora el pancho es del puesto y no de quien juega: la olla de la parada de ruta (RES-174: la ruta de la caravana, leyenda; «pancho» es vocabulario del puesto, sin ficha, RES-173). Nadie lo compra ni lo come en la escena; el tema se te viene con ese olor al lado, como se te viene con cualquier olor. Cinco lugares: nunca fui ✓ (a cualquiera se le viene un tema en una parada); sin plata ✓ (el pancho hierve en la olla del puesto: ninguna opción compra, paga ni come); silla de ruedas ✓ (no pide cuerpo); vuelta de noche sin compañía ✓ (es la ida; tararear a alguien se hace de cerca o por llamada); no toma ni fuma ✓. Mide luz = el tema se le canta a alguien; oscuridad = el tema se va a buscar y se escucha entero. Es textura y no el piso de lo sucio de la celda (ida×luz lo cumple EJ-035). Vuelta 8 (D-105, 2026-12-21, pedido del usuario: que cada respuesta conteste la pregunta y se entienda de una; ninguna es la mala). Antes: «En la parada de ruta, hierven los panchos. Se te viene un tema.» / «Se lo tarareo a alguien» / «Lo busco y lo escucho»."
     },
     {
       "id": "EJ-038",
-      "us": ["US-06"],
+      "us": [
+        "US-06"
+      ],
       "eje": "orden-caos",
       "momento": "ida",
       "enunciado": "Los micros hacen fila y el cielo se pone gris. ¿Y si llueve?",
       "opciones": [
-        { "texto": "Traje piloto y bolsas", "polo": "orden" },
-        { "texto": "Si llueve, me mojo", "polo": "caos" }
+        {
+          "texto": "Traje piloto y bolsas",
+          "polo": "orden"
+        },
+        {
+          "texto": "Si llueve, me mojo",
+          "polo": "caos"
+        }
       ],
       "estado": "listo",
       "notaInterna": "Nuevo (D-57, CNT-30); vuelta 5 (D-62, CNT-31); vuelta 7 (CNT-31 §12). Antes (vuelta 4): «Hay nubes en el cielo.» / «Llevo algo por si llueve» / «Si llueve, llueve» (la 4 había sacado las indicaciones para llegar: una precaución, y no un temperamento, para quien va sin compañía o en silla). La B no se toca. Vuelta 7: la A era «Llevo algo por si llueve» (de CNT-30) y D-62 le cambió la lectura: con barro en la que canta de la vereda y de la vuelta y en la ropa de la previa, «Si llueve, llueve» pasaba a ser la del aguante y «Llevo algo por si llueve» la del que trae el piloto (la marca nueva de BR-38: la opción que más aguanta lo sucio, y su espejo, la más limpia que se lee como la del turista). La A pasa a «Llevo bolsas para los pies»: una precaución física y barata que se dice con el mismo orgullo de la noche y está hecha con su materia (el barro), no con el truco de quien sabe; no hay riesgo de firma («bolsa» y «pies» no están en otra opción). Las dos son de la noche: ninguna es la limpia. Ahora los micros hacen fila sobre la ruta (RES-160 y RES-174: caravana de micros, sin cifras ni agencias; RES-160 es hecho en INV-150 y RES-174 leyenda) y el cielo se pone gris; no digo qué cae después: el barro es de noches puntuales y «siempre llueve» no se afirma (RES-187). Cinco lugares: nunca fui ✓ (una fila de micros y un cielo gris los imagina cualquiera); sin plata ✓ (los micros son paisaje; ninguna opción paga ni compra, y las bolsas son de casa); silla de ruedas ✓ (se hace sin parar ni caminar); vuelta de noche sin compañía ✓ (es la ida: nadie se mueve ni habla con nadie); no toma ni fuma ✓. Mide orden = anticipar la lluvia y el barro con lo que se lleva; caos = resolverla cuando llegue, dicho con modismo. Cierra con EJ-042 (la llovizna de la vereda), que puede salir en la misma noche sin contradecirse. Vuelta 8 (D-105, 2026-12-21, pedido del usuario: que cada respuesta conteste la pregunta y se entienda de una; ninguna es la mala). Antes: «Los micros hacen fila y el cielo se pone gris.» / «Llevo bolsas para los pies» / «Si llueve, llueve»."
     },
     {
       "id": "EJ-039",
-      "us": ["US-06"],
+      "us": [
+        "US-06"
+      ],
       "eje": "orden-caos",
       "momento": "ida",
       "enunciado": "Te pasan el parlante. En el fondo, una birra va de mano en mano.",
       "opciones": [
-        { "texto": "Pongo los temas que elegí", "polo": "orden" },
-        { "texto": "Pongo lo que salga", "polo": "caos" }
+        {
+          "texto": "Pongo los temas que elegí",
+          "polo": "orden"
+        },
+        {
+          "texto": "Pongo lo que salga",
+          "polo": "caos"
+        }
       ],
       "estado": "listo",
       "notaInterna": "Nuevo (D-57, CNT-30); vuelta 5 (D-62, CNT-31); vuelta 6 (CNT-31 §11). Antes: «Vas a escuchar música en el camino.» / «Elijo la música con calma» / «Pongo una sin mirar» (la vuelta 4 había sacado «azar» y «antes», que delataban el polo). Las opciones no se tocan. Con la vuelta 5 la ida de orden-caos quedó con 0 de 3 escenas sucias (piso de BR-38 por celda). Ahora el parlante pasa de mano en mano por el viaje (RES-174 y RES-160: la caravana; RES-174 es leyenda y RES-160 hecho en INV-150) y en el fondo una birra va de mano en mano (RES-173 y RES-178: la birra de la previa y del viaje, leyenda). La birra queda lejos de quien juega a propósito: el enunciado no se la pone en la mano ni hace que la pase (BR-38, quinto lugar, forma 5), y las dos opciones contestan al parlante, que es lo que le llega a quien juega. Es la escena de la ida que más se parece a una combi de verdad. Ninguna opción nombra un tema ni una banda: elegir con calma o poner una sin mirar se hace igual sin saber de nada. «Te pasan» pone a los otros del vehículo y nadie le habla a nadie. Cinco lugares: nunca fui ✓ (un parlante que pasa y una birra al fondo los entiende cualquiera); sin plata ✓ (el parlante ya está y la birra es de otros: ninguna opción compra ni paga); silla de ruedas ✓ (se hace sentado, con el dedo); vuelta de noche sin compañía ✓ (es la ida); no toma ni fuma ✓ (la birra va por el fondo y las dos opciones son del parlante, que elige igual quien toma y quien no). Mide orden = elegir con tiempo de elegir; caos = poner una sin fijarse cuál. Con 035 ya sin disco, el parlante no compite con otra música en la misma ida. Vuelta 8 (D-105, 2026-12-21, pedido del usuario: que cada respuesta conteste la pregunta y se entienda de una; ninguna es la mala). Antes: «Te pasan el parlante. En el fondo, una birra va de mano en mano.» / «Elijo la música con calma» / «Pongo una sin mirar»."
     },
     {
       "id": "EJ-040",
-      "us": ["US-06"],
+      "us": [
+        "US-06"
+      ],
       "eje": "orden-caos",
       "momento": "ida",
       "enunciado": "En la caravana, los Redondos a todo lo que da. Falta un buen tramo.",
       "opciones": [
-        { "texto": "Voy contando cuánto falta", "polo": "orden" },
-        { "texto": "Ni miro, ya llegaremos", "polo": "caos" }
+        {
+          "texto": "Voy contando cuánto falta",
+          "polo": "orden"
+        },
+        {
+          "texto": "Ni miro, ya llegaremos",
+          "polo": "caos"
+        }
       ],
       "estado": "listo",
       "notaInterna": "Nuevo (D-57, CNT-30); vuelta 5 (D-62, CNT-31); vuelta 6 (CNT-31 §11); vuelta 7 (CNT-31 §12). Antes: «Falta para llegar al recital.» / «Lo parto en tramos» / «Me dejo llevar» (la vuelta 4 sacó «Voy midiendo cada tramo» y «Llego cuando llego»: ansioso y con dejo de «llego tarde»). Las opciones no se tocan. La vuelta 5 había puesto la caravana que avanza de a poco (RES-174: convoy y caravana; RES-189: leyenda, sin cifras de micros). Vuelta 6: acá se muda «los Redondos» desde EJ-035, donde una opción tarareaba al lado de un disco de la banda y exigía conocerlo. En la caravana suenan a todo lo que da y ninguna opción toca la música: «Lo parto en tramos» y «Me dejo llevar» son del camino que falta (D-62 punto 5: la banda es paisaje). Prueba de la palabra del código (BR-38): tapá «los Redondos» y queda «en la caravana, a todo lo que da»: la escena se entiende igual, así que la palabra es paisaje y no credencial. El enunciado no le pone conducta a nadie: la anticipación la pone la opción. Cinco lugares: nunca fui ✓ (música fuerte en una fila de vehículos la imagina cualquiera, sepa o no qué suena); sin plata ✓ (no hay entrada ni se habla de entrar); silla de ruedas ✓ (es mental); vuelta de noche sin compañía ✓ (no pide ir ni andar a ningún lado); no toma ni fuma ✓. Mide orden = armarse lo que falta por partes; caos = no armárselo. Ojo para REV-20: «Me dejo llevar» no debe leerse como «me dejo llevar por la música» (eso sería saber de la banda): habla del camino, y el enunciado cierra con lo que falta. Vuelta 7, dos cosas. (1) Regla del usuario, «nunca cansa el volumen»: la música de la noche ricotera nunca molesta, y ninguna escena ni opción la trata como algo que cansa, aturde o hay que tapar. Acá no la trataba así («a todo volumen» era alegría, no queja), pero la palabra «volumen» sale del banco entero para que una guarda por palabra no tenga que distinguir: pasa a «a todo lo que da». (2) El verificador anotó dos cosas leves y no se tocó la opción a propósito (cambiar la A reabre la vuelta 4): el «lo» no tenía antecedente explícito, y con la banda sonando «Me dejo llevar» puede leerse como la del que ama esos temas y «Lo parto en tramos» como la del que solo cuenta kilómetros (tapada la palabra la escena se entiende). Lo primero se arregló con la sugerencia del verificador, «Falta un buen tramo»: el enunciado deja de decir «Falta para llegar» y nombra lo que falta. Lo segundo queda para REV-20. REV-20 (2026-10-06, CNT-31 §14): se mantiene tal cual. Los dos verificadores se partieron (uno la leyó como entrega a la música, otro no) y ninguna marca escrita de BR-36 ni de BR-38 coincide: «Me dejo llevar» no es sacrificio, devoción, entrega total ni palabra del código, y tapada la palabra «Redondos» la escena se entiende igual (la B sigue siendo dejarse llevar por el camino que falta, la A partirlo). Mover la banda a otro enunciado cambiaba dos ítems para sacar una lectura que ninguna regla nombra, y cambiar la B reabre la vuelta 4. Si en un teléfono real «Me dejo llevar» se lee como la del que ama los temas, la salida está pensada: enunciado «La caravana avanza de a poco. Falta un buen tramo.» (el de la vuelta 5) y los Redondos a EJ-036, cuyas opciones no tocan la música. Vuelta 8 (D-105, 2026-12-21, pedido del usuario: que cada respuesta conteste la pregunta y se entienda de una; ninguna es la mala). Antes: «En la caravana, los Redondos a todo lo que da. Falta un buen tramo.» / «Lo parto en tramos» / «Me dejo llevar»."
     },
     {
       "id": "EJ-041",
-      "us": ["US-06"],
+      "us": [
+        "US-06"
+      ],
       "eje": "luz-oscuridad",
       "momento": "vereda",
       "enunciado": "Del puesto de chori sube humo y se oye la prueba de sonido.",
       "opciones": [
-        { "texto": "Lo comento con los míos", "polo": "luz" },
-        { "texto": "Escucho en silencio", "polo": "oscuridad" }
+        {
+          "texto": "Lo comento con los míos",
+          "polo": "luz"
+        },
+        {
+          "texto": "Escucho en silencio",
+          "polo": "oscuridad"
+        }
       ],
       "estado": "listo",
       "notaInterna": "Nuevo (D-57, CNT-30); vuelta 5 (D-62, CNT-31). Antes: «Se oye la prueba de sonido.» / «Comento cómo me suena» / «Le busco el ritmo» (la vuelta 3 la sacó de «Cerca de quienes charlan»: desconocidos de noche; la 4 y el hilo principal fijaron «Comento», sin «le» sin referente). Las opciones no se tocan. Ahora la vereda huele a chori: el humo del puesto (RES-173 y RES-178: chori y puestos, leyenda; RES-161: los puestos de la previa). Es la prueba de sonido desde afuera, la parte de la noche que oye el que no entró (RES-154). Cinco lugares: nunca fui ✓ (humo de un puesto y una prueba de sonido las imagina cualquiera); sin plata ✓ (el puesto es paisaje; ninguna opción pide comprar ni dice que pagaste, D-62 punto 4); silla de ruedas ✓ (no pide cuerpo); vuelta de noche sin compañía ✓ (nadie se mueve ni habla con un desconocido; se comenta en voz alta o por mensaje); no toma ni fuma ✓ (el chori es olor, no elección). Mide luz = el sonido se cuenta; oscuridad = el sonido se sigue por dentro. Luz sin teléfono obligado. Vuelta 8 (D-105, 2026-12-21, pedido del usuario: que cada respuesta conteste la pregunta y se entienda de una; ninguna es la mala). Antes: «Del puesto de chori sube humo y se oye la prueba de sonido.» / «Comento cómo me suena» / «Le busco el ritmo»."
     },
     {
       "id": "EJ-042",
-      "us": ["US-06"],
+      "us": [
+        "US-06"
+      ],
       "eje": "luz-oscuridad",
       "momento": "vereda",
       "enunciado": "Cae una llovizna fina y no hay dónde meterse.",
       "opciones": [
-        { "texto": "Me tapo con un amigo", "polo": "luz" },
-        { "texto": "Me mojo y miro llover", "polo": "oscuridad" }
+        {
+          "texto": "Me tapo con un amigo",
+          "polo": "luz"
+        },
+        {
+          "texto": "Me mojo y miro llover",
+          "polo": "oscuridad"
+        }
       ],
       "estado": "listo",
       "notaInterna": "Nuevo (D-57, CNT-30); vuelta 5 (D-62, CNT-31); vuelta 6 (CNT-31 §11). Antes: «Cae una llovizna fina.» / «Aviso a un amigo: llueve» / «Miro llover contra el farol» (la vuelta 3 la sacó de «un alero con otros»: el mismo objeto con luz menos gente, y otros de noche son desconocidos). La vuelta 5 trajo al amor de la noche: una pareja que se tapa con una sola campera (RES-191: parejas que se conocieron en una misa o que fueron juntas, leyenda sin nombres; lo que sirve es la forma). Es de terceros y en el enunciado: ninguna opción nombra pareja propia (enmienda 7, D-62 punto 1). Vuelta 6: la A era «Aviso a un amigo: llueve», una acción chata (avisarle a alguien que no está que llueve donde está quien juega) frente a una oscuridad con imagen, y la pareja del enunciado quedaba de decorado. Ahora la A contesta a la escena: «Me tapo con un amigo», el gesto de la pareja pero entre amigos, sin parentesco ni pareja propia. Cinco lugares: nunca fui ✓ (una llovizna y una campera las ve cualquiera); sin plata ✓ (taparse y mirar no cuestan); silla de ruedas ✓ (se hacen sin moverse); vuelta de noche sin compañía ✓ (es la llegada y ninguna opción es ir a ningún lado ni hablarle a la pareja; la A supone un amigo al lado, que la enmienda 7 permite en la luz, y en la vereda 041 se dice en voz alta sin nadie al lado); no toma ni fuma ✓. Mide luz = lo que pasa se vive con alguien tuyo; oscuridad = lo que pasa se mira con atención. Luz sin teléfono: el teléfono firme queda en cuatro de quince (031, 036, 054, 055; tope de la enmienda 7, cinco). «Un amigo» es masculino del otro, no de quien juega. Vuelta 8 (D-105, 2026-12-21, pedido del usuario: que cada respuesta conteste la pregunta y se entienda de una; ninguna es la mala). Antes: «Cae una llovizna fina y una pareja se tapa con una campera.» / «Me tapo con un amigo» / «Miro llover contra el farol»."
     },
     {
       "id": "EJ-043",
-      "us": ["US-06"],
+      "us": [
+        "US-06"
+      ],
       "eje": "luz-oscuridad",
       "momento": "vereda",
       "enunciado": "En la reja, cada barrio ata su trapo.",
       "opciones": [
-        { "texto": "Los comentamos entre varios", "polo": "luz" },
-        { "texto": "Los leo uno por uno", "polo": "oscuridad" }
+        {
+          "texto": "Los comentamos entre varios",
+          "polo": "luz"
+        },
+        {
+          "texto": "Los leo uno por uno",
+          "polo": "oscuridad"
+        }
       ],
       "estado": "listo",
       "notaInterna": "Nuevo (D-57, CNT-30); vuelta 5 (D-62, CNT-31); vuelta 6 (CNT-31 §11); vuelta 7 (solo esta nota, CNT-31 §12). Antes: «Hay afiches de recitales en la pared.» / «Los comento con los míos» / «Elijo mi favorito» (la vuelta 3 sacó «mi familia» y «cada afiche»). Las opciones no se tocan: «los» pasa de afiches a trapos. La vuelta 5 decía «Los que no entraron atan trapos en la reja, uno por barrio» y el verificador vio dos defectos, los dos ciertos: en tercera persona dejaba a quien juega del lado de los que entraron, y las opciones (comentar los trapos, elegir el favorito) volvían vidriera a la gente sin entrada, lo contrario de los molinetes; y el pretérito chocaba en la misma noche con EJ-045 («las puertas siguen cerradas») y EJ-046 («corre la voz en la fila»): todavía no entró nadie. Ahora los otros salen del sujeto: «En la reja, cada barrio ata su trapo». La reja y los trapos se quedan (RES-154: la gente sin entrada; RES-156: las banderas se llaman trapos; RES-193: trapos con nombre de barrio, leyenda y sin nombres reales) y la gente sin entrada sigue en la escena sin quedar como «los otros»: es la reja de todos. Cinco lugares: nunca fui ✓ (pasa por la prueba de tapar la palabra: sin «trapo» queda «en la reja, cada barrio ata algo», y comentarlo o elegir uno se hace igual sin saber qué es un trapo; la vuelta 6 decía que el enunciado explicaba la palabra con «bandera» y ya no la trae); sin plata ✓ (ninguna opción habla de entrar ni de pagar); silla de ruedas ✓ (se hacen sin parar ni caminar); vuelta de noche sin compañía ✓ (es la llegada, sin trayecto); no toma ni fuma ✓. Mide luz = lo que se ve se comenta con los de uno; oscuridad = lo que se ve se elige para uno. Luz con compañía presente (los míos), junto con 042; en la vereda 041 se dice en voz alta y no pide a nadie al lado. Vuelta 8 (D-105, 2026-12-21, pedido del usuario: que cada respuesta conteste la pregunta y se entienda de una; ninguna es la mala). Antes: «En la reja, cada barrio ata su trapo.» / «Los comento con los míos» / «Elijo mi favorito»."
     },
     {
       "id": "EJ-044",
-      "us": ["US-06"],
+      "us": [
+        "US-06"
+      ],
       "eje": "orden-caos",
       "momento": "vereda",
       "enunciado": "Frío que pela en la vereda. Tenés campera y buzo. Después puede dar calor.",
       "opciones": [
-        { "texto": "Llevo capas para ir sacando", "polo": "orden" },
-        { "texto": "Me abrigo como venga", "polo": "caos" }
+        {
+          "texto": "Llevo capas para ir sacando",
+          "polo": "orden"
+        },
+        {
+          "texto": "Me abrigo como venga",
+          "polo": "caos"
+        }
       ],
       "estado": "listo",
       "notaInterna": "Nuevo (D-57, CNT-30); vuelta 5 (D-62, CNT-31); vuelta 6 (CNT-31 §11: el enunciado decía «Tenés la campera», una sola capa, y la A es «Me abrigo en capas»; ahora hay campera y buzo, y «Me la saco al rato» sigue hablando de la campera). Antes: «Hace frío y tenés la campera. Después puede dar calor.» / «Me abrigo en capas» / «Me la saco al rato» (la vuelta 4 sacó «Busco dónde guardarla»: el guardarropa se paga, y «La llevo puesta» era la imagen de emblema del sitio). Las opciones no se tocan. Ahora el frío es el de la vereda de una noche fría (RES-184: frío, agua nieve y barro de Mendoza 2013, leyenda; RES-177: calor o frío según la noche, sin grados). Cinco lugares: nunca fui ✓ (el frío de una vereda y el calor de una multitud los imagina cualquiera); sin plata ✓ (la campera ya está puesta; ninguna opción guarda ni compra); silla de ruedas ✓ (no pide cuerpo capaz de algo); vuelta de noche sin compañía ✓ (es la llegada y nadie se mueve); no toma ni fuma ✓. Mide orden = ya se abrigó pensando en el calor; caos = resuelve el calor cuando llegue. Las dos solas. Vuelta 8 (D-105, 2026-12-21, pedido del usuario: que cada respuesta conteste la pregunta y se entienda de una; ninguna es la mala). Antes: «Frío que pela en la vereda. Tenés campera y buzo. Después puede dar calor.» / «Me abrigo en capas» / «Me la saco al rato»."
     },
     {
       "id": "EJ-045",
-      "us": ["US-06"],
+      "us": [
+        "US-06"
+      ],
       "eje": "orden-caos",
       "momento": "vereda",
       "enunciado": "Frente a la reja hay un charco de barro y las puertas siguen cerradas.",
       "opciones": [
-        { "texto": "Traje un cartón", "polo": "orden" },
-        { "texto": "Busco un cartón por ahí", "polo": "caos" }
+        {
+          "texto": "Traje un cartón",
+          "polo": "orden"
+        },
+        {
+          "texto": "Busco un cartón por ahí",
+          "polo": "caos"
+        }
       ],
       "estado": "listo",
       "notaInterna": "Nuevo (D-57, CNT-30); vuelta 5 (D-62, CNT-31); vuelta 7 (CNT-31 §12). Antes: «Todavía no empieza el recital.» / «Saco el mazo de cartas» / «Armo un barquito de papel» (la vuelta 3 sacó «Invento algo con las manos», que no se entendía; la 4, «Ya traía algo para esto»). Las opciones de la vuelta 5 seguían siendo el mazo de cartas y el barquito de papel, y la vuelta 5 le puso «El barro ya se tragó una zapatilla». Vuelta 7, tres cosas. (1) La zapatilla perdida con las puertas cerradas es la imagen de las crónicas de Olavarría («cementerio de zapatillas», RES-188 la pone con todas las letras en lo que no entra), y BR-38 pide no poner el barro al lado de lo que lo evoca: queda el charco (RES-185: el charco antes de la entrada, leyenda; sin lugar ni fecha) y la zapatilla se va. (2) Las dos opciones eran de excursión (el mazo y el barquito de papel); pasan a la materia de la escena: un cartón sobre el barro, que es de la noche y no de un campamento. Orden = «Traje un cartón» (lo previó); caos = «Busco un cartón por ahí» (lo resuelve con lo que hay): el mismo objeto, la misma suciedad, el mismo orgullo de arreglárselas, sin que ninguna sea la que más aguanta el barro ni la limpia. (3) La zapatilla con barro dejó de repetirse (032 y la que canta de la vuelta). El barro sí sale dos veces en la hoja (la que canta de la vereda dice «Pies en el barro»): es el estribillo a propósito y la palabra de BR-38 de esta celda, que no tiene otra escena con una palabra de la lista. Las puertas siguen cerradas lo mismo para el que tiene entrada que para el que no. Cinco lugares: nunca fui ✓ (un charco y una puerta cerrada los imagina cualquiera); sin plata ✓ (un cartón cualquiera, de la casa o de la calle; las puertas cerradas no dicen quién pagó); silla de ruedas ✓ («busco» se hace con la vista y con quien está al lado, y poner un cartón no pide parar ni caminar); vuelta de noche sin compañía ✓ (es la llegada y las dos son para uno); no toma ni fuma ✓ (un cartón lo elige cualquiera). Mide orden = el rato ya traía su cosa; caos = el rato inventa la suya con lo que hay."
     },
     {
       "id": "EJ-046",
-      "us": ["US-06"],
+      "us": [
+        "US-06"
+      ],
       "eje": "orden-caos",
       "momento": "vereda",
       "enunciado": "Corre la voz en la fila: el recital empieza más tarde.",
       "opciones": [
-        { "texto": "Rearmo la vuelta", "polo": "orden" },
-        { "texto": "Lo tomo como viene", "polo": "caos" }
+        {
+          "texto": "Rearmo la vuelta",
+          "polo": "orden"
+        },
+        {
+          "texto": "Lo tomo como viene",
+          "polo": "caos"
+        }
       ],
       "estado": "listo",
       "notaInterna": "Nuevo (D-57, CNT-30); vuelta 5 (D-62, CNT-31); vuelta 7 (CNT-31 §12). Antes: «Dicen que el recital empieza más tarde.» / «Lo tenía previsto» / «Lo tomo como viene» (la vuelta 4 había sacado «Encuentro algo para hacer»: improvisar era caos, y el ítem medía actividad contra paciencia). Las opciones no se tocan. Ahora el dato corre por la fila (RES-176: la fila de cuadras de la vereda, leyenda) y sigue siendo «el recital». La vuelta 5 había puesto «la misa empieza más tarde» y el verificador vio que, con la palabra en el enunciado, «Lo tenía previsto» se leía como «ya sé cómo son las misas»: la opción de orden quedaba como la del que fue otras veces, la marca de «más de adentro» de BR-36 y BR-38 (tapada la palabra la escena se entiende, pero la palabra estaba y hacía ese trabajo). Vuelta 7: vuelve «el recital» y «la misa» se muda a EJ-052, donde ninguna opción anticipa nada. Las opciones no se tocan porque cambiarlas reabre «actividad contra paciencia» (vuelta 4). Cinco lugares: nunca fui ✓ (que algo empiece más tarde le pasa a cualquiera y la fila lo explica); sin plata ✓ (ninguna opción gasta ni habla de entrada); silla de ruedas ✓ (no pide cuerpo); vuelta de noche sin compañía ✓ (es la llegada y nadie se mueve); no toma ni fuma ✓. Mide orden = la demora ya estaba en la cuenta; caos = la demora se toma cuando llega. Vuelta 8 (D-105, 2026-12-21, pedido del usuario: que cada respuesta conteste la pregunta y se entienda de una; ninguna es la mala). Antes: «Corre la voz en la fila: el recital empieza más tarde.» / «Lo tenía previsto» / «Lo tomo como viene»."
     },
     {
       "id": "EJ-047",
-      "us": ["US-06"],
+      "us": [
+        "US-06"
+      ],
       "eje": "luz-oscuridad",
       "momento": "adentro",
       "enunciado": "Empieza una canción lenta. Alguien tuyo la canta con los ojos cerrados.",
       "opciones": [
-        { "texto": "Me sumo y la canto", "polo": "luz" },
-        { "texto": "Cierro los ojos también", "polo": "oscuridad" }
+        {
+          "texto": "Me sumo y la canto",
+          "polo": "luz"
+        },
+        {
+          "texto": "Cierro los ojos también",
+          "polo": "oscuridad"
+        }
       ],
       "estado": "listo",
       "notaInterna": "Nuevo (D-57, CNT-30); vuelta 5 (D-62, CNT-31); vuelta 7 (CNT-31 §12: «Suena» pasa a «Empieza», porque en la hoja «suena» y «canta» salían dos veces entre la que canta del momento, el enunciado y la A). Antes: «Suena una canción lenta. Alguien tuyo la sabe.» / «Escucho cómo la canta» / «Muevo la cabeza despacio» (la vuelta 4 sacó «Le canto lo que sé», que premiaba saberse la letra, y «Doy unas palmas»; el hilo principal fijó «Escucho cómo la canta», que no pide saber nada ni le pone género). Las opciones no se tocan. Ahora alguien tuyo canta con los ojos cerrados: la ternura de la noche, sin decir quién es (pareja, amigo o quien sea: «alguien tuyo», RES-190 y RES-191 en forma, leyenda, sin nombres). El que cierra los ojos es el otro: ninguna opción pide cerrarlos (RES-157). Cinco lugares: nunca fui ✓ (una canción lenta se escucha igual desde cualquier lado; ningún tema se nombra); sin plata ✓ (escuchar y mover la cabeza no cuestan); silla de ruedas ✓ (se hacen sentado); vuelta de noche sin compañía ✓ (no hay trayecto y nadie es un desconocido); no toma ni fuma ✓. Mide luz = la canción se oye con alguien tuyo; oscuridad = la canción se acompaña con el cuerpo. Es la luz de la celda que más pide al otro al lado; la de 048 también supone a los tuyos (los pone el enunciado, desde la vuelta 6 de CNT-31) y la de 049 se hace con el resto de la sala. Vuelta 8 (D-105, 2026-12-21, pedido del usuario: que cada respuesta conteste la pregunta y se entienda de una; ninguna es la mala). Antes: «Empieza una canción lenta. Alguien tuyo la canta con los ojos cerrados.» / «Escucho cómo la canta» / «Muevo la cabeza despacio»."
     },
     {
       "id": "EJ-048",
-      "us": ["US-06"],
+      "us": [
+        "US-06"
+      ],
       "eje": "luz-oscuridad",
       "momento": "adentro",
       "enunciado": "Entre tema y tema, los tuyos se pasan un porro. Te llega.",
       "opciones": [
-        { "texto": "Pego una y lo paso", "polo": "luz" },
-        { "texto": "Lo paso sin probar", "polo": "oscuridad" }
+        {
+          "texto": "Pego una y lo paso",
+          "polo": "luz"
+        },
+        {
+          "texto": "Lo paso sin probar",
+          "polo": "oscuridad"
+        }
       ],
       "estado": "listo",
       "notaInterna": "Nuevo (D-57, CNT-30); vuelta 5 (D-62, CNT-31); vuelta 6 (CNT-31 §11). Antes: «Cambian un instrumento entre tema y tema.» / «Aplaudo con el resto» / «Marco el compás» (la vuelta 4 había sacado «Cuchicheo con mi hermana» —la distracción del que no mira— y «Respiro hondo», que se leía como minuto de silencio). La vuelta 5 puso «un porro gira de mano en mano» (RES-179: la marihuana es lo único del consumo que nombra la crónica de color, según el buscador; leyenda sin abrir) y dejó las opciones mirando a otro lado: el porro llegaba a la mano de quien juega, y «Marco el compás» no tiene compás que marcar entre un tema y otro. Vuelta 6: es el modelo de EJ-029 (D-62 punto 2) aplicado al porro. El porro lo pasan los tuyos y las dos opciones contestan a esa ronda: pasarlo y aplaudir (pasarlo no obliga a fumar), o quedarse con lo propio mirando subir el humo. Las dos orbitan el porro y ninguna lo consume ni nombra lo que se fuma (la guarda de consumo da 0 de 60 y no ve pronombres: «Lo paso» lo lee el ojo). «Los tuyos» pone la ronda entre conocidos y deja afuera al desconocido que pasa lo que sea (veto 6, seguridad). Sin chico en la escena: el padre y la hija de EJ-051 son una hija ya grande y su padre, y salen en el mismo momento, en hojas distintas, con este porro 1 noche de cada 9 (ver la nota de EJ-051; corregido el 2026-10-06: decía «en la misma hoja»). Cinco lugares: nunca fui ✓ (entre un tema y otro se aplaude y una ronda de algo que pasa se ve en cualquier fiesta); sin plata ✓ (pasar, aplaudir y mirar no cuestan); silla de ruedas ✓ (se hacen sentado); vuelta de noche sin compañía ✓ (no hay trayecto); no toma ni fuma ✓ (quien no fuma lo pasa o mira el humo igual que quien fuma; ninguna opción pide dar la pitada ni la nombra). Mide luz = el aplauso y la ronda se hacen con los tuyos; oscuridad = el humo se mira para uno. Luz sin teléfono; supone a los tuyos en el enunciado (enmienda 7: es el enunciado el que los pone). Vuelta 8 (D-105, 2026-12-21, pedido del usuario: que cada respuesta conteste la pregunta y se entienda de una; ninguna es la mala). Antes: «Entre tema y tema, los tuyos se pasan un porro.» / «Lo paso y aplaudo» / «Miro subir el humo»."
     },
     {
       "id": "EJ-049",
-      "us": ["US-06"],
+      "us": [
+        "US-06"
+      ],
       "eje": "luz-oscuridad",
       "momento": "adentro",
       "enunciado": "Hay humo y merca dando vueltas. Te convidan.",
       "opciones": [
-        { "texto": "Acepto y sigo la fiesta", "polo": "luz" },
-        { "texto": "No, gracias, estoy bien", "polo": "oscuridad" }
+        {
+          "texto": "Acepto y sigo la fiesta",
+          "polo": "luz"
+        },
+        {
+          "texto": "No, gracias, estoy bien",
+          "polo": "oscuridad"
+        }
       ],
       "estado": "listo",
       "notaInterna": "REV-20, vuelta 2 (2026-10-06, CNT-31 §14.1): la A cambia por segunda vez, la B vuelve a ser «Canto para adentro» y el enunciado se queda. El recorrido: antes de REV-20 eran «Grito con el resto» / «Canto para adentro» (la A era la entrega total de BR-36, «en el medio, a los gritos»); la vuelta 1 de REV-20 las pasó a «Canto con el resto» / «Sigo la batería»; los dos verificadores de la vuelta 2 encontraron que eso no arreglaba lo que decía arreglar. (1) «Canto con el resto» es el canto de todos que la línea que canta del momento ya pone («Golpe en el pecho y todos cantan»): con las dos en la misma hoja la A sigue siendo lo que hace la sala, y la prueba del que no fue la adivina. («El canto de todos» como pedido de D-62 era una glosa mía en CNT-31 §3: D-62 pide la misa y los rituales en la escena, no esa frase.) (2) «Sigo la batería» es una atención a la música, la forma de «Sigo la melodía» que CNT-30 (vuelta 3) sacó de esta celda («la oscuridad no es escucha fina»: ahí las oscuridades son de cuerpo), y ningún voto de la vuelta 1 había confirmado un defecto en la B vieja: el de reproducción dijo que la lectura de contención «no sale del texto» y el de criterio que el defecto real era solo la A. Ahora: A «Festejo con el resto» (con la gente, sin canto, sin gritos, sin aplauso y sin pedir saber nada) y B «Canto para adentro» (con lo propio: la voz que no sale, la de la vuelta 7). Ninguna toca la merca ni el humo ni su efecto, las dos se dicen en una previa con el mismo orgullo, y la escena no se mueve: el peso estaba en la A. Cinco lugares: nunca fui ✓ (festejar con la sala o cantar para adentro se hace sin saber ningún tema: sin voz alcanza con seguir lo que suena; ninguna nombra banda, misa ni código); sin plata ✓ (ninguna cuesta ni habla de entrar); silla de ruedas ✓ (las dos se hacen sentado); vuelta de noche sin compañía ✓ (no hay trayecto ni desconocido: «con el resto» es la sala, no una persona); no toma ni fuma ✓ (ninguna nombra consumo ni lo contesta; quien fuma y quien no eligen igual). Prueba del que no fue, mi lectura (la de BR-36 es de revisor y esta no la reemplaza): «Festejo con el resto» es lo que hace cualquiera cuando arranca la música en cualquier fiesta y no trae ninguna marca de BR-36 (ni grito, ni «en el medio», ni sacrificio, ni devoción, ni palabra del código); «Canto para adentro» no es más de adentro por cantar bajito y no pide la letra. No adivino cuál elegiría el ricotero de verdad: ninguna. Lo que queda y no se saca: «con el resto» más «todos cantan» en la hoja hace que la luz de esta celda sea lo que hace la sala. Es el costo de que la luz sea «con la gente», y esta es la única luz de «Cuando suena» que se elige sin nadie al lado (047 y 048 ponen a los tuyos en el enunciado): CNT-30 §2 y D-57 enmienda 7 (ronda final de REV-20: decía «punto 7», que en D-57 es el plano relativo; la luz es la enmienda 7) piden que quien fue sin compañía tenga una luz posible en cada momento. Las tres reglas que pidió contestar la verificación: (a) «La canto a dúo» salió de esta celda en CNT-30 porque pedía saberse la letra, y «Le canto lo que sé» de EJ-047 por lo mismo: «Canto para adentro» no dice la letra ni «lo que sé», y «Festejo con el resto» no canta. La diferencia real, dicha completa (ronda final de REV-20, 2026-10-06): «La canto a dúo» tenía un objeto («la»: la canción, que se sabe o no se sabe) y un oyente («a dúo»: alguien que oye si la sabés); «Canto para adentro» no tiene ninguno, no dice qué se canta y no hay quien oiga, así que nadie puede comprobar que te sepas el tema. «Me arrimo y canto» (030 A) es precedente solo a medias: sin objeto, pero con oyentes, los tuyos junto al fogón; (b) CNT-30 vuelta 3 sacó las oscuridades de atención a la música («Sigo la melodía», «Donde mejor se oye») y dejó oscuridades de cuerpo: la B es voz y garganta, no oído, y «Sigo la batería» sale; (c) el voto 2 de H2 (el número del lente banco; en la numeración definitiva de REV-20 este hallazgo es FIND-119) dijo que el defecto real era solo la A: se toca la A y la B vuelve. Los complementos «con el resto» y «para adentro» no delatan: ni «resto» ni «adentro» están en la traducción de los polos (gente, propio, plan, sobre, marcha), ya estaban en la pareja que leyeron los votos de REV-20 sin que ninguno los marcara, y lo que descartaba a «Canto con el resto» / «Canto para adentro» era el verbo repetido, no los complementos (CNT-31 §14.1). Guardas medidas a mano (sin correr, D-12): ≤ 5 palabras y ≤ 28 caracteres (A: 4 palabras y 20 caracteres; B: 3 y 18; ronda final de REV-20, 2026-10-06: decía «3 y 20» para la A); ningún veto de la noche ni de las opciones; CONSUMO en cero de los dos lados; ningún delator ni palabra de traducción de polo (gente, propio, plan, sobre, marcha); las dos no son la misma frase; ninguna apunta a un nombre ni a una bajada («canto» no es «cantito»; «festejo» y «resto» no están en ninguna); firma por raíz en luz-oscuridad: «canto» ×1 en luz (030 A) y ×1 en oscuridad (esta B), como antes de REV-20; «feste» ×1 y «resto» ×1, las dos en luz; «adent» ×1 en oscuridad; «sigo» ×1 en luz (029 A); «paso», «escri», «algui», «mios» y «comen» siguen ×2 en luz; nada llega a tres y «me» sigue de los dos lados (3 en luz, 5 en oscuridad). Descartadas con razón (las de la vuelta 1 están en CNT-31 §14.1): «Canto con el resto» (el canto de todos que la línea ya dice) y «Sigo la batería» (atención a la música); «Me muevo con el resto» (repite el cuerpo al ritmo de 047 B y se acerca al cuerpo y la multitud del veto 5); «Sonrío con el resto» y «Me río con el resto» (con la merca a la vista se leen como el efecto; «Sonrío a un amigo» ya había salido de este ítem en CNT-30); «Abrazo a un amigo» (supone a alguien al lado: la celda se queda sin la luz que se elige sin nadie, y los abrazos ya están en el enunciado de 050); «Busco caras conocidas» (mirar alrededor mientras entra la música es la distracción del que no mira, D-57 enmienda 7); «Escucho a la sala» (047 A ya escucha); «Aplaudo con el resto» (048 ya aplaude); «Me sumo» y «Me prendo con el resto» (con la merca dando vueltas se leen como entrar a lo que circula); «Canto lo mío» y «Canto a mi modo» (decía «cantar otra vez, con todos cantan en la hoja», y esa razón no vale con este par, porque la B es cantar: la B puede cantar porque canta para adentro, lo contrario de lo que la línea ya hace, y la A no puede cantar con el resto porque repetiría la línea; quedan descartadas por otra cosa: «Canto lo mío» por «lo mío», que con la merca a la vista se lee como mi raya, y «Canto a mi modo» porque cambiaría una B que ningún voto marcó); «Hago la mía» y «Voy a lo mío» (con la merca a la vista se leen como lo mío = mi raya); brazos arriba (ritual de RES-157: credencial); «Marco el compás» (047 B ya mueve el cuerpo al ritmo en la misma celda). Lo que sigue es la historia de cuando eran «Grito con el resto» / «Canto para adentro» (la B es otra vez esta) y vale solo donde no dice otra cosa. Nuevo (D-57, CNT-30); vuelta 5 (D-62, CNT-31); vuelta 6 (CNT-31 §11); vuelta 7 (CNT-31 §12). Antes: «Entran todos los instrumentos de golpe. ¿Qué te sale?» / «Grito con el resto» / «Me retumba en la panza» (la vuelta 4 había sacado «Grabo esto para un compa»: el que filma es la distracción del espectador, enmienda 7). Vuelta 7: aun con la merca en su oración, la hoja entera seguía armando la lectura de efecto. La que canta del momento dice «Golpe en el pecho», el enunciado decía «Entran los instrumentos de golpe. ¿Qué te sale?» y la B era «Me retumba en la panza»: merca, golpe en el pecho, qué te sale y retumbar en la panza, leídos juntos, son lo que la merca le hace al cuerpo, y la merca deja de ser paisaje para ser lo que le pasa a quien juega (BR-38, quinto lugar, forma 5), aunque ninguna opción la nombre; además «golpe» salía dos veces. Ahora el enunciado conserva la merca en su oración y la entrada de los instrumentos, sin «de golpe» (la palabra ya está en la que canta) y sin la pregunta por lo que te sale; y la B pasa de una sensación del cuerpo a un hacer: «Canto para adentro» (la expresión rioplatense de cantar sin voz, para uno), contra «Grito con el resto». La A no se toca. Sigue siendo la única mención de la merca, en oración propia y seca. Antes de esto, la vuelta 5 decía «Entre humo, merca y barro, entran los instrumentos de golpe»; el verificador vio tres cosas: la merca iba en la misma oración que la reacción del cuerpo («¿Qué te sale?» podía leerse como efecto), el trío «humo, merca y barro» sonaba a eslogan con la merca en el tiempo fuerte, y droga + barro + campo + «de golpe» es la fórmula de la crónica de Olavarría que INV-172 dejó afuera (RES-183, RES-188; BR-38: sin barro puesto al lado de lo que lo evoca). Vuelta 6: se saca el barro (ya está en 034, 045, la canta de la vereda y la de la vuelta), la merca va en una oración propia como cosa de alrededor, y la frase del golpe y la pregunta quedan aparte. Sigue siendo la ÚNICA mención de la cocaína en todo el banco, y D-62 punto 3 es lo que la autoriza: paisaje, nunca elección. Seca, sin adjetivo, sin glamour y sin sermón (no dice quién la usa ni qué pasa después). Rótulo: leyenda (RES-179 y RES-181: la cocaína no aparece en ninguna crónica de color; está en la policial y en lecturas de fans; sin escena fichable). No afirma nada de ningún recital real: es el aire de la escena del test. Ninguna opción la toca; las dos se hacen igual quien la ve de lejos y quien no. Cinco lugares: nunca fui ✓ (que entre la música se vive en una fiesta o junto a un parlante); sin plata ✓ (gritar y cantar no cuestan); silla de ruedas ✓ (se hacen sin moverse); vuelta de noche sin compañía ✓ (no hay trayecto ni desconocidos); no toma ni fuma ✓ (ninguna opción nombra consumo). Mide luz = lo que pasa se festeja con el resto; oscuridad = lo que pasa se canta para uno. Luz sin teléfono: festejar con el resto no es hablarle a nadie. [2026-10-06, REV-20 vuelta 2: antes de esta vuelta decía «se grita con el resto» y «gritar con el resto no es hablarle a nadie»; la medida es la de la A nueva.] Vuelta 8 (D-105, 2026-12-21, pedido del usuario: que cada respuesta conteste la pregunta y se entienda de una; ninguna es la mala). Antes: «Hay humo y merca dando vueltas. Entran los instrumentos.» / «Festejo con el resto» / «Canto para adentro»."
     },
     {
       "id": "EJ-050",
-      "us": ["US-06"],
+      "us": [
+        "US-06"
+      ],
       "eje": "orden-caos",
       "momento": "adentro",
       "enunciado": "Tenés sed y ganas de ir al baño. Hay barro hasta el tobillo.",
       "opciones": [
-        { "texto": "Espero el tema justo", "polo": "orden" },
-        { "texto": "Voy cuando me pinta", "polo": "caos" }
+        {
+          "texto": "Espero el tema justo",
+          "polo": "orden"
+        },
+        {
+          "texto": "Voy cuando me pinta",
+          "polo": "caos"
+        }
       ],
       "estado": "listo",
       "notaInterna": "Nuevo (D-57, CNT-30); vuelta 5 (D-62, CNT-31). Antes: «Te van a preguntar cómo estuvo el recital.» / «Elijo qué voy a contar» / «Lo cuento de una» (la vuelta 4 sacó «Voy armando el relato»: armar el relato tiene carga política en 2026, y armarlo mientras suena es estar en otra cosa). Las opciones no se tocan: el enunciado no le pone conducta a nadie y la anticipación la pone la opción. Ahora lo que se cuenta es una lista de la noche, de lo más sucio a lo más tierno: el coro de todos, el sudor (RES-187: tierra y sudor de otra noche, leyenda), los abrazos. Cinco lugares: nunca fui ✓ (contar cómo estuvo algo vale para cualquier salida; el enunciado trae la lista); sin plata ✓ (contar no cuesta); silla de ruedas ✓ (es mental); vuelta de noche sin compañía ✓ (no hay trayecto); no toma ni fuma ✓. Mide orden = decidir qué contar antes de que pregunten; caos = contarlo al momento. Las dos solas, sin decir a quién. Vuelta 8 (D-105, 2026-12-21, pedido del usuario: que cada respuesta conteste la pregunta y se entienda de una; ninguna es la mala). Antes: «Mañana te preguntan cómo estuvo: el coro, el sudor, los abrazos.» / «Elijo qué voy a contar» / «Lo cuento de una»."
     },
     {
       "id": "EJ-051",
-      "us": ["US-06"],
+      "us": [
+        "US-06"
+      ],
       "eje": "orden-caos",
       "momento": "adentro",
       "enunciado": "Un padre y su hija cantan uno que no te sabés entero.",
       "opciones": [
-        { "texto": "Me lo anoto para aprenderlo", "polo": "orden" },
-        { "texto": "Invento la letra y canto", "polo": "caos" }
+        {
+          "texto": "Me lo anoto para aprenderlo",
+          "polo": "orden"
+        },
+        {
+          "texto": "Invento la letra y canto",
+          "polo": "caos"
+        }
       ],
       "estado": "listo",
       "notaInterna": "Nuevo (D-57, CNT-30); vuelta 5 (D-62, CNT-31); vuelta 6 (CNT-31 §11: la A era «Me la grabo cantándola» y, después de «una nena canta», «me la grabo» se leía como grabar a ella: quien juega filmando a la hija de un desconocido, la distracción del que filma de la enmienda 7; pasó a «La repito para no perderla»: el objeto solo puede ser la canción y no hay cámara); vuelta 7 (CNT-31 §12, dos cosas: (a) BR-38 dice que un chico y lo que se toma o se fuma no comparten escena, y en el juego la escena es el momento [2026-10-06, REV-20 vuelta 2: esta es la lectura de la vuelta 7 y la reemplaza la lectura por ítem de CNT-31 §14.3; queda escrita como estaba]: 051 salía junto a 048 (el porro de los tuyos) o 049 (la merca) 2 noches de cada 9, la nena en los hombros de su viejo al lado del humo; ahora son un padre y su hija grande, sin chico, y el padre le pasa la canción a su hija como pide D-62 punto 1; (b) «para no perderla» se leía un segundo como no perder a la nena y, a cuatro meses del 5 de junio, como guardar la canción para no perder al que se fue; la A pasa a «La repito hasta aprenderla», un verbo de retener que no habla de pérdida, sin «que» —ya está dos veces en orden y una tercera sería firma— y con una raíz que no está en ninguna otra opción; aprender una canción que se acaba de oír no es credencial). Antes: «Una canción se te queda en la cabeza.» / «Me la grabo cantándola» / «La dejo dar vueltas» (la vuelta 3 sacó «La escucho en casa, entera», que pedía el título, y «hasta que pase», que trataba la canción como un malestar). La B no se toca: las dos son una ganancia y ninguna pide saber cuál es. La escena es la transmisión de padre a hija (RES-190: padres e hijos que se pasan la música, leyenda sin apellido ni fecha; el 5 de junio no entra, BR-36 veto 2): un padre y su hija grande cantan a dúo. «Su hija» es un parentesco de terceros en el enunciado, no uno propio en una opción (D-62 punto 1, enmienda 7); «grande» deja claro que no hay un chico en la escena. Es la canción que se te pega: tierna y sin homenaje. Vuelta 7, segunda mano: la primera versión decía «cantan abrazados», y un padre y su hija adultos abrazados cantando es la foto de las plazas del 5 de junio (RES-190 sale de una nota de esa despedida); «a dúo» es de dos que cantan juntos y no de dos que se consuelan. Queda abierto para REV-20, y lo dejo dicho: BR-38 dice «un chico y lo que se toma o se fuma no comparten escena» y, en la frase siguiente, «el padre y su hija están en la escena de la canción, no en la de la ronda»; esta versión cumple la primera (no hay chico) y se apoya en que la segunda habla del chico. Si REV-20 lee que ni siquiera un padre y su hija adultos pueden salir en la hoja del porro (048) o de la merca (049) [ronda final de REV-20, 2026-10-06: «en la hoja» no es lo que se mide, son hojas distintas; la pregunta es si pueden salir en el mismo momento que el porro o la merca, y la lectura por ítem de CNT-31 §14.3 dice que sí, pendiente de que producto la confirme], la salida de verdad es la que sugirió el verificador: llevar la escena a la vereda (único momento sin nada que se toma o se fuma) con su nena en los hombros, y escribir otra de orden-caos para «Cuando suena». Cinco lugares: nunca fui ✓ (un padre y su hija cantando a dúo se ven en una cancha, en un casamiento o en una fiesta); sin plata ✓ (repetirla y dejarla dar vueltas no cuestan); silla de ruedas ✓ (es mental); vuelta de noche sin compañía ✓ (no hay trayecto); no toma ni fuma ✓. Mide orden = darle a la canción un lugar propio antes de que se vaya; caos = dejarla ir como venga. REV-20 (2026-10-06, CNT-31 §14.3; corregido en la vuelta 2 del mismo día): el texto se mantiene y el papel se corrige. Los verificadores se partieron en dos cosas. (1) Si el padre y su hija adultos pueden salir en el mismo momento que el porro o la merca (una hoja es un ítem y un momento son sus dos hojas, una de cada eje: 051 y 048 o 049 son hojas distintas del mismo momento; ronda final de REV-20, 2026-10-06: decía «en la hoja del porro o de la merca»). La lectura por ítem se apoya en la frase siguiente de BR-38, que habla de «la escena de la canción» y «la de la ronda» como dos escenas distintas, y en que la escena de este ítem (enunciado, sello y línea que canta) no trae nada que se toma ni se fuma; son dos hojas distintas del mismo momento. BR-38 no dice «por ítem» con esas palabras: lo llama «lectura de producto», y la verificación de la vuelta 2 pidió que producto la confirme (Docs/SUGERENCIAS/CNT-para-producto-br38-un-chico-por-item.md). Lo que dice «la escena es el momento» en la vuelta 7 de esta nota, en CNT-31 §6 («Los cruces») y en §9 es la lectura anterior y queda marcado como reemplazado. (2) Si «hija grande» se lee como adulta: sin otra hija con quien contrastar, «grande» es crecida, y con la lectura por ítem la edad no decide el cruce con el consumo. Dos correcciones a lo que escribí antes: «cantan a dúo» no confirma la edad (una nena canta a dúo con su padre), y el argumento del «te» valía solo para «hija de treinta» (15 palabras con el «te», tope 14: obliga a sacarlo). El argumento del «te», completo (ronda final de REV-20, 2026-10-06): «Un padre y su hija de treinta cantan a dúo. La canción se te pega.» no entra por una palabra, y las dos que se podrían sacar cuestan. Sacar el «te» (la propuesta del verificador: «La canción se pega.», 14 palabras) deja la escena entre el padre y la hija y a las dos opciones respondiendo a algo que no le pasó a nadie en particular, con «se te pega» le pasa a quien juega (cierre de REV-20, 2026-10-06, ficha 17: acá seguía «y es además la única segunda persona del enunciado, que voz-ricotera §4.2 pide en la línea grande»; se saca: §4.2 pide la segunda persona en la línea grande del registro 1, que es título, casete, botón o encabezado con techo de 8 palabras, y el enunciado llega a 14 y es texto largo; la otra razón alcanza sola). Sacar «a dúo» («Un padre y su hija de treinta cantan. La canción se te pega.», 13 palabras; cierre de REV-20, 2026-10-06, ficha 15: decía 12 palabras, son 13 y el tope sigue siendo 14) cuesta lo otro: «a dúo» es lo que dice que cantan juntos, el padre que le pasa la canción a su hija que pide D-62 punto 1. «Hija adulta» no cuesta ninguna de las dos. «Hija adulta» sí entra (14 palabras, 62 caracteres, conserva el «te») y es la primera salida; no la puse porque «adulta» es palabra de formulario y no de la voz del sitio, y con la lectura por ítem no arregla nada que esté roto. Si producto lee BR-38 por momento y no por ítem: primero «Un padre y su hija adulta cantan a dúo. La canción se te pega.» si lo que molesta es la edad, y la salida de la vuelta 7 (la escena a la vereda con su nena en los hombros y otra de orden-caos para «Cuando suena») si lo que molesta es que el padre y su hija compartan momento con la ronda. Vuelta 8 (D-105, 2026-12-21, pedido del usuario: que cada respuesta conteste la pregunta y se entienda de una; ninguna es la mala). Antes: «Un padre y su hija grande cantan a dúo. La canción se te pega.» / «La repito hasta aprenderla» / «La dejo dar vueltas»."
     },
     {
       "id": "EJ-052",
-      "us": ["US-06"],
+      "us": [
+        "US-06"
+      ],
       "eje": "orden-caos",
       "momento": "adentro",
       "enunciado": "La misa no para: el pogo sigue y el reviente llega hasta la calle.",
       "opciones": [
-        { "texto": "Me quedo en un sitio", "polo": "orden" },
-        { "texto": "Voy cambiando de sitio", "polo": "caos" }
+        {
+          "texto": "Me quedo en un sitio",
+          "polo": "orden"
+        },
+        {
+          "texto": "Voy cambiando de sitio",
+          "polo": "caos"
+        }
       ],
       "estado": "listo",
       "notaInterna": "Nuevo (D-57, CNT-30); vuelta 5 (D-62, CNT-31); vuelta 6 (CNT-31 §11); vuelta 7 (CNT-31 §12: se suma «La misa», que se muda desde EJ-046, donde con «Lo tenía previsto» se leía como «ya sé cómo son las misas»; acá ninguna opción anticipa nada, y tapada la palabra queda «no para: el pogo sigue y el reviente llega hasta la calle»). Antes (vuelta 4): «El volumen cansa los oídos.» / «Traje algodón por las dudas» / «Me tapo con los dedos» (había sacado «Ya sé cómo sigue»: la lista de temas, una credencial; el hilo principal fijó las dos opciones del oído, ninguna imprudente). La vuelta 5 le puso «Adelante hay pogo y los parlantes cansan los oídos» y el verificador vio dos defectos, los dos ciertos: «adelante» y «los parlantes cansan los oídos» ponían a quien juega en el campo, detrás del pogo, y la enmienda 6 de D-57 cambió el sello a «Cuando suena» justo para que estas seis escenas se oigan igual desde la vereda (fallaba «sin plata» y «los que no entraron»); y con el pogo nombrado las dos opciones eran cuidarse el oído, así que el que fue por el ruido no tenía una opción verdadera y la más limpia se leía como la del turista (BR-38) en las dos. Vuelta 6: el pogo y el reviente son paisaje que llega hasta la calle (RES-158: «el pogo más grande del mundo», hecho; D-62 puntos 1 y 6: el pogo suena y nadie elige meterse; «reviente» es la palabra del pedido de D-62 y la lista de lo sucio de BR-38). El par de orden-caos ya no es protegerse: es dónde ubicarse, sin pedir cuerpo capaz ni meterse en el pogo. Orden = elegir un sitio y quedarse; caos = ir cambiando de sitio. Ninguna opción nombra el pogo, el reviente ni el volumen. Regla del usuario, vuelta 7: «nunca cansa el volumen». El par del oído de CNT-30 (el algodón, taparse los oídos) y la frase «los parlantes cansan los oídos» no vuelven por ningún lado: en la noche ricotera la música nunca molesta, y ninguna escena ni opción la trata como algo que cansa, aturde o hay que tapar. Cinco lugares: nunca fui ✓ (un ruido que llega hasta la calle lo imagina cualquiera; «misa» y «pogo» los explica el contexto y ninguna opción los nombra: tapá las palabras y queda «el reviente llega hasta la calle»); sin plata ✓ (ubicarse no cuesta nada ni habla de entrar); silla de ruedas ✓ (ubicarse y cambiar de sitio no piden caminar ni estar parado); vuelta de noche sin compañía ✓ (no habla de volver ni de ir a ningún lado fuera de donde ya se está); no toma ni fuma ✓. Mide orden = el sitio se elige y se sostiene; caos = el sitio se va dando. Las dos se dicen con el mismo orgullo: la de quien se planta y la de quien se mueve. REV-20 (2026-10-06, CNT-31 §14): se mantiene. Tres palabras del ritual en catorce (misa, pogo, reviente) leídas como densidad de oído: voz-ricotera §3.5 mide jerga de lunfardo (guita, quilombo, laburo) y de las tres solo «reviente» lo es; «misa» y «pogo» son los rituales que D-62 punto 1 lista uno por uno, no van seguidas y cada una tapada deja la escena entendible. Además sacar una se llevaría esa palabra del banco entero (no está en ningún otro enunciado) y «reviente» no se puede sacar: es la palabra que cumple el piso de lo sucio de adentro × orden-caos. Si el oído de una próxima revisión insiste, la que se va es «el pogo»: «La misa no para y el reviente llega hasta la calle.» (11 palabras; pasa las guardas y no toca las opciones), con el costo dicho de que «pogo» sale del banco y vuelve a ser una decisión de D-62 que se reabre. Vuelta 8 (D-105, 2026-12-21, pedido del usuario: que cada respuesta conteste la pregunta y se entienda de una; ninguna es la mala). Antes: «La misa no para: el pogo sigue y el reviente llega hasta la calle.» / «Me ubico y me quedo» / «Voy cambiando de sitio»."
     },
     {
       "id": "EJ-053",
-      "us": ["US-06"],
+      "us": [
+        "US-06"
+      ],
       "eje": "luz-oscuridad",
       "momento": "vuelta",
       "enunciado": "La campera huele a humo y todavía te dura la noche.",
       "opciones": [
-        { "texto": "Se lo cuento a alguien", "polo": "luz" },
-        { "texto": "Me lo guardo para mí", "polo": "oscuridad" }
+        {
+          "texto": "Se lo cuento a alguien",
+          "polo": "luz"
+        },
+        {
+          "texto": "Me lo guardo para mí",
+          "polo": "oscuridad"
+        }
       ],
       "estado": "listo",
       "notaInterna": "Nuevo (D-57, CNT-30); vuelta 5 (D-62, CNT-31); vuelta 7 (CNT-31 §12). Antes: «Ya en casa, todavía te dura la noche.» / «Se lo cuento a alguien» / «Me quedo con la noche» (la vuelta 4 había sacado «tenés el zumbido»: da por hecho que se estuvo cerca de los parlantes; el hilo principal fijó «Se lo cuento a alguien» para no repetir la fórmula de EJ-036). La A no se toca. Vuelta 7: la B era «Me quedo con la noche» y repetía la forma de EJ-029 B («Me quedo en la mía»): las dos salían juntas 1 noche de cada 9. Pasa a «Me dejo la campera puesta»: un gesto físico y propio con el objeto de la escena, la campera que huele a humo, sin decir de qué humo; la raíz «quedo» queda una sola vez en oscuridad. Ahora la campera huele a humo: el humo es el del chori, el del porro, el de lo que sea, sin decir cuál (RES-176: la mugre y el olor de la noche, leyenda). Es lo que tiene cualquiera que pasó la noche, adentro o en la vereda. Cinco lugares: nunca fui ✓ (a cualquiera le dura una noche de música y una campera que huele a humo); sin plata ✓ (contar y dejarse la campera no cuestan); silla de ruedas ✓ (nada pide caminar ni parar); vuelta de noche sin compañía ✓ (la escena empieza en casa, sin trayecto); no toma ni fuma ✓ (el humo se le pega al que no fuma también: es el aire, no una elección). Mide luz = lo vivido se cuenta; oscuridad = lo vivido se queda un rato con uno. Luz en voz alta o por mensaje: no obliga al teléfono ni a nadie en casa (si se hace por teléfono es la quinta de quince, el tope de la enmienda 7: con 031, 036, 054 y 055 son cinco; por eso no se suma ninguna luz más con teléfono). REV-20 (2026-10-06, CNT-31 §14): la celda vuelta × luz-oscuridad se mantiene. Un verificador vio una firma de forma: las tres oscuridad son «Me» + algo del cuerpo o de la casa (053 B, 054 B, 055 B) y las tres luz un verbo hacia otro. Lo segundo es la definición del eje (D-57 enmienda 7: ninguna luz es posible sin otro) y no se puede romper; lo primero es forma, y la guarda cuenta por eje a propósito porque el motor saca un solo ítem por celda y una noche no la puede aprender. Ninguna regla escrita la prohíbe y no hay un cambio claramente mejor. Salida preparada, ya medida contra las guardas, si una próxima revisión la sostiene: 053 B «Dejo la campera puesta» (4 palabras, 22 caracteres; «dejo» ×1, «campe» ×1 y «puest» ×1 en oscuridad, ninguna en luz). Vuelta 8 (D-105, 2026-12-21, pedido del usuario: que cada respuesta conteste la pregunta y se entienda de una; ninguna es la mala). Antes: «La campera huele a humo y todavía te dura la noche.» / «Se lo cuento a alguien» / «Me dejo la campera puesta»."
     },
     {
       "id": "EJ-054",
-      "us": ["US-06"],
+      "us": [
+        "US-06"
+      ],
       "eje": "luz-oscuridad",
       "momento": "vuelta",
       "enunciado": "Llegás de madrugada con los pies helados. La casa está en silencio.",
       "opciones": [
-        { "texto": "Aviso que llegué", "polo": "luz" },
-        { "texto": "Disfruto el silencio", "polo": "oscuridad" }
+        {
+          "texto": "Aviso que llegué",
+          "polo": "luz"
+        },
+        {
+          "texto": "Disfruto el silencio",
+          "polo": "oscuridad"
+        }
       ],
       "estado": "listo",
       "notaInterna": "Nuevo (D-57, CNT-30); vuelta 5 (D-62, CNT-31); vuelta 7 (CNT-31 §12). Antes: «Llegás y la casa está en silencio.» / «Aviso que llegué» / «Preparo un té» (la vuelta 4 había sacado «Dejo una nota para alguien»: se lee como la fórmula de una despedida, BR-36 veto 2; «Aviso que llegué» es el gesto de todas las noches). La A no se toca. Vuelta 7: la B «Preparo un té» era de excursión, igual que «Dibujo en un papel», «Saco el mazo de cartas» y «Lo conecto al cargador»: leídas de corrido son el mundo de un campamento y no el de la noche ricotera. Pasa a «Me pongo medias gruesas», un gesto físico y barato que contesta a los pies helados del enunciado y no suena a la limpia (descarté «Me lavo el barro»: «barro» está en la bajada de CU-4 y la guarda de «apunta al nombre» la caza). Ahora es la madrugada y los pies helados (RES-184: frío y agua nieve, leyenda; D-62: la madrugada de la vuelta). «Pegar la vuelta» no entra acá: el enunciado empieza ya en casa, sin trayecto. Cinco lugares: nunca fui ✓ (llegar a una casa en silencio es de cualquier noche); sin plata ✓ (un aviso y unas medias de casa); silla de ruedas ✓ (se hacen sin moverse mucho de un lugar); vuelta de noche sin compañía ✓ (es en casa y la luz no supone a nadie presente: se avisa por mensaje; es una de las cuatro luces con teléfono, con 031, 036 y 055); no toma ni fuma ✓. Mide luz = lo que se tiene para decir se avisa a alguien; oscuridad = la llegada se hace un gesto propio, con un objeto de la casa. REV-20 (2026-10-06, CNT-31 §14): se mantiene. Un verificador la leyó como la precaución de quien vuelve de noche sola o solo, puesta frente a un gusto. El cuarto lugar de BR-36 falla con el trayecto (caminar, irse solo, hablar con un desconocido, el camino oscuro) y entre sus arreglos nombra «a quién se le cuenta»; este enunciado empieza ya en casa, con la casa en silencio, y quien no avisa no queda como valiente ni como imprudente, ni quien avisa como prudente: las dos son lo que se hace al llegar. Es además el cierre aceptado de FIND-113 en REV-19 (el gesto de todas las noches, de cerca o por mensaje) y el criterio no cambió. Veredicto del cuarto lugar por escrito: pasa, porque en esta hoja no hay trayecto, y la luz se hace por mensaje o en voz alta. Vuelta 8 (D-105, 2026-12-21, pedido del usuario: que cada respuesta conteste la pregunta y se entienda de una; ninguna es la mala). Antes: «Llegás de madrugada con los pies helados. La casa está en silencio.» / «Aviso que llegué» / «Me pongo medias gruesas»."
     },
     {
       "id": "EJ-055",
-      "us": ["US-06"],
+      "us": [
+        "US-06"
+      ],
       "eje": "luz-oscuridad",
       "momento": "vuelta",
       "enunciado": "Tenés el cuerpo hecho pelota y no te da sueño.",
       "opciones": [
-        { "texto": "Escribo en el grupo", "polo": "luz" },
-        { "texto": "Escucho música a solas", "polo": "oscuridad" }
+        {
+          "texto": "Escribo en el grupo",
+          "polo": "luz"
+        },
+        {
+          "texto": "Escucho música a solas",
+          "polo": "oscuridad"
+        }
       ],
       "estado": "listo",
       "notaInterna": "Nuevo (D-57, CNT-30); vuelta 5 (D-62, CNT-31); vuelta 7 (CNT-31 §12). Antes: «Es tarde y no te da sueño.» / «Escribo en el grupo» / «Dibujo en un papel» (la vuelta 4 la sacó de «Te llega una foto por mensaje»: era el mismo dilema que EJ-029, y «La miro de a poco» dejaba en visto). La A no se toca. Vuelta 7: la B «Dibujo en un papel» era de excursión (ver 054); pasa a «Me doy una ducha», el gesto físico y barato de después de una noche de sudor, humo y barro (RES-176, RES-187), propio y sin decir nada de lo que se tomó ni de dónde se vino. Ahora el cuerpo hecho pelota es el reviente por el lado de lo que queda en el cuerpo y no por el lado de lo que se toma: cansancio y madrugada (D-62 punto 1). No es una condición que alguien elija ni una capacidad que alguien no tenga. Cinco lugares: nunca fui ✓ (no te da sueño después de cualquier noche); sin plata ✓ (escribir y el agua de casa no cuestan); silla de ruedas ✓ (la ducha no pide más cuerpo que el de cualquier noche: el cuerpo hecho pelota lo tiene cualquiera); vuelta de noche sin compañía ✓ (es en casa, sin trayecto, y nadie es un desconocido); no toma ni fuma ✓ (el cansancio es de quien bailó, cantó o esperó; no habla de nada que se tome). Mide luz = lo que se tiene a la madrugada se comparte; oscuridad = se hace algo propio con ello. Luz a distancia: supone teléfono (la luz posible de la vuelta para quien volvió sin compañía; con teléfono son cuatro firmes de quince desde la vuelta 7 de CNT-31: 031, 036, 054, 055). Vuelta 8 (D-105, 2026-12-21, pedido del usuario: que cada respuesta conteste la pregunta y se entienda de una; ninguna es la mala). Antes: «Tenés el cuerpo hecho pelota y no te da sueño.» / «Escribo en el grupo» / «Me doy una ducha»."
     },
     {
       "id": "EJ-056",
-      "us": ["US-06"],
+      "us": [
+        "US-06"
+      ],
       "eje": "orden-caos",
       "momento": "vuelta",
       "enunciado": "Mugre en las uñas y la boca seca. Se acerca la hora de dormir.",
       "opciones": [
-        { "texto": "Dejo agua a mano", "polo": "orden" },
-        { "texto": "Si tengo sed, me levanto", "polo": "caos" }
+        {
+          "texto": "Dejo agua a mano",
+          "polo": "orden"
+        },
+        {
+          "texto": "Si tengo sed, me levanto",
+          "polo": "caos"
+        }
       ],
       "estado": "listo",
       "notaInterna": "Nuevo (D-57, CNT-30); vuelta 5 (D-62, CNT-31); vuelta 6 (CNT-31 §11). Antes: «Se acerca la hora de dormir.» / «Dejo un vaso de agua» / «Me levanto si hace falta» (la vuelta 4 la sacó de «Mañana es otro día»: dependía de si mañana tenés que trabajar). Las opciones no se tocan: las dos son un hacer físico y barato con el mismo objeto, el agua. La vuelta 5 le puso «Tenés la boca seca» y con la lista estricta de lo sucio de BR-38 (barro, mugre, humo, lo que se toma o se fuma, reviente) la celda vuelta×orden-caos quedaba sin ninguna escena: la boca seca no está en la lista. Vuelta 6: entra la mugre, en el cuerpo y no en el camino: mugre en las uñas, lo que queda de una noche de tierra y de humo, sin decir de qué (D-62 punto 1; RES-176: la mugre y el olor de la noche; RES-187: tierra y sudor). Sigue la boca seca y sigue la hora de dormir. No nombra nada que se tome o se fume (la «seca» de la boca no es la pitada: es la palabra de CONSUMO que no cuenta en un enunciado). Cinco lugares: nunca fui ✓ (la boca seca la tiene cualquiera que salió); sin plata ✓ (un vaso y agua de la canilla); silla de ruedas ✓ (se hace sentado, y «me levanto» es una manera de decir); vuelta de noche sin compañía ✓ (es en casa, sin trayecto); no toma ni fuma ✓ (la sed la tiene quien tomó y quien no; el agua es de los dos). Mide orden = prever la necesidad; caos = resolverla cuando aparezca. Las dos solas. Vuelta 8 (D-105, 2026-12-21, pedido del usuario: que cada respuesta conteste la pregunta y se entienda de una; ninguna es la mala). Antes: «Mugre en las uñas y la boca seca. Se acerca la hora de dormir.» / «Dejo un vaso de agua» / «Me levanto si hace falta»."
     },
     {
       "id": "EJ-057",
-      "us": ["US-06"],
+      "us": [
+        "US-06"
+      ],
       "eje": "orden-caos",
       "momento": "vuelta",
       "enunciado": "Te proponen otra noche de guitarra en la plaza.",
       "opciones": [
-        { "texto": "Le pongo fecha ya", "polo": "orden" },
-        { "texto": "Sí, y vemos cuándo", "polo": "caos" }
+        {
+          "texto": "Le pongo fecha ya",
+          "polo": "orden"
+        },
+        {
+          "texto": "Sí, y vemos cuándo",
+          "polo": "caos"
+        }
       ],
       "estado": "listo",
       "notaInterna": "Nuevo (D-57, CNT-30); vuelta 5 (D-62, CNT-31). Antes: «Te proponen juntarse a escuchar música otro día.» / «Propongo un día» / «Acepto, con el día abierto» (la vuelta 3 la sacó de «repetir una noche así», otra salida que se paga; la 4 sacó «el día que pinte», que en rioplatense es la manera amable de decir que no). Las opciones no se tocan: las dos le dicen que sí a la misma persona. Ahora lo que se propone es la guitarra en la plaza, la previa de nuevo (RES-172: guitarra criolla, mate y fogón; leyenda) y no otro recital: no cuesta nada, así que sigue sin hablarle de plata a nadie. Cierra el círculo con EJ-030. Cinco lugares: nunca fui ✓ (juntarse una noche a tocar y cantar en una plaza se le propone a cualquiera); sin plata ✓ (ninguna opción nombra entrada, precio ni salida paga: solo cuándo); silla de ruedas ✓ (se acepta con la voz); vuelta de noche sin compañía ✓ (se habla de un día, no de un trayecto; la propuesta llega a casa); no toma ni fuma ✓ (una guitarra y una plaza no son lo que se toma). Mide orden = poner el día uno mismo; caos = aceptar y dejar el día abierto. Vuelta 8 (D-105, 2026-12-21, pedido del usuario: que cada respuesta conteste la pregunta y se entienda de una; ninguna es la mala). Antes: «Te proponen otra noche de guitarra en la plaza.» / «Propongo un día» / «Acepto, con el día abierto»."
     },
     {
       "id": "EJ-058",
-      "us": ["US-06"],
+      "us": [
+        "US-06"
+      ],
       "eje": "orden-caos",
       "momento": "vuelta",
       "enunciado": "Pegaste la vuelta: el parlante sigue prendido en la mochila.",
       "opciones": [
-        { "texto": "Lo apago y lo cargo", "polo": "orden" },
-        { "texto": "Lo dejo sonar nomás", "polo": "caos" }
+        {
+          "texto": "Lo apago y lo cargo",
+          "polo": "orden"
+        },
+        {
+          "texto": "Lo dejo sonar nomás",
+          "polo": "caos"
+        }
       ],
       "estado": "listo",
       "notaInterna": "Nuevo (D-57, CNT-30); vuelta 5 (D-62, CNT-31); vuelta 6 (CNT-31 §11); vuelta 7 (CNT-31 §12). Antes: «Quedó el parlante prendido en casa.» / «Lo conecto al cargador» / «Lo apago nomás» (la vuelta 3 la anclaba en casa para que caos no confesara una imprudencia; la 4 sacó «Me duermo con música», que apuntaba a una bajada). La B no se toca. Vuelta 7: la A «Lo conecto al cargador» era de excursión (ver 054); pasa a «Lo limpio y lo guardo»: el orden como cuidado de la cosa de la noche, el parlante que volvió en la mochila con barro y humo encima (RES-176), físico y barato, sin cargador ni enchufe. La B sigue siendo resolver lo que está con un gesto, sin que sea el descuido: apagarlo cierra la noche igual. El enunciado abre con «Pegaste la vuelta», la expresión de la gente de la noche (RES-174: pegar la vuelta a casa, leyenda), en pasado: no hay trayecto, solo la llegada. Vuelta 6: la vuelta 5 decía «el parlante quedó prendido en casa» y con EJ-054 («La casa está en silencio») salía la contradicción una noche de cada nueve (el sorteo junta una luz y una orden-caos de la vuelta). Ahora el parlante vino con quien juega y sigue prendido en la mochila: la casa puede estar en silencio y el parlante prendido sin sonar al fondo de la mochila no la contradice. (En la vuelta 6 las opciones seguían siendo el cargador y el apagar.) Cinco lugares: nunca fui ✓ (un parlante prendido en una mochila es de cualquier salida); sin plata ✓ (limpiar y guardar no cuestan: un trapo cualquiera; apagar tampoco); silla de ruedas ✓ (no pide cuerpo capaz de algo); vuelta de noche sin compañía ✓ (es en casa; «pegaste la vuelta» ya pasó); no toma ni fuma ✓. Mide orden = dejar listo el próximo uso; caos = resolver lo que está con un gesto. Las dos solas. Vuelta 8 (D-105, 2026-12-21, pedido del usuario: que cada respuesta conteste la pregunta y se entienda de una; ninguna es la mala). Antes: «Pegaste la vuelta: el parlante sigue prendido en la mochila.» / «Lo limpio y lo guardo» / «Lo apago nomás»."
+    },
+    {
+      "id": "EJ-059",
+      "us": [
+        "US-06"
+      ],
+      "eje": "luz-oscuridad",
+      "momento": "previa",
+      "enunciado": "Pintan un trapo en el patio. Hay mugre de pintura hasta la puerta.",
+      "opciones": [
+        {
+          "texto": "Agarro un pincel y ayudo",
+          "polo": "luz"
+        },
+        {
+          "texto": "Veo aparecer las letras",
+          "polo": "oscuridad"
+        }
+      ],
+      "estado": "listo",
+      "notaInterna": "Nuevo (T-560, D-117). Mide: hacerlo con los que están, o mirarlo por cuenta propia."
+    },
+    {
+      "id": "EJ-060",
+      "us": [
+        "US-06"
+      ],
+      "eje": "luz-oscuridad",
+      "momento": "previa",
+      "enunciado": "En la cocina arman sánguches para llevar. Falta un rato.",
+      "opciones": [
+        {
+          "texto": "Ayudo a armar",
+          "polo": "luz"
+        },
+        {
+          "texto": "Me llevo uno afuera",
+          "polo": "oscuridad"
+        }
+      ],
+      "estado": "listo",
+      "notaInterna": "Nuevo (T-560, D-117). Mide: quedarse en la cocina con los demás, o llevarse el rato afuera."
+    },
+    {
+      "id": "EJ-061",
+      "us": [
+        "US-06"
+      ],
+      "eje": "luz-oscuridad",
+      "momento": "previa",
+      "enunciado": "Una vecina se asoma por el ruido y pregunta a quién van a ver.",
+      "opciones": [
+        {
+          "texto": "Salgo a contarle",
+          "polo": "luz"
+        },
+        {
+          "texto": "Le contesto y sigo mateando",
+          "polo": "oscuridad"
+        }
+      ],
+      "estado": "listo",
+      "notaInterna": "Nuevo (T-560, D-117). Mide: estirar la charla, o contestar y volver a lo de uno."
+    },
+    {
+      "id": "EJ-062",
+      "us": [
+        "US-06"
+      ],
+      "eje": "luz-oscuridad",
+      "momento": "previa",
+      "enunciado": "Aparece una foto vieja de otra noche, con todos llenos de barro.",
+      "opciones": [
+        {
+          "texto": "La muestro y nos reímos",
+          "polo": "luz"
+        },
+        {
+          "texto": "Busco caras en el fondo",
+          "polo": "oscuridad"
+        }
+      ],
+      "estado": "listo",
+      "notaInterna": "Nuevo (T-560, D-117). Mide: la foto se comparte, o se mira a solas."
+    },
+    {
+      "id": "EJ-063",
+      "us": [
+        "US-06"
+      ],
+      "eje": "luz-oscuridad",
+      "momento": "previa",
+      "enunciado": "Arman un truco en la vereda, con cartas gastadas y porotos.",
+      "opciones": [
+        {
+          "texto": "Me anoto para la próxima",
+          "polo": "luz"
+        },
+        {
+          "texto": "Miro la mano sin hablar",
+          "polo": "oscuridad"
+        }
+      ],
+      "estado": "listo",
+      "notaInterna": "Nuevo (T-560, D-117). Mide: sumarse al juego, o seguirlo en silencio."
+    },
+    {
+      "id": "EJ-064",
+      "us": [
+        "US-06"
+      ],
+      "eje": "luz-oscuridad",
+      "momento": "ida",
+      "enunciado": "Pararon por una goma pinchada. Alrededor hay campo y nada.",
+      "opciones": [
+        {
+          "texto": "Me pongo a conversar",
+          "polo": "luz"
+        },
+        {
+          "texto": "Me pierdo mirando el campo",
+          "polo": "oscuridad"
+        }
+      ],
+      "estado": "listo",
+      "notaInterna": "Nuevo (T-560, D-117). Mide: llenar la espera con los demás, o con el paisaje."
+    },
+    {
+      "id": "EJ-065",
+      "us": [
+        "US-06"
+      ],
+      "eje": "luz-oscuridad",
+      "momento": "ida",
+      "enunciado": "Atardece sobre la ruta y casi nadie se dio cuenta.",
+      "opciones": [
+        {
+          "texto": "Llamo al resto para verlo",
+          "polo": "luz"
+        },
+        {
+          "texto": "Me quedo viéndolo bajar",
+          "polo": "oscuridad"
+        }
+      ],
+      "estado": "listo",
+      "notaInterna": "Nuevo (T-560, D-117). Mide: el atardecer se señala, o se mira sin avisar."
+    },
+    {
+      "id": "EJ-066",
+      "us": [
+        "US-06"
+      ],
+      "eje": "luz-oscuridad",
+      "momento": "ida",
+      "enunciado": "Del asiento de atrás sale un mate lavado. Te llega.",
+      "opciones": [
+        {
+          "texto": "Tomo uno y cebo",
+          "polo": "luz"
+        },
+        {
+          "texto": "Tomo uno y miro afuera",
+          "polo": "oscuridad"
+        }
+      ],
+      "estado": "listo",
+      "notaInterna": "Nuevo (T-560, D-117). Mide: quedarse en la ronda, o tomar y volver a la ventanilla; las dos toman."
+    },
+    {
+      "id": "EJ-067",
+      "us": [
+        "US-06"
+      ],
+      "eje": "luz-oscuridad",
+      "momento": "ida",
+      "enunciado": "Uno de los tuyos va por primera vez y no para de preguntar.",
+      "opciones": [
+        {
+          "texto": "Le pregunto qué se imagina",
+          "polo": "luz"
+        },
+        {
+          "texto": "Contesto y vuelvo al paisaje",
+          "polo": "oscuridad"
+        }
+      ],
+      "estado": "listo",
+      "notaInterna": "Nuevo (T-560, D-117). Mide: seguir la charla, o contestar y volver a lo de uno; no pide saber nada."
+    },
+    {
+      "id": "EJ-068",
+      "us": [
+        "US-06"
+      ],
+      "eje": "luz-oscuridad",
+      "momento": "ida",
+      "enunciado": "Cuello duro, asiento con mugre y un rato largo de ruta por delante.",
+      "opciones": [
+        {
+          "texto": "Propongo un juego",
+          "polo": "luz"
+        },
+        {
+          "texto": "Dejo volar la cabeza",
+          "polo": "oscuridad"
+        }
+      ],
+      "estado": "listo",
+      "notaInterna": "Nuevo (T-560, D-117). Mide: pasar el rato con los demás, o con la imaginación."
+    },
+    {
+      "id": "EJ-069",
+      "us": [
+        "US-06"
+      ],
+      "eje": "luz-oscuridad",
+      "momento": "vereda",
+      "enunciado": "La fila da vuelta a la manzana y no se mueve.",
+      "opciones": [
+        {
+          "texto": "Cuento algo mientras tanto",
+          "polo": "luz"
+        },
+        {
+          "texto": "Me entretengo con las caras",
+          "polo": "oscuridad"
+        }
+      ],
+      "estado": "listo",
+      "notaInterna": "Nuevo (T-560, D-117). Mide: pasar la espera hablando, o mirando."
+    },
+    {
+      "id": "EJ-070",
+      "us": [
+        "US-06"
+      ],
+      "eje": "luz-oscuridad",
+      "momento": "vereda",
+      "enunciado": "Un vendedor de remeras canta los precios como si fueran un tema.",
+      "opciones": [
+        {
+          "texto": "Le contesto cantando",
+          "polo": "luz"
+        },
+        {
+          "texto": "Sonrío para adentro",
+          "polo": "oscuridad"
+        }
+      ],
+      "estado": "listo",
+      "notaInterna": "Nuevo (T-560, D-117). Mide: seguirle el canto, o disfrutarlo callando."
+    },
+    {
+      "id": "EJ-071",
+      "us": [
+        "US-06"
+      ],
+      "eje": "luz-oscuridad",
+      "momento": "vereda",
+      "enunciado": "Arranca un cantito en el fondo de la fila y se viene acercando.",
+      "opciones": [
+        {
+          "texto": "Lo agarro y lo sigo",
+          "polo": "luz"
+        },
+        {
+          "texto": "Lo oigo llegar y pasar",
+          "polo": "oscuridad"
+        }
+      ],
+      "estado": "listo",
+      "notaInterna": "Nuevo (T-560, D-117). Mide: sumarse al canto, o escucharlo pasar."
+    },
+    {
+      "id": "EJ-072",
+      "us": [
+        "US-06"
+      ],
+      "eje": "luz-oscuridad",
+      "momento": "vereda",
+      "enunciado": "Una nena mira la fila entera desde los hombros del padre.",
+      "opciones": [
+        {
+          "texto": "La miro y la saludo",
+          "polo": "luz"
+        },
+        {
+          "texto": "Busco qué está mirando ella",
+          "polo": "oscuridad"
+        }
+      ],
+      "estado": "listo",
+      "notaInterna": "Nuevo (T-560, D-117). Mide: hacerle un gesto, o mirar lo mismo que ella."
+    },
+    {
+      "id": "EJ-073",
+      "us": [
+        "US-06"
+      ],
+      "eje": "luz-oscuridad",
+      "momento": "vereda",
+      "enunciado": "Sale la luna atrás del paredón, entre el humo de los puestos.",
+      "opciones": [
+        {
+          "texto": "Aviso para que la miren",
+          "polo": "luz"
+        },
+        {
+          "texto": "La miro sin decir nada",
+          "polo": "oscuridad"
+        }
+      ],
+      "estado": "listo",
+      "notaInterna": "Nuevo (T-560, D-117). Mide: la luna se avisa, o se mira en silencio."
+    },
+    {
+      "id": "EJ-074",
+      "us": [
+        "US-06"
+      ],
+      "eje": "luz-oscuridad",
+      "momento": "adentro",
+      "enunciado": "Se apaga el estadio entero. Falta un segundo para que empiece.",
+      "opciones": [
+        {
+          "texto": "Grito con los que vine",
+          "polo": "luz"
+        },
+        {
+          "texto": "Respiro hondo y espero",
+          "polo": "oscuridad"
+        }
+      ],
+      "estado": "listo",
+      "notaInterna": "Nuevo (T-560, D-117). Mide: el segundo se grita con otros, o se respira."
+    },
+    {
+      "id": "EJ-075",
+      "us": [
+        "US-06"
+      ],
+      "eje": "luz-oscuridad",
+      "momento": "adentro",
+      "enunciado": "Entre tema y tema se hace un silencio raro.",
+      "opciones": [
+        {
+          "texto": "Digo una pavada",
+          "polo": "luz"
+        },
+        {
+          "texto": "Lo dejo durar",
+          "polo": "oscuridad"
+        }
+      ],
+      "estado": "listo",
+      "notaInterna": "Nuevo (T-560, D-117). Mide: llenar el silencio con los otros, o quedarse adentro de él."
+    },
+    {
+      "id": "EJ-076",
+      "us": [
+        "US-06"
+      ],
+      "eje": "luz-oscuridad",
+      "momento": "adentro",
+      "enunciado": "Entre el humo aparece un amigo que no veías hace años.",
+      "opciones": [
+        {
+          "texto": "Nos ponemos al día",
+          "polo": "luz"
+        },
+        {
+          "texto": "Abrazo corto y sigo oyendo",
+          "polo": "oscuridad"
+        }
+      ],
+      "estado": "listo",
+      "notaInterna": "Nuevo (T-560, D-117). Mide: quedarse con el amigo, o volver a la música; las dos lo abrazan."
+    },
+    {
+      "id": "EJ-077",
+      "us": [
+        "US-06"
+      ],
+      "eje": "luz-oscuridad",
+      "momento": "adentro",
+      "enunciado": "Un trapo enorme pasa por encima de las cabezas.",
+      "opciones": [
+        {
+          "texto": "Doy una mano para pasarlo",
+          "polo": "luz"
+        },
+        {
+          "texto": "Veo cómo tapa el cielo",
+          "polo": "oscuridad"
+        }
+      ],
+      "estado": "listo",
+      "notaInterna": "Nuevo (T-560, D-117). Mide: hacerlo pasar con los demás, o mirarlo."
+    },
+    {
+      "id": "EJ-078",
+      "us": [
+        "US-06"
+      ],
+      "eje": "luz-oscuridad",
+      "momento": "adentro",
+      "enunciado": "Empieza el tema que venías esperando toda la noche.",
+      "opciones": [
+        {
+          "texto": "Lo mando en un audio",
+          "polo": "luz"
+        },
+        {
+          "texto": "Apago el teléfono y respiro",
+          "polo": "oscuridad"
+        }
+      ],
+      "estado": "listo",
+      "notaInterna": "Nuevo (T-560, D-117). Mide: compartirlo con el que no está, o guardárselo."
+    },
+    {
+      "id": "EJ-079",
+      "us": [
+        "US-06"
+      ],
+      "eje": "luz-oscuridad",
+      "momento": "vuelta",
+      "enunciado": "Llegás y en la cocina hay alguien con el mate recién hecho.",
+      "opciones": [
+        {
+          "texto": "Me siento a contarle",
+          "polo": "luz"
+        },
+        {
+          "texto": "Saludo y me acuesto",
+          "polo": "oscuridad"
+        }
+      ],
+      "estado": "listo",
+      "notaInterna": "Nuevo (T-560, D-117). Mide: contar la noche, o llevársela a la cama."
+    },
+    {
+      "id": "EJ-080",
+      "us": [
+        "US-06"
+      ],
+      "eje": "luz-oscuridad",
+      "momento": "vuelta",
+      "enunciado": "Se te pegó un cantito y no se va.",
+      "opciones": [
+        {
+          "texto": "Se lo pego a otro",
+          "polo": "luz"
+        },
+        {
+          "texto": "Lo tarareo bajito",
+          "polo": "oscuridad"
+        }
+      ],
+      "estado": "listo",
+      "notaInterna": "Nuevo (T-560, D-117). Mide: pasárselo a alguien, o cantarlo para adentro."
+    },
+    {
+      "id": "EJ-081",
+      "us": [
+        "US-06"
+      ],
+      "eje": "luz-oscuridad",
+      "momento": "vuelta",
+      "enunciado": "Desayunás con los tuyos: café con leche y la ropa llena de humo.",
+      "opciones": [
+        {
+          "texto": "Estiro la charla",
+          "polo": "luz"
+        },
+        {
+          "texto": "Mojo el pan sin hablar",
+          "polo": "oscuridad"
+        }
+      ],
+      "estado": "listo",
+      "notaInterna": "Nuevo (T-560, D-117). Mide: llevar la charla, o quedarse callando adentro de ella."
+    },
+    {
+      "id": "EJ-082",
+      "us": [
+        "US-06"
+      ],
+      "eje": "luz-oscuridad",
+      "momento": "vuelta",
+      "enunciado": "Vaciás los bolsillos: un papel con barro y una tapita.",
+      "opciones": [
+        {
+          "texto": "Los dejo a la vista",
+          "polo": "luz"
+        },
+        {
+          "texto": "Van derecho al cajón",
+          "polo": "oscuridad"
+        }
+      ],
+      "estado": "listo",
+      "notaInterna": "Nuevo (T-560, D-117). Mide: los recuerdos se muestran, o se guardan."
+    },
+    {
+      "id": "EJ-083",
+      "us": [
+        "US-06"
+      ],
+      "eje": "luz-oscuridad",
+      "momento": "vuelta",
+      "enunciado": "Al otro día te preguntan por qué tenés esa cara.",
+      "opciones": [
+        {
+          "texto": "Me largo a hablar",
+          "polo": "luz"
+        },
+        {
+          "texto": "Digo que dormí poco",
+          "polo": "oscuridad"
+        }
+      ],
+      "estado": "listo",
+      "notaInterna": "Nuevo (T-560, D-117). Mide: contarla, o quedársela con una sonrisa."
+    },
+    {
+      "id": "EJ-084",
+      "us": [
+        "US-06"
+      ],
+      "eje": "orden-caos",
+      "momento": "previa",
+      "enunciado": "Se arma la previa en una casa y cada uno lleva algo.",
+      "opciones": [
+        {
+          "texto": "Pregunto qué falta",
+          "polo": "orden"
+        },
+        {
+          "texto": "Llevo lo que haya",
+          "polo": "caos"
+        }
+      ],
+      "estado": "listo",
+      "notaInterna": "Nuevo (T-560, D-117). Mide: averiguar antes, o resolver con lo que hay a mano."
+    },
+    {
+      "id": "EJ-085",
+      "us": [
+        "US-06"
+      ],
+      "eje": "orden-caos",
+      "momento": "previa",
+      "enunciado": "Antes de salir caen varios con hambre. ¿Qué les das?",
+      "opciones": [
+        {
+          "texto": "Algo que dejé hecho",
+          "polo": "orden"
+        },
+        {
+          "texto": "Abro la heladera y vemos",
+          "polo": "caos"
+        }
+      ],
+      "estado": "listo",
+      "notaInterna": "Nuevo (T-560, D-117). Mide: haberlo dejado hecho, o inventarlo en el momento."
+    },
+    {
+      "id": "EJ-086",
+      "us": [
+        "US-06"
+      ],
+      "eje": "orden-caos",
+      "momento": "previa",
+      "enunciado": "El teléfono tiene media carga y la noche es larga.",
+      "opciones": [
+        {
+          "texto": "Lo cargo antes de salir",
+          "polo": "orden"
+        },
+        {
+          "texto": "Salgo así y que dure",
+          "polo": "caos"
+        }
+      ],
+      "estado": "listo",
+      "notaInterna": "Nuevo (T-560, D-117). Mide: prever la batería, o salir con la que hay."
+    },
+    {
+      "id": "EJ-087",
+      "us": [
+        "US-06"
+      ],
+      "eje": "orden-caos",
+      "momento": "previa",
+      "enunciado": "Almuerzo en lo de un amigo. La tarde se estira y después hay recital.",
+      "opciones": [
+        {
+          "texto": "Me levanto con tiempo",
+          "polo": "orden"
+        },
+        {
+          "texto": "Estiro hasta último momento",
+          "polo": "caos"
+        }
+      ],
+      "estado": "listo",
+      "notaInterna": "Nuevo (T-560, D-117). Mide: cortar con margen, o estirar la tarde."
+    },
+    {
+      "id": "EJ-088",
+      "us": [
+        "US-06"
+      ],
+      "eje": "orden-caos",
+      "momento": "previa",
+      "enunciado": "La mochila tiene mugre de otra salida: papeles, una media, una púa.",
+      "opciones": [
+        {
+          "texto": "La vacío y empiezo",
+          "polo": "orden"
+        },
+        {
+          "texto": "Le sumo lo de hoy",
+          "polo": "caos"
+        }
+      ],
+      "estado": "listo",
+      "notaInterna": "Nuevo (T-560, D-117). Mide: empezar la mochila de cero, o sumarle encima."
+    },
+    {
+      "id": "EJ-089",
+      "us": [
+        "US-06"
+      ],
+      "eje": "orden-caos",
+      "momento": "ida",
+      "enunciado": "Dicen que hay un corte en la ruta. Se puede ir por otra.",
+      "opciones": [
+        {
+          "texto": "Averiguo y recién salgo",
+          "polo": "orden"
+        },
+        {
+          "texto": "Agarramos una y probamos",
+          "polo": "caos"
+        }
+      ],
+      "estado": "listo",
+      "notaInterna": "Nuevo (T-560, D-117). Mide: averiguar primero, o probar en el camino."
+    },
+    {
+      "id": "EJ-090",
+      "us": [
+        "US-06"
+      ],
+      "eje": "orden-caos",
+      "momento": "ida",
+      "enunciado": "Paran un rato. El baño tiene cola y el piso, mugre.",
+      "opciones": [
+        {
+          "texto": "Voy directo y vuelvo",
+          "polo": "orden"
+        },
+        {
+          "texto": "Doy una vuelta antes",
+          "polo": "caos"
+        }
+      ],
+      "estado": "listo",
+      "notaInterna": "Nuevo (T-560, D-117). Mide: ir a lo que se fue, o ver qué hay."
+    },
+    {
+      "id": "EJ-091",
+      "us": [
+        "US-06"
+      ],
+      "eje": "orden-caos",
+      "momento": "ida",
+      "enunciado": "Salen tarde y todavía falta pasar a buscar a uno.",
+      "opciones": [
+        {
+          "texto": "Calculo cuándo llegamos",
+          "polo": "orden"
+        },
+        {
+          "texto": "Llegamos cuando lleguemos",
+          "polo": "caos"
+        }
+      ],
+      "estado": "listo",
+      "notaInterna": "Nuevo (T-560, D-117). Mide: rehacer la cuenta, o dejar que llegue."
+    },
+    {
+      "id": "EJ-092",
+      "us": [
+        "US-06"
+      ],
+      "eje": "orden-caos",
+      "momento": "ida",
+      "enunciado": "Te toca ir adelante, al lado de quien maneja.",
+      "opciones": [
+        {
+          "texto": "Voy siguiendo el recorrido",
+          "polo": "orden"
+        },
+        {
+          "texto": "Voy leyendo los carteles",
+          "polo": "caos"
+        }
+      ],
+      "estado": "listo",
+      "notaInterna": "Nuevo (T-560, D-117). Mide: seguir el recorrido, o leer lo que aparece."
+    },
+    {
+      "id": "EJ-093",
+      "us": [
+        "US-06"
+      ],
+      "eje": "orden-caos",
+      "momento": "ida",
+      "enunciado": "Te dio hambre y en el bolso hay un sánguche aplastado.",
+      "opciones": [
+        {
+          "texto": "Lo dejo para la llegada",
+          "polo": "orden"
+        },
+        {
+          "texto": "Me lo como ahora",
+          "polo": "caos"
+        }
+      ],
+      "estado": "listo",
+      "notaInterna": "Nuevo (T-560, D-117). Mide: reservarlo para un momento, o comerlo con las ganas."
+    },
+    {
+      "id": "EJ-094",
+      "us": [
+        "US-06"
+      ],
+      "eje": "orden-caos",
+      "momento": "vereda",
+      "enunciado": "Abren las puertas. Con tanta gente, seguro que se separan.",
+      "opciones": [
+        {
+          "texto": "Arreglamos dónde juntarnos",
+          "polo": "orden"
+        },
+        {
+          "texto": "Ya nos vamos a cruzar",
+          "polo": "caos"
+        }
+      ],
+      "estado": "listo",
+      "notaInterna": "Nuevo (T-560, D-117). Mide: dejar un punto de encuentro, o confiar en cruzarse."
+    },
+    {
+      "id": "EJ-095",
+      "us": [
+        "US-06"
+      ],
+      "eje": "orden-caos",
+      "momento": "vereda",
+      "enunciado": "Hay dos filas para entrar y las dos pisan barro.",
+      "opciones": [
+        {
+          "texto": "Pregunto cuál me toca",
+          "polo": "orden"
+        },
+        {
+          "texto": "Me mando en cualquiera",
+          "polo": "caos"
+        }
+      ],
+      "estado": "listo",
+      "notaInterna": "Nuevo (T-560, D-117). Mide: averiguar cuál es, o probar suerte."
+    },
+    {
+      "id": "EJ-096",
+      "us": [
+        "US-06"
+      ],
+      "eje": "orden-caos",
+      "momento": "vereda",
+      "enunciado": "Te cayó mostaza en la remera recién puesta.",
+      "opciones": [
+        {
+          "texto": "Tengo otra guardada",
+          "polo": "orden"
+        },
+        {
+          "texto": "Así tiene más gracia",
+          "polo": "caos"
+        }
+      ],
+      "estado": "listo",
+      "notaInterna": "Nuevo (T-560, D-117). Mide: haber llevado repuesto, o seguir con la mancha."
+    },
+    {
+      "id": "EJ-097",
+      "us": [
+        "US-06"
+      ],
+      "eje": "orden-caos",
+      "momento": "vereda",
+      "enunciado": "Circula un papel arrugado: dicen que son los temas de esta noche.",
+      "opciones": [
+        {
+          "texto": "Lo leo entero",
+          "polo": "orden"
+        },
+        {
+          "texto": "Prefiero la sorpresa",
+          "polo": "caos"
+        }
+      ],
+      "estado": "listo",
+      "notaInterna": "Nuevo (T-560, D-117). Mide: saber qué viene, o que sorprenda."
+    },
+    {
+      "id": "EJ-098",
+      "us": [
+        "US-06"
+      ],
+      "eje": "orden-caos",
+      "momento": "vereda",
+      "enunciado": "Antes de entrar te piden abrir la mochila. ¿Qué hay adentro?",
+      "opciones": [
+        {
+          "texto": "Cada cosa en su bolsillo",
+          "polo": "orden"
+        },
+        {
+          "texto": "Un revuelto que yo entiendo",
+          "polo": "caos"
+        }
+      ],
+      "estado": "listo",
+      "notaInterna": "Nuevo (T-560, D-117). Mide: cada cosa asignada, o un revuelto propio; las dos se dicen con gracia."
+    },
+    {
+      "id": "EJ-099",
+      "us": [
+        "US-06"
+      ],
+      "eje": "orden-caos",
+      "momento": "adentro",
+      "enunciado": "Está por empezar. ¿Dónde te ponés?",
+      "opciones": [
+        {
+          "texto": "Donde ya había elegido",
+          "polo": "orden"
+        },
+        {
+          "texto": "Donde me lleve la noche",
+          "polo": "caos"
+        }
+      ],
+      "estado": "listo",
+      "notaInterna": "Nuevo (T-560, D-117). Mide: haberlo elegido, o que se dé."
+    },
+    {
+      "id": "EJ-100",
+      "us": [
+        "US-06"
+      ],
+      "eje": "orden-caos",
+      "momento": "adentro",
+      "enunciado": "Se te desató un cordón y es puro barro.",
+      "opciones": [
+        {
+          "texto": "Lo ato antes de seguir",
+          "polo": "orden"
+        },
+        {
+          "texto": "Lo ato cuando me acuerde",
+          "polo": "caos"
+        }
+      ],
+      "estado": "listo",
+      "notaInterna": "Nuevo (T-560, D-117). Mide: arreglarlo primero, o cuando se dé."
+    },
+    {
+      "id": "EJ-101",
+      "us": [
+        "US-06"
+      ],
+      "eje": "orden-caos",
+      "momento": "adentro",
+      "enunciado": "¿Van diez temas o quince? Nadie de los tuyos se acuerda.",
+      "opciones": [
+        {
+          "texto": "Los vengo anotando",
+          "polo": "orden"
+        },
+        {
+          "texto": "Perdí la cuenta enseguida",
+          "polo": "caos"
+        }
+      ],
+      "estado": "listo",
+      "notaInterna": "Nuevo (T-560, D-117). Mide: llevar la cuenta, o perderla; no pide saber los nombres."
+    },
+    {
+      "id": "EJ-102",
+      "us": [
+        "US-06"
+      ],
+      "eje": "orden-caos",
+      "momento": "adentro",
+      "enunciado": "Sacás el teléfono para filmar un pedazo.",
+      "opciones": [
+        {
+          "texto": "Elijo bien qué tema",
+          "polo": "orden"
+        },
+        {
+          "texto": "Filmo lo que toque",
+          "polo": "caos"
+        }
+      ],
+      "estado": "listo",
+      "notaInterna": "Nuevo (T-560, D-117). Mide: elegir qué, o filmar lo que toque."
+    },
+    {
+      "id": "EJ-103",
+      "us": [
+        "US-06"
+      ],
+      "eje": "orden-caos",
+      "momento": "adentro",
+      "enunciado": "Falta poco para el final y va a salir un mundo de gente.",
+      "opciones": [
+        {
+          "texto": "Ya sé por dónde salgo",
+          "polo": "orden"
+        },
+        {
+          "texto": "Salgo para donde salgan",
+          "polo": "caos"
+        }
+      ],
+      "estado": "listo",
+      "notaInterna": "Nuevo (T-560, D-117). Mide: la salida elegida de antes, o la corriente."
+    },
+    {
+      "id": "EJ-104",
+      "us": [
+        "US-06"
+      ],
+      "eje": "orden-caos",
+      "momento": "vuelta",
+      "enunciado": "La ropa quedó dura de barro.",
+      "opciones": [
+        {
+          "texto": "La pongo en remojo",
+          "polo": "orden"
+        },
+        {
+          "texto": "La dejo para otro día",
+          "polo": "caos"
+        }
+      ],
+      "estado": "listo",
+      "notaInterna": "Nuevo (T-560, D-117). Mide: resolverla ahora, o cuando se dé."
+    },
+    {
+      "id": "EJ-105",
+      "us": [
+        "US-06"
+      ],
+      "eje": "orden-caos",
+      "momento": "vuelta",
+      "enunciado": "Llegás con hambre y en la cocina no hay casi nada.",
+      "opciones": [
+        {
+          "texto": "Me había guardado algo",
+          "polo": "orden"
+        },
+        {
+          "texto": "Invento algo con eso",
+          "polo": "caos"
+        }
+      ],
+      "estado": "listo",
+      "notaInterna": "Nuevo (T-560, D-117). Mide: haberlo previsto, o improvisar."
+    },
+    {
+      "id": "EJ-106",
+      "us": [
+        "US-06"
+      ],
+      "eje": "orden-caos",
+      "momento": "vuelta",
+      "enunciado": "Querés acordarte de esta noche dentro de muchos años.",
+      "opciones": [
+        {
+          "texto": "Anoto lo que pasó",
+          "polo": "orden"
+        },
+        {
+          "texto": "Que quede lo que quede",
+          "polo": "caos"
+        }
+      ],
+      "estado": "listo",
+      "notaInterna": "Nuevo (T-560, D-117). Mide: dejarlo escrito, o confiar en la memoria."
+    },
+    {
+      "id": "EJ-107",
+      "us": [
+        "US-06"
+      ],
+      "eje": "orden-caos",
+      "momento": "vuelta",
+      "enunciado": "Volviste con un buzo que no es tuyo.",
+      "opciones": [
+        {
+          "texto": "Busco a su dueño",
+          "polo": "orden"
+        },
+        {
+          "texto": "Lo uso mientras tanto",
+          "polo": "caos"
+        }
+      ],
+      "estado": "listo",
+      "notaInterna": "Nuevo (T-560, D-117). Mide: averiguarlo ya, o dejar que aparezca."
+    },
+    {
+      "id": "EJ-108",
+      "us": [
+        "US-06"
+      ],
+      "eje": "orden-caos",
+      "momento": "vuelta",
+      "enunciado": "Mañana no tenés nada que hacer. Te vas a acostar.",
+      "opciones": [
+        {
+          "texto": "Pongo el despertador igual",
+          "polo": "orden"
+        },
+        {
+          "texto": "Duermo hasta que me canse",
+          "polo": "caos"
+        }
+      ],
+      "estado": "listo",
+      "notaInterna": "Nuevo (T-560, D-117). Mide: dejar armada la mañana, o que sea larga."
     }
   ]
 }
