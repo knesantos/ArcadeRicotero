@@ -125,7 +125,7 @@ test('VERSION_FILTRO acompana cada endurecimiento de CNT-11', () => {
   // `sinAnotacionFinal` aprendio a cortar la etiqueta sin parentesis.
   // Subio a 8 (`D-114`) con las anotaciones de `cancionero/notas.ts` y los arranques vetados.
   // Subio a 9: el primer verso no canta el titulo, y afuera el verso comido.
-  assert.equal(VERSION_FILTRO, 9);
+  assert.equal(VERSION_FILTRO, 10);
 });
 
 test('FIND-30: el ruido que se colaba por una palabra suelta ahora se caza', () => {
@@ -183,4 +183,19 @@ test('cantaElTitulo: tildes y plurales cuentan, los artículos no', () => {
   assert.ok(cantaElTitulo('Me la dieron, Limón', 'Me matan, Limon!'));
   assert.ok(cantaElTitulo('cuánto vale ser la banda nueva', 'Vamos las bandas'));
   assert.ok(!cantaElTitulo('a las tres de la mañana', 'Vamos las bandas'));
+});
+
+test('D-113: en «Completá la letra» la palabra que falta no está en el título', () => {
+  const banco = JSON.parse(readFileSync(new URL('../../data/letra.json', import.meta.url), 'utf8')) as {
+    items: { id: string; estado: string; tema: { titulo: string }; hueco: { respuesta: string } }[];
+  };
+  const regalados = banco.items.filter((i) => i.estado === 'listo' && cantaElTitulo(i.hueco.respuesta, i.tema.titulo));
+  assert.deepEqual(regalados.map((i) => `${i.id} ${i.hueco.respuesta}`), []);
+});
+
+test('D-113, D-114: las palabras cortadas por los acordes no llegan a ningún banco', () => {
+  const todo = ['letra', 'por-la-letra'].map((n) => readFileSync(new URL(`../../data/${n}.json`, import.meta.url), 'utf8')).join();
+  for (const roto of ['ti bles', 'pla cer', 'tiem - po', 'cere-bro', 'frí dije', 'Me est  por', ' qeu ', 'RMT y', 'depronto', 'Aquí¡', 'ñiquel', 'saharalies', 'Comó ']) {
+    assert.ok(!todo.includes(roto), `quedó «${roto}»`);
+  }
 });

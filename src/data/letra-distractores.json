@@ -109,18 +109,6 @@
     },
     {
       "tema": "vencedores-vencidos",
-      "verso": "Vencedores [vencidos] !",
-      "clase": "adjetivo",
-      "numero": "pl",
-      "genero": "m",
-      "distractores": [
-        "queridos",
-        "escondidos",
-        "perdidos"
-      ]
-    },
-    {
-      "tema": "vencedores-vencidos",
       "verso": "Te has fugado ! me hago [humo] !",
       "clase": "sustantivo",
       "numero": "sg",
@@ -256,21 +244,6 @@
         "morir",
         "vivir",
         "herir"
-      ]
-    },
-    {
-      "tema": "un-poco-de-amor-frances",
-      "verso": "Un poco de amor [francés]",
-      "clase": "adjetivo",
-      "numero": "sg",
-      "genero": "m",
-      "distractores": [
-        "cortés",
-        "feroz",
-        "burgués"
-      ],
-      "fuera": [
-        "burgués"
       ]
     },
     {
@@ -968,18 +941,6 @@
       ],
       "fuera": [
         "sudor"
-      ]
-    },
-    {
-      "tema": "el-infierno-esta-encantador-esta-noche",
-      "verso": "te voy a salvar esta [noche]",
-      "clase": "sustantivo",
-      "numero": "sg",
-      "genero": "f",
-      "distractores": [
-        "tarde",
-        "vuelta",
-        "racha"
       ]
     },
     {
@@ -1962,22 +1923,6 @@
     },
     {
       "tema": "roto-y-mal-parado",
-      "verso": "Humano roto y mal [parado] .",
-      "clase": "adjetivo",
-      "numero": "sg",
-      "genero": "m",
-      "distractores": [
-        "cansado",
-        "armado",
-        "pintado"
-      ],
-      "fuera": [
-        "cansado",
-        "pintado"
-      ]
-    },
-    {
-      "tema": "roto-y-mal-parado",
       "verso": "¡Fuego, fuego! [mentiras] .",
       "clase": "sustantivo",
       "numero": "pl",
@@ -2017,18 +1962,6 @@
         "quererte",
         "besarte",
         "dejarte"
-      ]
-    },
-    {
-      "tema": "yo-no-me-cai-del-cielo",
-      "verso": "Yo no me cai del [cielo]",
-      "clase": "sustantivo",
-      "numero": "sg",
-      "genero": "m",
-      "distractores": [
-        "techo",
-        "barrio",
-        "árbol"
       ]
     },
     {
@@ -2395,22 +2328,6 @@
     },
     {
       "tema": "esa-estrella-era-mi-lujo",
-      "verso": "Y era mi [lujo]",
-      "clase": "sustantivo",
-      "numero": "sg",
-      "genero": "m",
-      "distractores": [
-        "vicio",
-        "premio",
-        "dueño"
-      ],
-      "fuera": [
-        "vicio",
-        "dueño"
-      ]
-    },
-    {
-      "tema": "esa-estrella-era-mi-lujo",
       "verso": "Mi héroe [vivo] , ¡bah!",
       "clase": "adjetivo",
       "numero": "sg",
@@ -2760,18 +2677,6 @@
       ],
       "fuera": [
         "barco"
-      ]
-    },
-    {
-      "tema": "perdiendo-el-tiempo",
-      "verso": "Sé que voy a perder un poco de [tiempo]",
-      "clase": "sustantivo",
-      "numero": "sg",
-      "genero": "m",
-      "distractores": [
-        "pelo",
-        "peso",
-        "sueño"
       ]
     },
     {
@@ -4428,6 +4333,112 @@
       ],
       "fuera": [
         "vulgar"
+      ]
+    },
+    {
+      "tema": "roto-y-mal-parado",
+      "verso": "¿Cómo te va en estos [días] ?",
+      "clase": "sustantivo",
+      "numero": "pl",
+      "genero": "m",
+      "distractores": [
+        "meses",
+        "años",
+        "pagos"
+      ],
+      "fuera": [
+        "pagos"
+      ]
+    },
+    {
+      "tema": "yo-no-me-cai-del-cielo",
+      "verso": "si quieres puedes [apostar] .",
+      "clase": "verbo",
+      "distractores": [
+        "arriesgar",
+        "brindar",
+        "probar"
+      ],
+      "fuera": [
+        "arriesgar",
+        "brindar",
+        "probar"
+      ]
+    },
+    {
+      "tema": "el-infierno-esta-encantador-esta-noche",
+      "verso": "en labios que besan [frio]",
+      "clase": "adverbio",
+      "distractores": [
+        "fuerte",
+        "lento",
+        "hondo"
+      ],
+      "fuera": [
+        "lento",
+        "hondo"
+      ]
+    },
+    {
+      "tema": "vencedores-vencidos",
+      "verso": "empañando Ray Bans, mascando un [hueso]",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "m",
+      "distractores": [
+        "chicle",
+        "pucho",
+        "vidrio"
+      ],
+      "fuera": [
+        "chicle",
+        "pucho"
+      ]
+    },
+    {
+      "tema": "esa-estrella-era-mi-lujo",
+      "verso": "Solo un buen [gesto]",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "m",
+      "distractores": [
+        "beso",
+        "chiste",
+        "dato"
+      ],
+      "fuera": [
+        "dato"
+      ]
+    },
+    {
+      "tema": "un-poco-de-amor-frances",
+      "verso": "Es una linda [ración]",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "f",
+      "distractores": [
+        "porción",
+        "ocasión",
+        "canción"
+      ],
+      "fuera": [
+        "porción"
+      ]
+    },
+    {
+      "tema": "perdiendo-el-tiempo",
+      "verso": "De no hacer bien mi [papel]",
+      "clase": "sustantivo",
+      "numero": "sg",
+      "genero": "m",
+      "distractores": [
+        "número",
+        "trámite",
+        "truco"
+      ],
+      "fuera": [
+        "número",
+        "trámite"
       ]
     }
   ]

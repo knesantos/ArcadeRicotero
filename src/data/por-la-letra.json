@@ -9,7 +9,7 @@
   ],
   "filtro": {
     "regla": "CNT-11",
-    "version": 9
+    "version": 10
   },
   "conteo": {
     "ficha": "RES-90",
@@ -65,7 +65,7 @@
           "versos": [
             "Quemás, Quemás, Quemás...",
             "Quemás, Quemás, Quemás... tu vida.",
-            "¿Comó te vá en estos dias?",
+            "¿Cómo te va en estos días?",
             "¡Fuego, fuego!",
             "¡Fuego, fuego! mentiras.",
             "Tu loca voluntad humeando,",
@@ -358,7 +358,7 @@
           "desde": 1,
           "versos": [
             "Me estoy por ahogar, me voy a pique",
-            "Me est  por hundir, mi fiel fantasma",
+            "Me estoy por hundir, mi fiel fantasma",
             "bu buuu",
             "Si no me protege el empleado mayor",
             "que proyecta todo el tiempo",
@@ -488,7 +488,7 @@
         {
           "desde": 2,
           "versos": [
-            "¡Cómo corre el tiem - po!",
+            "¡Cómo corre el tiempo!",
             "Tic-tac efímero",
             "luces efímeras. (Pero te creo...)",
             "Es casi hipnótico",
@@ -534,7 +534,7 @@
             "y arroja entranas en todo el salon",
             "los impacientes del puticlub",
             "perdian el tiempo y la salud",
-            "el gas coreano depronto arribo",
+            "el gas coreano de pronto arribo",
             "llego del norte y todo acabo"
           ]
         }
@@ -568,7 +568,7 @@
         {
           "desde": 10,
           "versos": [
-            "los guerrilleros eran saharalies",
+            "los guerrilleros eran saharauíes",
             "abajo en la tabla",
             "Interminables cadenas de video",
             "A  presion sujetan",
@@ -585,7 +585,7 @@
             "para gran consumo.",
             "Se desgracio el campeon del hiper futbol",
             "primero en el ranking",
-            "los guerrilleros eran saharalies",
+            "los guerrilleros eran saharauíes",
             "abajo en la tabla",
             "Interminables cadenas de video",
             "A  presion sujetan"
@@ -615,7 +615,7 @@
             "detenganloooos",
             "detenganme",
             "detengalooooos",
-            "dudas? RMT y para vos sol i love you"
+            "Trancripcion de rodrigo martin tomas"
           ]
         }
       ],
@@ -880,8 +880,8 @@
             "Nunca pudo ser muy fiel.",
             "Tímidamente moja el Suavestar.",
             "Y atrapa migajas de rock maravilla para este mundo.",
-            "Y traga esas migas in des crip ti bles.",
-            "Y traga esas migas in des crip ti bles  tru cos de pla cer..."
+            "Y traga esas migas indescriptibles.",
+            "Y traga esas migas indescriptibles  trucos de placer..."
           ]
         },
         {
@@ -902,8 +902,8 @@
           "versos": [
             "Tímidamente moja el Suavestar.",
             "Y atrapa migajas de rock maravilla para este mundo.",
-            "Y traga esas migas in des crip ti bles.",
-            "Y traga esas migas in des crip ti bles  tru cos de pla cer...",
+            "Y traga esas migas indescriptibles.",
+            "Y traga esas migas indescriptibles  trucos de placer...",
             "Un tecno-duque trabajó,",
             "nuevos gemidos para el show.",
             "Su industria de la diversión quebró.",
@@ -960,7 +960,7 @@
             "Le hizo Crack! el hueso al final",
             "Que ruido Crack! hasta astillar",
             "Nunca nada especial",
-            "Cañito de metal de acero cromo-ñiquel"
+            "Cañito de metal de acero cromo-níquel"
           ]
         },
         {
@@ -982,7 +982,7 @@
             "Le hizo Crack! el hueso al final",
             "Que ruido Crack! hasta astillar",
             "Nunca nada especial",
-            "Cañito de metal de acero cromo-ñiquel",
+            "Cañito de metal de acero cromo-níquel",
             "(Toda una oportunidad)",
             "Y a nuestro heroe fiel",
             "Un ex pilar de Rugby",
@@ -1220,7 +1220,7 @@
           "versos": [
             "No es culo mojado",
             "¡no! quizá  algún fueguito...",
-            "Aquí¡ y allá  algún fueguito ensaya mi perro",
+            "Aquí y allá  algún fueguito ensaya mi perro",
             "y gruñe ¡no! Rechaza ¡no!",
             "No mueve el rabo con docilidad",
             "y aúlla este rock'n roll!",
@@ -1543,7 +1543,7 @@
             "Un desayuno de campeones ordenas",
             "y con tu propia lenga te extrangulas",
             "Una coctelera no es una maraca gil!",
-            "aprende del qeu pone a tu gata el cascabel",
+            "aprende del que pone a tu gata el cascabel",
             "Das un paso mas y sos carne muerta ois!?",
             "esta calle es mas angosta de lo que pensas"
           ]
@@ -1783,13 +1783,13 @@
             "\"Maté... y maté... y maté!.....y maté\"",
             "Muy mucha merca, poco bongó",
             "y el mal gusto encallo",
-            "en un manantial frí dije",
             "frío de visturí....",
-            "La Ruta esta repleta"
+            "La Ruta esta repleta",
+            "de caricaturas"
           ]
         },
         {
-          "desde": 12,
+          "desde": 11,
           "versos": [
             "\"Maté... y maté... y maté!",
             "\"Los chicos de las columnas (dije)..",
@@ -1805,13 +1805,13 @@
           "desde": 5,
           "versos": [
             "y el mal gusto encallo",
-            "en un manantial frí dije",
             "frío de visturí....",
             "La Ruta esta repleta",
             "de caricaturas",
             "que si pierden el bondi... lobo",
             "ni se van a enterar.",
-            "\"Maté... y maté... y maté!"
+            "\"Maté... y maté... y maté!",
+            "\"Los chicos de las columnas (dije).."
           ]
         }
       ],

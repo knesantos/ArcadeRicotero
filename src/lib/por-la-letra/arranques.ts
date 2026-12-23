@@ -96,4 +96,8 @@ export const NO_ABREN: ReadonlySet<string> = new Set([
 ]);
 
 /** Versos que la fuente trae comidos (les falta el principio): no van en ningún banco (`D-114`). */
-export const VERSOS_COMIDOS: ReadonlySet<string> = new Set(['as, lo tuyo no es el Rock']);
+export const VERSOS_COMIDOS: ReadonlySet<string> = new Set([
+  'as, lo tuyo no es el Rock',
+  'en un manantial frí dije',
+  'dudas? RMT y para vos sol i love you',
+]);

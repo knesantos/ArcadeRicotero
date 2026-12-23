@@ -6,6 +6,8 @@
  * renglón entero es del que transcribió. Los paréntesis cantados («(dejó)», «(¡Vamos!)») se quedan.
  */
 
+import { corregirTipeo } from './tipeo.ts';
+
 const NOTAS: readonly RegExp[] = [
   /\b(verso|puente|estribillo|intro|intermedio)\b\s*\d*\s*[:;(]/i,
   /\b(VERSO|PUENTE|INTERMEDIO|VIOLIN|SAXO|BAJ0)\b/,
@@ -23,7 +25,7 @@ const NOTAS: readonly RegExp[] = [
 ];
 
 export function limpiarNotas(texto: string): string {
-  return (
+  return corregirTipeo(
     texto
       // La fuente guardó el «¡» como guion blando: adelante de una exclamación vuelve a serlo.
       .replace(/\u00ad(?=\p{L}[^\u00ad]*!)/gu, '¡')
@@ -37,7 +39,7 @@ export function limpiarNotas(texto: string): string {
       .replace(/\.{2,}\s*\d(ra|da|ta|ma|va)\b/g, '...')
       .replace(/\(\s*[uú]ltima vuelta[^)]*\)/i, '')
       .replace(/(?<=\S) {2}(?=[(.,])/g, ' ')
-      .trim()
+      .trim(),
   );
 }
 
