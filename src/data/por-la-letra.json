@@ -9,7 +9,7 @@
   ],
   "filtro": {
     "regla": "CNT-11",
-    "version": 8
+    "version": 9
   },
   "conteo": {
     "ficha": "RES-90",
@@ -90,14 +90,14 @@
         {
           "desde": 1,
           "versos": [
+            "\"es un viticida...\"",
             "y rompio el vidrio el gordo Pierre",
             "como rajó el gordo Pierre",
             "y como tose el gordo Pierre, Pierre, Pierre",
             "y como se rie el gordo Pierre",
             "y como tose el gordo Pierre",
             "el vitricida el gordo Pierre",
-            "y rompio el vidrio el gordo Pierre, Pierre, Pierre",
-            "\"es un viticida...\""
+            "y rompio el vidrio el gordo Pierre, Pierre, Pierre"
           ]
         }
       ],
@@ -258,19 +258,6 @@
             "te voy a salvar esta noche",
             "El infierno esta encantador",
             "este infierno esta embriagador"
-          ]
-        },
-        {
-          "desde": 7,
-          "versos": [
-            "te voy a salvar esta noche",
-            "El infierno esta encantador",
-            "este infierno esta embriagador",
-            "esta noche esta encantador",
-            "Por que no te dejas de pensar",
-            "en labios que besan frio",
-            "para cerrar un ojo y ver",
-            "cuantos cuernos tiene el diablo"
           ]
         }
       ],
@@ -526,29 +513,29 @@
       "titulo": "Masacre en el puticlub",
       "tramos": [
         {
-          "desde": 1,
+          "desde": 2,
           "versos": [
-            "la gran masacre del puticlub",
             "con pastillita en tren gladiador",
             "puso un huevo y la cosa exploto",
             "Rock fuerte en el puticlub",
             "cambio la suerte del puticlub",
             "Buena faena de tajo y talon",
             "ruedan los dientes del negro canon",
-            "su mala leche no siente dolor"
+            "su mala leche no siente dolor",
+            "y arroja entranas en todo el salon"
           ]
         },
         {
-          "desde": 5,
+          "desde": 6,
           "versos": [
-            "cambio la suerte del puticlub",
             "Buena faena de tajo y talon",
             "ruedan los dientes del negro canon",
             "su mala leche no siente dolor",
             "y arroja entranas en todo el salon",
             "los impacientes del puticlub",
             "perdian el tiempo y la salud",
-            "el gas coreano depronto arribo"
+            "el gas coreano depronto arribo",
+            "llego del norte y todo acabo"
           ]
         }
       ],
@@ -619,16 +606,16 @@
       "titulo": "Todo preso es político",
       "tramos": [
         {
-          "desde": 2,
+          "desde": 3,
           "versos": [
-            "si tu preso es politico uoooooooo",
             "el ascensor ya sube",
             "tu confesion ya sube",
             "medio",
             "detenganlos",
             "detenganloooos",
             "detenganme",
-            "detengalooooos"
+            "detengalooooos",
+            "dudas? RMT y para vos sol i love you"
           ]
         }
       ],
@@ -698,16 +685,16 @@
       "titulo": "Vamos las bandas",
       "tramos": [
         {
-          "desde": 2,
+          "desde": 4,
           "versos": [
-            "Y cuanto vale ser la banda nueva",
-            "y andar trepando radares militares?",
             "Rajen del cielo",
             "Y cuanto vale tu estomago crispado?",
             "y tus narices temblando por el miedo?",
             "Y cuanto vale todo lo registrado?",
             "si el sueño llega la imagen te condena",
-            "Y cuanto valen todas tus enfermeras?"
+            "Y cuanto valen todas tus enfermeras?",
+            "y tus temblores de moco supercaro?",
+            "Y cuanto valen satelites espias?"
           ]
         }
       ],
@@ -1030,16 +1017,16 @@
           ]
         },
         {
-          "desde": 6,
+          "desde": 8,
           "versos": [
-            "Nuestra estrella se agotó",
-            "Y era mi lujo",
             "Ella fue, por esa vez",
             "Mi héroe vivo, ¡bah!",
             "Fue mi único héroe",
             "En este lío",
             "La más linda del amor",
-            "Que un tonto ha visto soñar"
+            "Que un tonto ha visto soñar",
+            "Metió, metió mi rock 'n' roll",
+            "Bajo este pulso"
           ]
         }
       ],
@@ -1229,42 +1216,16 @@
       "titulo": "Mi perro dinamita",
       "tramos": [
         {
-          "desde": 1,
+          "desde": 6,
           "versos": [
-            "Yo no se, si a tu perro le gusta ladrar a lo bobo",
-            "mi perro ¡no! no quiere ¡no!",
-            "con el hocico afiebrado ¡no!",
-            "recuperando palitos, corriendo a lo bobo",
-            "¿porque, si es su rock'n roll?",
-            "No es culo mojado",
-            "¡no! quizá  algún fueguito...",
-            "Aquí¡ y allá  algún fueguito ensaya mi perro"
-          ]
-        },
-        {
-          "desde": 9,
-          "versos": [
-            "y gruñe ¡no! Rechaza ¡no!",
-            "No mueve el rabo con docilidad",
-            "y aúlla este rock'n roll!",
-            "Y dice ¡no! y me desobedece",
-            "¡no! y es lo mejor que hace",
-            "aquí¡ y allá  el muy zorrito",
-            "la va de rififi",
-            "¡porque este es su rock'n roll !"
-          ]
-        },
-        {
-          "desde": 5,
-          "versos": [
-            "¿porque, si es su rock'n roll?",
             "No es culo mojado",
             "¡no! quizá  algún fueguito...",
             "Aquí¡ y allá  algún fueguito ensaya mi perro",
             "y gruñe ¡no! Rechaza ¡no!",
             "No mueve el rabo con docilidad",
             "y aúlla este rock'n roll!",
-            "Y dice ¡no! y me desobedece"
+            "Y dice ¡no! y me desobedece",
+            "¡no! y es lo mejor que hace"
           ]
         }
       ],
@@ -1284,18 +1245,18 @@
         {
           "desde": 1,
           "versos": [
-            "as, lo tuyo no es el Rock",
             "cierran los bares por donde vas,",
             "tu breto y tus ojos grises.",
             "yo no soy de aconsejar",
             "pero estás jodiendo al personal",
             "debiste poner en Rio ese restorán",
             "que te quitó el sueño, el sueño.",
-            "Pero cabe todo lo tuyo en una maldita valija"
+            "Pero cabe todo lo tuyo en una maldita valija",
+            "de líder dealer sin freno."
           ]
         },
         {
-          "desde": 6,
+          "desde": 5,
           "versos": [
             "debiste poner en Rio ese restorán",
             "que te quitó el sueño, el sueño.",
@@ -2281,14 +2242,14 @@
         {
           "desde": 0,
           "versos": [
-            "Luzbelito sabe que su destino es de soledad",
-            "De tambien que los demas se dan cuenta de la risa que le da",
-            "Un par de culos va a patear de los que le juran más lealtad",
-            "Y llorará su corazón como un nazareno del Cuzco",
             "La vida sin problemas es matar el tiempo a lo bobo",
             "Si un dios bobeta -Bim bum bam! toca tu roncanrol lacrimógeno",
             "Estos ojos...de quién son? de quién son mis deseos de hoy?",
-            "Y éste insomnio de quién es? (Luzbelito pregunta una y otra vez...)"
+            "Y éste insomnio de quién es? (Luzbelito pregunta una y otra vez...)",
+            "Luzbelito sabe que su destino es de soledad",
+            "De tambien que los demas se dan cuenta de la risa que le da",
+            "Un par de culos va a patear de los que le juran más lealtad",
+            "Y llorará su corazón como un nazareno del Cuzco"
           ]
         }
       ],
@@ -2572,19 +2533,6 @@
           ]
         },
         {
-          "desde": 14,
-          "versos": [
-            "Me la dieron, Limón",
-            "Nuestros pobres que",
-            "Sangran por las tejas como vos, Limón",
-            "Nunca pudo llorar",
-            "Ni soñar al dormir",
-            "Pero sabe que a las dos es tarde ya",
-            "Todo el bloque, Limón",
-            "Nuestra gente, no"
-          ]
-        },
-        {
           "desde": 10,
           "versos": [
             "Delatándolo a las dos",
@@ -2678,16 +2626,16 @@
           ]
         },
         {
-          "desde": 5,
+          "desde": 6,
           "versos": [
-            "Me vine a ver un recital de rocanrol del país",
             "Y miren toda la cacona que juntaron aquí",
             "Será que pueden calentarnos el pavito aún más, para gastarlo!",
             "Verte feliz no es nada",
             "Es sólo un rocanrol del país",
             "Es todo lo que hacemos por ti",
             "Tuve temprano entre mis manos mi boleto y oí",
-            "Que en el ensayo ya chingaba nuestra onda y pensé"
+            "Que en el ensayo ya chingaba nuestra onda y pensé",
+            "'Con la lechuza que circula, ya no se puede más', para gastarla!"
           ]
         }
       ],
@@ -2821,19 +2769,6 @@
             "y bajo nuestro pulgar.",
             "Volveré a sumergirme, Señor",
             "en este rio loco?"
-          ]
-        },
-        {
-          "desde": 6,
-          "versos": [
-            "Sacudido del árbol cayó",
-            "un fruto dulce muy raro,",
-            "tropecé con mis ganglios y vi,",
-            "que morderlo era caro.",
-            "Soy un jocker burlón",
-            "de la \"Estrella del Sur\".",
-            "Pida lo que usted quiera, Señor",
-            "el limite es el cielo, Señor..."
           ]
         }
       ],
@@ -3071,19 +3006,6 @@
             "y la 'quetejedi' prepara el festín.",
             "(a veces funciona, otra veces no)"
           ]
-        },
-        {
-          "desde": 6,
-          "versos": [
-            "vas a copiar del templo del Momo,",
-            "Un amor salvaje y al pulso del trip.",
-            "Tambien hay pastel de ponsoña salada",
-            "Licor y baladas para embaucar...",
-            "aquel rubio que se tragaba cien lucas",
-            "hace lo que puede para vivir",
-            "ademas, si!... de como mentir",
-            "vas a copiar desde Momo-Sampler"
-          ]
         }
       ],
       "dificultad": "dificil",
@@ -3271,16 +3193,16 @@
           ]
         },
         {
-          "desde": 20,
+          "desde": 21,
           "versos": [
-            "Ay ay mi virgencita",
             "Se maquilla la piel",
             "Para el túnel del amor",
             "Y también para su tren fantasma",
             "Con la boquita seca",
             "Será el propio buen dios",
             "Quien toca asi el tambior",
-            "Y que ahuyenta su clientela"
+            "Y que ahuyenta su clientela",
+            "Y la aflige con tristezas"
           ]
         }
       ],

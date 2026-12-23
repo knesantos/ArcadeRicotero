@@ -5,6 +5,10 @@
  */
 export const NO_ABREN: ReadonlySet<string> = new Set([
   'te va a gustar.',
+  "¿porque, si es su rock'n roll?",
+  'recuperando palitos, corriendo a lo bobo',
+  'y andar trepando radares militares?',
+  'con el hocico afiebrado ¡no!',
   'en esta tibia, tibia fila.',
   'en la tiniebla y con los gatos.',
   '(a veces me agarra)',
@@ -90,3 +94,6 @@ export const NO_ABREN: ReadonlySet<string> = new Set([
   'De cucharangos que hacen temblar',
   'Sin que la trampera la aplaste',
 ]);
+
+/** Versos que la fuente trae comidos (les falta el principio): no van en ningún banco (`D-114`). */
+export const VERSOS_COMIDOS: ReadonlySet<string> = new Set(['as, lo tuyo no es el Rock']);
