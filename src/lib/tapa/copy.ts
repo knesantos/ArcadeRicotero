@@ -95,6 +95,12 @@ export const PARTIDA = {
    */
   altTapaEntera: (disco: string) => `Tapa de ${disco}`,
   altTapaClave: (disco: string) => `Tapa de ${disco}, en una tinta`,
+  /**
+   * El pie mientras se juega (`D-21`, condición 1 · `D-115`): igual para las diez, porque el autor
+   * delata el disco. La imagen sigue teniendo su pie en la misma pantalla; el nombre llega al revelar.
+   */
+  creditoEnJuego: 'Tapa en baja resolución. El crédito, cuando respondas.',
+  /** El crédito, cuando la tapa ya se ve entera. */
   credito: (autor: string) => `Tapa: ${autor}, en baja resolución.`,
 
   edicion: (e: string) => `La imagen es de: ${e}.`,

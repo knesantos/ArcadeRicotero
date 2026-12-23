@@ -358,7 +358,7 @@ function anotarRacha(): void {
  * no se rehace por pregunta). De una tapa a la otra cambia la hoja que hay adentro del bastidor.
  *
  * La `<figure>` y su `figcaption.credito-tapa` siguen siendo las de siempre (`D-21`, condición
- * 1): el crédito va pegado a la imagen, antes y después de responder.
+ * 1): el pie va pegado a la imagen; el nombre del autor se escribe recién al responder.
  */
 function armarMesa(): void {
   mesaEl = el('figure', 'figura-tapa-juego mesa-imprenta');
@@ -428,7 +428,7 @@ function pintarPregunta(): void {
   else if (manera === 'remolino') papel.append(deformada(e, item));
   else papel.append(barraDeColores(e, item));
   pegar(papel);
-  creditoEl.textContent = PARTIDA.credito(item.imagen.credito.autor);
+  creditoEl.textContent = PARTIDA.creditoEnJuego;
 
   // Mientras se piensa, llegan las tintas de esta tapa y el recorte de la que sigue: al
   // responder, la racleta no espera a la red.
@@ -769,13 +769,16 @@ function responder(texto: string): void {
  * pedazo que llevar a su lugar: al acertar la tapa retorcida queda debajo y la foto la tapa al
  * fijarse; al fallar se va.
  *
- * La `<figure>` y su `figcaption.credito-tapa` no se tocan (`D-21`, condición 1): el crédito ya
- * estaba pegado a la imagen y sigue pegado a la que la reemplaza.
+ * La `<figure>` y su `figcaption.credito-tapa` no se mueven (`D-21`, condición 1): acá el pie
+ * pasa a decir el crédito, pegado a la imagen que reemplaza a la pregunta.
  *
  * Devuelve si de verdad se imprimió algo: un disco fuera de los diez no tiene estampa y la
  * pantalla queda como era, sin hueco (`ADR-05.5`).
  */
 function abrirElRecorte(item: Item, disco: string, acerto: boolean): boolean {
+  // Ya se respondió: recién acá el pie dice de quién es (`D-21`, condición 1).
+  creditoEl.textContent = PARTIDA.credito(item.imagen.credito.autor);
+
   const recorte = papelEl.querySelector<HTMLImageElement | HTMLCanvasElement>('.tapa-juego');
   const e = estampaDelItem(item);
   if (!e) return false;
