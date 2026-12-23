@@ -822,6 +822,9 @@
         "contra",
         "nombre",
         "medio"
+      ],
+      "fuera": [
+        "medio"
       ]
     },
     {

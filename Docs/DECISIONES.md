@@ -9520,8 +9520,11 @@ otra y, cuando un tema vuelve, sale un tramo que no se vio (o el más viejo).
 **Tramos sobre los 88 temas:** 28 tienen tres, 25 tienen dos y 35 tienen uno (169 tramos).
 `por-la-letra.json` pesa 110 KB.
 
-**Anotaciones y arranques** (filtro `CNT-11` v9). Se leyeron los tramos de a uno. De lo publicado
+**Anotaciones y arranques** (filtro `CNT-11` v11). Se leyeron los tramos de a uno. De lo publicado
 salieron 28 líneas de tablatura y se limpiaron 14 (`src/lib/cancionero/notas.ts`, con `notas.test.ts`).
+En una segunda lectura, pedida por el usuario, cayeron de «Todo preso es político» el crédito del
+transcriptor («Trancripcion de rodrigo martin tomas») y una marca suelta («medio»), y se corrigió «S, de
+alguien» por «Sé de alguien» en *Maldición*.
 Los versos que son la segunda mitad de una frase ya no abren un tramo (`src/lib/por-la-letra/arranques.ts`,
 lista a mano). El piso de `pisos.test.ts` quedó en 53 temas con dos tramos o más y 165 tramos.
 
@@ -9648,8 +9651,10 @@ memoria y 3 % con memoria.
 - `MM-57` (unos 15 músicos, «según Wikipedia») es cifra redonda.
 - Las cuentas de palabras distintas dependen de cómo se transcribió cada letra.
 - `src/lib/fuentes-publicas.ts` es compartido: se sumaron fichas (`RES-74` sin enlace, `RES-73.1`).
-- Seguimiento: limpiar del cancionero las líneas de anotación tipeadas como letra (*La bestia pop*,
-  *Toxi Taxi*).
+- Las cuentas de palabras saltean las anotaciones con el mismo filtro de los juegos de letras
+  (`notas.ts`). Al sumarlo cambiaron dos: «ojo» baja de 17 a 16 temas (contaba «OJO ESCUCHEN LA
+  CANCION», de *La bestia pop*) y «negro» de 6 a 5 («(album negro)», de *El lobo caído*).
+- Seguimiento: el cancionero todavía muestra esas líneas en la página de letras y acordes.
 
 ---
 

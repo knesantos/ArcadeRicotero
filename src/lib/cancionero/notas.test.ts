@@ -10,6 +10,9 @@ import { readFileSync } from 'node:fs';
 
 import { esNotaDeTablatura, limpiarNotas } from './notas.ts';
 
+/** Solo vale para un renglón entero: «final» o «puente» también son la palabra de un hueco o una opción. */
+const SUELTA = 'marca de sección suelta';
+
 const ANOTACIONES: readonly (readonly [string, RegExp])[] = [
   ['rótulo de tramo', /\b(verso|puente|estribillo|intro|intermedio)\b\s*\d*\s*[:;(\]]/i],
   ['rótulo en mayúsculas', /\b(VERSO|PUENTE|ESTRIBILLO|INTRO|INTERMEDIO|SOLO|SAXO|VIOLIN|BAJ[O0])\b/],
@@ -18,6 +21,9 @@ const ANOTACIONES: readonly (readonly [string, RegExp])[] = [
   ['leyenda de tablatura', /^\s*(br|[a-z])\s*[:=]/i],
   ['riff o arreglo', /\briff\d*\b|\barreglo\b/i],
   ['guitarra', /s[oó]lo de (saxo|viola|guitarra)|\bpellizcar\b|\bWAH\b/i],
+  // El crédito, el correo y el aviso del que transcribió, y la marca de sección suelta (2026-12-23).
+  ['quién transcribió', /trans?cripci[oó]n|\S@\S|https?:|www\.|escuchen|dedicado|aguanten?\b/i],
+  [SUELTA, /^\s*[("]?(pre|pos|post)?[- ]?(verso|puente|estribillo|coro|estrofa|intro|introducci[oó]n|medio|fin|final|solo|outro|repite|bis)[).:"]*\s*$/i],
   ['parte N de M', /\bparte \d+ de \d+\b/i],
   ['corchetes o marcas', /[[\]_\u00ad]/],
   // Un acorde suelto en el renglón. La «A», «La», «Mi», «Si», «Do», «Re» se cantan.
@@ -26,8 +32,8 @@ const ANOTACIONES: readonly (readonly [string, RegExp])[] = [
 
 const leer = (archivo: string) => JSON.parse(readFileSync(new URL(`../../data/${archivo}`, import.meta.url), 'utf-8'));
 
-function textosDeLosBancos(): { donde: string; texto: string }[] {
-  const salida: { donde: string; texto: string }[] = [];
+function textosDeLosBancos(): { donde: string; texto: string; palabra?: boolean }[] {
+  const salida: { donde: string; texto: string; palabra?: boolean }[] = [];
   for (const i of leer('por-la-letra.json').items) {
     i.tramos.forEach((t: { versos: string[] }, k: number) =>
       t.versos.forEach((texto) => salida.push({ donde: `por-la-letra ${i.slug} ${k}`, texto })),
@@ -36,21 +42,28 @@ function textosDeLosBancos(): { donde: string; texto: string }[] {
   for (const i of leer('letra.json').items) {
     if (i.estado !== 'listo') continue;
     const h = i.hueco;
-    const textos = [h.antes, h.respuesta, h.despues, ...i.contexto.antes, ...i.contexto.despues, ...i.opciones.map((o: { texto?: string }) => o.texto ?? '')];
-    textos.forEach((texto) => salida.push({ donde: `letra ${i.id}`, texto }));
+    const versos = [`${h.antes}${h.respuesta}${h.despues}`, ...i.contexto.antes, ...i.contexto.despues];
+    versos.forEach((texto) => salida.push({ donde: `letra ${i.id}`, texto }));
+    const palabras = [h.antes, h.respuesta, h.despues, ...i.opciones.map((o: { texto?: string }) => o.texto ?? '')];
+    palabras.forEach((texto) => salida.push({ donde: `letra ${i.id}`, texto, palabra: true }));
   }
   return salida;
 }
 
 test('ningún verso de los dos bancos es una anotación de la tablatura', () => {
-  const malos = textosDeLosBancos().flatMap(({ donde, texto }) =>
-    ANOTACIONES.filter(([, r]) => r.test(texto)).map(([motivo]) => `${donde}: «${texto}» (${motivo})`),
+  const malos = textosDeLosBancos().flatMap(({ donde, texto, palabra }) =>
+    ANOTACIONES.filter(([motivo, r]) => r.test(texto) && !(palabra && motivo === SUELTA)).map(([motivo]) => `${donde}: «${texto}» (${motivo})`),
   );
   assert.deepEqual(malos, []);
 });
 
 test('en rojo: las anotaciones que se veían en el juego se reconocen', () => {
   for (const nota of [
+    'medio',
+    'fin.',
+    'Trancripcion de rodrigo martin tomas',
+    'OJO ESCUCHEN A  CANCION Y PD STEN ATENCION A LOS TIEMPOS',
+    '[Primera Parte]',
     'POS-VERSO: (PArte B)',
     'D PITE PUENTE: (Igual)',
     '4to VERSO: (igual)',

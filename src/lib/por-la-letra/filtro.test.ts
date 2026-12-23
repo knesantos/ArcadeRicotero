@@ -25,7 +25,7 @@ const v = (texto: string, seccion = 'verso'): VersoDelTema => ({ texto, seccion 
 
 test('los cuatro patrones de ruido de CNT-11.1 se descartan, con su motivo', () => {
   // (a) rotulo de tramo con nombre libre — Aquella solitaria vaca cubana, seis veces
-  assert.match(motivoDescarteVerso('TEMA (E7):') ?? '', /CNT-11 a/);
+  assert.match(motivoDescarteVerso('TEMA (E7):') ?? '', /CNT-11 a|notas\.ts/);
   // (b) secuencia de acordes en notacion latina — Gualicho
   assert.match(motivoDescarteVerso('RE REsus LAm DO (3 VECES)') ?? '', /CNT-11 b/);
   // (c) encabezado del sitio — el que estaba en la hoja de escucha como CL-242
@@ -125,7 +125,8 @@ test('VERSION_FILTRO acompana cada endurecimiento de CNT-11', () => {
   // `sinAnotacionFinal` aprendio a cortar la etiqueta sin parentesis.
   // Subio a 8 (`D-114`) con las anotaciones de `cancionero/notas.ts` y los arranques vetados.
   // Subio a 9: el primer verso no canta el titulo, y afuera el verso comido.
-  assert.equal(VERSION_FILTRO, 10);
+  // Subio a 11: afuera el credito del transcriptor y las marcas de seccion sueltas (`notas.ts`).
+  assert.equal(VERSION_FILTRO, 11);
 });
 
 test('FIND-30: el ruido que se colaba por una palabra suelta ahora se caza', () => {

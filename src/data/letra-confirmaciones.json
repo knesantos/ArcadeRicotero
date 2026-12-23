@@ -13,32 +13,32 @@
     "decision": "D-25",
     "items": [
       {
-        "id": "CL-610",
+        "id": "CL-602",
         "verso": "Que iban al [grano]",
         "motivo": "Frase hecha ('ir al grano'), letras.com, contexto sin ninguna anotacion de guitarra alrededor."
       },
       {
-        "id": "CL-614",
+        "id": "CL-606",
         "verso": "Y el carozo del asunto es tu [temor]",
         "motivo": "Cierra un pareado con 'primor' (rima consonante en -or), contexto limpio de letras.com."
       },
       {
-        "id": "CL-1065",
+        "id": "CL-1054",
         "verso": "Dr. Saturno, dame un [turno] !",
         "motivo": "Estribillo que repite el titulo del tema, la linea mas citada de la cancion."
       },
       {
-        "id": "CL-1061",
+        "id": "CL-1050",
         "verso": "Estoy hasta la [pasta] !",
         "motivo": "Frase coloquial muy fijada ('estar hasta la pasta'); dificultad dificil, sin contexto que pueda traer ruido."
       },
       {
-        "id": "CL-295",
+        "id": "CL-293",
         "verso": "De esa miel no comen las [hormigas]",
         "motivo": "Imagen animal muy citada del tema, contexto limpio de cifraclub sin marcas de acorde."
       },
       {
-        "id": "CL-470",
+        "id": "CL-463",
         "verso": "Cuando [anochezca]",
         "motivo": "Verbo comun conjugado, contexto limpio, fuera del tramo con rotulos de particion del tema."
       },
@@ -63,37 +63,37 @@
         "motivo": "Frase hecha ('hacerse humo'), contexto limpio, tema muy conocido de Un baion para el ojo idiota."
       },
       {
-        "id": "CL-312",
+        "id": "CL-310",
         "verso": "tu breto y tus ojos [grises] .",
         "motivo": "Imagen fisica concreta (ojos), contexto limpio de cifraclub sin marcas de continuacion."
       },
       {
-        "id": "CL-313",
+        "id": "CL-311",
         "verso": "yo no soy de [aconsejar]",
         "motivo": "Verbo comun en contexto limpio, sin encabezado de seccion ni marca de anotacion cerca."
       },
       {
-        "id": "CL-370",
+        "id": "CL-368",
         "verso": "Y el premio a [pique] se fue",
         "motivo": "Frase hecha ('irse a pique'); ningun distractor forma una expresion fija con 'a  se fue'. Contexto limpio, tema nuevo en el banco (Salando las heridas)."
       },
       {
-        "id": "CL-497",
+        "id": "CL-490",
         "verso": "Llegan buenas nuevas de los [escondidos] ,",
         "motivo": "Unico sustantivo plural entre las opciones (las otras tres no concuerdan en numero con 'de los '). Contexto limpio, tema nuevo en el banco (Buenas noticias)."
       },
       {
-        "id": "CL-572",
+        "id": "CL-565",
         "verso": "tanta [infidelidad] .",
         "motivo": "Unico sustantivo femenino singular entre las opciones, concuerda con 'tanta'. Contexto limpio, lejos de la marca de repeticion 'Mate...' del propio tema (El lobo caido)."
       },
       {
-        "id": "CL-594",
+        "id": "CL-587",
         "verso": "Mi racha de novato nunca [cambiará] .",
         "motivo": "Unico verbo conjugado entre las opciones. Contexto limpio, tema nuevo en el banco (Yo canibal); el hueco no coincide con la palabra del titulo (evita el problema de Superlogico/Superrigido)."
       },
       {
-        "id": "CL-603",
+        "id": "CL-595",
         "verso": "él es el [peligro] ,",
         "motivo": "Sustantivo concreto sin competencia fuerte entre las opciones. Contexto limpio, tema nuevo en el banco (Ladron de mi cerebro); el hueco no coincide con ninguna palabra del titulo."
       },
@@ -158,22 +158,22 @@
         "motivo": "Frase hecha ('todos los dias'); contexto 2+2 limpio. Con CL-297 el tema queda en 7 versos visibles."
       },
       {
-        "id": "CL-432",
+        "id": "CL-429",
         "verso": "el peligro del gato [matón] .",
         "motivo": "Rima que obliga la palabra: 'raton' (en el verso anterior, a la vista) y 'maton'; contexto 2+2 limpio y acentuado."
       },
       {
-        "id": "CL-434",
+        "id": "CL-431",
         "verso": "y compró matraca nueva, de [ocasión] .",
         "motivo": "Frase hecha ('de ocasion'); contexto 2+2 limpio. Pegado a CL-474: entre los dos, 7 versos visibles."
       },
       {
-        "id": "CL-364",
+        "id": "CL-362",
         "verso": "Ciertos reyes no viajan en [camellos]",
         "motivo": "Imagen concreta que el sentido fija ('reyes' y 'camellos'); contexto 2+2 limpio. Las erratas del tema (CL-381, CL-385) estan lejos del contexto."
       },
       {
-        "id": "CL-915",
+        "id": "CL-904",
         "verso": "Tuve temprano entre mis manos mi [boleto] y oí",
         "motivo": "Palabra comun bien escrita; contexto 2+2 limpio y acentuado. La marca 'X2' del tema (CL-991) queda fuera del contexto."
       },
@@ -198,57 +198,57 @@
         "motivo": "Frase fija ('rock and roll') al cierre del verso; contexto 1+1 limpio."
       },
       {
-        "id": "CL-331",
+        "id": "CL-329",
         "verso": "Sobrio no te puedo ni [hablar] .",
         "motivo": "Frase hecha ('ni hablar'); contexto 1+1 limpio, acentos bien escritos."
       },
       {
-        "id": "CL-339",
+        "id": "CL-337",
         "verso": "Caída [libre] para dos.",
         "motivo": "Frase hecha ('caida libre'); contexto 1+1 limpio. CL-371 se descarto: su contexto trae 'de que' sin tilde."
       },
       {
-        "id": "CL-506",
+        "id": "CL-499",
         "verso": "para los fugitivos marcados a [fuego]",
         "motivo": "Frase hecha ('marcados a fuego'); contexto 1+1 limpio. Con CL-537 el tema queda en 6 versos visibles."
       },
       {
-        "id": "CL-588",
+        "id": "CL-581",
         "verso": "Se amasan las fortunas, se cargan los [bolsillos] .",
         "motivo": "Frase concreta ('cargar los bolsillos'); contexto 1+1 limpio; no coincide con ninguna palabra del titulo."
       },
       {
-        "id": "CL-590",
+        "id": "CL-583",
         "verso": "Me acaban el cerebro a [mordiscos]",
         "motivo": "Imagen fisica ('a mordiscos'); contexto 1+1 limpio. Con CL-640 y CL-646 el tema queda en 8 versos visibles."
       },
       {
-        "id": "CL-789",
+        "id": "CL-781",
         "verso": "Ni cuando robó el [fuego]",
         "motivo": "Frase hecha ('robar el fuego'); contexto 1+1 limpio. El tema trae erratas en otras lineas ('fue', 'soniar'), fuera del contexto."
       },
       {
-        "id": "CL-796",
+        "id": "CL-788",
         "verso": "nada más la [prohibición] .",
         "motivo": "La palabra la fija el pasaje ('le prohibieron la manzana... nada mas la prohibicion'); contexto 1+1 limpio."
       },
       {
-        "id": "CL-837",
+        "id": "CL-829",
         "verso": "ha visto tanto hermano [muerto] ,",
         "motivo": "Palabra comun en una enumeracion ('hermano muerto, amigo enloquecido'); contexto 1+1 limpio. La anotacion 'Lick de blues' del tema esta a dos versos y no entra."
       },
       {
-        "id": "CL-839",
+        "id": "CL-831",
         "verso": "que ya no puede [soportar]",
         "motivo": "Verbo comun que cierra la enumeracion; contexto 1+1 limpio. Pegado a CL-906: entre los dos, 5 versos visibles."
       },
       {
-        "id": "CL-926",
+        "id": "CL-915",
         "verso": "Que oímos cantar y nunca [vemos]",
         "motivo": "La palabra la fija el sentido ('pajaros que oimos cantar y nunca vemos'); contexto 1+1 limpio. La silaba cortada 'corazon' del tema no esta en este tramo."
       },
       {
-        "id": "CL-928",
+        "id": "CL-917",
         "verso": "La campana [sonó]",
         "motivo": "Rima con el verso anterior (golpeo/sono); contexto 1+1 limpio, fuera del tramo con 'corazon'."
       },
@@ -258,107 +258,107 @@
         "motivo": "Diminutivo comun ('un poquito mas'); contexto 1+1 limpio. Las anotaciones POS-VERSO del tema (CL-018, CL-023) quedan fuera del tramo."
       },
       {
-        "id": "CL-619",
+        "id": "CL-611",
         "verso": "A vivir, que son dos [días]",
         "motivo": "Frase hecha ('a vivir, que son dos dias'); verso solo, tema con los acentos bien escritos."
       },
       {
-        "id": "CL-629",
+        "id": "CL-621",
         "verso": "Tu negocio es muy difícil de [explicar]",
         "motivo": "Par de opuestos ('dificil de explicar / facil de ensenar'): la palabra la fija el sentido. Tema limpio."
       },
       {
-        "id": "CL-646",
+        "id": "CL-638",
         "verso": "Recuerdos que mienten un [poco]",
         "motivo": "Coincide con el titulo del libro 'Recuerdos que mienten un poco' (RES-21), asi que la palabra no depende de una transcripcion dudosa. Tema limpio."
       },
       {
-        "id": "CL-641",
+        "id": "CL-633",
         "verso": "Por primera vez tengo [miedo]",
         "motivo": "Palabra comun ('por primera vez tengo miedo'); tema con los acentos bien escritos."
       },
       {
-        "id": "CL-640",
+        "id": "CL-632",
         "verso": "Ella sí que bailaba en las [llamas]",
         "motivo": "Imagen fisica ('bailaba en las llamas'); la palabra la fija el sentido. Tema limpio."
       },
       {
-        "id": "CL-812",
+        "id": "CL-804",
         "verso": "Llevan el juego en la [sangre] y van.",
         "motivo": "Frase hecha ('llevar el juego en la sangre'); tema con los acentos bien escritos."
       },
       {
-        "id": "CL-811",
+        "id": "CL-803",
         "verso": "Sudar no les cambia la [racha] , no.",
         "motivo": "Frase hecha ('cambiar la racha'); tema limpio."
       },
       {
-        "id": "CL-1096",
+        "id": "CL-1085",
         "verso": "No tiene nada que [perder]",
         "motivo": "Frase hecha ('no tener nada que perder'); tema limpio, opciones sin erratas."
       },
       {
-        "id": "CL-1118",
+        "id": "CL-1107",
         "verso": "Milagro más, milagro [menos]",
         "motivo": "Par de opuestos ('milagro mas, milagro menos'); tema limpio, opciones sin erratas."
       },
       {
-        "id": "CL-1119",
+        "id": "CL-1108",
         "verso": "Otra polilla en [busca] de la luz",
         "motivo": "Frase hecha ('en busca de la luz'); tema limpio, opciones sin erratas."
       },
       {
-        "id": "CL-963",
+        "id": "CL-952",
         "verso": "Su princesita, ay, se transformó en [sapito]",
         "motivo": "Cierra una imagen de cuento ('princesita... sapito'), diminutivo comun; tema con los acentos bien escritos."
       },
       {
-        "id": "CL-969",
+        "id": "CL-958",
         "verso": "Sabe que la vida es [corta] .",
         "motivo": "Frase hecha ('la vida es corta'); tema limpio."
       },
       {
-        "id": "CL-970",
+        "id": "CL-959",
         "verso": "Abróchense los cinturones, mis [queridos] ,",
         "motivo": "Frase hecha ('abrochense los cinturones, mis queridos'); tema limpio."
       },
       {
-        "id": "CL-442",
+        "id": "CL-439",
         "verso": "risas que [duelen] !",
         "motivo": "Estribillo que el tema repite (CL-509 es el mismo verso con una marca de vuelta); el verso va limpio. El tema trae marcas de vuelta y algunas tildes faltantes en otros versos."
       },
       {
-        "id": "CL-459",
+        "id": "CL-452",
         "verso": "Mis penas como [piedras]",
         "motivo": "Imagen concreta ('penas como piedras'); mismo aviso que CL-484 sobre las marcas del tema."
       },
       {
-        "id": "CL-527",
+        "id": "CL-520",
         "verso": "Borra el rastro de tu dolor y ya no te [arrepentís] .",
         "motivo": "Verbo voseado bien escrito ('ya no te arrepentis'); el tema trae anotaciones de guitarra en otras lineas."
       },
       {
-        "id": "CL-526",
+        "id": "CL-519",
         "verso": "canciones tristes, dueñas del [corazón] .",
         "motivo": "Palabra comun del cuerpo ('duenas del corazon'); mismo aviso que CL-569."
       },
       {
-        "id": "CL-1085",
+        "id": "CL-1074",
         "verso": "Dulce cadena, dulce [condena]",
         "motivo": "Rima que obliga la palabra (cadena/condena). El tema trae erratas en otros versos ('mejoria', 'higado', 'Entan') y una opcion con 'ensueguida'; el verso va limpio."
       },
       {
-        "id": "CL-1030",
+        "id": "CL-1019",
         "verso": "La raya que separa vida y [muerte]",
         "motivo": "Frase hecha ('vida y muerte'); el tema trae un tilde faltante en otro verso ('venia')."
       },
       {
-        "id": "CL-1176",
+        "id": "CL-1165",
         "verso": "Pero a veces, muy [pocas] veces",
         "motivo": "Frase hecha ('a veces, muy pocas veces'); el tema trae una anotacion de acordes en otra linea."
       },
       {
-        "id": "CL-1183",
+        "id": "CL-1172",
         "verso": "Dicen que ya no hay [huevos] de oro",
         "motivo": "Frase hecha ('huevos de oro'); el tema trae una anotacion de acordes en otra linea."
       },
@@ -573,147 +573,147 @@
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-286",
+        "id": "CL-284",
         "verso": "No muerde su [lengua] , no",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-289",
+        "id": "CL-287",
         "verso": "Con un [defecto] (con uno o dos)",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-293",
+        "id": "CL-291",
         "verso": "El lujo es [vulgaridad]",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-299",
+        "id": "CL-297",
         "verso": "con el hocico [afiebrado] ¡no!",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-300",
+        "id": "CL-298",
         "verso": "recuperando palitos, corriendo a lo [bobo]",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-329",
+        "id": "CL-327",
         "verso": "Que echa hielo y brasas en mi [corazón]",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-332",
+        "id": "CL-330",
         "verso": "Estoy perdido sin mi [estupidez] .",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-341",
+        "id": "CL-339",
         "verso": "Tarea fina perdida en mi [soledad] .",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-343",
+        "id": "CL-341",
         "verso": "Nunca la vi [llorar] .",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-349",
+        "id": "CL-347",
         "verso": "Se moría de ganas de [matarla]",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-352",
+        "id": "CL-350",
         "verso": "Le hizo un par de promesas [imprudentes]",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-354",
+        "id": "CL-352",
         "verso": "Las minitas aman los [payasos]",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-356",
+        "id": "CL-354",
         "verso": "El pibe de los astilleros nunca se [rendía]",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-363",
+        "id": "CL-361",
         "verso": "Allí estaba el fin [acechándolo]",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-368",
+        "id": "CL-366",
         "verso": "Y ocultando tu [lunar]",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-415",
+        "id": "CL-412",
         "verso": "El bronceador \"Charlotte\" te cuida de la [radiación]",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-421",
+        "id": "CL-418",
         "verso": "Quedate con el vuelto, mula de la [enfermedad]",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-426",
+        "id": "CL-423",
         "verso": "Y chupás la fruta sin poder [morderla] .",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-435",
+        "id": "CL-432",
         "verso": "Quiero verte hundido en tu [gabán] ,",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-475",
+        "id": "CL-468",
         "verso": "Preso de tu [ilusión]",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-476",
+        "id": "CL-469",
         "verso": "Es tan simple así (no podes [elegir] )",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-587",
+        "id": "CL-580",
         "verso": "Que no es bien recibido en un [banquete] así.",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-596",
+        "id": "CL-589",
         "verso": "Me cansé de tanto [esperar] .",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-922",
+        "id": "CL-911",
         "verso": "Licor venéreo del [amor]",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-927",
+        "id": "CL-916",
         "verso": "Cuando el granizo [golpeó]",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-930",
+        "id": "CL-919",
         "verso": "Atronando sus [nidos]",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-932",
+        "id": "CL-921",
         "verso": "La bella señora está [desencarnada]",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-940",
+        "id": "CL-929",
         "verso": "Tics de la [revolución]",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-947",
+        "id": "CL-936",
         "verso": "Vas a robarle el gorro al [diablo] , así",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
@@ -883,652 +883,652 @@
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-311",
+        "id": "CL-309",
         "verso": "cierran los [bares] por donde vas,",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-315",
+        "id": "CL-313",
         "verso": "debiste poner en Rio ese [restorán]",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-318",
+        "id": "CL-316",
         "verso": "de líder dealer sin [freno] .",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-320",
+        "id": "CL-318",
         "verso": "sos la joya del [lugar]",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-325",
+        "id": "CL-323",
         "verso": "sos un aristócrata de [cotillón]",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-494",
+        "id": "CL-487",
         "verso": "Pobres tontos, pobres diablos, lunáticos [diamantes]",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-499",
+        "id": "CL-492",
         "verso": "Mi aliento ya no [espera]",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-500",
+        "id": "CL-493",
         "verso": "(no hay fiera en mi [colmillo] )",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-507",
+        "id": "CL-500",
         "verso": "y alguno que otro [hechizo]",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-513",
+        "id": "CL-506",
         "verso": "Asi es este [amor]",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-552",
+        "id": "CL-545",
         "verso": "Volvio a Madrid donde parece que es [feliz]",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-556",
+        "id": "CL-549",
         "verso": "Ay! si pudieras recordar sin [rencor]",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-558",
+        "id": "CL-551",
         "verso": "Fueron juntandose y no tengo el [valor]",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-566",
+        "id": "CL-559",
         "verso": "Y deje huerfano todo su [penar]",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-599",
+        "id": "CL-591",
         "verso": "Por eso [brindamos] ...",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-600",
+        "id": "CL-592",
         "verso": "Trato hecho sobre un [tapete]",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-605",
+        "id": "CL-597",
         "verso": "si es tan duro [vivir] como un duro",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-633",
+        "id": "CL-625",
         "verso": "Veo el [ferry] en que te vas",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-650",
+        "id": "CL-642",
         "verso": "Va a amanecer y, desde el [muelle]",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-656",
+        "id": "CL-648",
         "verso": "Ni patinó mi [animal]",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-663",
+        "id": "CL-655",
         "verso": "Tum-tum, te agita, [morena]",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-704",
+        "id": "CL-696",
         "verso": "Aún ayer no ligaba el [amor] ,",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-705",
+        "id": "CL-697",
         "verso": "y no enceraba nunca el [bastón] ,",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-706",
+        "id": "CL-698",
         "verso": "su boca olía como un [cenicero] .",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-708",
+        "id": "CL-700",
         "verso": "de timbero fogoso y [feroz]",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-709",
+        "id": "CL-701",
         "verso": "de los que nunca muestran todo el [mazo] .",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-735",
+        "id": "CL-727",
         "verso": "La vida sin problemas es matar el tiempo a lo [bobo]",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-739",
+        "id": "CL-731",
         "verso": "chistando a su mala [sombra]",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-743",
+        "id": "CL-735",
         "verso": "No supo repartir sus [fichas]",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-747",
+        "id": "CL-739",
         "verso": "Su boca arde en [maldiciones]",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-756",
+        "id": "CL-748",
         "verso": "Un barro que asfixia esa [anguila]",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-762",
+        "id": "CL-754",
         "verso": "Demasiados los [moretones]",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-765",
+        "id": "CL-757",
         "verso": "que joden la [sopa] .",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-768",
+        "id": "CL-760",
         "verso": "Zippo, una risa de mil [dientes]",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-828",
+        "id": "CL-820",
         "verso": "es oración, fastidio y buena [suerte] .",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-834",
+        "id": "CL-826",
         "verso": "Es mar gruesa y [oscuridad] .",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-851",
+        "id": "CL-841",
         "verso": "Lastimas tu [corazón]",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-856",
+        "id": "CL-846",
         "verso": "refugiado en tu [soledad] ?",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-858",
+        "id": "CL-848",
         "verso": "La mujercita que [amas] ,",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-863",
+        "id": "CL-853",
         "verso": "Ay, mientras la vida [pasa]",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-869",
+        "id": "CL-859",
         "verso": "La tormenta, [olvidó]",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-872",
+        "id": "CL-862",
         "verso": "Por los techos viene el [bloque]",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-881",
+        "id": "CL-871",
         "verso": "Ni soñar al [dormir]",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-440",
+        "id": "CL-437",
         "verso": "voy a escupir [misiles]",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-441",
+        "id": "CL-438",
         "verso": "¡Puro [veneno] ,",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-447",
+        "id": "CL-444",
         "verso": "no tiene [premio] !",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-455",
+        "id": "CL-448",
         "verso": "Están contando [chistes]",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-456",
+        "id": "CL-449",
         "verso": "detrás de las [paredes]",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-462",
+        "id": "CL-455",
         "verso": "ahuecan [corazones] .",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-468",
+        "id": "CL-461",
         "verso": "risas que [duelen] ! ...",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-518",
+        "id": "CL-511",
         "verso": "La tierra gira hoy, menos [veloz] ,",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-523",
+        "id": "CL-516",
         "verso": "Lo mejor de nuestra [piel]",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-524",
+        "id": "CL-517",
         "verso": "es que no nos deja [huir] ...",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-525",
+        "id": "CL-518",
         "verso": "Contra las cuerdas vas a [desafinar]",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-541",
+        "id": "CL-534",
         "verso": "es un instante de belleza muy [cruel]",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-544",
+        "id": "CL-537",
         "verso": "paredes de carton piedra, un [lujo]",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-551",
+        "id": "CL-544",
         "verso": "que calma tu [dolor] .",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-573",
+        "id": "CL-566",
         "verso": "Muy mucha merca, poco [bongó]",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-578",
+        "id": "CL-571",
         "verso": "ni se van a [enterar] .",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-609",
+        "id": "CL-601",
         "verso": "Muy [profesionales]",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-613",
+        "id": "CL-605",
         "verso": "Que soldaste con [primor]",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-617",
+        "id": "CL-609",
         "verso": "Sentado en tu [dedo]",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-621",
+        "id": "CL-613",
         "verso": "Nadie quiere tu [secreto] más que vos",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-628",
+        "id": "CL-620",
         "verso": "Enseñando a [masticar]",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-786",
+        "id": "CL-778",
         "verso": "llegó el que no tiene [tiempo]",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-792",
+        "id": "CL-784",
         "verso": "a caerte en [gracia] a vos.",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-793",
+        "id": "CL-785",
         "verso": "Le prohibieron la [manzana]",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-798",
+        "id": "CL-790",
         "verso": "se esconde en su [corazón]",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-806",
+        "id": "CL-798",
         "verso": "Pagan con promesas los [nenes] de oro.",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-808",
+        "id": "CL-800",
         "verso": "Cómo brillan sus muecas [festivas]",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-814",
+        "id": "CL-806",
         "verso": "Van de vampiros de [arrabal]",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-816",
+        "id": "CL-808",
         "verso": "Pepsi [inyectable] (dame más, dame más)",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-825",
+        "id": "CL-817",
         "verso": "Le hacen precio a los buenos [amigos]",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-896",
+        "id": "CL-885",
         "verso": "caen [desnudandote]",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-900",
+        "id": "CL-889",
         "verso": "y ya sabes que jugando al borrego te van a [carnear]",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-905",
+        "id": "CL-894",
         "verso": "-Te vez en el pequenio espejo del [mundo] hoy",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-957",
+        "id": "CL-946",
         "verso": "El Capitán Buscapina salda [deudas] .",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-958",
+        "id": "CL-947",
         "verso": "Sentado, en bolas, watcheando la [tele]",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-966",
+        "id": "CL-955",
         "verso": "Y vaga con su corazón entre las [manos] .",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-967",
+        "id": "CL-956",
         "verso": "Es amo de [resacas]",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-974",
+        "id": "CL-963",
         "verso": "No es perita en [dulce] .",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-980",
+        "id": "CL-969",
         "verso": "y en un edificio en llamas te [encanó]",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-991",
+        "id": "CL-980",
         "verso": "Lo sobrevuela un [gavilán]",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-1001",
+        "id": "CL-990",
         "verso": "Solo un [cuento] fue",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-1002",
+        "id": "CL-991",
         "verso": "que ayudo a pasar un buen [rato]",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-1007",
+        "id": "CL-996",
         "verso": "brillo una copa [rota]",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-1014",
+        "id": "CL-1003",
         "verso": "te voy a robar esta canción de [amor]",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-1017",
+        "id": "CL-1006",
         "verso": "vi tu [espalda]",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-1020",
+        "id": "CL-1009",
         "verso": "[Apostamos] mal",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-1021",
+        "id": "CL-1010",
         "verso": "Serás más feliz [vagabundeando]",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-1029",
+        "id": "CL-1018",
         "verso": "y una muy larga [botella] de gin",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-1034",
+        "id": "CL-1023",
         "verso": "Sali del letargo veni a [desfilar]",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-1039",
+        "id": "CL-1028",
         "verso": "Licor y baladas para [embaucar] ...",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-1041",
+        "id": "CL-1030",
         "verso": "hace lo que puede para [vivir]",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-1049",
+        "id": "CL-1038",
         "verso": "entre sopores,modorras [ciegas]",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-1052",
+        "id": "CL-1041",
         "verso": "que lleva [siglos] asi",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-1054",
+        "id": "CL-1043",
         "verso": "que dan miedo cuando las [miras]",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-1059",
+        "id": "CL-1048",
         "verso": "un bobo lava y un tonto [enjuaga]",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-1060",
+        "id": "CL-1049",
         "verso": "y la murga nos vuelve a [gritar] ...",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-1064",
+        "id": "CL-1053",
         "verso": "¿Querés [creer] ? Oh, no!",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-1066",
+        "id": "CL-1055",
         "verso": "Te pido una [mejoría]",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-1070",
+        "id": "CL-1059",
         "verso": "Me cago en mis [huesos]",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-1072",
+        "id": "CL-1061",
         "verso": "Mojada en vinagre de [nostalgias]",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-1081",
+        "id": "CL-1070",
         "verso": "El higado crece, el cerebro [envejece]",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-1082",
+        "id": "CL-1071",
         "verso": "Y hay algo muy raro en mi [plato]",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-1088",
+        "id": "CL-1077",
         "verso": "Marita lo hace por la [guita]",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-1091",
+        "id": "CL-1080",
         "verso": "Y su comparsa siempre es [cruel]",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-1099",
+        "id": "CL-1088",
         "verso": "Los coches van y [vienen]",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-1103",
+        "id": "CL-1092",
         "verso": "Para ahogar arcadas gusto a [menta]",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-1109",
+        "id": "CL-1098",
         "verso": "Para el túnel del [amor]",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-1115",
+        "id": "CL-1104",
         "verso": "Y la aflige con [tristezas]",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-1117",
+        "id": "CL-1106",
         "verso": "Y santidad de [virgen]",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-1131",
+        "id": "CL-1120",
         "verso": "pero ensueguida le bajo el [pulgar]",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-1142",
+        "id": "CL-1131",
         "verso": "Buche, [sebo] , buche",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-1144",
+        "id": "CL-1133",
         "verso": "Ya no hay mas [propina]",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-1146",
+        "id": "CL-1135",
         "verso": "Carne que [camina]",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-1149",
+        "id": "CL-1138",
         "verso": "Que quedó [atrapado]",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-1151",
+        "id": "CL-1140",
         "verso": "Penas del [corazón]",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-1159",
+        "id": "CL-1148",
         "verso": "sos como el fuego en un [cañaveral] !",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-1171",
+        "id": "CL-1160",
         "verso": "Ciego de [felicidad] ,",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-1172",
+        "id": "CL-1161",
         "verso": "Tu cerebro es un [jabón] .",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-1173",
+        "id": "CL-1162",
         "verso": "Con tu flor de [espadas]",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-1174",
+        "id": "CL-1163",
         "verso": "En plan de chofer [suicida]",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-1180",
+        "id": "CL-1169",
         "verso": "Loco por una [colilla]",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-1182",
+        "id": "CL-1171",
         "verso": "Y gracias por el [trago] , man.",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-1185",
+        "id": "CL-1174",
         "verso": "Las reliquias [huelen] mal.",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-1203",
+        "id": "CL-1192",
         "verso": "juega siempre a que mata de [amor]",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-1205",
+        "id": "CL-1194",
         "verso": "su cara es tan [expresiva]",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-1215",
+        "id": "CL-1204",
         "verso": "mandinga lo [pone] asi",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
       {
-        "id": "CL-1216",
+        "id": "CL-1205",
         "verso": "siniestro pero [gentil]",
         "motivo": "Elegido leyendo el verso para agrandar el banco (D-113)."
       },
@@ -1558,12 +1558,12 @@
         "motivo": "Reemplaza un hueco cuya palabra estaba en el título del tema (D-113)."
       },
       {
-        "id": "CL-288",
+        "id": "CL-286",
         "verso": "Es una linda [ración]",
         "motivo": "Reemplaza un hueco cuya palabra estaba en el título del tema (D-113)."
       },
       {
-        "id": "CL-642",
+        "id": "CL-634",
         "verso": "De no hacer bien mi [papel]",
         "motivo": "Reemplaza un hueco cuya palabra estaba en el título del tema (D-113)."
       }

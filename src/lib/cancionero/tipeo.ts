@@ -11,6 +11,8 @@ export const CORRECCIONES: readonly (readonly [string, string])[] = [
   ['Me est  por', 'Me estoy por'],
   ['del qeu ', 'del que '],
   ['depronto', 'de pronto'],
+  ['S, de alguien', 'Sé de alguien'],
+  ['Se de alguien', 'Sé de alguien'],
   ['Aquí¡ y allá', 'Aquí y allá'],
   ['aquí¡ y allá', 'aquí y allá'],
   ['cromo-ñiquel', 'cromo-níquel'],

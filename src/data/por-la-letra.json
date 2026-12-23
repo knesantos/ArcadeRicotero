@@ -9,7 +9,7 @@
   ],
   "filtro": {
     "regla": "CNT-11",
-    "version": 10
+    "version": 11
   },
   "conteo": {
     "ficha": "RES-90",
@@ -357,40 +357,40 @@
         {
           "desde": 1,
           "versos": [
-            "Me estoy por ahogar, me voy a pique",
             "Me estoy por hundir, mi fiel fantasma",
             "bu buuu",
             "Si no me protege el empleado mayor",
             "que proyecta todo el tiempo",
             "MI televisor",
             "Ser, promovido para navidad",
-            "Como no se nos ocurrió."
+            "Como no se nos ocurrió.",
+            "Voy a exagerar, mi fiebre no es tan"
           ]
         },
         {
-          "desde": 9,
+          "desde": 10,
           "versos": [
-            "Voy a exagerar, mi fiebre no es tan",
-            "alta",
             "Esta es la cita peor, es una cita a",
             "ciegas",
             "Al planeta un bombazo le vamos a dar",
             "para que no nos moleste nunca",
             "nunca mas",
-            "Seré promovido para Navidad"
+            "Seré promovido para Navidad",
+            "No vas a esperar, que enfríen a tu",
+            "amigo"
           ]
         },
         {
-          "desde": 13,
+          "desde": 6,
           "versos": [
+            "Ser, promovido para navidad",
+            "Como no se nos ocurrió.",
+            "Voy a exagerar, mi fiebre no es tan",
+            "alta",
+            "Esta es la cita peor, es una cita a",
+            "ciegas",
             "Al planeta un bombazo le vamos a dar",
-            "para que no nos moleste nunca",
-            "nunca mas",
-            "Seré promovido para Navidad",
-            "No vas a esperar, que enfríen a tu",
-            "amigo",
-            "Si ya conoces, la forma novedosa",
-            "Divina TV Furer mi amor"
+            "para que no nos moleste nunca"
           ]
         }
       ],
@@ -606,16 +606,16 @@
       "titulo": "Todo preso es político",
       "tramos": [
         {
-          "desde": 3,
+          "desde": 0,
           "versos": [
+            "si esta carcel sigue asi",
+            "reos de la sociedad",
             "el ascensor ya sube",
             "tu confesion ya sube",
-            "medio",
             "detenganlos",
             "detenganloooos",
             "detenganme",
-            "detengalooooos",
-            "Trancripcion de rodrigo martin tomas"
+            "detengalooooos"
           ]
         }
       ],
@@ -1046,26 +1046,26 @@
         {
           "desde": 1,
           "versos": [
-            "Se de alguien que ha declarado",
             "contra su moscardón imaginario",
             "impecable testigo de caricias",
             "que se esfumaron cuando bajó la guardia",
             "(dejó)",
             "Pintan mal las cosas para él mi viejo",
             "pintan mal",
-            "S, de alguien que enturbia sus sentidos"
+            "Sé de alguien que enturbia sus sentidos",
+            "para tener lugar en la balanza"
           ]
         },
         {
-          "desde": 6,
+          "desde": 5,
           "versos": [
             "Pintan mal las cosas para él mi viejo",
             "pintan mal",
-            "S, de alguien que enturbia sus sentidos",
+            "Sé de alguien que enturbia sus sentidos",
             "para tener lugar en la balanza",
             "de las brutales risotadas hemorragias",
             "de la pavada celestial en avalancha",
-            "S, de alguien que obliga en su aventura",
+            "Sé de alguien que obliga en su aventura",
             "a pagar los platos rotos de la gira"
           ]
         }
@@ -1509,7 +1509,7 @@
           ]
         },
         {
-          "desde": 17,
+          "desde": 13,
           "versos": [
             "¿A quien le importa?",
             "Están contando chistes",
@@ -1882,16 +1882,16 @@
       "titulo": "Ladrón de mi cerebro",
       "tramos": [
         {
-          "desde": 1,
+          "desde": 2,
           "versos": [
-            "El mejor testigo se puede contradecir",
-            "Por eso brindamos...",
             "Trato hecho sobre un tapete",
             "comodines y las jotas abren",
             "Ella es bailarina de la caja musical",
             "él es el peligro,",
             "No quiero que me digas nada",
-            "si es tan duro vivir como un duro"
+            "si es tan duro vivir como un duro",
+            "Si corres peligro con solo venir aquí",
+            "no me digas nada,"
           ]
         }
       ],
@@ -2480,7 +2480,7 @@
       "titulo": "La dicha no es una cosa alegre",
       "tramos": [
         {
-          "desde": 4,
+          "desde": 3,
           "versos": [
             "¿como bancás ese infierno?",
             "Soñás la hoguera donde siempre sos la leña.",
@@ -2493,7 +2493,7 @@
           ]
         },
         {
-          "desde": 16,
+          "desde": 15,
           "versos": [
             "La mujercita que amas,",
             "esa suave flor judoka,",
@@ -2560,7 +2560,7 @@
       "titulo": "Rock yugular",
       "tramos": [
         {
-          "desde": 2,
+          "desde": 1,
           "versos": [
             "-Dame... dame tu vida.",
             "Dame y tendras mi piedad.",
@@ -2573,7 +2573,7 @@
           ]
         },
         {
-          "desde": 11,
+          "desde": 10,
           "versos": [
             "mientras unos fantasmas, fieles amigos",
             "rien de vos y se roban tu fe.",
@@ -2586,7 +2586,7 @@
           ]
         },
         {
-          "desde": 6,
+          "desde": 5,
           "versos": [
             "-Rara vez esta vida tiene sentido, amor",
             "y asi ves que hasta mi sombra brilla",

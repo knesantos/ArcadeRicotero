@@ -100,4 +100,6 @@ export const VERSOS_COMIDOS: ReadonlySet<string> = new Set([
   'as, lo tuyo no es el Rock',
   'en un manantial frí dije',
   'dudas? RMT y para vos sol i love you',
+  // Casi canta el título entero de «Todo preso es político».
+  'si tu preso es politico uoooooooo',
 ]);

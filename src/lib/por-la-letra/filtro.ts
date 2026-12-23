@@ -43,8 +43,10 @@ import { normalizarDuro } from '../texto.ts';
  *
  * **v8 (`D-114`):** se leyeron los tramos de a uno. Caen las anotaciones de `cancionero/notas.ts`
  * y hay versos que no pueden abrir un tramo (`arranques.ts`).
+ *
+ * **v11 (2026-12-23):** `notas.ts` saca tambien el credito del transcriptor y la marca de seccion suelta.
  */
-export const VERSION_FILTRO = 10;
+export const VERSION_FILTRO = 11;
 
 export interface VersoDelTema {
   readonly texto: string;

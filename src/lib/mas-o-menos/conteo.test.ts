@@ -113,3 +113,18 @@ test('las palabras se cortan en todo lo que no es letra: "mam--bo" son dos pedaz
   assert.deepEqual(palabrasDe('Criminal, criminal mam--bo'), ['criminal', 'criminal', 'mam', 'bo']);
   assert.deepEqual(palabrasDe('¡Ñam fri frufi!'), ['ñam', 'fri', 'frufi']);
 });
+
+test('el conteo no lee los avisos del que transcribió: ni «OJO ESCUCHEN…» ni «(album negro)»', () => {
+  const tema = (slug: string, ...textos: string[]) => ({
+    slug, titulo: slug, disco: 'gulp', pista: 1, contenido: 'letra',
+    secciones: [{ lineas: textos.map((texto) => ({ t: 'letra', texto })) }],
+  });
+  const corpus = armarCorpus([
+    tema('uno', 'OJO ESCUCHEN LA CANCION', 'POS-VERSO: (PArte B)', 'Trancripcion de alguien', 'medio', 'A brillar mi amor'),
+    tema('dos', 'de caricaturas (album negro)', 'Ay, que risa le da! Riff 1'),
+  ]);
+  for (const nota of ['ojo', 'verso', 'medio', 'trancripcion', 'negro', 'riff']) {
+    assert.equal(corpus.dondeAparece.has(nota), false, `cuenta «${nota}», que es del transcriptor`);
+  }
+  for (const verso of ['brillar', 'caricaturas', 'risa']) assert.ok(corpus.dondeAparece.has(verso), verso);
+});
