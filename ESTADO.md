@@ -12,7 +12,7 @@
 > Pedido del usuario: *"Que los juegos que no son tipo arcade, no sean repetitivos, que se puedan jugar una y otra vez"*.
 > Rama `sin-repetir`, que junta siete; **sin integrar**. Los arcade no se tocaron.
 >
-> - **Memoria:** `src/lib/memoria.ts` guarda en el teléfono lo que ya salió, y cada juego lo manda al final del sorteo.
+> - **Memoria:** `src/lib/memoria.ts` guarda en el teléfono lo que ya salió; primero sale lo que nunca se vio.
 > - **Preguntas ricoteras:** de 44 a 152, y la partida es una tirada de 40. Entró el libro del Indio, como testimonio.
 > - **Completá la letra:** de 69 a unos 300 versos. **Sacalo por la letra:** hasta tres tramos por tema.
 > - **Adiviná la tapa:** cinco recortes por tapa, seis maneras de deformar y el modo «Barajalas».

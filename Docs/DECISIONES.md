@@ -9392,7 +9392,10 @@ tapa» usa 6 de 10 discos por ronda. «¿Qué tipo de ricotero sos?» tiene 3 í
 «Adiviná el tema», ninguno se acuerda de lo que ya salió al recargar la página.
 
 **Lo que se decide.** Cada juego guarda en el teléfono (`arcade.<juego>.vistos`) lo que ya mostró, y en el
-sorteo la mitad más nueva de cada nivel queda al final. El código es uno solo, `src/lib/memoria.ts`, y
+sorteo de cada nivel sale primero lo que nunca salió, después lo que salió hace mucho y al final la mitad
+más nueva (`turnos()`). El que saca de a uno agota el banco antes de repetir (`enEspera()`). Hasta la
+segunda vuelta de crítica eran dos escalones y volvía lo visto con banco sin estrenar: el quiz repetía
+desde la cuarta partida. El cambio alcanza a «Adiviná el tema» (`D-108`). El código es uno solo, `src/lib/memoria.ts`, y
 `armarRonda()` y `escalonar()` lo reciben en `despues`. Además cada juego agranda su banco o sus maneras
 de preguntar; eso se decide en la decisión de cada uno.
 
@@ -9495,8 +9498,9 @@ vecino al sacarlas y se quitaron.
 **La respuesta no está en el título.** El título se lee arriba del verso, así que el generador descarta
 todo hueco con una palabra suya. Siete ítems cambiaron de hueco.
 
-**Palabras cortadas.** Los errores de tipeo y las sílabas partidas por los acordes se corrigen al armar
-los bancos (`src/lib/cancionero/tipeo.ts`); lo dudoso quedó afuera. `cancionero.json` no se tocó.
+**Ortografía y palabras cortadas.** Los errores de tipeo, las tildes que faltan, los espacios sueltos y las
+sílabas partidas por los acordes se corrigen al armar los bancos (`src/lib/cancionero/tipeo.ts`); lo dudoso
+quedó como estaba. `cancionero.json` no se tocó. `tipeo.test.ts` falla si a un juego llega un verso sin corregir.
 
 **Queda dicho.**
 - Muchos distractores no están en el cancionero y van declarados en `fuera`
@@ -9517,10 +9521,10 @@ el de siempre; los otros no arrancan la canción, no son estribillo ni interjecc
 filtro contra regalar el título. No se aflojó ninguna compuerta. El juego no repite tema de una ronda a la
 otra y, cuando un tema vuelve, sale un tramo que no se vio (o el más viejo).
 
-**Tramos sobre los 88 temas:** 28 tienen tres, 25 tienen dos y 35 tienen uno (169 tramos).
+**Tramos sobre los 89 temas:** 28 tienen tres, 25 tienen dos y 36 tienen uno (170 tramos).
 `por-la-letra.json` pesa 110 KB.
 
-**Anotaciones y arranques** (filtro `CNT-11` v11). Se leyeron los tramos de a uno. De lo publicado
+**Anotaciones y arranques** (filtro `CNT-11` v12). Se leyeron los tramos de a uno. De lo publicado
 salieron 28 líneas de tablatura y se limpiaron 14 (`src/lib/cancionero/notas.ts`, con `notas.test.ts`).
 En una segunda lectura, pedida por el usuario, cayeron de «Todo preso es político» el crédito del
 transcriptor («Trancripcion de rodrigo martin tomas») y una marca suelta («medio»), y se corrigió «S, de
@@ -9542,7 +9546,7 @@ fuente («as, lo tuyo no es el Rock»), de los dos juegos.
 | | Temas repetidos de la ronda anterior | Temas con letra ya vista, en 100 apariciones |
 |---|---|---|
 | Antes | 0,28 | 39,2 |
-| Ahora | 0 | 9,0 |
+| Ahora | 0 | 4,6 |
 
 **Queda dicho.** `CTR-09`, el documento de `arquitectura` en `Docs/ARQ/`, todavía describe la versión 2 del
 archivo: es de su dueño y no se tocó. Con más tramos hay más letra publicada por tema (`CTR-04.4`,
