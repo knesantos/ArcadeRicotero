@@ -12,7 +12,8 @@ import {
   SORTEOS_SIN_REPETIR,
   type Catalogo,
 } from './conjuntos.ts';
-import { vecesPorSlug, masFiguran, nombraLugar, RARO_HASTA } from './datos.ts';
+import { ORDEN_BESTIARIO } from './orden-bestiario.ts';
+import { vecesPorSlug, masFiguran, nombraLugar, palabraMasLarga, RARO_HASTA } from './datos.ts';
 import { JUEGOS_DE_FILAS, JUEGOS_DEL_BESTIARIO, juegoDe, sortearJuego } from './juegos-de-filas.ts';
 
 const json = (nombre: string) => JSON.parse(readFileSync(new URL(`../../data/${nombre}`, import.meta.url), 'utf8'));
@@ -39,7 +40,7 @@ const slugs = (id: string): string[] => armarConjunto(CAT, id)!.fichas.map((f) =
 test('D-118: los conjuntos nuevos se ofrecen, se reparten y no repiten ficha', () => {
   const ofrecidos = new Map(conjuntosOfrecidos(CAT).map((c) => [c.id, c]));
   for (const id of DERIVADOS) {
-    const c = ofrecidos.get(id);
+    const c = ofrecidos.get(id) ?? ofrecidos.get(`${id}-${CAT.bestias!.length}`);
     assert.ok(c, `no se ofrece ${id}`);
     assert.notEqual(c.estante, 'siempre');
     assert.ok(c.cuantas >= 8 && c.cuantas <= 160, `${id}: ${c.cuantas}`);
@@ -66,9 +67,38 @@ test('D-118: «Doce del bestiario» no cambia si se suma un bicho al final', () 
   const id = `bz${n}-abc123`;
   const antes = slugs(id);
   assert.equal(antes.length, 12);
-  const crecido = { ...CAT, bestias: [...CAT.bestias!, { id: 'nuevo', nombre: 'Nuevo', clase: 'bestia' }] };
-  assert.deepEqual(armarConjunto(crecido, id)!.fichas.map((f) => f.slug), antes);
+  // El bicho nuevo puede entrar en cualquier parte del JSON; en el orden va al final.
+  const crecido = {
+    ...CAT,
+    bestias: [{ id: 'nuevo', nombre: 'Nuevo', clase: 'personaje' }, ...CAT.bestias!],
+    ordenBestias: [...ORDEN_BESTIARIO, 'nuevo'],
+  };
+  for (const viejo of [id, `bestiario-${n}`, `personajes-${n}`]) {
+    const hoy = armarConjunto(CAT, viejo)!.fichas.map((f) => f.slug);
+    assert.deepEqual(armarConjunto(crecido, viejo)!.fichas.map((f) => f.slug), hoy, viejo);
+  }
   assert.equal(armarConjunto(CAT, `bz${n + 1}-abc123`), null);
+});
+
+test('D-118: el orden del bestiario solo crece por el final', () => {
+  const hay = CAT.bestias!.map((b) => b.id);
+  assert.deepEqual(hay.filter((id) => !ORDEN_BESTIARIO.includes(id)), [], 'falta en orden-bestiario.ts (va al final)');
+  assert.deepEqual(ORDEN_BESTIARIO.filter((id) => !hay.includes(id)), [], 'un id del orden ya no existe');
+  assert.equal(new Set(ORDEN_BESTIARIO).size, ORDEN_BESTIARIO.length);
+  // Las primeras 122 son las de los links ya compartidos: ni se mueven ni se sacan.
+  let h = 2166136261;
+  for (const c of ORDEN_BESTIARIO.slice(0, 122).join()) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
+  assert.equal((h >>> 0).toString(16), 'aaa598cb');
+});
+
+test('D-118: ningún nombre queda ilegible por tener una palabra larga', () => {
+  // En el teléfono de 375 px la columna del nombre mide 124 px (medido); Archivo Black
+  // ocupa hasta 0,72 em por letra. La palabra más larga tiene que entrar en 12 px o más.
+  const nombres = [...temas.map((t) => t.titulo), ...CAT.bestias!.map((b) => b.nombre)];
+  for (const nombre of nombres) assert.ok(124 / (palabraMasLarga(nombre) * 0.72) >= 12, nombre);
+  assert.equal(palabraMasLarga('Los angelitos profesionales'), 13);
+  const css = readFileSync(new URL('../../styles/juego.css', import.meta.url), 'utf8');
+  assert.match(css, /100cqi \/ var\(--palabra/);
 });
 
 test('D-118: las filas de bichos y las de temas no se mezclan', () => {
