@@ -1558,14 +1558,14 @@
       "us": ["US-01"],
       "categoria": "discos",
       "dificultad": "facil",
-      "enunciado": "¿Cuál de estos discos no es de los Redondos?",
+      "enunciado": "Uno de estos discos es de otra banda. ¿Cuál?",
       "opciones": [
         { "texto": "Canción animal", "correcta": true },
         { "texto": "Luzbelito", "correcta": false },
         { "texto": "Momo Sampler", "correcta": false },
         { "texto": "Gulp!", "correcta": false }
       ],
-      "explicacion": "Ese es de Soda Stereo, de 1990. Los otros tres son de la banda, y entre el más viejo y el más nuevo hay quince años.",
+      "explicacion": "Es de Soda Stereo, de 1990. Los otros tres son de la banda, y entre el más viejo y el más nuevo hay quince años.",
       "fuentes": ["RES-02"],
       "esLeyenda": false,
       "sensibleA": [],
@@ -2002,7 +2002,7 @@
         { "texto": "Un payaso", "correcta": false },
         { "texto": "Un pirata", "correcta": false }
       ],
-      "explicacion": "Es uno de sus nombres viejos, y el diminutivo lo hace peor. El disco abre con él, y le da risa que los demás se den cuenta de todo.",
+      "explicacion": "Es uno de sus nombres viejos, y el diminutivo lo hace peor. El disco abre con él, y con la risa que le da.",
       "fuentes": ["RES-20", "RES-168"],
       "esLeyenda": false,
       "sensibleA": [],
@@ -2485,7 +2485,7 @@
         { "texto": "A los guitarristas", "correcta": false },
         { "texto": "A los toreros", "correcta": false }
       ],
-      "explicacion": "Y a la pasta de campeón, dice enseguida. El pibe les hacía promesas imprudentes y después se aburría.",
+      "explicacion": "Y a la pasta del campeón, dice enseguida. El pibe les hacía promesas imprudentes y después se aburría.",
       "fuentes": ["RES-20"],
       "esLeyenda": false,
       "sensibleA": ["letra"],
@@ -2698,14 +2698,14 @@
       "us": ["US-01"],
       "categoria": "mitologia",
       "dificultad": "media",
-      "enunciado": "Se cuenta que el Indio agradeció una versión de «Vencedores vencidos» con la musculosa de la banda puesta. ¿Qué banda?",
+      "enunciado": "Se cuenta que una banda de metal grabó «Vencedores vencidos» y que el Indio tocó con la musculosa de ellos. ¿Quiénes?",
       "opciones": [
         { "texto": "Hermética", "correcta": true },
         { "texto": "Rata Blanca", "correcta": false },
         { "texto": "V8", "correcta": false },
         { "texto": "Almafuerte", "correcta": false }
       ],
-      "explicacion": "Dicen que fue en Obras, en diciembre de 1990, y que les agradeció antes de «Ropa sucia».",
+      "explicacion": "Dicen que fue en Obras, en diciembre de 1990, y que les agradeció la versión antes de «Ropa sucia».",
       "fuentes": ["RES-334"],
       "esLeyenda": true,
       "rotuloLeyenda": "Lo cuenta una página de fans. No lo cotejamos con otra fuente.",
@@ -2823,7 +2823,7 @@
         { "texto": "De un cuento de Perrault", "correcta": true },
         { "texto": "De una ópera de Verdi", "correcta": false },
         { "texto": "De un tango de Discépolo", "correcta": false },
-        { "texto": "De un film de Chaplin", "correcta": false }
+        { "texto": "De un film de Disney", "correcta": false }
       ],
       "explicacion": "Es el marido que mata a sus mujeres y les prohíbe abrir una puerta. Del mismo autor es Caperucita.",
       "fuentes": ["RES-21", "RES-20"],
@@ -3081,7 +3081,7 @@
         { "texto": "Rayo cruel", "correcta": false },
         { "texto": "Perro manso", "correcta": false }
       ],
-      "explicacion": "Es un pedazo de un verso de «Nuestro amo juega al esclavo». Al final ganaron los tiros.",
+      "explicacion": "Viene de un verso de «Nuestro amo juega al esclavo». Al final ganaron los tiros.",
       "fuentes": ["RES-21", "RES-330"],
       "esLeyenda": false,
       "testimonio": {
