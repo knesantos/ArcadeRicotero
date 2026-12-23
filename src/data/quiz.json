@@ -1604,7 +1604,7 @@
         { "texto": "Amarillo", "correcta": false },
         { "texto": "Violeta", "correcta": false }
       ],
-      "explicacion": "Primero iba a llevar esos dos colores y nada más. Después Rocambole le sumó el gris.",
+      "explicacion": "Rocambole contó que primero iba a llevar esos dos colores y nada más. Después le sumó el gris.",
       "fuentes": ["RES-37"],
       "esLeyenda": false,
       "sensibleA": ["tapa"],
@@ -1643,7 +1643,7 @@
         { "texto": "Una araña", "correcta": false },
         { "texto": "Un grillo", "correcta": false }
       ],
-      "explicacion": "Es el disco de «Tarea fina» y de «Un poco de amor francés». Rocambole le puso a la tapa cerdos, peces y un gato momificado.",
+      "explicacion": "Es el disco de «Tarea fina» y de «Un poco de amor francés». Rocambole contó que le puso a la tapa cerdos, peces y un gato momificado.",
       "fuentes": ["RES-20", "RES-22"],
       "esLeyenda": false,
       "sensibleA": [],
@@ -2161,8 +2161,8 @@
         { "texto": "Pepe Fenton", "correcta": false },
         { "texto": "Sergio Dawi", "correcta": false }
       ],
-      "explicacion": "Antes tocaba Piojo Ábalos, que grabó los dos primeros discos. Con el cambio quedó armada la formación que no se movió más.",
-      "fuentes": ["RES-318", "RES-321"],
+      "explicacion": "Entró en 1987, el mismo año que Sergio Dawi. Con ellos dos quedó armada la formación que no se movió más.",
+      "fuentes": ["RES-318", "RES-05"],
       "esLeyenda": false,
       "sensibleA": [],
       "estado": "listo",
@@ -2173,15 +2173,15 @@
       "us": ["US-01"],
       "categoria": "historia",
       "dificultad": "media",
-      "enunciado": "Además de la Argentina, la banda tocó en un solo país. ¿Cuál?",
+      "enunciado": "En abril de 2001 la banda tocó dos noches en el Estadio Centenario. ¿En qué país queda?",
       "opciones": [
         { "texto": "Uruguay", "correcta": true },
         { "texto": "Chile", "correcta": false },
         { "texto": "Brasil", "correcta": false },
         { "texto": "Paraguay", "correcta": false }
       ],
-      "explicacion": "Cruzaron el charco por primera vez en 1989 y volvieron en 2001. A Brasil fueron, pero a grabar.",
-      "fuentes": ["RES-100", "RES-05"],
+      "explicacion": "Ya habían cruzado el charco en 1989. En agosto de 2001 fue el último recital, y en noviembre se separaron.",
+      "fuentes": ["RES-05"],
       "esLeyenda": false,
       "sensibleA": [],
       "estado": "listo",
@@ -2237,7 +2237,7 @@
         { "texto": "A pintar telones", "correcta": false },
         { "texto": "A sortear entradas", "correcta": false }
       ],
-      "explicacion": "Era periodista y dirigía la revista Cerdos & Peces. Con el tiempo la gente pedía rock y nada más, y los monólogos se terminaron.",
+      "explicacion": "Era periodista y había fundado la revista Cerdos & Peces. El Indio contó que una noche la gente se le puso brava, porque quería rock.",
       "fuentes": ["RES-325"],
       "esLeyenda": false,
       "sensibleA": [],
@@ -2256,7 +2256,7 @@
         { "texto": "A Misiones", "correcta": false },
         { "texto": "A Neuquén", "correcta": false }
       ],
-      "explicacion": "Fueron en micro, recién nacidos y sin disco. El primero iba a tardar siete años más.",
+      "explicacion": "Habían debutado dos meses antes y no tenían disco. El primero iba a tardar siete años más.",
       "fuentes": ["RES-05"],
       "esLeyenda": false,
       "sensibleA": [],
@@ -2347,40 +2347,52 @@
       "us": ["US-01"],
       "categoria": "discos",
       "dificultad": "media",
-      "enunciado": "En el dorso del disco de 1986 hay un edificio en llamas. ¿Cuál es?",
+      "enunciado": "El Indio contó que Rocambole le sumó al arte del disco de 1986 un edificio en llamas. ¿Cuál?",
       "opciones": [
         { "texto": "La Catedral de La Plata", "correcta": true },
         { "texto": "El Congreso de la Nación", "correcta": false },
         { "texto": "El Kremlin de Moscú", "correcta": false },
         { "texto": "El Teatro Colón", "correcta": false }
       ],
-      "explicacion": "La idea de la iglesia fue de Rocambole, que vivió casi toda su vida en esa ciudad.",
-      "fuentes": ["RES-06", "RES-21"],
+      "explicacion": "La idea de las banderas fue del Indio. La iglesia la puso Rocambole, y al Indio le encantó.",
+      "fuentes": ["RES-21", "RES-06"],
       "esLeyenda": false,
+      "testimonio": {
+        "quien": "Indio Solari",
+        "obra": "Recuerdos que mienten un poco",
+        "ubicacion": "p. 224",
+        "afirmacion": "Cuenta que le pasó a Rocambole la idea de las banderas y que él agregó la multitud y la Catedral de La Plata en llamas."
+      },
       "sensibleA": ["tapa"],
       "disco": "oktubre",
       "estado": "listo",
-      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23). Pasa de hecho a testimonio: lo sostiene el libro, y RES-21 no da para más."
     },
     {
       "id": "QZ-119",
       "us": ["US-01"],
       "categoria": "discos",
       "dificultad": "media",
-      "enunciado": "La tapa del disco de 1986 es un homenaje a una revolución. ¿A cuál?",
+      "enunciado": "Según el Indio, la tapa del disco de 1986 sale de unas imágenes que siempre había admirado. ¿De dónde eran?",
       "opciones": [
-        { "texto": "La rusa", "correcta": true },
-        { "texto": "La cubana", "correcta": false },
-        { "texto": "La francesa", "correcta": false },
-        { "texto": "La mexicana", "correcta": false }
+        { "texto": "De la Unión Soviética", "correcta": true },
+        { "texto": "De la China de Mao", "correcta": false },
+        { "texto": "De la Cuba de Fidel", "correcta": false },
+        { "texto": "Del México de Zapata", "correcta": false }
       ],
-      "explicacion": "De ahí las banderas, la multitud y la letra torcida del título, que juega a ser cirílica.",
-      "fuentes": ["RES-06", "RES-21"],
+      "explicacion": "De ahí las banderas. Se las propuso a Rocambole, que le agregó la multitud.",
+      "fuentes": ["RES-21", "RES-06"],
       "esLeyenda": false,
+      "testimonio": {
+        "quien": "Indio Solari",
+        "obra": "Recuerdos que mienten un poco",
+        "ubicacion": "p. 224",
+        "afirmacion": "Cuenta que siempre fue admirador de la imaginería soviética y que de ahí salió el concepto estético de Oktubre."
+      },
       "sensibleA": ["tapa"],
       "disco": "oktubre",
       "estado": "listo",
-      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23). Pasa de hecho a testimonio: lo sostiene el libro, y RES-21 no da para más."
     },
     {
       "id": "QZ-120",
@@ -2686,20 +2698,21 @@
       "us": ["US-01"],
       "categoria": "mitologia",
       "dificultad": "media",
-      "enunciado": "¿Qué banda de metal grabó su versión de «Vencedores vencidos»?",
+      "enunciado": "Se cuenta que el Indio agradeció una versión de «Vencedores vencidos» con la musculosa de la banda puesta. ¿Qué banda?",
       "opciones": [
         { "texto": "Hermética", "correcta": true },
         { "texto": "Rata Blanca", "correcta": false },
         { "texto": "V8", "correcta": false },
         { "texto": "Almafuerte", "correcta": false }
       ],
-      "explicacion": "Fue en 1990, en un disco hecho entero de versiones. Dicen que el Indio tocó ese año con una remera de ellos.",
+      "explicacion": "Dicen que fue en Obras, en diciembre de 1990, y que les agradeció antes de «Ropa sucia».",
       "fuentes": ["RES-334"],
-      "esLeyenda": false,
+      "esLeyenda": true,
+      "rotuloLeyenda": "Lo cuenta una página de fans. No lo cotejamos con otra fuente.",
       "sensibleA": [],
       "disco": "un-baion-para-el-ojo-idiota",
       "estado": "listo",
-      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23). Pasa de hecho a leyenda, que es lo que dice RES-334."
     },
     {
       "id": "QZ-136",
@@ -3009,20 +3022,26 @@
       "us": ["US-01"],
       "categoria": "discos",
       "dificultad": "dificil",
-      "enunciado": "Para modernizar el sonido de Oktubre llamaron a un tecladista. ¿A quién?",
+      "enunciado": "El Indio contó que para modernizar el sonido de Oktubre llamaron a un tecladista. ¿A quién?",
       "opciones": [
         { "texto": "Daniel Melero", "correcta": true },
         { "texto": "Lito Vitale", "correcta": false },
         { "texto": "Tweety González", "correcta": false },
         { "texto": "Andrés Calamaro", "correcta": false }
       ],
-      "explicacion": "Quedaron unas campanas, unos ruidos y unas explosiones. El Indio dijo que no funcionó del todo.",
-      "fuentes": ["RES-327", "RES-331"],
+      "explicacion": "Según él, no funcionó del todo. Quedaron unas campanas, unos ruidos y unas explosiones.",
+      "fuentes": ["RES-21", "RES-327"],
       "esLeyenda": false,
+      "testimonio": {
+        "quien": "Indio Solari",
+        "obra": "Recuerdos que mienten un poco",
+        "ubicacion": "p. 230",
+        "afirmacion": "Cuenta que convocaron a Daniel Melero para actualizar el sonido de Oktubre, y que no funcionó del todo."
+      },
       "sensibleA": [],
       "disco": "oktubre",
       "estado": "listo",
-      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23). Pasa de hecho a testimonio: lo sostiene el libro, y RES-21 no da para más."
     },
     {
       "id": "QZ-151",
@@ -3081,7 +3100,7 @@
       "us": ["US-01"],
       "categoria": "discos",
       "dificultad": "dificil",
-      "enunciado": "Una parte de Luzbelito se grabó en Brasil. ¿En qué ciudad?",
+      "enunciado": "Según el libro del Indio, una parte de Luzbelito se grabó en Brasil. ¿En qué ciudad?",
       "opciones": [
         { "texto": "San Pablo", "correcta": true },
         { "texto": "Río de Janeiro", "correcta": false },
@@ -3091,10 +3110,16 @@
       "explicacion": "El resto lo hicieron en Fort Lauderdale y en Buenos Aires. Fue el disco que más estudios les llevó hasta ese momento.",
       "fuentes": ["RES-21"],
       "esLeyenda": false,
+      "testimonio": {
+        "quien": "Indio Solari",
+        "obra": "Recuerdos que mienten un poco",
+        "ubicacion": "p. 407",
+        "afirmacion": "Cuenta que Luzbelito llevó más estudios que los anteriores, y que se grabó en San Pablo, en Fort Lauderdale y en Buenos Aires."
+      },
       "sensibleA": [],
       "disco": "luzbelito",
       "estado": "listo",
-      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23). Pasa de hecho a testimonio: lo sostiene el libro, y RES-21 no da para más."
     },
     {
       "id": "QZ-154",
@@ -3108,8 +3133,8 @@
         { "texto": "Pura suerte", "correcta": false },
         { "texto": "Rock de las abejas", "correcta": false }
       ],
-      "explicacion": "Los otros tres tampoco entraron en los discos de estudio. Rolling Stone lo puso entre los mejores discos en vivo del rock argentino.",
-      "fuentes": ["RES-333", "RES-328"],
+      "explicacion": "Rolling Stone puso ese disco entre los mejores en vivo del rock argentino.",
+      "fuentes": ["RES-333"],
       "esLeyenda": false,
       "sensibleA": [],
       "estado": "listo",
@@ -3120,20 +3145,26 @@
       "us": ["US-01"],
       "categoria": "discos",
       "dificultad": "dificil",
-      "enunciado": "¿En qué ciudad se mezcló Último bondi a Finisterre?",
+      "enunciado": "El Indio contó adónde fueron a mezclar Último bondi a Finisterre. ¿A qué ciudad?",
       "opciones": [
-        { "texto": "Nueva York", "correcta": true },
-        { "texto": "Los Ángeles", "correcta": false },
-        { "texto": "Londres", "correcta": false },
-        { "texto": "Miami", "correcta": false }
+        { "texto": "A Nueva York", "correcta": true },
+        { "texto": "A Los Ángeles", "correcta": false },
+        { "texto": "A Londres", "correcta": false },
+        { "texto": "A Miami", "correcta": false }
       ],
       "explicacion": "En los estudios RPM. El doble de 1993, en cambio, se había mezclado entre Miami y Los Ángeles.",
       "fuentes": ["RES-21"],
       "esLeyenda": false,
+      "testimonio": {
+        "quien": "Indio Solari",
+        "obra": "Recuerdos que mienten un poco",
+        "ubicacion": "p. 454",
+        "afirmacion": "Cuenta que Último bondi a Finisterre se mezcló en Nueva York, en los estudios RPM."
+      },
       "sensibleA": [],
       "disco": "ultimo-bondi-a-finisterre",
       "estado": "listo",
-      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23). Pasa de hecho a testimonio: lo sostiene el libro, y RES-21 no da para más."
     },
     {
       "id": "QZ-156",
@@ -3232,8 +3263,8 @@
         { "texto": "Canción para naufragios", "correcta": false },
         { "texto": "Divina TV. Führer", "correcta": false }
       ],
-      "explicacion": "Cierra Oktubre. A la gente también le suena como «Efímero», por la palabra que más repite.",
-      "fuentes": ["RES-20", "RES-330"],
+      "explicacion": "Es el tema que cierra Oktubre.",
+      "fuentes": ["RES-20"],
       "esLeyenda": false,
       "sensibleA": ["letra"],
       "disco": "oktubre",
