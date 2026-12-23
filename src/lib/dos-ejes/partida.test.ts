@@ -1,8 +1,11 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { abrirMemoria, TOPE_VISTOS, type Guardado } from '../memoria.ts';
 import {
   sortearPartida,
+  sortearCanta,
+  sortearBajada,
   resolverCuadrante,
   disposicion,
   planoFijo,
@@ -113,20 +116,124 @@ test('ninguna noche repite un ítem', () => {
   }
 });
 
-test('otra noche no repite escenas mientras haya frescas (BR-37)', () => {
-  // Tres por celda: tres noches seguidas sin repetir nada, y la cuarta vuelve a empezar.
-  for (const banco of [sintetico(3), BANCO]) {
-    const vistos = new Set<string>();
-    for (let noche = 0; noche < 3; noche++) {
-      const ronda = sortearPartida(banco, azarSemilla(100 + noche), vistos);
-      for (const i of ronda) {
-        assert.ok(!vistos.has(i.id), `noche ${noche + 1}: ${i.id} ya había salido`);
-        vistos.add(i.id);
+test('otra noche no repite escenas mientras haya frescas (BR-37, D-117)', () => {
+  // Tantas noches limpias como escenas tenga la celda: ocho en el banco de verdad.
+  for (const [banco, noches] of [[sintetico(3), 3], [BANCO, 8]] as const) {
+    const vistos: string[] = [];
+    for (let noche = 0; noche < noches; noche++) {
+      for (const i of sortearPartida(banco, azarSemilla(100 + noche), vistos)) {
+        assert.ok(!vistos.includes(i.id), `noche ${noche + 1}: ${i.id} ya había salido`);
+        vistos.push(i.id);
       }
     }
-    // La cuarta no falla: con las celdas agotadas toma de todas.
+    // La que sigue no falla: con las celdas agotadas toma de lo que no salió hace poco.
     assert.equal(sortearPartida(banco, azarSemilla(7), vistos).length, banco.preguntasPorEje * 2);
   }
+});
+
+/** Un `localStorage` de mentira, para abrir la memoria de nuevo como al recargar la página. */
+function cajon(): Guardado {
+  const m = new Map<string, string>();
+  return { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => void m.set(k, v) };
+}
+
+/** Juega noches seguidas, cada una en una visita nueva, y cuenta las escenas ya vistas por noche. */
+function repetidasPorNoche(banco: Banco, noches: number, semilla: number, recuerda: boolean): number[] {
+  const guardado = cajon();
+  const salieron = new Set<string>();
+  return Array.from({ length: noches }, (_, n) => {
+    const memoria = abrirMemoria('dos-ejes', recuerda ? guardado : null);
+    const ronda = sortearPartida(banco, azarSemilla(semilla * 100 + n), memoria.vistos());
+    const repetidas = ronda.filter((i) => salieron.has(i.id)).length;
+    for (const i of ronda) {
+      salieron.add(i.id);
+      memoria.anotar(i.id);
+    }
+    return repetidas;
+  });
+}
+
+test('ocho visitas seguidas: antes repetía más de la mitad, ahora nada (D-117)', () => {
+  // El banco de antes: los treinta ítems de `D-105`, hasta EJ-058, sin memoria entre visitas.
+  const viejo: Banco = { ...BANCO, items: BANCO.items.filter((i) => Number(i.id.slice(3)) <= 58) };
+  const total = (b: Banco, recuerda: boolean): number => {
+    let suma = 0;
+    for (let s = 0; s < 200; s++) for (const n of repetidasPorNoche(b, 8, s, recuerda)) suma += n;
+    return suma / 200;
+  };
+  const antes = total(viejo, false);
+  const ahora = total(BANCO, true);
+  assert.ok(antes > 40, `antes repetía ${antes} de 80`);
+  assert.equal(ahora, 0);
+});
+
+test('con el banco ya visto entero, ninguna escena vuelve antes de cuatro noches (D-117)', () => {
+  const memoria = abrirMemoria('dos-ejes', cajon());
+  const ultima = new Map<string, number>();
+  for (let n = 0; n < 60; n++) {
+    for (const i of sortearPartida(BANCO, azarSemilla(n), memoria.vistos())) {
+      const antes = ultima.get(i.id);
+      assert.ok(antes === undefined || n - antes > 4, `${i.id} volvió a las ${n - antes!} noches`);
+      ultima.set(i.id, n);
+      memoria.anotar(i.id);
+    }
+  }
+});
+
+test('los dos polos de cada eje salen parejos, y ninguno queda siempre arriba (D-117)', () => {
+  const memoria = abrirMemoria('dos-ejes', cajon());
+  const arriba: Record<string, number> = {};
+  const noches = 400;
+  for (let n = 0; n < noches; n++) {
+    for (const i of sortearPartida(BANCO, azarSemilla(n), memoria.vistos())) {
+      assert.equal(new Set(i.opciones.map((o) => o.polo)).size, 2);
+      arriba[i.opciones[0]!.polo] = (arriba[i.opciones[0]!.polo] ?? 0) + 1;
+      memoria.anotar(i.id);
+    }
+  }
+  // Cada polo va primero la mitad de las veces de su eje: 5 por noche, 1000 en 400 noches.
+  for (const p of ['luz', 'oscuridad', 'orden', 'caos']) {
+    const parte = arriba[p]! / (noches * 5);
+    assert.ok(parte > 0.45 && parte < 0.55, `${p} va primero el ${Math.round(parte * 100)} %`);
+  }
+});
+
+test('tocando al azar, las cuatro maneras salen parejas (D-117)', () => {
+  const cuenta: Record<string, number> = {};
+  const rnd = azarSemilla(5);
+  for (let n = 0; n < 2000; n++) {
+    const ronda = sortearPartida(BANCO, rnd);
+    const r = resolverCuadrante(BANCO, ronda.map((i) => i.opciones[rnd() < 0.5 ? 0 : 1]!.polo));
+    cuenta[r.id] = (cuenta[r.id] ?? 0) + 1;
+  }
+  for (const c of BANCO.cuadrantes) assert.ok(cuenta[c.id]! > 400 && cuenta[c.id]! < 600, `${c.id}: ${cuenta[c.id]} de 2000`);
+});
+
+test('la que canta y la bajada no se repiten hasta que salieron todas (D-117)', () => {
+  const memoria = abrirMemoria('dos-ejes', cajon());
+  const casos = [
+    ...BANCO.momentos.map((m) => ({ id: m.id, cuantas: 1 + m.otrasCantan!.length, sortear: () => sortearCanta(m, memoria.vistos()) })),
+    ...BANCO.cuadrantes.map((c) => ({ id: c.id, cuantas: 1 + c.otrasBajadas!.length, sortear: () => sortearBajada(c, memoria.vistos()) })),
+  ];
+  for (const { id, cuantas, sortear } of casos) {
+    assert.ok(cuantas >= 4, `${id} tiene ${cuantas} versiones`);
+    let anterior = '';
+    const textos = new Set<string>();
+    for (let n = 0; n < cuantas * 3; n++) {
+      const v = sortear();
+      assert.notEqual(v.texto, anterior, `${id} repite de una noche a la otra`);
+      anterior = v.texto;
+      if (n < cuantas) textos.add(v.texto);
+      memoria.anotar(v.id);
+    }
+    assert.equal(textos.size, cuantas, `${id} repite antes de mostrar todas`);
+  }
+});
+
+test('la memoria entra entera en su tope: escenas, líneas y bajadas (D-111)', () => {
+  const lineas = BANCO.momentos.reduce((n, m) => n + 1 + m.otrasCantan!.length, 0);
+  const bajadas = BANCO.cuadrantes.reduce((n, c) => n + 1 + c.otrasBajadas!.length, 0);
+  assert.ok(BANCO.items.filter((i) => i.estado === 'listo').length + lineas + bajadas <= TOPE_VISTOS);
 });
 
 test('una celda vacía falla ruidoso, no sirve una noche coja', () => {
