@@ -51,6 +51,7 @@ import type { PozoDeLaIsla } from '../lib/mas-o-menos/datos.ts';
 import {
   DETALLE_PALABRA,
   DUELO,
+  ENTRE_COMILLAS,
   EN_VIVO,
   FAMILIAS,
   FICHAS,
@@ -195,21 +196,6 @@ function rotuloDe(eleccion: Eleccion, dato: Dato): RotuloBoton {
   if (dato.escala === 'anio') return eleccion === 'mas' ? PARTIDA.despues : PARTIDA.antes;
   return eleccion === 'mas' ? PARTIDA.mas : PARTIDA.menos;
 }
-
-/** Las medidas cuyo nombre es un título o una palabra: van entre comillas. Una persona, no. */
-const ENTRE_COMILLAS: ReadonlySet<string> = new Set([
-  'anio-disco',
-  'temas-disco',
-  'duracion',
-  'en-vivo',
-  'palabra',
-  'anio-tema',
-  'duracion-disco',
-  'tema-largo',
-  'temas-largos',
-  'tope-disco',
-  'palabras-letra',
-]);
 
 /** Las medidas que salen de las listas de setlist.fm: llevan su fuente, su fecha y su enlace. */
 const DE_SETLIST: ReadonlySet<string> = new Set(['en-vivo', 'tope-disco']);
@@ -647,8 +633,9 @@ function pintarPaso(): void {
     // La flecha del teclado que la aprieta: se ve solo donde hay puntero fino (la hoja).
     b.append(dibujo('span', 'opcion-flecha', lista.childElementCount === 0 ? '←' : '→'), rotulo);
     const contra = PARTIDA.contraQue(rotulo, nombreRef ?? textoRef, nombreRef !== undefined);
-    b.append(el('span', 'opcion-contra', contra));
-    b.setAttribute('aria-label', `${rotulo} ${contra}${nombreRef ? `, ${textoRef}` : ''}`);
+    if (contra) b.append(el('span', 'opcion-contra', contra));
+    // Al lector se le dice contra qué aunque el nombre no entre en la tecla.
+    b.setAttribute('aria-label', nombreRef ? `${rotulo} que ${nombreRef}, ${textoRef}` : `${rotulo} ${contra}`);
     b.addEventListener('pointerdown', () => {
       conPuntero = true;
     });

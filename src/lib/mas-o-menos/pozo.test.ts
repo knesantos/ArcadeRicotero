@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { pozoDelSitio, leerBanco } from './pozo-del-sitio.ts';
 import { armarCorpus, claveSinTildes, formaDe, variantesSinDeclarar, type TemaContable } from './conteo.ts';
-import { fueraDeEnVivo, MINIMO_EN_VIVO, esMedidaPropia } from './datos.ts';
+import { fueraDeEnVivo, MINIMO_EN_VIVO, esMedidaPropia, LARGO_MAXIMO } from './datos.ts';
 import { leerDiscos, leerDuraciones } from '../letra/temas.ts';
 import {
   azarConSemilla,
@@ -19,7 +19,7 @@ import {
 } from './partida.ts';
 import { abrirMemoria, recientes } from '../memoria.ts';
 import { referenciaNumero } from './referencia.ts';
-import { DUELO } from './copy.ts';
+import { DUELO, ENTRE_COMILLAS, LARGO_DE_TECLA, PARTIDA } from './copy.ts';
 
 /**
  * El pozo que se publica, contra los archivos de verdad (`US-10`, `BR-32`, `BR-33`, `CTR-20`).
@@ -66,9 +66,9 @@ test('el pozo arranca: sin ids repetidos, y cada familia derivada trae lo que el
   assert.equal(medida('anio-tema'), 105, 'un año por cada tema de RES-20');
   assert.equal(medida('duracion-disco'), 8, 'los diez sin Gulp! ni Cordero atado');
   // `T-559`: el piso de cada familia, para que una corrida no muestre siempre lo mismo.
-  assert.ok(por('la-banda') >= 35, `la banda: ${por('la-banda')}`);
+  assert.ok(por('la-banda') >= 29, `la banda: ${por('la-banda')}`);
   assert.ok(por('la-gente') >= 50, `la gente: ${por('la-gente')}`);
-  assert.ok(por('los-recitales') >= 29, `los recitales: ${por('los-recitales')}`);
+  assert.ok(por('los-recitales') >= 24, `los recitales: ${por('los-recitales')}`);
   assert.ok(por('los-discos') >= 150, `los discos: ${por('los-discos')}`);
   assert.ok(medida('palabra') >= 40, `palabras: ${medida('palabra')}`);
   assert.ok(medida('palabras-letra') >= 80, `letras: ${medida('palabras-letra')}`);
@@ -399,9 +399,76 @@ test('una letra solo se compara con otra, y con una diferencia que se note', () 
       if (p.dato.soloPar) {
         assert.equal(p.referencia.clase, 'par');
         const otro = valorDeReferencia(p.referencia);
-        assert.ok(Math.max(p.dato.valor, otro) / Math.min(p.dato.valor, otro) >= 1.25, `${p.dato.id}: ${p.dato.valor} y ${otro}`);
+        assert.ok(Math.max(p.dato.valor, otro) / Math.min(p.dato.valor, otro) >= 1.5, `${p.dato.id}: ${p.dato.valor} y ${otro}`);
       }
       responder(estado, p, p.correcta);
     }
   }
+});
+
+// ─── Segunda vuelta de `D-116`: que se lea y que los números de la mesa sean creíbles ────
+
+const entreComillas = (d: (typeof POZO)[number]) => (ENTRE_COMILLAS.has(d.medida) ? `«${d.sujeto}»` : d.sujeto!);
+
+/** Toda pregunta que puede salir en pantalla: la de cada dato y la de cada par posible. */
+function preguntasPosibles(): string[] {
+  const todas = POZO.filter((d) => !d.soloPar).map((d) => d.pregunta);
+  for (const a of POZO) {
+    if (esMedidaPropia(a.medida)) continue;
+    for (const b of POZO) {
+      if (a.id === b.id || a.medida !== b.medida) continue;
+      if (a.sujeto!.length + b.sujeto!.length > a.cupo!) continue;
+      todas.push(DUELO[a.medida]!(entreComillas(a), entreComillas(b)));
+    }
+  }
+  return todas;
+}
+
+test('ninguna pregunta posible pasa de 100 letras', () => {
+  const largas = preguntasPosibles().filter((q) => q.length > LARGO_MAXIMO);
+  assert.deepEqual(largas.slice(0, 5), [], `${largas.length} preguntas largas`);
+});
+
+test('el cupo de los nombres no deja afuera a nadie: todo dato de duelo tiene con quién', () => {
+  for (const a of POZO.filter((d) => !esMedidaPropia(d.medida))) {
+    const rivales = POZO.filter(
+      (b) => b.id !== a.id && b.medida === a.medida && a.sujeto!.length + b.sujeto!.length <= a.cupo!,
+    );
+    assert.ok(rivales.length > 0, `${a.id}: ${a.sujeto}`);
+  }
+});
+
+test('los números que pone la mesa quedan dentro de lo creíble, en todos los escalones', () => {
+  const azar = azarConSemilla(116);
+  for (const d of POZO.filter((x) => !x.soloPar)) {
+    const [min, max] = d.rango;
+    for (const racha of [0, 3, 6, 10]) {
+      for (let i = 0; i < 20; i++) {
+        const ref = referenciaNumero(d.valor, d.escala, racha, azar, d.techo, d.rango);
+        assert.ok(ref >= min && ref <= max && ref !== d.valor, `${d.id} (${d.valor}): ${ref}, fuera de ${min}-${max}`);
+      }
+    }
+  }
+});
+
+test('los rangos son los de su clase: edades, años de la banda y años de después', () => {
+  for (const d of POZO) {
+    if (d.medida.startsWith('edad-')) assert.deepEqual(d.rango, [16, 45], d.id);
+    if (d.escala !== 'anio' || d.medida === 'anio-nacimiento' || d.valor < 1976) continue;
+    assert.ok(d.valor <= 2001 ? d.rango[0] >= 1976 && d.rango[1] <= 2001 : d.rango[0] >= 2002, `${d.id}: ${d.rango}`);
+  }
+});
+
+test('ninguna tecla se corta: un nombre que no entra deja solo la palabra', () => {
+  const botones = ['Más', 'Menos', 'Antes', 'Después'] as const;
+  for (const d of POZO.filter((x) => !esMedidaPropia(x.medida))) {
+    for (const boton of botones) {
+      const texto = PARTIDA.contraQue(boton, entreComillas(d), true);
+      assert.ok(texto === '' || entreComillas(d).length <= LARGO_DE_TECLA, `${d.id}: ${texto}`);
+    }
+  }
+});
+
+test('las cuentas de almanaque salieron del pozo', () => {
+  for (const d of POZO) assert.doesNotMatch(d.pregunta, /años (hay|pasaron) entre|le lleva/, d.id);
 });

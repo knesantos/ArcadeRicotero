@@ -84,6 +84,10 @@ export interface Dato {
   readonly enlaces?: readonly FuentePublica[];
   /** Una línea que se lee al revelar, si el dato la trae. */
   readonly explicacion?: string;
+  /** Los números creíbles para esta pregunta: la mesa no pone nada afuera (`D-116`). */
+  readonly rango: readonly [number, number];
+  /** Cuántas letras pueden sumar los dos sujetos de un duelo sin que la pregunta se pase. */
+  readonly cupo?: number;
   /** Solo va de a dos: el número suelto no se entiende (las palabras de una letra). */
   readonly soloPar?: boolean;
   /** Solo las palabras: qué formas se contaron y en qué temas aparecen. */
@@ -92,7 +96,7 @@ export interface Dato {
 }
 
 /** Lo que se repite entre cientos de datos: viaja una vez por molde y no una vez por dato. */
-export type Molde = Pick<Dato, 'familia' | 'medida' | 'escala' | 'unidad' | 'techo' | 'soloPar' | 'fuente' | 'enlaces'>;
+export type Molde = Pick<Dato, 'familia' | 'medida' | 'escala' | 'unidad' | 'techo' | 'rango' | 'cupo' | 'soloPar' | 'fuente' | 'enlaces'>;
 
 /** El dato como viaja: su molde por número y, si es una palabra, sus temas por slug (`CTR-20.8`). */
 export type DatoEmpacado = Omit<Dato, keyof Molde | 'temas'> & {
@@ -168,12 +172,20 @@ export function grupoDe(dato: Dato): string {
   return /^MM-\d+$/.test(dato.medida) ? 'propia' : dato.medida;
 }
 
-/** Cuánto más grande tiene que ser una letra que la otra para preguntar cuál usa más palabras. */
-export const RAZON_SOLO_PAR = 1.25;
+/**
+ * Cuánto más grande tiene que ser una letra que la otra para preguntar cuál usa más palabras.
+ * Es lo que menos se puede saber, así que solo diferencias que se notan.
+ */
+export const RAZON_SOLO_PAR = 1.5;
+
+/** Y sale menos de lo que le tocaría por cantidad: cerca de la mitad. */
+export const PESO_DE_LA_CLASE: Readonly<Record<string, number>> = { 'palabras-letra': 0.3 };
 
 function sirveDeRival(dato: Dato, otro: Dato, racha: number): boolean {
   if (otro.id === dato.id || otro.medida !== dato.medida) return false;
-  if (dato.soloPar && Math.max(dato.valor, otro.valor) < Math.min(dato.valor, otro.valor) * RAZON_SOLO_PAR) return false;
+  if (dato.cupo !== undefined && (dato.sujeto?.length ?? 0) + (otro.sujeto?.length ?? 0) > dato.cupo) return false;
+  // Las letras no siguen la escalera: con la diferencia chica no hay quien lo sepa.
+  if (dato.soloPar) return Math.max(dato.valor, otro.valor) >= Math.min(dato.valor, otro.valor) * RAZON_SOLO_PAR;
   return lejosParaPar(dato.valor, otro.valor, dato.escala, racha);
 }
 
@@ -192,9 +204,10 @@ function sacarDato(deLaFamilia: readonly Dato[], recientes: ReadonlySet<string>,
     else grupos.set(g, [d]);
   }
   const listas = [...grupos.values()];
-  let resto = azar() * listas.reduce((suma, l) => suma + Math.sqrt(l.length), 0);
+  const peso = (l: readonly Dato[]) => Math.sqrt(l.length) * (PESO_DE_LA_CLASE[grupoDe(l[0]!)] ?? 1);
+  let resto = azar() * listas.reduce((suma, l) => suma + peso(l), 0);
   for (const lista of listas) {
-    resto -= Math.sqrt(lista.length);
+    resto -= peso(lista);
     if (resto < 0) return alAzar(lista, azar);
   }
   return alAzar(listas[listas.length - 1]!, azar);
@@ -294,7 +307,7 @@ export function siguientePaso(estado: EstadoPartida, azar: Azar): Paso | null {
   if (rivales.length > 0 && (dato.soloPar || azar() < CHANCE_DE_PAR)) {
     referencia = { clase: 'par', dato: alAzar(rivales, azar) };
   } else {
-    referencia = { clase: 'numero', valor: referenciaNumero(dato.valor, dato.escala, estado.racha, azar, dato.techo) };
+    referencia = { clase: 'numero', valor: referenciaNumero(dato.valor, dato.escala, estado.racha, azar, dato.techo, dato.rango) };
   }
 
   estado.usados.add(dato.id);

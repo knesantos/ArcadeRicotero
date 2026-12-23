@@ -51,9 +51,10 @@
           "comment": "MM-NN: medida propia, igual al id, nunca va en par. Un nombre: medida compartida, va en par con los otros datos que la usan. Las medidas de las derivadas estan reservadas."
         },
         "pregunta": { "type": "string", "minLength": 10, "maxLength": 140, "pattern": "^¿.+\\?$" },
-        "sujeto": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "sujeto": { "type": "string", "minLength": 2, "maxLength": 34 },
         "valor": { "type": "integer" },
         "escala": { "enum": ["anio", "entero", "segundos"] },
+        "rango": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "integer", "minimum": 1 }, "comment": "[minimo, maximo] de los numeros que puede poner la mesa. Solo en las cantidades con medida propia (D-116)." },
         "unidad": {
           "type": "array",
           "minItems": 2,
