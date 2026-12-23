@@ -19,7 +19,7 @@
  */
 
 import { armarRonda, contarAciertos } from '../lib/quiz/ronda.ts';
-import type { Item } from '../lib/tapa/banco.ts';
+import type { Encuadre, Item } from '../lib/tapa/banco.ts';
 import { IMPRENTA, MODOS_COPY, PANTALLA_0, PARTIDA, RESULTADO } from '../lib/tapa/copy.ts';
 import { armarLink, leerDesafio } from '../lib/desafio.ts';
 import { botonCompartir } from './compartir.ts';
@@ -27,8 +27,17 @@ import { protegerDeRebote } from '../lib/sitio/rebote.ts';
 import { botonCorreccion } from './correccion.ts';
 import { estampaDe, slugDeRecorte, type Estampa } from '../lib/tapa/pasadas.ts';
 import { recorteDe } from '../lib/tapa/recorte.ts';
-import { esModo, FUERZA_REMOLINO, TINTAS_BARRA, type Cinta, type Modo } from '../lib/tapa/modos.ts';
-import { retorcer } from '../lib/tapa/remolino.ts';
+import { esModo, type Cinta, type Manera, type Modo } from '../lib/tapa/modos.ts';
+import { deformar, efectosDe, empastar, sortearEfecto, type TipoDeEfecto } from '../lib/tapa/efectos.ts';
+import {
+  menosVisto,
+  opcionesDe,
+  ordenarTintas,
+  repartirManeras,
+  sortearBarra,
+  tapasRecientes,
+} from '../lib/tapa/sorteo.ts';
+import { abrirMemoria, guardadoDelAparato } from '../lib/memoria.ts';
 import { tintasDe } from '../lib/tapa/colores.ts';
 import { nombreArchivo } from '../lib/tarjeta/plan.ts';
 import { dibujarTirada } from './tarjeta-tirada.ts';
@@ -47,12 +56,27 @@ const banco: Item[] = JSON.parse($('banco').textContent ?? '[]');
 /** Dónde va la cinta que tapa el título de cada tapa entera (`src/data/tapa-cintas.json`). */
 const cintas: Record<string, Cinta[]> = JSON.parse($('cintas').textContent ?? '{}');
 
-/** Cómo se mira la tapa en esta partida (`D-102`, `modos.ts`). Lo elige la portada. */
-let modo: Modo = 'detalle';
+/** Cómo se juega esta partida (`D-102`, `modos.ts`). Lo elige la portada. */
+let modo: Modo = 'mezcla';
 /** Se cambia en cada pregunta: un dibujo que llega tarde no pinta sobre la siguiente. */
 let turno = 0;
 
-let ronda: readonly Item[] = [];
+/** Una tapa de la vuelta: con sus cuatro opciones sorteadas, su manera y su recorte. */
+type Vuelta = Item & {
+  readonly opciones: readonly { readonly texto: string; readonly correcta: boolean }[];
+};
+/** Lo que ya salió en este teléfono (`D-115`, `sorteo.ts`). */
+const memoria = abrirMemoria('tapa', guardadoDelAparato());
+
+let ronda: readonly Vuelta[] = [];
+/** De qué manera llega cada tapa de la vuelta. */
+let maneras: readonly Manera[] = [];
+/** Qué recorte le toca a cada tapa de la vuelta (índice en sus encuadres), si llega por un pedazo. */
+let recortes: readonly number[] = [];
+/** El recorte de la tapa en la mesa. */
+let encuadre: Encuadre;
+/** Las deformaciones que ya salieron en esta vuelta: se reparten antes de repetir. */
+let efectosDeLaVuelta: TipoDeEfecto[] = [];
 let indice = 0;
 let elegidas: (string | null)[] = [];
 /** Si lo último que se tocó fue con el dedo o el mouse: decide si el foco de "Seguí" dibuja anillo. */
@@ -106,14 +130,13 @@ function enfocar(destino: HTMLElement): void {
   destino.focus({ preventScroll: true });
 }
 
-const correctaDe = (item: Item): string => item.opciones.find((o) => o.correcta)!.texto;
+const correctaDe = (item: Item): string => item.imagen.disco;
 const estampaDelItem = (item: Item): Estampa | null => {
-  const slug = slugDeRecorte(item.imagen.ruta);
+  const slug = slugDeRecorte(item.imagen.encuadres[0]!.ruta);
   return slug ? estampaDe(slug) : null;
 };
 /** La pregunta, dicha según cómo se mira la tapa. */
-const preguntaDe = (item: Item): string =>
-  modo === 'detalle' && item.imagen.encuadre !== 'detalle' ? PARTIDA.pregunta : MODOS_COPY[modo].pregunta;
+const preguntaDe = (i: number): string => MODOS_COPY[maneras[i]!].pregunta;
 const acertada = (i: number): boolean => elegidas[i] === correctaDe(ronda[i]!);
 
 /** Cuántas seguidas van, contando desde la última respondida para atrás. */
@@ -194,7 +217,7 @@ for (const b of portada.querySelectorAll<HTMLButtonElement>('.modo')) {
   });
 }
 document.getElementById('mesa-portada')?.addEventListener('click', () => {
-  modo = 'imprenta';
+  modo = 'mezcla';
   pasarLaRacleta();
 });
 
@@ -208,7 +231,21 @@ function volverAElegir(): void {
 
 function comenzar(): void {
   const largo = Math.min(LARGO_RONDA, banco.length);
-  ronda = armarRonda(banco, largo);
+  // Primero las que hace más que no salen (`D-115`): con diez tapas y rondas de seis, las
+  // cuatro que quedaron afuera entran todas en la vuelta que sigue.
+  const vistos = memoria.vistos();
+  const recientes = tapasRecientes(vistos, largo);
+  const conOpciones: Vuelta[] = banco.map((item) => ({ ...item, opciones: opcionesDe(item, Math.random) }));
+  ronda = armarRonda(conOpciones, largo, Math.random, { despues: (item) => (recientes.has(item.id) ? 1 : 0) });
+  maneras =
+    modo === 'mezcla'
+      ? repartirManeras(ronda.map((i) => i.id), vistos, Math.random)
+      : ronda.map(() => modo as Manera);
+  // Se eligen acá para poder traer el que sigue; se anotan recién al mostrarse.
+  recortes = ronda.map((item) =>
+    menosVisto(item.imagen.encuadres.map((_, i) => i), vistos, (i) => `${item.id}/${i}`, Math.random),
+  );
+  efectosDeLaVuelta = [];
   indice = 0;
   elegidas = [];
   tarjetaAdelantada = null;
@@ -375,14 +412,20 @@ function pintarPregunta(): void {
   // respuesta a quien usa lector de pantalla y a quien mire el HTML.
   turno += 1;
   const e = estampaDelItem(item);
+  // Sin estampa no hay tapa entera de donde sacar las otras maneras: se cae al recorte.
+  const manera = e ? maneras[indice]! : 'detalle';
+  // Se anota al mostrarse, no al sortear: lo que no se llegó a ver puede salir la próxima.
+  memoria.anotar(item.id);
+  if (modo === 'mezcla') memoria.anotar(`${item.id}@${manera}`);
+  const cual = recortes[indice]!;
+  encuadre = item.imagen.encuadres[cual]!;
+  if (manera === 'detalle') memoria.anotar(`${item.id}/${cual}`);
   const papel = el('span', 'estampa-papel estampa-papel--abre');
   papelEl.replaceWith(papel);
   papelEl = papel;
-  // Sin estampa no hay tapa entera de donde sacar los otros modos: se cae al recorte, que
-  // siempre existe.
-  if (!e || modo === 'detalle') papel.append(recorteSuelto(item));
-  else if (modo === 'imprenta') ponerLaImprenta(papel, e);
-  else if (modo === 'remolino') papel.append(remolino(e, item));
+  if (!e || manera === 'detalle') papel.append(recorteSuelto(encuadre));
+  else if (manera === 'imprenta') ponerLaImprenta(papel, e);
+  else if (manera === 'remolino') papel.append(deformada(e, item));
   else papel.append(barraDeColores(e, item));
   pegar(papel);
   creditoEl.textContent = PARTIDA.credito(item.imagen.credito.autor);
@@ -390,16 +433,22 @@ function pintarPregunta(): void {
   // Mientras se piensa, llegan las tintas de esta tapa y el recorte de la que sigue: al
   // responder, la racleta no espera a la red.
   const proxima = ronda[indice + 1];
-  traer([...(e ? [...e.pasadas, e.ficha] : []), ...(proxima ? [proxima.imagen.ruta] : [])]);
+  const siguiente = proxima ? estampaDelItem(proxima) : null;
+  const sigue = !proxima
+    ? []
+    : maneras[indice + 1] === 'detalle' || !siguiente
+      ? [proxima.imagen.encuadres[recortes[indice + 1]!]!.ruta]
+      : [siguiente.ficha];
+  traer([...(e ? [...e.pasadas, e.ficha] : []), ...sigue]);
 
-  if (modo === 'imprenta' && e) {
+  if (manera === 'imprenta' && e) {
     const otra = el('button', 'secundario otra-tinta', PARTIDA.otraTinta);
     otra.type = 'button';
     otra.addEventListener('click', () => pedirTinta(e, otra));
     zonaPartida.append(otra);
   }
 
-  enunciadoEl = el('h2', 'enunciado', preguntaDe(item));
+  enunciadoEl = el('h2', 'enunciado', preguntaDe(indice));
   zonaPartida.append(enunciadoEl);
 
   listaEl = el('ul', 'opciones opciones--tapa');
@@ -438,13 +487,13 @@ function pintarPregunta(): void {
   };
 }
 
-/* ---- Los cuatro modos (`D-102`): qué hay en la hoja mientras se piensa ---- */
+/* ---- Las cuatro maneras (`D-102`): qué hay en la hoja mientras se piensa ---- */
 
-/** El recorte de `UX-13`: el modo detalle, y el repuesto de cualquier modo sin estampa. */
-function recorteSuelto(item: Item): HTMLImageElement {
+/** El recorte de `UX-13`: el modo detalle, y el repuesto de cualquier manera sin estampa. */
+function recorteSuelto(recorte: Encuadre): HTMLImageElement {
   const img = el('img', 'tapa-juego');
-  img.src = item.imagen.ruta;
-  img.alt = PARTIDA.altRecorte(item.imagen.descripcion); // T-534: se puede jugar sin ver
+  img.src = recorte.ruta;
+  img.alt = PARTIDA.altRecorte(recorte.descripcion); // T-534: se puede jugar sin ver
   img.loading = 'eager';
   return img;
 }
@@ -517,22 +566,37 @@ async function fichaEnCanvas(e: Estampa): Promise<CanvasRenderingContext2D | nul
 }
 
 /**
- * Remolino: la tapa entera retorcida alrededor del centro. No lleva cinta: con esta torsión
- * ningún título se lee (mirado en las diez), y la cinta se volvía una espiral de papel que
- * tapaba medio dibujo.
+ * Deformada: la tapa entera retorcida, ondeada, en ladrillos de vidrio, abultada, en tiras o
+ * en espejos (`efectos.ts`). Cuál y cuánto se sortea en cada partida. No lleva cinta: el
+ * título se empasta antes de deformar, para que ningún efecto deje letras enteras.
  */
-function remolino(e: Estampa, item: Item): HTMLElement {
+function deformada(e: Estampa, item: Item): HTMLElement {
   const lienzo = el('canvas', 'tapa-juego');
   lienzo.width = 320;
   lienzo.height = 320;
   lienzo.setAttribute('role', 'img');
   lienzo.setAttribute('aria-label', PARTIDA.altRemolino);
+  // Entre los efectos que menos salieron en esta vuelta, el que hace más que no le toca.
+  const posibles = efectosDe(e.slug);
+  const veces = (t: TipoDeEfecto): number => efectosDeLaVuelta.filter((x) => x === t).length;
+  const minimo = Math.min(...posibles.map(veces));
+  const tipo = menosVisto(
+    posibles.filter((t) => veces(t) === minimo),
+    memoria.vistos(),
+    (t) => `${item.id}~${t}`,
+    Math.random,
+  );
+  efectosDeLaVuelta.push(tipo);
+  memoria.anotar(`${item.id}~${tipo}`);
+  const efecto = sortearEfecto(tipo, item.dificultad, Math.random);
+  lienzo.dataset.efecto = tipo;
   const mio = turno;
   void fichaEnCanvas(e).then((ctx) => {
     if (!ctx || mio !== turno) return;
     const { width: w, height: h } = ctx.canvas;
     const datos = ctx.getImageData(0, 0, w, h);
-    datos.data.set(retorcer(datos.data, w, h, FUERZA_REMOLINO[item.dificultad]));
+    empastar(datos.data, w, h, cintas[e.slug] ?? []);
+    datos.data.set(deformar(datos.data, w, h, efecto));
     lienzo.width = w;
     lienzo.height = h;
     lienzo.getContext('2d')?.putImageData(datos, 0, 0);
@@ -545,6 +609,9 @@ function barraDeColores(e: Estampa, item: Item): HTMLElement {
   const barra = el('div', 'barra-colores');
   barra.setAttribute('role', 'img');
   barra.setAttribute('aria-label', PARTIDA.altColores);
+  const forma = sortearBarra(item.id, item.dificultad, memoria.vistos(), Math.random);
+  memoria.anotar(`${item.id}=${forma.orden}`);
+  barra.classList.toggle('barra-colores--acostada', forma.acostada);
   const mio = turno;
   void fichaEnCanvas(e).then((ctx) => {
     if (!ctx || mio !== turno) return;
@@ -555,8 +622,8 @@ function barraDeColores(e: Estampa, item: Item): HTMLElement {
     const c2 = chico.getContext('2d', { willReadFrequently: true });
     if (!c2) return;
     c2.drawImage(ctx.canvas, 0, 0, 64, 64);
-    const tintas = tintasDe(c2.getImageData(0, 0, 64, 64).data, TINTAS_BARRA[item.dificultad]);
-    for (const t of tintas) {
+    const tintas = tintasDe(c2.getImageData(0, 0, 64, 64).data, forma.tintas);
+    for (const t of ordenarTintas(tintas, forma.orden, Math.random)) {
       const franja = el('span', 'barra-colores-tinta');
       franja.style.flexGrow = String(t.parte);
       franja.style.backgroundColor = `rgb(${t.r} ${t.g} ${t.b})`;
@@ -729,11 +796,12 @@ function abrirElRecorte(item: Item, disco: string, acerto: boolean): boolean {
   const barra = papelEl.querySelector('.barra-colores');
   if (barra) {
     barra.setAttribute('aria-hidden', 'true');
+    barra.classList.remove('barra-colores--acostada'); // al pie de la mesa es una tira
     bastidorEl.after(barra);
   }
 
   // Solo el pedazo tiene un lugar al que volver; la tapa retorcida ya es la tapa entera.
-  const lugar = recorte instanceof HTMLImageElement ? recorteDe(e.slug) : null;
+  const lugar = recorte instanceof HTMLImageElement ? recorteDe(encuadre.centro, encuadre.lado) : null;
   if (recorte && lugar) {
     recorte.style.setProperty('--recorte-x', `${lugar.x * 100}%`);
     recorte.style.setProperty('--recorte-y', `${lugar.y * 100}%`);
@@ -868,9 +936,9 @@ function pintarFicha(item: Item, acerto: boolean, correcta: string, seImprimio: 
       juego: 'tapa',
       itemId: item.id,
       ubicacion: 'la respuesta correcta',
-      dice: `${preguntaDe(item)} → ${correcta}`,
+      dice: `${preguntaDe(indice)} → ${correcta}`,
       rotulo: item.rotulo?.tipo ?? 'hecho',
-      banco: { contrato: 'CTR-05', version: 1 },
+      banco: { contrato: 'CTR-05', version: 3 },
     })),
   );
   zonaPartida.append(zocalo);

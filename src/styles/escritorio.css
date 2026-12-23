@@ -108,6 +108,11 @@
     grid-template-columns: 1fr 1fr;
   }
 
+  /* Cinco botones en dos columnas: el que baraja va a lo ancho (D-115). */
+  .modos li:first-child {
+    grid-column: 1 / -1;
+  }
+
   .modo-boton {
     font-size: 1.4rem;
   }
