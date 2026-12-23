@@ -69,7 +69,7 @@ import {
 import { ELECCION, PARTIDA, LAMINA, IMPRESO } from '../lib/ponelos/copy.ts';
 import { JUEGOS_DE_FILAS, JUEGOS_DEL_BESTIARIO, juegoDe, sortearJuego, type JuegoDeFilas } from '../lib/ponelos/juegos-de-filas.ts';
 import { palabraMasLarga } from '../lib/ponelos/datos.ts';
-import { abrirMemoria, guardadoDelAparato, recientes } from '../lib/memoria.ts';
+import { abrirMemoria, enEspera, guardadoDelAparato } from '../lib/memoria.ts';
 import { claseDisco } from '../lib/tema/paleta.ts';
 import { rutaFicha } from '../lib/tapa/pasadas.ts';
 import { DISCOS } from '../lib/letra/discos.ts';
@@ -1065,7 +1065,7 @@ function deshacerJugada(): void {
 /** Sortea un juego de filas que no haya salido hace poco, y lo anota: se va a mostrar. */
 function proponerFilas(): JuegoDeFilas {
   const juegos = conjunto && esDelBestiario(conjunto.id) ? JUEGOS_DEL_BESTIARIO : JUEGOS_DE_FILAS;
-  const hace = recientes(juegos, vistosDeFilas.vistos(), (j) => j.id);
+  const hace = enEspera(juegos, vistosDeFilas.vistos(), (j) => j.id);
   const juego = sortearJuego(hace, nombres, Math.random, juegos);
   vistosDeFilas.anotar(juego.id);
   return juego;

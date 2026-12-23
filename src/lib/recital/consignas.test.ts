@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import { leerDuraciones, slugDeTitulo } from '../letra/temas.ts';
 import { FICHAS } from '../cancionero/banco.ts';
 import { masFiguran, nombraLugar, temasConClase, vecesPorSlug } from '../ponelos/datos.ts';
-import { recientes } from '../memoria.ts';
+import { enEspera } from '../memoria.ts';
 import { armarLinkRecital, leerRecital } from '../desafio.ts';
 import { sePuedeCerrar, sortearSinRepetir, claveTema, VACIO, type Armado } from './armado.ts';
 import {
@@ -113,7 +113,7 @@ test('D-118: veinte listas nuevas seguidas, veinte consignas distintas', () => {
   let puesta: string | null = null;
   const n = Math.floor(CONSIGNAS.length / 2);
   for (let k = 0; k < 200; k++) {
-    const hace = recientes(CONSIGNAS, vistos, (c) => claveConsigna(c.id));
+    const hace = enEspera(CONSIGNAS, vistos, (c) => claveConsigna(c.id));
     const c = sortearConsigna(hace, puesta, rnd);
     assert.ok(!salidas.slice(-n).includes(c.id), `sorteo ${k}: ${c.id} volvió`);
     salidas.push(c.id);

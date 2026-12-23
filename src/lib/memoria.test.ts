@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
-import { abrirMemoria, claveVistos, despuesDe, recientes, TOPE_VISTOS, type Guardado } from './memoria.ts';
+import { abrirMemoria, claveVistos, despuesDe, enEspera, recientes, TOPE_VISTOS, type Guardado } from './memoria.ts';
 import { armarRonda, cumpleBR01 } from './quiz/ronda.ts';
 import type { Dificultad } from './quiz/banco.ts';
 
@@ -64,6 +64,18 @@ test('lo reciente es la mitad más nueva de cada nivel, y lo que ya no está en 
   const vistos = ['facil-0', 'facil-1', 'facil-2', 'retirado', 'media-0'];
   const r = recientes(banco, vistos, (i) => i.id, (i) => i.dificultad);
   assert.deepEqual([...r].sort(), ['facil-1', 'facil-2', 'media-0']);
+});
+
+test('primero lo que nunca salió, después lo viejo y al final lo reciente', () => {
+  const banco = tramo('facil', 5);
+  const turno = despuesDe(banco, ['facil-0', 'facil-1', 'facil-2']);
+  assert.deepEqual(banco.map(turno), [1, 2, 2, 0, 0]);
+});
+
+test('sacando de a uno sale el banco entero antes de que vuelva algo', () => {
+  const banco = ['a', 'b', 'c', 'd'];
+  assert.deepEqual([...enEspera(banco, ['a', 'b', 'c'], (x) => x)], ['a', 'b', 'c']);
+  assert.deepEqual([...enEspera(banco, ['a', 'b', 'c', 'd'], (x) => x)].sort(), ['c', 'd']);
 });
 
 for (const conGrupo of [false, true]) {

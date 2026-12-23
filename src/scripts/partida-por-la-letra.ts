@@ -28,7 +28,7 @@ import { claseDisco } from '../lib/tema/paleta.ts';
 import { tramo } from '../lib/quiz/tramo.ts';
 import { armarLink, leerDesafio } from '../lib/desafio.ts';
 import { armarRonda, elegirTramo, llaveDeTramo } from '../lib/por-la-letra/ronda.ts';
-import { abrirMemoria, guardadoDelAparato, recientes } from '../lib/memoria.ts';
+import { abrirMemoria, guardadoDelAparato, turnos } from '../lib/memoria.ts';
 import { nombreArchivo } from '../lib/tarjeta/plan.ts';
 import { dibujarTarjeta } from './tarjeta.ts';
 import { despertarSalida } from '../lib/audio/contexto.ts';
@@ -292,8 +292,8 @@ function armarDobleces(cuantos: number): HTMLElement {
 
 function comenzar(): void {
   // Los temas que salieron hace poco en este teléfono quedan atrás en su nivel (`D-114`).
-  const hace = recientes(banco, memoria.vistos(), (t) => t.slug, (t) => t.dificultad);
-  ronda = armarRonda(banco, Math.random, (t) => (hace.has((t as ItemDelBanco).slug) ? 1 : 0));
+  const turno = turnos(banco, memoria.vistos(), (t) => t.slug, (t) => t.dificultad);
+  ronda = armarRonda(banco, Math.random, (t) => turno(t as ItemDelBanco));
   indice = 0;
   puntaje = 0;
   racha = 0;

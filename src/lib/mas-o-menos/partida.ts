@@ -143,12 +143,15 @@ export interface EstadoPartida {
   ganada: boolean;
   /** Lo que salió hace poco en este aparato: entra último (`D-111`). */
   readonly recientes: ReadonlySet<string>;
+  /** Todo lo que salió alguna vez: lo nunca visto va primero adentro de su clase de pregunta. */
+  readonly vistos: ReadonlySet<string>;
   /** Las familias con que arrancaron las últimas partidas. */
   readonly arranques: readonly Familia[];
 }
 
 export interface Memorias {
   readonly recientes?: ReadonlySet<string>;
+  readonly vistos?: ReadonlySet<string>;
   readonly arranques?: readonly Familia[];
 }
 
@@ -189,13 +192,18 @@ function sirveDeRival(dato: Dato, otro: Dato, racha: number): boolean {
   return lejosParaPar(dato.valor, otro.valor, dato.escala, racha);
 }
 
+/** Los que no están en la memoria que se pasa; si están todos, todos. */
+function sinVer(datos: readonly Dato[], salieron: ReadonlySet<string>): readonly Dato[] {
+  const libres = datos.filter((d) => !salieron.has(d.id));
+  return libres.length > 0 ? libres : datos;
+}
+
 /**
  * El dato de la familia que tocó. La clase de pregunta pesa la raíz de lo que le queda sin
  * ver: 105 temas no tapan a 8 discos, y 8 discos no salen tanto como para repetirse.
  */
-function sacarDato(deLaFamilia: readonly Dato[], recientes: ReadonlySet<string>, azar: Azar): Dato {
-  const frescos = deLaFamilia.filter((d) => !recientes.has(d.id));
-  const candidatos = frescos.length > 0 ? frescos : deLaFamilia;
+function sacarDato(deLaFamilia: readonly Dato[], { recientes, vistos }: Pick<EstadoPartida, 'recientes' | 'vistos'>, azar: Azar): Dato {
+  const candidatos = sinVer(deLaFamilia, recientes);
   const grupos = new Map<string, Dato[]>();
   for (const d of candidatos) {
     const g = grupoDe(d);
@@ -208,9 +216,9 @@ function sacarDato(deLaFamilia: readonly Dato[], recientes: ReadonlySet<string>,
   let resto = azar() * listas.reduce((suma, l) => suma + peso(l), 0);
   for (const lista of listas) {
     resto -= peso(lista);
-    if (resto < 0) return alAzar(lista, azar);
+    if (resto < 0) return alAzar(sinVer(lista, vistos), azar);
   }
-  return alAzar(listas[listas.length - 1]!, azar);
+  return alAzar(sinVer(listas[listas.length - 1]!, vistos), azar);
 }
 
 /** Cuántas familias de arranque se recuerdan para no empezar igual. */
@@ -231,6 +239,7 @@ export function nuevaPartida(pozo: readonly Dato[], memorias: Memorias = {}): Es
     terminada: false,
     ganada: false,
     recientes: memorias.recientes ?? new Set(),
+    vistos: memorias.vistos ?? new Set(),
     arranques: memorias.arranques ?? [],
   };
 }
@@ -295,14 +304,13 @@ export function siguientePaso(estado: EstadoPartida, azar: Azar): Paso | null {
 
   const dato = sacarDato(
     libres.filter((d) => d.familia === familia),
-    estado.recientes,
+    estado,
     azar,
   );
 
   // El par: otro dato libre de la misma medida, a la distancia del escalón.
   const posibles = sinUsar.filter((d) => sirveDeRival(dato, d, estado.racha));
-  const frescos = posibles.filter((d) => !estado.recientes.has(d.id));
-  const rivales = frescos.length > 0 ? frescos : posibles;
+  const rivales = sinVer(sinVer(posibles, estado.recientes), estado.vistos);
   let referencia: Referencia;
   if (rivales.length > 0 && (dato.soloPar || azar() < CHANCE_DE_PAR)) {
     referencia = { clase: 'par', dato: alAzar(rivales, azar) };

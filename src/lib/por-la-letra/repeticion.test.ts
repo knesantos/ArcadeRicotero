@@ -11,7 +11,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { armarRonda, elegirTramo, llaveDeTramo, LARGO_RONDA } from './ronda.ts';
 import { versoDelataTitulo } from './filtro.ts';
-import { abrirMemoria, recientes, type Guardado } from '../memoria.ts';
+import { abrirMemoria, turnos, type Guardado } from '../memoria.ts';
 
 interface Item {
   readonly slug: string;
@@ -81,8 +81,8 @@ function medir(antes: boolean): Medida {
     let anterior: string[] = [];
     for (let r = 0; r < RONDAS; r++) {
       const memoria = abrirMemoria('por-la-letra', antes ? null : guardado);
-      const hace = recientes(BANCO, memoria.vistos(), (t) => t.slug, (t) => t.dificultad);
-      const ronda = armarRonda(BANCO, azar, (t) => (hace.has((t as Item).slug) ? 1 : 0));
+      const turno = turnos(BANCO, memoria.vistos(), (t) => t.slug, (t) => t.dificultad);
+      const ronda = armarRonda(BANCO, azar, (t) => turno(t as Item));
       temas += ronda.filter((i) => anterior.includes(i.slug)).length;
       anterior = ronda.map((i) => i.slug);
       for (const item of ronda) {

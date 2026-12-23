@@ -354,7 +354,7 @@ function repetidos(conMemoria: boolean): number {
       const hace = recientes(POZO, memoria.vistos(), (d) => d.id, (d) => `${d.familia}:${grupoDe(d)}`);
       const estado = nuevaPartida(
         POZO,
-        conMemoria ? { recientes: hace, arranques: arranques.slice(-ARRANQUES_QUE_NO_SE_REPITEN) } : {},
+        conMemoria ? { recientes: hace, vistos: new Set(memoria.vistos()), arranques: arranques.slice(-ARRANQUES_QUE_NO_SE_REPITEN) } : {},
       );
       for (let paso = 0; paso < 8; paso++) {
         const p = siguientePaso(estado, azar)!;

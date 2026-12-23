@@ -22,7 +22,7 @@
  * tipo no se puede mostrar.
  */
 
-import { recientes } from '../memoria.ts';
+import { enEspera } from '../memoria.ts';
 
 export type Eje = 'luz-oscuridad' | 'orden-caos';
 export type Polo = 'luz' | 'oscuridad' | 'orden' | 'caos';
@@ -102,16 +102,14 @@ function barajar<T>(xs: readonly T[], rnd: () => number): T[] {
 
 /**
  * Uno al azar entre los que nunca salieron; si ya salieron todos, entre los que no salieron hace
- * poco (`recientes()`: la mitad más nueva espera). `vistos` va del más viejo al más nuevo.
+ * poco (`enEspera()`: la mitad más nueva espera). `vistos` va del más viejo al más nuevo.
  */
 function fresco<T>(xs: readonly T[], vistos: readonly string[], idDe: (x: T) => string, rnd: () => number): T {
   return barajar(frescos(xs, vistos, idDe), rnd)[0]!;
 }
 
 function frescos<T>(xs: readonly T[], vistos: readonly string[], idDe: (x: T) => string): readonly T[] {
-  const nuevos = xs.filter((x) => !vistos.includes(idDe(x)));
-  if (nuevos.length > 0) return nuevos;
-  const hace = recientes(xs, vistos, idDe);
+  const hace = enEspera(xs, vistos, idDe);
   return xs.filter((x) => !hace.has(idDe(x)));
 }
 

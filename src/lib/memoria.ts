@@ -8,7 +8,8 @@
  *
  * 1. `const memoria = abrirMemoria('quiz', guardadoDelAparato())`, una vez, en la isla.
  * 2. Al sortear, `despuesDe(banco, memoria.vistos())` da la función que piden `escalonar()`
- *    y `armarRonda()` en `despues`: lo que salió hace poco queda al final de su nivel.
+ *    y `armarRonda()` en `despues`: primero lo que nunca salió, después lo que salió hace mucho
+ *    y al final de su nivel lo que salió hace poco. El que saca de a uno usa `enEspera()`.
  * 3. `memoria.anotar(id)` cuando el ítem **se muestra**, no cuando se sortea: lo que no se
  *    llegó a ver tiene que poder salir en la partida siguiente.
  *
@@ -27,8 +28,8 @@ export interface Guardado {
   setItem(clave: string, valor: string): void;
 }
 
-/** Cuántos ids guarda cada juego, como mucho. */
-export const TOPE_VISTOS = 400;
+/** Cuántos ids guarda cada juego, como mucho. Entra entero el banco más grande («Más o menos»). */
+export const TOPE_VISTOS = 700;
 
 /** La clave de `localStorage` de un juego. */
 export const claveVistos = (juego: string): string => `arcade.${juego}.vistos`;
@@ -100,11 +101,31 @@ export function recientes<T>(
   return salida;
 }
 
-/** Para `despues` de `armarRonda()`: 1 si el ítem salió hace poco, 0 si puede salir. */
+/**
+ * El turno de cada ítem adentro de su nivel: 0 si nunca salió, 1 si salió hace mucho, 2 si salió
+ * hace poco. Con dos escalones volvía lo visto mientras quedaba banco sin estrenar.
+ */
+export function turnos<T>(
+  banco: readonly T[],
+  vistos: readonly string[],
+  idDe: (item: T) => string,
+  nivelDe?: (item: T) => string,
+): (item: T) => number {
+  const hace = recientes(banco, vistos, idDe, nivelDe);
+  const salieron = new Set(vistos);
+  return (item) => (hace.has(idDe(item)) ? 2 : salieron.has(idDe(item)) ? 1 : 0);
+}
+
+/** Lo que espera cuando se saca de a uno: todo lo visto y, si ya salió todo, la mitad más nueva. */
+export function enEspera<T>(banco: readonly T[], vistos: readonly string[], idDe: (item: T) => string): ReadonlySet<string> {
+  const salieron = new Set(vistos);
+  return banco.some((i) => !salieron.has(idDe(i))) ? salieron : recientes(banco, vistos, idDe);
+}
+
+/** `turnos()` para un banco de preguntas, para el `despues` de `armarRonda()`. */
 export function despuesDe<T extends { readonly id: string; readonly dificultad: string }>(
   banco: readonly T[],
   vistos: readonly string[],
 ): (item: T) => number {
-  const hace = recientes(banco, vistos, (i) => i.id, (i) => i.dificultad);
-  return (item) => (hace.has(item.id) ? 1 : 0);
+  return turnos(banco, vistos, (i) => i.id, (i) => i.dificultad);
 }

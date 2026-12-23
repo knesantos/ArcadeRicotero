@@ -51,7 +51,7 @@ import {
   type Consigna,
   type TemaConDatos,
 } from '../lib/recital/consignas.ts';
-import { abrirMemoria, guardadoDelAparato, recientes } from '../lib/memoria.ts';
+import { abrirMemoria, enEspera, guardadoDelAparato } from '../lib/memoria.ts';
 import { armarLinkRecital, leerRecital, limpiarLugar, LUGAR_DESCAMPADO, LUGAR_OTRO, type RecitalDelLink } from '../lib/desafio.ts';
 import { claseDisco } from '../lib/tema/paleta.ts';
 import { normalizar } from '../lib/texto.ts';
@@ -686,7 +686,7 @@ function renglonConsigna(): string | null {
 
 /** Sortea una consigna que no haya salido hace poco, y la anota: se va a mostrar. */
 function nuevaConsigna(): Consigna {
-  const hace = recientes(CONSIGNAS, memoria.vistos(), (c) => claveConsigna(c.id));
+  const hace = enEspera(CONSIGNAS, memoria.vistos(), (c) => claveConsigna(c.id));
   const c = sortearConsigna(hace, consigna?.id ?? null);
   memoria.anotar(claveConsigna(c.id));
   return c;

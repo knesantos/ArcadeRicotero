@@ -34,7 +34,7 @@
 
 import { armarRonda, contarAciertos } from '../lib/quiz/ronda.ts';
 import { tramo } from '../lib/quiz/tramo.ts';
-import { abrirMemoria, guardadoDelAparato, recientes } from '../lib/memoria.ts';
+import { abrirMemoria, guardadoDelAparato, turnos } from '../lib/memoria.ts';
 import { llaveDeVisto } from '../lib/letra/visto.ts';
 import { botonCorreccion } from './correccion.ts';
 import type { Item, Opcion } from '../lib/letra/banco.ts';
@@ -201,11 +201,10 @@ $('jugar')?.addEventListener('click', arrancar);
 
 function comenzar(): void {
   // Lo que salió hace poco en este teléfono queda atrás en su nivel (`D-111`, `D-113`).
-  const hace = recientes(banco, memoria.vistos(), llaveDeVisto, (item) => item.dificultad);
   // Un verso por tema (`T-532`): el contexto de uno suele traer la respuesta del otro.
   ronda = armarRonda(banco, Math.min(LARGO_RONDA, banco.length), Math.random, {
     grupo: (item) => item.tema.slug,
-    despues: (item) => (hace.has(llaveDeVisto(item)) ? 1 : 0),
+    despues: turnos(banco, memoria.vistos(), llaveDeVisto, (item) => item.dificultad),
   });
   indice = 0;
   elegidas = [];

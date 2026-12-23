@@ -108,6 +108,7 @@ const memoriaDeArranques = abrirMemoria(`${JUEGO}.arranque`, guardadoDelAparato(
 function partidaNueva(): EstadoPartida {
   return nuevaPartida(pozo, {
     recientes: recientes(pozo, memoria.vistos(), (d) => d.id, (d) => `${d.familia}:${grupoDe(d)}`),
+    vistos: new Set(memoria.vistos()),
     arranques: memoriaDeArranques.vistos().slice(-ARRANQUES_QUE_NO_SE_REPITEN) as readonly Familia[],
   });
 }

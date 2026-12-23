@@ -11,7 +11,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { cargarBanco, type BancoCrudo, type Item } from './banco.ts';
 import { llaveDeVisto } from './visto.ts';
-import { abrirMemoria, recientes, type Guardado } from '../memoria.ts';
+import { abrirMemoria, turnos, type Guardado } from '../memoria.ts';
 import { armarRonda, type Jugable } from '../quiz/ronda.ts';
 
 type Verso = Item & Jugable;
@@ -35,10 +35,9 @@ function sesion(semilla: number, rondas: number, conMemoria: boolean): string[][
   const azar = azarSemilla(semilla);
   return Array.from({ length: rondas }, () => {
     const memoria = abrirMemoria('letra', conMemoria ? guardado : null);
-    const hace = recientes(BANCO, memoria.vistos(), llaveDeVisto, (i) => i.dificultad);
     const ronda = armarRonda(BANCO, 8, azar, {
       grupo: (i) => i.tema.slug,
-      despues: (i) => (hace.has(llaveDeVisto(i)) ? 1 : 0),
+      despues: turnos(BANCO, memoria.vistos(), llaveDeVisto, (i) => i.dificultad),
     });
     return ronda.map((i) => {
       const k = llaveDeVisto(i);
@@ -74,5 +73,5 @@ test('D-113: la isla anota el verso al mostrarlo y sortea con la memoria', () =>
   const isla = readFileSync('src/scripts/partida-letra.ts', 'utf-8');
   assert.match(isla, /abrirMemoria\('letra'/);
   assert.match(isla, /memoria\.anotar\(llaveDeVisto\(item\)\)/);
-  assert.match(isla, /despues: \(item\) => \(hace\.has\(llaveDeVisto\(item\)\)/);
+  assert.match(isla, /despues: turnos\(banco, memoria\.vistos\(\), llaveDeVisto/);
 });

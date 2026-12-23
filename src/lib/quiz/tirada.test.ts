@@ -88,8 +88,12 @@ test('en tres partidas completas se ven más de cien preguntas distintas', () =>
   }
 });
 
+test('en cuatro partidas completas sale el banco entero, menos lo que no entra', () => {
+  for (let s = 1; s <= 20; s++) assert.ok(new Set(jugarSeguidas(4, LARGO, s).flat()).size >= BANCO.length - 4, `semilla ${s}`);
+});
+
 test('ninguna pregunta queda afuera para siempre', () => {
-  const vistas = new Set(jugarSeguidas(12, LARGO, 5).flat());
+  const vistas = new Set(jugarSeguidas(5, LARGO, 5).flat());
   const faltan = BANCO.filter((i: Item) => !vistas.has(i.id)).map((i) => i.id);
   assert.deepEqual(faltan, []);
 });
