@@ -192,7 +192,7 @@ export const CONSIGNA = {
   sin: 'Sin consigna',
   dame: 'Dame una consigna',
   cumplida: 'Cumplida.',
-  pendiente: 'Todavía no está.',
+  pendiente: 'Así como está, no la cumple.',
   noCumplida: 'Esta vez quedó afuera.',
   /** El renglón de la noche, de la hoja y del texto que se comparte. */
   deLaNoche: (texto: string) => `Consigna: ${texto}`,
