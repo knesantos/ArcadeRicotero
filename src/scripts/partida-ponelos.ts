@@ -59,10 +59,14 @@ import {
   conjuntosOfrecidos,
   ID_TODOS,
   PREFIJO_SORTEO,
+  ESTANTES,
   type Catalogo,
+  type Estante,
   type Resumen,
 } from '../lib/ponelos/conjuntos.ts';
 import { ELECCION, PARTIDA, LAMINA, IMPRESO } from '../lib/ponelos/copy.ts';
+import { JUEGOS_DE_FILAS, juegoDe, sortearJuego, type JuegoDeFilas } from '../lib/ponelos/juegos-de-filas.ts';
+import { abrirMemoria, guardadoDelAparato, recientes } from '../lib/memoria.ts';
 import { claseDisco } from '../lib/tema/paleta.ts';
 import { rutaFicha } from '../lib/tapa/pasadas.ts';
 import { DISCOS } from '../lib/letra/discos.ts';
@@ -91,6 +95,14 @@ const catalogo = JSON.parse($('catalogo').textContent ?? '{}') as Catalogo & {
 const conAudio = new Set(catalogo.conAudio ?? []);
 const temaPorSlug = new Map(catalogo.temas.map((t) => [t.slug, t]));
 const tituloDeDisco = new Map(catalogo.discos.map((d) => [d.slug, d.titulo]));
+
+/** Lo que ya salió en «Doce al azar» y los juegos de filas que ya se propusieron (`D-118`). */
+const vistosDelSorteo = abrirMemoria('ponelos', guardadoDelAparato());
+const vistosDeFilas = abrirMemoria('ponelos-filas', guardadoDelAparato());
+/** El juego de filas que se está proponiendo, o `null` si ya se usó o se rechazó. */
+let propuesta: JuegoDeFilas | null = null;
+/** El estante de conjuntos que se está mirando en la elección. */
+let estante: Estante = 'siempre';
 
 let conjunto: Conjunto | null = null;
 let reparto: Reparto = [];
@@ -362,11 +374,9 @@ function adornoDeConjunto(r: Resumen): HTMLElement | null {
     const surco = con(`conjunto-surco conjunto-surco--${r.id}`, [el('span', 'conjunto-surco-galleta'), el('span', 'conjunto-surco-pua')]);
     return surco;
   }
-  if (r.id.startsWith(PREFIJO_SORTEO)) {
-    const salieron = armarConjunto(catalogo, r.id)?.fichas.slice(0, 3) ?? [];
-    return con('conjunto-sorteo', salieron.map((f) => tapita(f.disco, 'conjunto-sorteo-tapa')));
-  }
-  return null;
+  // Los sorteados y los de `D-118`: las tapas de los tres primeros discos que traen.
+  const discos = [...new Set(armarConjunto(catalogo, r.id)?.fichas.map((f) => f.disco) ?? [])].slice(0, 3);
+  return con('conjunto-sorteo', discos.map((d) => tapita(d, 'conjunto-sorteo-tapa')));
 }
 
 function pintarEleccion(deLaPila: ReadonlyMap<string, DOMRect> | null = null): void {
@@ -374,7 +384,7 @@ function pintarEleccion(deLaPila: ReadonlyMap<string, DOMRect> | null = null): v
   zonaEleccion.replaceChildren();
   zonaEleccion.append(el('h2', 'eleccion-titulo', ELECCION.titulo));
 
-  const ofrecidos = conjuntosOfrecidos(catalogo);
+  const ofrecidos = conjuntosOfrecidos(catalogo, Math.random, vistosDelSorteo.vistos());
   const lista = el('ul', 'conjuntos');
   let orden = 0;
 
@@ -395,10 +405,18 @@ function pintarEleccion(deLaPila: ReadonlyMap<string, DOMRect> | null = null): v
    * Los que cruzan discos: tarjetas, cada una con su dibujo. "Todos los temas" va primero y a
    * lo ancho, con los diez discos parados; los demás van de a dos por renglón.
    */
-  for (const r of ofrecidos.filter((o) => !o.disco)) {
+  const todos = ofrecidos.filter((o) => o.id === ID_TODOS);
+  const enEstante = ofrecidos.filter((o) => !o.disco && o.id !== ID_TODOS && o.estante === estante);
+  // Las tarjetas van de a dos: si sobra una, la última ocupa el renglón.
+  const medias = enEstante.filter((o) => !o.id.startsWith(PREFIJO_SORTEO));
+  const suelta = medias.length % 2 === 1 ? medias[medias.length - 1]!.id : null;
+  for (const r of [...todos, ...enEstante]) {
     const entero = r.id === ID_TODOS;
     const sorteo = r.id.startsWith(PREFIJO_SORTEO);
-    const li = entrar(el('li', entero ? 'conjuntos-todos' : sorteo ? 'conjuntos-sorteo' : undefined), orden++);
+    const li = entrar(
+      el('li', entero ? 'conjuntos-todos' : sorteo || r.id === suelta ? 'conjuntos-sorteo' : undefined),
+      orden++,
+    );
     const b = boton(['conjunto', entero ? 'conjunto--todos' : sorteo ? 'conjunto--sorteo' : 'conjunto--media'].join(' '), '', () =>
       abrir(r.id, null, null, false, b),
     );
@@ -416,6 +434,8 @@ function pintarEleccion(deLaPila: ReadonlyMap<string, DOMRect> | null = null): v
 
     li.append(b);
     lista.append(li);
+    // Los estantes van debajo de "Todos los temas": uno a la vez, y la pantalla no se alarga.
+    if (entero) lista.append(pintarEstantes(orden++));
   }
   zonaEleccion.append(lista);
 
@@ -457,6 +477,25 @@ function pintarEleccion(deLaPila: ReadonlyMap<string, DOMRect> | null = null): v
   mostrar(zonaEleccion);
   enfocarTitulo(zonaEleccion, '.eleccion-titulo');
   if (deLaPila) repartirLaPila(deLaPila);
+}
+
+/** Las teclas de los estantes: cambian qué conjuntos se ven (`D-118`). */
+function pintarEstantes(orden: number): HTMLLIElement {
+  const li = entrar(el('li', 'conjuntos-estantes'), orden);
+  li.setAttribute('role', 'group');
+  li.setAttribute('aria-label', ELECCION.estantesAria);
+  for (const cual of ESTANTES) {
+    const b = boton('estante', ELECCION.estantes[cual], () => {
+      if (estante === cual) return;
+      estante = cual;
+      pintarEleccion();
+      zonaEleccion.querySelector<HTMLElement>(`.estante[data-estante="${cual}"]`)?.focus({ preventScroll: true });
+    });
+    b.dataset.estante = cual;
+    b.setAttribute('aria-pressed', String(estante === cual));
+    li.append(b);
+  }
+  return li;
 }
 
 /** Dónde está cada tapa de la pila de la portada, para repartirla desde ahí. */
@@ -567,6 +606,9 @@ function abrir(
   reparto = base ? ajustarAFilas(base, nombres.length) : vacio(c.fichas.length);
   mazo = armarMazo(reparto);
   compartida = deAfuera;
+  // Lo que salió en el sorteo queda anotado; y con el tablero en blanco se proponen filas.
+  if (id.startsWith(PREFIJO_SORTEO)) for (const f of c.fichas) vistosDelSorteo.anotar(f.slug);
+  propuesta = !deAfuera && restan(reparto) === reparto.length ? proponerFilas() : null;
   enMano = null;
   editando = false;
   viendoMazo = false;
@@ -994,12 +1036,74 @@ function deshacerJugada(): void {
   for (const i of [...vuelven].reverse()) mazo = alFrente(mazo, i);
   enMano = null;
   recien = null;
-  if (cambiaronLasFilas) guardarFilas();
+  // Un juego de filas propuesto no pisa las filas propias guardadas.
+  if (cambiaronLasFilas && !juegoDe(nombres)) guardarFilas();
   focoSelector = historia.length > 0 ? '[data-herramienta="deshacer"]' : '.reparto-boton';
   pintarTablero();
   guardar();
   decir(PARTIDA.deshiciste, false);
   seguirEscuchando();
+}
+
+/* ---- Los juegos de filas (`D-118`) ---- */
+
+/** Sortea un juego de filas que no haya salido hace poco, y lo anota: se va a mostrar. */
+function proponerFilas(): JuegoDeFilas {
+  const hace = recientes(JUEGOS_DE_FILAS, vistosDeFilas.vistos(), (j) => j.id);
+  const juego = sortearJuego(hace, nombres);
+  vistosDeFilas.anotar(juego.id);
+  return juego;
+}
+
+/**
+ * Cambia las filas por las de un juego. No se guardan como filas propias: valen para este
+ * conjunto, y el próximo vuelve a abrir con las del jugador o las de siempre.
+ */
+function usarFilas(juego: JuegoDeFilas): void {
+  anotar();
+  nombres = [...juego.filas];
+  reparto = ajustarAFilas(reparto, nombres.length);
+  mazo = sincronizar(mazo, reparto);
+  desplegadas.clear();
+  propuesta = null;
+  enMano = null;
+  recien = null;
+  focoSelector = editando ? '.fila-nombre' : '.reparto-boton';
+  pintarTablero();
+  guardar();
+  decir(PARTIDA.usasteFilas(juego.filas.join(', ')), false);
+  for (const sello of zonaTablero.querySelectorAll('.fila-sello')) estampar(sello);
+  sonarEfecto('sello');
+}
+
+/** La propuesta, arriba de las filas, solo mientras no haya nada puesto. Ignorarla es jugar. */
+function pintarPropuesta(): HTMLElement | null {
+  const juego = propuesta;
+  if (!juego || editando || compartida || restan(reparto) !== reparto.length) return null;
+  const caja = el('div', 'propuesta');
+  caja.append(el('p', 'propuesta-sello', PARTIDA.filasDeEstaVez));
+  const nombresDeJuego = el('ul', 'propuesta-filas');
+  for (const f of juego.filas) nombresDeJuego.append(el('li', undefined, f));
+  const teclas = el('div', 'propuesta-teclas');
+  teclas.append(boton('herramienta herramienta--activa propuesta-usar', PARTIDA.usalas, () => usarFilas(juego)));
+  teclas.append(
+    boton('herramienta propuesta-otra', PARTIDA.otrasFilas, () => {
+      propuesta = proponerFilas();
+      focoSelector = '.propuesta-otra';
+      pintarTablero();
+      decir(PARTIDA.propusiste(propuesta.filas.join(', ')), false);
+    }),
+  );
+  teclas.append(
+    boton('herramienta', PARTIDA.noGracias, () => {
+      propuesta = null;
+      focoSelector = '.reparto-boton';
+      pintarTablero();
+      decir(PARTIDA.dejasteAsi, false);
+    }),
+  );
+  caja.append(nombresDeJuego, teclas);
+  return caja;
 }
 
 /* ---- Las filas propias (`D-69`) ---- */
@@ -1254,6 +1358,7 @@ function pintarFilas(c: Conjunto): HTMLElement {
     const sumar = boton('secundario', PARTIDA.sumaFila, sumarFila);
     sumar.disabled = !entraOtraFila(nombres.length);
     pie.append(sumar);
+    pie.append(boton('secundario', PARTIDA.sorteaFilas, () => usarFilas(proponerFilas())));
     const siempre = boton('secundario', PARTIDA.deSiempre, volverASiempre);
     siempre.disabled = sonLasDeSiempre(nombres);
     pie.append(siempre);
@@ -1560,13 +1665,16 @@ function pintarTablero(llega: { readonly fila: number; readonly otra: number | n
   const ruidos = armarInterruptorDeRuidos({ apagar: PARTIDA.ruidosTecla, prender: PARTIDA.ruidosTecla });
   ruidos.classList.add('ruidos-tecla');
   cab.append(ruidos);
+  if (c.fuente) cab.append(el('p', 'tablero-fuente', c.fuente));
   if (compartida) cab.append(el('p', 'lista--compartida', PARTIDA.llegoCompartida));
   const herramientas = pintarHerramientas();
 
+  const propone = pintarPropuesta();
+  const arriba = propone ? [cab, herramientas, propone] : [cab, herramientas];
   if (filasQueQuedan) {
-    filasQueQuedan.before(cab, herramientas);
+    filasQueQuedan.before(...arriba);
   } else {
-    zonaTablero.append(cab, herramientas);
+    zonaTablero.append(...arriba);
     zonaTablero.append(pintarFilas(c));
   }
   zonaTablero.append(pintarMazo());
@@ -1623,7 +1731,7 @@ function temasConAudioDe(disco: string): readonly { readonly slug: string; reado
 
 /** ¿Esta ficha tiene algo que sonar? Un tema con recorte, o un disco con algún tema que lo tenga. */
 function puedeSonar(f: Ficha): boolean {
-  return esTema(f) ? conAudio.has(f.slug) : temasConAudioDe(f.disco).length > 0;
+  return esTema(f) ? conAudio.has(f.tema ?? f.slug) : temasConAudioDe(f.disco).length > 0;
 }
 
 /**
@@ -1631,7 +1739,10 @@ function puedeSonar(f: Ficha): boolean {
  * mismo dos veces seguidas, así "Escuchá otro" trae otro de verdad.
  */
 function queSuena(f: Ficha): { readonly slug: string; readonly titulo: string } | null {
-  if (esTema(f)) return conAudio.has(f.slug) ? { slug: f.slug, titulo: f.titulo } : null;
+  if (esTema(f)) {
+    const slug = f.tema ?? f.slug;
+    return conAudio.has(slug) ? { slug, titulo: temaPorSlug.get(slug)?.titulo ?? f.titulo } : null;
+  }
   const temas = temasConAudioDe(f.disco);
   if (temas.length === 0) return null;
   const otros = temas.length > 1 ? temas.filter((t) => t.slug !== temaSonando?.slug) : temas;
