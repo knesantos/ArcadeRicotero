@@ -88,8 +88,8 @@ export interface Catalogo {
 }
 
 /** En qué estante de la elección va un conjunto (`D-118`). */
-export type Estante = 'siempre' | 'suena' | 'dicen';
-export const ESTANTES: readonly Estante[] = ['siempre', 'suena', 'dicen'];
+export type Estante = 'siempre' | 'suena' | 'dicen' | 'bestiario';
+export const ESTANTES: readonly Estante[] = ['siempre', 'suena', 'dicen', 'bestiario'];
 
 /** Los conjuntos derivados de datos, con su estante, en el orden en que se ofrecen. */
 export const DERIVADOS = [
@@ -97,8 +97,9 @@ export const DERIVADOS = [
   { id: 'raros', estante: 'suena' },
   { id: 'largos', estante: 'suena' },
   { id: 'cortos', estante: 'suena' },
+  { id: 'bestiario', estante: 'bestiario' },
   { id: 'bichos', estante: 'dicen' },
-  { id: 'personajes', estante: 'dicen' },
+  { id: 'personajes', estante: 'bestiario' },
   { id: 'lugares', estante: 'dicen' },
 ] as const satisfies readonly { readonly id: string; readonly estante: Estante }[];
 
@@ -277,8 +278,37 @@ function temasDerivados(cat: Catalogo, id: IdDerivado): readonly TemaDelCatalogo
     case 'lugares':
       return todos.filter((t) => nombraLugar(t.titulo));
     case 'personajes':
+    case 'bestiario':
       return [];
   }
+}
+
+/** El dibujo chico de una ficha del bestiario, impreso por `scripts/miniaturas-bestiario.mjs`. */
+export const miniaturaDe = (id: string): string => `/bestiario-mini/${id}.webp`;
+
+/**
+ * El prefijo de «Doce del bestiario». Detrás va cuántas fichas tenía el bestiario y la semilla
+ * (`bz122-a1b2c3`): el sorteo se hace sobre esas primeras, así el link sigue trayendo las mismas
+ * doce cuando se sume un bicho **al final** del archivo.
+ */
+export const PREFIJO_BESTIAS = 'bz';
+
+/** ¿Es un conjunto de fichas del bestiario? Tiene sus propios juegos de filas. */
+export const esDelBestiario = (id: string): boolean =>
+  id === 'bestiario' || id === 'personajes' || id.startsWith(PREFIJO_BESTIAS);
+
+/** La ficha de un bicho: su nombre, su dibujo y, si sale en un tema, de cuál. */
+function fichaDeBestia(cat: Catalogo, b: BestiaDelCatalogo): Ficha {
+  const t = cat.temas.find((x) => x.slug === b.tema);
+  return {
+    slug: b.id,
+    titulo: b.nombre,
+    disco: t?.disco ?? '',
+    pie: t?.titulo ?? CONJUNTOS.bestiario.sinTema,
+    imagen: null,
+    miniatura: miniaturaDe(b.id),
+    ...(t ? { tema: t.slug } : {}),
+  };
 }
 
 /** Los personajes del bestiario, ordenados por el tema en el que viven. */
@@ -286,8 +316,21 @@ function fichasDePersonajes(cat: Catalogo): Ficha[] {
   return todosLosTemas(cat).flatMap((t) =>
     (cat.bestias ?? [])
       .filter((b) => b.clase === 'personaje' && b.tema === t.slug)
-      .map((b) => ({ slug: b.id, titulo: b.nombre, disco: t.disco, pie: t.titulo, imagen: null, tema: t.slug })),
+      .map((b) => fichaDeBestia(cat, b)),
   );
+}
+
+/**
+ * El bestiario entero, por el tema en el que vive cada ficha y, al final, las que no viven en
+ * ninguno (la silla vacía y la fuente de buñuelos): sin disco, así que no visten ninguno.
+ */
+function fichasDelBestiario(cat: Catalogo): Ficha[] {
+  const bestias = cat.bestias ?? [];
+  const temas = todosLosTemas(cat);
+  const conTema = temas.flatMap((t) => bestias.filter((b) => b.tema === t.slug));
+  const puestas = new Set(conTema.map((b) => b.id));
+  const sueltas = bestias.filter((b) => !puestas.has(b.id));
+  return [...conTema, ...sueltas].map((b) => fichaDeBestia(cat, b));
 }
 
 /**
@@ -339,7 +382,9 @@ export function armarConjunto(cat: Catalogo, id: string): Conjunto | null {
     const fichas =
       derivado === 'personajes'
         ? fichasDePersonajes(cat)
-        : temasDerivados(cat, derivado).map((t) => fichaDeTema(cat, t, true));
+        : derivado === 'bestiario'
+          ? fichasDelBestiario(cat)
+          : temasDerivados(cat, derivado).map((t) => fichaDeTema(cat, t, true));
     if (fichas.length === 0) return null;
     const c = CONJUNTOS[derivado];
     const conFuente = derivado === 'tocados' || derivado === 'raros';
@@ -373,6 +418,17 @@ export function armarConjunto(cat: Catalogo, id: string): Conjunto | null {
     };
   }
 
+  const bz = /^bz(\d{2,3})-[a-z0-9]{6}$/.exec(id);
+  if (bz) {
+    const n = Number(bz[1]);
+    const bestias = cat.bestias ?? [];
+    if (n < LARGO_SORTEO || n > bestias.length) return null;
+    const fichas = barajar(bestias.slice(0, n), azarDeSemilla(id))
+      .slice(0, LARGO_SORTEO)
+      .map((b) => fichaDeBestia(cat, b));
+    return { id, nombre: CONJUNTOS.doceBestias.nombre, bajada: CONJUNTOS.doceBestias.bajada, formato: 'titulo', fichas };
+  }
+
   const disco = discoDeId(id);
   if (disco) {
     const fichas = temasDe(cat, disco).map((t) => fichaDeTema(cat, t, false));
@@ -402,9 +458,10 @@ export function semillaSinRepetir(
   cat: Catalogo,
   vistos: readonly string[],
   rnd: () => number = Math.random,
+  otra: () => string = () => semillaNueva(rnd),
 ): string {
   const hace = new Set(vistos.slice(-LARGO_SORTEO * SORTEOS_SIN_REPETIR));
-  let mejor = semillaNueva(rnd);
+  let mejor = otra();
   if (hace.size === 0) return mejor;
   let menos = Infinity;
   let id = mejor;
@@ -415,7 +472,7 @@ export function semillaSinRepetir(
       menos = repetidos;
     }
     if (menos === 0) break;
-    id = semillaNueva(rnd);
+    id = otra();
   }
   return mejor;
 }
@@ -441,6 +498,11 @@ export function conjuntosOfrecidos(
   // "Todos los temas" va primero: es el conjunto entero, y el que se pidió por nombre.
   for (const id of [ID_TODOS, 'discos', 'tapas', 'abren', 'cierran']) sumar(id, 'siempre');
   sumar(semillaSinRepetir(cat, vistos, rnd), 'siempre');
+  const n = cat.bestias?.length ?? 0;
+  if (n >= LARGO_SORTEO) {
+    const otra = (): string => `${PREFIJO_BESTIAS}${n}-${semillaNueva(rnd).slice(PREFIJO_SORTEO.length)}`;
+    sumar(semillaSinRepetir(cat, vistos, rnd, otra), 'bestiario');
+  }
   for (const d of DERIVADOS) sumar(d.id, d.estante);
   for (const d of DISCOS) sumar(idDeDisco(d), 'siempre', d);
   return salida;

@@ -14052,7 +14052,6 @@ html.incrustado .pila {
 /* Los estantes (`D-118`): sellos de goma, el elegido lleno de tinta. */
 .conjuntos-estantes {
   display: flex;
-  flex-wrap: wrap;
   gap: 5px;
   margin-top: var(--espacio-1);
 }
@@ -14060,7 +14059,7 @@ html.incrustado .pila {
 .estante {
   flex: 1 1 auto;
   min-height: var(--toque-min);
-  padding: 2px 6px;
+  padding: 2px 4px;
   background: transparent;
   color: var(--texto);
   border: var(--linea) solid var(--borde);
@@ -14102,20 +14101,22 @@ html.incrustado .pila {
 }
 
 .propuesta-filas {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px var(--espacio-1);
   margin: 0 0 var(--espacio-1);
-  padding: 0;
-  list-style: none;
   font-family: var(--fuente-rotulada);
   font-size: 0.85rem;
+  text-transform: uppercase;
 }
 
-.propuesta-filas li {
-  padding: 1px 8px;
-  border: var(--linea) solid var(--borde);
-  border-radius: 3px;
+/* El bicho va entero sobre un papel claro: recortado o sobre la tinta de fondo no se ve. */
+img.pieza-tapa.pieza-bicho,
+img.carta-tapa.carta-bicho {
+  object-fit: contain;
+  background: var(--texto);
+}
+
+.pieza .pieza-tapa--mini.pieza-bicho {
+  width: 56px;
+  height: 56px;
 }
 
 .propuesta-teclas {

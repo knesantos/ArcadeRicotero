@@ -59,13 +59,15 @@ import {
   conjuntosOfrecidos,
   ID_TODOS,
   PREFIJO_SORTEO,
+  PREFIJO_BESTIAS,
+  esDelBestiario,
   ESTANTES,
   type Catalogo,
   type Estante,
   type Resumen,
 } from '../lib/ponelos/conjuntos.ts';
 import { ELECCION, PARTIDA, LAMINA, IMPRESO } from '../lib/ponelos/copy.ts';
-import { JUEGOS_DE_FILAS, juegoDe, sortearJuego, type JuegoDeFilas } from '../lib/ponelos/juegos-de-filas.ts';
+import { JUEGOS_DE_FILAS, JUEGOS_DEL_BESTIARIO, juegoDe, sortearJuego, type JuegoDeFilas } from '../lib/ponelos/juegos-de-filas.ts';
 import { abrirMemoria, guardadoDelAparato, recientes } from '../lib/memoria.ts';
 import { claseDisco } from '../lib/tema/paleta.ts';
 import { rutaFicha } from '../lib/tapa/pasadas.ts';
@@ -374,7 +376,9 @@ function adornoDeConjunto(r: Resumen): HTMLElement | null {
     const surco = con(`conjunto-surco conjunto-surco--${r.id}`, [el('span', 'conjunto-surco-galleta'), el('span', 'conjunto-surco-pua')]);
     return surco;
   }
-  // Los sorteados y los de `D-118`: las tapas de los tres primeros discos que traen.
+  // Los de `D-118` van sin dibujo: las mismas tres tapas en cada tarjeta cargaban y no decían nada.
+  if (!r.id.startsWith(PREFIJO_SORTEO)) return null;
+  // El sorteado: las tapas de los tres primeros discos que trae.
   const discos = [...new Set(armarConjunto(catalogo, r.id)?.fichas.map((f) => f.disco) ?? [])].slice(0, 3);
   return con('conjunto-sorteo', discos.map((d) => tapita(d, 'conjunto-sorteo-tapa')));
 }
@@ -408,11 +412,11 @@ function pintarEleccion(deLaPila: ReadonlyMap<string, DOMRect> | null = null): v
   const todos = ofrecidos.filter((o) => o.id === ID_TODOS);
   const enEstante = ofrecidos.filter((o) => !o.disco && o.id !== ID_TODOS && o.estante === estante);
   // Las tarjetas van de a dos: si sobra una, la última ocupa el renglón.
-  const medias = enEstante.filter((o) => !o.id.startsWith(PREFIJO_SORTEO));
+  const medias = enEstante.filter((o) => !o.id.startsWith(PREFIJO_SORTEO) && !o.id.startsWith(PREFIJO_BESTIAS));
   const suelta = medias.length % 2 === 1 ? medias[medias.length - 1]!.id : null;
   for (const r of [...todos, ...enEstante]) {
     const entero = r.id === ID_TODOS;
-    const sorteo = r.id.startsWith(PREFIJO_SORTEO);
+    const sorteo = r.id.startsWith(PREFIJO_SORTEO) || r.id.startsWith(PREFIJO_BESTIAS);
     const li = entrar(
       el('li', entero ? 'conjuntos-todos' : sorteo || r.id === suelta ? 'conjuntos-sorteo' : undefined),
       orden++,
@@ -601,14 +605,16 @@ function abrir(
   variosDiscos = new Set(c.fichas.map((f) => f.disco)).size > 1;
   const propia = casillas === null && !deAfuera ? partidaDe(id) : null;
   const seguir = propia && aMedias(propia) ? propia : null;
-  nombres = [...(filas ?? seguir?.filas ?? filasGuardadas() ?? nombresDeSiempre())];
+  // Un tablero del bestiario abre con filas de bichos: las de temas («En el pogo») no le hablan.
+  const bichos = !deAfuera && esDelBestiario(id);
+  nombres = [...(filas ?? seguir?.filas ?? (bichos ? proponerFilas().filas : (filasGuardadas() ?? nombresDeSiempre())))];
   const base = casillas ?? seguir?.casillas ?? null;
   reparto = base ? ajustarAFilas(base, nombres.length) : vacio(c.fichas.length);
   mazo = armarMazo(reparto);
   compartida = deAfuera;
   // Lo que salió en el sorteo queda anotado; y con el tablero en blanco se proponen filas.
-  if (id.startsWith(PREFIJO_SORTEO)) for (const f of c.fichas) vistosDelSorteo.anotar(f.slug);
-  propuesta = !deAfuera && restan(reparto) === reparto.length ? proponerFilas() : null;
+  if (id.startsWith(PREFIJO_SORTEO) || id.startsWith(PREFIJO_BESTIAS)) for (const f of c.fichas) vistosDelSorteo.anotar(f.slug);
+  propuesta = !deAfuera && !bichos && restan(reparto) === reparto.length ? proponerFilas() : null;
   enMano = null;
   editando = false;
   viendoMazo = false;
@@ -697,6 +703,14 @@ function pintarFicha(indice: number, ficha: Ficha, fila: number, alTocar: () => 
     img.decoding = 'async';
     img.width = 160;
     img.height = 160;
+    b.append(img);
+  } else if (ficha.miniatura) {
+    // El bicho al lado del nombre. Diferida: son hasta ciento veintidós.
+    const img = el('img', 'pieza-tapa pieza-tapa--mini pieza-bicho');
+    img.src = ficha.miniatura;
+    img.alt = '';
+    img.loading = 'lazy';
+    img.decoding = 'async';
     b.append(img);
   } else if (variosDiscos && esTema(ficha)) {
     // Un tema de un conjunto que cruza discos lleva la tapita del suyo (ronda 2 de la pulida):
@@ -1049,8 +1063,9 @@ function deshacerJugada(): void {
 
 /** Sortea un juego de filas que no haya salido hace poco, y lo anota: se va a mostrar. */
 function proponerFilas(): JuegoDeFilas {
-  const hace = recientes(JUEGOS_DE_FILAS, vistosDeFilas.vistos(), (j) => j.id);
-  const juego = sortearJuego(hace, nombres);
+  const juegos = conjunto && esDelBestiario(conjunto.id) ? JUEGOS_DEL_BESTIARIO : JUEGOS_DE_FILAS;
+  const hace = recientes(juegos, vistosDeFilas.vistos(), (j) => j.id);
+  const juego = sortearJuego(hace, nombres, Math.random, juegos);
   vistosDeFilas.anotar(juego.id);
   return juego;
 }
@@ -1082,8 +1097,7 @@ function pintarPropuesta(): HTMLElement | null {
   if (!juego || editando || compartida || restan(reparto) !== reparto.length) return null;
   const caja = el('div', 'propuesta');
   caja.append(el('p', 'propuesta-sello', PARTIDA.filasDeEstaVez));
-  const nombresDeJuego = el('ul', 'propuesta-filas');
-  for (const f of juego.filas) nombresDeJuego.append(el('li', undefined, f));
+  const nombresDeJuego = el('p', 'propuesta-filas', juego.filas.join(' · '));
   const teclas = el('div', 'propuesta-teclas');
   teclas.append(boton('herramienta herramienta--activa propuesta-usar', PARTIDA.usalas, () => usarFilas(juego)));
   teclas.append(
@@ -1092,14 +1106,6 @@ function pintarPropuesta(): HTMLElement | null {
       focoSelector = '.propuesta-otra';
       pintarTablero();
       decir(PARTIDA.propusiste(propuesta.filas.join(', ')), false);
-    }),
-  );
-  teclas.append(
-    boton('herramienta', PARTIDA.noGracias, () => {
-      propuesta = null;
-      focoSelector = '.reparto-boton';
-      pintarTablero();
-      decir(PARTIDA.dejasteAsi, false);
     }),
   );
   caja.append(nombresDeJuego, teclas);
@@ -1372,12 +1378,13 @@ function pintarFilas(c: Conjunto): HTMLElement {
 /** La tapa que acompaña a la carta: la del dibujo, o la del disco de un tema. */
 function tapaDeLaCarta(f: Ficha): string | null {
   if (conjunto?.formato === 'tapa') return f.imagen;
+  if (f.miniatura) return f.miniatura;
   return esTema(f) ? rutaFicha(f.disco) : null;
 }
 
 /** El renglón chico de la carta: el disco y la pista de un tema, o el año de un disco. */
 function pieDeLaCarta(f: Ficha): string {
-  const tema = esTema(f) ? temaPorSlug.get(f.slug) : undefined;
+  const tema = !f.miniatura && esTema(f) ? temaPorSlug.get(f.slug) : undefined;
   if (!tema) return f.pie;
   return PARTIDA.pieDeTema(tituloDeDisco.get(tema.disco) ?? tema.disco, String(tema.pista));
 }
@@ -1428,7 +1435,7 @@ function pintarCarta(i: number): HTMLElement {
   funda.append(vinilo);
   const tapa = tapaDeLaCarta(f);
   if (tapa) {
-    const img = el('img', 'carta-tapa');
+    const img = el('img', f.miniatura ? 'carta-tapa carta-bicho' : 'carta-tapa');
     img.src = tapa;
     img.alt = '';
     img.decoding = 'async';
@@ -1731,7 +1738,7 @@ function temasConAudioDe(disco: string): readonly { readonly slug: string; reado
 
 /** ¿Esta ficha tiene algo que sonar? Un tema con recorte, o un disco con algún tema que lo tenga. */
 function puedeSonar(f: Ficha): boolean {
-  return esTema(f) ? conAudio.has(f.tema ?? f.slug) : temasConAudioDe(f.disco).length > 0;
+    return esTema(f) ? conAudio.has(f.tema ?? (f.miniatura ? '' : f.slug)) : temasConAudioDe(f.disco).length > 0;
 }
 
 /**
@@ -1740,7 +1747,8 @@ function puedeSonar(f: Ficha): boolean {
  */
 function queSuena(f: Ficha): { readonly slug: string; readonly titulo: string } | null {
   if (esTema(f)) {
-    const slug = f.tema ?? f.slug;
+    // Un bicho que no sale en ningún tema no suena, aunque se llame como uno.
+    const slug = f.tema ?? (f.miniatura ? '' : f.slug);
     return conAudio.has(slug) ? { slug, titulo: temaPorSlug.get(slug)?.titulo ?? f.titulo } : null;
   }
   const temas = temasConAudioDe(f.disco);

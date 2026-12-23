@@ -1,10 +1,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, statSync } from 'node:fs';
 
 import { leerDuraciones, slugDeTitulo } from '../letra/temas.ts';
 import { FICHAS } from '../cancionero/banco.ts';
-import { limpiarNombreFila } from '../desafio.ts';
+import { limpiarNombreFila, empaquetarReparto, desempaquetarReparto } from '../desafio.ts';
 import {
   armarConjunto,
   conjuntosOfrecidos,
@@ -13,7 +13,7 @@ import {
   type Catalogo,
 } from './conjuntos.ts';
 import { vecesPorSlug, masFiguran, nombraLugar, RARO_HASTA } from './datos.ts';
-import { JUEGOS_DE_FILAS, juegoDe, sortearJuego } from './juegos-de-filas.ts';
+import { JUEGOS_DE_FILAS, JUEGOS_DEL_BESTIARIO, juegoDe, sortearJuego } from './juegos-de-filas.ts';
 
 const json = (nombre: string) => JSON.parse(readFileSync(new URL(`../../data/${nombre}`, import.meta.url), 'utf8'));
 const veces = vecesPorSlug(json('setlistfm.json').conteo.temas);
@@ -33,7 +33,7 @@ function azarFijo(semilla = 1): () => number {
   return () => ((n = (n * 1103515245 + 12345) % 2147483648) / 2147483648);
 }
 
-const DERIVADOS = ['tocados', 'raros', 'largos', 'cortos', 'bichos', 'personajes', 'lugares'] as const;
+const DERIVADOS = ['tocados', 'raros', 'largos', 'cortos', 'bestiario', 'bichos', 'personajes', 'lugares'] as const;
 const slugs = (id: string): string[] => armarConjunto(CAT, id)!.fichas.map((f) => f.slug);
 
 test('D-118: los conjuntos nuevos se ofrecen, se reparten y no repiten ficha', () => {
@@ -42,8 +42,44 @@ test('D-118: los conjuntos nuevos se ofrecen, se reparten y no repiten ficha', (
     const c = ofrecidos.get(id);
     assert.ok(c, `no se ofrece ${id}`);
     assert.notEqual(c.estante, 'siempre');
-    assert.ok(c.cuantas >= 8 && c.cuantas <= 120, `${id}: ${c.cuantas}`);
+    assert.ok(c.cuantas >= 8 && c.cuantas <= 160, `${id}: ${c.cuantas}`);
     assert.equal(new Set(slugs(id)).size, c.cuantas, `${id} repite fichas`);
+  }
+});
+
+test('D-118: «Todo el bestiario» trae todas las fichas y entra en un link', () => {
+  assert.equal(slugs('bestiario').length, CAT.bestias!.length);
+  const carga = empaquetarReparto(slugs('bestiario').map(() => 4));
+  assert.equal(desempaquetarReparto(carga, CAT.bestias!.length)?.length, CAT.bestias!.length);
+});
+
+test('D-118: cada ficha del bestiario tiene su miniatura impresa, y no pesan más de 1 MB', () => {
+  let peso = 0;
+  for (const f of armarConjunto(CAT, 'bestiario')!.fichas) {
+    peso += statSync(new URL(`../../../public${f.miniatura}`, import.meta.url)).size;
+  }
+  assert.ok(peso < 1024 * 1024, `${peso} bytes`);
+});
+
+test('D-118: «Doce del bestiario» no cambia si se suma un bicho al final', () => {
+  const n = CAT.bestias!.length;
+  const id = `bz${n}-abc123`;
+  const antes = slugs(id);
+  assert.equal(antes.length, 12);
+  const crecido = { ...CAT, bestias: [...CAT.bestias!, { id: 'nuevo', nombre: 'Nuevo', clase: 'bestia' }] };
+  assert.deepEqual(armarConjunto(crecido, id)!.fichas.map((f) => f.slug), antes);
+  assert.equal(armarConjunto(CAT, `bz${n + 1}-abc123`), null);
+});
+
+test('D-118: las filas de bichos y las de temas no se mezclan', () => {
+  const temas = new Set(JUEGOS_DE_FILAS.map((j) => j.id));
+  for (const j of JUEGOS_DEL_BESTIARIO) {
+    assert.ok(!temas.has(j.id), j.id);
+    for (const f of j.filas) assert.equal(limpiarNombreFila(f), f);
+  }
+  for (let i = 0; i < 20; i++) {
+    assert.match(sortearJuego(new Set(), [], Math.random, JUEGOS_DEL_BESTIARIO).id, /^b-/);
+    assert.doesNotMatch(sortearJuego(new Set(), []).id, /^b-/);
   }
 });
 
@@ -75,6 +111,7 @@ test('D-118: las huellas de los conjuntos derivados no cambian sin querer', () =
     raros: '22:636c7e7e',
     largos: '12:91350ab6',
     cortos: '12:f5c7d487',
+    bestiario: '122:aaa598cb',
     bichos: '38:4a89f30d',
     personajes: '50:84cb158e',
     lugares: '11:bfa49b9a',

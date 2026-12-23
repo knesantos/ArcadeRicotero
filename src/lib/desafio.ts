@@ -320,12 +320,12 @@ export const BITS_POR_FICHA = 3;
 export const VERSION_REPARTO = 1;
 
 /**
- * El techo de fichas de un reparto (`ADR-06.4`, paso 5). 120 son 45 bytes y 60 caracteres
- * de carga: el conjunto más grande que este juego puede llegar a tener —los 105 temas—
+ * El techo de fichas de un reparto (`ADR-06.4`, paso 5). 160 son 60 bytes y 80 caracteres
+ * de carga: el conjunto más grande de este juego —el bestiario entero, 122 (`D-118`)—
  * entra con lugar de sobra. Existe para que una carga inventada no haga trabajar al
  * navegador de balde.
  */
-export const MAX_ITEMS_REPARTO = 120;
+export const MAX_ITEMS_REPARTO = 160;
 
 /**
  * La casilla más alta que se puede **escribir** hoy: la cuarta fila.
@@ -531,7 +531,7 @@ export function leerReparto(
   const [version, conjunto, carga] = partes as [string, string, string];
   if (version !== String(VERSION_REPARTO) && version !== String(VERSION_REPARTO_CON_FILAS)) return null;
   if (!CONJUNTO.test(conjunto)) return null;
-  // 120 fichas son 45 bytes, y 45 bytes son 60 caracteres. El largo exacto lo decide el
+  // 160 fichas son 60 bytes, y 60 bytes son 80 caracteres. El largo exacto lo decide el
   // conjunto un par de lineas mas abajo; esto solo acota lo que se mira.
   if (!/^[A-Za-z0-9_-]{1,80}$/.test(carga)) return null;
 

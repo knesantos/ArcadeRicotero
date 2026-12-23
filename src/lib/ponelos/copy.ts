@@ -54,7 +54,7 @@ export const ELECCION = {
    */
   batea: 'Disco por disco',
   /** Los estantes de conjuntos (`D-118`): se ve uno por vez. Registro 3. */
-  estantes: { siempre: 'De siempre', suena: 'Por cómo suenan', dicen: 'Por lo que dicen' },
+  estantes: { siempre: 'Clásicos', suena: 'Sonido', dicen: 'Letra', bestiario: 'Bestiario' },
   estantesAria: 'Qué estante mirás',
   /**
    * El nombre accesible de cada disco de la batea. La tapa se mira, pero el nombre se dice:
@@ -130,6 +130,8 @@ export const CONJUNTOS = {
   },
   largos: { nombre: 'Los más largos', bajada: 'Doce que no se terminan más.' },
   cortos: { nombre: 'Los más cortos', bajada: 'Doce que se van antes de agarrarlos.' },
+  doceBestias: { nombre: 'Doce del bestiario', bajada: 'Salen de la jaula de a doce.' },
+  bestiario: { nombre: 'Todo el bestiario', bajada: 'Bichos, gente y fierros, todos juntos.', sinTema: 'El galpón' },
   bichos: { nombre: 'Los que tienen bicho', bajada: 'Temas donde anda un animal del bestiario.' },
   personajes: { nombre: 'Los personajes', bajada: 'La gente del bestiario, con nombre y todo.' },
   lugares: { nombre: 'Los que nombran un lugar', bajada: 'Títulos con dirección: andá poniéndolos.' },
@@ -259,13 +261,11 @@ export const PARTIDA = {
   /* ---- Los juegos de filas (`D-118`) ---- */
 
   /** El sello del juego de filas que se propone. Registro 3. */
-  filasDeEstaVez: 'FILAS PARA ESTA VEZ',
+  filasDeEstaVez: '¿Probás con estas?',
   usalas: 'Usalas',
   otrasFilas: 'Otras',
-  noGracias: 'Dejá así',
   usasteFilas: (filas: string) => `Las filas ahora son ${filas}.`,
   propusiste: (filas: string) => `Filas propuestas: ${filas}.`,
-  dejasteAsi: 'Las filas quedan como están.',
   sorteaFilas: 'Sorteá unas filas',
 
   /* ---- Las filas propias (`D-69`) ---- */
