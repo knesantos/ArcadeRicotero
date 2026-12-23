@@ -32,7 +32,8 @@ import {
   cuantos,
   hayLugar,
   sePuedeCerrar,
-  sortear,
+  sortearSinRepetir,
+  claveTema,
   enOrden,
   duracion,
   formatoDuracion,
@@ -40,7 +41,17 @@ import {
   type Armado,
   type TemaDelCatalogo,
 } from '../lib/recital/armado.ts';
-import { PANTALLA_0, LUGAR, ARMADO, NOCHE, IMPRESO } from '../lib/recital/copy.ts';
+import { PANTALLA_0, LUGAR, ARMADO, NOCHE, IMPRESO, CONSIGNA, CONSIGNAS_TEXTOS } from '../lib/recital/copy.ts';
+import {
+  CONSIGNAS,
+  claveConsigna,
+  consignaPorId,
+  nocheDe,
+  sortearConsigna,
+  type Consigna,
+  type TemaConDatos,
+} from '../lib/recital/consignas.ts';
+import { abrirMemoria, guardadoDelAparato, recientes } from '../lib/memoria.ts';
 import { armarLinkRecital, leerRecital, limpiarLugar, LUGAR_DESCAMPADO, LUGAR_OTRO, type RecitalDelLink } from '../lib/desafio.ts';
 import { claseDisco } from '../lib/tema/paleta.ts';
 import { normalizar } from '../lib/texto.ts';
@@ -59,7 +70,8 @@ const CLAVE_PARTIDA = 'fichin.recital.partida';
 const CLAVE_SONIDO = 'fichin.recital.sonido';
 
 interface Catalogo {
-  readonly temas: readonly TemaDelCatalogo[];
+  readonly temas: readonly (TemaDelCatalogo & TemaConDatos)[];
+  readonly consultado: string;
   readonly discos: readonly { readonly slug: string; readonly titulo: string; readonly anio: number }[];
   readonly conAudio: readonly string[];
   readonly lugares: readonly LugarDelCatalogo[];
@@ -127,6 +139,10 @@ function lugarDelLink(r: RecitalDelLink): LugarElegido | null {
   return lugarDesde(r.lugar, r.nombre, r.ciudad);
 }
 let armado: Armado = VACIO;
+/** La consigna de esta lista (`D-118`): `null` es sin consigna, `undefined` es sin sortear. */
+let consigna: Consigna | null | undefined;
+/** Las consignas y los sorteados que ya salieron en este aparato. */
+const memoria = abrirMemoria('recital', guardadoDelAparato());
 /** El tema marcado en la hoja, el que muestra sus acciones. */
 let marcado: number | null = null;
 /** La funda abierta del cajón (un disco), o `null` si están las diez cerradas. */
@@ -209,7 +225,14 @@ function guardarPartida(): void {
     else
       localStorage.setItem(
         CLAVE_PARTIDA,
-        JSON.stringify({ lugar: lugar.slug, nombre: lugar.nombre, ciudad: lugar.ciudad, lista: armado.lista, bises: armado.bises }),
+        JSON.stringify({
+          lugar: lugar.slug,
+          nombre: lugar.nombre,
+          ciudad: lugar.ciudad,
+          lista: armado.lista,
+          bises: armado.bises,
+          consigna: consigna?.id ?? null,
+        }),
       );
   } catch {
     /* ídem */
@@ -217,11 +240,12 @@ function guardarPartida(): void {
 }
 
 /** La partida guardada, validada entera: si algo no cierra, no hay partida. */
-function leerPartida(): { lugar: LugarElegido; armado: Armado } | null {
+function leerPartida(): { lugar: LugarElegido; armado: Armado; consigna: Consigna | null } | null {
   try {
     const crudo = JSON.parse(localStorage.getItem(CLAVE_PARTIDA) ?? 'null') as unknown;
     if (!crudo || typeof crudo !== 'object') return null;
-    const { lugar: slug, nombre, ciudad, lista, bises } = crudo as {
+    const { lugar: slug, nombre, ciudad, lista, bises, consigna: puesta } = crudo as {
+      consigna?: unknown;
       lugar?: unknown;
       nombre?: unknown;
       ciudad?: unknown;
@@ -236,7 +260,8 @@ function leerPartida(): { lugar: LugarElegido; armado: Armado } | null {
     // Se restaura tal cual y se valida con las reglas del juego: rearmarla con las operaciones
     // la cambiaba (`FIND-157`: una lista vacía con bises volvía con un bis en la lista).
     const a: Armado = { lista, bises };
-    return esPosible(a) && cuantos(a) > 0 ? { lugar: l, armado: a } : null;
+    // Una lista guardada de antes de las consignas vuelve sin consigna: no se le pone una.
+    return esPosible(a) && cuantos(a) > 0 ? { lugar: l, armado: a, consigna: consignaPorId(texto(puesta)) } : null;
   } catch {
     return null;
   }
@@ -318,10 +343,11 @@ function escrito(texto: string): HTMLElement {
 /** La hoja de la portada: dibujo, y atajo del botón de al lado. */
 const hojaPortada = document.getElementById('hoja-portada');
 
-function retomarGuardada(guardada: { lugar: LugarElegido; armado: Armado }): void {
+function retomarGuardada(guardada: NonNullable<ReturnType<typeof leerPartida>>): void {
   void despertarSalida();
   lugar = guardada.lugar;
   armado = guardada.armado;
+  consigna = guardada.consigna;
   irAlArmado();
 }
 
@@ -372,7 +398,10 @@ $('empezar').addEventListener('click', () => {
   // Con una lista guardada, elegir lugar no la borra (`FIND-156`): la lista es de quien la
   // armó, y lo único que cambia es dónde se toca. Para empezar de cero está "Armá otra".
   const guardada = leerPartida();
-  if (guardada && cuantos(armado) === 0) armado = guardada.armado;
+  if (guardada && cuantos(armado) === 0) {
+    armado = guardada.armado;
+    consigna = guardada.consigna;
+  }
   irAlLugar();
 });
 
@@ -588,6 +617,8 @@ interface PartesArmado {
   readonly temas: HTMLUListElement;
   readonly pie: HTMLElement;
   /** El pie se arma una vez (ronda de pulida): el casete tiene que seguir girando y el contador, rodar. */
+  readonly consigna: HTMLElement;
+  readonly consignaLector: HTMLElement;
   readonly cabina: ReturnType<typeof armarCabina>;
   readonly suenaTitulo: HTMLElement;
   readonly faltan: HTMLElement;
@@ -610,9 +641,61 @@ let recienSumado: number | null = null;
 const indicePorSlug = new Map(catalogo.temas.map((t, i) => [t.slug, i]));
 const anioDeDisco = new Map(catalogo.discos.map((d) => [d.slug, d.anio]));
 
+/**
+ * La tarjeta de la consigna (`D-118`), entre la entrada y la hoja. El estado dice si la lista
+ * ya la cumple, solo cuando se puede saber y ya hay temas para cerrar; nunca que esté mal.
+ */
+function pintarConsigna(): void {
+  const p = partes!;
+  p.consigna.replaceChildren();
+  p.consigna.classList.toggle('recital-consigna--sin', !consigna);
+  const cambiar = (c: Consigna | null): void => {
+    consigna = c;
+    guardarPartida();
+    conFoco(pintarConsigna);
+    p.consignaLector.textContent = c ? CONSIGNA.nueva(CONSIGNAS_TEXTOS[c.id]) : CONSIGNA.fuera;
+  };
+  if (!consigna) {
+    const dame = boton('recital-chico', CONSIGNA.dame, () => cambiar(nuevaConsigna()));
+    dame.dataset.clave = 'consigna-otra';
+    p.consigna.append(dame);
+    return;
+  }
+  p.consigna.append(
+    el('p', 'recital-consigna-sello', CONSIGNA.sello),
+    el('p', 'recital-consigna-texto', CONSIGNAS_TEXTOS[consigna.id]),
+  );
+  if (consigna.conFuente) p.consigna.append(el('p', 'recital-consigna-fuente', CONSIGNA.fuente(catalogo.consultado)));
+  if (consigna.cumple && sePuedeCerrar(armado)) {
+    const si = consigna.cumple(nocheDe(armado, catalogo.temas));
+    p.consigna.append(el('p', 'recital-consigna-estado', si ? CONSIGNA.cumplida : CONSIGNA.pendiente));
+  }
+  const teclas = el('div', 'recital-consigna-teclas');
+  const otra = boton('recital-chico', CONSIGNA.otra, () => cambiar(nuevaConsigna()));
+  otra.dataset.clave = 'consigna-otra';
+  const sin = boton('recital-chico', CONSIGNA.sin, () => cambiar(null));
+  sin.dataset.clave = 'consigna-sin';
+  teclas.append(otra, sin);
+  p.consigna.append(teclas);
+}
+
+/** La consigna escrita para la noche, la hoja y lo que se comparte, o nada. */
+function renglonConsigna(): string | null {
+  return consigna ? CONSIGNA.deLaNoche(CONSIGNAS_TEXTOS[consigna.id]) : null;
+}
+
+/** Sortea una consigna que no haya salido hace poco, y la anota: se va a mostrar. */
+function nuevaConsigna(): Consigna {
+  const hace = recientes(CONSIGNAS, memoria.vistos(), (c) => claveConsigna(c.id));
+  const c = sortearConsigna(hace, consigna?.id ?? null);
+  memoria.anotar(claveConsigna(c.id));
+  return c;
+}
+
 function irAlArmado(): void {
   pararTodo();
   ajena = false;
+  if (consigna === undefined) consigna = nuevaConsigna();
   limpiarDireccion();
   mostrar(zonaArmado);
   pintarArmado();
@@ -622,6 +705,10 @@ function irAlArmado(): void {
 function montarArmado(): PartesArmado {
   zonaArmado.replaceChildren();
   const cabecera = el('div', 'recital-cabecera');
+  const consignaCaja = el('section', 'recital-consigna');
+  consignaCaja.setAttribute('aria-label', CONSIGNA.sello);
+  const consignaLector = el('p', 'solo-lector');
+  consignaLector.setAttribute('aria-live', 'polite');
   // La hoja va en una caja que se pega arriba cuando está plegada: se la ve siempre mientras se
   // elige, y el renglón nuevo se escribe a la vista.
   const hojaCaja = el('div', 'recital-hoja-caja');
@@ -632,8 +719,10 @@ function montarArmado(): PartesArmado {
   cajon.setAttribute('aria-label', ARMADO.cajon);
   const cabezaCajon = el('div', 'recital-cajon-cabeza');
   const sorteo = boton('recital-chico', ARMADO.sortear, () => {
-    const i = sortear(armado, visibles());
-    if (i !== null) sumar(i, sorteo);
+    const i = sortearSinRepetir(armado, visibles(), (k) => catalogo.temas[k]!.slug, memoria.vistos());
+    if (i === null) return;
+    memoria.anotar(claveTema(catalogo.temas[i]!.slug));
+    sumar(i, sorteo);
   });
   sorteo.dataset.clave = 'sortear';
   const silencio = boton('recital-chico', '', () => {
@@ -685,9 +774,11 @@ function montarArmado(): PartesArmado {
   const cerrar = boton('primario', ARMADO.cerrar, () => irALaNoche());
   cerrar.dataset.clave = 'cerrar';
   pie.append(fila, cerrar);
-  zonaArmado.append(cabecera, hojaCaja, cajon, pie);
+  zonaArmado.append(cabecera, consignaCaja, consignaLector, hojaCaja, cajon, pie);
   return {
     cabecera,
+    consigna: consignaCaja,
+    consignaLector,
     hoja,
     sorteo,
     silencio,
@@ -827,6 +918,7 @@ function sumar(i: number, origen?: HTMLElement): void {
   }
   recienSumado = i;
   conFoco(() => {
+    pintarConsigna();
     pintarHoja();
     pintarControles();
     if (!hayLugar(armado) || !parcharTema(i)) pintarTemas();
@@ -915,6 +1007,7 @@ function pintarArmado(): void {
   if (!partes || !partes.hoja.isConnected) partes = montarArmado();
   conFoco(() => {
     pintarCabecera();
+    pintarConsigna();
     pintarHoja();
     pintarControles();
     pintarTemas();
@@ -1192,6 +1285,7 @@ function linkDeLaNoche(): string {
     ...(l.slug === LUGAR_OTRO || l.slug === LUGAR_DESCAMPADO ? { ciudad: l.ciudad } : {}),
     lista: armado.lista,
     bises: armado.bises,
+    ...(consigna ? { consigna: consigna.id } : {}),
   });
 }
 
@@ -1274,6 +1368,15 @@ function pintarNoche(): void {
   }
   const { segundos, sinMedir } = duracion(armado, catalogo.temas);
   hoja.append(el('p', 'recital-dura', NOCHE.dura(formatoDuracion(segundos), sinMedir)));
+  if (consigna) {
+    // La consigna con la que se armó; si se puede saber, cómo salió. Sin tono de error.
+    hoja.append(el('p', 'recital-dura recital-consigna-noche', renglonConsigna()!));
+    if (consigna.conFuente) hoja.append(el('p', 'recital-dura', CONSIGNA.fuente(catalogo.consultado)));
+    if (consigna.cumple) {
+      const si = consigna.cumple(nocheDe(armado, catalogo.temas));
+      hoja.append(el('p', 'recital-dura', si ? CONSIGNA.cumplida : CONSIGNA.noCumplida));
+    }
+  }
   zonaNoche.append(hoja);
 
   // Escuchar la noche: los temas con recorte, en orden, marcando el renglón que suena.
@@ -1340,7 +1443,11 @@ function pintarNoche(): void {
     let imagen: File | null = null;
     const { boton: compartir, salida } = botonCompartir(
       { compartir: NOCHE.compartir, copiado: NOCHE.copiado, aManoTitulo: NOCHE.aManoTitulo },
-      () => ({ texto: (ajena ? NOCHE.paraReenviar : NOCHE.paraCompartir)(lugarEnUnaLinea(lugar!)), url: linkDeLaNoche(), archivo: imagen }),
+      () => ({
+        texto: [(ajena ? NOCHE.paraReenviar : NOCHE.paraCompartir)(lugarEnUnaLinea(lugar!)), renglonConsigna()].filter(Boolean).join('\n'),
+        url: linkDeLaNoche(),
+        archivo: imagen,
+      }),
     );
     asoma.addEventListener('click', () => compartir.click());
     pie.append(asoma, compartir, salida);
@@ -1367,6 +1474,7 @@ function pintarNoche(): void {
       pie.append(
         boton('secundario', NOCHE.laTuya, () => {
           armado = VACIO;
+          consigna = undefined;
           lugar = null;
           irAlLugar();
         }),
@@ -1375,6 +1483,7 @@ function pintarNoche(): void {
       pie.append(
         boton('secundario', NOCHE.otra, () => {
           armado = VACIO;
+          consigna = undefined;
           guardarPartida();
           irAlLugar();
         }),
@@ -1410,6 +1519,7 @@ async function armarImagen(): Promise<File | null> {
       bises: titulos(armado.bises),
       rotuloBises: ARMADO.rotuloBises,
       cuenta: IMPRESO.cuenta(cuantos(armado), formatoDuracion(duracion(armado, catalogo.temas).segundos)),
+      consigna: renglonConsigna() ?? undefined,
       credito: IMPRESO.credito,
       sitio: location.host + location.pathname,
     });
@@ -1428,6 +1538,7 @@ function arrancar(): void {
   if (delLink && delLinkLugar) {
     lugar = delLinkLugar;
     armado = { lista: delLink.lista, bises: delLink.bises };
+    consigna = consignaPorId(delLink.consigna);
     // Si es la misma lista que este navegador tiene guardada, es la propia recargada, no una
     // que te pasaron (`REV-23`, diferido).
     const propia = leerPartida();

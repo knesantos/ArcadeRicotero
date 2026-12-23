@@ -14044,8 +14044,84 @@ html.incrustado .pila {
 /* "Todos los temas", lo sorteado y la partida a medias van a lo ancho. */
 .conjuntos-todos,
 .conjuntos-sorteo,
-.conjuntos-retomar {
+.conjuntos-retomar,
+.conjuntos-estantes {
   grid-column: 1 / -1;
+}
+
+/* Los estantes (`D-118`): sellos de goma, el elegido lleno de tinta. */
+.conjuntos-estantes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: var(--espacio-1);
+}
+
+.estante {
+  flex: 1 1 auto;
+  min-height: var(--toque-min);
+  padding: 2px 6px;
+  background: transparent;
+  color: var(--texto);
+  border: var(--linea) solid var(--borde);
+  border-radius: 3px;
+  font-family: var(--fuente-rotulada);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  touch-action: manipulation;
+}
+
+.estante[aria-pressed='true'] {
+  background: var(--texto);
+  color: var(--fondo);
+  border-color: var(--texto);
+}
+
+.tablero-fuente {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--texto-tenue);
+}
+
+/* El juego de filas que se propone (`D-118`): un papelito de puntos, apenas torcido. */
+.propuesta {
+  margin: var(--espacio-2) 0;
+  padding: var(--espacio-1) var(--espacio-2);
+  border: 2px dashed var(--borde);
+  border-radius: 3px;
+  rotate: -0.3deg;
+}
+
+.propuesta-sello {
+  margin: 0 0 var(--espacio-1);
+  font-family: var(--fuente-rotulada);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  color: var(--texto-tenue);
+}
+
+.propuesta-filas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px var(--espacio-1);
+  margin: 0 0 var(--espacio-1);
+  padding: 0;
+  list-style: none;
+  font-family: var(--fuente-rotulada);
+  font-size: 0.85rem;
+}
+
+.propuesta-filas li {
+  padding: 1px 8px;
+  border: var(--linea) solid var(--borde);
+  border-radius: 3px;
+}
+
+.propuesta-teclas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
 }
 
 /*
@@ -17892,4 +17968,53 @@ html.incrustado .ejes-acciones > :not(.primario, .secundario) {
 /* Lo que llevas: el numero que suma al acertar. Mismo lugar que "te quedan N intentos". */
 .restantes--llevas {
   color: var(--texto);
+}
+
+/* La consigna de «Armá tu recital» (`D-118`): un sello sobre la entrada, sin sombra. */
+.recital-consigna {
+  display: grid;
+  gap: 6px;
+  padding: 10px 12px;
+  border: var(--linea) solid var(--borde);
+  border-radius: 3px;
+  transform: rotate(-0.4deg);
+}
+
+.recital-consigna p {
+  margin: 0;
+}
+
+.recital-consigna--sin {
+  justify-items: start;
+  padding: 0;
+  border: 0;
+  transform: none;
+}
+
+.recital-consigna-sello {
+  font-family: var(--fuente-rotulada);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  color: var(--texto-tenue);
+}
+
+.recital-consigna-texto {
+  font-family: var(--fuente-rotulada);
+  font-size: 1.1rem;
+  line-height: 1.25;
+}
+
+.recital-consigna-fuente {
+  font-size: 0.8rem;
+  color: var(--texto-tenue);
+}
+
+.recital-consigna-estado {
+  font-weight: 700;
+}
+
+.recital-consigna-teclas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
 }
