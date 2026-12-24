@@ -9374,3 +9374,24 @@ misma proporción. Ningún tema sale del pozo. No se tocó ningún texto.
   Se reescribieron las preguntas que no decían de quién hablaban. Ningún número cambió.
 - **Con `D-93`:** la bajada es la de la poda (una frase) y las fuentes se nombran sin códigos internos.
 - **Pendiente:** `CTR-20` (`arquitectura`) y el PRD (`producto`) todavía dicen "la mitad de las veces".
+
+---
+
+## D-122 — Entra Speed Insights, la gratis: qué tan rápido le anda el sitio a la gente
+
+- **Fecha:** 2026-12-24
+- **Estado:** activa. Pedido del usuario: *"Se pueden activar las speed insigths gratis? no las plus solo las normales?"*
+  y, con la respuesta a la vista, *"Agregalo"*, midiendo todas las visitas.
+- **Consume:** `D-15`, `D-56`, `ADR-08.7`. **Reemplaza** la parte de `D-15` que dejaba Speed Insights sin activar.
+- **Qué se decide:** `@vercel/speed-insights` (pineado exacto, 2.1.1) entra por la isla de `D-56`,
+  `src/scripts/analitica.ts`, en todas las pantallas y solo en el sitio publicado. Va por isla y no con el componente
+  del paquete por las mismas razones de `D-56`. Es el tercer miembro de `PAQUETES_DE_CLIENTE`.
+- **Qué da la gratis** ([documentación de Vercel](https://vercel.com/docs/speed-insights/limits-and-pricing), leída el
+  2026-12-24): un puntaje general (Real Experience Score) de las últimas 24 horas o 7 días, y el conteo por página de
+  las que dan bien o a mejorar. El detalle por métrica y las páginas que dan mal son de Plus, que es paga y no se activa.
+- **El cupo:** 10.000 eventos cada 30 días, compartidos por los proyectos gratis del equipo. Si se pasa, Vercel deja de
+  medir al menos 14 días; el sitio sigue andando y no se cobra nada.
+- **No sigue el recorte de la analítica,** que desde el 2026-12-19 mide una de cada diez vistas porque cada una se
+  cobra: acá no hay cobro, y el usuario eligió medir todas.
+- **Si el cupo queda chico:** se baja `sampleRate` en la isla, que mide solo una parte de las visitas.
+- **En `astro preview`** la consola avisa que no encuentra `/_vercel/speed-insights/script.js`, igual que con `D-56`.
