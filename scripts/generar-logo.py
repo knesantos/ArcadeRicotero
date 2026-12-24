@@ -11,6 +11,12 @@ Escribe en `public/marca/`:
   · fr-tinta.svg          — la marca a una tinta (`--fondo`), para apoyar sobre el papel
   · fr-papel.svg          — la marca a una tinta (`--papel`), para apoyar sobre una tapa o un color
 
+Y en `public/marca/navidad/`, las de la temporada (`D-122`), con las mismas cajas que las de arriba
+para que una reemplace a la otra sin mover nada:
+
+  · fr.svg, fichin-ricotero.svg — la marca con el gorro en el lugar de la corona
+  · gorro-encadenado.svg        — el gorro solo, en la caja de `public/arte/oktubre-cadena.png`
+
 **Es un homenaje al PR coronado.** La composición es la del logo de la banda —la letra grande
 que baja a la izquierda, la R más chica y más alta a la derecha, apenas tocándose, y la corona
 torcida arriba—, con la F en el lugar de la P. La referencia es la imagen que trae la fuente
@@ -133,6 +139,38 @@ def corona(tinta: str) -> str:
     return f'<path fill="{tinta}" fill-rule="evenodd" d="{CORONA}"/>'
 
 
+# ---------------------------------------------------------------- el gorro de Navidad (`D-122`)
+
+# Recortado como un estarcido: tres piezas de tinta plana con el fondo pasando entre ellas. El
+# origen es el centro del ribete; las medidas son las de la referencia, como la corona.
+GORRO_PANO = ('M-172,-66C-166,-140-152,-206-124,-262C-158,-252-190,-220-216,-160L-272,-184'
+              'C-238,-300-140,-384-22,-372C112,-358 168,-214 176,-66C118,-44 60,-36 2,-36C-58,-36-116,-46-172,-66Z'
+              # Los dos pliegues, calados: donde el paño dobla y donde cae.
+              'M-124,-262C-88,-276-52,-272-22,-252C-54,-260-90,-256-124,-262Z'
+              'M98,-226C122,-184 134,-138 136,-88C120,-136 108,-182 98,-226Z')
+GORRO_RIBETE = ('M-196,-48C-214,-34-220,2-206,24C-196,42-172,40-160,46C-140,60-112,52-96,58'
+                'C-70,70-40,60-20,66C10,74 36,62 58,64C86,66 104,52 126,52C152,52 164,38 182,36'
+                'C210,30 220,-6 206,-32C200,-50 186,-54 176,-46C120,-24 60,-16 2,-16C-58,-16-120,-26-172,-46C-182,-52-190,-54-196,-48Z')
+GORRO_BORLA = ('M-262,-162C-234,-168-212,-150-206,-128C-194,-104-204,-76-226,-66C-248,-50-280,-54-296,-72'
+               'C-318,-88-320,-118-306,-138C-298,-156-280,-162-262,-162Z')
+
+
+def gorro(pano: str, blanco: str, donde: str, filete: str = '') -> str:
+    """El gorro puesto en `donde`. Con `filete` lleva un borde de esa tinta que lo despega de abajo."""
+    borde = (f'<path d="{GORRO_PANO}{GORRO_RIBETE}{GORRO_BORLA}" fill="{filete}" stroke="{filete}" '
+             f'stroke-width="44" stroke-linejoin="round"/>') if filete else ''
+    return (f'<g transform="{donde}">{borde}<path fill="{pano}" fill-rule="evenodd" d="{GORRO_PANO}"/>'
+            f'<path fill="{blanco}" d="{GORRO_RIBETE}{GORRO_BORLA}"/></g>')
+
+
+# En la marca va donde va la corona, con su misma inclinación.
+EN_LA_MARCA = 'translate(955,475) rotate(-22)'
+# En el encadenado, sobre la frente: la cabeza está echada para atrás, así que se inclina al revés.
+# Las coordenadas son los píxeles de `oktubre-cadena.png`.
+CAJA_ENCADENADO = (0, 0, 388, 303)
+EN_EL_ENCADENADO = 'translate(219,139) rotate(33) scale(0.155)'
+
+
 # ---------------------------------------------------------------- las letras
 
 # Dónde cae cada letra: centro en la referencia, escala y giro. El centro del glifo es el de
@@ -171,6 +209,10 @@ def marca(letras: str, cabeza: str) -> str:
     return corona(cabeza) + letra('F', letras) + letra('R', letras)
 
 
+def marca_navidad() -> str:
+    return gorro(ROJO, PAPEL, EN_LA_MARCA) + letra('F', ROJO) + letra('R', ROJO)
+
+
 def svg(caja: tuple[int, int, int, int], cuerpo: str) -> str:
     x, y, w, h = caja
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{x} {y} {w} {h}" role="img" '
@@ -182,7 +224,7 @@ COMPLETO = (240, 70, 1540, 1450)
 
 
 def main() -> None:
-    SALIDA.mkdir(parents=True, exist_ok=True)
+    (SALIDA / 'navidad').mkdir(parents=True, exist_ok=True)
     # A color: las letras en el rojo de Oktubre y la corona en el papel, que es el blanco de la marca.
     color = marca(ROJO, PAPEL)
     salidas = {
@@ -194,6 +236,9 @@ def main() -> None:
         'fr-redondo.svg': svg((300, -50, 1400, 1400),
                               f'<circle cx="1000" cy="650" r="700" fill="{TINTA}"/>'
                               f'<g transform="translate(1000 650) scale(0.76) translate(-1015 -655)">{color}</g>'),
+        'navidad/fr.svg': svg(ISOTIPO, marca_navidad()),
+        'navidad/fichin-ricotero.svg': svg(COMPLETO, marca_navidad() + nombre(ROJO)),
+        'navidad/gorro-encadenado.svg': svg(CAJA_ENCADENADO, gorro(ROJO, PAPEL, EN_EL_ENCADENADO, TINTA)),
     }
     for archivo, texto in salidas.items():
         (SALIDA / archivo).write_text(texto, encoding='utf-8')
