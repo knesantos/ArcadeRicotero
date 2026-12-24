@@ -52,15 +52,15 @@
 
 > ## 🎭 «EL IMPOSTOR»: PARA LA PREVIA, CON UN SOLO TELÉFONO (2026-12-23) — `D-120`, `T-563`
 >
-> **Con PR abierto, sin integrar**, rama `worktree-el-impostor`. De tres a ocho, con bichos, temas o discos: todos ven lo mismo menos uno, tiran una palabra y
+> **Integrado con la v1.2.0 (PR #145)**, rama `worktree-el-impostor`. De tres a ocho, con bichos, temas o discos: todos ven lo mismo menos uno, tiran una palabra y
 > señalan. La tarjeta es igual para todos y se cierra sola; en la mesa quedan nueve bichos a la vista para el que se
 > olvidó. `src/lib/impostor/`, `src/scripts/partida-impostor.ts`, `src/styles/impostor.css`, retratos en `public/impostor/`.
 > Jugado entero en un navegador sin ventana, en 375 px y en 1280. **Falta jugarlo con gente**, y el visto de `contenido`,
-> `experiencia` y `producto`. Lleva adentro `D-111` (rama `sin-repetir`), también sin integrar.
+> `experiencia` y `producto`. Lleva adentro `D-111` (rama `sin-repetir`), también integrado.
 
 > ## 🟡 «UN PACMAN EN EL SAVOY», HECHO Y JUGABLE (2026-12-23) — `IDEA-07`, `D-119`, `US-14`
 >
-> **Sin integrar**, rama `worktree-pacman-savoy`. Está en `/juegos/un-pacman-en-el-savoy/` y en la portada, después de
+> **Integrado con la v1.2.0 (PR #145)**, rama `worktree-pacman-savoy`. Está en `/juegos/un-pacman-en-el-savoy/` y en la portada, después de
 > Toxi Taxi. Siete pisos, cuatro supersticiones, el mono, y la banda en el ascensor.
 >
 > - **Verificado:** el piloto limpia los siete pisos en los tests, y también en la página, en un navegador con pantalla de
@@ -75,7 +75,7 @@
 > ## 🎲 LOS JUEGOS DE BANCO YA NO SE REPITEN (2026-12-23) — `D-111` A `D-118`, `T-554` A `T-561`
 >
 > Pedido del usuario: *"Que los juegos que no son tipo arcade, no sean repetitivos, que se puedan jugar una y otra vez"*.
-> Rama `sin-repetir`, que junta siete; **sin integrar**. Los arcade no se tocaron.
+> Rama `sin-repetir`, que junta siete; **integrada con la v1.2.0 (PR #145)**. Los arcade no se tocaron.
 >
 > - **Memoria:** `src/lib/memoria.ts` guarda en el teléfono lo que ya salió; primero sale lo que nunca se vio.
 > - **Preguntas ricoteras:** de 44 a 152, y la partida es una tirada de 40. Entró el libro del Indio, como testimonio.
