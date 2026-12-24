@@ -1,0 +1,254 @@
+/*
+ * «Otros modos» de «Adiviná el tema» (`D-121`): las vueltas de tuerca de cada uno.
+ *
+ * La base es la del juego (`juego.css`: el casete, la regla, el buscador, la revelación); acá va
+ * solo lo que cambia. Los valores salen de los tokens: el celeste del segundo casete es la tinta
+ * de *Un baión*, y los canales y los jugadores toman tintas de disco sobre `--fondo`.
+ */
+:root { --yunta-1: var(--disco-un-baion-para-el-ojo-idiota-tinta); }
+.juego-variantes [hidden] { display: none !important; }
+.tinta-0 { --tinta-canal: var(--cat-mitologia); }
+.tinta-1 { --tinta-canal: var(--cat-historia); }
+.tinta-2 { --tinta-canal: var(--disco-un-baion-para-el-ojo-idiota-tinta); }
+.tinta-3 { --tinta-canal: var(--disco-momo-sampler-tinta); }
+.jug-1 { --jug: var(--cat-mitologia); }
+.jug-2 { --jug: var(--disco-un-baion-para-el-ojo-idiota-tinta); }
+.jug-3 { --jug: var(--cat-historia); }
+.jug-4 { --jug: var(--disco-gulp-apoyo); }
+.jug-5 { --jug: var(--disco-luzbelito-tinta); }
+.jug-6 { --jug: var(--disco-ultimo-bondi-a-finisterre-tinta); }
+
+/* ---- Las tarjetas de los modos: en su página y en la recomendación del resultado ---- */
+.modos-cinta { list-style: none; margin: var(--espacio-2) 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--espacio-1); }
+.carta-modo {
+  display: flex; align-items: center; gap: var(--espacio-2); box-sizing: border-box; width: 100%; padding: 0.7rem 0.8rem;
+  text-align: left; text-decoration: none; color: var(--texto); background: var(--fondo); border: var(--linea) solid var(--borde);
+  border-radius: 3px; font: inherit; touch-action: manipulation;
+}
+.modos-cinta li:nth-child(odd) .carta-modo { rotate: -0.5deg; }
+.modos-cinta li:nth-child(even) .carta-modo { rotate: 0.4deg; }
+.carta-modo:active, .carta-modo:focus-visible { border-color: var(--cat-mitologia); }
+@media (hover: hover) { .carta-modo:hover { border-color: var(--cat-mitologia); } }
+.modo-texto { display: grid; gap: 0.15rem; min-width: 0; }
+.modo-canta { font-size: 0.95rem; line-height: 1.3; }
+.modo-nombra { font-size: 0.82rem; line-height: 1.3; color: var(--texto-tenue); }
+.mini { position: relative; flex: none; display: grid; place-items: center; width: 6.6rem; height: 4.6rem; }
+.mini .casete-vivo { width: 6rem; }
+.mini--dos .casete-vivo { width: 4.7rem; }
+.mini--mesa .casete-vivo { width: 3.4rem; }
+.mini-ficha {
+  position: absolute; display: grid; place-items: center; width: 1.7rem; height: 1.7rem; border-radius: 50%;
+  background: var(--jug); color: var(--fondo); font: normal 0.8rem var(--fuente-rotulada);
+}
+.mini-ficha:nth-child(1) { top: 0; left: 0.3rem; rotate: 180deg; }
+.mini-ficha:nth-child(2) { top: 0; right: 0.3rem; rotate: 180deg; }
+.mini-ficha:nth-child(3) { bottom: 0; left: 0.3rem; }
+.mini-ficha:nth-child(4) { bottom: 0; right: 0.3rem; }
+
+/* ---- El título hace lo que hace el modo ---- */
+.cabezal { display: flex; align-items: center; justify-content: space-between; gap: var(--espacio-2); margin-bottom: var(--espacio-2); }
+.cabezal .volver { flex: none; border: 0; cursor: pointer; }
+.titulo-modo {
+  position: relative; display: block; margin: 0; font-family: var(--fuente-rotulada); font-weight: 400; font-size: 1.2rem;
+  line-height: 1.2; letter-spacing: 0.02em; text-transform: uppercase; color: var(--cat-mitologia); white-space: nowrap;
+}
+.titulo-modo .palabra { display: inline-block; }
+.titulo-modo--reves .palabra { transform: scaleX(-1); }
+.titulo-modo--dos .dos-1 { color: var(--yunta-1); }
+.titulo-modo--pistas span { color: var(--tinta-canal); }
+.titulo-modo--picado .tajo { display: block; }
+.titulo-modo--picado .tajo-0 { clip-path: polygon(-5% -10%, 105% -10%, 105% 42%, -5% 58%); translate: -3px -1px; }
+.titulo-modo--picado .tajo-1 { position: absolute; inset: 0; clip-path: polygon(-5% 58%, 105% 42%, 105% 110%, -5% 110%); translate: 3px 1px; }
+
+/* ---- La cabina ---- */
+.cabina-hueco { flex: none; min-width: 9.5rem; min-height: 6.1rem; display: grid; place-items: center; }
+.sello-sonando { visibility: hidden; }
+.reproductor--sonando .sello-sonando { visibility: visible; }
+.cabina .reproductor-vale:empty { display: none; }
+
+/* Al revés: del otro lado de la cinta. Al revelar, la hoja se da vuelta. */
+.espejo { display: block; transform: scaleX(-1); transition: transform var(--duracion-umbral) var(--curva-cinta); }
+.espejo--derecho { transform: none; }
+.espejo--tira { flex: 1; min-width: 0; }
+.partida-reves .cabina { flex-direction: row-reverse; }
+.partida-reves .cabina .reproductor-cabeza { align-items: flex-end; text-align: right; }
+
+/* Dos a la vez: dos casetes y dos cintas, cada uno en su tinta. */
+.yunta { position: relative; display: block; width: 9.8rem; height: 7.6rem; }
+.yunta .casete-vivo { position: absolute; width: 7.4rem; }
+.yunta .yunta-0 { top: 0; left: 0; rotate: -5deg; }
+.yunta .yunta-1 { right: 0; bottom: 0; rotate: 4deg; color: var(--yunta-1); }
+.yunta .yunta-1 .casete-estado { background: var(--fondo); color: var(--yunta-1); border-color: currentColor; }
+.yunta .yunta-0 .casete-estado { display: none; }
+.yunta .yunta-sacado .casete-carcasa { fill: var(--borde); }
+.mini .yunta { width: 6.6rem; height: 4.8rem; }
+.mini .yunta .casete-vivo { width: 4.6rem; }
+.cruce { position: relative; flex: 1; min-width: 0; padding-top: 4px; }
+.cruce .barra { height: 2.1rem; }
+.cruce .barra-pista { position: relative; }
+.cruce-0 .barra { rotate: 0.9deg; }
+.cruce-0 .barra-escala { display: none; }
+.cruce-1 { margin-top: 5px; }
+.cruce-1 .barra { rotate: -0.8deg; }
+.cruce-1 .barra-relleno { background: var(--yunta-1); }
+.cruce-nombre {
+  position: absolute; z-index: 3; left: 50%; top: 1.05rem; translate: -50% -50%; max-width: 92%; padding: 0.1rem 0.6rem;
+  background: var(--fondo); color: var(--tinta-disco, var(--texto)); border: 2px solid currentColor; border-radius: 3px;
+  font: 0.85rem/1.3 var(--fuente-rotulada); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; rotate: -1.5deg;
+  animation: sello-golpe var(--duracion-pasada) var(--curva-cinta) both;
+}
+
+/* Picado: el casete cortado en diagonal. El tajo se cierra a medida que la cinta se pega. */
+.tijera { position: relative; display: block; --corte: 1; }
+.tijera .casete-vivo { transition: translate var(--duracion-umbral) var(--curva-cinta), rotate var(--duracion-umbral) var(--curva-cinta); }
+.tijera .tijera-0 { clip-path: polygon(-10% -20%, 62% -20%, 38% 120%, -10% 120%); translate: calc(var(--corte) * -5px) calc(var(--corte) * -3px); rotate: calc(var(--corte) * -3deg); }
+.tijera .tijera-1 { position: absolute; inset: 0; clip-path: polygon(62% -20%, 110% -20%, 110% 120%, 38% 120%); translate: calc(var(--corte) * 6px) calc(var(--corte) * 5px); rotate: calc(var(--corte) * 3deg); }
+.mini .tijera .tijera-1 { inset: auto; top: 0; left: 0; }
+.tijera-cinta {
+  position: absolute; left: 50%; top: -6%; width: 1.3rem; height: 112%; translate: -50% 0; rotate: 14deg; border-radius: 2px;
+  background: color-mix(in srgb, var(--papel) 45%, transparent); visibility: hidden;
+}
+.tijera--pegada .tijera-cinta { visibility: visible; animation: sello-golpe var(--duracion-pasada) var(--curva-cinta) both; }
+.picado-tira { flex: 1; min-width: 0; width: 100%; height: 5.4rem; }
+
+/* Pista por pista: una grabadora de cuatro canales. */
+.cuatro .casete-vivo, .mini--pistas .casete-vivo { --papel-banda: 1; }
+.cuatro-bandas { position: absolute; left: 11%; right: 38%; top: 21%; height: 6%; display: flex; gap: 2px; }
+.cuatro-bandas i { flex: 1; background: var(--fondo); opacity: 0.2; }
+.cuatro-bandas .banda--abierta { background: var(--tinta-canal); opacity: 1; outline: 1px solid var(--fondo); }
+.grabadora { flex: 1; min-width: 0; display: grid; gap: 5px; }
+.canal {
+  display: grid; grid-template-columns: 4.7rem minmax(0, 1fr) 3.1rem; align-items: center; gap: var(--espacio-1); width: 100%;
+  min-height: 3rem; padding: 0; background: none; border: 0; color: var(--texto-tenue); font: inherit; text-align: left; touch-action: manipulation;
+}
+.canal-nombre { font: 0.82rem/1.2 var(--fuente-rotulada); text-transform: uppercase; }
+.canal--abierto .canal-nombre { color: var(--tinta-canal); }
+.canal-papel {
+  width: 100%; height: 2.3rem; border: 2px solid var(--papel-borde); border-radius: 2px;
+  background: repeating-linear-gradient(-45deg, var(--papel-borde) 0 1px, transparent 1px 5px) var(--papel);
+}
+.canal:nth-child(odd) .canal-papel { rotate: -0.4deg; }
+.canal:nth-child(even) .canal-papel { rotate: 0.3deg; }
+.canal--abierto .canal-papel { background: var(--papel); }
+.canal-estado { font-size: 0.78rem; }
+.canal--callado .canal-nombre { color: var(--texto-tenue); text-decoration: line-through; }
+.canal:not(.canal--abierto) .canal-papel { opacity: 0.45; }
+
+/* ---- La revelación y el final ---- */
+.titulo-modo--reves .palabra { transition: transform var(--duracion-umbral) var(--curva-cinta); }
+.partida-cerrada .titulo-modo--reves .palabra { transform: none; }
+.revelacion.ok .micro { color: var(--acento-3); }
+.ficha-solo { width: 100%; min-height: var(--toque-min); margin-top: var(--espacio-1); background: none; color: var(--tinta-disco, var(--texto)); border: 2px solid currentColor; border-radius: var(--radio); font: 0.85rem var(--fuente-rotulada); }
+.partida-cerrada .escuchar { margin-block: var(--espacio-1); min-height: 3rem; }
+.fichas { display: grid; gap: var(--espacio-2); }
+.ficha-tema { min-width: 0; }
+.fichas--2 .ficha-tema { display: flex; flex-direction: column; }
+.fichas--2 .ficha-solo { margin-top: auto; }
+.fichas .estampa { width: min(100%, 11.5rem); margin: var(--espacio-1) auto; }
+.fichas--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.fichas--2 .revelacion-titulo { font-size: 1.15rem; }
+.revelacion .seguir { margin-top: var(--espacio-2); }
+.revelacion.no .micro { font-family: var(--fuente-rotulada); font-size: 1.1rem; color: var(--acento-4); }
+.fin-canta { margin: var(--espacio-3) 0 0; font: 400 1.7rem/1.15 var(--fuente-rotulada); text-wrap: balance; }
+.fin-puntaje { margin: var(--espacio-1) 0 var(--espacio-2); font: 1.05rem var(--fuente-rotulada); color: var(--cat-mitologia); }
+.fin-temas { list-style: none; margin: 0 0 var(--espacio-2); padding: 0; }
+.fin-temas li { display: grid; grid-template-columns: 1.3rem minmax(0, 1fr) auto; gap: var(--espacio-1); padding: 0.55rem 0.2rem; border-bottom: 2px solid var(--borde); }
+.fin-titulo { color: var(--tinta-disco, var(--texto)); }
+.fin-puntos { color: var(--texto-tenue); font-size: 0.9rem; }
+
+/* ---- Con el teclado abierto: manda la caja de escribir ---- */
+#partida.partida--tecleando .cabezal { display: none; }
+#partida.partida--tecleando:is(.partida-picado, .partida-pistas) .cinta-fila { display: none; }
+#partida.partida--tecleando .cabina-hueco { display: none; }
+#partida.partida--tecleando .cruce-0 { display: none; }
+
+/* ---- La mesa ---- */
+.mesa-reglas { margin: var(--espacio-2) 0; padding-left: 1.3rem; display: grid; gap: 0.5rem; }
+.mesa-reglas li::marker { font-family: var(--fuente-rotulada); color: var(--cat-mitologia); }
+.mesa-pregunta { font: 400 1.2rem var(--fuente-rotulada); }
+.mesa-cuantos { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--espacio-1); }
+.mesa-cuanto { min-height: 4.4rem; background: var(--cat-mitologia); color: var(--fondo); border: 0; border-radius: var(--radio); font: 1.8rem var(--fuente-rotulada); }
+.mesa-cuanto:active { filter: brightness(1.1); translate: 0 2px; }
+.telefono--jugando .cabezal { margin-bottom: var(--espacio-1); }
+.t-tablero { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(6.5rem, 1fr) auto minmax(6.5rem, 1fr); gap: var(--espacio-1); min-height: calc(100svh - 7rem); }
+.t-lado { display: flex; gap: var(--espacio-1); }
+/* Los de enfrente leen su número derecho desde su lado de la mesa. */
+.t-enfrente .pulsador { rotate: 180deg; }
+.pulsador {
+  flex: 1; min-width: 0; display: grid; place-content: center; justify-items: center; gap: 0.4rem; padding: var(--espacio-1);
+  background: var(--fondo); color: var(--jug); border: 5px solid var(--jug); border-radius: var(--radio);
+  touch-action: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
+}
+.pulsador--vivo { background: var(--jug); color: var(--fondo); }
+.pulsador--vivo:active { filter: brightness(1.1); }
+.pulsador--afuera { border-style: dashed; border-color: var(--borde); color: var(--texto-tenue); }
+.pulsador--afuera .pulsador-numero { text-decoration: line-through; text-decoration-thickness: 5px; }
+.pulsador-numero { font: 3.4rem/1 var(--fuente-rotulada); }
+.pulsador-puntos { display: flex; gap: 4px; }
+.pulsador-puntos i { width: 0.7rem; height: 0.7rem; border: 2px solid currentColor; border-radius: 2px; }
+.pulsador-puntos .lleno { background: currentColor; }
+.centro { position: relative; display: grid; justify-items: center; align-content: center; gap: 0.4rem; padding-block: var(--espacio-1); }
+.centro > .casete-vivo { width: 8.4rem; }
+.centro-cartel { margin: 0; font: 1.05rem/1.25 var(--fuente-rotulada); text-align: center; text-wrap: balance; }
+.centro .escuchar, .centro .arriesgar { margin: 0; }
+.centro-numero {
+  position: absolute; z-index: 2; top: 0.2rem; left: 50%; translate: -50% 0; margin: 0; min-width: 7rem; text-align: center;
+  background: var(--fondo); border: 4px solid var(--cat-mitologia); border-radius: var(--radio); color: var(--cat-mitologia);
+  font: 5rem/1.15 var(--fuente-rotulada);
+}
+.centro-numero:empty { display: none; }
+.late { animation: sello-golpe var(--duracion-pasada) var(--curva-cinta); }
+.centro .ficha-tema { text-align: center; }
+.centro .estampa { width: 6.6rem; margin: 0 auto; }
+.centro .estampa-pie, .centro .estampa-girar { display: none; }
+.centro .revelacion-titulo { font-size: 1.2rem; }
+.turno { padding: var(--espacio-2); background: var(--fondo); border: 5px solid var(--jug); border-radius: var(--radio); }
+.turno-quien { margin: 0 0 var(--espacio-2); font: 400 1.35rem/1.2 var(--fuente-rotulada); color: var(--jug); }
+.turno-mecha { height: 1.3rem; background: var(--papel); border: 2px solid var(--papel-borde); rotate: -0.5deg; overflow: hidden; }
+.turno-fuego { height: 100%; background: var(--jug); transform-origin: 0 50%; }
+.turno-resta { margin: 0.4rem 0 var(--espacio-1); font-size: 0.95rem; color: var(--texto-tenue); }
+.turno--apuro .turno-resta { color: var(--acento-2); font-weight: 700; }
+/* Acá la caja va arriba y el teclado abajo: la lista cuelga hacia abajo y empuja el botón. */
+.turno .buscador { display: flex; flex-direction: column; position: static; }
+.turno .buscador-fila { order: 1; position: relative; }
+.turno .sugerencias { order: 2; position: static; max-height: none; }
+.turno .arriesgar { order: 3; }
+@media (max-height: 40rem) { .t-tablero { grid-template-rows: minmax(5rem, 1fr) auto minmax(5rem, 1fr); } .pulsador-numero { font-size: 2.4rem; } }
+@media (max-width: 22.5rem) {
+  .cabezal { gap: var(--espacio-1); }
+  .cabezal .titulo-modo { font-size: 1rem; }
+  .carta-modo { gap: var(--espacio-1); padding-inline: 0.4rem; }
+  .canal { grid-template-columns: 4.7rem minmax(0, 1fr) 2.8rem; gap: 0.3rem; }
+}
+
+.aviso-salida { position: fixed; z-index: 9; inset: auto 1rem 1rem; margin: 0; padding: 0.8rem; background: var(--fondo); color: var(--acento-2); border: 3px solid currentColor; border-radius: 3px; text-align: center; }
+/* «Pasá el teléfono» es el título más largo: entra en la tarjeta desde 320 px. */
+.carta-modo .titulo-modo { font-size: clamp(0.84rem, 4.3vw, 1.12rem); }
+.ficha-letra { display: inline-flex; align-items: center; min-height: var(--toque-min); color: var(--texto-tenue); }
+
+/* ---- Las puertas en «Adiviná el tema» ---- */
+
+/* «Jugá sin fin» y «Otros modos», a la par debajo de «Empezá»: una puerta más y ni un renglón. */
+.arranque-pares { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--espacio-1); }
+.arranque-pares .secundario { display: grid; place-items: center; box-sizing: border-box; width: 100%; margin: 0; padding-inline: 0.3rem; text-align: center; text-decoration: none; }
+html.incrustado .arranque-pares { grid-template-columns: minmax(0, 1fr); }
+html.incrustado .arranque-par--modos,
+.portada--reto .arranque-par--modos { display: none; }
+.portada--reto .arranque-pares { grid-template-columns: minmax(0, 1fr); }
+
+/* La recomendación al que sacó todo volando. */
+.veloz { margin: var(--espacio-3) 0; }
+.veloz-canta { margin: 0 0 var(--espacio-1); font: 400 1.2rem/1.2 var(--fuente-rotulada); color: var(--cat-mitologia); }
+html.incrustado .veloz { display: none; }
+
+@media (min-width: 64rem) {
+  .juego-variantes .modos-cinta { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--espacio-2); }
+  .carta-modo .titulo-modo { font-size: 1.4rem; }
+  /* La partida lleva un renglón más que la del juego (el del título): todo baja uno. */
+  .juego-variantes #partida > .cabezal { grid-row: 1; }
+  .juego-variantes #partida > .cabecera { grid-row: 2; }
+  .juego-variantes #partida > .reproductor { grid-row: 3 / span 3; }
+  .juego-variantes #partida > .buscador { grid-row: 3; }
+  /* Contestado, la revelación ocupa el lugar del buscador: «Seguí» queda a la vista. */
+  .juego-variantes #partida > .revelacion:not([hidden]) { display: block; grid-column: 2; grid-row: 3 / span 4; margin-top: 0; }
+}
