@@ -7,6 +7,12 @@
 
 **Última actualización:** 2026-12-23
 
+> ## ⏱️ SPEED INSIGHTS, LA GRATIS (2026-12-24) — `D-122`
+>
+> El sitio mide qué tan rápido le anda a la gente, con `@vercel/speed-insights` en la isla de la analítica. Mide todas las
+> visitas; el cupo gratis es de 10.000 eventos cada 30 días y, si se pasa, deja de medir sin cobrar. Rama
+> `worktree-speed-insights`, integrada a `main` por su PR. Los números aparecen en el tablero de Vercel después de publicar.
+
 > ## 📼 «OTROS MODOS» EN «ADIVINÁ EL TEMA» (2026-12-24) — `D-121`, `T-564`
 >
 > Cinco variantes: Al revés, Dos a la vez, Picado, Pista por pista y Pasá el teléfono. **Sin integrar**, en la rama

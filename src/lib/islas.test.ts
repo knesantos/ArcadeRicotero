@@ -93,16 +93,18 @@ function modulosDeNode(fuente: string): string[] {
  * está acá no pasa, y el que quiera agregar uno tiene que venir hasta esta línea y leer
  * por qué existe (`ADR-08.7`).
  *
- * Hoy tiene dos miembros:
+ * Hoy tiene tres miembros:
  *
  * - **`kaplay`**, la primera pieza de terceros que corre en el teléfono de la gente
  *   (`ADR-08`).
  * - **`@vercel/analytics`**, que entra en todas las pantallas por `scripts/analitica.ts`
  *   (`D-56`). Lo único que hace es pegar el script de Vercel, que sale del propio dominio.
+ * - **`@vercel/speed-insights`**, que va en la misma isla y hace lo mismo con el script que
+ *   mide la velocidad (`D-122`).
  *
- * Los dos van pineados exactos en `package.json`, por la misma razón por la que están acá.
+ * Los tres van pineados exactos en `package.json`, por la misma razón por la que están acá.
  */
-const PAQUETES_DE_CLIENTE = ['kaplay', '@vercel/analytics'] as const;
+const PAQUETES_DE_CLIENTE = ['kaplay', '@vercel/analytics', '@vercel/speed-insights'] as const;
 
 /**
  * `Set<string>` y no el `Set` de literales que infiere el `as const`, que es la lección que
@@ -274,6 +276,7 @@ test('esa lista sabe encontrar: se prueba contra fuentes inventadas', () => {
   // Y el filtro de la lista blanca, que es la otra mitad: los declarados pasan, el resto no.
   assert.ok(PERMITIDOS.has('kaplay'), 'el motor de ADR-08 dejo de estar declarado');
   assert.ok(PERMITIDOS.has('@vercel/analytics'), 'la analitica de D-56 dejo de estar declarada');
+  assert.ok(PERMITIDOS.has('@vercel/speed-insights'), 'la velocidad de D-122 dejo de estar declarada');
   assert.ok(!PERMITIDOS.has('phaser'), 'la lista blanca dejo de ser blanca');
 });
 
