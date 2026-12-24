@@ -87,24 +87,6 @@ export function armarTaller(paleta: Paleta, fabrica: Fabrica): Taller {
 /** Cuánto se mete el pasillo en la pared. */
 const METE = 2;
 
-/** Un adorno de 6 de alto por piso, para el lomo de las paredes: lo que hay colgado ahí. */
-const ADORNOS: Readonly<Record<IdPiso, { readonly tintas: Readonly<Record<string, Tinta>>; readonly dibujo: readonly string[] }>> = {
-  // Las llaves de las piezas.
-  hall: { tintas: { O: 'oro', o: 'oro-sombra' }, dibujo: ['.OO........', 'O..OOOOOOO.', 'O..O...O.O.', '.OO....o.o.'] },
-  // Una corchea.
-  salon: { tintas: { O: 'borde-salon', o: 'oro-sombra' }, dibujo: ['..OOOO.', '..O..O.', '.oO.oO.', '.oo.oo.'] },
-  // Un sartén.
-  cocina: { tintas: { G: 'gris', g: 'gris-sombra', M: 'madera-luz' }, dibujo: ['GGGGG.....', 'GgggGMMMMM', 'GgggG.....', '.GGG......'] },
-  // Los palos de la baraja.
-  casino: { tintas: { R: 'rojo', N: 'blanco' }, dibujo: ['R.R...N..', 'RRR..NNN.', '.R...NNN.', '......N..'] },
-  // Una cama con su almohada.
-  habitaciones: { tintas: { W: 'blanco', V: 'borde-habitaciones', M: 'madera-luz' }, dibujo: ['M.........', 'MWWVVVVVV.', 'MWWVVVVVVM', 'M........M'] },
-  // Un cuadro como el de la tapa: el marco colorado y adentro la noche.
-  galeria: { tintas: { R: 'rojo', N: 'noche', L: 'luna', M: 'oro' }, dibujo: ['RRRRRRRR', 'RNNNNLNR', 'RNMNNNNR', 'RRRRRRRR'] },
-  // La ropa tendida.
-  azotea: { tintas: { G: 'gris', W: 'blanco', V: 'ladrido', L: 'rayo' }, dibujo: ['GGGGGGGGGGG', '.WWW.VV.LL.', '.WWW.VV.LL.', '..W...V.L..'] },
-};
-
 function pintarPiso(t: Trazo, plano: Plano, id: IdPiso, destello: boolean): void {
   const deTinta = (cual: 'papel' | 'mota' | 'borde' | 'suelo' | 'raya'): Tinta => `${cual}-${id}`;
   const abierta = new Uint8Array(ANCHO * ALTO);
@@ -140,30 +122,6 @@ function pintarPiso(t: Trazo, plano: Plano, id: IdPiso, destello: boolean): void
         continue;
       }
       t(deTinta(ruido(x, y) < 0.17 ? 'mota' : 'papel'), x, y, 1, 1);
-    }
-  }
-
-  // Los adornos: en el lomo de las paredes acostadas, uno cada tanto y nunca pegados.
-  const adorno = ADORNOS[id];
-  const ancho = adorno.dibujo[0]!.length;
-  const alto = adorno.dibujo.length;
-  const espacio = (x0: number, y0: number): boolean => {
-    for (let y = y0 - 1; y <= y0 + alto; y++) for (let x = x0 - 2; x <= x0 + ancho + 1; x++) if (x < 0 || x >= ANCHO || libre(x, y)) return false;
-    return true;
-  };
-  for (let f = 1; f < FILAS - 1; f++) {
-    let desde = -1;
-    for (let c = 0; c <= COLS; c++) {
-      const pared = c < COLS && plano.terreno[indice(c, f)] === 'pared';
-      if (pared && desde < 0) desde = c;
-      if (pared || desde < 0) continue;
-      const medio = ((desde + c) * CELDA) / 2;
-      const x0 = Math.round(medio - ancho / 2);
-      const y0 = Math.round(f * CELDA + CELDA / 2 - alto / 2);
-      if (c - desde >= 2 && c - desde < COLS && espacio(x0, y0)) {
-        adorno.dibujo.forEach((r, y) => [...r].forEach((ch, x) => adorno.tintas[ch] && t(adorno.tintas[ch], x0 + x, y0 + y, 1, 1)));
-      }
-      desde = -1;
     }
   }
 

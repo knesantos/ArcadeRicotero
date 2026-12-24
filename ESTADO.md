@@ -20,10 +20,12 @@
 >
 > - **Adentro:** PR #140 (pacman, `D-119`), #141 (`D-111` a `D-118`), #139 (El impostor, `D-120`), #142 (cinco modos,
 >   `D-121`) y `main` con Speed Insights (`D-122`).
-> - **Falta sumar:** los gorros (PR #144) y las correcciones que el usuario está haciendo en el pacman. Después, tests,
->   check y build enteros sobre el resultado.
+> - **También adentro:** los gorros (PR #144, `D-123`) y las paredes lisas del pacman (`bbfc395`).
+> - **Falta:** el OK del usuario para fusionar el PR del release, el tag `v1.2.0` y las notas. Nadie lo probó en un
+>   teléfono de verdad.
+> - **Los tramos de Toxi Taxi no van** salvo que el usuario lo diga: están sin commitear en `claude/bold-kare-bee405`.
 > - **Reel `DIF-40`:** el drácula con gorro trae el regalo. El guion es `scripts/reels/regalo.mjs` y el posteo está en el
->   calendario como borrador para las 00:00 del 25. Se regraba con las correcciones del pacman, porque muestra el hall.
+>   calendario como borrador para las 00:00 del 25.
 > - **Queda afuera el #130** (la tabla de los diez mejores): espera la cuenta de Cloudflare del usuario.
 
 > ## ⏱️ SPEED INSIGHTS, LA GRATIS (2026-12-24) — `D-122`
