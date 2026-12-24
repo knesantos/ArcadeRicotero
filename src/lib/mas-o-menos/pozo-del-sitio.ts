@@ -15,6 +15,7 @@ import { TITULO_DEL_DISCO } from '../letra/discos.ts';
 import { armarCorpus, lineasCantadas, palabrasDe, type TemaContable } from './conteo.ts';
 import { pozoDeLaIsla, type BancoCrudo, type ConteoDeSetlist, type Fuentes, type Plantillas, type PozoDeLaIsla } from './datos.ts';
 import { PLANTILLAS } from './copy.ts';
+import { SALE_POR_FUERA } from '../tema/por-fuera.ts';
 
 interface PorFuera {
   readonly bandas: readonly {
@@ -30,8 +31,9 @@ interface PorFuera {
   }[];
 }
 
-/** Los discos solistas, nombrados por quien los firma. */
+/** Los discos solistas, nombrados por quien los firma. Ninguno mientras `SALE_POR_FUERA` esté en `false`. */
 function leerSolistas(): Fuentes['solistas'] {
+  if (!SALE_POR_FUERA) return [];
   return leerJson<PorFuera>('src/data/por-fuera.json').bandas.flatMap((banda) => {
     const de = banda.nombre.startsWith('Indio') ? 'del Indio' : 'de Skay';
     return banda.discos.map((d) => ({ slug: d.slug, titulo: d.titulo, de, anio: d.anio, temas: d.temas.length, res: d.res }));

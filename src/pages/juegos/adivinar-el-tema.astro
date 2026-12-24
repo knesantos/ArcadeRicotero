@@ -42,7 +42,7 @@ import setlistfm from '../../data/setlistfm.json';
 import spotify from '../../data/spotify.json';
 import type { EscuchasCitadas } from '../../lib/escuchas.ts';
 import type { ConteoCitado } from '../../lib/en-vivo.ts';
-import { catalogoPorFuera, POZO_POR_FUERA, type DatosPorFuera } from '../../lib/tema/por-fuera.ts';
+import { catalogoPorFuera, POZO_POR_FUERA, SALE_POR_FUERA, type DatosPorFuera } from '../../lib/tema/por-fuera.ts';
 import porFuera from '../../data/por-fuera.json';
 import manifiestoPorFuera from '../../data/adivinar-tema-por-fuera.json';
 
@@ -146,7 +146,7 @@ const bajadaCorta = (() => {
                 {/* `D-109`: la subida, a la vista y sin candado (el molinete es para entrar, no
                     para la dificultad). Dice quién está adentro, porque ahí está la trampa:
                     nada de esto es de Patricio Rey, y el que juega tiene que saberlo antes. */}
-                {fuera.total > 0 && (
+                {SALE_POR_FUERA && fuera.total > 0 && (
                   <li>
                     <button
                       class="pozo pozo--por-fuera"
@@ -229,7 +229,7 @@ const bajadaCorta = (() => {
 
     <PieImprenta disco="lobo-suelto" tapas={tapasConCaratula(tapasUsadas, caratula)} />
 
-    <script type="application/json" id="catalogo" set:html={JSON.stringify([...cat.temas, ...fuera.temas])} />
+    <script type="application/json" id="catalogo" set:html={JSON.stringify([...cat.temas, ...(SALE_POR_FUERA ? fuera.temas : [])])} />
     {
       hayAudio && (
         <script>

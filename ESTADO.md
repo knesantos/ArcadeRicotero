@@ -25,8 +25,11 @@
 >   teléfono de verdad.
 > - **Los tramos de Toxi Taxi no van** salvo que el usuario lo diga: están sin commitear en `claude/bold-kare-bee405`.
 > - **Reel `DIF-40`:** el drácula con gorro trae el regalo. El guion es `scripts/reels/regalo.mjs` y el posteo está en el
->   calendario como borrador para las 00:00 del 25.
+>   calendario como borrador para las 19 del 24, junto con el release (pedido del usuario).
 > - **Queda afuera el #130** (la tabla de los diez mejores): espera la cuenta de Cloudflare del usuario.
+> - **Nada de «Por fuera de la banda»** (el usuario: *"todavia no lo sumamos"*): `SALE_POR_FUERA`, en
+>   `src/lib/tema/por-fuera.ts`, está en `false`. Saca el nivel de «Adiviná el tema» y 24 preguntas de discos solistas de
+>   «Más o menos», que queda en 560. Los datos no se borraron.
 
 > ## ⏱️ SPEED INSIGHTS, LA GRATIS (2026-12-24) — `D-122`
 >

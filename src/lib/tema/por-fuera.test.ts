@@ -12,6 +12,7 @@ import {
   catalogoPorFuera,
   BANDA_MADRE,
   DISCO_INEDITO,
+  SALE_POR_FUERA,
   type DatosPorFuera,
 } from './por-fuera.ts';
 
@@ -129,4 +130,11 @@ test('dos temas de afuera con el mismo slug tiran el build', () => {
     ],
   };
   assert.throws(() => catalogoPorFuera(datos, SIN_AUDIO, new Set()), /mismo slug/);
+});
+
+test('mientras no se sume, la página no lo muestra ni lo manda (el usuario, 2026-12-24)', () => {
+  assert.equal(SALE_POR_FUERA, false, 'prenderlo es decisión del usuario: cambiá este test con su OK');
+  const pagina = readFileSync('src/pages/juegos/adivinar-el-tema.astro', 'utf-8');
+  assert.match(pagina, /\{SALE_POR_FUERA && fuera\.total > 0 && \(/);
+  assert.match(pagina, /\.\.\.\(SALE_POR_FUERA \? fuera\.temas : \[\]\)/);
 });

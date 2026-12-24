@@ -1,10 +1,10 @@
-// Reel — El regalo (`DIF-40`): a las doce del 24, el drácula con tacones abre la capa y adentro hay un paquete.
+// Reel — El regalo (`DIF-40`): el drácula con tacones abre la capa y adentro hay un paquete.
 //
 //   npm run reels -- regalo DIF-40
 //
 // Pedido del usuario (2026-12-24): *"quiero que armes un reel anunciando lo que sale en el release como un regalo del
-// dracula con tacones con gorrito navideño"*, *"navidad argentina, nada de nieve ni cosas asi"*. Por eso son las doce, hay
-// cañitas voladoras y nada más. Del paquete salen los tres estrenos: el pacman, jugado por su piloto (`regalo/savoy.ts`);
+// dracula con tacones con gorrito navideño"*, *"navidad argentina, nada de nieve ni cosas asi"*. Por eso hay
+// cañitas voladoras y nada más. No espera a las doce (*"no hace falta esperar a las 00"*): sale con el release. Del paquete salen los tres estrenos: el pacman, jugado por su piloto (`regalo/savoy.ts`);
 // El impostor, con sus tarjetas; y los otros modos de «Adiviná el tema», con un tema que suena al revés de verdad.
 import { existsSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
@@ -23,9 +23,9 @@ const DESTINO = process.argv[2];
 if (!DESTINO) throw new Error('Uso: npm run reels -- regalo DIF-XX');
 const T = trabajo();
 
-/* ------------------------------------------------------------------ el reloj */
-const DOCE = 0.7, ABRE = 2.0, REVIENTA = 4.0;
-const PACMAN = 4.3, IMPOSTOR = PACMAN + 5.6, MODOS = IMPOSTOR + 4.6, CARTEL = MODOS + 4.6;
+/* ------------------------------------------------------------------ los tiempos */
+const SALUDA = 0.3, ABRE = 1.6, REVIENTA = 3.5;
+const PACMAN = REVIENTA + 0.3, IMPOSTOR = PACMAN + 5.6, MODOS = IMPOSTOR + 4.6, CARTEL = MODOS + 4.6;
 const DURACION = CARTEL + 3.9;
 /** El pacman: tres pisos, cada uno en el momento en que se las come. [piso, semilla, desde, dura] */
 const TOMAS = [[0, 7, 20.3, 2.1], [3, 3, 20.95, 1.8], [2, 7, 20.05, 1.7]].map(([piso, semilla, desde, dura], i, a) => (
@@ -63,7 +63,7 @@ const CAJA = [cx, cy - 70, cw, ch + 70];
 const JUGADORES = [['Ana', 0], ['Beto', 0], ['Caro', 1]];
 const BICHO = 'barbazul';
 if (!existsSync(`${REPO}/public/impostor/${BICHO}.webp`)) throw new Error(`falta el retrato de ${BICHO}`);
-/** La FR del cierre va con el gorro de la temporada (`D-122`). */
+/** La FR del cierre va con el gorro de la temporada (`D-123`). */
 const conGorro = (html) => html.replace('/marca/fr.svg', process.env.MARCA ?? '/marca/navidad/fr.svg');
 const modos = Object.values(MODOS_COPY).map((m) => m.titulo);
 
@@ -71,7 +71,6 @@ const css = `
 ${estilosDeTiteres()}
 .pix{position:absolute;image-rendering:pixelated}
 #cielo{inset:0;width:360px;height:640px}
-#reloj{left:90px;top:88px;width:180px;height:60px;z-index:4}
 #dra{transform-origin:50% 100%;position:absolute;left:0;top:0;width:360px;height:640px;overflow:visible}
 #piso{position:absolute;left:0;right:0;top:604px;bottom:0;background:var(--borde)}
 #paquete{position:absolute;left:118px;top:428px;width:124px;height:116px;overflow:visible;z-index:6;opacity:0}
@@ -91,12 +90,11 @@ ${estilosDeTiteres()}
 `;
 const cuerpo = `
 <canvas class="pix" id="cielo" width="120" height="213"></canvas><div id="piso"></div>
-<canvas class="pix" id="reloj" width="60" height="20"></canvas>
 <svg id="dra" viewBox="${CAJA.join(' ')}" preserveAspectRatio="xMidYMax meet"><g>${dracula.svg}${gorro}</g></svg>
 <svg id="paquete" viewBox="0 0 150 140"><g stroke="var(--fondo)" stroke-width="4" stroke-linejoin="round">
 <path d="M12 50L139 46L142 134L9 137Z" fill="var(--papel)"/><path d="M4 32L146 28L147 54L5 58Z" fill="var(--papel)"/>
 <path d="M64 30L86 29L88 136L65 136Z" fill="var(--marca-rojo)"/><path d="M75 30C52 34 28 26 34 11C40-3 66 8 75 28C84 6 110-6 116 9C122 25 98 34 75 30Z" fill="var(--marca-rojo)"/><path d="M66 20L85 19L87 36L64 37Z" fill="var(--marca-rojo)"/></g></svg>
-<p class="linea" id="l-trajo" style="top:148px;left:180px;font-size:1.6rem">El drácula cayó<br>con un regalo.</p><p class="linea" id="l-abri" style="top:176px;left:180px;font-size:2rem">Abrilo.</p>
+<p class="linea" id="l-trajo" style="top:104px;left:180px;font-size:1.9rem">Te trajimos<br>un regalo.</p><p class="linea" id="l-abri" style="top:124px;left:180px;font-size:2.2rem">Abrilo.</p>
 <section class="parte" id="p-pacman" style="color:var(--acento-2)"><h2 style="font-family:var(--fuente-marca-firma);font-size:1.22rem">${SAVOY.titulo}</h2><div class="sello nuevo">Nuevo</div><canvas class="pix" id="savoy" width="${juego.ANCHO}" height="${juego.ALTO}"></canvas></section>
 <p class="linea" id="l-pacman" style="top:478px">${SAVOY.baja}</p>
 <section class="parte" id="p-impostor" style="color:var(--cat-historia)"><h2 style="font-family:var(--fuente-marca-firma);font-size:2.05rem">El impostor</h2><div class="sello nuevo">Nuevo</div>
@@ -109,11 +107,11 @@ ${conGorro(cartel({ titulo: 'Feliz Navidad', fuente: 'var(--fuente-marca-firma)'
 <script>${readFileSync(`${T}/pagina.js`, 'utf-8').replaceAll('</script', '<\\/script')}</script>`;
 
 const js = `
-const TOMAS=${JSON.stringify(TOMAS)},DOCE=${DOCE},ABRE=${ABRE},REVIENTA=${REVIENTA},PACMAN=${PACMAN},IMPOSTOR=${IMPOSTOR},MODOS=${MODOS},CARTEL=${CARTEL};
+const TOMAS=${JSON.stringify(TOMAS)},SALUDA=${SALUDA},ABRE=${ABRE},REVIENTA=${REVIENTA},PACMAN=${PACMAN},IMPOSTOR=${IMPOSTOR},MODOS=${MODOS},CARTEL=${CARTEL};
 window.__preparar=()=>{for(const x of TOMAS){x.p=SAVOY.abrir(x.clip);x.n=0;while(x.n<Math.round(x.desde*60)){x.p.paso();x.n++}}};
 const dra=$('#dra');const P={};['mandibula','boca','forro-1','forro-2'].forEach(n=>P[n]=[...dra.querySelectorAll('image')].find(i=>i.getAttribute('href').includes('dracula-'+n)));
 /* Las cañitas voladoras: suben, revientan en pixeles y caen. [cuándo revienta, x, y, tinta] */
-const CANITAS=[[.05,22,40,'--acento-2'],[DOCE,96,30,'--marca-rojo'],[DOCE+.3,24,62,'--papel'],[DOCE+.7,102,72,'--acento-2'],[DOCE+1.15,18,34,'--marca-rojo'],[ABRE+.1,100,40,'--papel'],[ABRE+.6,20,74,'--acento-2'],[ABRE+1.1,98,60,'--marca-rojo'],[ABRE+1.6,28,30,'--papel']];
+const CANITAS=[[.05,22,40,'--acento-2'],[SALUDA,96,30,'--marca-rojo'],[SALUDA+.3,24,62,'--papel'],[SALUDA+.7,102,72,'--acento-2'],[SALUDA+1.15,18,34,'--marca-rojo'],[ABRE+.1,100,40,'--papel'],[ABRE+.6,20,74,'--acento-2'],[ABRE+1.1,98,60,'--marca-rojo'],[ABRE+1.6,28,30,'--papel']];
 function cielo(t){
   const g=$('#cielo').getContext('2d');g.clearRect(0,0,120,213);
   for(const [r,x,y,c] of CANITAS){
@@ -124,23 +122,18 @@ function cielo(t){
         for(const q of [1,.62]){const s=u<.5?2:1;g.fillRect(Math.round(x+Math.cos(a)*R*q),Math.round(y+Math.sin(a)*R*q+u*u*14),s,s)}}}
   }
 }
-function reloj(t){
-  const lz=$('#reloj'),g=lz.getContext('2d');g.clearRect(0,0,60,20);lz.style.opacity=t<REVIENTA?1:0;
-  const s=t<DOCE?'23:59':'00:00';if(t>=DOCE&&t<DOCE+.6&&Math.floor((t-DOCE)*10)%2)return;
-  letrasPx(g,s,Math.round((60-anchoPx(s,2))/2),3,2,tinta(t<DOCE?'--texto-tenue':'--acento-2'));
-}
 function elDracula(t){
   const a=t<ABRE?.06:.06+.94*suave((t-ABRE)/.28),ala=t>=ABRE?Math.sin((t-ABRE)*5.2)*.03:0;
   P['forro-1'].setAttribute('transform','translate(-60 0) scale('+(a+ala)+' 1) translate(60 0)');
   P['forro-2'].setAttribute('transform','translate(60 0) scale('+(a-ala)+' 1) translate(-60 0)');
-  const boca=t>DOCE+.1&&t<ABRE+.9?Math.max(0,Math.sin(t*15))*9:0;
+  const boca=t>SALUDA+.1&&t<ABRE+.9?Math.max(0,Math.sin(t*15))*9:0;
   P.mandibula.setAttribute('transform','translate(0 '+boca+')');
   P.boca.setAttribute('transform','translate(0 '+(boca*.6-459)+') scale(1 '+(1+boca/14)+') translate(0 459)');
   const cerca=1.25-.25*suave((t-ABRE+.08)/.24);dra.style.transform='scale('+cerca.toFixed(3)+') translateY('+(-Math.abs(Math.sin(t*3.4))*5).toFixed(1)+'px) rotate('+(Math.sin(t*2.1)*1.3).toFixed(2)+'deg)';
 }
 const parte=(id,t,a,b)=>$(id).style.opacity=t>=a-.001&&t<b-.001?1:0;
 window.__cuadro=t=>{
-  cielo(t);reloj(t);elDracula(t);
+  cielo(t);elDracula(t);
   const q=$('#paquete'),u=t-ABRE-.15;
   if(u<0||t>=PACMAN)q.style.opacity=0;else{
     const cae=suave(u/.2),tiembla=t>ABRE+1.1?Math.sin(t*48)*(2+4*cl((t-ABRE-1.1)/.9)):0,crece=t>REVIENTA?1+9*Math.pow((t-REVIENTA)/(PACMAN-REVIENTA),2):1;
@@ -190,7 +183,7 @@ const audio = `${T}/audio.m4a`;
 await bandaDeSonido({
   golpes: [
     [efectos(`${T}/efectos.wav`), 0, 0.9],
-    ...[0.05, DOCE, DOCE + 0.3, DOCE + 0.7, DOCE + 1.15, ABRE + 0.6, ABRE + 1.1, ABRE + 1.6].map((s, i) => [pum, s, i === 1 ? 0.9 : 0.45]),
+    ...[0.05, SALUDA, SALUDA + 0.3, SALUDA + 0.7, SALUDA + 1.15, ABRE + 0.6, ABRE + 1.1, ABRE + 1.6].map((s, i) => [pum, s, i === 1 ? 0.9 : 0.45]),
     [ru.listo, ABRE, 0.8], [ru.blip, ABRE + 0.6, 0.7], [pum, REVIENTA + 0.15, 1], [ru.tacho, IMPOSTOR, 0.5], [ru.tacho, MODOS, 0.5], [ru.tacho, CARTEL, 0.5],
     [ru.blip, IMPOSTOR + 0.25, 0.7], [ru.blip, IMPOSTOR + 1.1, 0.7], [ru.no, IMPOSTOR + 1.95, 0.9],
     ...modos.map((_, i) => [ru.blip, MODOS + 0.25 + i * 0.3, 0.6]), ...golpesDelCierre(CARTEL, ru),

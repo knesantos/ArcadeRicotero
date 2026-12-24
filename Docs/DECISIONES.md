@@ -9363,6 +9363,13 @@ misma proporción. Ningún tema sale del pozo. No se tocó ningún texto.
   `npm run medir-fragmentos -- --por-fuera`. `generar-fragmentos` (el que recorta con ffmpeg desde
   los discos) todavía no conoce esta lista.
 
+### Enmienda del 2026-12-24: todavía no sale
+
+Pedido del usuario, textual: *"que no salga nada de por fuera de la banda y eso, todavia no lo sumamos"*. `SALE_POR_FUERA`,
+en `src/lib/tema/por-fuera.ts`, queda en `false`: «Adiviná el tema» no muestra el nivel (antes se veía apagado) ni manda su
+lista al teléfono, y «Más o menos» no pregunta por los discos solistas, que salían del mismo archivo (24 datos de `D-116`: el
+pozo queda en 560 y «La gente», en 29). Los datos y sus tests se quedan. Prenderlo es decisión del usuario.
+
 ---
 
 ## D-110 — «Más o menos»: una contra la otra, y la pregunta nombra las dos

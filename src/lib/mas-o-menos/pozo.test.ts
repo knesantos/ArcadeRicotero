@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { pozoDelSitio, leerBanco } from './pozo-del-sitio.ts';
+import { SALE_POR_FUERA } from '../tema/por-fuera.ts';
 import { armarCorpus, claveSinTildes, formaDe, variantesSinDeclarar, type TemaContable } from './conteo.ts';
 import { fueraDeEnVivo, MINIMO_EN_VIVO, esMedidaPropia, LARGO_MAXIMO } from './datos.ts';
 import { leerDiscos, leerDuraciones } from '../letra/temas.ts';
@@ -67,7 +68,8 @@ test('el pozo arranca: sin ids repetidos, y cada familia derivada trae lo que el
   assert.equal(medida('duracion-disco'), 8, 'los diez sin Gulp! ni Cordero atado');
   // `T-559`: el piso de cada familia, para que una corrida no muestre siempre lo mismo.
   assert.ok(por('la-banda') >= 29, `la banda: ${por('la-banda')}`);
-  assert.ok(por('la-gente') >= 50, `la gente: ${por('la-gente')}`);
+  // Sin los 24 datos de los discos solistas mientras `SALE_POR_FUERA` esté apagado.
+  assert.ok(por('la-gente') >= (SALE_POR_FUERA ? 50 : 29), `la gente: ${por('la-gente')}`);
   assert.ok(por('los-recitales') >= 24, `los recitales: ${por('los-recitales')}`);
   assert.ok(por('los-discos') >= 150, `los discos: ${por('los-discos')}`);
   assert.ok(medida('palabra') >= 40, `palabras: ${medida('palabra')}`);
@@ -126,7 +128,8 @@ test('una partida perfecta sobre el pozo real recorre las siete familias y termi
 
 test('todo duelo nombra las dos cosas en la pregunta: cada medida compartida tiene su frase', () => {
   const compartidas = [...new Set(POZO.filter((d) => !esMedidaPropia(d.medida)).map((d) => d.medida))];
-  assert.deepEqual(Object.keys(DUELO).sort(), compartidas.sort());
+  const enUso = Object.keys(DUELO).filter((m) => SALE_POR_FUERA || !m.endsWith('-solista'));
+  assert.deepEqual(enUso.sort(), compartidas.sort());
   for (const [medida, frase] of Object.entries(DUELO)) {
     const texto = frase('«uno»', '«otro»');
     assert.ok(texto.indexOf('«uno»') >= 0 && texto.indexOf('«uno»') < texto.indexOf('«otro»'), `${medida}: ${texto}`);
@@ -378,7 +381,7 @@ test('T-559: en diez corridas seguidas, con memoria casi nada se repite', (t) =>
   const conMemoria = repetidos(true);
   t.diagnostic(`sin memoria ${(sinMemoria * 100).toFixed(1)} %, con memoria ${(conMemoria * 100).toFixed(1)} %`);
   assert.ok(conMemoria < 0.05, `con memoria: ${(conMemoria * 100).toFixed(1)} %`);
-  assert.ok(sinMemoria < 0.15, `sin memoria: ${(sinMemoria * 100).toFixed(1)} %`);
+  assert.ok(sinMemoria < (SALE_POR_FUERA ? 0.15 : 0.17), `sin memoria: ${(sinMemoria * 100).toFixed(1)} %`);
   assert.ok(conMemoria < sinMemoria);
 });
 
