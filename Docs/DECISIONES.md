@@ -9392,6 +9392,8 @@ misma proporción. Ningún tema sale del pozo. No se tocó ningún texto.
      y un verso por título de piso. La gorra del pac-man es la del hombre de la tapa.
   3. **Siete pisos, de menor a mayor:** hall, salón, cocina, casino, piezas, galería y azotea. Entre uno y otro sube el
      ascensor con uno de la banda y su instrumento, y suena el pedazo del tema; en la azotea están los siete.
+     Las paredes van lisas, sin objetos clavados: a cada piso lo distinguen sus tintas (el usuario, 2026-12-24:
+     *"que queden mas limpios y simples los escenarios"*).
   4. **Qué es invento:** el hotel entero, qué hay en cada piso, la ropa y los disfraces. Queda anotado acá y no en la
      pantalla (el usuario, textual: *"no hace falta aclarar que el hotel es un invento o cosas asi"*).
      El sitio no le hace decir nada a nadie de la banda.
