@@ -6,6 +6,7 @@ import { join, relative, sep } from 'node:path';
 import * as sitio from './sitio/copy.ts';
 import * as quiz from './quiz/copy.ts';
 import * as tema from './tema/copy.ts';
+import * as variantes from './tema/variantes/copy.ts';
 import * as letra from './letra/copy.ts';
 import * as tapa from './tapa/copy.ts';
 import * as porLaLetra from './por-la-letra/copy.ts';
@@ -58,6 +59,8 @@ const MODULOS: ReadonlyArray<readonly [string, Record<string, unknown>]> = [
   ['sitio', sitio],
   ['quiz', quiz],
   ['tema', tema],
+  // `D-121`, «Otros modos»: los cinco de «Adiviná el tema».
+  ['tema/variantes', variantes],
   ['letra', letra],
   ['tapa', tapa],
   // Los dos del ciclo 9. `US-07` es un juego nuevo, y el copy de correccion es todo

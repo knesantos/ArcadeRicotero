@@ -5,7 +5,19 @@
 >
 > Regla: un estado **nunca baja por inferencia**. Solo el usuario degrada un estado.
 
-**Última actualización:** 2026-12-22
+**Última actualización:** 2026-12-24
+
+> ## 📼 «OTROS MODOS» EN «ADIVINÁ EL TEMA» (2026-12-24) — `D-121`, `T-564`
+>
+> Cinco variantes: Al revés, Dos a la vez, Picado, Pista por pista y Pasá el teléfono. **Sin integrar**, en la rama
+> `worktree-tema-variantes`.
+>
+> - **Cómo se llega:** un solo botón en la portada del juego, y una recomendación en el resultado al que saca los cuatro
+>   temas en menos de 45 segundos.
+> - **Probado en Edge sin pantalla:** los cinco de punta a punta, la mesa con dos y con cinco, 320 px, 375 px y PC.
+> - **Falta:** probar el sonido en un celular de verdad. «Pista por pista» tiene 12 temas; sumar más es separar las
+>   pistas, copiar los cuatro mp3 y agregar el slug en `src/data/pistas-tema.json`.
+> - **Ojo:** el PR #130 y la rama `worktree-el-impostor` tocan los mismos archivos o la misma idea de ronda.
 
 > ## 🏷️ RELEASE v1.1.0: TOXI TAXI Y ALIEN DUCE INVADERS (2026-12-22)
 >

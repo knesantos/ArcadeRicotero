@@ -9374,3 +9374,27 @@ misma proporción. Ningún tema sale del pozo. No se tocó ningún texto.
   Se reescribieron las preguntas que no decían de quién hablaban. Ningún número cambió.
 - **Con `D-93`:** la bajada es la de la poda (una frase) y las fuentes se nombran sin códigos internos.
 - **Pendiente:** `CTR-20` (`arquitectura`) y el PRD (`producto`) todavía dicen "la mitad de las veces".
+
+---
+
+## D-121 — «Otros modos»: cinco vueltas de tuerca de «Adiviná el tema», detrás de una sola puerta
+
+- **Fecha:** 2026-12-24.
+- **Estado:** activa. Pedido del usuario: *"Armalo en el sitio ahora, diseña bien como se integra en el juego ya hecho,
+  debe darte las variantes pero sin apabullar"*. Eligió los modos y los probó antes en un prototipo.
+- **Qué se decide:**
+  1. **Los cinco:** Al revés, Dos a la vez, Picado (la cinta cortada y desordenada), Pista por pista (batería, bajo,
+     guitarra y voz) y Pasá el teléfono (de dos a seis, un solo aparato).
+  2. **Una sola puerta en la portada:** «Otros modos», a la par de «Jugá sin fin». Los cinco viven en su página,
+     `/juegos/adivinar-el-tema/variantes/`; `?modo=` abre uno directo. No suman un casete al fichín.
+  3. **Se le recomiendan al que vuela** (*"que hace menos de 45 segundos que che proba con estots"*): si sacó **los
+     cuatro** temas en menos de 45 segundos, el resultado le muestra tres modos, primero los que no jugó. Se piden los
+     cuatro para que pasar rápido no cuente como ser bueno. No sale en «sin fin».
+  4. **En «Pasá el teléfono» no hay opciones para elegir:** el que toca escribe, con 20 segundos. Si le erra queda
+     afuera de ese tema y se larga de nuevo con una cuenta de cinco, para que estén todos listos. Gana el que llega a 5.
+- **Qué suena:** los temas de la banda que ya se jugaban, con la memoria de `D-108`. «Pista por pista» se juega con los
+  12 temas que tienen las pistas separadas (`src/data/pistas-tema.json`, 3,8 MB en `public/audio/pistas/`).
+  «Por fuera de la banda» no entra. Los cinco se juegan sin señal (`D-100`).
+- **Dónde está:** cuentas en `src/lib/tema/variantes/cuentas.ts`, textos en `copy.ts` de ahí mismo, pantallas en
+  `src/scripts/variantes/`, estilo en `src/styles/variantes.css`.
+- **Pendiente:** los textos los puso el hilo principal; cuando `contenido` pase por el juego, los toma en su `CNT-XX`.

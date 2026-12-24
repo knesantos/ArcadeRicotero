@@ -916,6 +916,13 @@ interface SinTablero {
 const ISLAS: Readonly<Record<string, Tablero | SinTablero>> = {
   'partida.ts': { juego: 'US-01, el quiz', fuente: JS, estados: ESTADOS },
   'partida-tema.ts': { juego: 'US-02, adivinar el tema', fuente: JS_TEMA, estados: ESTADOS_TEMA },
+  // `D-121`: los otros modos. La isla es la lista; la partida y la mesa viven en `variantes/`.
+  'partida-variantes.ts': {
+    juego: 'D-121, otros modos de adivinar el tema',
+    fuente: ['partida', 'mesa', 'vistas', 'tarjeta-modo'].map((f) => leer(`src/scripts/variantes/${f}.ts`)).join('\n'),
+    estados: ['.espejo--derecho', '.tijera--pegada', '.canal--abierto', '.canal--callado', '.banda--abierta', '.pulsador--vivo', '.pulsador--afuera', '.turno--apuro'],
+    hoja: 'src/styles/variantes.css',
+  },
   'partida-letra.ts': { juego: 'US-03, completar la letra', fuente: JS_COMPLETAR, estados: ESTADOS_COMPLETAR },
   'partida-tapa.ts': { juego: 'US-04, adivinar la tapa', fuente: JS_TAPA, estados: ESTADOS_TAPA },
   'partida-dos-ejes.ts': { juego: 'US-06, el test de dos ejes', fuente: JS_EJES, estados: ESTADOS_EJES },

@@ -1,0 +1,76 @@
+---
+/**
+ * «Otros modos» de «Adiviná el tema» (`D-121`): cinco maneras de tocar la misma cinta.
+ *
+ * Es una página aparte y no más opciones en la portada del juego: el que llega a jugar ve una
+ * sola puerta, y el que la abre encuentra los cinco. Además así el juego de siempre no baja nada
+ * de esto. Viste lo mismo que el juego (Lobo suelto, `D-19`) y comparte su carátula: para el
+ * portal son un solo casete.
+ */
+import '../../../styles/tokens.css';
+import '../../../styles/juego.css';
+import '../../../styles/sitio.css';
+import '../../../styles/variantes.css';
+import '../../../styles/escritorio.css';
+import { catalogo, type Manifiesto } from '../../../lib/tema/catalogo.ts';
+import { PARTIDA } from '../../../lib/tema/copy.ts';
+import { VARIANTES } from '../../../lib/tema/variantes/copy.ts';
+import Cabeza from '../../../components/Cabeza.astro';
+import PieImprenta from '../../../components/PieImprenta.astro';
+import Caratula from '../../../components/Caratula.astro';
+import { caratulaDe, tapasConCaratula } from '../../../lib/sitio/caratula.ts';
+import { discosDe } from '../../../lib/sitio/arte.ts';
+import manifiesto from '../../../data/adivinar-tema.json';
+import cancionero from '../../../data/cancionero.json';
+import setlistfm from '../../../data/setlistfm.json';
+import spotify from '../../../data/spotify.json';
+import conPistas from '../../../data/pistas-tema.json';
+import type { ConteoCitado } from '../../../lib/en-vivo.ts';
+
+const cat = catalogo(
+  manifiesto as unknown as Manifiesto,
+  (cancionero as { temas: Array<{ slug: string; titulo: string }> }).temas.map((t) => ({ slug: t.slug, titulo: t.titulo })),
+  (setlistfm as { conteo: ConteoCitado }).conteo,
+  spotify.escuchas,
+);
+const JUEGO = '/juegos/adivinar-el-tema/';
+const caratula = caratulaDe(JUEGO);
+const TITULO = `${VARIANTES.titulo} de Adiviná el tema — Fichín Ricotero`;
+---
+
+<!doctype html>
+<html lang="es-AR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={VARIANTES.descripcion} />
+    <title>{TITULO}</title>
+    <Cabeza titulo={TITULO} descripcion={VARIANTES.descripcion} />
+  </head>
+  <body class="con-grano juego-tema juego-variantes">
+    <main id="app" class={`juego--${caratula.casete.variante}`}>
+      <div class="tapa-fondo tapa-fondo--lobo-tiras" aria-hidden="true"></div>
+      <section id="portada" class="pantalla sobre-tapa">
+        <header class="cabecera-sitio"><a class="volver" href={JUEGO}>← {VARIANTES.volverAlJuego}</a></header>
+        <h1>{VARIANTES.titulo}</h1>
+        <p class="tenue">{VARIANTES.canta}</p>
+        <ul id="modos" class="modos-cinta"></ul>
+        <p class="aviso-sonido">{PARTIDA.sinSonido}</p>
+      </section>
+      <section id="partida" class="pantalla sobre-tapa" hidden></section>
+      <section id="resultado" class="pantalla sobre-tapa" hidden></section>
+      <Caratula caratula={caratula} />
+    </main>
+    <p class="aviso-salida" id="salida" role="alert" hidden>{VARIANTES.frenado}</p>
+    <PieImprenta disco="lobo-suelto" tapas={tapasConCaratula(discosDe(['lobo-tiras']), caratula)} />
+    <script type="application/json" id="catalogo" set:html={JSON.stringify(cat.temas)} />
+    <script type="application/json" id="con-pistas" set:html={JSON.stringify(conPistas.temas)} />
+    <script>
+      import '../../../scripts/partida-variantes.ts';
+    </script>
+    <style>
+      .tenue { color: var(--texto-tenue); }
+      .aviso-sonido { margin: var(--espacio-2) 0 var(--espacio-1); font-size: 0.78rem; line-height: 1.4; }
+    </style>
+  </body>
+</html>
