@@ -68,6 +68,9 @@ import { Cronometro, duracion, total as sumarTiempos } from '../lib/tema/reloj.t
 import { claseDisco } from '../lib/tema/paleta.ts';
 import { armarVuelta } from '../lib/tema/vuelta.ts';
 import { abrirMemoria } from '../lib/tema/memoria.ts';
+import { VARIANTES } from '../lib/tema/variantes/copy.ts';
+import { esVeloz, modosJugados, recomendados } from '../lib/tema/variantes/cuentas.ts';
+import { tarjetaDeModo, URL_MODOS } from './variantes/tarjeta-modo.ts';
 import { anunciador } from '../lib/sitio/anunciar.ts';
 import { anuncioErrado, anuncioRevelacion } from '../lib/tema/anuncio.ts';
 import { nombreArchivo } from '../lib/tarjeta/plan.ts';
@@ -1993,6 +1996,9 @@ function pintarResultado(): void {
   );
   zonaResultado.append(entra(reloj));
 
+  // `D-121`: al que sacó toda la vuelta volando se le muestran otros modos. A nadie más.
+  if (esVeloz(marcador, sumarTiempos(tiempos))) zonaResultado.append(entra(recomendarModos()));
+
   // La linea que canta del afiche (`CNT-14` §2.6): la vuelta se pega en la pared. La que
   // nombra es el `h3` de abajo, que sigue diciendo que hay en la lista (`UX-22` §10).
   zonaResultado.append(entra(el('p', 'afiche-canta', RESULTADO.afiche)));
@@ -2041,6 +2047,21 @@ function pintarResultado(): void {
   const titular = titularDuelo ?? encabezado;
   titular.tabIndex = -1;
   titular.focus();
+}
+
+/** «Volaste. Probá con estos.»: tres modos, primero los que este aparato no jugó (`D-121`). */
+function recomendarModos(): HTMLElement {
+  const caja = el('div', 'veloz');
+  const lista = el('ul', 'modos-cinta');
+  for (const id of recomendados(modosJugados(guardado()))) {
+    const li = el('li');
+    li.append(tarjetaDeModo(id));
+    lista.append(li);
+  }
+  const todos = el('a', 'volver', `${VARIANTES.verTodos} →`);
+  todos.href = URL_MODOS;
+  caja.append(el('h3', 'veloz-canta', VARIANTES.veloz), lista, todos);
+  return caja;
 }
 
 /**

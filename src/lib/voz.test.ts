@@ -6,6 +6,7 @@ import { join, relative, sep } from 'node:path';
 import * as sitio from './sitio/copy.ts';
 import * as quiz from './quiz/copy.ts';
 import * as tema from './tema/copy.ts';
+import * as variantes from './tema/variantes/copy.ts';
 import * as letra from './letra/copy.ts';
 import * as tapa from './tapa/copy.ts';
 import * as porLaLetra from './por-la-letra/copy.ts';
@@ -18,9 +19,12 @@ import * as recital from './recital/copy.ts';
 import * as bestiario from './bestiario/copy.ts';
 import * as bondi from './bondi/copy.ts';
 import * as taxi from './taxi/copy.ts';
+import * as impostor from './impostor/copy.ts';
 import * as invaders from './invaders/copy.ts';
+import * as savoy from './savoy/copy.ts';
 import * as sinConexion from './sin-conexion/copy.ts';
 import { FILAS } from './ponelos/filas.ts';
+import { JUEGOS_DE_FILAS } from './ponelos/juegos-de-filas.ts';
 import { textosVisibles as textosDeLasRedes, type Calendario } from './difusion/calendario.ts';
 import { textosDeLaSalida, type Salida } from './difusion/salida.ts';
 
@@ -58,6 +62,8 @@ const MODULOS: ReadonlyArray<readonly [string, Record<string, unknown>]> = [
   ['sitio', sitio],
   ['quiz', quiz],
   ['tema', tema],
+  // `D-121`, «Otros modos»: los cinco de «Adiviná el tema».
+  ['tema/variantes', variantes],
   ['letra', letra],
   ['tapa', tapa],
   // Los dos del ciclo 9. `US-07` es un juego nuevo, y el copy de correccion es todo
@@ -83,8 +89,12 @@ const MODULOS: ReadonlyArray<readonly [string, Record<string, unknown>]> = [
   ['bondi', bondi],
   // `D-95`, "Toxi Taxi". Entra con el juego, por la misma lección.
   ['taxi', taxi],
+  // `D-120`, "El impostor". Entra con el juego, por la misma lección.
+  ['impostor', impostor],
   // `D-96`, "Alien Duce invaders": los textos de `CNT-43`.
   ['invaders', invaders],
+  // `D-119`, "Un pacman en el Savoy". Entra con el juego, por la misma lección.
+  ['savoy', savoy],
   // `US-10`, el del 2026-09-25. Entra con el juego, por la misma lección. Las cadenas son
   // de `CNT-25`; las preguntas de los datos a mano viven en el JSON y las mira el recolector
   // del banco, más abajo.
@@ -195,9 +205,9 @@ function cadenasDelBanco(): string[] {
       readonly opciones: readonly { readonly texto: string }[];
       readonly estado: string;
     }[];
-    readonly cuadrantes: readonly { readonly nombre: string; readonly bajada: string }[];
+    readonly cuadrantes: readonly { readonly nombre: string; readonly bajada: string; readonly otrasBajadas: readonly string[] }[];
     /** Los cinco momentos de la noche (`D-57`): el sello y la línea que canta se leen igual. */
-    readonly momentos?: readonly { readonly nombre: string; readonly canta: string }[];
+    readonly momentos?: readonly { readonly nombre: string; readonly canta: string; readonly otrasCantan: readonly string[] }[];
   }
   const banco = JSON.parse(readFileSync('src/data/dos-ejes.json', 'utf-8')) as Crudo;
   const salida: string[] = [];
@@ -206,15 +216,15 @@ function cadenasDelBanco(): string[] {
   for (const i of banco.items.filter((x) => x.estado === 'listo')) {
     salida.push(i.enunciado, ...i.opciones.map((o) => o.texto));
   }
-  for (const c of banco.cuadrantes) salida.push(c.nombre, c.bajada);
-  for (const m of banco.momentos ?? []) salida.push(m.nombre, m.canta);
+  for (const c of banco.cuadrantes) salida.push(c.nombre, c.bajada, ...c.otrasBajadas);
+  for (const m of banco.momentos ?? []) salida.push(m.nombre, m.canta, ...m.otrasCantan);
   return salida;
 }
 
 /**
  * El banco del quiz: enunciados, opciones, explicaciones y rótulos de leyenda (`FIND-149`).
  *
- * Es el texto visible más largo del sitio —44 preguntas, 176 opciones— y hasta `REV-22`
+ * Es el texto visible más largo del sitio —152 preguntas, 608 opciones— y hasta `REV-22`
  * ninguna de las reglas de la sección 8 lo miraba: `banco.test`, `fugas.test` y `ronda.test`
  * lo leen por estructura, no por voz. Así pasaron dos «show» en el ciclo 20. Mismo criterio
  * que el banco de dos ejes: solo lo `listo`, y nada de identificadores (`QZ-…`, `facil`).
@@ -254,7 +264,8 @@ function cadenasDelQuiz(): string[] {
  * decision de quien las escribio, no porque algo lo verificara.
  */
 function cadenasDeLasFilas(): string[] {
-  return FILAS.map((f) => f.nombre);
+  // Los juegos de filas de `D-118` también se leen en pantalla.
+  return [...FILAS.map((f) => f.nombre), ...JUEGOS_DE_FILAS.flatMap((j) => [...j.filas])];
 }
 
 /**

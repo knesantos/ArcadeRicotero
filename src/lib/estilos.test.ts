@@ -916,6 +916,13 @@ interface SinTablero {
 const ISLAS: Readonly<Record<string, Tablero | SinTablero>> = {
   'partida.ts': { juego: 'US-01, el quiz', fuente: JS, estados: ESTADOS },
   'partida-tema.ts': { juego: 'US-02, adivinar el tema', fuente: JS_TEMA, estados: ESTADOS_TEMA },
+  // `D-121`: los otros modos. La isla es la lista; la partida y la mesa viven en `variantes/`.
+  'partida-variantes.ts': {
+    juego: 'D-121, otros modos de adivinar el tema',
+    fuente: ['partida', 'mesa', 'vistas', 'tarjeta-modo'].map((f) => leer(`src/scripts/variantes/${f}.ts`)).join('\n'),
+    estados: ['.espejo--derecho', '.tijera--pegada', '.canal--abierto', '.canal--callado', '.banda--abierta', '.pulsador--vivo', '.pulsador--afuera', '.turno--apuro'],
+    hoja: 'src/styles/variantes.css',
+  },
   'partida-letra.ts': { juego: 'US-03, completar la letra', fuente: JS_COMPLETAR, estados: ESTADOS_COMPLETAR },
   'partida-tapa.ts': { juego: 'US-04, adivinar la tapa', fuente: JS_TAPA, estados: ESTADOS_TAPA },
   'partida-dos-ejes.ts': { juego: 'US-06, el test de dos ejes', fuente: JS_EJES, estados: ESTADOS_EJES },
@@ -952,6 +959,10 @@ const ISLAS: Readonly<Record<string, Tablero | SinTablero>> = {
     estados: ['.taxi-tecla--apretada', '.taxi-toque--tenido', '.taxi-valor--apura'],
     hoja: 'src/styles/taxi.css',
   },
+  'partida-impostor.ts': {
+    sinTablero:
+      'D-120, el impostor: cada pantalla se pinta entera y ninguna pieza cambia de estado; y es a propósito, porque una clase de estado en la tarjeta secreta sería una pista. Su hoja es impostor.css',
+  },
   // `D-96`: "Alien Duce invaders". Su único estado es el dedo apoyado en la tira de mando, y no
   // es solo color: es el borde entero el que cambia de tinta.
   'partida-invaders.ts': {
@@ -959,6 +970,14 @@ const ISLAS: Readonly<Record<string, Tablero | SinTablero>> = {
     fuente: leer('src/scripts/partida-invaders.ts'),
     estados: ['.invaders-tira--apoyada'],
     hoja: 'src/styles/invaders.css',
+  },
+  // `D-119`: "Un pacman en el Savoy". Su único estado es la flecha apretada de la cruz, que se
+  // llena entera: figura en hueco, no solo otro color.
+  'partida-savoy.ts': {
+    juego: 'D-119, un pacman en el Savoy',
+    fuente: leer('src/scripts/partida-savoy.ts'),
+    estados: ['.savoy-flecha--apretada'],
+    hoja: 'src/styles/savoy.css',
   },
 
   // Lo que comparten los dos juegos de sacar temas (`US-02` y `US-07`): la columna arriba
@@ -1361,6 +1380,15 @@ test('Alien Duce invaders: cada aparato lee solo sus controles, y la tira se va 
   assert.ok(esconde(conMouse, '.invaders-con-dedo') && esconde(conMouse, '.invaders-tira'), 'con mouse, solo las teclas');
   assert.ok(esconde(sinMouse, '.invaders-con-teclas'), 'sin mouse, las teclas no se ven');
   assert.ok(!esconde(sinMouse, '.invaders-con-dedo'), 'sin mouse, el dedo se ve');
+});
+
+test('Un pacman en el Savoy: cada aparato lee solo sus controles, y la cruz se va con los del dedo', () => {
+  const { conMouse, sinMouse } = partirPorMouse(leer('src/styles/savoy.css'));
+  const esconde = (css: string, clase: string) =>
+    reglas(css).some((r) => r.selector.includes(clase) && /display:\s*none/.test(r.cuerpo));
+  assert.ok(esconde(conMouse, '.savoy-con-dedo') && esconde(conMouse, '.savoy-cruz'), 'con mouse, solo las teclas');
+  assert.ok(esconde(sinMouse, '.savoy-con-teclas'), 'sin mouse, las teclas no se ven');
+  assert.ok(!esconde(sinMouse, '.savoy-con-dedo'), 'sin mouse, el dedo se ve');
 });
 
 test('D-55: con mouse no hay botones de Skayboy en pantalla; sin mouse, sí', () => {

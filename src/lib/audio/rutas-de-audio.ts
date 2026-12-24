@@ -46,3 +46,11 @@ export function urlDeFragmento(slug: string): string {
 export function urlDeTema(slug: string): string {
   return `${CARPETA_TEMAS}/${slug}.mp3`;
 }
+
+/** Dónde viven los temas separados en batería, bajo, guitarra y voz (`D-121`). */
+export const CARPETA_PISTAS = '/audio/pistas';
+
+/** Una pista separada. Existe solo para los temas de `pistas-tema.json`. */
+export function urlDePista(slug: string, pista: string): string {
+  return `${CARPETA_PISTAS}/${slug}.${pista}.mp3`;
+}

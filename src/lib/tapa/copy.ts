@@ -24,11 +24,17 @@ export const PANTALLA_0 = {
 } as const;
 
 /**
- * Los cuatro modos (`modos.ts`), del más fácil al más bravo. El botón nombra en voseo
+ * La mezcla (`D-115`) y las cuatro maneras (`modos.ts`), de la más fácil a la más brava. El botón nombra en voseo
  * imperativo (`D-17`) y la bajada dice seco qué se ve. `nombre` es como lo dice el
  * resultado y el texto para compartir.
  */
 export const MODOS_COPY = {
+  mezcla: {
+    boton: 'Barajalas',
+    bajada: 'Cada tapa llega de otra manera.',
+    nombre: 'de todas las maneras',
+    pregunta: '¿De qué disco es esta tapa?',
+  },
   imprenta: {
     boton: 'Mirala imprimirse',
     bajada: 'Entera, tinta por tinta. La más fácil.',
@@ -42,10 +48,10 @@ export const MODOS_COPY = {
     pregunta: '¿De qué disco es este pedazo de tapa?',
   },
   remolino: {
-    boton: 'Desenroscala',
-    bajada: 'Entera, retorcida como un trapo.',
-    nombre: 'en remolino',
-    pregunta: '¿Qué tapa quedó retorcida acá?',
+    boton: 'Enderezala',
+    bajada: 'Entera, pero deformada. Nunca igual.',
+    nombre: 'en la deformadora',
+    pregunta: '¿Qué tapa quedó deformada acá?',
   },
   colores: {
     boton: 'Leé los colores',
@@ -70,7 +76,7 @@ export const PARTIDA = {
   /** Imprenta: pedir la tinta siguiente, y cuando ya están las tres. */
   otraTinta: 'Pedí otra tinta',
   sinTinta: 'Ya están las tres tintas',
-  altRemolino: 'Tapa sin identificar, retorcida: es lo que hay que adivinar.',
+  altRemolino: 'Tapa sin identificar, deformada: es lo que hay que adivinar.',
   altColores: 'Las tintas de una tapa sin identificar, cada una del ancho de lo que ocupa.',
   ok: '¡La tenías!',
   no: 'No era esa.',
@@ -89,6 +95,12 @@ export const PARTIDA = {
    */
   altTapaEntera: (disco: string) => `Tapa de ${disco}`,
   altTapaClave: (disco: string) => `Tapa de ${disco}, en una tinta`,
+  /**
+   * El pie mientras se juega (`D-21`, condición 1 · `D-115`): igual para las diez, porque el autor
+   * delata el disco. La imagen sigue teniendo su pie en la misma pantalla; el nombre llega al revelar.
+   */
+  creditoEnJuego: 'Tapa en baja resolución. El crédito, cuando respondas.',
+  /** El crédito, cuando la tapa ya se ve entera. */
   credito: (autor: string) => `Tapa: ${autor}, en baja resolución.`,
 
   edicion: (e: string) => `La imagen es de: ${e}.`,

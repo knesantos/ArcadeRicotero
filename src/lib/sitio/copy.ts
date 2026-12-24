@@ -14,7 +14,9 @@ import type { Disco } from '../letra/discos.ts';
 import type { Mes, RotuloDeTaco } from './almanaque.ts';
 import { CASETE as CASETE_BONDI } from '../bondi/copy.ts';
 import { CASETE as CASETE_INVADERS } from '../invaders/copy.ts';
+import { CASETE as CASETE_SAVOY } from '../savoy/copy.ts';
 import { CASETE as CASETE_TAXI } from '../taxi/copy.ts';
+import { CASETE as CASETE_IMPOSTOR } from '../impostor/copy.ts';
 import { CASETE as CASETE_SKAYBOY } from '../skayboy/copy.ts';
 import { ENTRADA as ENTRADA_BESTIARIO } from '../bestiario/camino.ts';
 
@@ -253,6 +255,18 @@ export const JUEGOS: readonly Casete[] = [
     accion: 'JUGÁ',
   },
   {
+    // `IDEA-07`, `D-119`: el pac-man con la letra de «Un Pacman en el Savoy». La copia vive en
+    // `savoy/copy.ts`: acá se reusa. Va pegado a los otros de fichín.
+    titulo: CASETE_SAVOY.titulo,
+    baja: CASETE_SAVOY.baja,
+    // Viste *¡Bang! ¡Bang!… Estás liquidado*, que es el disco del tema.
+    variante: 'bang',
+    // El de la gorra, de cerca: es la gorra que lleva puesta el pac-man.
+    arte: '/tapas/detalle/bang-bang-estas-liquidado-zoom.jpg',
+    href: '/juegos/un-pacman-en-el-savoy/',
+    accion: 'JUGÁ',
+  },
+  {
     titulo: 'Completá la letra',
     baja: 'Lo tenés en la punta de la lengua. Falta una palabra del verso y hay cuatro para elegir.',
     variante: 'letras',
@@ -281,7 +295,7 @@ export const JUEGOS: readonly Casete[] = [
   {
     titulo: 'Preguntas ricoteras',
     // `T-535`: decía "Ocho preguntas y ninguna piadosa […] en dos minutos". Desde `BR-19` la
-    // partida no son ocho: es el banco entero, hasta que se apagan las tres vidas. La promesa
+    // partida no son ocho: es una tirada de 40 (`D-112`), hasta que se apagan las tres vidas. La promesa
     // dice lo que hay, que es además lo que dice la portada del juego (`quiz/copy.ts`, A2').
     baja: 'Tres vidas y ninguna pregunta piadosa. Historia, discos, letras y mitología: arranca fácil y dura lo que aguantes.',
     variante: 'marca',
@@ -330,6 +344,18 @@ export const JUEGOS: readonly Casete[] = [
     arte: '/tapas/detalle/oktubre-zoom.jpg',
     href: '/juegos/arma-tu-recital/',
     accion: 'ARMÁ',
+  },
+  {
+    // `D-120`: el primero para jugar en ronda con un solo teléfono. La copia vive en
+    // `impostor/copy.ts`. Entra al final, como entran los nuevos.
+    titulo: CASETE_IMPOSTOR.titulo,
+    baja: CASETE_IMPOSTOR.baja,
+    // El muñeco del antifaz, de la tapa de *Un baión para el ojo idiota*: alguien con la cara
+    // tapada. Es la figura entera; el detalle ampliado ya es de "Más o menos" (`D-49`).
+    variante: 'baion',
+    arte: '/arte/muneco-antifaz.png',
+    href: '/juegos/el-impostor/',
+    accion: 'JUGÁ',
   },
 ] as const;
 

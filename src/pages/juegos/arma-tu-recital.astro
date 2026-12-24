@@ -17,8 +17,10 @@
  * ## Lo que esta página hace en build
  *
  * Manda el catálogo —los 105 temas con su duración, los diez discos, qué temas tienen
- * recorte— y **los lugares** de `lugares-recital.json`. No lee nada de recitales de verdad:
- * ni el índice de setlist.fm ni las listas enteras, que son de "En vivo".
+ * recorte— y **los lugares** de `lugares-recital.json`. No lee ninguna lista de recital de
+ * verdad: ni el índice de noches ni las listas enteras, que son de "En vivo". Desde `D-118`
+ * sí lee **el conteo** de cuántas veces figura cada tema (`CTR-19`), para las consignas, y la
+ * consigna que sale de ahí lo dice en pantalla.
  *
  * `leerDuraciones()` y `FICHAS` importan `node:fs` y corren solo acá, en el frontmatter. La
  * isla importa `lib/recital/*` y `lib/desafio.ts`, que no llegan a Node (`islas.test.ts`).
@@ -38,18 +40,37 @@ import { FICHAS } from '../../lib/cancionero/banco.ts';
 import { indexarFragmentos, type Manifiesto } from '../../lib/tema/catalogo.ts';
 import manifiesto from '../../data/adivinar-tema.json';
 import lugaresRecital from '../../data/lugares-recital.json';
+import setlistfm from '../../data/setlistfm.json';
+import bestiario from '../../data/bestiario.json';
+import { masFiguran, nombraLugar, temasConClase, vecesPorSlug } from '../../lib/ponelos/datos.ts';
+import { fechaDeConsulta } from '../../lib/recital/listas.ts';
 
 /**
  * El catálogo de los 105, **en el orden de `RES-20`**. Ese orden es el que viaja en el link
  * (`desafio.ts`, la quinta forma): un tema se nombra por su lugar en esta lista.
  */
-const temas = leerDuraciones().map((t) => ({
-  slug: slugDeTitulo(t.titulo),
-  titulo: t.titulo,
-  disco: t.disco,
-  pista: t.pista,
-  segundos: t.segundos,
-}));
+// Lo que las consignas miran de cada tema (`D-118`): todo sale de los datos del repo.
+const veces = vecesPorSlug(setlistfm.conteo.temas);
+const anios = new Map(FICHAS.map((f) => [f.slug, f.anio]));
+const bichos = temasConClase(bestiario.bestias, 'bestia');
+const personajes = temasConClase(bestiario.bestias, 'personaje');
+const base = leerDuraciones().map((t) => {
+  const slug = slugDeTitulo(t.titulo);
+  return {
+    slug,
+    titulo: t.titulo,
+    disco: t.disco,
+    pista: t.pista,
+    segundos: t.segundos,
+    anio: anios.get(t.disco)!,
+    veces: veces.get(slug) ?? 0,
+    bicho: bichos.has(slug),
+    personaje: personajes.has(slug),
+    lugar: nombraLugar(t.titulo),
+  };
+});
+const clasicos = masFiguran(base);
+const temas = base.map((t) => ({ ...t, clasico: clasicos.has(t.slug) }));
 
 /** Qué temas tienen recorte. Mismo manifiesto y misma verificación que "Adiviná el tema". */
 const conAudio = [...indexarFragmentos(manifiesto as unknown as Manifiesto, new Set(temas.map((t) => t.slug))).keys()];
@@ -66,6 +87,7 @@ const catalogo = {
   discos: FICHAS.map((f) => ({ slug: f.slug, titulo: f.titulo, anio: f.anio })),
   conAudio,
   lugares,
+  consultado: fechaDeConsulta(setlistfm.conteo.consultado),
 };
 
 const caratula = caratulaDe('/juegos/arma-tu-recital/');

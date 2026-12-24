@@ -2,12 +2,25 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { pozoDelSitio, leerBanco } from './pozo-del-sitio.ts';
+import { SALE_POR_FUERA } from '../tema/por-fuera.ts';
 import { armarCorpus, claveSinTildes, formaDe, variantesSinDeclarar, type TemaContable } from './conteo.ts';
-import { fueraDeEnVivo, MINIMO_EN_VIVO, esMedidaPropia } from './datos.ts';
+import { fueraDeEnVivo, MINIMO_EN_VIVO, esMedidaPropia, LARGO_MAXIMO } from './datos.ts';
 import { leerDiscos, leerDuraciones } from '../letra/temas.ts';
-import { azarConSemilla, nuevaPartida, responder, siguientePaso, FAMILIAS } from './partida.ts';
+import {
+  azarConSemilla,
+  nuevaPartida,
+  responder,
+  siguientePaso,
+  desempacar,
+  grupoDe,
+  valorDeReferencia,
+  ARRANQUES_QUE_NO_SE_REPITEN,
+  FAMILIAS,
+  type Familia,
+} from './partida.ts';
+import { abrirMemoria, recientes } from '../memoria.ts';
 import { referenciaNumero } from './referencia.ts';
-import { DUELO } from './copy.ts';
+import { DUELO, ENTRE_COMILLAS, LARGO_DE_TECLA, PARTIDA } from './copy.ts';
 
 /**
  * El pozo que se publica, contra los archivos de verdad (`US-10`, `BR-32`, `BR-33`, `CTR-20`).
@@ -19,7 +32,7 @@ import { DUELO } from './copy.ts';
 
 const BANCO = leerBanco();
 const { isla: ISLA, fuentes: FUENTES } = pozoDelSitio(BANCO);
-const POZO = ISLA.datos;
+const POZO = desempacar(ISLA);
 const temasContados = FUENTES.corpus.temas.length;
 const totalDeTemas = FUENTES.totalDeTemas;
 const CANCIONERO = JSON.parse(readFileSync('src/data/cancionero.json', 'utf-8')) as { temas: TemaContable[] };
@@ -49,7 +62,18 @@ test('el pozo arranca: sin ids repetidos, y cada familia derivada trae lo que el
   assert.doesNotThrow(() => nuevaPartida(POZO));
   const por = (f: string) => POZO.filter((d) => d.familia === f).length;
   // `US-10`, piso A: el piso de lo derivado es lo que el repo tiene. Si baja, se perdió algo.
-  assert.equal(por('los-discos'), 19, 'diez años y nueve cantidades de temas (sin Gulp!)');
+  const medida = (m: string) => POZO.filter((d) => d.medida === m).length;
+  assert.equal(medida('anio-disco') + medida('temas-disco'), 19, 'diez años y nueve cantidades de temas (sin Gulp!)');
+  assert.equal(medida('anio-tema'), 105, 'un año por cada tema de RES-20');
+  assert.equal(medida('duracion-disco'), 8, 'los diez sin Gulp! ni Cordero atado');
+  // `T-559`: el piso de cada familia, para que una corrida no muestre siempre lo mismo.
+  assert.ok(por('la-banda') >= 29, `la banda: ${por('la-banda')}`);
+  // Sin los 24 datos de los discos solistas mientras `SALE_POR_FUERA` esté apagado.
+  assert.ok(por('la-gente') >= (SALE_POR_FUERA ? 50 : 29), `la gente: ${por('la-gente')}`);
+  assert.ok(por('los-recitales') >= 24, `los recitales: ${por('los-recitales')}`);
+  assert.ok(por('los-discos') >= 150, `los discos: ${por('los-discos')}`);
+  assert.ok(medida('palabra') >= 40, `palabras: ${medida('palabra')}`);
+  assert.ok(medida('palabras-letra') >= 80, `letras: ${medida('palabras-letra')}`);
   assert.equal(por('lo-que-dura'), 94, 'los 105 menos los once sin duración del vol. 2');
   assert.ok(por('en-vivo') >= 90, `en vivo: ${por('en-vivo')}`);
 });
@@ -104,7 +128,8 @@ test('una partida perfecta sobre el pozo real recorre las siete familias y termi
 
 test('todo duelo nombra las dos cosas en la pregunta: cada medida compartida tiene su frase', () => {
   const compartidas = [...new Set(POZO.filter((d) => !esMedidaPropia(d.medida)).map((d) => d.medida))];
-  assert.deepEqual(Object.keys(DUELO).sort(), compartidas.sort());
+  const enUso = Object.keys(DUELO).filter((m) => SALE_POR_FUERA || !m.endsWith('-solista'));
+  assert.deepEqual(enUso.sort(), compartidas.sort());
   for (const [medida, frase] of Object.entries(DUELO)) {
     const texto = frase('«uno»', '«otro»');
     assert.ok(texto.indexOf('«uno»') >= 0 && texto.indexOf('«uno»') < texto.indexOf('«otro»'), `${medida}: ${texto}`);
@@ -231,7 +256,7 @@ test('las formas se escriben como se cuentan: minúscula, solo letras', () => {
 test('el rótulo de las palabras dice cuántos temas se contaron, de los 105', () => {
   assert.equal(totalDeTemas, 105);
   assert.equal(temasContados, CORPUS.temas.length);
-  const palabra = POZO.find((d) => d.familia === 'las-palabras')!;
+  const palabra = POZO.find((d) => d.medida === 'palabra')!;
   assert.match(palabra.fuente, new RegExp(`\\b${temasContados}\\b.*\\b105\\b`));
 });
 
@@ -282,11 +307,11 @@ test('CTR-20 i15: en vivo son exactamente las líneas con slug, del piso para ar
 
 test('CTR-20 i16 e i17: el techo está solo donde hace falta, y el número nunca lo pasa', () => {
   for (const d of POZO) {
-    const conTecho = d.familia === 'en-vivo' || d.familia === 'las-palabras';
+    const conTecho = d.familia === 'en-vivo' || d.medida === 'palabra' || d.medida === 'tope-disco';
     assert.equal(d.techo !== undefined, conTecho, d.id);
     if (d.techo !== undefined) assert.ok(d.valor <= d.techo, d.id);
   }
-  for (const d of POZO.filter((x) => x.familia === 'las-palabras')) assert.equal(d.techo, temasContados);
+  for (const d of POZO.filter((x) => x.medida === 'palabra')) assert.equal(d.techo, temasContados);
   for (const d of POZO.filter((x) => x.familia === 'en-vivo')) assert.equal(d.techo, FUENTES.setlist.setlistsCargados);
 });
 
@@ -315,4 +340,138 @@ test('CTR-20 i18: lo que viaja no lleva notas internas ni estados, y entra en 16
   assert.ok(ISLA.enVivo && /^https:\/\/www\.setlist\.fm\//.test(ISLA.enVivo.pagina));
   assert.match(ISLA.enVivo!.consultado, /^\d{4}-\d{2}-\d{2}$/);
   assert.deepEqual(ISLA.palabras, { contados: temasContados, total: 105 });
+});
+
+// ─── `T-559`: que no se sienta repetido de una partida a la otra ──────────────────────
+
+/** Qué parte de diez corridas seguidas de ocho preguntas ya se había visto en una anterior. */
+function repetidos(conMemoria: boolean): number {
+  let total = 0;
+  let vistosAntes = 0;
+  for (let tanda = 0; tanda < 40; tanda++) {
+    const azar = azarConSemilla(559 + tanda);
+    const memoria = abrirMemoria('mas-o-menos', null);
+    const yaSalieron = new Set<string>();
+    const arranques: Familia[] = [];
+    for (let corrida = 0; corrida < 10; corrida++) {
+      const hace = recientes(POZO, memoria.vistos(), (d) => d.id, (d) => `${d.familia}:${grupoDe(d)}`);
+      const estado = nuevaPartida(
+        POZO,
+        conMemoria ? { recientes: hace, vistos: new Set(memoria.vistos()), arranques: arranques.slice(-ARRANQUES_QUE_NO_SE_REPITEN) } : {},
+      );
+      for (let paso = 0; paso < 8; paso++) {
+        const p = siguientePaso(estado, azar)!;
+        if (paso === 0) arranques.push(p.dato.familia);
+        for (const d of [p.dato, ...(p.referencia.clase === 'par' ? [p.referencia.dato] : [])]) {
+          total++;
+          if (yaSalieron.has(d.id)) vistosAntes++;
+          yaSalieron.add(d.id);
+          memoria.anotar(d.id);
+        }
+        responder(estado, p, p.correcta);
+      }
+    }
+  }
+  return vistosAntes / total;
+}
+
+test('T-559: en diez corridas seguidas, con memoria casi nada se repite', (t) => {
+  // Antes de `D-116`, con 273 datos y sin memoria, se repetía el 26 % (35 % en las familias chicas).
+  const sinMemoria = repetidos(false);
+  const conMemoria = repetidos(true);
+  t.diagnostic(`sin memoria ${(sinMemoria * 100).toFixed(1)} %, con memoria ${(conMemoria * 100).toFixed(1)} %`);
+  assert.ok(conMemoria < 0.05, `con memoria: ${(conMemoria * 100).toFixed(1)} %`);
+  assert.ok(sinMemoria < (SALE_POR_FUERA ? 0.15 : 0.17), `sin memoria: ${(sinMemoria * 100).toFixed(1)} %`);
+  assert.ok(conMemoria < sinMemoria);
+});
+
+test('T-559: una partida no arranca con la familia de las anteriores', () => {
+  const evitar: Familia[] = ['la-banda', 'la-gente', 'los-discos'];
+  for (let semilla = 0; semilla < 60; semilla++) {
+    const paso = siguientePaso(nuevaPartida(POZO, { arranques: evitar }), azarConSemilla(semilla))!;
+    assert.ok(!evitar.includes(paso.dato.familia), `${semilla}: ${paso.dato.familia}`);
+  }
+});
+
+test('una letra solo se compara con otra, y con una diferencia que se note', () => {
+  const azar = azarConSemilla(3);
+  for (let semilla = 0; semilla < 200; semilla++) {
+    const estado = nuevaPartida(POZO);
+    for (let i = 0; i < 14; i++) {
+      const p = siguientePaso(estado, azar)!;
+      if (p.dato.soloPar) {
+        assert.equal(p.referencia.clase, 'par');
+        const otro = valorDeReferencia(p.referencia);
+        assert.ok(Math.max(p.dato.valor, otro) / Math.min(p.dato.valor, otro) >= 1.5, `${p.dato.id}: ${p.dato.valor} y ${otro}`);
+      }
+      responder(estado, p, p.correcta);
+    }
+  }
+});
+
+// ─── Segunda vuelta de `D-116`: que se lea y que los números de la mesa sean creíbles ────
+
+const entreComillas = (d: (typeof POZO)[number]) => (ENTRE_COMILLAS.has(d.medida) ? `«${d.sujeto}»` : d.sujeto!);
+
+/** Toda pregunta que puede salir en pantalla: la de cada dato y la de cada par posible. */
+function preguntasPosibles(): string[] {
+  const todas = POZO.filter((d) => !d.soloPar).map((d) => d.pregunta);
+  for (const a of POZO) {
+    if (esMedidaPropia(a.medida)) continue;
+    for (const b of POZO) {
+      if (a.id === b.id || a.medida !== b.medida) continue;
+      if (a.sujeto!.length + b.sujeto!.length > a.cupo!) continue;
+      todas.push(DUELO[a.medida]!(entreComillas(a), entreComillas(b)));
+    }
+  }
+  return todas;
+}
+
+test('ninguna pregunta posible pasa de 100 letras', () => {
+  const largas = preguntasPosibles().filter((q) => q.length > LARGO_MAXIMO);
+  assert.deepEqual(largas.slice(0, 5), [], `${largas.length} preguntas largas`);
+});
+
+test('el cupo de los nombres no deja afuera a nadie: todo dato de duelo tiene con quién', () => {
+  for (const a of POZO.filter((d) => !esMedidaPropia(d.medida))) {
+    const rivales = POZO.filter(
+      (b) => b.id !== a.id && b.medida === a.medida && a.sujeto!.length + b.sujeto!.length <= a.cupo!,
+    );
+    assert.ok(rivales.length > 0, `${a.id}: ${a.sujeto}`);
+  }
+});
+
+test('los números que pone la mesa quedan dentro de lo creíble, en todos los escalones', () => {
+  const azar = azarConSemilla(116);
+  for (const d of POZO.filter((x) => !x.soloPar)) {
+    const [min, max] = d.rango;
+    for (const racha of [0, 3, 6, 10]) {
+      for (let i = 0; i < 20; i++) {
+        const ref = referenciaNumero(d.valor, d.escala, racha, azar, d.techo, d.rango);
+        assert.ok(ref >= min && ref <= max && ref !== d.valor, `${d.id} (${d.valor}): ${ref}, fuera de ${min}-${max}`);
+      }
+    }
+  }
+});
+
+test('los rangos son los de su clase: edades, años de la banda y años de después', () => {
+  for (const d of POZO) {
+    if (d.medida.startsWith('edad-')) assert.deepEqual(d.rango, [16, 45], d.id);
+    if (d.escala !== 'anio' || d.medida === 'anio-nacimiento' || d.valor < 1976) continue;
+    assert.ok(d.valor <= 2001 ? d.rango[0] >= 1976 && d.rango[1] <= 2001 : d.rango[0] >= 2002, `${d.id}: ${d.rango}`);
+  }
+});
+
+test('ninguna tecla se corta: un nombre que no entra deja solo la palabra', () => {
+  const botones = ['Más', 'Menos', 'Antes', 'Después'] as const;
+  for (const d of POZO.filter((x) => !esMedidaPropia(x.medida))) {
+    for (const boton of botones) {
+      const texto = PARTIDA.contraQue(boton, entreComillas(d), true);
+      assert.ok(texto === '' || entreComillas(d).length <= LARGO_DE_TECLA, `${d.id}: ${texto}`);
+    }
+  }
+});
+
+test('las cuentas de almanaque salieron del pozo', () => {
+  for (const d of POZO) assert.doesNotMatch(d.pregunta, /años (hay|pasaron) entre|le lleva/, d.id);
 });

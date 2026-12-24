@@ -67,11 +67,11 @@ test('US-08: ningún conjunto es tan chico que no valga repartirlo', () => {
  * gracia de los tierlist así es que sean muchísimas cosas las que estás poniendo en orden,
  * así que más está bien"*. Lo que cuida la sesión corta ya no es achicar el conjunto sino
  * repartir de a una (`mazo.ts`) y que la partida quede guardada para seguirla otro día.
- * El techo que queda es el del link: 120 fichas (`MAX_ITEMS_REPARTO`).
+ * El techo que queda es el del link: 160 fichas (`MAX_ITEMS_REPARTO`).
  */
 test('D-69: ningún conjunto pasa de lo que el link puede llevar', () => {
   const grandes = conjuntosOfrecidos(CAT)
-    .filter((c) => c.cuantas > 120)
+    .filter((c) => c.cuantas > 160)
     .map((c) => `${c.id} (${c.cuantas})`);
   assert.deepEqual(grandes, []);
 });

@@ -7,11 +7,86 @@
 
 **Última actualización:** 2026-12-24
 
+> ## 🎅 LOS GORROS DE NAVIDAD (2026-12-24) — `D-123`, `T-565`
+>
+> En la rama `claude/navidad-93da22`, **sin integrar** (PR #144). La marca lleva un gorro en vez de la corona y la mosca de la
+> portada lleva el suyo. El encadenado va sin gorro, por pedido del usuario. Se apagan solos el 7 de enero de 2027. Para
+> probar: `?navidad=si` y `?navidad=no`. Falta pegarlo en el lienzo (`Docs/SUGERENCIAS/lienzo-los-gorros-de-navidad.md`).
+
+> ## 🎁 RELEASE v1.2.0, DE REGALO DE NAVIDAD: ARMADO, SIN PUBLICAR (2026-12-24)
+>
+> Pedido del usuario para la noche del 24: los modos nuevos, el pacman, la página un poco navideña y **todas** las mejoras
+> de repetición y bancos de preguntas. Rama `release/v1.2.0`.
+>
+> - **Adentro:** PR #140 (pacman, `D-119`), #141 (`D-111` a `D-118`), #139 (El impostor, `D-120`), #142 (cinco modos,
+>   `D-121`) y `main` con Speed Insights (`D-122`).
+> - **También adentro:** los gorros (PR #144, `D-123`) y las paredes lisas del pacman (`bbfc395`).
+> - **Falta:** el OK del usuario para fusionar el PR #145, el tag `v1.2.0` y las notas. Nadie lo probó en un
+>   teléfono de verdad.
+> - **Los tramos de Toxi Taxi no van** salvo que el usuario lo diga: están sin commitear en `claude/bold-kare-bee405`.
+> - **Reel `DIF-40`:** el drácula con gorro trae el regalo. El guion es `scripts/reels/regalo.mjs` y el posteo está en el
+>   calendario como borrador para las 19 del 24, junto con el release (pedido del usuario). En el Drive: `Por salir/Te trajimos un regalo · 24-12`.
+> - **Queda afuera el #130** (la tabla de los diez mejores): espera la cuenta de Cloudflare del usuario.
+> - **Nada de «Por fuera de la banda»** (el usuario: *"todavia no lo sumamos"*): `SALE_POR_FUERA`, en
+>   `src/lib/tema/por-fuera.ts`, está en `false`. Saca el nivel de «Adiviná el tema» y 24 preguntas de discos solistas de
+>   «Más o menos», que queda en 560. Los datos no se borraron.
+
 > ## ⏱️ SPEED INSIGHTS, LA GRATIS (2026-12-24) — `D-122`
 >
 > El sitio mide qué tan rápido le anda a la gente, con `@vercel/speed-insights` en la isla de la analítica. Mide todas las
 > visitas; el cupo gratis es de 10.000 eventos cada 30 días y, si se pasa, deja de medir sin cobrar. Rama
 > `worktree-speed-insights`, integrada a `main` por su PR. Los números aparecen en el tablero de Vercel después de publicar.
+
+> ## 📼 «OTROS MODOS» EN «ADIVINÁ EL TEMA» (2026-12-24) — `D-121`, `T-564`
+>
+> Cinco variantes: Al revés, Dos a la vez, Picado, Pista por pista y Pasá el teléfono. **Sin integrar**, en la rama
+> `worktree-tema-variantes`.
+>
+> - **Cómo se llega:** un solo botón en la portada del juego, y una recomendación en el resultado al que saca los cuatro
+>   temas en menos de 45 segundos.
+> - **Probado en Edge sin pantalla:** los cinco de punta a punta, la mesa con dos y con cinco, 320 px, 375 px y PC.
+> - **Falta:** probar el sonido en un celular de verdad. «Pista por pista» tiene 12 temas; sumar más es separar las
+>   pistas, copiar los cuatro mp3 y agregar el slug en `src/data/pistas-tema.json`.
+> - **Ojo:** el PR #130 y la rama `worktree-el-impostor` tocan los mismos archivos o la misma idea de ronda.
+
+> ## 🎭 «EL IMPOSTOR»: PARA LA PREVIA, CON UN SOLO TELÉFONO (2026-12-23) — `D-120`, `T-563`
+>
+> **Con PR abierto, sin integrar**, rama `worktree-el-impostor`. De tres a ocho, con bichos, temas o discos: todos ven lo mismo menos uno, tiran una palabra y
+> señalan. La tarjeta es igual para todos y se cierra sola; en la mesa quedan nueve bichos a la vista para el que se
+> olvidó. `src/lib/impostor/`, `src/scripts/partida-impostor.ts`, `src/styles/impostor.css`, retratos en `public/impostor/`.
+> Jugado entero en un navegador sin ventana, en 375 px y en 1280. **Falta jugarlo con gente**, y el visto de `contenido`,
+> `experiencia` y `producto`. Lleva adentro `D-111` (rama `sin-repetir`), también sin integrar.
+
+> ## 🟡 «UN PACMAN EN EL SAVOY», HECHO Y JUGABLE (2026-12-23) — `IDEA-07`, `D-119`, `US-14`
+>
+> **Sin integrar**, rama `worktree-pacman-savoy`. Está en `/juegos/un-pacman-en-el-savoy/` y en la portada, después de
+> Toxi Taxi. Siete pisos, cuatro supersticiones, el mono, y la banda en el ascensor.
+>
+> - **Verificado:** el piloto limpia los siete pisos en los tests, y también en la página, en un navegador con pantalla de
+>   teléfono. Probados la cruz, el arrastre y el teclado, de 360 px a la compu, parado y de costado.
+> - **El tema de verdad, por tramos:** el usuario trajo el mp3 entero (2026-12-23). Suena uno distinto por ascensor, otro al
+>   perder, y el final entero al ganar. Los cortes (`partes`, en `savoy.json`) salieron de medir el audio, no de oírlo.
+> - **Toxi Taxi:** lo mismo se hace en otra sesión, en su propio worktree.
+> - **Falta, del usuario:** jugarlo con el dedo en un teléfono de verdad y escucharlo. La dificultad la midió un piloto,
+>   no una persona.
+> - **Falta, de los roles:** `Docs/SUGERENCIAS/HILO-pacman-en-el-savoy.md`.
+
+> ## 🎲 LOS JUEGOS DE BANCO YA NO SE REPITEN (2026-12-23) — `D-111` A `D-118`, `T-554` A `T-561`
+>
+> Pedido del usuario: *"Que los juegos que no son tipo arcade, no sean repetitivos, que se puedan jugar una y otra vez"*.
+> Rama `sin-repetir`, que junta siete; **sin integrar**. Los arcade no se tocaron.
+>
+> - **Memoria:** `src/lib/memoria.ts` guarda en el teléfono lo que ya salió; primero sale lo que nunca se vio.
+> - **Preguntas ricoteras:** de 44 a 152, y la partida es una tirada de 40. Entró el libro del Indio, como testimonio.
+> - **Completá la letra:** de 69 a unos 300 versos. **Sacalo por la letra:** hasta tres tramos por tema.
+> - **Adiviná la tapa:** cinco recortes por tapa, seis maneras de deformar y el modo «Barajalas».
+> - **Más o menos:** de 273 a 584 preguntas. **¿Qué tipo de ricotero sos?:** de 30 a 80 escenas.
+> - **Ponelos en fila:** el bestiario entero con sus dibujos y filas propuestas. **Armá tu recital:** 36 consignas.
+> - **Al sumar un bicho:** agregar su id al final de `src/lib/ponelos/orden-bestiario.ts` y correr
+>   `scripts/miniaturas-bestiario.mjs`; un test falla si falta.
+> - **Queda para cada rol:** `producto`, `BR-19`, `BR-37` y los pisos de `US-01` y `US-06`; `arquitectura`, `CTR-05` v3,
+>   `CTR-08`, `CTR-09` v3 y el techo de 160 fichas de `ADR-06`; `contenido`, el visto a las preguntas y textos nuevos.
+> - **Ojo:** el PR #140 también usa `D-112`; el que entre segundo a `main` se renumera.
 
 > ## 🏷️ RELEASE v1.1.0: TOXI TAXI Y ALIEN DUCE INVADERS (2026-12-22)
 >

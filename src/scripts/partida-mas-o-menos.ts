@@ -34,18 +34,24 @@ import {
   nuevaPartida,
   responder,
   siguientePaso,
+  desempacar,
+  grupoDe,
+  ARRANQUES_QUE_NO_SE_REPITEN,
   tramoDeRacha,
   valorDeReferencia,
   type Dato,
   type Eleccion,
   type EstadoPartida,
+  type Familia,
   type Paso,
 } from '../lib/mas-o-menos/partida.ts';
+import { abrirMemoria, guardadoDelAparato, recientes } from '../lib/memoria.ts';
 import { conUnidad, numeroEnPantalla } from '../lib/mas-o-menos/formato.ts';
 import type { PozoDeLaIsla } from '../lib/mas-o-menos/datos.ts';
 import {
   DETALLE_PALABRA,
   DUELO,
+  ENTRE_COMILLAS,
   EN_VIVO,
   FAMILIAS,
   FICHAS,
@@ -90,7 +96,22 @@ const zonaRevelado = $('revelado');
 const zonaResultado = $('resultado');
 
 const isla: PozoDeLaIsla = JSON.parse($('pozo').textContent ?? '{}');
-const pozo: readonly Dato[] = isla.datos ?? [];
+const pozo: readonly Dato[] = isla.datos ? desempacar(isla) : [];
+
+/**
+ * Lo que ya salió en este aparato (`D-111`, `D-116`): los datos que se mostraron y la familia
+ * con que arrancó cada partida, para que la siguiente empiece por otro lado.
+ */
+const memoria = abrirMemoria(JUEGO, guardadoDelAparato());
+const memoriaDeArranques = abrirMemoria(`${JUEGO}.arranque`, guardadoDelAparato());
+
+function partidaNueva(): EstadoPartida {
+  return nuevaPartida(pozo, {
+    recientes: recientes(pozo, memoria.vistos(), (d) => d.id, (d) => `${d.familia}:${grupoDe(d)}`),
+    vistos: new Set(memoria.vistos()),
+    arranques: memoriaDeArranques.vistos().slice(-ARRANQUES_QUE_NO_SE_REPITEN) as readonly Familia[],
+  });
+}
 
 let estado: EstadoPartida = nuevaPartida(pozo);
 let paso: Paso | null = null;
@@ -177,13 +198,13 @@ function rotuloDe(eleccion: Eleccion, dato: Dato): RotuloBoton {
   return eleccion === 'mas' ? PARTIDA.mas : PARTIDA.menos;
 }
 
-/** Las familias cuyo nombre es un título o una palabra: van entre comillas. Una persona, no. */
-const ENTRE_COMILLAS: ReadonlySet<string> = new Set(['los-discos', 'lo-que-dura', 'en-vivo', 'las-palabras']);
+/** Las medidas que salen de las listas de setlist.fm: llevan su fuente, su fecha y su enlace. */
+const DE_SETLIST: ReadonlySet<string> = new Set(['en-vivo', 'tope-disco']);
 
 /** Cómo se nombra un dato: «gato», «Oktubre», el Indio Solari. */
 function nombrar(dato: Dato): string | undefined {
   if (!dato.sujeto) return undefined;
-  return ENTRE_COMILLAS.has(dato.familia) ? `«${dato.sujeto}»` : dato.sujeto;
+  return ENTRE_COMILLAS.has(dato.medida) ? `«${dato.sujeto}»` : dato.sujeto;
 }
 
 /** La pregunta tal como se lee: en un duelo nombra las dos cosas; si no, es la del dato. */
@@ -300,7 +321,7 @@ function ponerElSigno(signo: Element | null | undefined, p: Paso): void {
  */
 function lineaDeSetlist(p: Paso): HTMLElement | null {
   // Va también cuando el número lo pone la mesa: dice de qué listas habla la pregunta.
-  if (p.dato.familia === 'en-vivo' && isla.enVivo) {
+  if (DE_SETLIST.has(p.dato.medida) && isla.enVivo) {
     return el('p', 'masomenos-sujeto mesa-nota', EN_VIVO.enCaja(diaMesAnio(isla.enVivo.consultado)));
   }
   return null;
@@ -543,7 +564,7 @@ $('jugar').addEventListener('click', tirarLaFicha);
 document.getElementById('ficha-portada')?.addEventListener('click', tirarLaFicha);
 
 function comenzar(): void {
-  estado = nuevaPartida(pozo);
+  estado = partidaNueva();
   mejorAlEmpezar = leerMejor();
   tarjetaDeLaPartida = null;
   mostrar(zonaPartida);
@@ -562,6 +583,10 @@ function pintarPaso(): void {
     return;
   }
   const { dato, referencia } = paso;
+  // Se anota lo que se muestra: el dato, y el de la referencia si va de a dos (`D-111`).
+  if (estado.usados.size <= (referencia.clase === 'par' ? 2 : 1)) memoriaDeArranques.anotar(dato.familia);
+  memoria.anotar(dato.id);
+  if (referencia.clase === 'par') memoria.anotar(referencia.dato.id);
   zonaPartida.classList.remove('partida--revelada', 'partida--apretada', 'partida--mesa-afuera');
   zonaPregunta.replaceChildren();
   zonaRevelado.replaceChildren();
@@ -609,8 +634,9 @@ function pintarPaso(): void {
     // La flecha del teclado que la aprieta: se ve solo donde hay puntero fino (la hoja).
     b.append(dibujo('span', 'opcion-flecha', lista.childElementCount === 0 ? '←' : '→'), rotulo);
     const contra = PARTIDA.contraQue(rotulo, nombreRef ?? textoRef, nombreRef !== undefined);
-    b.append(el('span', 'opcion-contra', contra));
-    b.setAttribute('aria-label', `${rotulo} ${contra}${nombreRef ? `, ${textoRef}` : ''}`);
+    if (contra) b.append(el('span', 'opcion-contra', contra));
+    // Al lector se le dice contra qué aunque el nombre no entre en la tecla.
+    b.setAttribute('aria-label', nombreRef ? `${rotulo} que ${nombreRef}, ${textoRef}` : `${rotulo} ${contra}`);
     b.addEventListener('pointerdown', () => {
       conPuntero = true;
     });
@@ -817,7 +843,7 @@ function loQueDice(p: Paso, acerto: boolean, enPartida: boolean): { dice: HTMLEl
   }
 
   // setlist.fm: el enlace y la fecha en el mismo bloque que el número (`RNF-CTR-19-A`).
-  if (dato.familia === 'en-vivo' && isla.enVivo) {
+  if (DE_SETLIST.has(dato.medida) && isla.enVivo) {
     const bloque = el('p', 'explicacion', `${EN_VIVO.consultado(diaMesAnio(isla.enVivo.consultado))} `);
     const enlace = el('a', 'link', EN_VIVO.enlace);
     enlace.href = isla.enVivo.pagina;

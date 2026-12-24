@@ -1,0 +1,58 @@
+---
+/**
+ * "El impostor" (`D-120`). El primer juego pensado para la ronda: un teléfono que va de mano en
+ * mano, todos ven el mismo bicho, tema o disco menos uno, y hay que sacar quién no lo vio.
+ *
+ * Las reglas viven en `lib/impostor/reglas.ts` y la pantalla la arma la isla. Las cartas viajan con
+ * la ruta entera de su imagen, así "Bajá los juegos" (`D-100`) los encuentra y se juega sin señal.
+ */
+import '../../styles/tokens.css';
+import '../../styles/juego.css';
+import '../../styles/sitio.css';
+import '../../styles/escritorio.css';
+import '../../styles/impostor.css';
+import Cabeza from '../../components/Cabeza.astro';
+import PieImprenta from '../../components/PieImprenta.astro';
+import Caratula from '../../components/Caratula.astro';
+import { caratulaDe, tapasConCaratula } from '../../lib/sitio/caratula.ts';
+import { PORTAL } from '../../lib/sitio/copy.ts';
+import { CASETE, PORTADA } from '../../lib/impostor/copy.ts';
+import { mazosDelSitio } from '../../lib/impostor/mazos.ts';
+
+const caratula = caratulaDe('/juegos/el-impostor/');
+const TITULO = `${CASETE.titulo} — Fichín Ricotero`;
+---
+
+<!doctype html>
+<html lang="es-AR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={PORTADA.subtitulo} />
+    <title>{TITULO}</title>
+    <Cabeza titulo={TITULO} descripcion={PORTADA.subtitulo} />
+  </head>
+  <body class="con-grano juego-impostor">
+    <main id="app" class:list={['disco--un-baion-para-el-ojo-idiota', `juego--${caratula.casete.variante}`]}>
+      <section id="inicio" class="pantalla">
+        <header class="cabecera-sitio">
+          <a class="volver" href="/">← {PORTAL.volverAlArcade}</a>
+        </header>
+        <p class="marca"><img src="/marca/fichin-ricotero.svg" alt="Fichín Ricotero" width="1540" height="1450" /></p>
+        <h1>{CASETE.titulo}</h1>
+        <p class="impostor-tenue">{PORTADA.subtitulo}</p>
+        <form id="quienes" class="impostor-quienes"></form>
+      </section>
+
+      <section id="partida" class="pantalla" hidden></section>
+      <Caratula caratula={caratula} />
+    </main>
+
+    <PieImprenta disco="un-baion-para-el-ojo-idiota" tapas={tapasConCaratula([], caratula)} />
+
+    <script type="application/json" id="mazos" set:html={JSON.stringify(mazosDelSitio())} />
+    <script>
+      import '../../scripts/partida-impostor.ts';
+    </script>
+  </body>
+</html>

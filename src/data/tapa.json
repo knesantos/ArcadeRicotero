@@ -1,8 +1,8 @@
 {
   "contrato": "CTR-05",
-  "contratoVersion": 2,
+  "contratoVersion": 3,
   "juego": "adivinar-tapa",
-  "actualizado": "2026-11-20",
+  "actualizado": "2026-12-23",
   "items": [
     {
       "id": "TP-001",
@@ -11,34 +11,67 @@
       ],
       "dificultad": "facil",
       "imagen": {
-        "archivo": "gulp-zoom",
-        "encuadre": "detalle",
         "disco": "Gulp!",
-        "descripcion": "Letras pintadas a mano en verde claro, de trazo grueso y chorreado, sobre un fondo negro con manchas blancas. Se lee parte del nombre de la banda, no un título.",
         "edicion": "LP argentino, sello Wormo, 1985",
         "auditoria": "coincide con la original, sin marcador que lo pruebe",
         "credito": {
           "autor": "Rocambole (Ricardo Cohen)",
           "origen": "coveralia"
-        }
+        },
+        "encuadres": [
+          {
+            "archivo": "gulp-zoom",
+            "centro": [
+              0.42,
+              0.33
+            ],
+            "lado": 0.4,
+            "descripcion": "Letras pintadas a mano en verde claro, de trazo grueso y chorreado, sobre un fondo negro con manchas blancas. Se lee parte del nombre de la banda, no un título."
+          },
+          {
+            "archivo": "gulp-zoom-2",
+            "centro": [
+              0.75,
+              0.22
+            ],
+            "lado": 0.34,
+            "descripcion": "Trazos verdes claros, chorreados, con forma de calavera y de cifras, sobre manchas blancas y negras. Arriba a la derecha, una figura con la cara como de hueso."
+          },
+          {
+            "archivo": "gulp-zoom-3",
+            "centro": [
+              0.38,
+              0.5
+            ],
+            "lado": 0.36,
+            "descripcion": "Letras verdes enormes, pintadas a mano con chorreaduras, que ocupan el centro. Detrás, un fondo negro salpicado de blanco."
+          },
+          {
+            "archivo": "gulp-zoom-4",
+            "centro": [
+              0.5,
+              0.82
+            ],
+            "lado": 0.36,
+            "descripcion": "Abajo, una zona blanca grande cortada por una sombra negra en punta. Encima, letras verdes chicas pintadas a mano."
+          },
+          {
+            "archivo": "gulp-zoom-5",
+            "centro": [
+              0.8,
+              0.6
+            ],
+            "lado": 0.34,
+            "descripcion": "Una palabra larga en verde claro, de trazo fino y corrido, cruzando en diagonal un fondo de manchas negras y blancas."
+          }
+        ]
       },
-      "opciones": [
-        {
-          "texto": "Gulp!",
-          "correcta": true
-        },
-        {
-          "texto": "Oktubre",
-          "correcta": false
-        },
-        {
-          "texto": "Un baión para el ojo idiota",
-          "correcta": false
-        },
-        {
-          "texto": "¡Bang! ¡Bang!... Estás liquidado",
-          "correcta": false
-        }
+      "parecidos": [
+        "Oktubre",
+        "Un baión para el ojo idiota",
+        "¡Bang! ¡Bang!... Estás liquidado",
+        "La mosca y la sopa",
+        "Lobo suelto"
       ],
       "explicacion": "Lo que está pintado a mano no es el título: es el nombre de la banda. Rocambole lo hizo con un tubo de plasticola cargado de esmalte sintético, y de ahí lo pasaron a serigrafía sobre seda, en tres pasadas.",
       "fuentes": [
@@ -59,36 +92,69 @@
       ],
       "dificultad": "facil",
       "imagen": {
-        "archivo": "oktubre-zoom",
-        "encuadre": "detalle",
         "disco": "Oktubre",
-        "descripcion": "Dibujo en blanco y negro de una multitud de caras apretadas, de trazo duro. Arriba, sobre fondo negro, banderas rojas.",
         "edicion": "LP/casete argentino, sellos Wormo y Del Cielito, 1986",
         "auditoria": "coincide con la original, sin marcador que lo pruebe",
         "credito": {
           "autor": "Rocambole (Ricardo Cohen)",
           "origen": "coveralia"
-        }
+        },
+        "encuadres": [
+          {
+            "archivo": "oktubre-zoom",
+            "centro": [
+              0.5,
+              0.83
+            ],
+            "lado": 0.4,
+            "descripcion": "Dibujo en blanco y negro de una multitud de caras apretadas, de trazo duro. Arriba, sobre fondo negro, banderas rojas."
+          },
+          {
+            "archivo": "oktubre-zoom-2",
+            "centro": [
+              0.22,
+              0.6
+            ],
+            "lado": 0.34,
+            "descripcion": "Dos banderas rojas altas sobre un fondo negro. Abajo asoman cabezas en blanco y negro y un brazo en alto."
+          },
+          {
+            "archivo": "oktubre-zoom-3",
+            "centro": [
+              0.18,
+              0.85
+            ],
+            "lado": 0.34,
+            "descripcion": "Primer plano de dibujo en blanco y negro: la cara de un hombre mayor con arrugas marcadas, y detrás una multitud."
+          },
+          {
+            "archivo": "oktubre-zoom-4",
+            "centro": [
+              0.82,
+              0.8
+            ],
+            "lado": 0.34,
+            "descripcion": "Gente dibujada en blanco y negro, con los brazos en alto. Una mujer de pelo corto mira de frente y alguien sostiene un retrato."
+          },
+          {
+            "archivo": "oktubre-zoom-5",
+            "centro": [
+              0.6,
+              0.58
+            ],
+            "lado": 0.36,
+            "descripcion": "Banderas rojas que flamean en diagonal sobre negro, con sus palos blancos. Abajo, apenas, la parte de arriba de una multitud."
+          }
+        ]
       },
-      "opciones": [
-        {
-          "texto": "Oktubre",
-          "correcta": true
-        },
-        {
-          "texto": "Gulp!",
-          "correcta": false
-        },
-        {
-          "texto": "Un baión para el ojo idiota",
-          "correcta": false
-        },
-        {
-          "texto": "Luzbelito",
-          "correcta": false
-        }
+      "parecidos": [
+        "Gulp!",
+        "Un baión para el ojo idiota",
+        "Luzbelito",
+        "¡Bang! ¡Bang!... Estás liquidado",
+        "La mosca y la sopa"
       ],
-      "explicacion": "Esa multitud de caras grises bajo las banderas rojas es el motivo central de la tapa. El título queda fuera del recorte, y vale saber cómo está escrito: con un alfabeto que Rocambole inventó a mano, de aire cirílico y con una B espejada. No deriva de ninguna tipografía existente — venía de su oficio anterior de cartelista.",
+      "explicacion": "La multitud de caras grises bajo las banderas rojas es el motivo central de la tapa. Y vale saber cómo está escrito el título: con un alfabeto que Rocambole inventó a mano, de aire cirílico y con una B espejada. No deriva de ninguna tipografía existente — venía de su oficio anterior de cartelista.",
       "rotulo": {
         "tipo": "leyenda",
         "texto": "Que el alfabeto fue un homenaje a la Revolución Rusa de 1917 circula consistente en varias fuentes, pero sale de una entrevista de 1999 sin verificar en fuente primaria."
@@ -112,34 +178,67 @@
       ],
       "dificultad": "facil",
       "imagen": {
-        "archivo": "luzbelito-zoom",
-        "encuadre": "detalle",
         "disco": "Luzbelito",
-        "descripcion": "Un marco ovalado color cobre sobre un fondo verde oscuro veteado. Adentro, un busto de cabeza calva, con antiparras oscuras y barba en punta, y una llama blanca encima de la cabeza.",
         "edicion": "CD argentino, sello Del Cielito, 1996",
         "auditoria": "coincide con la original, sin marcador que lo pruebe",
         "credito": {
           "autor": "Rocambole (Ricardo Cohen)",
           "origen": "coveralia"
-        }
+        },
+        "encuadres": [
+          {
+            "archivo": "luzbelito-zoom",
+            "centro": [
+              0.5,
+              0.52
+            ],
+            "lado": 0.4,
+            "descripcion": "Un marco ovalado color cobre sobre un fondo verde oscuro veteado. Adentro, un busto de cabeza calva, con antiparras oscuras y barba en punta, y una llama blanca encima de la cabeza."
+          },
+          {
+            "archivo": "luzbelito-zoom-2",
+            "centro": [
+              0.52,
+              0.42
+            ],
+            "lado": 0.34,
+            "descripcion": "El marco ovalado de cobre corrido hacia abajo, con la cabeza calva de antiparras y la llama encima, sobre verde veteado."
+          },
+          {
+            "archivo": "luzbelito-zoom-3",
+            "centro": [
+              0.38,
+              0.46
+            ],
+            "lado": 0.3,
+            "descripcion": "Verde veteado como mármol y, a la derecha, el costado de un marco ovalado de cobre con media cabeza de barba en punta."
+          },
+          {
+            "archivo": "luzbelito-zoom-4",
+            "centro": [
+              0.63,
+              0.4
+            ],
+            "lado": 0.28,
+            "descripcion": "A la izquierda, media cabeza con antiparras y una llama alta, dentro de un marco de cobre. El resto es verde con vetas."
+          },
+          {
+            "archivo": "luzbelito-zoom-5",
+            "centro": [
+              0.52,
+              0.67
+            ],
+            "lado": 0.34,
+            "descripcion": "La parte de abajo de un marco ovalado de cobre: se ven el cuello y los hombros de un busto claro sobre negro."
+          }
+        ]
       },
-      "opciones": [
-        {
-          "texto": "Luzbelito",
-          "correcta": true
-        },
-        {
-          "texto": "Último bondi a Finisterre",
-          "correcta": false
-        },
-        {
-          "texto": "Momo Sampler",
-          "correcta": false
-        },
-        {
-          "texto": "Oktubre",
-          "correcta": false
-        }
+      "parecidos": [
+        "Último bondi a Finisterre",
+        "Momo Sampler",
+        "Oktubre",
+        "Un baión para el ojo idiota",
+        "Cordero atado"
       ],
       "explicacion": "Esta tapa le ganó a Rocambole el premio ACE al mejor diseño de portada de disco.",
       "fuentes": [
@@ -160,34 +259,67 @@
       ],
       "dificultad": "media",
       "imagen": {
-        "archivo": "un-baion-para-el-ojo-idiota-zoom",
-        "encuadre": "detalle",
         "disco": "Un baión para el ojo idiota",
-        "descripcion": "Foto de cerca, de poca definición. Un antifaz celeste con hileras de cuentas cubre media cara rosada. En el lugar de la nariz hay una flor de tela rosa.",
         "edicion": "LP argentino, sello Wormo, 1988",
         "auditoria": "coincide con la original, sin marcador que lo pruebe",
         "credito": {
           "autor": "Rocambole (Ricardo Cohen)",
           "origen": "coveralia"
-        }
+        },
+        "encuadres": [
+          {
+            "archivo": "un-baion-para-el-ojo-idiota-zoom",
+            "centro": [
+              0.72,
+              0.35
+            ],
+            "lado": 0.26,
+            "descripcion": "Foto de cerca, de poca definición. Un antifaz celeste con hileras de cuentas cubre media cara rosada. En el lugar de la nariz hay una flor de tela rosa."
+          },
+          {
+            "archivo": "un-baion-para-el-ojo-idiota-zoom-2",
+            "centro": [
+              0.2,
+              0.26
+            ],
+            "lado": 0.32,
+            "descripcion": "Dibujo a mano de una caja inclinada, rayada en naranja, amarillo y rojo, contra un cielo claro de trazos negros."
+          },
+          {
+            "archivo": "un-baion-para-el-ojo-idiota-zoom-3",
+            "centro": [
+              0.15,
+              0.66
+            ],
+            "lado": 0.28,
+            "descripcion": "Dibujo del perfil de un animal con la boca abierta llena de dientes, en rojo y naranja sobre azul oscuro."
+          },
+          {
+            "archivo": "un-baion-para-el-ojo-idiota-zoom-4",
+            "centro": [
+              0.74,
+              0.66
+            ],
+            "lado": 0.28,
+            "descripcion": "Foto de una tela rosa arrugada, con cordones, tiras rojas y negras y unas puntas claras colgando."
+          },
+          {
+            "archivo": "un-baion-para-el-ojo-idiota-zoom-5",
+            "centro": [
+              0.34,
+              0.52
+            ],
+            "lado": 0.3,
+            "descripcion": "Trazos rayados: una caja de colores sobre patas finas rojas, y abajo asoman unos dientes dibujados."
+          }
+        ]
       },
-      "opciones": [
-        {
-          "texto": "Un baión para el ojo idiota",
-          "correcta": true
-        },
-        {
-          "texto": "¡Bang! ¡Bang!... Estás liquidado",
-          "correcta": false
-        },
-        {
-          "texto": "Gulp!",
-          "correcta": false
-        },
-        {
-          "texto": "La mosca y la sopa",
-          "correcta": false
-        }
+      "parecidos": [
+        "¡Bang! ¡Bang!... Estás liquidado",
+        "Gulp!",
+        "La mosca y la sopa",
+        "Lobo suelto",
+        "Cordero atado"
       ],
       "explicacion": "El televisor es 'el ojo idiota'. El muñeco con antifaz y chupete es la hija de Rocambole, Marilú, disfrazada; el perro apareció después, porque para él hay un perro en toda la mitología solariana.",
       "rotulo": {
@@ -212,34 +344,67 @@
       ],
       "dificultad": "media",
       "imagen": {
-        "archivo": "bang-bang-estas-liquidado-zoom",
-        "encuadre": "detalle",
         "disco": "¡Bang! ¡Bang!... Estás liquidado",
-        "descripcion": "Ilustración a color. Un hombre de perfil, de barba oscura, con una gorra ocre de visera larga que le tapa la frente. Detrás, caras en violeta y verde; arriba, una franja roja.",
         "edicion": "LP argentino, sello Del Cielito, 1989",
         "auditoria": "coincide con la original, sin marcador que lo pruebe",
         "credito": {
           "autor": "Rocambole (Ricardo Cohen)",
           "origen": "coveralia"
-        }
+        },
+        "encuadres": [
+          {
+            "archivo": "bang-bang-estas-liquidado-zoom",
+            "centro": [
+              0.8,
+              0.33
+            ],
+            "lado": 0.26,
+            "descripcion": "Ilustración a color. Un hombre de perfil, de barba oscura, con una gorra ocre de visera larga que le tapa la frente. Detrás, caras en violeta y verde; arriba, una franja roja."
+          },
+          {
+            "archivo": "bang-bang-estas-liquidado-zoom-2",
+            "centro": [
+              0.19,
+              0.34
+            ],
+            "lado": 0.3,
+            "descripcion": "Pintura de una persona de camisa blanca y pelo negro, con un brazo en alto, contra un resplandor naranja."
+          },
+          {
+            "archivo": "bang-bang-estas-liquidado-zoom-3",
+            "centro": [
+              0.53,
+              0.43
+            ],
+            "lado": 0.28,
+            "descripcion": "Pintura de una figura de uniforme claro y cofia, con una cruz roja en la manga, que extiende el brazo. Atrás, caños de fusiles."
+          },
+          {
+            "archivo": "bang-bang-estas-liquidado-zoom-4",
+            "centro": [
+              0.29,
+              0.89
+            ],
+            "lado": 0.24,
+            "descripcion": "Dibujo de un arma corta plateada con empuñadura amarilla, sobre un fondo violeta granulado."
+          },
+          {
+            "archivo": "bang-bang-estas-liquidado-zoom-5",
+            "centro": [
+              0.48,
+              0.18
+            ],
+            "lado": 0.32,
+            "descripcion": "Pintura casi a oscuras: las siluetas de una torre en punta y de unos techos contra la noche."
+          }
+        ]
       },
-      "opciones": [
-        {
-          "texto": "¡Bang! ¡Bang!... Estás liquidado",
-          "correcta": true
-        },
-        {
-          "texto": "Un baión para el ojo idiota",
-          "correcta": false
-        },
-        {
-          "texto": "La mosca y la sopa",
-          "correcta": false
-        },
-        {
-          "texto": "Oktubre",
-          "correcta": false
-        }
+      "parecidos": [
+        "Un baión para el ojo idiota",
+        "La mosca y la sopa",
+        "Oktubre",
+        "Cordero atado",
+        "Lobo suelto"
       ],
       "explicacion": "Salió por Del Cielito en 1989, el año antes de que la banda tocara por primera vez fuera de la Argentina, en Montevideo.",
       "fuentes": [
@@ -260,34 +425,67 @@
       ],
       "dificultad": "media",
       "imagen": {
-        "archivo": "ultimo-bondi-a-finisterre-zoom",
-        "encuadre": "detalle",
         "disco": "Último bondi a Finisterre",
-        "descripcion": "Imagen hecha por computadora. Una figura de frente, de cara angulosa y torso oscuro, entre otras cabezas. A la derecha, una esfera roja; arriba, una máscara blanca con la boca abierta.",
         "edicion": "CD argentino, sello Patricio Rey Discos, 1998",
         "auditoria": "coincide con la original, sin marcador que lo pruebe",
         "credito": {
           "autor": "Rocambole (Ricardo Cohen)",
           "origen": "coveralia"
-        }
+        },
+        "encuadres": [
+          {
+            "archivo": "ultimo-bondi-a-finisterre-zoom",
+            "centro": [
+              0.5,
+              0.5
+            ],
+            "lado": 0.26,
+            "descripcion": "Imagen hecha por computadora. Una figura de frente, de cara angulosa y torso oscuro, entre otras cabezas. A la derecha, una esfera roja; arriba, una máscara blanca con la boca abierta."
+          },
+          {
+            "archivo": "ultimo-bondi-a-finisterre-zoom-2",
+            "centro": [
+              0.65,
+              0.52
+            ],
+            "lado": 0.24,
+            "descripcion": "Imagen por computadora de una cabeza calva y rojiza con un parche oscuro, asomada tras un vidrio redondo con aro de metal."
+          },
+          {
+            "archivo": "ultimo-bondi-a-finisterre-zoom-3",
+            "centro": [
+              0.36,
+              0.14
+            ],
+            "lado": 0.3,
+            "descripcion": "Relieve de metal oscuro: conductos como de circuito, un bloque con un agujero y el arco de un aro con remaches."
+          },
+          {
+            "archivo": "ultimo-bondi-a-finisterre-zoom-4",
+            "centro": [
+              0.15,
+              0.17
+            ],
+            "lado": 0.24,
+            "descripcion": "Piezas de metal plateado sobre fondo oscuro: tres círculos en fila arriba y una placa con cuatro agujeros."
+          },
+          {
+            "archivo": "ultimo-bondi-a-finisterre-zoom-5",
+            "centro": [
+              0.84,
+              0.56
+            ],
+            "lado": 0.28,
+            "descripcion": "Metal gastado y oscuro, con una curva de remaches a la izquierda y una columna de arandelas a la derecha."
+          }
+        ]
       },
-      "opciones": [
-        {
-          "texto": "Último bondi a Finisterre",
-          "correcta": true
-        },
-        {
-          "texto": "Momo Sampler",
-          "correcta": false
-        },
-        {
-          "texto": "Luzbelito",
-          "correcta": false
-        },
-        {
-          "texto": "Lobo suelto",
-          "correcta": false
-        }
+      "parecidos": [
+        "Momo Sampler",
+        "Luzbelito",
+        "Lobo suelto",
+        "La mosca y la sopa",
+        "¡Bang! ¡Bang!... Estás liquidado"
       ],
       "explicacion": "La nave con cúpula traslúcida nació de una idea del Indio, un bondi tipo Mad Max, que Rocambole transformó en nave interplanetaria inspirado en el repujado plateado de una caja de whisky Chivas Regal.",
       "rotulo": {
@@ -312,36 +510,69 @@
       ],
       "dificultad": "dificil",
       "imagen": {
-        "archivo": "lobo-suelto-zoom",
-        "encuadre": "detalle",
         "disco": "Lobo suelto",
-        "descripcion": "Dibujo de muy cerca, en tonos arena y gris. Un hocico de nariz negra, con dos colmillos blancos que asoman hacia abajo.",
         "edicion": "CD argentino, sello Del Cielito, 1993 (vol. 1 del doble)",
         "auditoria": "coincide con la original, sin marcador que lo pruebe",
         "credito": {
           "autor": "Rocambole, Semilla y Meroyuela",
           "origen": "coveralia"
-        }
+        },
+        "encuadres": [
+          {
+            "archivo": "lobo-suelto-zoom",
+            "centro": [
+              0.53,
+              0.47
+            ],
+            "lado": 0.22,
+            "descripcion": "Dibujo de muy cerca, en tonos arena y gris. Un hocico de nariz negra, con dos colmillos blancos que asoman hacia abajo."
+          },
+          {
+            "archivo": "lobo-suelto-zoom-2",
+            "centro": [
+              0.37,
+              0.28
+            ],
+            "lado": 0.22,
+            "descripcion": "Dibujo de muy cerca, en arena y gris: un iris claro y redondo dentro de una mancha oscura, sobre pelaje pálido."
+          },
+          {
+            "archivo": "lobo-suelto-zoom-3",
+            "centro": [
+              0.66,
+              0.2
+            ],
+            "lado": 0.24,
+            "descripcion": "Dibujo de muy cerca: una pupila negra en un iris claro, sobre la mitad oscura de una cabeza peluda."
+          },
+          {
+            "archivo": "lobo-suelto-zoom-4",
+            "centro": [
+              0.76,
+              0.65
+            ],
+            "lado": 0.24,
+            "descripcion": "Unos eslabones claros y cuadrados, como de papel doblado, cruzan un cuerpo sombreado en tonos pardos."
+          },
+          {
+            "archivo": "lobo-suelto-zoom-5",
+            "centro": [
+              0.18,
+              0.75
+            ],
+            "lado": 0.24,
+            "descripcion": "Piezas claras en zigzag, como tiras de cartón partido, sobre un fondo rosado y manchas pardas."
+          }
+        ]
       },
-      "opciones": [
-        {
-          "texto": "Lobo suelto",
-          "correcta": true
-        },
-        {
-          "texto": "Cordero atado",
-          "correcta": false
-        },
-        {
-          "texto": "La mosca y la sopa",
-          "correcta": false
-        },
-        {
-          "texto": "Momo Sampler",
-          "correcta": false
-        }
+      "parecidos": [
+        "Cordero atado",
+        "La mosca y la sopa",
+        "Momo Sampler",
+        "Un baión para el ojo idiota",
+        "¡Bang! ¡Bang!... Estás liquidado"
       ],
-      "explicacion": "Ese hocico con dos colmillos es Lupus, el lobo del volumen 1. El título queda fuera del recorte, y no lo dibujó Rocambole: el alfabeto es de Semilla Bucciarelli, el bajista, y Rocambole lo describió como aerografías gigantes.",
+      "explicacion": "El hocico con dos colmillos es Lupus, el lobo del volumen 1. El título no lo dibujó Rocambole: el alfabeto es de Semilla Bucciarelli, el bajista, y Rocambole lo describió como aerografías gigantes.",
       "fuentes": [
         "RES-44",
         "RES-02",
@@ -360,34 +591,67 @@
       ],
       "dificultad": "dificil",
       "imagen": {
-        "archivo": "cordero-atado-zoom",
-        "encuadre": "detalle",
         "disco": "Cordero atado",
-        "descripcion": "Dibujo de muy cerca. Un ojo de iris verde, con el blanco a la vista, en medio de una textura marrón granulada. En la esquina de arriba a la derecha, un triángulo naranja liso.",
         "edicion": "CD argentino, sello Del Cielito, 1993 (vol. 2 del doble)",
         "auditoria": "coincide con la original, sin marcador que lo pruebe",
         "credito": {
           "autor": "Rocambole, Semilla y Meroyuela",
           "origen": "coveralia"
-        }
+        },
+        "encuadres": [
+          {
+            "archivo": "cordero-atado-zoom",
+            "centro": [
+              0.68,
+              0.28
+            ],
+            "lado": 0.22,
+            "descripcion": "Dibujo de muy cerca. Una mirada de iris verde, con el blanco a la vista, en medio de una textura marrón granulada. En la esquina de arriba a la derecha, un triángulo naranja liso."
+          },
+          {
+            "archivo": "cordero-atado-zoom-2",
+            "centro": [
+              0.49,
+              0.11
+            ],
+            "lado": 0.22,
+            "descripcion": "Dibujo de muy cerca: una mirada de iris verde en una cara parda con sombras azules, contra un naranja liso."
+          },
+          {
+            "archivo": "cordero-atado-zoom-3",
+            "centro": [
+              0.82,
+              0.12
+            ],
+            "lado": 0.24,
+            "descripcion": "Un cuerno oscuro y curvo, terminado en punta, sobre un fondo naranja liso."
+          },
+          {
+            "archivo": "cordero-atado-zoom-4",
+            "centro": [
+              0.4,
+              0.38
+            ],
+            "lado": 0.3,
+            "descripcion": "Una forma redondeada casi negra, con pliegues pardos, rodeada de plumas o escamas azules."
+          },
+          {
+            "archivo": "cordero-atado-zoom-5",
+            "centro": [
+              0.8,
+              0.88
+            ],
+            "lado": 0.22,
+            "descripcion": "Una pata de tres dedos marrones con las uñas blancas, apoyada sobre naranja, debajo de un plumaje azul."
+          }
+        ]
       },
-      "opciones": [
-        {
-          "texto": "Cordero atado",
-          "correcta": true
-        },
-        {
-          "texto": "Lobo suelto",
-          "correcta": false
-        },
-        {
-          "texto": "La mosca y la sopa",
-          "correcta": false
-        },
-        {
-          "texto": "¡Bang! ¡Bang!... Estás liquidado",
-          "correcta": false
-        }
+      "parecidos": [
+        "Lobo suelto",
+        "La mosca y la sopa",
+        "¡Bang! ¡Bang!... Estás liquidado",
+        "Un baión para el ojo idiota",
+        "Luzbelito"
       ],
       "explicacion": "Salió el mismo día que el volumen 1, como las dos mitades de un álbum doble sobre dos personajes opuestos: Lupus el Lobo y Rulo el Cordero.",
       "fuentes": [
@@ -408,34 +672,67 @@
       ],
       "dificultad": "dificil",
       "imagen": {
-        "archivo": "momo-sampler-zoom",
-        "encuadre": "detalle",
         "disco": "Momo Sampler",
-        "descripcion": "Imagen en grises, sin color. Un relieve que parece de metal labrado: una cara de frente, con cejas en surcos, dos ojos redondos y una nariz larga y recta.",
         "edicion": "CD argentino, sello Patricio Rey Discos, 2000",
         "auditoria": "coincide con la original, sin marcador que lo pruebe",
         "credito": {
           "autor": "Rocambole (Ricardo Cohen)",
           "origen": "coveralia"
-        }
+        },
+        "encuadres": [
+          {
+            "archivo": "momo-sampler-zoom",
+            "centro": [
+              0.57,
+              0.48
+            ],
+            "lado": 0.22,
+            "descripcion": "Imagen en grises, sin color. Un relieve que parece de metal labrado: una cara de frente, con cejas en surcos, dos ojos redondos y una nariz larga y recta."
+          },
+          {
+            "archivo": "momo-sampler-zoom-2",
+            "centro": [
+              0.59,
+              0.62
+            ],
+            "lado": 0.2,
+            "descripcion": "Relieve en grises de una boca ancha y abierta con los dientes a la vista, rodeada de surcos, sobre negro."
+          },
+          {
+            "archivo": "momo-sampler-zoom-3",
+            "centro": [
+              0.46,
+              0.5
+            ],
+            "lado": 0.2,
+            "descripcion": "Relieve en grises: el borde redondo de una moneda, con una ceja en surcos, una mirada y un pómulo."
+          },
+          {
+            "archivo": "momo-sampler-zoom-4",
+            "centro": [
+              0.66,
+              0.63
+            ],
+            "lado": 0.2,
+            "descripcion": "Relieve en grises: media boca con dientes y un pómulo abultado, junto al borde curvo contra el negro."
+          },
+          {
+            "archivo": "momo-sampler-zoom-5",
+            "centro": [
+              0.7,
+              0.55
+            ],
+            "lado": 0.2,
+            "descripcion": "Relieve en grises del costado de una cara labrada: una mirada redonda bajo una ceja y el canto curvo."
+          }
+        ]
       },
-      "opciones": [
-        {
-          "texto": "Momo Sampler",
-          "correcta": true
-        },
-        {
-          "texto": "Último bondi a Finisterre",
-          "correcta": false
-        },
-        {
-          "texto": "Luzbelito",
-          "correcta": false
-        },
-        {
-          "texto": "Gulp!",
-          "correcta": false
-        }
+      "parecidos": [
+        "Último bondi a Finisterre",
+        "Luzbelito",
+        "Gulp!",
+        "Oktubre",
+        "Lobo suelto"
       ],
       "explicacion": "La edición en CD traía adentro un medallón metálico; una entrevista de 1999 a Rocambole dice que pesaba 38 gramos, aunque en otras versiones circula como 36.",
       "rotulo": {
@@ -460,34 +757,67 @@
       ],
       "dificultad": "dificil",
       "imagen": {
-        "archivo": "la-mosca-y-la-sopa-zoom",
-        "encuadre": "detalle",
         "disco": "La mosca y la sopa",
-        "descripcion": "Un haz de luz entre blanco y violeta baja en diagonal por un fondo negro hasta unas cabezas apenas iluminadas. Arriba a la izquierda hay focos amarillos; a la derecha, una franja roja.",
         "edicion": "Frente del disco, con la foto de recital; álbum de 1991, edición sin confirmar",
         "auditoria": "reedicion confirmada",
         "credito": {
           "autor": "autoría sin confirmar",
           "origen": "aportada por el usuario"
-        }
+        },
+        "encuadres": [
+          {
+            "archivo": "la-mosca-y-la-sopa-zoom",
+            "centro": [
+              0.79,
+              0.35
+            ],
+            "lado": 0.22,
+            "descripcion": "Un haz de luz entre blanco y violeta baja en diagonal por un fondo negro hasta unas cabezas apenas iluminadas. Arriba a la izquierda hay focos amarillos; a la derecha, una franja roja."
+          },
+          {
+            "archivo": "la-mosca-y-la-sopa-zoom-2",
+            "centro": [
+              0.45,
+              0.33
+            ],
+            "lado": 0.24,
+            "descripcion": "Foto de un escenario de lejos, bañado en luz naranja: siluetas de músicos y una batería en el medio."
+          },
+          {
+            "archivo": "la-mosca-y-la-sopa-zoom-3",
+            "centro": [
+              0.24,
+              0.27
+            ],
+            "lado": 0.24,
+            "descripcion": "Foto oscura de un racimo de focos blancos que tiran haces naranjas hacia abajo, del lado izquierdo de un escenario."
+          },
+          {
+            "archivo": "la-mosca-y-la-sopa-zoom-4",
+            "centro": [
+              0.66,
+              0.38
+            ],
+            "lado": 0.22,
+            "descripcion": "Foto de noche: a la izquierda, un fondo naranja con una silueta parada; a la derecha, la punta de un haz violeta."
+          },
+          {
+            "archivo": "la-mosca-y-la-sopa-zoom-5",
+            "centro": [
+              0.63,
+              0.22
+            ],
+            "lado": 0.22,
+            "descripcion": "Foto casi negra con una hilera de focos blancos y amarillos arriba de un resplandor naranja."
+          }
+        ]
       },
-      "opciones": [
-        {
-          "texto": "La mosca y la sopa",
-          "correcta": true
-        },
-        {
-          "texto": "Un baión para el ojo idiota",
-          "correcta": false
-        },
-        {
-          "texto": "Lobo suelto",
-          "correcta": false
-        },
-        {
-          "texto": "Momo Sampler",
-          "correcta": false
-        }
+      "parecidos": [
+        "Un baión para el ojo idiota",
+        "Lobo suelto",
+        "Momo Sampler",
+        "¡Bang! ¡Bang!... Estás liquidado",
+        "Oktubre"
       ],
       "explicacion": "El haz de luz y las cabezas de la gente salen de la foto de recital del frente: campo rojo alrededor y, abajo, el rótulo torcido con la mosca pegada. Quién firma esta tapa no lo pudimos confirmar.",
       "fuentes": [

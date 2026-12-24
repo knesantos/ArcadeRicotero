@@ -52,6 +52,10 @@ manifiesto se marcó a mano. Queda pendiente rehacerlo a 128 kbps:
 ffmpeg -i <el original> -af loudnorm=I=-14:TP=-1:LRA=11 -codec:a libmp3lame -b:a 128k -ar 44100 -ac 2 -map_metadata -1 public/audio/temas/gualicho.mp3
 ```
 
+`un-pacman-en-el-savoy.mp3` entró igual, el 2026-12-23: el mp3 que trajo el usuario tal cual (3,3 MB), con el
+manifiesto marcado a mano. Lo toca por tramos "Un pacman en el Savoy" (`D-119`); los cortes están en
+`src/data/savoy.json`, en `partes`.
+
 **Ojo con correr el script sobre una carpeta con un solo tema:** reescribe el manifiesto entero con
 lo que encontró, y los otros 94 fragmentos dejan de figurar.
 
