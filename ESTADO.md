@@ -7,6 +7,14 @@
 
 **Última actualización:** 2026-12-23
 
+> ## 🎭 «EL IMPOSTOR»: PARA LA PREVIA, CON UN SOLO TELÉFONO (2026-12-23) — `D-120`, `T-563`
+>
+> **Con PR abierto, sin integrar**, rama `worktree-el-impostor`. De tres a ocho, con bichos, temas o discos: todos ven lo mismo menos uno, tiran una palabra y
+> señalan. La tarjeta es igual para todos y se cierra sola; en la mesa quedan nueve bichos a la vista para el que se
+> olvidó. `src/lib/impostor/`, `src/scripts/partida-impostor.ts`, `src/styles/impostor.css`, retratos en `public/impostor/`.
+> Jugado entero en un navegador sin ventana, en 375 px y en 1280. **Falta jugarlo con gente**, y el visto de `contenido`,
+> `experiencia` y `producto`. Lleva adentro `D-111` (rama `sin-repetir`), también sin integrar.
+
 > ## 🟡 «UN PACMAN EN EL SAVOY», HECHO Y JUGABLE (2026-12-23) — `IDEA-07`, `D-112`, `US-14`
 >
 > **Sin integrar**, rama `worktree-pacman-savoy`. Está en `/juegos/un-pacman-en-el-savoy/` y en la portada, después de

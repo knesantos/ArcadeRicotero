@@ -9825,3 +9825,46 @@ se arma.
 - El nombre de la ficha en mano se achica según su palabra más larga: medidos los 227 a 375 px,
   ninguno se corta (cuerpo mínimo 12,3 px).
 - La barra del recital dice «Faltan 5 para tocar.» y puede ocupar dos renglones.
+
+---
+
+## D-120 — «El impostor»: el primer juego para la ronda, con un solo teléfono
+
+- **Fecha:** 2026-12-23. **Tarea:** `T-563`. La escribe el hilo principal en la rama `worktree-el-impostor`, sobre
+  `main` en `3db16f5`, con `D-111` adentro (usa `src/lib/memoria.ts`). `D-119` y `T-562` quedan libres para el modo de
+  la ronda de «Adiviná el tema», que se arma en otra sesión.
+- **Estado:** activa. Pedido del usuario, textual: *"arma el impostor, me imagino mostrando a el bicho y con su nombre
+  para los que no saben ayuda mas. Hay que pensar bien como hacer que no lo vea el impostor y no se note quien es el
+  impostor. Algo como mostrar impostor o no, una cuenta regresiva para pasar y que el proximo espere. El tema es que se
+  pueden olvidar del dibujo"*.
+- **Qué es:** de tres a ocho personas y un teléfono que va de mano en mano. Todos ven el mismo bicho del bestiario menos
+  uno. Tiran una palabra cada uno, dos vueltas, y señalan. No es multijugador en tiempo real: sigue sin backend.
+
+**Lo que se decide.**
+
+1. **La tarjeta es la misma para todos.** Igual tamaño, papel claro (que es casi toda la luz que rebota en la cara) y
+   tres renglones. El nombre reserva tres líneas: si uno largo la estirara, la corta sería la del impostor.
+2. **Los tiempos son fijos y nada los acorta:** 3 segundos para que el teléfono cambie de mano, 3 para tapar la
+   pantalla y 5 de tarjeta, que se cierra sola. Con un botón para cerrar, el que no tiene nada que mirar cierra primero.
+   Si el teléfono se apaga con la tarjeta abierta, vuelve al pase.
+3. **Contra el olvido, la mesa de nueve.** Mientras hablan quedan a la vista nueve bichos con su nombre, y el secreto es
+   uno. Al que se olvidó le alcanza con verlo, y al impostor le da con qué disimular. Además hay «Me olvidé cuál era»,
+   que recorre el mismo camino para cualquiera y por eso no delata.
+4. **Al impostor cazado le queda una:** elegir el bicho entre los nueve.
+5. **Puntos:** escaparse, 2 al impostor. Cazado, 1 a cada uno del resto. Cazado y saca el bicho, 1 al impostor.
+6. **El azar no da pistas:** el impostor puede ser el que arranca, y los secretos que ya salieron no entran a la mesa ni
+   de relleno.
+7. **Juegan 91 de los 122 bichos:** los que tienen retrato en su ficha. Los imprime `scripts/imprimir-impostor.mjs` en
+   `public/impostor/`; un títere nuevo entra volviendo a correrlo.
+
+8. **Tres mazos: bichos, temas o discos** (sumados el mismo día). Pedido del usuario, textual: *"que el impostor pueda ser de
+   bestiario o de temas directamente"* y *"o con albumes que se pueda jugar tambien"*. Se elige en la portada. Los 104 temas salen del cancionero y llevan la tapa de su
+   disco, que comparten entre 8 y 12 temas: ayuda a ubicarse y no canta cuál es. Los discos son los
+   diez: la mesa muestra nueve y deja afuera el de la ronda anterior. Con temas y discos tampoco vale decir una palabra
+   del título. Cada mazo se acuerda por separado de lo que ya salió, y la tabla de la noche sigue al cambiar de mazo.
+
+**Descartado:** mostrar el bicho mientras se mantiene apretado (cada uno mira un tiempo distinto) y decirle al impostor
+un bicho parecido en vez de avisarle (el que no conoce la banda no se entera de que es él).
+
+**Pendiente:** jugarlo con gente de verdad, que es lo que dice si 5 segundos y dos vueltas están bien. Los textos esperan
+a `contenido`, la pantalla a `experiencia` y la historia `US-` a `producto`.
