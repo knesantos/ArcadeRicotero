@@ -5,7 +5,20 @@
 >
 > Regla: un estado **nunca baja por inferencia**. Solo el usuario degrada un estado.
 
-**Última actualización:** 2026-12-23
+**Última actualización:** 2026-12-24
+
+> ## 🎁 RELEASE v1.2.0, DE REGALO DE NAVIDAD: ARMADO, SIN PUBLICAR (2026-12-24)
+>
+> Pedido del usuario para la noche del 24: los modos nuevos, el pacman, la página un poco navideña y **todas** las mejoras
+> de repetición y bancos de preguntas. Rama `release/v1.2.0`.
+>
+> - **Adentro:** PR #140 (pacman, `D-119`), #141 (`D-111` a `D-118`), #139 (El impostor, `D-120`), #142 (cinco modos,
+>   `D-121`) y `main` con Speed Insights (`D-122`).
+> - **Falta sumar:** los gorros (PR #144) y las correcciones que el usuario está haciendo en el pacman. Después, tests,
+>   check y build enteros sobre el resultado.
+> - **Reel `DIF-40`:** el drácula con gorro trae el regalo. El guion es `scripts/reels/regalo.mjs` y el posteo está en el
+>   calendario como borrador para las 00:00 del 25. Se regraba con las correcciones del pacman, porque muestra el hall.
+> - **Queda afuera el #130** (la tabla de los diez mejores): espera la cuenta de Cloudflare del usuario.
 
 > ## ⏱️ SPEED INSIGHTS, LA GRATIS (2026-12-24) — `D-122`
 >
