@@ -1,4 +1,4 @@
-/** Las reglas de "Un pacman en el Savoy" (`D-112`), jugadas sin pantalla. */
+/** Las reglas de "Un pacman en el Savoy" (`D-119`), jugadas sin pantalla. */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';

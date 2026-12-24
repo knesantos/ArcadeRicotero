@@ -1,4 +1,4 @@
-/** El dibujo, el sonido y la pantalla de "Un pacman en el Savoy" (`D-112`), sin navegador. */
+/** El dibujo, el sonido y la pantalla de "Un pacman en el Savoy" (`D-119`), sin navegador. */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';

@@ -1,6 +1,6 @@
 # «Un pacman en el Savoy» ya está construido: lo que falta de cada rol
 
-**De:** hilo principal · **Fecha:** 2026-12-23 · **Decisión:** `D-112`
+**De:** hilo principal · **Fecha:** 2026-12-23 · **Decisión:** `D-119`
 
 Se construyó por pedido directo del usuario, sin pasar antes por una historia. Está en
 `/juegos/un-pacman-en-el-savoy/`, rama `worktree-pacman-savoy`.

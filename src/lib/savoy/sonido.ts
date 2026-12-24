@@ -1,5 +1,5 @@
 /**
- * El sonido de "Un pacman en el Savoy" (`D-112`). El motor es el del plataformas
+ * El sonido de "Un pacman en el Savoy" (`D-119`). El motor es el del plataformas
  * (`bondi/sonido.ts`): mismo volumen maestro, mismo tope de voces, mismo sello que calla todo.
  *
  * **La música es el tema, en 8 bits:** la figura de guitarra con que arranca *Un Pacman en el

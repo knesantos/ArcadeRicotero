@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://ricotaarcade.local/schema/savoy/1",
-  "title": "D-112 — Los pisos de Un pacman en el Savoy",
+  "title": "D-119 — Los pisos de Un pacman en el Savoy",
   "comment": "Un piso por laberinto, de abajo para arriba. Lo que este schema NO hace: no sabe si un laberinto se puede recorrer (lo mira `problemasDelPlano`, en `src/lib/savoy/plano.ts`) ni si se puede limpiar (lo contesta el piloto, jugándolo).",
   "type": "object",
   "additionalProperties": false,

@@ -1,5 +1,5 @@
 /**
- * Los siete del Savoy (`D-112`): quién está en cada piso, dibujado en 24 × 38 cuadraditos.
+ * Los siete del Savoy (`D-119`): quién está en cada piso, dibujado en 24 × 38 cuadraditos.
  *
  * Son caricaturas de pocos bloques: el que manda es el instrumento. Quién hace qué en la banda sale
  * de la Redondopedia (Poli en la organización, Walter Sidotti en la batería, Semilla Bucciarelli en

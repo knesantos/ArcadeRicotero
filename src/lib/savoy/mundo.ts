@@ -1,5 +1,5 @@
 /**
- * El mundo de "Un pacman en el Savoy" (`IDEA-07`, `D-112`): las reglas, sin pantalla ni sonido.
+ * El mundo de "Un pacman en el Savoy" (`IDEA-07`, `D-119`): las reglas, sin pantalla ni sonido.
  *
  * Es el fichín de siempre —comer el laberinto entero con cuatro que te corren, y darlos vuelta
  * cuando te comés la pastilla grande—, contado con la letra de *Un Pacman en el Savoy*:

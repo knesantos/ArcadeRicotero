@@ -42,7 +42,7 @@ export interface DatosDeInvaders {
   readonly pantalla: CanvasImageSource & { readonly width: number; readonly height: number };
   /** Dónde se juega. Es la única forma de volver que tiene una imagen suelta. */
   readonly sitio: string;
-  /** Por cuánto se agranda la pantalla. El Savoy (`D-112`), que es más grande, va a ×2. */
+  /** Por cuánto se agranda la pantalla. El Savoy (`D-119`), que es más grande, va a ×2. */
   readonly escala?: number;
   /** El token del borde de la pantalla: la tinta del disco que viste el juego. */
   readonly disco?: string;

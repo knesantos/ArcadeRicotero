@@ -27,7 +27,7 @@
 > Jugado entero en un navegador sin ventana, en 375 px y en 1280. **Falta jugarlo con gente**, y el visto de `contenido`,
 > `experiencia` y `producto`. Lleva adentro `D-111` (rama `sin-repetir`), también sin integrar.
 
-> ## 🟡 «UN PACMAN EN EL SAVOY», HECHO Y JUGABLE (2026-12-23) — `IDEA-07`, `D-112`, `US-14`
+> ## 🟡 «UN PACMAN EN EL SAVOY», HECHO Y JUGABLE (2026-12-23) — `IDEA-07`, `D-119`, `US-14`
 >
 > **Sin integrar**, rama `worktree-pacman-savoy`. Está en `/juegos/un-pacman-en-el-savoy/` y en la portada, después de
 > Toxi Taxi. Siete pisos, cuatro supersticiones, el mono, y la banda en el ascensor.

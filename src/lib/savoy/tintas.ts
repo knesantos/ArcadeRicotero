@@ -1,5 +1,5 @@
 /**
- * Las tintas de "Un pacman en el Savoy" (`D-112`): los nombres, nunca los valores.
+ * Las tintas de "Un pacman en el Savoy" (`D-119`): los nombres, nunca los valores.
  *
  * Los valores viven en `tokens.css` con el prefijo `--sv-` (`diseno-marca.md`). `dibujo.test.ts`
  * mira las dos puntas: que cada nombre tenga su token y que no haya un token que nadie use.

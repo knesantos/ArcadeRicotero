@@ -1,4 +1,4 @@
-/** Lo que la isla del Savoy (`D-112`) calcula y se puede probar sin navegador. */
+/** Lo que la isla del Savoy (`D-119`) calcula y se puede probar sin navegador. */
 
 import { ALTO, ANCHO } from './plano.ts';
 import type { Dir } from './mundo.ts';

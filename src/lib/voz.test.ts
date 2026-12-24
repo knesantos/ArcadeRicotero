@@ -93,7 +93,7 @@ const MODULOS: ReadonlyArray<readonly [string, Record<string, unknown>]> = [
   ['impostor', impostor],
   // `D-96`, "Alien Duce invaders": los textos de `CNT-43`.
   ['invaders', invaders],
-  // `D-112`, "Un pacman en el Savoy". Entra con el juego, por la misma lección.
+  // `D-119`, "Un pacman en el Savoy". Entra con el juego, por la misma lección.
   ['savoy', savoy],
   // `US-10`, el del 2026-09-25. Entra con el juego, por la misma lección. Las cadenas son
   // de `CNT-25`; las preguntas de los datos a mano viven en el JSON y las mira el recolector

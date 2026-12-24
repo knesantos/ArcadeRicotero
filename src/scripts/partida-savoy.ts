@@ -1,5 +1,5 @@
 /**
- * La isla de "Un pacman en el Savoy" (`D-112`).
+ * La isla de "Un pacman en el Savoy" (`D-119`).
  *
  * Escucha el mando (el dedo que se arrastra por el laberinto, la cruz de abajo o el teclado), le
  * pasa el tiempo al mundo (`savoy/mundo.ts`, que decide todo) y muestra lo que quedó: el área la

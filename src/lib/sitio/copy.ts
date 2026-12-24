@@ -255,7 +255,7 @@ export const JUEGOS: readonly Casete[] = [
     accion: 'JUGÁ',
   },
   {
-    // `IDEA-07`, `D-112`: el pac-man con la letra de «Un Pacman en el Savoy». La copia vive en
+    // `IDEA-07`, `D-119`: el pac-man con la letra de «Un Pacman en el Savoy». La copia vive en
     // `savoy/copy.ts`: acá se reusa. Va pegado a los otros de fichín.
     titulo: CASETE_SAVOY.titulo,
     baja: CASETE_SAVOY.baja,

@@ -1,5 +1,5 @@
 /**
- * El pintor de "Un pacman en el Savoy" (`D-112`): lo que se ve adentro del tubo.
+ * El pintor de "Un pacman en el Savoy" (`D-119`): lo que se ve adentro del tubo.
  *
  * No decide nada: lee el mundo y lo dibuja, con `fillRect` y `drawImage` y ninguna tinta que no
  * sea `--sv-*`. Lo que se lee va en HTML, encima; acá adentro solo hay números, los de los puntos

@@ -1,5 +1,5 @@
 /**
- * Las figuras de "Un pacman en el Savoy" (`D-112`): cada muñeco es una grilla de letras, y cada
+ * Las figuras de "Un pacman en el Savoy" (`D-119`): cada muñeco es una grilla de letras, y cada
  * letra una tinta de `tintas.ts`. Ni un color acá.
  *
  * **Qué sale de la letra y de la tapa:** el pac-man, los ojos de vidrio, el mono, el rayo que es

@@ -971,10 +971,10 @@ const ISLAS: Readonly<Record<string, Tablero | SinTablero>> = {
     estados: ['.invaders-tira--apoyada'],
     hoja: 'src/styles/invaders.css',
   },
-  // `D-112`: "Un pacman en el Savoy". Su único estado es la flecha apretada de la cruz, que se
+  // `D-119`: "Un pacman en el Savoy". Su único estado es la flecha apretada de la cruz, que se
   // llena entera: figura en hueco, no solo otro color.
   'partida-savoy.ts': {
-    juego: 'D-112, un pacman en el Savoy',
+    juego: 'D-119, un pacman en el Savoy',
     fuente: leer('src/scripts/partida-savoy.ts'),
     estados: ['.savoy-flecha--apretada'],
     hoja: 'src/styles/savoy.css',

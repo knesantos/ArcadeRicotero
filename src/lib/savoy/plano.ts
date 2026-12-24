@@ -1,5 +1,5 @@
 /**
- * El plano de un piso del Savoy (`D-112`): del texto de `savoy.json` a una grilla que el mundo
+ * El plano de un piso del Savoy (`D-119`): del texto de `savoy.json` a una grilla que el mundo
  * y el pintor leen igual.
  *
  * En los datos va **medio piso**: diez columnas, de la pared de la izquierda al eje. La otra

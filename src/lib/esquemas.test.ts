@@ -85,7 +85,7 @@ for (const archivo of [
   'por-fuera',
   // `D-96`, el 2026-12-17: la curva de las siete oleadas de "Alien Duce invaders".
   'invaders',
-  // `D-112`: los siete pisos de "Un pacman en el Savoy".
+  // `D-119`: los siete pisos de "Un pacman en el Savoy".
   'savoy',
 ] as const) {
   test(`${archivo}.json valida contra su schema`, () => {
