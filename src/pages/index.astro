@@ -240,6 +240,20 @@ const tapasUsadas = [
       width={medidaPortada?.ancho}
       height={medidaPortada?.alto}
     />
+    {/* El gorro de Navidad (`D-122`): la misma caja que la figura, así cae siempre en la cabeza.
+        Solo se ve en temporada (`navidad.css`), y solo si la figura es la encadenada. */}
+    {artePortada.includes('oktubre-cadena') && (
+      <img
+        class="recorte-portada recorte-portada--gorro"
+        src="/marca/navidad/gorro-encadenado.svg"
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        decoding="async"
+        width={medidaPortada?.ancho}
+        height={medidaPortada?.alto}
+      />
+    )}
     <h1 class="marca-grande"><img src="/marca/fichin-ricotero.svg" alt="Fichín Ricotero" width="1540" height="1450" /></h1>
     <p class="bajada-portal">{PORTAL.bajada}</p>
     {/* Las dos cintas (2026-11-04): los dos lados de la casetera, para tocarlos de una. Dos tiras de cinta

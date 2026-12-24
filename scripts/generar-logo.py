@@ -15,6 +15,7 @@ Y en `public/marca/navidad/`, las de la temporada (`D-122`), con las mismas caja
 para que una reemplace a la otra sin mover nada:
 
   · fr.svg, fichin-ricotero.svg — la marca con el gorro en el lugar de la corona
+  · fr-tinta.svg                — la misma, a una tinta (la medalla de la ficha de «Más o menos»)
   · gorro-encadenado.svg        — el gorro solo, en la caja de `public/arte/oktubre-cadena.png`
 
 **Es un homenaje al PR coronado.** La composición es la del logo de la banda —la letra grande
@@ -155,20 +156,39 @@ GORRO_BORLA = ('M-262,-162C-234,-168-212,-150-206,-128C-194,-104-204,-76-226,-66
                'C-318,-88-320,-118-306,-138C-298,-156-280,-162-262,-162Z')
 
 
-def gorro(pano: str, blanco: str, donde: str, filete: str = '') -> str:
-    """El gorro puesto en `donde`. Con `filete` lleva un borde de esa tinta que lo despega de abajo."""
-    borde = (f'<path d="{GORRO_PANO}{GORRO_RIBETE}{GORRO_BORLA}" fill="{filete}" stroke="{filete}" '
-             f'stroke-width="44" stroke-linejoin="round"/>') if filete else ''
-    return (f'<g transform="{donde}">{borde}<path fill="{pano}" fill-rule="evenodd" d="{GORRO_PANO}"/>'
+def gorro(pano: str, blanco: str, donde: str) -> str:
+    return (f'<g transform="{donde}"><path fill="{pano}" fill-rule="evenodd" d="{GORRO_PANO}"/>'
             f'<path fill="{blanco}" d="{GORRO_RIBETE}{GORRO_BORLA}"/></g>')
 
 
 # En la marca va donde va la corona, con su misma inclinación.
 EN_LA_MARCA = 'translate(955,475) rotate(-22)'
-# En el encadenado, sobre la frente: la cabeza está echada para atrás, así que se inclina al revés.
-# Las coordenadas son los píxeles de `oktubre-cadena.png`.
-CAJA_ENCADENADO = (0, 0, 388, 303)
-EN_EL_ENCADENADO = 'translate(219,139) rotate(33) scale(0.155)'
+
+
+# ---------------------------------------------------------------- el gorro del encadenado
+
+# Es otro gorro, no el de la marca (pedido del usuario: "que sea diferente y pase por detrás de la
+# mano"): encajado en la frente, con la espalda metida detrás de la muñeca y la punta caída sobre la
+# nariz. Las coordenadas son los píxeles de `oktubre-cadena.png` por tres.
+# El borde del puño, la muñeca y la manga, con el filete de fondo incluido: de ahí a la derecha el
+# gorro queda tapado.
+BRAZO = 'M730,150L735,218L769,268C755,281 749,294 749,312L748,390L729,460L708,520H1164V150Z'
+CAIDO_PANO = ('M604,372C600,340 612,314 634,298C616,290 598,292 582,302L562,270'
+              'C606,232 684,220 752,234C812,262 826,350 800,452L735,452C686,436 640,408 604,372Z')
+CAIDO_PLIEGUE = 'M634,298C660,286 688,288 712,304C686,298 660,298 634,298Z'
+CAIDO_RIBETE = 'M600,390C636,428 682,454 732,464'
+CAIDO_BORLA = 'M546,262C568,260 582,276 580,296C578,316 562,326 544,324C524,322 512,308 514,290C516,272 528,263 546,262Z'
+
+
+def gorro_encadenado() -> str:
+    trazo = 'fill="none" stroke-linecap="round"'
+    return (f'<mask id="brazo" maskUnits="userSpaceOnUse" x="0" y="0" width="1164" height="909">'
+            f'<path fill="#fff" d="M0,0H1164V909H0Z"/><path fill="#000" d="{BRAZO}"/></mask>'
+            f'<g mask="url(#brazo)"><path fill="{ROJO}" stroke="{TINTA}" stroke-width="16" paint-order="stroke" d="{CAIDO_PANO}"/>'
+            f'<path fill="{TINTA}" d="{CAIDO_PLIEGUE}"/>'
+            f'<path {trazo} stroke="{TINTA}" stroke-width="66" d="{CAIDO_RIBETE}"/>'
+            f'<path {trazo} stroke="{PAPEL}" stroke-width="48" d="{CAIDO_RIBETE}"/>'
+            f'<path fill="{PAPEL}" stroke="{TINTA}" stroke-width="16" paint-order="stroke" d="{CAIDO_BORLA}"/></g>')
 
 
 # ---------------------------------------------------------------- las letras
@@ -238,7 +258,8 @@ def main() -> None:
                               f'<g transform="translate(1000 650) scale(0.76) translate(-1015 -655)">{color}</g>'),
         'navidad/fr.svg': svg(ISOTIPO, marca_navidad()),
         'navidad/fichin-ricotero.svg': svg(COMPLETO, marca_navidad() + nombre(ROJO)),
-        'navidad/gorro-encadenado.svg': svg(CAJA_ENCADENADO, gorro(ROJO, PAPEL, EN_EL_ENCADENADO, TINTA)),
+        'navidad/fr-tinta.svg': svg(ISOTIPO, gorro(TINTA, TINTA, EN_LA_MARCA) + letra('F', TINTA) + letra('R', TINTA)),
+        'navidad/gorro-encadenado.svg': svg((0, 0, 1164, 909), gorro_encadenado()),
     }
     for archivo, texto in salidas.items():
         (SALIDA / archivo).write_text(texto, encoding='utf-8')

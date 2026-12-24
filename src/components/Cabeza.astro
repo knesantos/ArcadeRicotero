@@ -17,6 +17,8 @@
  *    de tapas vive en el pie de cada pantalla; una tarjeta compartida no tiene pie, asi
  *    que el credito viaja en `og:image:alt`, que es el unico lugar donde entra.
  */
+import '../styles/navidad.css';
+import { GUION_NAVIDAD } from '../lib/sitio/navidad.ts';
 import { token } from '../lib/sitio/tokens.ts';
 import { PORTAL } from '../lib/sitio/copy.ts';
 import { REPRODUCTOR } from '../lib/en-x.ts';
@@ -98,6 +100,10 @@ const reproductorUrl = reproductor && new URL(`${reproductor}?incrustado`, Astro
     }
   </script>
 )}
+
+{/* Los gorros de Navidad (`D-122`): en línea y antes del primer cuadro, para que la corona no se
+    vea y después cambie. Va acá porque esta cabeza está en todas las pantallas. */}
+<script is:inline set:html={GUION_NAVIDAD} />
 
 <meta name="theme-color" content={token('--fondo')} />
 

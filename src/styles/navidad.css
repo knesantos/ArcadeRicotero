@@ -1,0 +1,33 @@
+/* ==========================================================================
+   Los gorros de Navidad (`D-122`): la marca y el encadenado de la portada, y nada más.
+
+   `data-navidad` lo pone `Cabeza.astro` antes del primer cuadro (`lib/sitio/navidad.ts`) y
+   se apaga solo después de Reyes. Sin JavaScript queda la corona de siempre.
+
+   La marca se cambia por su `src` y desde acá: ninguna página se toca, y un juego nuevo que
+   ponga el logo toma el gorro solo. Las cajas de los dos archivos son iguales. Un navegador
+   que no sepa reemplazar una imagen con `content` deja la corona.
+   ========================================================================== */
+
+html[data-navidad] img[src='/marca/fr.svg'] {
+  content: url('/marca/navidad/fr.svg');
+}
+
+html[data-navidad] img[src='/marca/fichin-ricotero.svg'] {
+  content: url('/marca/navidad/fichin-ricotero.svg');
+}
+
+html[data-navidad] .ficha-mm-medalla::before {
+  -webkit-mask-image: url('/marca/navidad/fr-tinta.svg');
+  mask-image: url('/marca/navidad/fr-tinta.svg');
+}
+
+.recorte-portada--gorro {
+  display: none;
+}
+
+/* Opaco: a través del 0.9 de la figura se le verían las líneas de la frente. */
+html[data-navidad] .recorte-portada--gorro {
+  display: block;
+  opacity: 1;
+}
