@@ -139,6 +139,10 @@ function enDominio(ref: number, escala: Escala, techo?: number): boolean {
  *
  * `techo`: el máximo que puede tener el número real (los setlists cargados, los temas
  * contados). La referencia queda por debajo.
+ *
+ * `rango`: lo creíble para esa medida (`D-116`): las edades entre 15 y 45, los años de la
+ * banda entre 1976 y 2001. La referencia no se sale nunca; si la distancia del escalón cae
+ * afuera, se pone en el borde.
  */
 export function referenciaNumero(
   valor: number,
@@ -146,31 +150,36 @@ export function referenciaNumero(
   racha: number,
   azar: Azar,
   techo?: number,
+  rango?: readonly [number, number],
 ): number {
   if (!Number.isFinite(valor)) throw new RangeError(`valor no finito: ${valor}`);
-  const rango = DISTANCIA[escala][escalon(racha)]!;
+  const distancias = DISTANCIA[escala][escalon(racha)]!;
+  const [desde, hasta] = rango ?? [-Infinity, Infinity];
 
   const candidata = (arriba: boolean): number | null => {
     let ref: number;
     if (escala === 'entero') {
       const paso = pasoDeRedondeo(valor);
-      const factor = entre(azar, rango);
+      const factor = entre(azar, distancias);
       ref = Math.round((arriba ? valor * factor : valor / factor) / paso) * paso;
       // El redondeo pudo pisar la respuesta o cruzarla: se corre un paso para su lado.
       if (arriba && ref <= valor) ref = Math.floor(valor / paso) * paso + paso;
       if (!arriba && ref >= valor) ref = Math.ceil(valor / paso) * paso - paso;
     } else if (escala === 'anio') {
-      const distancia = Math.round(entre(azar, rango));
+      const distancia = Math.round(entre(azar, distancias));
       ref = arriba ? valor + distancia : valor - distancia;
     } else {
-      const distancia = Math.round(entre(azar, rango));
+      const distancia = Math.round(entre(azar, distancias));
       ref = Math.round((arriba ? valor + distancia : valor - distancia) / 5) * 5;
       // A diez segundos o más, ya redondeada: la referencia no puede ser más fina que el par.
       while (Math.abs(ref - valor) < SEGUNDOS_DISTANCIA_MINIMA || (arriba ? ref <= valor : ref >= valor)) {
         ref += arriba ? 5 : -5;
       }
     }
-    return enDominio(ref, escala, techo) ? ref : null;
+    ref = Math.min(hasta, Math.max(desde, ref));
+    const delLado = arriba ? ref > valor : ref < valor;
+    const separada = escala !== 'segundos' || Math.abs(ref - valor) >= SEGUNDOS_DISTANCIA_MINIMA;
+    return delLado && separada && enDominio(ref, escala, techo) ? ref : null;
   };
 
   const primero = azar() < 0.5;

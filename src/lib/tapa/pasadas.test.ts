@@ -305,14 +305,16 @@ test('CNT-14 §2.7: solo tres nombres van en su propia letra, y sin tilde solo d
 test('slugDeRecorte: todo recorte de zoom del banco de tapas delata su disco (T-206)', () => {
   assert.equal(slugDeRecorte('gulp-zoom'), 'gulp');
   assert.equal(slugDeRecorte('/tapas/detalle/lobo-suelto-zoom.jpg'), 'lobo-suelto');
+  assert.equal(slugDeRecorte('gulp-zoom-5'), 'gulp');
   assert.equal(slugDeRecorte('gulp-montana'), null);
   const banco = JSON.parse(readFileSync('src/data/tapa.json', 'utf-8')) as {
-    items: Array<{ id: string; estado: string; imagen: { archivo: string; encuadre: string } }>;
+    items: Array<{ id: string; estado: string; imagen: { encuadres: Array<{ archivo: string }> } }>;
   };
   const sinEstampa = banco.items
-    .filter((i) => i.estado === 'listo' && i.imagen.encuadre === 'detalle')
-    .filter((i) => slugDeRecorte(i.imagen.archivo) === null)
-    .map((i) => `${i.id} (${i.imagen.archivo})`);
+    .filter((i) => i.estado === 'listo')
+    .flatMap((i) => i.imagen.encuadres.map((e) => ({ id: i.id, archivo: e.archivo })))
+    .filter((e) => slugDeRecorte(e.archivo) === null)
+    .map((e) => `${e.id} (${e.archivo})`);
   assert.deepEqual(sinEstampa, [], `recortes que no delatan su disco: ${sinEstampa.join(', ')}`);
 });
 

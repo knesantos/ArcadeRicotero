@@ -546,6 +546,17 @@ canvas.tapa-juego {
   height: 100%;
 }
 
+/* La misma barra con las franjas acostadas: sale una vez sí y otra no (`D-115`). */
+.barra-colores--acostada {
+  flex-direction: column;
+}
+
+.barra-colores--acostada .barra-colores-tinta {
+  width: 100%;
+  min-height: 3px;
+  height: auto;
+}
+
 /* La cinta que tapa el titulo impreso (`UX-13` §1: no se gana leyendo). Papel sobre la
    tapa, apenas torcido, como cinta de embalar pegada a mano. Va encima de todas las tintas
    y se despega al responder. */
@@ -14044,8 +14055,85 @@ html.incrustado .pila {
 /* "Todos los temas", lo sorteado y la partida a medias van a lo ancho. */
 .conjuntos-todos,
 .conjuntos-sorteo,
-.conjuntos-retomar {
+.conjuntos-retomar,
+.conjuntos-estantes {
   grid-column: 1 / -1;
+}
+
+/* Los estantes (`D-118`): sellos de goma, el elegido lleno de tinta. */
+.conjuntos-estantes {
+  display: flex;
+  gap: 5px;
+  margin-top: var(--espacio-1);
+}
+
+.estante {
+  flex: 1 1 auto;
+  min-height: var(--toque-min);
+  padding: 2px 4px;
+  background: transparent;
+  color: var(--texto);
+  border: var(--linea) solid var(--borde);
+  border-radius: 3px;
+  font-family: var(--fuente-rotulada);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  touch-action: manipulation;
+}
+
+.estante[aria-pressed='true'] {
+  background: var(--texto);
+  color: var(--fondo);
+  border-color: var(--texto);
+}
+
+.tablero-fuente {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--texto-tenue);
+}
+
+/* El juego de filas que se propone (`D-118`): un papelito de puntos, apenas torcido. */
+.propuesta {
+  margin: var(--espacio-2) 0;
+  padding: var(--espacio-1) var(--espacio-2);
+  border: 2px dashed var(--borde);
+  border-radius: 3px;
+  rotate: -0.3deg;
+}
+
+.propuesta-sello {
+  margin: 0 0 var(--espacio-1);
+  font-family: var(--fuente-rotulada);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  color: var(--texto-tenue);
+}
+
+.propuesta-filas {
+  margin: 0 0 var(--espacio-1);
+  font-family: var(--fuente-rotulada);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+}
+
+/* El bicho va entero sobre un papel claro: recortado o sobre la tinta de fondo no se ve. */
+img.pieza-tapa.pieza-bicho,
+img.carta-tapa.carta-bicho {
+  object-fit: contain;
+  background: var(--texto);
+}
+
+.pieza .pieza-tapa--mini.pieza-bicho {
+  width: 56px;
+  height: 56px;
+}
+
+.propuesta-teclas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
 }
 
 /*
@@ -15367,11 +15455,13 @@ html.incrustado .pila {
   display: grid;
   gap: 0.15em;
   min-width: 0;
+  container-type: inline-size;
 }
 
 .carta-titulo {
   font-family: var(--fuente-rotulada);
-  font-size: 1.2rem;
+  /* Se achica lo que haga falta para que la palabra más larga entre entera (`D-118`). */
+  font-size: min(1.2rem, calc(100cqi / var(--palabra, 1) / 0.72));
   line-height: 1.1;
   overflow-wrap: anywhere;
 }
@@ -15785,7 +15875,7 @@ html.incrustado .pila {
   }
 
   .carta-titulo {
-    font-size: 1rem;
+    font-size: min(1rem, calc(100cqi / var(--palabra, 1) / 0.72));
   }
 
   .carta-pie {
@@ -17101,10 +17191,8 @@ button.recital-entrada:focus-visible {
 .recital-faltan {
   min-height: 1.3em;
   margin: 0;
-  overflow: hidden;
   font-size: 0.85rem;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  line-height: 1.3;
   color: var(--texto-tenue);
 }
 
@@ -17892,4 +17980,53 @@ html.incrustado .ejes-acciones > :not(.primario, .secundario) {
 /* Lo que llevas: el numero que suma al acertar. Mismo lugar que "te quedan N intentos". */
 .restantes--llevas {
   color: var(--texto);
+}
+
+/* La consigna de «Armá tu recital» (`D-118`): un sello sobre la entrada, sin sombra. */
+.recital-consigna {
+  display: grid;
+  gap: 6px;
+  padding: 10px 12px;
+  border: var(--linea) solid var(--borde);
+  border-radius: 3px;
+  transform: rotate(-0.4deg);
+}
+
+.recital-consigna p {
+  margin: 0;
+}
+
+.recital-consigna--sin {
+  justify-items: start;
+  padding: 0;
+  border: 0;
+  transform: none;
+}
+
+.recital-consigna-sello {
+  font-family: var(--fuente-rotulada);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  color: var(--texto-tenue);
+}
+
+.recital-consigna-texto {
+  font-family: var(--fuente-rotulada);
+  font-size: 1.1rem;
+  line-height: 1.25;
+}
+
+.recital-consigna-fuente {
+  font-size: 0.8rem;
+  color: var(--texto-tenue);
+}
+
+.recital-consigna-estado {
+  font-weight: 700;
+}
+
+.recital-consigna-teclas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
 }

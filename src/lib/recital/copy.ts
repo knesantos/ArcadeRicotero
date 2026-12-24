@@ -95,7 +95,7 @@ export const ARMADO = {
   sinBises: 'Sin bises. Bajá el último de la lista para que salga a pedido de la gente.',
   /** Registro 3: cuántos y cuánto dura, ya formateado. */
   cuenta: (n: number, dura: string) => `${n} ${n === 1 ? 'tema' : 'temas'} · ${dura}`,
-  faltan: (n: number) => (n === 1 ? 'Falta uno para salir a tocar.' : `Faltan ${n} para salir a tocar.`),
+  faltan: (n: number) => (n === 1 ? 'Falta uno para tocar.' : `Faltan ${n} para tocar.`),
   lleno: 'No entra otro. Sacá alguno para hacer lugar.',
   /** Las acciones del tema marcado. Imperativo voseado con el pronombre pegado. */
   subir: 'Subila',
@@ -138,6 +138,67 @@ export const ARMADO = {
   sumado: (titulo: string, n: number, bis: boolean) => (bis ? `${titulo}, bis ${n}.` : `${titulo}, el ${n} de la lista.`),
   movido: (titulo: string, n: number, bis: boolean) => `${titulo} queda ${bis ? 'de bis' : 'en la lista'}, el ${n}.`,
   sacado: (titulo: string) => `${titulo} sale de la lista.`,
+} as const;
+
+/**
+ * Las consignas (`D-118`). La regla de cada una está en `consignas.ts`. Registro 1: un
+ * imperativo voseado o una imagen, corto. Ninguna dice que una lista esté mal.
+ */
+export const CONSIGNAS_TEXTOS = {
+  'sin-jijiji': 'Una lista sin Jijiji.',
+  'cierra-jijiji': 'Cerrá la noche con Jijiji.',
+  'abre-raro': 'Abrí con uno que casi no figura.',
+  'abre-clasico': 'Abrí con uno de los que más figuran.',
+  ochenta: 'Tocá solo temas de los ochenta.',
+  noventa: 'Dejá los ochenta en casa.',
+  'una-hora': 'Que entre en una hora.',
+  'hora-y-media': 'Pasate de la hora y media.',
+  'media-hora': 'Media hora, ni un minuto más.',
+  'al-toque': 'Solo temas de menos de cuatro minutos.',
+  'uno-largo': 'Meté uno de seis minutos o más.',
+  'cinco-discos': 'Tocá de cinco discos, o más.',
+  'un-disco': 'Toda la noche de un solo disco.',
+  'diez-discos': 'Que estén los diez discos.',
+  'sin-oktubre': 'Dejá Oktubre en la funda.',
+  'tres-gulp': 'Tres de Gulp!, por lo menos.',
+  'tres-luzbelito': 'Tres de Luzbelito, por lo menos.',
+  'cierra-momo': 'Terminá con uno de Momo Sampler.',
+  'abre-primero': 'Abrí con el primero de un disco.',
+  'cierra-ultimo': 'Cerrá con el último de un disco.',
+  'tres-bichos': 'Soltá tres temas con bicho adentro.',
+  'dos-lugares': 'Dos títulos que nombren un lugar.',
+  'cinco-personajes': 'Que suban cinco personajes del bestiario.',
+  'sin-bises': 'Sin bises: se toca y chau.',
+  'cuatro-bises': 'Guardá cuatro para los bises.',
+  'bis-raro': 'Dejá uno que casi no figura para bis.',
+  'tres-raros': 'Sacá tres que casi no figuran.',
+  'del-viejo-al-nuevo': 'Tocá del disco viejo al nuevo.',
+  'del-nuevo-al-viejo': 'Tocá del disco nuevo al viejo.',
+  'sin-pegados': 'Nunca dos seguidos del mismo disco.',
+  'cinco-justos': 'Cinco temas, ni uno más.',
+  'hoja-llena': 'Llená los veinticuatro renglones.',
+  'para-un-nuevo': 'Armala para alguien que no los conoce.',
+  'vuelta-en-micro': 'Armá la del micro de vuelta.',
+  'con-lluvia': 'Que aguante la lluvia en el descampado.',
+  'sin-voz': 'Para el que ya no tiene voz.',
+} as const;
+
+export type IdConsigna = keyof typeof CONSIGNAS_TEXTOS;
+
+export const CONSIGNA = {
+  /** Registro 3: los rótulos de la tarjeta de la consigna. */
+  sello: 'LA CONSIGNA',
+  otra: 'Otra',
+  sin: 'Sin consigna',
+  dame: 'Dame una consigna',
+  cumplida: 'Cumplida.',
+  pendiente: 'Así como está, no la cumple.',
+  noCumplida: 'Esta vez quedó afuera.',
+  /** El renglón de la noche, de la hoja y del texto que se comparte. */
+  deLaNoche: (texto: string) => `Consigna: ${texto}`,
+  fuente: (fecha: string) => `Según las listas de setlist.fm al ${fecha}.`,
+  nueva: (texto: string) => `Consigna nueva: ${texto}`,
+  fuera: 'Sin consigna.',
 } as const;
 
 export const NOCHE = {

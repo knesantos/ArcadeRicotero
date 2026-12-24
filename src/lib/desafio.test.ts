@@ -287,7 +287,7 @@ test('ADR-06: no se genera un link inválido', () => {
   assert.throws(() => link('discos', [-1]), RangeError);
   assert.throws(() => link('discos', [1.5]), RangeError);
   assert.throws(() => link('Discos Con Mayúsculas', [1]), RangeError);
-  assert.throws(() => link('discos', new Array<number>(121).fill(1)), RangeError);
+  assert.throws(() => link('discos', new Array<number>(161).fill(1)), RangeError);
 });
 
 test('ADR-06: el reparto viaja en el fragmento, y el juego se queda en la query', () => {

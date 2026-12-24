@@ -30,7 +30,7 @@
  */
 
 import { escalonar } from '../escalonar.ts';
-import { recientes, type ConSlug } from './memoria.ts';
+import { turnoDe, type ConSlug } from './memoria.ts';
 import { INTENTOS } from './escalera.ts';
 
 /** Las fichas de una corrida. Cada error se come una; con cero, se termina. */
@@ -48,10 +48,9 @@ export function armarCola<T extends ConSlug>(
   azar: () => number = Math.random,
   oidos: readonly string[] = [],
 ): T[] {
-  const hace = recientes(pozo, oidos);
-  const despues = (slug: string) => (hace.has(slug) ? 1 : 0);
+  const turno = turnoDe(pozo, oidos);
   const faciles = escalonar(pozo.filter((t) => t.dificultad === 'facil'), pozo.length, azar, {
-    despues: (t) => despues((t as T).slug),
+    despues: (t) => turno(t as T),
   });
   const abren = new Set(faciles.slice(0, FACILES_AL_ABRIR).map((t) => t.slug));
   // Para ordenar, un fácil que no abre cuenta como medio. El tema que se devuelve es el de siempre.
@@ -61,7 +60,7 @@ export function armarCola<T extends ConSlug>(
     dificultad: tema.dificultad === 'facil' && !abren.has(tema.slug) ? 'media' : tema.dificultad,
   }));
   return escalonar(fichas, fichas.length, azar, {
-    despues: (f) => despues((f as (typeof fichas)[number]).slug),
+    despues: (f) => turno((f as (typeof fichas)[number]).tema),
   }).map((f) => f.tema);
 }
 
