@@ -21,11 +21,11 @@
 > - **Adentro:** PR #140 (pacman, `D-119`), #141 (`D-111` a `D-118`), #139 (El impostor, `D-120`), #142 (cinco modos,
 >   `D-121`) y `main` con Speed Insights (`D-122`).
 > - **También adentro:** los gorros (PR #144, `D-123`) y las paredes lisas del pacman (`bbfc395`).
-> - **Falta:** el OK del usuario para fusionar el PR del release, el tag `v1.2.0` y las notas. Nadie lo probó en un
+> - **Falta:** el OK del usuario para fusionar el PR #145, el tag `v1.2.0` y las notas. Nadie lo probó en un
 >   teléfono de verdad.
 > - **Los tramos de Toxi Taxi no van** salvo que el usuario lo diga: están sin commitear en `claude/bold-kare-bee405`.
 > - **Reel `DIF-40`:** el drácula con gorro trae el regalo. El guion es `scripts/reels/regalo.mjs` y el posteo está en el
->   calendario como borrador para las 19 del 24, junto con el release (pedido del usuario).
+>   calendario como borrador para las 19 del 24, junto con el release (pedido del usuario). En el Drive: `Por salir/Te trajimos un regalo · 24-12`.
 > - **Queda afuera el #130** (la tabla de los diez mejores): espera la cuenta de Cloudflare del usuario.
 > - **Nada de «Por fuera de la banda»** (el usuario: *"todavia no lo sumamos"*): `SALE_POR_FUERA`, en
 >   `src/lib/tema/por-fuera.ts`, está en `false`. Saca el nivel de «Adiviná el tema» y 24 preguntas de discos solistas de
