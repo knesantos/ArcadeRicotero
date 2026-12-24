@@ -42,6 +42,10 @@ export interface DatosDeInvaders {
   readonly pantalla: CanvasImageSource & { readonly width: number; readonly height: number };
   /** Dónde se juega. Es la única forma de volver que tiene una imagen suelta. */
   readonly sitio: string;
+  /** Por cuánto se agranda la pantalla. El Savoy (`D-112`), que es más grande, va a ×2. */
+  readonly escala?: number;
+  /** El token del borde de la pantalla: la tinta del disco que viste el juego. */
+  readonly disco?: string;
 }
 
 export async function dibujarInvaders(datos: DatosDeInvaders): Promise<Blob | null> {
@@ -63,7 +67,7 @@ export async function dibujarInvaders(datos: DatosDeInvaders): Promise<Blob | nu
     borde: tinta('--borde'),
     marca: tinta('--marca-rojo'),
     destaque: tinta('--acento-2'),
-    disco: tinta('--cat-discos'),
+    disco: tinta(datos.disco ?? '--cat-discos'),
   };
 
   ctx.fillStyle = c.fondo;
@@ -116,7 +120,7 @@ export async function dibujarInvaders(datos: DatosDeInvaders): Promise<Blob | nu
   escribir(datos.juego.toUpperCase(), MARGEN, 170, 60, ROTULADA, c.texto, UTIL);
 
   // ---- A la derecha: la última pantalla, a ×3 y con su bisel.
-  const ESCALA = 3;
+  const ESCALA = datos.escala ?? 3;
   const anchoPantalla = datos.pantalla.width * ESCALA;
   const altoPantalla = datos.pantalla.height * ESCALA;
   const xPantalla = W - MARGEN - anchoPantalla;
@@ -137,7 +141,8 @@ export async function dibujarInvaders(datos: DatosDeInvaders): Promise<Blob | nu
   if (datos.marcaNueva) sello(datos.marcaNueva.toUpperCase(), MARGEN + 10, 836, 28, -0.07, c.destaque, COLUMNA);
 
   // ---- Abajo: el verso de la oleada, y cuántos cayeron.
-  const yAbajo = yPantalla + altoPantalla + 56;
+  // Con una pantalla baja, el verso espera a que termine el sello de la marca.
+  const yAbajo = Math.max(yPantalla + altoPantalla + 56, 940);
   escribir(datos.canta, MARGEN, yAbajo, 44, ROTULADA, c.texto, UTIL);
   escribir(datos.bichos, MARGEN, yAbajo + 66, 32, ROTULADA, c.tenue, UTIL);
 

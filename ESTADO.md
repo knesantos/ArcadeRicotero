@@ -5,7 +5,21 @@
 >
 > Regla: un estado **nunca baja por inferencia**. Solo el usuario degrada un estado.
 
-**Última actualización:** 2026-12-22
+**Última actualización:** 2026-12-23
+
+> ## 🟡 «UN PACMAN EN EL SAVOY», HECHO Y JUGABLE (2026-12-23) — `IDEA-07`, `D-112`, `US-14`
+>
+> **Sin integrar**, rama `worktree-pacman-savoy`. Está en `/juegos/un-pacman-en-el-savoy/` y en la portada, después de
+> Toxi Taxi. Siete pisos, cuatro supersticiones, el mono, y la banda en el ascensor.
+>
+> - **Verificado:** el piloto limpia los siete pisos en los tests, y también en la página, en un navegador con pantalla de
+>   teléfono. Probados la cruz, el arrastre y el teclado, de 360 px a la compu, parado y de costado.
+> - **El tema de verdad, por tramos:** el usuario trajo el mp3 entero (2026-12-23). Suena uno distinto por ascensor, otro al
+>   perder, y el final entero al ganar. Los cortes (`partes`, en `savoy.json`) salieron de medir el audio, no de oírlo.
+> - **Toxi Taxi:** lo mismo se hace en otra sesión, en su propio worktree.
+> - **Falta, del usuario:** jugarlo con el dedo en un teléfono de verdad y escucharlo. La dificultad la midió un piloto,
+>   no una persona.
+> - **Falta, de los roles:** `Docs/SUGERENCIAS/HILO-pacman-en-el-savoy.md`.
 
 > ## 🏷️ RELEASE v1.1.0: TOXI TAXI Y ALIEN DUCE INVADERS (2026-12-22)
 >

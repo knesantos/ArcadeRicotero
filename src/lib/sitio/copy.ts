@@ -14,6 +14,7 @@ import type { Disco } from '../letra/discos.ts';
 import type { Mes, RotuloDeTaco } from './almanaque.ts';
 import { CASETE as CASETE_BONDI } from '../bondi/copy.ts';
 import { CASETE as CASETE_INVADERS } from '../invaders/copy.ts';
+import { CASETE as CASETE_SAVOY } from '../savoy/copy.ts';
 import { CASETE as CASETE_TAXI } from '../taxi/copy.ts';
 import { CASETE as CASETE_SKAYBOY } from '../skayboy/copy.ts';
 import { ENTRADA as ENTRADA_BESTIARIO } from '../bestiario/camino.ts';
@@ -250,6 +251,18 @@ export const JUEGOS: readonly Casete[] = [
     // cancionero, y `D-49` no deja repetir una pieza en el portal.
     arte: '/tapas/detalle/la-mosca-y-la-sopa-zoom.jpg',
     href: '/juegos/toxi-taxi/',
+    accion: 'JUGÁ',
+  },
+  {
+    // `IDEA-07`, `D-112`: el pac-man con la letra de «Un Pacman en el Savoy». La copia vive en
+    // `savoy/copy.ts`: acá se reusa. Va pegado a los otros de fichín.
+    titulo: CASETE_SAVOY.titulo,
+    baja: CASETE_SAVOY.baja,
+    // Viste *¡Bang! ¡Bang!… Estás liquidado*, que es el disco del tema.
+    variante: 'bang',
+    // El de la gorra, de cerca: es la gorra que lleva puesta el pac-man.
+    arte: '/tapas/detalle/bang-bang-estas-liquidado-zoom.jpg',
+    href: '/juegos/un-pacman-en-el-savoy/',
     accion: 'JUGÁ',
   },
   {
