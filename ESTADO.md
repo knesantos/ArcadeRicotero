@@ -176,6 +176,30 @@
 > leen con `jsqr` hasta achicados a 260 px. Suma `qrcode` 1.5.4 a las dependencias de desarrollo. Falta: probarlos
 > impresos con un celular.
 
+> ## ⏱️ ADIVINÁ EL TEMA AL MILISEGUNDO Y LOS DIEZ MEJORES DE TODOS (2026-12-21) — `D-103`, `D-104`, `T-554`
+>
+> **Sin integrar:** rama `worktree-tema-fichin-tiempos`. Pedido del usuario: tiempo hasta el milisegundo, más
+> presencia visual (*"hay jugadores haciendo 9 segundos"*) y una tabla de los diez mejores con tres letras.
+>
+> - **Qué hay:** `duracion()` escribe `9,412 s` (desde el minuto, `1 m 04 s`, sin milésimas); en la revelación el tiempo tiene su display (papel, borde grueso,
+>   milésimas más chicas) y en el resultado el total cuenta con el mismo partido. Mientras se adivina sigue sin
+>   reloj a la vista. Después del total, la tabla de los diez de este aparato (`localStorage`, una por pozo):
+>   manda el puntaje y desempata el reloj; si entrás, tres casillas con flechas y teclado, guardadas al toque.
+>   La pantalla de iniciales y la tabla van en la letra de cuadraditos del fichín (`letra-pixel.ts`), con cursor
+>   que titila, rueda que gira y clic de tecla.
+>   El reel que lo anuncia es `DIF-36` (`public/redes/DIF-36.mp4`, 17 s, `npm run reels -- diez DIF-36`); falta
+>   ponerlo en el calendario de `difusion`.
+>   Código: `src/lib/tema/records.ts` (+ test), `reloj.ts`, `RECORDS` en `copy.ts`, la isla y `juego.css`.
+> - **La tabla de todos (`D-104`):** a pedido del usuario el top es entre toda la gente. Worker `fichin-tabla` + D1
+>   en Cloudflare (plan gratis, cuenta `ondadatasoluciones`), ya desplegado y vacío. Código en
+>   `servicios/tabla-global/` (README con cómo redesplegar y borrar una marca) y reglas en `src/lib/tema/global.ts`.
+>   El resultado muestra primero la de todos y después la del aparato; sin red, sigue con la del aparato.
+>   **Si entra un tema con audio**, regenerar `pozo.json` y redesplegar (falla `global.test.ts`).
+> - **Verificado:** `npm test`, `check`, `build`; vueltas en el navegador (1024 × 768 y 375 × 812), y contra el Worker
+>   real: abrir, cerrar, puesto entre todos, cambio de letras y el caso sin red.
+> - **Falta:** el visto de `contenido` a `RECORDS`, un teléfono de verdad, y pasar el display y la tabla al lienzo.
+>   Con tráfico de verdad, mirar si aparece basura en la tabla de todos.
+
 > ## 🌀 ADIVINÁ LA TAPA DE CUATRO MANERAS (2026-12-20) — `D-102`
 >
 > **En `main`** por el PR #134, rama `difusion/salida`. La portada elige el modo: **imprenta** (la tapa entera tinta por tinta,

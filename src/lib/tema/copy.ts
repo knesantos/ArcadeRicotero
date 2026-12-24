@@ -216,9 +216,13 @@ export const REVELACION = {
    * dos cosas distintas y por eso van juntas y separadas por el punto medio, no sumadas
    * en un número solo.
    */
-  costo: (deAudio: string, tiempo: string) => `Con ${deAudio} · ${tiempo} de reloj`,
-  /** Al que no la sacó también le corresponde su tiempo: jugó los seis intentos. */
-  tardaste: (tiempo: string) => `${tiempo} de reloj`,
+  costo: (deAudio: string) => `Con ${deAudio}`,
+  /**
+   * El rótulo del display del reloj, arriba de la ficha (2026-12-20). El tiempo salió del
+   * renglón de `costo` y pasó a su display, al milisegundo; está también cuando el tema se
+   * escapa, porque ese tiempo suma a la vuelta igual.
+   */
+  rotuloReloj: 'Reloj',
   escucharEntero: 'Escuchalo entero',
   /** El nombre de la cinta del tema entero, para quien no la ve: es un control de avance. */
   avanceEntero: 'Avance del tema',
@@ -281,6 +285,43 @@ export const RESULTADO = {
  * (`D-30`), "FICHÍN RICOTERO" vive en el pincel, que es lo que no cambia entre juegos. Lo
  * que queda acá es solo lo que este juego dice distinto del otro.
  */
+/**
+ * Los diez mejores de este aparato, con las tres letras del fichín (`records.ts`, 2026-12-20).
+ * El rótulo, la regla y los avisos son registro 3; la línea que canta es `entraste`.
+ */
+export const RECORDS = {
+  /** El rótulo de arriba cuando la vuelta entra. */
+  puesto: (n: number) => `PUESTO ${n} EN ESTE APARATO`,
+  /** La línea que canta: la pared es la misma del afiche de la vuelta. */
+  entraste: 'Dejá tus tres letras en la pared.',
+  /** El botón que cierra el editor. Las letras ya quedaron guardadas al tocarlas. */
+  anota: 'Anotá',
+  /** Lo que queda en lugar del editor: el rótulo, y al lado las letras prendidas en cuadraditos. */
+  anotadoRotulo: 'Anotado',
+  /** Lo que oye el lector de pantalla cuando la vuelta entra. */
+  anuncio: (n: number) => `Entraste en el puesto ${n} de los diez mejores.`,
+  titulo: 'Los diez mejores de este aparato',
+  /** La tabla de todos (`D-104`): la que comparte la gente. */
+  tituloTodos: 'Los diez mejores de todos',
+  puestoTodos: (n: number) => `PUESTO ${n} ENTRE TODOS`,
+  anuncioTodos: (n: number) => `Entraste en el puesto ${n} de los diez mejores de todos.`,
+  /** Registro 3: lo que dice mientras contesta el servidor, y si no contesta. */
+  anotandoTodos: 'Anotando en la tabla de todos.',
+  sinTodos: 'La tabla de todos no contesta. Tu vuelta quedó en este aparato.',
+  afueraTodos: (n: number) => `Entre todos quedaste en el puesto ${n}.`,
+  /** Cuando la tabla es de un disco y no de todos: una tabla por pozo. */
+  pozo: (disco: string) => `Vueltas con ${disco}.`,
+  /** La regla de la tabla, que es la del duelo del reto (`D-97` §3). */
+  regla: 'Manda el puntaje. Si empatan, el reloj.',
+  afuera: 'Esta vuelta no entró.',
+  puntos: (n: number) => `${n} pts`,
+  /** La fila propia no se marca solo con color. */
+  vos: 'VOS',
+  letra: (i: number, de: number) => `Letra ${i} de ${de}`,
+  siguiente: (i: number) => `Letra ${i}: la que sigue`,
+  anterior: (i: number) => `Letra ${i}: la anterior`,
+} as const;
+
 export const TARJETA = {
   juego: 'Adiviná el tema',
   rotuloTiempo: 'Tiempo total',

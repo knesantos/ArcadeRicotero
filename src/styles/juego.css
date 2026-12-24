@@ -17893,3 +17893,372 @@ html.incrustado .ejes-acciones > :not(.primario, .secundario) {
 .restantes--llevas {
   color: var(--texto);
 }
+
+/* ==========================================================================
+   El reloj al milisegundo y los diez mejores de "Adivina el tema" (2026-12-20)
+   ========================================================================== */
+
+/* ---- El display del reloj ----
+   El tiempo del tema y el total de la vuelta, como el display de un fichin: cifras de ancho
+   fijo (que no bailen mientras cuentan) y las milesimas mas chicas, en la misma tinta. Es un
+   dato neutro: ni verde de acierto ni rojo de error. */
+.display-reloj {
+  font-family: var(--fuente-rotulada);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.display-reloj-fino {
+  font-size: 0.55em;
+  letter-spacing: 0.02em;
+}
+
+/* En la revelacion: un recorte de papel pegado abajo del grito, con borde grueso y apenas
+   torcido. Tinta del fondo sobre papel, el par testeado del buscador. */
+.revelacion-reloj {
+  display: flex;
+  align-items: baseline;
+  gap: var(--espacio-1);
+  width: fit-content;
+  margin: var(--espacio-1) 0 0;
+  padding: 0.2rem 0.7rem 0.25rem;
+  border: var(--linea) solid var(--fondo);
+  border-radius: 3px;
+  background: var(--papel);
+  color: var(--fondo);
+  rotate: -1.2deg;
+}
+
+.revelacion-reloj-rotulo {
+  font-family: var(--fuente-rotulada);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.revelacion-reloj .display-reloj {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+/* ---- Los diez mejores: la pantalla de iniciales del fichin ----
+   Pedido del usuario (2026-12-20): *"que la sensacion de dejar las letras sea mas vintage mas
+   fichin"*. La tabla y las letras se prenden en cuadraditos (`letra-pixel.ts`, la letra de 3 x 5
+   de los carteles del bondi), en la tinta del papel sobre el fondo, que es el par testeado. La
+   fila propia y la casilla elegida van en la tinta de la seccion, y nunca solo con color: la fila
+   dice VOS y la casilla tiene su cursor. Las unicas cosas que se mueven son el cursor, que titila
+   para decir donde vas a escribir, y la rueda de la letra al girarla. Con movimiento reducido,
+   quietas. */
+
+.pixel {
+  --px: 3px;
+  display: block;
+  width: calc(var(--px) * (var(--letras) * 4 - 1));
+  height: calc(var(--px) * 5);
+}
+
+.los-diez {
+  margin: var(--espacio-3) 0 0;
+  padding: var(--espacio-2);
+  border: var(--linea) solid var(--cat-mitologia);
+  border-radius: 3px;
+  background: var(--fondo);
+  rotate: 0.4deg;
+}
+
+.los-diez-sellos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-1);
+}
+
+.los-diez-sellos:empty {
+  display: none;
+}
+
+/* El de todos va lleno: es el que pesa. El del aparato, solo con borde. */
+.los-diez-puesto-rotulo--todos {
+  background: var(--cat-mitologia);
+  color: var(--fondo);
+}
+
+.los-diez-cabeza:has(.los-diez-sellos:empty):not(:has(.letras, .letras-anotado)) {
+  display: none;
+}
+
+.los-diez-puesto-rotulo {
+  display: inline-block;
+  margin: 0;
+  padding: 0.15rem 0.5rem;
+  border: 2px solid var(--cat-mitologia);
+  border-radius: 3px;
+  font-family: var(--fuente-rotulada);
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  color: var(--cat-mitologia);
+  rotate: -2deg;
+}
+
+.los-diez-entraste {
+  margin: var(--espacio-1) 0 0;
+  font-family: var(--fuente-rotulada);
+  font-size: 1.3rem;
+  line-height: 1.15;
+}
+
+.los-diez-titulo {
+  margin: var(--espacio-3) 0 0;
+  font-family: var(--fuente-rotulada);
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--texto-tenue);
+}
+
+.los-diez-cabeza:has(.los-diez-sellos:empty):not(:has(.letras, .letras-anotado)) + .los-diez-titulo {
+  margin-top: 0;
+}
+
+.los-diez > .los-diez-titulo:first-child {
+  margin-top: 0;
+}
+
+.los-diez-lista {
+  margin: var(--espacio-1) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.los-diez-fila {
+  display: grid;
+  /* Cada columna del ancho de lo mas largo que puede escribir: dos cifras, tres letras, un
+     tiempo de minutos y unos puntos. Tres de ancho por letra y uno de aire, en cuadraditos de 3 px. */
+  grid-template-columns: 1.4rem 2.2rem minmax(0, 1fr) auto;
+  column-gap: 0.75rem;
+  align-items: center;
+  padding: 0.45rem 0.4rem;
+  border: 2px solid transparent;
+  border-radius: 3px;
+  color: var(--texto);
+}
+
+.los-diez-fila + .los-diez-fila {
+  border-top-color: var(--borde);
+}
+
+.los-diez-puesto,
+.los-diez-puntos {
+  color: var(--texto-tenue);
+}
+
+.los-diez-puntos {
+  justify-self: end;
+}
+
+.los-diez-fila--vos {
+  border-color: var(--cat-mitologia);
+  color: var(--cat-mitologia);
+}
+
+.los-diez-fila--vos + .los-diez-fila {
+  border-top-color: var(--cat-mitologia);
+}
+
+.los-diez-fila--vos .los-diez-puesto,
+.los-diez-fila--vos .los-diez-puntos {
+  color: var(--cat-mitologia);
+}
+
+.los-diez-vos {
+  grid-column: 2 / -1;
+  margin-top: 0.2rem;
+  font-family: var(--fuente-rotulada);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+}
+
+.los-diez-pie {
+  margin: var(--espacio-1) 0 0;
+  font-size: 0.85rem;
+  color: var(--texto-tenue);
+}
+
+/* ---- Las tres letras ----
+   Tres pantallitas de papel, una por letra, con la letra en cuadraditos de 10 px. Las flechas
+   van arriba y abajo, del tamano del pulgar. El campo de texto esta encima de la pantalla y es
+   invisible: se ve el dibujo y se escribe en el campo. */
+.letras {
+  margin: var(--espacio-2) 0 0;
+}
+
+.letras-casillas {
+  display: flex;
+  gap: var(--espacio-2);
+}
+
+.letras-casilla {
+  display: grid;
+  grid-template-rows: var(--toque-min) auto var(--toque-min);
+  justify-items: center;
+}
+
+.letras-flecha {
+  min-width: var(--toque-min);
+  min-height: var(--toque-min);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--cat-mitologia);
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.letras-flecha:hover {
+  color: var(--texto);
+}
+
+.letras-pantalla {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 4rem;
+  height: 5.25rem;
+  overflow: hidden;
+  border: var(--linea) solid var(--fondo);
+  border-radius: 3px;
+  background: var(--papel);
+  color: var(--fondo);
+  cursor: text;
+}
+
+.letras-glifo {
+  --px: 10px;
+}
+
+.letras-pantalla:focus-within {
+  outline: var(--linea) solid var(--cat-mitologia);
+  outline-offset: 2px;
+}
+
+.letras-letra {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: transparent;
+  caret-color: transparent;
+  font-size: 1rem;
+  text-align: center;
+  cursor: text;
+}
+
+.letras-letra::selection {
+  background: transparent;
+  color: transparent;
+}
+
+.letras-letra:focus {
+  outline: none;
+}
+
+/* El cursor: una barra de cuadraditos abajo de la letra, solo en la casilla elegida, que titila
+   en dos tiempos secos, sin fundido. */
+.letras-cursor {
+  position: absolute;
+  bottom: 0.45rem;
+  left: 50%;
+  width: 30px;
+  height: 6px;
+  translate: -50% 0;
+  background: var(--fondo);
+  visibility: hidden;
+}
+
+.letras-pantalla:focus-within .letras-cursor {
+  visibility: visible;
+  animation: titila var(--duracion-titila) linear infinite;
+}
+
+/* Dos tiempos secos, sin fundido: la visibilidad no se interpola. */
+@keyframes titila {
+  50%,
+  100% {
+    visibility: hidden;
+  }
+}
+
+/* La rueda: la letra nueva entra desde abajo (al subir) o desde arriba (al bajar), en dos
+   saltos, como las ruedas del contador mecanico. */
+.letras-pantalla--sube .letras-glifo {
+  animation: rueda-sube var(--duracion-rueda) linear both;
+}
+
+.letras-pantalla--baja .letras-glifo {
+  animation: rueda-baja var(--duracion-rueda) linear both;
+}
+
+/* Saltos duros, como `jugo-golpe`: cada tramo se queda quieto y salta al siguiente. */
+@keyframes rueda-sube {
+  0%,
+  49% {
+    translate: 0 110%;
+  }
+
+  50%,
+  99% {
+    translate: 0 50%;
+  }
+
+  100% {
+    translate: 0 0;
+  }
+}
+
+@keyframes rueda-baja {
+  0%,
+  49% {
+    translate: 0 -110%;
+  }
+
+  50%,
+  99% {
+    translate: 0 -50%;
+  }
+
+  100% {
+    translate: 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .letras-pantalla:focus-within .letras-cursor {
+    animation: none;
+  }
+}
+
+.letras-listo {
+  margin-top: var(--espacio-2);
+}
+
+.letras-anotado {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-1);
+  margin: var(--espacio-2) 0 0;
+  color: var(--cat-mitologia);
+}
+
+.letras-anotado-rotulo {
+  font-family: var(--fuente-rotulada);
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--texto-tenue);
+}
+
+.letras-anotado-glifo {
+  --px: 6px;
+}

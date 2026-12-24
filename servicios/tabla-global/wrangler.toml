@@ -1,0 +1,10 @@
+# La tabla de todos de «Adiviná el tema» (`D-104`). Ver README.md de esta carpeta.
+name = "fichin-tabla"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "fichin-tabla"
+database_id = "c36e078a-444a-4cbb-9ff6-83a1ae98ec48"

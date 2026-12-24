@@ -176,12 +176,19 @@ const cuentas = new WeakMap<Element, number>();
  * El valor final se escribe siempre, pase lo que pase en el medio: si la cuenta se corta
  * (otra cuenta sobre la misma pieza, movimiento reducido, un valor que no cambia), lo que
  * queda escrito es `hasta`.
+ *
+ * `pintar`, si viene, escribe en vez de `textContent`: es para el que arma el número en
+ * piezas (el reloj de "Adiviná el tema" pone las milésimas más chicas). Si no viene, se
+ * escribe `formato(n)` como texto.
  */
 export function contar(
   pieza: HTMLElement,
   desde: number,
   hasta: number,
   formato: (n: number) => string,
+  pintar: (pieza: HTMLElement, n: number) => void = (p, n) => {
+    p.textContent = formato(n);
+  },
 ): void {
   const previa = cuentas.get(pieza);
   if (previa !== undefined) window.clearInterval(previa);
@@ -189,21 +196,21 @@ export function contar(
 
   const total = duracionDe('--duracion-cuenta');
   if (total <= 0 || desde === hasta) {
-    pieza.textContent = formato(hasta);
+    pintar(pieza, hasta);
     return;
   }
 
   let escalon = 0;
-  pieza.textContent = formato(desde);
+  pintar(pieza, desde);
   const reloj = window.setInterval(() => {
     escalon += 1;
     if (escalon >= ESCALONES_DE_CUENTA) {
       window.clearInterval(reloj);
       cuentas.delete(pieza);
-      pieza.textContent = formato(hasta);
+      pintar(pieza, hasta);
       return;
     }
-    pieza.textContent = formato(Math.round(desde + ((hasta - desde) * escalon) / ESCALONES_DE_CUENTA));
+    pintar(pieza, Math.round(desde + ((hasta - desde) * escalon) / ESCALONES_DE_CUENTA));
   }, total / ESCALONES_DE_CUENTA);
   cuentas.set(pieza, reloj);
 }

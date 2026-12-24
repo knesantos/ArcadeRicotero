@@ -29,6 +29,9 @@
  *
  * `.claude/rules/voz-ricotera.md` reparte el sitio en tres voces, y un tiempo es un
  * rótulo: dice qué hay adentro y se calla. Sin chiste, sin adorno, sin suspensivos.
+ *
+ * **La regla 1 se mantiene con la tabla de los diez (`records.ts`)**: el número sigue sin
+ * correr a la vista mientras se adivina. Lo que creció es cómo se muestra al revelar y al final.
  */
 
 /** Lo que devuelve el reloj al cerrar un tema. Milisegundos, sin redondear todavía. */
@@ -42,20 +45,44 @@ export type Milisegundos = number;
 export const TOPE_MINUTOS = 99;
 
 /**
- * Cómo se escribe una duración en pantalla y en la tarjeta.
+ * Cómo se escribe una duración en pantalla y en la tarjeta: **al milisegundo**.
  *
- * Segundos enteros y nunca décimas: la décima es de la escalera de audio (`0,1 s`), y
- * dos precisiones distintas en la misma línea se leen como un error de tipeo. Abajo del
- * minuto va `8 s`; arriba, `1 m 04 s` — con el cero adelante, que es como se lee un
- * tiempo y como se alinea una columna.
+ * Hasta el 2026-12-20 iba en segundos enteros. Lo cambió el pedido del usuario: *"hay que
+ * agregar mas detalle en el tiempo a adivina el tema, osea que diga hasta milisegundos (...)
+ * hay jugadores haciendo 9 segundos"*. Con vueltas de nueve segundos, el segundo entero deja a
+ * media tabla empatada, y la tabla de los diez mejores (`records.ts`) desempata por reloj.
+ *
+ * Abajo del minuto va `9,412 s`, con las tres cifras siempre, aunque sean ceros: un reloj que a
+ * veces dice `9,4 s` y a veces `9,412 s` parece roto. La coma es la decimal de acá. La décima de
+ * la escalera de audio (`0,1 s`) no se confunde: tiene una cifra y dice de audio.
+ *
+ * **Desde el minuto, sin milésimas:** `1 m 04 s`, redondeado al segundo y con el cero adelante,
+ * que es como se lee un tiempo y como se alinea una columna. Lo pidió el usuario al verlo
+ * (2026-12-20): *"desp del minuto no importa los milisegundos"*. La tabla de los diez sigue
+ * ordenando al milisegundo: lo que se redondea es lo que se escribe.
+ *
+ * Quien pinta el número grande lo parte en la coma (`partirDuracion`): lo de antes va grande,
+ * las milésimas más chicas, como el display de un fichín.
  */
 export function duracion(ms: Milisegundos): string {
-  const totalSeg = Math.max(0, Math.round(ms / 1000));
+  const total = Math.max(0, Math.round(ms));
+  if (total < 60_000) {
+    return `${Math.floor(total / 1000)},${String(total % 1000).padStart(3, '0')} s`;
+  }
+  const totalSeg = Math.round(total / 1000);
   const min = Math.floor(totalSeg / 60);
   if (min > TOPE_MINUTOS) return `+${TOPE_MINUTOS} m`;
-  if (min === 0) return `${totalSeg} s`;
-  const seg = totalSeg % 60;
-  return `${min} m ${String(seg).padStart(2, '0')} s`;
+  return `${min} m ${String(totalSeg % 60).padStart(2, '0')} s`;
+}
+
+/**
+ * Una duración partida para dibujarla: lo grande (`9`) y lo chico (`,412 s`). Desde el minuto
+ * no hay milésimas, y el tiempo va entero en lo grande (`1 m 04 s`).
+ */
+export function partirDuracion(ms: Milisegundos): { readonly grande: string; readonly chico: string } {
+  const texto = duracion(ms);
+  const coma = texto.indexOf(',');
+  return coma < 0 ? { grande: texto, chico: '' } : { grande: texto.slice(0, coma), chico: texto.slice(coma) };
 }
 
 /**

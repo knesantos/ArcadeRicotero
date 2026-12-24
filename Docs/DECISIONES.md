@@ -9150,8 +9150,6 @@ estos de 8 bits para los juegos y para los videos"*.
 toque, para en el menú, retoma donde estaba y se calla con la tecla, con señal y sin señal. `ocho-bits.test.ts`
 cubre lo mismo. Nadie la escuchó todavía: el volumen está puesto por medición.
 
----
-
 ## D-102 — Adiviná la tapa de cuatro maneras: imprenta, detalle, remolino y colores
 
 - **Fecha:** 2026-12-20
@@ -9194,6 +9192,129 @@ cubre lo mismo. Nadie la escuchó todavía: el volumen está puesto por medició
 - `UX-13` y la ficha de palabras del juego no nombran los modos. Está pedido a `experiencia` y a
   `contenido` en `Docs/SUGERENCIAS/HILO-para-experiencia-y-contenido-modos-de-la-tapa.md`.
 - La cinta se ubicó mirando las diez, no la vigila un test. Si cambia una ficha de `public/tapas/`, se vuelve a mirar.
+
+---
+
+## D-103 — Adiviná el tema al milisegundo, y los diez mejores con tres letras
+
+- **Fecha:** 2026-12-20. **Tarea:** `T-554`. **Lo escribe:** el hilo principal, en la rama
+  `worktree-tema-fichin-tiempos`, sobre `main` en `2fc44ce`. Antes de numerar se miraron las ramas
+  remotas, los worktrees y el checkout principal: `D-99` es de `worktree-dificultad-spotify`, `D-100` y
+  `D-101` de `worktree-sin-conexion`, `D-102` de la tapa en `difusion/salida`, y `T-548` era el último.
+- **Pedido del usuario, textual:** *"Hay que agregar mas detalle en el tiempo a adivina el tema, osea que
+  diga hasta milisegundos y darle mas bola como en lo visual, nose bien como. hay jugadores haciendo 9
+  segundos. Tambien me gustaria poder guardar los buenos tiempos y anotar 3 caracteres como en los
+  fichines de antes, osea si quedas en los mejores 10 podes poner tus 3 caracteres"*.
+- **Consume:** `reloj.ts` (`US-02`), `D-97` §3 (la regla del duelo), `D-98` (la mejor corrida en
+  `localStorage`, por pozo), `D-14` (molinetes), `.claude/rules/codigo-juegos.md` (sin backend).
+
+### Lo que se decide
+
+1. **El tiempo se escribe al milisegundo, en todo el juego:** `9,412 s`, con las tres cifras siempre
+   (`duracion()` en `src/lib/tema/reloj.ts`). **Desde el minuto, sin milésimas:** `1 m 04 s`, redondeado
+   al segundo; lo corrigió el usuario al verlo, textual: *"desp del minunto no importa los milisegundos"*.
+   La tabla sigue ordenando al milisegundo: se redondea lo que se escribe, no lo que se mide. Cambia la revelación, el resultado, el
+   resumen tema por tema, la tarjeta y el texto de compartir. El reto sigue en décimas (`D-97` §4): su
+   link las lleva así y no se tocó.
+2. **Más presencia visual, sin reloj corriendo mientras se adivina.** La regla 1 de `reloj.ts` (corre
+   callado) queda: el número a la vista mientras se juega es presión para el que llega sin idea. Lo que
+   crece es cómo se muestra después. En la revelación, el tiempo sale del renglón tenue del pie y pasa a
+   un **display** propio, abajo del grito: un recorte de papel con borde grueso, la parte entera grande y
+   las milésimas más chicas, que también aparece cuando el tema se escapa. En el resultado, el número
+   grande cuenta hasta el total con el mismo partido (cifras de ancho fijo, para que no bailen).
+3. **Los diez mejores son de este aparato** (`src/lib/tema/records.ts`): `localStorage`, una tabla por
+   pozo (todos los discos o el disco elegido), como la mejor corrida del sin fin. Sin backend, no hay
+   tabla del mundo: es la del fichín del bar.
+4. **Manda el puntaje y el reloj desempata**, al milisegundo. Es la regla del duelo (`D-97` §3): una tabla
+   solo de tiempos la ganaría el que pasa los seis escalones sin escuchar. Empate exacto: arriba la más
+   vieja. Una vuelta sin aciertos no entra. El reto no anota (sus temas se pueden repasar antes de jugar).
+5. **Las tres letras, como en el fichín:** A–Z con la Ñ, y los números. Cada casilla tiene su flecha
+   arriba y abajo, que gira la letra como una rueda, y un campo para escribirla directo (en el teléfono
+   abre el teclado; escribir pasa a la casilla siguiente). La vuelta entra a la tabla apenas termina, con
+   las últimas letras usadas en el aparato (o `AAA`), y cada cambio se guarda al toque: irse sin tocar
+   «Anotá» no pierde la marca. La fila propia lleva borde y la palabra `VOS`: no se marca solo con color.
+6. **La pantalla de iniciales, en cuadraditos.** Segundo pedido, textual: *"que la sensacion de dejar las
+   letras sea mas vintage mas fichin"*. Las letras y la tabla entera se prenden en la letra de 3 × 5 de
+   los carteles del bondi (`LETRA` en `src/lib/bondi/figuras.ts`, con la Ñ y la coma sumadas en
+   `src/scripts/letra-pixel.ts`), en SVG y con el texto al lado para el lector de pantalla. Cada casilla
+   es una pantallita de papel con un cursor que titila abajo de la letra elegida; las flechas giran la
+   letra como una rueda, en dos saltos, con el clic de una tecla; «Anotá» estampa el sello y deja
+   «ANOTADO» con las letras prendidas. Con movimiento reducido el cursor queda fijo y la rueda no gira
+   (`--duracion-titila`, `--duracion-rueda` en `tokens.css`; las dos animaciones en `movimiento.test.ts`).
+   El cursor que titila es movimiento que no es la mosca: se acepta porque dice dónde vas a escribir.
+7. **El reel que lo anuncia: `DIF-36`** (`npm run reels -- diez DIF-36`, `scripts/reels/diez.mjs`). Pedido del
+   usuario, textual: *"arma un reel anunciando el top"*. 17 s: el reloj corre y frena en 9,412 s, se sella el puesto,
+   tres ruedas giran hasta `LOB`, «Anotá» y la tabla se prende renglón por renglón; cierra el cartel de Adiviná el
+   tema. Se arma de cero: reloj con `partirDuracion`, letra de `LETRA`, textos de `RECORDS`. Las otras nueve
+   iniciales son de ejemplo y el cartel dice que la tabla queda en el teléfono: no promete un ranking de todos. De
+   fondo, «Ji ji ji» en 8 bits desde el segundo 24. Falta la entrada en `Docs/DIFUSION/calendario.json`, que es de
+   `difusion` y está a medio hacer en otra rama.
+
+### Verificado
+
+- `src/lib/tema/records.test.ts` (orden, desempate, tope de diez, pozos, letras, tabla rota, sin
+  `localStorage`) y `reloj.test.ts` al milisegundo. `npm test` (2830), `npm run check` y `npm run build`.
+- En el navegador del panel, sitio compilado: una vuelta entera con *Cordero atado* a 1024 × 768 (el display
+  de la revelación, el total, la entrada en el puesto 1, flechas, teclado, la Ñ, «Anotá») y otra a 375 × 812
+  con nueve filas cargadas (entra cuarta, desempata por reloj contra otra de 240, la undécima se cae).
+  Al mirarlo apareció un defecto y se arregló: la columna de las letras era angosta para la Archivo Black y
+  las letras se pisaban con el tiempo.
+
+### Lo que queda
+
+La pantalla de iniciales en cuadraditos se probó a 375 × 812 (flechas, teclado, cursor, «Anotá»). Los
+textos de `RECORDS` y `REVELACION.rotuloReloj` no tienen el visto de `contenido`. No se probó en un
+teléfono de verdad (el teclado en pantalla sobre las casillas). La hoja de componentes del lienzo no tiene
+todavía el display del reloj ni la tabla.
+
+---
+
+## D-104 — La tabla de todos de «Adiviná el tema»: un Worker de Cloudflare con D1
+
+- **Fecha:** 2026-12-21
+- **Estado:** aceptada
+- **Contexto:** `D-103` dejó los diez mejores en cada aparato. El usuario, textual: *"Me explique mal,
+  quiero que el top sea global, osea entre las personas, me gusta un top personal tambien pero tiene que
+  ser entre todos"*. Eso choca con `D-02` y con `D-15`, que dejaron el ranking global fuera de alcance y
+  el sitio sin backend; `D-15` decía que, si algún día se quería ranking, ahí se discutía. Se le
+  presentaron tres caminos: Cloudflare (Worker + D1), Supabase (ya pago, pero el plan gratis pausa
+  proyectos quietos) y funciones de Vercel. Eligió Cloudflare.
+- **Decisión:**
+  1. **El sitio sigue estático en Vercel.** La tabla de todos es un Worker aparte, `fichin-tabla`, con
+     una base D1, en el plan gratis de la cuenta de Cloudflare conectada (`ondadatasoluciones`). El plan
+     gratis no se pausa por poco tráfico: el costo cero de `D-15` se mantiene. Atiende en
+     `https://fichin-tabla.ondadatasoluciones.workers.dev`.
+  2. **Todo es opcional.** Sin red, o con el Worker caído, el juego dice que la tabla de todos no
+     contesta y la vuelta queda en la del aparato (`records.ts`), que sigue igual.
+  3. **Sin cuentas** (los molinetes, `D-14`). Se guardan tres letras, puntos, tiempo, aciertos y el
+     pozo. Ni IP ni navegador; `global.test.ts` lo vigila.
+  4. **Cómo se defiende sin cuentas** (`src/lib/tema/global.ts`): la vuelta se abre en el servidor
+     con sus temas y la hora; el reloj del servidor es el techo del tiempo que se anota; los puntos los
+     recalcula el servidor con la escalera; hay un piso de 0,6 s por tema; cada vuelta se cierra una vez;
+     solo escribe el sitio (`Origin`). Un programa decidido igual puede jugar contra el servidor: para
+     un sitio de fans es proporcionado, y la basura se borra a mano (`servicios/tabla-global/README.md`).
+  5. **Las dos tablas, en el resultado:** primero la de todos, después la del aparato. El editor de
+     letras aparece si la vuelta entra en cualquiera de las dos y cambia las dos filas. Una tabla por
+     pozo, como la del aparato. El reto y el sin fin no anotan en ninguna.
+- **Alternativas descartadas:** Supabase, por la pausa del plan gratis (el motivo de `D-15`).
+  Funciones de Vercel, porque le sacan al sitio lo de ser puramente estático. Firmar las vueltas con
+  una clave en el cliente, porque la clave estaría a la vista en el JavaScript del sitio: no agrega nada.
+- **Consecuencias:**
+  - `D-02` y `D-15` quedan enmendadas para este caso; `CLAUDE.md` y `.claude/rules/codigo-juegos.md`
+    dicen la excepción.
+  - Cuando entra o sale un tema con audio hay que regenerar `servicios/tabla-global/src/pozo.json`
+    y volver a desplegar el Worker; `global.test.ts` falla si quedó viejo.
+  - El dominio de workers.dev nombra la cuenta de Cloudflare: se ve en los pedidos del navegador. Si
+    molesta, se le pone un dominio propio al Worker.
+  - El reel `DIF-36` se rehízo para anunciar la tabla de todos.
+- **Verificado:** el Worker entero contra una SQLite en memoria (`global.test.ts`, 15 tests); el Worker
+  desplegado, con vueltas de *Cordero atado* jugadas desde el navegador a 375 × 812: abre la vuelta,
+  la cierra, da el puesto entre todos, cambia las letras, y sin red avisa y sigue. Las marcas de
+  prueba se borraron de la base.
+- **Dueños:** la decisión es del usuario; el código, del hilo principal.
+
+---
+
 ## D-105 — «¿Qué tipo de ricotero sos?»: cada respuesta contesta la pregunta, y el convite se acepta o se pasa
 
 - **Fecha:** 2026-12-21
@@ -9221,6 +9342,9 @@ cubre lo mismo. Nadie la escuchó todavía: el volumen está puesto por medició
   caracteres), los ids, los polos y el sorteo. `CNT-30` y `CNT-31` (carpeta de `contenido`) citan los
   textos viejos como historia; manda `src/data/dos-ejes.json`.
 - **Verificación:** `node --test src/lib/dos-ejes/*.test.ts` (79 en verde).
+
+---
+
 ## D-106 · Dieciocho niveles en Skayboy y Poligirl, en dos lados
 
 - **Fecha:** 2026-12-19

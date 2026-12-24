@@ -1036,6 +1036,8 @@ const ISLAS: Readonly<Record<string, Tablero | SinTablero>> = {
   'oreja.ts': { sinTablero: 'la leyenda del dia en la portada de la Redondopedia (D-75); mueve un hidden, no crea nodos ni clases' },
   'rocola.ts': { sinTablero: 'la rocola de los recitales (D-72); un <audio> que suena en fila, no crea nodos' },
   'spotify.ts': { sinTablero: 'un <a> y nada mas, que es literalmente RQ-B2 de ADR-01' },
+  'tabla-global.ts': { sinTablero: 'habla con el Worker de la tabla de todos de adivina el tema (D-104); no toca el DOM' },
+  'letra-pixel.ts': { sinTablero: 'la letra de 3 x 5 del fichin en SVG, para los diez mejores de adivina el tema (D-103); arma un svg con la clase que le pasan' },
   'tarjeta.ts': { sinTablero: 'pincel de canvas (US-02 y US-07); dibuja pixeles, no crea nodos con clase' },
   'tarjeta-pared.ts': { sinTablero: 'pincel de canvas de la tarjeta de US-03 (el muro de la vuelta); dibuja pixeles, no crea nodos con clase' },
   'tarjeta-tirada.ts': { sinTablero: 'pincel de canvas de la tarjeta de US-04 (la tirada colgada a secar); dibuja pixeles, no crea nodos con clase' },
