@@ -7,10 +7,10 @@
 
 **Última actualización:** 2026-12-24
 
-> ## 🎅 LOS GORROS DE NAVIDAD (2026-12-24) — `D-122`, `T-565`
+> ## 🎅 LOS GORROS DE NAVIDAD (2026-12-24) — `D-123`, `T-565`
 >
-> En la rama `claude/navidad-93da22`, **sin integrar**. La marca lleva un gorro en vez de la corona y el encadenado de la
-> portada lleva otro, que pasa por detrás de la mano. Se apagan solos el 7 de enero de 2027. Para probar:
+> En la rama `claude/navidad-93da22`, **sin integrar** (PR #144). La marca lleva un gorro en vez de la corona y el encadenado de la
+> portada lleva otro, que pasa por detrás de la mano; la mosca tiene el suyo. Se apagan solos el 7 de enero de 2027. Para probar:
 > `?navidad=si` y `?navidad=no`. Falta pegarlo en el lienzo (`Docs/SUGERENCIAS/lienzo-los-gorros-de-navidad.md`).
 
 > ## 🏷️ RELEASE v1.1.0: TOXI TAXI Y ALIEN DUCE INVADERS (2026-12-22)

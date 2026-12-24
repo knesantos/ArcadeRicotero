@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Los gorros de Navidad (`D-122`): la marca y el encadenado de la portada, y nada más.
+   Los gorros de Navidad (`D-123`): la marca, el encadenado de la portada y la mosca.
 
    `data-navidad` lo pone `Cabeza.astro` antes del primer cuadro (`lib/sitio/navidad.ts`) y
    se apaga solo después de Reyes. Sin JavaScript queda la corona de siempre.
@@ -30,4 +30,10 @@ html[data-navidad] .ficha-mm-medalla::before {
 html[data-navidad] .recorte-portada--gorro {
   display: block;
   opacity: 1;
+}
+
+/* La mosca (`.mosca-viva`) ya vuela por CSS o de la mano de su isla: con el gorro impreso en la
+   misma imagen, la sigue sola. */
+html[data-navidad] .mosca-viva[src='/arte/mosca.png'] {
+  content: url('/marca/navidad/mosca.svg');
 }

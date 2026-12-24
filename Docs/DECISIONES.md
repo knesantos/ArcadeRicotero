@@ -9377,18 +9377,20 @@ misma proporción. Ningún tema sale del pozo. No se tocó ningún texto.
 
 ---
 
-## D-122 — Dos gorros de Navidad, y se sacan solos después de Reyes
+## D-123 — Los gorros de Navidad, y se sacan solos después de Reyes
 
 - **Fecha:** 2026-12-24.
 - **Estado:** activa. Pedido del usuario: *"navidad argentina, nada de nieve ni cosas asi, yo le pondria un gorrito al de
   oktubre y cambiaria la corona del logo por un gorrito navideño nada mas"*. Y sobre el encadenado: *"que el de el tipo de
-  oktubre sea diferente y pase por detras de la mano"*.
+  oktubre sea diferente y pase por detras de la mano"*. Después sumó la mosca: *"ponele un gorrito a la mosca"*.
 - **Qué se decide:** en temporada la marca lleva un gorro en vez de la corona, y el encadenado de la portada lleva otro,
-  encajado en la frente, que pasa por detrás de la mano. Nada más: ni textos, ni nieve, ni luces, ni movimiento.
+  encajado en la frente, que pasa por detrás de la mano. La mosca de la portada lleva el suyo impreso en la misma imagen,
+  así la sigue cuando vuela. Nada más: ni textos, ni nieve, ni luces, ni movimiento.
 - **Cuándo:** del 24 de diciembre de 2026 al 6 de enero de 2027 inclusive, hora de Argentina. Lo decide el navegador en
   `src/lib/sitio/navidad.ts`, antes del primer cuadro. `?navidad=si` y `?navidad=no` lo fuerzan. Sin JavaScript, corona.
 - **Cómo:** `Cabeza.astro` pone `data-navidad` y `src/styles/navidad.css` cambia la imagen de la marca por su ruta. Ninguna
   página de juego se toca, y un juego nuevo toma el gorro solo. Los dibujos los imprime `scripts/generar-logo.py` en
   `public/marca/navidad/`; los originales no cambian.
 - **Qué queda con la corona:** el favicon, los iconos, `tarjeta.png`, las tarjetas para compartir y las redes.
+- **Número:** nació como `D-122`; pasó a `D-123` porque Speed Insights entró antes a `main` (2026-12-24).
 - **Pendiente:** pegarlo en el lienzo (`Docs/SUGERENCIAS/lienzo-los-gorros-de-navidad.md`).

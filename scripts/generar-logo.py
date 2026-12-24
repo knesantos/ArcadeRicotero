@@ -17,6 +17,7 @@ para que una reemplace a la otra sin mover nada:
   · fr.svg, fichin-ricotero.svg — la marca con el gorro en el lugar de la corona
   · fr-tinta.svg                — la misma, a una tinta (la medalla de la ficha de «Más o menos»)
   · gorro-encadenado.svg        — el gorro solo, en la caja de `public/arte/oktubre-cadena.png`
+  · mosca.svg                   — la mosca de la portada con el gorro puesto
 
 **Es un homenaje al PR coronado.** La composición es la del logo de la banda —la letra grande
 que baja a la izquierda, la R más chica y más alta a la derecha, apenas tocándose, y la corona
@@ -35,6 +36,7 @@ colores salen de `tokens.css`**, como en `generar-marca-social.mjs`.
 Las coordenadas son las de la referencia a 2000 × 1600 (dos tercios de la imagen): así se
 puede volver a calcar encima. Necesita `fonttools`, `numpy`, `pillow` y `contourpy`.
 """
+import base64
 import io
 import re
 import zipfile
@@ -168,27 +170,47 @@ EN_LA_MARCA = 'translate(955,475) rotate(-22)'
 # ---------------------------------------------------------------- el gorro del encadenado
 
 # Es otro gorro, no el de la marca (pedido del usuario: "que sea diferente y pase por detrás de la
-# mano"): encajado en la frente, con la espalda metida detrás de la muñeca y la punta caída sobre la
-# nariz. Las coordenadas son los píxeles de `oktubre-cadena.png` por tres.
+# mano"): alto, de paño con pliegues de gubia como la manga y peluche en copos, con la espalda metida
+# detrás del puño y la punta que cae por delante de la nariz. Las coordenadas son los píxeles de
+# `oktubre-cadena.png` por tres.
 # El borde del puño, la muñeca y la manga, con el filete de fondo incluido: de ahí a la derecha el
 # gorro queda tapado.
 BRAZO = 'M730,150L735,218L769,268C755,281 749,294 749,312L748,390L729,460L708,520H1164V150Z'
-CAIDO_PANO = ('M604,372C600,340 612,314 634,298C616,290 598,292 582,302L562,270'
-              'C606,232 684,220 752,234C812,262 826,350 800,452L735,452C686,436 640,408 604,372Z')
-CAIDO_PLIEGUE = 'M634,298C660,286 688,288 712,304C686,298 660,298 634,298Z'
-CAIDO_RIBETE = 'M600,390C636,428 682,454 732,464'
-CAIDO_BORLA = 'M546,262C568,260 582,276 580,296C578,316 562,326 544,324C524,322 512,308 514,290C516,272 528,263 546,262Z'
+ALTO_PANO = ('M596,384C594,340 598,306 612,276C590,264 562,272 536,304L484,280'
+             'C512,230 570,195 628,196C684,199 732,214 776,250L800,460L730,458C680,440 636,416 596,384Z')
+ALTO_PLIEGUES = ('M612,276C634,246 664,238 692,246C664,250 640,262 624,288Z'
+                 'M706,268C722,306 728,352 720,408C708,360 704,314 706,268Z'
+                 'M652,312C650,342 658,370 676,396C652,376 640,344 652,312Z')
+# Los copos: centro y radio de cada uno.
+ALTO_RIBETE = ((604, 384, 25), (630, 409, 25), (659, 430, 26), (690, 447, 26), (722, 459, 26), (752, 466, 26))
+ALTO_BORLA = ((490, 292, 25), (516, 302, 24), (504, 326, 24), (476, 320, 23), (468, 299, 21), (497, 308, 26))
+
+
+def copos(circulos: tuple, tinta: str, crece: int = 0) -> str:
+    return ''.join(f'<circle cx="{x}" cy="{y}" r="{r + crece}" fill="{tinta}"/>' for x, y, r in circulos)
 
 
 def gorro_encadenado() -> str:
-    trazo = 'fill="none" stroke-linecap="round"'
     return (f'<mask id="brazo" maskUnits="userSpaceOnUse" x="0" y="0" width="1164" height="909">'
             f'<path fill="#fff" d="M0,0H1164V909H0Z"/><path fill="#000" d="{BRAZO}"/></mask>'
-            f'<g mask="url(#brazo)"><path fill="{ROJO}" stroke="{TINTA}" stroke-width="16" paint-order="stroke" d="{CAIDO_PANO}"/>'
-            f'<path fill="{TINTA}" d="{CAIDO_PLIEGUE}"/>'
-            f'<path {trazo} stroke="{TINTA}" stroke-width="66" d="{CAIDO_RIBETE}"/>'
-            f'<path {trazo} stroke="{PAPEL}" stroke-width="48" d="{CAIDO_RIBETE}"/>'
-            f'<path fill="{PAPEL}" stroke="{TINTA}" stroke-width="16" paint-order="stroke" d="{CAIDO_BORLA}"/></g>')
+            f'<g mask="url(#brazo)"><path fill="{ROJO}" stroke="{TINTA}" stroke-width="16" paint-order="stroke" d="{ALTO_PANO}"/>'
+            f'<path fill="{TINTA}" d="{ALTO_PLIEGUES}"/>'
+            + copos(ALTO_RIBETE, TINTA, 9) + copos(ALTO_RIBETE, PAPEL)
+            + copos(ALTO_BORLA, TINTA, 9) + copos(ALTO_BORLA, PAPEL) + '</g>')
+
+
+# ---------------------------------------------------------------- el gorro de la mosca
+
+# La mosca es un recorte de foto y vuela: el gorro va impreso con ella en un solo archivo, así la
+# sigue sin que nadie los sincronice. La caja es la de `mosca.png`.
+MOSCA = RAIZ / 'public/arte/mosca.png'
+EN_LA_MOSCA = 'translate(73,34) rotate(36) scale(0.078)'
+
+
+def mosca_con_gorro() -> str:
+    foto = base64.b64encode(MOSCA.read_bytes()).decode()
+    return (f'<image width="103" height="111" href="data:image/png;base64,{foto}"/>'
+            + gorro(ROJO, PAPEL, EN_LA_MOSCA))
 
 
 # ---------------------------------------------------------------- las letras
@@ -260,6 +282,7 @@ def main() -> None:
         'navidad/fichin-ricotero.svg': svg(COMPLETO, marca_navidad() + nombre(ROJO)),
         'navidad/fr-tinta.svg': svg(ISOTIPO, gorro(TINTA, TINTA, EN_LA_MARCA) + letra('F', TINTA) + letra('R', TINTA)),
         'navidad/gorro-encadenado.svg': svg((0, 0, 1164, 909), gorro_encadenado()),
+        'navidad/mosca.svg': svg((0, 0, 103, 111), mosca_con_gorro()),
     }
     for archivo, texto in salidas.items():
         (SALIDA / archivo).write_text(texto, encoding='utf-8')

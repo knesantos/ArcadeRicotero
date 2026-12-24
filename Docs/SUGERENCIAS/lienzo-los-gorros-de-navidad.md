@@ -9,6 +9,7 @@ pega después, en la hoja 01 (marca). No agrega ningún color, ninguna fuente ni
 - **A una tinta:** `fr-tinta.svg`, para la medalla de la ficha de «Más o menos».
 - **El del encadenado:** `gorro-encadenado.svg`. Es otro dibujo: va encajado en la frente, la espalda
   pasa por detrás de la mano y la punta cae hacia la nariz. Lleva un filete en `--fondo`.
+- **La mosca:** `mosca.svg`, el recorte de siempre con el gorro de la marca puesto.
 - **Qué no cambia:** favicon, iconos, tarjetas para compartir y redes. La marca de siempre es la coronada.
 
 Las imprime `scripts/generar-logo.py`.

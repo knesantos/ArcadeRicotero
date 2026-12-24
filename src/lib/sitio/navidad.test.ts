@@ -40,5 +40,5 @@ test('cada marca de temporada existe y calza en la caja de la de siempre', () =>
     assert.ok(css.includes(`/marca/navidad/${archivo}`), `navidad.css no usa ${archivo}`);
     assert.equal(caja(`public/marca/navidad/${archivo}`), caja(`public/marca/${archivo}`), archivo);
   }
-  assert.ok(existsSync('public/marca/navidad/gorro-encadenado.svg'));
+  for (const archivo of ['gorro-encadenado.svg', 'mosca.svg']) assert.ok(existsSync(`public/marca/navidad/${archivo}`), archivo);
 });
