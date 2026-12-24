@@ -24,10 +24,12 @@ import {
   puntosDe,
   sortear,
   TIEMPOS,
-  type Bicho,
+  MAZOS,
+  type Carta,
+  type Mazo,
   type Ronda,
 } from '../lib/impostor/reglas.ts';
-import { abrirMemoria, guardadoDelAparato, recientes } from '../lib/memoria.ts';
+import { abrirMemoria, guardadoDelAparato, recientes, type Memoria } from '../lib/memoria.ts';
 
 const CLAVE_MESA = 'arcade.impostor.mesa';
 const ANTIFAZ = '/arte/muneco-antifaz.png';
@@ -37,12 +39,18 @@ const inicio = $('inicio');
 const formulario = $<HTMLFormElement>('quienes');
 const partida = $('partida');
 
-const bichos = JSON.parse($('bichos').textContent ?? '[]') as Bicho[];
+const cartas = JSON.parse($('mazos').textContent!) as Record<Mazo, Carta[]>;
 const guardado = guardadoDelAparato();
-const memoria = abrirMemoria('impostor', guardado);
+/** Cada mazo se acuerda de lo suyo: jugar con temas no gasta bichos. */
+const memorias: Record<Mazo, Memoria> = {
+  bichos: abrirMemoria('impostor', guardado),
+  temas: abrirMemoria('impostor-temas', guardado),
+  discos: abrirMemoria('impostor-discos', guardado),
+};
 
 /** Lo que quedó escrito en cada renglón de la portada; vacío es "Jugador N". */
 let escritos: string[] = Array(4).fill('');
+let mazo: Mazo = 'bichos';
 let nombres: string[] = [];
 let puntos: number[] = [];
 let ronda: Ronda;
@@ -139,9 +147,21 @@ function armarPortada(): void {
     lista.append(fila);
   });
 
-  const piezas: Node[] = [el('h2', 'impostor-rotulo', PORTADA.quienes), lista];
+  const elegir = el('fieldset', 'impostor-mazos', el('legend', 'impostor-rotulo', PORTADA.mazo));
+  for (const m of MAZOS) {
+    const radio = el('input');
+    radio.type = 'radio';
+    radio.name = 'mazo';
+    radio.value = m;
+    radio.checked = m === mazo;
+    radio.addEventListener('change', () => (mazo = m));
+    elegir.append(el('label', 'impostor-mazo', radio, PORTADA.mazos[m]));
+  }
+
+  const piezas: Node[] = [elegir, el('h2', 'impostor-rotulo', PORTADA.quienes), lista];
+  const pie = el('div', 'impostor-pie');
   if (escritos.length < MAXIMO) {
-    piezas.push(
+    pie.append(
       boton(PORTADA.sumar, 'secundario', () => {
         escritos.push('');
         armarPortada();
@@ -151,7 +171,8 @@ function armarPortada(): void {
   }
   const repartir = el('button', 'primario', PORTADA.boton);
   repartir.type = 'submit';
-  formulario.replaceChildren(...piezas, repartir);
+  pie.append(repartir);
+  formulario.replaceChildren(...piezas, pie);
 }
 
 formulario.addEventListener('submit', (e) => {
@@ -168,7 +189,7 @@ formulario.addEventListener('submit', (e) => {
 
 function guardarMesa(): void {
   try {
-    guardado?.setItem(CLAVE_MESA, JSON.stringify({ escritos, nombres, puntos }));
+    guardado?.setItem(CLAVE_MESA, JSON.stringify({ mazo, escritos, nombres, puntos }));
   } catch {
     // Sin dónde guardar, dura lo que dure la página.
   }
@@ -177,6 +198,7 @@ function guardarMesa(): void {
 function recordarMesa(): void {
   try {
     const m = JSON.parse(guardado?.getItem(CLAVE_MESA) ?? 'null');
+    if (MAZOS.includes(m?.mazo)) mazo = m.mazo;
     const textos = (x: unknown): x is string[] => Array.isArray(x) && x.every((s) => typeof s === 'string');
     if (!textos(m?.escritos) || m.escritos.length < MINIMO || m.escritos.length > MAXIMO) return;
     escritos = m.escritos;
@@ -192,8 +214,8 @@ function recordarMesa(): void {
 /* ---- El reparto ---- */
 
 function nuevaRonda(): void {
-  ronda = sortear(bichos, nombres.length, recientes(bichos, memoria.vistos(), (b) => b.id));
-  memoria.anotar(ronda.secreto.id);
+  ronda = sortear(cartas[mazo], nombres.length, recientes(cartas[mazo], memorias[mazo].vistos(), (c) => c.id));
+  memorias[mazo].anotar(ronda.secreto.id);
   // Los nueve y el antifaz se bajan ya: una tarjeta que aparece tarde también delata.
   for (const src of [...ronda.mesa.map((b) => b.src), ANTIFAZ]) new Image().src = src;
   const repartirA = (i: number): void => (i < nombres.length ? pase(i, () => repartirA(i + 1)) : mesa());
@@ -248,7 +270,7 @@ function tarjeta(i: number, despues: () => void): void {
         el('p', 'impostor-sello', REPARTO.sello),
         el('div', 'impostor-marco', dibujo),
         el('h2', 'impostor-nombre', esImpostor ? REPARTO.impostor : ronda.secreto.nombre),
-        el('p', 'impostor-pista', esImpostor ? REPARTO.disimula : REPARTO.bicho),
+        el('p', 'impostor-pista', esImpostor ? REPARTO.disimula : REPARTO.recorda),
       ),
       cierra,
     ),
@@ -260,9 +282,9 @@ function tarjeta(i: number, despues: () => void): void {
 
 /* ---- La mesa ---- */
 
-function losNueve(alElegir?: (b: Bicho) => void): HTMLUListElement {
+function losNueve(alElegir?: (c: Carta) => void): HTMLUListElement {
   const lista = el('ul', 'impostor-mesa');
-  lista.setAttribute('aria-label', MESA.bichos);
+  lista.setAttribute('aria-label', MESA.nueve);
   for (const b of ronda.mesa) {
     const img = el('img', 'impostor-ficha-dibujo');
     img.src = b.src;
@@ -282,7 +304,7 @@ function laRonda(alElegir: (i: number) => void): HTMLDivElement {
 function mesa(): void {
   pintar(
     titulo(MESA.arranca(nombres[ronda.arranca]!)),
-    el('p', 'impostor-tenue', MESA.como),
+    el('p', 'impostor-tenue', MESA.como[mazo]),
     losNueve(),
     boton(MESA.senalen, 'primario', senalar),
     boton(MESA.olvido, 'secundario', olvido),
@@ -313,11 +335,11 @@ function senalar(): void {
   );
 }
 
-/** Lo cazaron, y le queda una: elegir el bicho de la mesa. */
+/** Lo cazaron, y le queda una: elegir la carta de la mesa. */
 function ultima(): void {
   pintar(
     titulo(FINAL.era(nombres[ronda.impostor]!)),
-    el('p', 'impostor-tenue', FINAL.ultima),
+    el('p', 'impostor-tenue', FINAL.ultima[mazo]),
     losNueve((b) => cerrar(ronda.impostor, b.id)),
   );
 }
@@ -348,7 +370,7 @@ function cerrar(senalado: number, dijo?: string): void {
     el(
       'div',
       'impostor-tarjeta',
-      el('p', 'impostor-sello', FINAL.bicho),
+      el('p', 'impostor-sello', FINAL.carta[mazo]),
       el('div', 'impostor-marco', dibujo),
       el('p', 'impostor-nombre', ronda.secreto.nombre),
     ),

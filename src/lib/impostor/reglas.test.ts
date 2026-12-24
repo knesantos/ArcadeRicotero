@@ -1,7 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readdirSync } from 'node:fs';
-import { bichosDelSitio } from './bichos.ts';
+import { recientes } from '../memoria.ts';
+import { mazosDelSitio } from './mazos.ts';
 import { EN_LA_MESA, finalDe, MAXIMO, MINIMO, nombrar, puntosDe, sortear, type Ronda } from './reglas.ts';
 
 /** Azar con semilla: el test da lo mismo siempre. */
@@ -14,13 +15,33 @@ function semilla(s: number): () => number {
   };
 }
 
-const bichos = bichosDelSitio();
+const { bichos, temas, discos } = mazosDelSitio();
 const nada = new Set<string>();
 
 test('cada bicho del juego tiene nombre y retrato impreso, y no sobra ninguno', () => {
   assert.ok(bichos.length >= 80, `quedan ${bichos.length}`);
   for (const b of bichos) assert.ok(b.nombre && existsSync(`public${b.src}`), b.id);
   assert.equal(readdirSync('public/impostor').length, bichos.length);
+});
+
+test('cada tema tiene título y tapa, y no hay dos iguales en la mesa', () => {
+  assert.ok(temas.length >= 100, `quedan ${temas.length}`);
+  for (const t of temas) assert.ok(t.nombre && existsSync(`public${t.src}`), t.id);
+  assert.equal(new Set(temas.map((t) => t.nombre.toLowerCase())).size, temas.length);
+});
+
+test('con diez discos la mesa se llena y el último no vuelve enseguida', () => {
+  assert.equal(discos.length, 10);
+  for (const d of discos) assert.ok(d.nombre && existsSync(`public${d.src}`), d.id);
+  const azar = semilla(5);
+  let vistos: string[] = [];
+  for (let i = 0; i < 300; i++) {
+    const r = sortear(discos, 4, recientes(discos, vistos, (d) => d.id), azar);
+    assert.equal(new Set(r.mesa.map((d) => d.id)).size, EN_LA_MESA);
+    assert.ok(r.mesa.every((d) => d.id !== vistos.at(-1)));
+    vistos = [...vistos.filter((v) => v !== r.secreto.id), r.secreto.id];
+  }
+  assert.equal(vistos.length, 10, 'en 300 rondas salen los diez');
 });
 
 test('la mesa tiene nueve distintos y el secreto es uno de ellos', () => {

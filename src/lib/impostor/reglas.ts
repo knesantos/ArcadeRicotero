@@ -1,22 +1,26 @@
 /**
  * Las reglas de "El impostor" (`D-120`): un teléfono, de tres a ocho personas, sin red.
  *
- * Todos ven el mismo bicho menos uno. Después cada cual tira una palabra y señalan a quien creen
+ * Todos ven la misma carta (un bicho, un tema o un disco) menos uno. Después cada cual tira una palabra y señalan a quien creen
  * que no lo vio. Es puro: el azar entra por parámetro y lo prueba `reglas.test.ts`.
  *
  * **La mesa de nueve** es la respuesta a dos problemas. Al que se olvidó del dibujo le alcanza con
  * mirar la mesa, donde está el suyo con ocho más; y el impostor, que mira la misma mesa, tiene con
  * qué disimular. Lo único que él no sabe es cuál de los nueve es.
  */
-export interface Bicho {
+/** Con qué se juega: los bichos del bestiario, los temas del cancionero o los diez discos. */
+export const MAZOS = ['bichos', 'temas', 'discos'] as const;
+export type Mazo = (typeof MAZOS)[number];
+
+export interface Carta {
   readonly id: string;
   readonly nombre: string;
   readonly src: string;
 }
 
 export interface Ronda {
-  readonly mesa: readonly Bicho[];
-  readonly secreto: Bicho;
+  readonly mesa: readonly Carta[];
+  readonly secreto: Carta;
   /** El lugar en la ronda de quien no lo ve. */
   readonly impostor: number;
   /** Quién tira la primera palabra. Puede ser el impostor: si nunca lo fuera, delataría. */
@@ -58,16 +62,17 @@ function mezclar<T>(cosas: readonly T[], azar: Azar): T[] {
 
 /**
  * Sortea una ronda. `gastados` son los secretos que salieron hace poco, y no entran **ni a la
- * mesa**: si estuvieran de relleno, el impostor con memoria los descartaría.
+ * mesa**: si estuvieran de relleno, el impostor con memoria los descartaría. Vienen del más nuevo al
+ * más viejo, y quedan afuera los que se pueda sin que falten nueve: con diez discos, el último.
  */
 export function sortear(
-  bichos: readonly Bicho[],
+  cartas: readonly Carta[],
   jugadores: number,
   gastados: ReadonlySet<string>,
   azar: Azar = Math.random,
 ): Ronda {
-  const frescos = bichos.filter((b) => !gastados.has(b.id));
-  const mesa = mezclar(frescos.length >= EN_LA_MESA ? frescos : bichos, azar).slice(0, EN_LA_MESA);
+  const afuera = new Set([...gastados].slice(0, Math.max(0, cartas.length - EN_LA_MESA)));
+  const mesa = mezclar(cartas.filter((c) => !afuera.has(c.id)), azar).slice(0, EN_LA_MESA);
   return {
     mesa,
     secreto: mesa[entero(mesa.length, azar)]!,
@@ -76,7 +81,7 @@ export function sortear(
   };
 }
 
-/** Cómo terminó: se escapó, lo cazaron, o lo cazaron y sacó el bicho igual. */
+/** Cómo terminó: se escapó, lo cazaron, o lo cazaron y sacó la carta igual. */
 export type Final = 'escapo' | 'cazado' | 'robo';
 
 export function finalDe(ronda: Ronda, senalado: number, dijo?: string): Final {
@@ -84,7 +89,7 @@ export function finalDe(ronda: Ronda, senalado: number, dijo?: string): Final {
   return dijo === ronda.secreto.id ? 'robo' : 'cazado';
 }
 
-/** Lo que suma cada uno: escaparse vale 2, sacar el bicho cazado vale 1, y cazarlo, 1 al resto. */
+/** Lo que suma cada uno: escaparse vale 2, sacar la carta cazado vale 1, y cazarlo, 1 al resto. */
 export function puntosDe(final: Final, impostor: number, jugadores: number): number[] {
   return Array.from({ length: jugadores }, (_, i) => {
     if (i === impostor) return final === 'escapo' ? 2 : final === 'robo' ? 1 : 0;

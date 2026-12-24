@@ -1,10 +1,10 @@
 ---
 /**
  * "El impostor" (`D-120`). El primer juego pensado para la ronda: un teléfono que va de mano en
- * mano, todos ven el mismo bicho del bestiario menos uno, y hay que sacar quién no lo vio.
+ * mano, todos ven el mismo bicho, tema o disco menos uno, y hay que sacar quién no lo vio.
  *
- * Las reglas viven en `lib/impostor/reglas.ts` y la pantalla la arma la isla. Los bichos viajan con
- * la ruta entera de su retrato, así "Bajá los juegos" (`D-100`) los encuentra y se juega sin señal.
+ * Las reglas viven en `lib/impostor/reglas.ts` y la pantalla la arma la isla. Las cartas viajan con
+ * la ruta entera de su imagen, así "Bajá los juegos" (`D-100`) los encuentra y se juega sin señal.
  */
 import '../../styles/tokens.css';
 import '../../styles/juego.css';
@@ -17,7 +17,7 @@ import Caratula from '../../components/Caratula.astro';
 import { caratulaDe, tapasConCaratula } from '../../lib/sitio/caratula.ts';
 import { PORTAL } from '../../lib/sitio/copy.ts';
 import { CASETE, PORTADA } from '../../lib/impostor/copy.ts';
-import { bichosDelSitio } from '../../lib/impostor/bichos.ts';
+import { mazosDelSitio } from '../../lib/impostor/mazos.ts';
 
 const caratula = caratulaDe('/juegos/el-impostor/');
 const TITULO = `${CASETE.titulo} — Fichín Ricotero`;
@@ -50,7 +50,7 @@ const TITULO = `${CASETE.titulo} — Fichín Ricotero`;
 
     <PieImprenta disco="un-baion-para-el-ojo-idiota" tapas={tapasConCaratula([], caratula)} />
 
-    <script type="application/json" id="bichos" set:html={JSON.stringify(bichosDelSitio())} />
+    <script type="application/json" id="mazos" set:html={JSON.stringify(mazosDelSitio())} />
     <script>
       import '../../scripts/partida-impostor.ts';
     </script>

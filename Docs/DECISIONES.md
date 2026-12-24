@@ -9428,6 +9428,12 @@ partida (`BR-01`), y nada sale del teléfono.
 7. **Juegan 91 de los 122 bichos:** los que tienen retrato en su ficha. Los imprime `scripts/imprimir-impostor.mjs` en
    `public/impostor/`; un títere nuevo entra volviendo a correrlo.
 
+8. **Tres mazos: bichos, temas o discos** (sumados el mismo día). Pedido del usuario, textual: *"que el impostor pueda ser de
+   bestiario o de temas directamente"* y *"o con albumes que se pueda jugar tambien"*. Se elige en la portada. Los 104 temas salen del cancionero y llevan la tapa de su
+   disco, que comparten entre 8 y 12 temas: ayuda a ubicarse y no canta cuál es. Los discos son los
+   diez: la mesa muestra nueve y deja afuera el de la ronda anterior. Con temas y discos tampoco vale decir una palabra
+   del título. Cada mazo se acuerda por separado de lo que ya salió, y la tabla de la noche sigue al cambiar de mazo.
+
 **Descartado:** mostrar el bicho mientras se mantiene apretado (cada uno mira un tiempo distinto) y decirle al impostor
 un bicho parecido en vez de avisarle (el que no conoce la banda no se entera de que es él).
 

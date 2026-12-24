@@ -41,6 +41,7 @@
 
 .juego-impostor .impostor-lista {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--espacio-1);
   margin: 0;
   padding: 0;
@@ -80,6 +81,57 @@
   font-size: 1rem;
 }
 
+/* El redondel del sistema marca cuál va: no depende del color. */
+.juego-impostor .impostor-mazos {
+  display: grid;
+  /* Los tres en fila desde 360 px; en un teléfono más angosto baja uno. */
+  grid-template-columns: repeat(auto-fit, minmax(6.25rem, 1fr));
+  gap: var(--espacio-1);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.juego-impostor .impostor-mazo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: var(--toque-min);
+  padding: 0 0.4rem;
+  border: var(--linea) solid var(--borde);
+  border-radius: var(--radio);
+  font-weight: 700;
+}
+
+.juego-impostor .impostor-mazo:has(:checked) {
+  border-color: var(--tinta-disco);
+}
+
+.juego-impostor .impostor-mazo input {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+  accent-color: var(--tinta-disco);
+}
+
+/* Los dos botones van juntos y pegados al borde de abajo: con ocho en la lista, «Repartí» sigue a
+   mano sin bajar. */
+.juego-impostor .impostor-pie {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  gap: var(--espacio-1);
+  padding: var(--espacio-1) 0;
+  background: var(--fondo);
+}
+
+.juego-impostor .impostor-pie > button {
+  flex: 1;
+  width: auto;
+  margin: 0;
+}
+
 /* ---- El reparto ---- */
 
 .juego-impostor .impostor-centro {
@@ -99,9 +151,9 @@
 
 .juego-impostor .impostor-tarjeta {
   display: grid;
-  /* El renglón del nombre mide siempre tres líneas: si el largo estirara la tarjeta, la tarjeta
-     corta sería la del impostor. */
-  grid-template-rows: auto auto 4.5rem auto;
+  /* El renglón del nombre mide siempre cuatro líneas: si el largo estirara la tarjeta, la tarjeta
+     corta sería la del impostor. El más largo es un tema, el del Capitán Buscapina. */
+  grid-template-rows: auto auto 6rem auto;
   align-items: center;
   justify-items: center;
   width: min(100%, 20rem);
