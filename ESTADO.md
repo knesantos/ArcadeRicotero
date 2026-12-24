@@ -9,9 +9,15 @@
 
 > ## 🎅 LOS GORROS DE NAVIDAD (2026-12-24) — `D-123`, `T-565`
 >
-> En la rama `claude/navidad-93da22`, **sin integrar** (PR #144). La marca lleva un gorro en vez de la corona y el encadenado de la
-> portada lleva otro, que pasa por detrás de la mano; la mosca tiene el suyo. Se apagan solos el 7 de enero de 2027. Para probar:
-> `?navidad=si` y `?navidad=no`. Falta pegarlo en el lienzo (`Docs/SUGERENCIAS/lienzo-los-gorros-de-navidad.md`).
+> En la rama `claude/navidad-93da22`, **sin integrar** (PR #144). La marca lleva un gorro en vez de la corona y la mosca de la
+> portada lleva el suyo. El encadenado va sin gorro, por pedido del usuario. Se apagan solos el 7 de enero de 2027. Para
+> probar: `?navidad=si` y `?navidad=no`. Falta pegarlo en el lienzo (`Docs/SUGERENCIAS/lienzo-los-gorros-de-navidad.md`).
+
+> ## ⏱️ SPEED INSIGHTS, LA GRATIS (2026-12-24) — `D-122`
+>
+> El sitio mide qué tan rápido le anda a la gente, con `@vercel/speed-insights` en la isla de la analítica. Mide todas las
+> visitas; el cupo gratis es de 10.000 eventos cada 30 días y, si se pasa, deja de medir sin cobrar. Rama
+> `worktree-speed-insights`, integrada a `main` por su PR. Los números aparecen en el tablero de Vercel después de publicar.
 
 > ## 🏷️ RELEASE v1.1.0: TOXI TAXI Y ALIEN DUCE INVADERS (2026-12-22)
 >

@@ -1,5 +1,5 @@
 /**
- * Los gorros de Navidad (`D-122`): cuándo se ven.
+ * Los gorros de Navidad (`D-123`): cuándo se ven.
  *
  * La temporada se prende y se apaga sola en el navegador, sin otro deploy: desde el 24 de
  * diciembre de 2026 hasta el 6 de enero de 2027 inclusive, hora de Argentina, mire quien mire.

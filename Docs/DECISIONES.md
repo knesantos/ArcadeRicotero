@@ -9377,20 +9377,42 @@ misma proporción. Ningún tema sale del pozo. No se tocó ningún texto.
 
 ---
 
+## D-122 — Entra Speed Insights, la gratis: qué tan rápido le anda el sitio a la gente
+
+- **Fecha:** 2026-12-24
+- **Estado:** activa. Pedido del usuario: *"Se pueden activar las speed insigths gratis? no las plus solo las normales?"*
+  y, con la respuesta a la vista, *"Agregalo"*, midiendo todas las visitas.
+- **Consume:** `D-15`, `D-56`, `ADR-08.7`. **Reemplaza** la parte de `D-15` que dejaba Speed Insights sin activar.
+- **Qué se decide:** `@vercel/speed-insights` (pineado exacto, 2.1.1) entra por la isla de `D-56`,
+  `src/scripts/analitica.ts`, en todas las pantallas y solo en el sitio publicado. Va por isla y no con el componente
+  del paquete por las mismas razones de `D-56`. Es el tercer miembro de `PAQUETES_DE_CLIENTE`.
+- **Qué da la gratis** ([documentación de Vercel](https://vercel.com/docs/speed-insights/limits-and-pricing), leída el
+  2026-12-24): un puntaje general (Real Experience Score) de las últimas 24 horas o 7 días, y el conteo por página de
+  las que dan bien o a mejorar. El detalle por métrica y las páginas que dan mal son de Plus, que es paga y no se activa.
+- **El cupo:** 10.000 eventos cada 30 días, compartidos por los proyectos gratis del equipo. Si se pasa, Vercel deja de
+  medir al menos 14 días; el sitio sigue andando y no se cobra nada.
+- **No sigue el recorte de la analítica,** que desde el 2026-12-19 mide una de cada diez vistas porque cada una se
+  cobra: acá no hay cobro, y el usuario eligió medir todas.
+- **Si el cupo queda chico:** se baja `sampleRate` en la isla, que mide solo una parte de las visitas.
+- **En `astro preview`** la consola avisa que no encuentra `/_vercel/speed-insights/script.js`, igual que con `D-56`.
+
+---
+
 ## D-123 — Los gorros de Navidad, y se sacan solos después de Reyes
 
 - **Fecha:** 2026-12-24.
-- **Estado:** activa. Pedido del usuario: *"navidad argentina, nada de nieve ni cosas asi, yo le pondria un gorrito al de
-  oktubre y cambiaria la corona del logo por un gorrito navideño nada mas"*. Y sobre el encadenado: *"que el de el tipo de
-  oktubre sea diferente y pase por detras de la mano"*. Después sumó la mosca: *"ponele un gorrito a la mosca"*.
-- **Qué se decide:** en temporada la marca lleva un gorro en vez de la corona, y el encadenado de la portada lleva otro,
-  encajado en la frente, que pasa por detrás de la mano. La mosca de la portada lleva el suyo impreso en la misma imagen,
-  así la sigue cuando vuela. Nada más: ni textos, ni nieve, ni luces, ni movimiento.
+- **Estado:** activa. Pedido del usuario: *"navidad argentina, nada de nieve ni cosas asi [...] cambiaria la corona del logo
+  por un gorrito navideño nada mas"*, y después *"ponele un gorrito a la mosca"*.
+- **Qué se decide:** en temporada la marca lleva un gorro en vez de la corona, y la mosca de la portada lleva el suyo. Nada
+  más: ni textos, ni nieve, ni luces, ni movimiento nuevo.
+- **El encadenado de *Oktubre* va sin gorro.** Estaba en el pedido; el usuario vio las pruebas y lo sacó: *"na oktubre va sin
+  gorrito"*.
 - **Cuándo:** del 24 de diciembre de 2026 al 6 de enero de 2027 inclusive, hora de Argentina. Lo decide el navegador en
   `src/lib/sitio/navidad.ts`, antes del primer cuadro. `?navidad=si` y `?navidad=no` lo fuerzan. Sin JavaScript, corona.
-- **Cómo:** `Cabeza.astro` pone `data-navidad` y `src/styles/navidad.css` cambia la imagen de la marca por su ruta. Ninguna
-  página de juego se toca, y un juego nuevo toma el gorro solo. Los dibujos los imprime `scripts/generar-logo.py` en
-  `public/marca/navidad/`; los originales no cambian.
+- **Cómo:** `Cabeza.astro` pone `data-navidad` y `src/styles/navidad.css` cambia cada imagen por su ruta. Ninguna página de
+  juego se toca, y un juego nuevo toma el gorro solo. Los dibujos los imprime `scripts/generar-logo.py` en
+  `public/marca/navidad/`; los originales no cambian. El gorro de la mosca va impreso con ella, así la sigue cuando vuela, y
+  sus tonos de luz y sombra se mezclan de los tokens.
 - **Qué queda con la corona:** el favicon, los iconos, `tarjeta.png`, las tarjetas para compartir y las redes.
-- **Número:** nació como `D-122`; pasó a `D-123` porque Speed Insights entró antes a `main` (2026-12-24).
+- **Número:** nació como `D-122`; pasó a `D-123` porque Speed Insights entró antes a `main`.
 - **Pendiente:** pegarlo en el lienzo (`Docs/SUGERENCIAS/lienzo-los-gorros-de-navidad.md`).

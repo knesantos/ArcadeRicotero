@@ -40,5 +40,7 @@ test('cada marca de temporada existe y calza en la caja de la de siempre', () =>
     assert.ok(css.includes(`/marca/navidad/${archivo}`), `navidad.css no usa ${archivo}`);
     assert.equal(caja(`public/marca/navidad/${archivo}`), caja(`public/marca/${archivo}`), archivo);
   }
-  for (const archivo of ['gorro-encadenado.svg', 'mosca.svg']) assert.ok(existsSync(`public/marca/navidad/${archivo}`), archivo);
+  // La mosca de temporada reemplaza al recorte por su ruta: si el recorte se muda, el gorro se pierde.
+  assert.ok(css.includes("[src='/arte/mosca.png']") && existsSync('public/arte/mosca.png'));
+  assert.ok(existsSync('public/marca/navidad/mosca.svg'));
 });

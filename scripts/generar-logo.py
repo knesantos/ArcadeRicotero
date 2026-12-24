@@ -11,12 +11,11 @@ Escribe en `public/marca/`:
   · fr-tinta.svg          — la marca a una tinta (`--fondo`), para apoyar sobre el papel
   · fr-papel.svg          — la marca a una tinta (`--papel`), para apoyar sobre una tapa o un color
 
-Y en `public/marca/navidad/`, las de la temporada (`D-122`), con las mismas cajas que las de arriba
+Y en `public/marca/navidad/`, las de la temporada (`D-123`), con las mismas cajas que las de arriba
 para que una reemplace a la otra sin mover nada:
 
   · fr.svg, fichin-ricotero.svg — la marca con el gorro en el lugar de la corona
   · fr-tinta.svg                — la misma, a una tinta (la medalla de la ficha de «Más o menos»)
-  · gorro-encadenado.svg        — el gorro solo, en la caja de `public/arte/oktubre-cadena.png`
   · mosca.svg                   — la mosca de la portada con el gorro puesto
 
 **Es un homenaje al PR coronado.** La composición es la del logo de la banda —la letra grande
@@ -142,7 +141,7 @@ def corona(tinta: str) -> str:
     return f'<path fill="{tinta}" fill-rule="evenodd" d="{CORONA}"/>'
 
 
-# ---------------------------------------------------------------- el gorro de Navidad (`D-122`)
+# ---------------------------------------------------------------- el gorro de Navidad (`D-123`)
 
 # Recortado como un estarcido: tres piezas de tinta plana con el fondo pasando entre ellas. El
 # origen es el centro del ribete; las medidas son las de la referencia, como la corona.
@@ -167,50 +166,47 @@ def gorro(pano: str, blanco: str, donde: str) -> str:
 EN_LA_MARCA = 'translate(955,475) rotate(-22)'
 
 
-# ---------------------------------------------------------------- el gorro del encadenado
-
-# Es otro gorro, no el de la marca (pedido del usuario: "que sea diferente y pase por detrás de la
-# mano"): alto, de paño con pliegues de gubia como la manga y peluche en copos, con la espalda metida
-# detrás del puño y la punta que cae por delante de la nariz. Las coordenadas son los píxeles de
-# `oktubre-cadena.png` por tres.
-# El borde del puño, la muñeca y la manga, con el filete de fondo incluido: de ahí a la derecha el
-# gorro queda tapado.
-BRAZO = 'M730,150L735,218L769,268C755,281 749,294 749,312L748,390L729,460L708,520H1164V150Z'
-ALTO_PANO = ('M596,384C594,340 598,306 612,276C590,264 562,272 536,304L484,280'
-             'C512,230 570,195 628,196C684,199 732,214 776,250L800,460L730,458C680,440 636,416 596,384Z')
-ALTO_PLIEGUES = ('M612,276C634,246 664,238 692,246C664,250 640,262 624,288Z'
-                 'M706,268C722,306 728,352 720,408C708,360 704,314 706,268Z'
-                 'M652,312C650,342 658,370 676,396C652,376 640,344 652,312Z')
-# Los copos: centro y radio de cada uno.
-ALTO_RIBETE = ((604, 384, 25), (630, 409, 25), (659, 430, 26), (690, 447, 26), (722, 459, 26), (752, 466, 26))
-ALTO_BORLA = ((490, 292, 25), (516, 302, 24), (504, 326, 24), (476, 320, 23), (468, 299, 21), (497, 308, 26))
-
-
-def copos(circulos: tuple, tinta: str, crece: int = 0) -> str:
-    return ''.join(f'<circle cx="{x}" cy="{y}" r="{r + crece}" fill="{tinta}"/>' for x, y, r in circulos)
-
-
-def gorro_encadenado() -> str:
-    return (f'<mask id="brazo" maskUnits="userSpaceOnUse" x="0" y="0" width="1164" height="909">'
-            f'<path fill="#fff" d="M0,0H1164V909H0Z"/><path fill="#000" d="{BRAZO}"/></mask>'
-            f'<g mask="url(#brazo)"><path fill="{ROJO}" stroke="{TINTA}" stroke-width="16" paint-order="stroke" d="{ALTO_PANO}"/>'
-            f'<path fill="{TINTA}" d="{ALTO_PLIEGUES}"/>'
-            + copos(ALTO_RIBETE, TINTA, 9) + copos(ALTO_RIBETE, PAPEL)
-            + copos(ALTO_BORLA, TINTA, 9) + copos(ALTO_BORLA, PAPEL) + '</g>')
-
-
 # ---------------------------------------------------------------- el gorro de la mosca
 
 # La mosca es un recorte de foto y vuela: el gorro va impreso con ella en un solo archivo, así la
-# sigue sin que nadie los sincronice. La caja es la de `mosca.png`.
+# sigue sin que nadie los sincronice. Es un dibujo propio, no el de la marca: tiene luz, sombra y
+# contorno oscuro como la foto, en tintas planas mezcladas de los mismos tokens. Va encajado entre
+# las dos patas de adelante, con la punta caída para el lado libre. Las coordenadas son las de
+# `mosca.png` llevada a 900 de ancho.
 MOSCA = RAIZ / 'public/arte/mosca.png'
-EN_LA_MOSCA = 'translate(73,34) rotate(36) scale(0.078)'
+MOSCA_PANO = 'M532,262C540,160 596,66 686,40C776,18 850,62 872,146L828,164C812,132 790,124 768,140C786,214 776,300 742,374C660,372 584,330 532,262Z'
+MOSCA_SOMBRA = ('M768,140C786,214 776,300 742,374C708,374 676,366 646,352C700,318 730,236 716,150'
+                'C742,96 800,84 846,96C860,110 868,126 872,146L828,164C812,132 790,124 768,140Z')
+MOSCA_LUZ = 'M562,262C568,184 606,112 664,76C634,128 612,192 610,282C592,280 576,272 562,262Z'
+MOSCA_PLIEGUE = 'M768,140C738,142 708,158 688,188C698,146 730,120 768,140Z'
+MOSCA_RIBETE = ((534, 262, 31), (562, 296, 33), (596, 325, 34), (634, 350, 35), (674, 368, 34), (712, 380, 33), (746, 382, 29))
+MOSCA_BORLA = ((844, 178, 38), (868, 178, 21), (856, 199, 21), (832, 199, 21), (820, 178, 21), (832, 157, 21), (856, 157, 21))
+
+
+def mezcla(a: str, b: str, parte: float) -> str:
+    """El tono de `a` con esa parte de `b`: así no entra ningún color que no salga de los tokens."""
+    canal = lambda i: round(int(a[i:i + 2], 16) * (1 - parte) + int(b[i:i + 2], 16) * parte)
+    return f'#{canal(1):02x}{canal(3):02x}{canal(5):02x}'
+
+
+def copos(circulos: tuple, tinta: str, crece: float = 0, corre: tuple = (0, 0)) -> str:
+    return ''.join(f'<circle cx="{x + corre[0]}" cy="{y + corre[1]}" r="{r + crece:g}" fill="{tinta}"/>' for x, y, r in circulos)
+
+
+def peluche(circulos: tuple) -> str:
+    """Tres pasadas: el contorno, el lado de la sombra y el de la luz."""
+    return copos(circulos, TINTA, 9) + copos(circulos, mezcla(PAPEL, TINTA, 0.42)) + copos(circulos, PAPEL, -7, (-5, -6))
 
 
 def mosca_con_gorro() -> str:
     foto = base64.b64encode(MOSCA.read_bytes()).decode()
     return (f'<image width="103" height="111" href="data:image/png;base64,{foto}"/>'
-            + gorro(ROJO, PAPEL, EN_LA_MOSCA))
+            f'<g transform="scale({103 / 900:.5f})">'
+            f'<path fill="{mezcla(ROJO, TINTA, 0.12)}" stroke="{TINTA}" stroke-width="18" stroke-linejoin="round" paint-order="stroke" d="{MOSCA_PANO}"/>'
+            f'<path fill="{mezcla(ROJO, TINTA, 0.48)}" d="{MOSCA_SOMBRA}"/>'
+            f'<path fill="{mezcla(ROJO, PAPEL, 0.28)}" d="{MOSCA_LUZ}"/>'
+            f'<path fill="{TINTA}" d="{MOSCA_PLIEGUE}"/>'
+            + peluche(MOSCA_RIBETE) + peluche(MOSCA_BORLA) + '</g>')
 
 
 # ---------------------------------------------------------------- las letras
@@ -281,7 +277,6 @@ def main() -> None:
         'navidad/fr.svg': svg(ISOTIPO, marca_navidad()),
         'navidad/fichin-ricotero.svg': svg(COMPLETO, marca_navidad() + nombre(ROJO)),
         'navidad/fr-tinta.svg': svg(ISOTIPO, gorro(TINTA, TINTA, EN_LA_MARCA) + letra('F', TINTA) + letra('R', TINTA)),
-        'navidad/gorro-encadenado.svg': svg((0, 0, 1164, 909), gorro_encadenado()),
         'navidad/mosca.svg': svg((0, 0, 103, 111), mosca_con_gorro()),
     }
     for archivo, texto in salidas.items():
