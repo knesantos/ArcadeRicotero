@@ -7,6 +7,12 @@
 
 **Última actualización:** 2026-12-24
 
+> ## 🎅 LOS GORROS DE NAVIDAD (2026-12-24) — `D-123`, `T-565`
+>
+> En la rama `claude/navidad-93da22`, **sin integrar** (PR #144). La marca lleva un gorro en vez de la corona y la mosca de la
+> portada lleva el suyo. El encadenado va sin gorro, por pedido del usuario. Se apagan solos el 7 de enero de 2027. Para
+> probar: `?navidad=si` y `?navidad=no`. Falta pegarlo en el lienzo (`Docs/SUGERENCIAS/lienzo-los-gorros-de-navidad.md`).
+
 > ## 🎁 RELEASE v1.2.0, DE REGALO DE NAVIDAD: ARMADO, SIN PUBLICAR (2026-12-24)
 >
 > Pedido del usuario para la noche del 24: los modos nuevos, el pacman, la página un poco navideña y **todas** las mejoras
