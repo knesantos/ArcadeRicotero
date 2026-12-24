@@ -9,11 +9,11 @@
 
 > ## 🎅 LOS GORROS DE NAVIDAD (2026-12-24) — `D-123`, `T-565`
 >
-> En la rama `claude/navidad-93da22`, **sin integrar** (PR #144). La marca lleva un gorro en vez de la corona y la mosca de la
+> Integrado con la v1.2.0 (PR #145). La marca lleva un gorro en vez de la corona y la mosca de la
 > portada lleva el suyo. El encadenado va sin gorro, por pedido del usuario. Se apagan solos el 7 de enero de 2027. Para
 > probar: `?navidad=si` y `?navidad=no`. Falta pegarlo en el lienzo (`Docs/SUGERENCIAS/lienzo-los-gorros-de-navidad.md`).
 
-> ## 🎁 RELEASE v1.2.0, DE REGALO DE NAVIDAD: ARMADO, SIN PUBLICAR (2026-12-24)
+> ## 🎁 RELEASE v1.2.0, DE REGALO DE NAVIDAD: PUBLICADO (2026-12-24)
 >
 > Pedido del usuario para la noche del 24: los modos nuevos, el pacman, la página un poco navideña y **todas** las mejoras
 > de repetición y bancos de preguntas. Rama `release/v1.2.0`.
@@ -21,11 +21,12 @@
 > - **Adentro:** PR #140 (pacman, `D-119`), #141 (`D-111` a `D-118`), #139 (El impostor, `D-120`), #142 (cinco modos,
 >   `D-121`) y `main` con Speed Insights (`D-122`).
 > - **También adentro:** los gorros (PR #144, `D-123`) y las paredes lisas del pacman (`bbfc395`).
-> - **Falta:** el OK del usuario para fusionar el PR #145, el tag `v1.2.0` y las notas. Nadie lo probó en un
->   teléfono de verdad.
+> - **Publicado el 24 a las 20:40**, con el «publicá» del usuario: PR #145 fusionado (`838ffd1`), tag y versión `v1.2.0` en
+>   GitHub. En el sitio publicado se abrieron las 18 páginas principales a 375 px: sin errores ni desborde.
+> - **Sin probar:** en un teléfono de verdad, en Safari ni en Firefox.
 > - **Los tramos de Toxi Taxi no van** salvo que el usuario lo diga: están sin commitear en `claude/bold-kare-bee405`.
 > - **Reel `DIF-40`:** el drácula con gorro trae el regalo. El guion es `scripts/reels/regalo.mjs` y el posteo está en el
->   calendario como borrador para las 19 del 24, junto con el release (pedido del usuario). En el Drive: `Por salir/Te trajimos un regalo · 24-12`.
+>   calendario como borrador: lo sube el usuario a mano, porque no hay clave de Buffer. En el Drive: `Por salir/Te trajimos un regalo · 24-12`.
 > - **Queda afuera el #130** (la tabla de los diez mejores): espera la cuenta de Cloudflare del usuario.
 > - **Nada de «Por fuera de la banda»** (el usuario: *"todavia no lo sumamos"*): `SALE_POR_FUERA`, en
 >   `src/lib/tema/por-fuera.ts`, está en `false`. Saca el nivel de «Adiviná el tema» y 24 preguntas de discos solistas de
@@ -39,8 +40,8 @@
 
 > ## 📼 «OTROS MODOS» EN «ADIVINÁ EL TEMA» (2026-12-24) — `D-121`, `T-564`
 >
-> Cinco variantes: Al revés, Dos a la vez, Picado, Pista por pista y Pasá el teléfono. **Sin integrar**, en la rama
-> `worktree-tema-variantes`.
+> Cinco variantes: Al revés, Dos a la vez, Picado, Pista por pista y Pasá el teléfono. Integrado con la v1.2.0
+> (PR #145).
 >
 > - **Cómo se llega:** un solo botón en la portada del juego, y una recomendación en el resultado al que saca los cuatro
 >   temas en menos de 45 segundos.
