@@ -7,6 +7,15 @@
 
 **Última actualización:** 2026-12-28
 
+> ## 🎸 LOS ACORDES, DIBUJADOS (2026-12-28) — `D-125`
+>
+> En Letras y acordes, tocar un acorde muestra cómo se hace, con hasta seis variantes. Rama `worktree-acordes-dibujados`,
+> **sin integrar**. Motor en `src/lib/cancionero/posiciones.ts`, dibujo en `diagrama.ts`, panel en `src/scripts/mano.ts`.
+> Probado en Edge sin ventana a 320, 375, acostado y PC. **Falta** probarlo en un celular de verdad con una guitarra.
+>
+> **Dato roto que apareció y no se tocó:** la ingesta leyó `RE` y `SOL` adentro de palabras, y hay renglones que dicen
+> «D PITE ESTRIBILLO» (repite) y «G  O DE GUITARRA» (solo de).
+
 > ## 🎂 SIN GORROS, Y DOS REELS (2026-12-28) — `D-124`, `DIF-41`, `DIF-42`
 >
 > Rama `aniversario`, integrada a `main` por su PR el 28/12, con el OK del usuario.

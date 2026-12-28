@@ -20,6 +20,7 @@ import * as bestiario from './bestiario/copy.ts';
 import * as bondi from './bondi/copy.ts';
 import * as taxi from './taxi/copy.ts';
 import * as impostor from './impostor/copy.ts';
+import * as cancionero from './cancionero/copy.ts';
 import * as invaders from './invaders/copy.ts';
 import * as savoy from './savoy/copy.ts';
 import * as sinConexion from './sin-conexion/copy.ts';
@@ -91,6 +92,8 @@ const MODULOS: ReadonlyArray<readonly [string, Record<string, unknown>]> = [
   ['taxi', taxi],
   // `D-120`, "El impostor". Entra con el juego, por la misma lección.
   ['impostor', impostor],
+  // `D-125`, los acordes dibujados de Letras y acordes.
+  ['cancionero', cancionero],
   // `D-96`, "Alien Duce invaders": los textos de `CNT-43`.
   ['invaders', invaders],
   // `D-119`, "Un pacman en el Savoy". Entra con el juego, por la misma lección.

@@ -1,19 +1,23 @@
 /**
- * La isla de la ficha de un tema: transportar y bajar solo.
+ * La isla de la ficha de un tema: transportar, bajar solo y mostrar cómo se hace un acorde.
  *
- * Las dos cosas dependen de quién está mirando, así que no se pueden resolver en build:
+ * Las tres cosas dependen de quién está mirando, así que no se pueden resolver en build:
  *
  *  · **Transportar** existe porque el que canta no siempre llega al tono del disco.
  *    Un cancionero que obliga a cantar en el tono original le pide al que entra que
  *    tenga la voz del Indio, y eso es un molinete cerrado (`D-14`).
  *  · **Bajar solo** existe porque cuando estás tocando tenés las dos manos ocupadas.
  *    Es la función de autoscroll de cualquier cancionero que se use de verdad.
+ *  · **Tocar un acorde** abre la mano (`mano.ts`) con todas sus variantes (`D-125`).
  *
  * Si el JavaScript no carga, la página sigue sirviendo: la letra y los acordes ya están
  * en el HTML, en el tono del disco. La isla agrega, no habilita (`D-02`).
  */
 
-import { transportar, transportarTono, renglonDeAcordes, type Marca } from '../lib/cancionero/acordes.ts';
+import { acordesEnTexto, transportar, transportarTono, renglonDeAcordes, type Marca } from '../lib/cancionero/acordes.ts';
+import { fichaDeAcorde } from '../lib/cancionero/diagrama.ts';
+import { posicionesDe } from '../lib/cancionero/posiciones.ts';
+import { crearMano } from './mano.ts';
 
 const tema = document.querySelector<HTMLElement>('.tema');
 if (tema) {
@@ -22,25 +26,95 @@ if (tema) {
   // ---------------------------------------------------------------- transportar
 
   const renglones = [...tema.querySelectorAll<HTMLElement>('.renglon-acordes')];
-  const grilla = [...tema.querySelectorAll<HTMLElement>('.acordes-del-tema li')];
+  const grilla = [...tema.querySelectorAll<HTMLElement>('.acordes-del-tema li')].map((li) => ({
+    li,
+    original: li.querySelector<HTMLElement>('[data-acorde]')?.dataset.acorde ?? li.textContent ?? '',
+  }));
   const salidaSemitonos = tema.querySelector<HTMLElement>('[data-semitonos]');
   const salidaTono = tema.querySelector<HTMLElement>('[data-tono-actual]');
 
   let semitonos = 0;
+  /** El acorde abierto, con la cifra del disco: si se transporta, se mueve con el resto. */
+  let abierto: string | null = null;
+
+  const mano = crearMano(tema, () => {
+    abierto = null;
+    marcarAbierto();
+  });
+
+  /** Todas las apariciones del acorde abierto quedan marcadas: se ve dónde vuelve en el tema. */
+  function marcarAbierto(): void {
+    for (const b of tema!.querySelectorAll<HTMLElement>('button[data-acorde]')) {
+      b.setAttribute('aria-expanded', String(b.dataset.acorde === abierto));
+    }
+  }
+
+  /**
+   * El renglón de acordes con cada acorde tocable, contando los mismos espacios que en build.
+   *
+   * No entran en el orden del tabulador: un tema tiene sesenta y serían sesenta paradas para llegar
+   * al pie. Con el teclado se abren los mismos desde las fichas de arriba.
+   */
+  function pintarRenglon(renglon: HTMLElement, tonoAhora: string | null): void {
+    const marcas = (JSON.parse(renglon.dataset.marcas ?? '[]') as Marca[]).sort((a, b) => a[1] - b[1]);
+    const nodos = renglonDeAcordes(marcas, semitonos, tonoAhora).flatMap((c, i) => {
+      const hueco = ' '.repeat(c.hueco);
+      return [hueco, acordeSuelto(marcas[i]![0], c.acorde)];
+    });
+    renglon.replaceChildren(...nodos);
+  }
+
+  function acordeSuelto(original: string, acorde: string): Node {
+    if (posicionesDe(acorde).length === 0) return document.createTextNode(acorde);
+    const boton = document.createElement('button');
+    boton.type = 'button';
+    boton.className = 'acorde-suelto';
+    boton.dataset.acorde = original;
+    boton.tabIndex = -1;
+    boton.textContent = acorde;
+    return boton;
+  }
+
+  /**
+   * Los renglones donde el que transcribió escribió los acordes como texto (`D    G    RIFF`).
+   * También se tocan y se transportan: si no, medio tema queda en el tono viejo.
+   */
+  const escritos = [...tema.querySelectorAll<HTMLElement>('.renglon-anotacion, .renglon-letra')].flatMap((renglon) => {
+    const usados = grilla.map((g) => g.original);
+    const trozos = acordesEnTexto(renglon.textContent ?? '', usados, renglon.matches('.renglon-letra'));
+    return trozos ? [{ renglon, trozos }] : [];
+  });
+
+  function pintarEscritos(tonoAhora: string | null): void {
+    for (const { renglon, trozos } of escritos) {
+      // Un acorde que se alarga (`D` a `Eb`) le come un espacio al hueco que sigue, y al revés.
+      let corrido = 0;
+      renglon.replaceChildren(
+        ...trozos.map((t) => {
+          if (t.esAcorde) {
+            const acorde = transportar(t.texto, semitonos, tonoAhora);
+            corrido += acorde.length - t.texto.length;
+            return acordeSuelto(t.texto, acorde);
+          }
+          if (!/^\s+$/.test(t.texto)) return document.createTextNode(t.texto);
+          const largo = Math.max(1, t.texto.length - corrido);
+          corrido -= t.texto.length - largo;
+          return document.createTextNode(' '.repeat(largo));
+        }),
+      );
+    }
+  }
 
   function repintar(): void {
     const tonoAhora = transportarTono(tonoOriginal, semitonos);
 
-    for (const renglon of renglones) {
-      const marcas = JSON.parse(renglon.dataset.marcas ?? '[]') as Marca[];
-      renglon.textContent = renglonDeAcordes(marcas, semitonos, tonoAhora)
-        .map((c) => ' '.repeat(c.hueco) + c.acorde)
-        .join('');
+    for (const renglon of renglones) pintarRenglon(renglon, tonoAhora);
+    pintarEscritos(tonoAhora);
+    for (const { li, original } of grilla) {
+      li.innerHTML = fichaDeAcorde(original, transportar(original, semitonos, tonoAhora));
     }
-
-    for (const casilla of grilla) {
-      casilla.textContent = transportar(casilla.dataset.acorde ?? '', semitonos, tonoAhora);
-    }
+    marcarAbierto();
+    if (abierto) mano.mostrar(transportar(abierto, semitonos, tonoAhora));
 
     if (salidaSemitonos) {
       // El signo importa: "+2" y "-2" se leen de un vistazo, "2" no dice para dónde.
@@ -56,6 +130,21 @@ if (tema) {
       repintar();
     });
   }
+
+  repintar();
+
+  tema.addEventListener('click', (e) => {
+    const boton = (e.target as Element).closest<HTMLElement>('button[data-acorde]');
+    if (!boton) return;
+    const original = boton.dataset.acorde!;
+    if (original === abierto) {
+      mano.cerrar();
+      return;
+    }
+    abierto = original;
+    marcarAbierto();
+    mano.mostrar(transportar(original, semitonos, transportarTono(tonoOriginal, semitonos)), boton);
+  });
 
   // ---------------------------------------------------------------- bajar solo
 

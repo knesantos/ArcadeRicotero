@@ -9958,3 +9958,23 @@ a `contenido`, la pantalla a `experiencia` y la historia `US-` a `producto`.
 - **Qué queda:** los dibujos de `public/marca/navidad/` y su receta en `scripts/generar-logo.py`. Los usa el reel `DIF-40`
   y sirven para otro año.
 - **Para volver atrás:** revertir el commit de esta decisión.
+
+## D-125 — Los acordes se tocan, y muestran cómo se hacen
+
+- **Fecha:** 2026-12-28.
+- **Estado:** activa. Pedido del usuario: *"Agrega a las letras y acordes, imagenes de como hacer el acorde, de varias
+  formas […] que tocando las letras del acorde se muestre, es importante que se vea bien y se entienda"*.
+- **Qué se decide:** cada tema muestra arriba sus acordes dibujados, y tocar cualquiera, ahí o adentro de la letra, abre
+  «la mano»: un panel pegado abajo con hasta seis variantes una al lado de la otra. No tapa la letra ni pide cerrarse para
+  mirar otro acorde.
+- **Las posiciones se calculan** (`src/lib/cancionero/posiciones.ts`), no se copian de una tabla: así hay dibujo también
+  para lo transportado y para cifras como `Eb/Ab`. Va primero la forma de siempre; si lleva cejilla, después la más fácil;
+  las demás suben por el mástil. Son 87 cifras en los doce tonos, y `posiciones.test.ts` cuida que ninguna quede sin
+  dibujo, que suene a lo que dice y que se pueda tocar con cuatro dedos.
+- **Dos lecturas que siguen a cifraclub**, de donde salen casi todas: `C9` es la novena agregada, sin séptima, y `C°` es el
+  disminuido con séptima.
+- **De paso:** los acordes que la fuente escribió como texto (`D    G    RIFF`) ahora se tocan y se transportan; antes
+  quedaban en el tono viejo. El renglón de acordes sin JavaScript venía corrido un espacio, y ya no. El cancionero que se
+  descarga lleva los dibujos.
+- **Falta:** el visto de `experiencia`, y pegar el panel en el lienzo.
+- **Para volver atrás:** revertir el commit de esta decisión.

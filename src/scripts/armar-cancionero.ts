@@ -11,6 +11,8 @@
  */
 
 import { renglonDeAcordes, type Marca } from '../lib/cancionero/acordes.ts';
+import { diagrama } from '../lib/cancionero/diagrama.ts';
+import { posicionesDe } from '../lib/cancionero/posiciones.ts';
 import { tituloDelDisco } from '../lib/letra/discos.ts';
 
 interface LineaJson {
@@ -139,6 +141,15 @@ function cuerpoDeTema(tema: TemaJson): string {
   return partes.join('\n');
 }
 
+/** Los acordes del tema dibujados, en su forma más usada: sin internet no hay dónde buscarlos. */
+function dibujosDeTema(tema: TemaJson): string {
+  const dibujos = tema.acordesUsados.flatMap((a) => {
+    const p = posicionesDe(a)[0];
+    return p ? [`<li><b>${escapar(a)}</b>${diagrama(a, p)}</li>`] : [];
+  });
+  return dibujos.length ? `<ul class="dib">${dibujos.join('')}</ul>` : '';
+}
+
 /**
  * El HTML autocontenido.
  *
@@ -173,6 +184,7 @@ function armarHtml(temas: TemaJson[]): string {
       return `<article class="tema" id="t${i}">
 <h2>${escapar(tema.titulo)}</h2>
 <p class="dat">${datos}</p>
+${dibujosDeTema(tema)}
 ${cuerpoDeTema(tema)}
 ${fuente}
 <p class="arriba"><a href="#indice">↑ Volver al índice</a></p>
@@ -221,6 +233,11 @@ h1{font-size:1.8rem;margin:0 0 .3rem;text-transform:uppercase;color:var(--tinta)
 .tema{max-width:46rem;margin:0 auto 3rem;border-top:3px solid var(--borde);padding-top:1rem}
 h2{font-size:1.4rem;margin:0 0 .2rem;text-transform:uppercase;color:var(--tinta)}
 .dat{margin:0 0 1rem;color:var(--tenue);font-size:.85rem}
+.dib{--acorde-tinta:var(--tinta);--acorde-papel:var(--fondo);display:flex;flex-wrap:wrap;gap:.6rem;
+ margin:0 0 1.2rem;padding:0;list-style:none}
+.dib li{width:4.8rem;text-align:center}
+.dib b{color:var(--tinta)}
+.dib svg{display:block;width:100%;height:auto}
 .sec{margin:0 0 1.2rem}
 .eti{display:inline-block;margin-bottom:.3rem;padding:2px 8px;border:1px solid var(--borde);
  border-radius:3px;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--tenue)}
@@ -238,7 +255,7 @@ h2{font-size:1.4rem;margin:0 0 .2rem;text-transform:uppercase;color:var(--tinta)
 #barra button[aria-pressed=true]{background:var(--tinta);color:var(--fondo)}
 #barra span{color:var(--tenue);font-size:.8rem}
 @media print{#barra{display:none}body{background:#fff;color:#000}
- h1,h2,.ac{color:#000}.tema{page-break-inside:avoid}}
+ h1,h2,.ac,.dib b{color:#000}.dib{--acorde-tinta:#000;--acorde-papel:#fff}.tema{page-break-inside:avoid}}
 `;
 
   const hoy = new Date().toISOString().slice(0, 10);
