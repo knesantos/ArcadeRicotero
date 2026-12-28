@@ -27,9 +27,10 @@
 >   nombran a la banda, datos estructurados, y enlaces entre los temas de un disco y con la Redondopedia.
 > - **Segunda vuelta (`D-126`):** una página por disco, los temas fáciles para la guitarra, y `npm run avisar-buscadores -- --mandar`,
 >   que avisa a Bing y se corre una vez publicado.
-> - **Falta, del usuario, con la rama ya publicada:** alta en Search Console (dominio `fichinricotero.com.ar`, TXT en el DNS de
->   Vercel), mandar `https://www.fichinricotero.com.ar/sitemap.xml` y pedir la indexación de la portada, el índice de letras y el quiz. Pedirle a LU24
->   que enlace al sitio en su nota.
+> - **Search Console, hecho (2026-12-28):** dominio verificado por TXT (no borrarlo del DNS), mapa del sitio leído («Correcto», 192
+>   páginas) e indexación pedida para la portada, el índice de letras, el quiz y los temas fáciles. Los tres primeros ya estaban en Google.
+> - **El dominio y su DNS ya están en la cuenta Pro de Vercel** (2026-12-28, `D-130`).
+> - **Falta, del usuario:** pedirle a LU24 que enlace al sitio en su nota.
 
 > ## 🎂 SIN GORROS, Y DOS REELS (2026-12-28) — `D-124`, `DIF-41`, `DIF-42`
 >
@@ -2001,6 +2002,8 @@
 >   al lienzo), `T-431` (que `contenido` lea la estampa de Pierre).
 
 > ## 🏠 EL SITIO SE MUDÓ A UNA CUENTA HOBBY DE VERCEL (2026-10-17) — `D-74`
+>
+> **Ya no: el sitio y el dominio están en la cuenta Pro (`D-130`).**
 >
 > Pedido del usuario: liberar la cuenta Pro para otro proyecto. **Hecho y verificado en vivo:** el proyecto
 > `arcade-ricotero` vive ahora en otra cuenta de Vercel, equipo Hobby `knesantos`, y despliega `main` desde
