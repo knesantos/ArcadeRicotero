@@ -1,0 +1,95 @@
+---
+/**
+ * Un disco entero: la tapa y sus temas en orden, cada uno con los acordes que usa (`D-126`).
+ *
+ * El que busca "letras de Oktubre" busca el disco, y el índice los tiene a los diez juntos.
+ */
+import Base from '../../../layouts/Base.astro';
+import PistaConAcordes from '../../../components/PistaConAcordes.astro';
+import '../../../styles/cancionero.css';
+import crudo from '../../../data/cancionero.json';
+import { cargar, porDisco, type Cancionero, type DiscoConTemas } from '../../../lib/cancionero/banco.ts';
+import { PIE_DE_TAPA, VECINOS_DE_TEMA } from '../../../lib/sitio/copy.ts';
+import { medidas, tapa } from '../../../lib/sitio/arte.ts';
+import { bajadaDeDisco, comoScript, datosDeDisco, tituloDeDisco } from '../../../lib/sitio/seo.ts';
+
+export function getStaticPaths() {
+  const discos = porDisco(cargar(crudo as unknown as Cancionero));
+  return discos.map((disco, i) => ({
+    params: { disco: disco.slug },
+    props: { disco, antes: discos[i - 1] ?? null, despues: discos[i + 1] ?? null },
+  }));
+}
+
+interface Props {
+  disco: DiscoConTemas;
+  antes: DiscoConTemas | null;
+  despues: DiscoConTemas | null;
+}
+const { disco, antes, despues } = Astro.props;
+const laTapa = tapa(disco.slug);
+const medida = laTapa ? medidas(laTapa) : null;
+---
+
+<Base
+  titulo={`${disco.titulo}: letras y acordes — Fichín Ricotero`}
+  descripcion={bajadaDeDisco(disco)}
+  buscador={{ titulo: tituloDeDisco(disco), descripcion: bajadaDeDisco(disco) }}
+  miga={disco.titulo}
+  volverA={{ href: '/letras-y-acordes/', texto: 'Letras y acordes' }}
+  tapas={[disco.titulo]}
+  discoDelPie={disco.slug}
+>
+  <script is:inline slot="cabeza" type="application/ld+json" set:html={comoScript(datosDeDisco(Astro.site!, disco, laTapa))} />
+  <div class="tema" style={`--tinta: var(--disco-${disco.slug}-tinta); --apoyo: var(--disco-${disco.slug}-apoyo);`}>
+    <header class="tema-cabecera">
+      <h1 class="tema-titulo">{disco.titulo}</h1>
+      <p class="tema-origen">
+        Letras y acordes · Patricio Rey y sus Redonditos de Ricota · {disco.anio} · {disco.pistas.length} temas
+      </p>
+    </header>
+
+    {laTapa && (
+      <figure class="disco-figura">
+        <img src={laTapa} alt={`Tapa de ${disco.titulo}, de los Redonditos de Ricota (${disco.anio})`} width={medida?.ancho} height={medida?.alto} />
+        <figcaption class="tema-origen">{PIE_DE_TAPA[disco.slug]}</figcaption>
+      </figure>
+    )}
+
+    <ol class="pistas">
+      {disco.pistas.map((p) =>
+        p.tema ? (
+          <PistaConAcordes tema={p.tema} numero={p.pista} />
+        ) : (
+          <li class="pista">
+            <span class="pista-muda">
+              <span class="pista-numero">{p.pista}</span>
+              <span class="pista-titulo">{p.titulo}</span>
+              <span class="pista-falta">no la tenemos</span>
+            </span>
+          </li>
+        ),
+      )}
+    </ol>
+
+    <nav class="tema-vecinos" aria-label={VECINOS_DE_TEMA.otrosDiscos}>
+      <ul>
+        <li><a href={`/redondopedia/${disco.slug}/`}>{VECINOS_DE_TEMA.disco(disco.titulo)}</a></li>
+        {antes && (
+          <li>
+            <a href={`/letras-y-acordes/discos/${antes.slug}/`}>
+              <span class="tema-vecinos-cual">{VECINOS_DE_TEMA.anterior}</span> {antes.titulo}
+            </a>
+          </li>
+        )}
+        {despues && (
+          <li>
+            <a href={`/letras-y-acordes/discos/${despues.slug}/`}>
+              <span class="tema-vecinos-cual">{VECINOS_DE_TEMA.siguiente}</span> {despues.titulo}
+            </a>
+          </li>
+        )}
+      </ul>
+    </nav>
+  </div>
+</Base>

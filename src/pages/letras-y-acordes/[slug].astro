@@ -17,30 +17,50 @@ import '../../styles/cancionero.css';
 import crudo from '../../data/cancionero.json';
 import { cargar, AVISO_SIN_LETRA, type Cancionero, type TemaCancionero } from '../../lib/cancionero/banco.ts';
 import { pintarTema, creditoDeFuente } from '../../lib/cancionero/vista.ts';
-import { FICHAS } from '../../lib/cancionero/banco.ts';
+import { FICHAS, porDisco } from '../../lib/cancionero/banco.ts';
+import { normalizarDuro } from '../../lib/letra/temas.ts';
+import { VECINOS_DE_TEMA } from '../../lib/sitio/copy.ts';
+import { bajadaDeTema, comoScript, datosDeTema, tituloDeTema } from '../../lib/sitio/seo.ts';
+import redondopedia from '../../data/redondopedia.json';
 
 export function getStaticPaths() {
   const temas = cargar(crudo as unknown as Cancionero);
-  return temas.map((tema) => ({ params: { slug: tema.slug }, props: { tema } }));
+  // El de antes y el que sigue en el disco, salteando los que no tenemos (`D-125`).
+  return porDisco(temas).flatMap((disco) => {
+    const enOrden = disco.pistas.flatMap((p) => (p.tema ? [p.tema] : []));
+    return enOrden.map((tema, i) => ({
+      params: { slug: tema.slug },
+      props: { tema, antes: enOrden[i - 1] ?? null, despues: enOrden[i + 1] ?? null },
+    }));
+  });
 }
 
 interface Props {
   tema: TemaCancionero;
+  antes: TemaCancionero | null;
+  despues: TemaCancionero | null;
 }
 
-const { tema } = Astro.props;
+const { tema, antes, despues } = Astro.props;
 const ficha = FICHAS.find((f) => f.slug === tema.disco)!;
 const secciones = pintarTema(tema);
 const credito = creditoDeFuente(tema);
+// Por título y no por slug, como `slugDeLetra`: la Redondopedia escribe `ji-ji-ji` y el cancionero `jijiji`.
+const articulo = redondopedia.articulos.find(
+  (a) => a.tipo === 'tema' && normalizarDuro(a.titulo) === normalizarDuro(tema.titulo),
+);
 const aviso = tema.contenido === 'letra' ? null : AVISO_SIN_LETRA[tema.contenido];
 ---
 
 <Base
   titulo={`${tema.titulo} — letra y acordes — Fichín Ricotero`}
   descripcion={`La letra de ${tema.titulo}, de ${ficha.titulo} (${ficha.anio}), con los acordes para tocarla.`}
+  buscador={{ titulo: tituloDeTema(tema), descripcion: bajadaDeTema(tema, ficha) }}
+  miga={tema.titulo}
   volverA={{ href: '/letras-y-acordes/', texto: 'Letras y acordes' }}
   discoDelPie={tema.disco}
 >
+  <script is:inline slot="cabeza" type="application/ld+json" set:html={comoScript(datosDeTema(Astro.site!, tema, ficha))} />
   <article
     class="tema"
     style={`--tinta: var(--disco-${tema.disco}-tinta); --apoyo: var(--disco-${tema.disco}-apoyo);`}
@@ -49,7 +69,8 @@ const aviso = tema.contenido === 'letra' ? null : AVISO_SIN_LETRA[tema.contenido
     <header class="tema-cabecera">
       <h1 class="tema-titulo">{tema.titulo}</h1>
       <p class="tema-origen">
-        {ficha.titulo}, {ficha.anio} · pista {tema.pista}
+        Patricio Rey y sus Redonditos de Ricota ·{' '}
+        <a href={`/letras-y-acordes/discos/${ficha.slug}/`}>{ficha.titulo}</a>, {ficha.anio} · pista {tema.pista}
         {tema.capo && <> · cejilla en {tema.capo}</>}
       </p>
     </header>
@@ -125,6 +146,28 @@ const aviso = tema.contenido === 'letra' ? null : AVISO_SIN_LETRA[tema.contenido
         </>
       )}
     </p>
+
+    <nav class="tema-vecinos" aria-label={VECINOS_DE_TEMA.rotulo}>
+      <ul>
+        {antes && (
+          <li>
+            <a href={`/letras-y-acordes/${antes.slug}/`}>
+              <span class="tema-vecinos-cual">{VECINOS_DE_TEMA.anterior}</span> {antes.titulo}
+            </a>
+          </li>
+        )}
+        {despues && (
+          <li>
+            <a href={`/letras-y-acordes/${despues.slug}/`}>
+              <span class="tema-vecinos-cual">{VECINOS_DE_TEMA.siguiente}</span> {despues.titulo}
+            </a>
+          </li>
+        )}
+        {articulo && <li><a href={`/redondopedia/${articulo.slug}/`}>{VECINOS_DE_TEMA.tema}</a></li>}
+        <li><a href={`/letras-y-acordes/discos/${tema.disco}/`}>{VECINOS_DE_TEMA.masDelDisco(ficha.titulo)}</a></li>
+        <li><a href={`/redondopedia/${tema.disco}/`}>{VECINOS_DE_TEMA.disco(ficha.titulo)}</a></li>
+      </ul>
+    </nav>
   </article>
 
   <script src="../../scripts/cancion.ts"></script>

@@ -7,6 +7,18 @@
 
 **Última actualización:** 2026-12-28
 
+> ## 🔎 QUE EL SITIO SE ENCUENTRE EN GOOGLE (2026-12-28) — `D-125`, `D-126`
+>
+> Rama `worktree-seo`, integrada a `main` por su PR el 28/12, con el OK del usuario.
+>
+> - **Hecho:** `sitemap.xml` (192 páginas) y `robots.txt` que salen del build, dirección canónica con `www`, títulos y bajadas que
+>   nombran a la banda, datos estructurados, y enlaces entre los temas de un disco y con la Redondopedia.
+> - **Segunda vuelta (`D-126`):** una página por disco, los temas fáciles para la guitarra, y `npm run avisar-buscadores -- --mandar`,
+>   que avisa a Bing y se corre una vez publicado.
+> - **Falta, del usuario, con la rama ya publicada:** alta en Search Console (dominio `fichinricotero.com.ar`, TXT en el DNS de
+>   Vercel), mandar `https://www.fichinricotero.com.ar/sitemap.xml` y pedir la indexación de la portada, el índice de letras y el quiz. Pedirle a LU24
+>   que enlace al sitio en su nota.
+
 > ## 🎂 SIN GORROS, Y DOS REELS (2026-12-28) — `D-124`, `DIF-41`, `DIF-42`
 >
 > Rama `aniversario`, integrada a `main` por su PR el 28/12, con el OK del usuario.

@@ -17,7 +17,7 @@
 import Base from '../../layouts/Base.astro';
 import TarjetaArticulo from '../../components/TarjetaArticulo.astro';
 import { ENTRADA as ENTRADA_BESTIARIO } from '../../lib/bestiario/camino.ts';
-import { PORTAL, REDONDOPEDIA } from '../../lib/sitio/copy.ts';
+import { BUSCADORES, PORTAL, REDONDOPEDIA } from '../../lib/sitio/copy.ts';
 import { EN_VIVO } from '../../lib/recital/copy.ts';
 import { BESTIARIO } from '../../lib/bestiario/copy.ts';
 import { porTipo, rumores, anioDe, type Articulo, type TipoArticulo } from '../../lib/redondopedia.ts';
@@ -75,6 +75,8 @@ const ancla = (tipo: TipoArticulo): string => `parte-${tipo}`;
 <Base
   titulo="La Redondopedia — Fichín Ricotero"
   descripcion={REDONDOPEDIA.bajada}
+  buscador={BUSCADORES['/redondopedia/']}
+  miga="La Redondopedia"
   volverA={{ href: '/', texto: PORTAL.volverAlArcade }}
   tapas={tapasUsadas}
   discoDelPie="gulp"

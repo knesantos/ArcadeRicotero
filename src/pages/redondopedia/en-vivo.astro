@@ -24,7 +24,7 @@
  * segundos por tema (`scripts/en-vivo.ts`, con la rocola de `D-72`).
  */
 import Base from '../../layouts/Base.astro';
-import { REDONDOPEDIA } from '../../lib/sitio/copy.ts';
+import { BUSCADORES, REDONDOPEDIA } from '../../lib/sitio/copy.ts';
 import { EN_VIVO } from '../../lib/recital/copy.ts';
 import { fondoTapa, discosDe } from '../../lib/sitio/arte.ts';
 import { leerTemas, slugDeTitulo } from '../../lib/letra/temas.ts';
@@ -96,6 +96,8 @@ const indice = [...porAnio(setlistfm.indice).entries()];
 <Base
   titulo={`${EN_VIVO.titulo} — La Redondopedia — Fichín Ricotero`}
   descripcion={EN_VIVO.enLaPortada.resumen}
+  buscador={BUSCADORES['/redondopedia/en-vivo/']}
+  miga={EN_VIVO.titulo}
   volverA={{ href: '/redondopedia/', texto: REDONDOPEDIA.volverPortada }}
   tapas={tapasUsadas}
   discoDelPie="gulp"

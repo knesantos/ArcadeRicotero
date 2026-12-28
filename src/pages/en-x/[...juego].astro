@@ -106,16 +106,14 @@ const imagenPropia = imagen && imagenAlt ? { imagen, imagenAlt } : {};
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={descripcion} />
-    <meta name="robots" content="noindex" />
     {/* El desafío viaja en la búsqueda, y un `refresh` no lo lleva: primero la redirección que
         sí, y el `refresh` para quien no tenga JavaScript. */}
     <script is:inline define:vars={{ ruta }}>
       location.replace(ruta + location.search + location.hash);
     </script>
     <meta http-equiv="refresh" content={`0; url=${ruta}`} />
-    <link rel="canonical" href={new URL(ruta, Astro.site).href} />
     <title>{`${titulo} — ${EN_X.sitio}`}</title>
-    <Cabeza titulo={titulo} descripcion={descripcion} reproductor={ruta} {...imagenPropia} />
+    <Cabeza titulo={titulo} descripcion={descripcion} reproductor={ruta} canonica={ruta} sinIndice {...imagenPropia} />
   </head>
   <body class="con-grano">
     <main class="pantalla puente-en-x">

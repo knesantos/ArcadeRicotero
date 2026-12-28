@@ -10,7 +10,8 @@
  * Molinetes abiertos (`D-14`): esta pantalla no pide nada — ni cuenta ni saber.
  */
 import Base from '../layouts/Base.astro';
-import { PORTAL, JUEGOS, LADO_B, ALMANAQUE, REDONDOPEDIA, type Casete } from '../lib/sitio/copy.ts';
+import { comoScript, datosDelSitio } from '../lib/sitio/seo.ts';
+import { BUSCADORES, PORTAL, JUEGOS, LADO_B, ALMANAQUE, REDONDOPEDIA, type Casete } from '../lib/sitio/copy.ts';
 import { LLEVATELO } from '../lib/sin-conexion/copy.ts';
 import { arteDeCasete, conRecorteReal, discoDeRecorte, materialDeCasete, medidas, recorte } from '../lib/sitio/arte.ts';
 import { segunLaPartida } from '../lib/sitio/portal.ts';
@@ -177,7 +178,8 @@ const tapasUsadas = [
 ];
 ---
 
-<Base titulo={PORTAL.nombre} descripcion={PORTAL.descripcion} conBanderas conMosca tapas={tapasUsadas} discoDelPie="oktubre">
+<Base titulo={PORTAL.nombre} descripcion={PORTAL.descripcion} buscador={BUSCADORES['/']} conBanderas conMosca tapas={tapasUsadas} discoDelPie="oktubre">
+  <script is:inline slot="cabeza" type="application/ld+json" set:html={comoScript(datosDelSitio(Astro.site!))} />
   <script is:inline slot="cabeza" define:vars={{ meses: MESES, conAfiche: mesesConAfiche }}>
     // El quiz vivia en la raiz: los links de desafio viejos (`?g=quiz&p=...`) siguen
     // valiendo — se redirigen a /quiz/ con la query intacta (ADR-02 no cambia).
