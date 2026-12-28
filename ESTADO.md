@@ -10,7 +10,7 @@
 > ## 🎸 LETRAS Y ACORDES (2026-12-28) — `D-127`, `D-128`, `D-129`
 >
 > En Letras y acordes, tocar un acorde muestra cómo se hace, con hasta seis variantes. Rama `worktree-acordes-dibujados`,
-> PR #148, **sin integrar**, con `main` adentro (`D-125` y `D-126` incluidas). Motor en `src/lib/cancionero/posiciones.ts`, dibujo en `diagrama.ts`, panel en `src/scripts/mano.ts`.
+> integrada a `main` por su PR #148 el 28/12, con el OK del usuario. Motor en `src/lib/cancionero/posiciones.ts`, dibujo en `diagrama.ts`, panel en `src/scripts/mano.ts`.
 > Probado en Edge sin ventana a 320, 375, acostado y PC. **Falta** probarlo en un celular de verdad con una guitarra.
 >
 > Encima, una sesión de pulido (`D-128`): los versos se parten con sus acordes en vez de correrse de costado
