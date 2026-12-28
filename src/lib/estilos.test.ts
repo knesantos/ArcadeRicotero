@@ -1043,6 +1043,8 @@ const ISLAS: Readonly<Record<string, Tablero | SinTablero>> = {
   'analitica.ts': { sinTablero: 'la analitica y la velocidad de Vercel (D-56, D-122); pega dos scripts y no toca el DOM visible' },
   'armar-cancionero.ts': { sinTablero: 'arma un HTML autocontenido que se descarga; sus estilos viajan adentro de ese archivo, no en las hojas del sitio' },
   'cancion.ts': { sinTablero: 'transportar y bajar solo en la ficha de un tema; no hay partida ni respuesta que senalar' },
+  'buscar-tema.ts': { sinTablero: 'el buscador del cancionero (D-128); filtra una lista, y su hoja es cancionero.css' },
+  'mano.ts': { sinTablero: 'el panel que muestra como se hace un acorde (D-127); no hay partida, y su hoja es cancionero.css' },
   'en-x.ts': { sinTablero: 'el posteo de X ya escrito cuando el juego se juega adentro de un posteo (T-513); no crea elementos ni clases' },
   'compartir.ts': { sinTablero: 'el boton de compartir de tapa, letra y dos ejes (con la tarjeta fija de su identidad, D-57); sus tres clases son las de compartir de juego.css' },
   'llevatelo.ts': { sinTablero: 'los pasos para ponerlo en la pantalla de inicio y la bajada para jugar sin señal (D-100); no es un juego' },

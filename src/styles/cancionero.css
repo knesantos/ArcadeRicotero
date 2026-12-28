@@ -20,7 +20,7 @@
 
 .cancionero-intro {
   max-width: 42rem;
-  margin: 0 auto var(--espacio-4);
+  margin: 0 0 var(--espacio-3);
 }
 
 .cancionero-intro h1 {
@@ -38,14 +38,7 @@
   max-width: 38rem;
 }
 
-/* La barra de acciones. Nunca pastilla capsula: rectangulo de esquina casi viva. */
-.cancionero-acciones {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--espacio-2);
-  margin-bottom: var(--espacio-3);
-}
-
+/* Nunca pastilla capsula: rectangulo de esquina casi viva. */
 .boton-recorte {
   display: inline-flex;
   align-items: center;
@@ -69,6 +62,180 @@
   color: var(--fondo);
 }
 
+.boton-recorte:disabled {
+  border-color: var(--borde);
+  background: var(--fondo);
+  color: var(--texto-tenue);
+  cursor: default;
+}
+
+/* Lo que se elige sin ser la accion de la pantalla: sacar la tablatura, sumar el tema. */
+.opcion {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--toque-min);
+  padding: 0 0.8rem;
+  border: 2px solid var(--borde);
+  border-radius: var(--radio);
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: var(--fuente);
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.1;
+  text-decoration: none;
+}
+
+.opcion[hidden] {
+  display: none;
+}
+
+.opcion:hover,
+.opcion:focus-visible,
+.opcion[aria-pressed="true"] {
+  border-color: var(--tinta, var(--cat-letras));
+  color: var(--tinta, var(--cat-letras));
+}
+
+/* ------------------------------------------------------------------
+   El buscador y las tapas (`D-128`)
+   ------------------------------------------------------------------ */
+
+.buscador {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espacio-1);
+  margin: 0 0 var(--espacio-2);
+  padding: var(--espacio-1) 0;
+  background: var(--fondo);
+}
+
+.buscador[hidden] {
+  display: none;
+}
+
+.buscador-campo {
+  position: relative;
+  flex: 1 1 9rem;
+  min-width: 0;
+}
+
+.buscador input {
+  width: 100%;
+  height: var(--toque-min);
+  padding: 0 var(--toque-min) 0 0.8rem;
+  border: var(--linea) solid var(--cat-letras);
+  border-radius: var(--radio);
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: var(--fuente);
+  /* Menos de 16 px y el iPhone agranda la pantalla al tocar el campo. */
+  font-size: 1rem;
+}
+
+.buscador input::placeholder {
+  color: var(--texto-tenue);
+  opacity: 1;
+}
+
+.buscador input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.buscador input:focus-visible {
+  outline: var(--linea) solid var(--acento-2);
+  outline-offset: 2px;
+}
+
+.buscador-campo button {
+  position: absolute;
+  inset: 0 0 0 auto;
+  border: 0;
+  background: none;
+  color: var(--texto);
+}
+
+.buscador-cuenta {
+  flex: 1 0 100%;
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--texto-tenue);
+}
+
+.buscador-cuenta:empty {
+  display: none;
+}
+
+.tapas {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--espacio-1);
+  margin: 0 0 var(--espacio-3);
+}
+
+.tapas img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: 2px solid var(--apoyo);
+  border-radius: 3px;
+}
+
+.tapas a:nth-child(odd) {
+  transform: rotate(-1.2deg);
+}
+
+.tapas a:nth-child(3n) {
+  transform: rotate(1deg);
+}
+
+.tapas a:hover img,
+.tapas a:focus-visible img {
+  border-color: var(--texto);
+}
+
+/* Buscando, las tapas sobran y lo encontrado tiene que entrar en una pantalla. */
+.buscando .tapas,
+.buscando .disco-tapa,
+.buscando .todo-el-disco,
+.buscando .llevatelo {
+  display: none;
+}
+
+.buscando .disco {
+  margin-bottom: var(--espacio-2);
+}
+
+.buscando .disco-cabecera {
+  padding-block: var(--espacio-1);
+}
+
+.disco[hidden],
+.pista[hidden] {
+  display: none;
+}
+
+.llevatelo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espacio-2);
+  margin: 0 0 var(--espacio-3);
+}
+
+.llevatelo p {
+  flex: 1 1 14rem;
+  margin: 0;
+  color: var(--texto-tenue);
+}
+
 /*
  * Un disco. El borde ENTERO se tine con el disco — nunca una barra en el borde
  * izquierdo, que es el tic vetado que motivo la regla anti-slop.
@@ -80,7 +247,11 @@
   border: var(--linea) solid var(--apoyo);
   border-radius: var(--radio);
   background: var(--fondo);
-  overflow: hidden;
+}
+
+/* Al caer desde una tapa, el buscador pegado no puede quedar encima del titulo. */
+.disco-titulo {
+  scroll-margin-top: 7rem;
 }
 
 .disco-cabecera {
@@ -174,18 +345,19 @@
   flex: 1 1 auto;
 }
 
-/* El sello de "tiene acordes": esquina casi viva, apenas torcido, como estampa. */
-.sello-cifra {
+/* Cuantos acordes lleva: a quien arranca le dice por donde. */
+.pista-dato {
   flex: 0 0 auto;
-  padding: 2px 7px;
-  border: 1px solid var(--apoyo);
-  border-radius: 3px;
-  font-family: var(--fuente-rotulada);
-  font-size: 0.62rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 0.8rem;
   color: var(--texto-tenue);
-  transform: rotate(-1.2deg);
+}
+
+/* El verso donde aparecio lo que se busco. */
+.pista-verso {
+  display: block;
+  font-size: 0.85rem;
+  font-style: italic;
+  color: var(--texto-tenue);
 }
 
 /* Una pista que no tenemos. Se muestra igual: un indice que oculta lo que falta miente. */
@@ -201,7 +373,7 @@
 
 .pista-falta {
   flex: 0 0 auto;
-  font-size: 0.7rem;
+  font-size: 0.8rem;
   color: var(--texto-tenue);
   font-style: italic;
 }
@@ -213,6 +385,9 @@
 .tema {
   --tinta: var(--texto);
   --apoyo: var(--borde);
+  /* Los dos colores de los dibujos de acordes (`diagrama.ts`): los dedos y sus numeros. */
+  --acorde-tinta: var(--tinta);
+  --acorde-papel: var(--fondo);
   max-width: 46rem;
   margin: 0 auto;
 }
@@ -220,7 +395,7 @@
 .tema-cabecera {
   border-bottom: var(--linea) solid var(--apoyo);
   padding-bottom: var(--espacio-2);
-  margin-bottom: var(--espacio-3);
+  margin-bottom: var(--espacio-1);
 }
 
 .tema-titulo {
@@ -243,91 +418,403 @@
 }
 
 /*
- * La barra de herramientas: tono, transportar, autoscroll.
+ * La barra de herramientas: tono y autoscroll.
  * Se pega arriba para que no haya que volver a buscarla despues de scrollear medio tema
  * — que es exactamente el momento en que se la necesita, con la guitarra en la mano.
+ * Va en un solo renglon: en tres se comia la quinta parte de la pantalla (`D-128`).
  */
 .herramientas {
   position: sticky;
   top: 0;
   z-index: 2;
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
+  align-items: stretch;
   gap: var(--espacio-1);
   padding: var(--espacio-1) 0;
-  margin-bottom: var(--espacio-2);
   background: var(--fondo);
-  border-bottom: 1px solid var(--borde);
 }
 
 .herramienta {
   display: flex;
-  align-items: center;
-  gap: 4px;
+  align-items: stretch;
   border: 2px solid var(--borde);
   border-radius: var(--radio);
-  padding: 2px;
 }
 
-.herramienta-nombre {
-  padding: 0 6px;
+.herramienta button {
+  min-width: var(--toque-min);
+  min-height: var(--toque-min);
+  padding: 0;
+  border: 0;
+  border-radius: 2px;
+  background: none;
+  color: var(--texto);
   font-family: var(--fuente-rotulada);
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.herramienta button:not(:disabled):hover,
+.herramienta button:focus-visible,
+.herramienta button[aria-pressed="true"] {
+  background: var(--tinta);
+  color: var(--fondo);
+}
+
+.herramienta button:disabled {
+  cursor: default;
+}
+
+/* El tono en el medio de sus dos flechas. Tocarlo vuelve al del disco. */
+.herramienta .tono {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-width: 5rem;
+}
+
+.tono-nombre {
   font-size: 0.65rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--texto-tenue);
 }
 
-.herramienta button {
-  min-width: var(--toque-min);
-  min-height: 40px;
-  border: 0;
-  border-radius: 3px;
-  background: var(--fondo-elevado);
-  color: var(--texto);
-  font-family: var(--fuente-rotulada);
-  font-size: 1rem;
-  line-height: 1;
-}
-
-.herramienta button:hover,
-.herramienta button:focus-visible {
-  background: var(--tinta);
-  color: var(--fondo);
-}
-
-.herramienta button[aria-pressed="true"] {
-  background: var(--tinta);
-  color: var(--fondo);
-}
-
-.herramienta-valor {
-  min-width: 4ch;
-  padding: 0 6px;
-  text-align: center;
-  font-family: var(--fuente-rotulada);
-  font-size: 0.95rem;
+.tono-valor {
   color: var(--tinta);
 }
 
-/* La grilla de acordes de todo el tema, arriba de la letra. */
-.acordes-del-tema {
+.tono-valor b {
+  font-weight: 400;
+}
+
+.herramienta .tono:not(:disabled):hover *,
+.herramienta .tono:focus-visible * {
+  color: inherit;
+}
+
+.herramienta .solo {
+  padding: 0 0.8rem;
+  font-size: 0.85rem;
+}
+
+.ritmo {
+  display: flex;
+  align-items: center;
+}
+
+.ritmo[hidden] {
+  display: none;
+}
+
+.ritmo-valor {
+  min-width: 2ch;
+  text-align: center;
+  font-family: var(--fuente-rotulada);
+  color: var(--tinta);
+}
+
+/* Mientras baja no se cambia el tono: en el telefono ese lugar lo ocupa la velocidad. */
+@media (max-width: 30rem) {
+  .bajando .herramienta-tono {
+    display: none;
+  }
+}
+
+/* Lo que se acomoda una vez y queda guardado: no viaja con la barra. */
+.lectura {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--espacio-1);
+  margin: 0 0 var(--espacio-2);
+}
+
+.lectura .opcion {
+  padding: 0 0.6rem;
+}
+
+.lectura[hidden] {
+  display: none;
+}
+
+.lectura .letra-chica {
+  font-size: 0.8rem;
+}
+
+.lectura .letra-grande {
+  font-size: 1.35rem;
+}
+
+.lectura button:disabled {
+  color: var(--texto-tenue);
+}
+
+.opcion-armar {
+  border-color: var(--acento);
+  color: var(--acento);
+}
+
+/* Los acordes del tema dibujados, arriba de la letra (`D-127`). En el celular van en una sola
+   fila que se corre de costado: hay temas con catorce, y en grilla empujarian la letra afuera de
+   la primera pantalla. */
+.acordes-del-tema {
+  display: flex;
+  gap: var(--espacio-1);
   margin: 0 0 var(--espacio-3);
-  padding: 0;
+  padding: 0 0 var(--espacio-1);
   list-style: none;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--borde) transparent;
 }
 
 .acordes-del-tema li {
-  padding: 3px 8px;
-  border: 1px solid var(--apoyo);
-  border-radius: 3px;
-  font-family: ui-monospace, "Consolas", monospace;
-  font-size: 0.85rem;
+  flex: 0 0 auto;
+}
+
+.ficha-acorde {
+  display: block;
+  width: 5.4rem;
+  padding: 6px 4px 4px;
+  border: 2px solid var(--borde);
+  border-radius: var(--radio);
+  background: var(--fondo);
+  color: var(--texto);
+  text-align: center;
+}
+
+.ficha-cifra {
+  display: block;
+  margin-bottom: 2px;
+  font-family: var(--fuente-rotulada);
+  font-size: 0.95rem;
+  line-height: 1.1;
   color: var(--tinta);
+}
+
+.ficha-acorde svg,
+.mano-variante svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+button.ficha-acorde:hover,
+button.ficha-acorde:focus-visible,
+.ficha-acorde[aria-expanded="true"] {
+  border-color: var(--tinta);
+}
+
+/* El abierto se distingue ademas por la cifra invertida, no solo por el borde. */
+.ficha-acorde[aria-expanded="true"] .ficha-cifra {
+  background: var(--tinta);
+  color: var(--fondo);
+}
+
+/* El capo va primero en la tira: cambia todos los dibujos que le siguen (`D-129`). */
+.acordes-del-tema li[hidden] {
+  display: none;
+}
+
+.ficha-capo {
+  height: 100%;
+  border-style: dashed;
+  font-size: 0.8rem;
+  line-height: 1.3;
+}
+
+.ficha-capo[aria-pressed="true"] {
+  border-style: solid;
+  border-color: var(--tinta);
+}
+
+/* El destello del navegador tapa el texto con un color que no es de ningun disco. */
+.tema button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Un acorde adentro de la letra. No puede ocupar ni un pixel mas que sus letras, porque correria
+   al siguiente de su silaba: el lugar para el dedo lo agrega el `::after`, por afuera. */
+.acorde-suelto {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 2px;
+  background: none;
+  color: var(--tinta);
+  font: inherit;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: inherit;
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
+
+.acorde-suelto::after {
+  content: "";
+  position: absolute;
+  inset: -10px -8px -20px;
+}
+
+.acorde-suelto:hover,
+.acorde-suelto[aria-expanded="true"] {
+  background: var(--tinta);
+  color: var(--fondo);
+  text-decoration: none;
+}
+
+/* ------------------------------------------------------------------
+   La mano: como se hace el acorde, pegado abajo (`mano.ts`, `D-127`)
+   ------------------------------------------------------------------ */
+
+.mano {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 20;
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: var(--espacio-1) var(--espacio-2) calc(var(--espacio-1) + env(safe-area-inset-bottom));
+  border: var(--linea) solid var(--tinta);
+  border-bottom: 0;
+  border-radius: var(--radio) var(--radio) 0 0;
+  background: var(--fondo);
+}
+
+.mano[hidden] {
+  display: none;
+}
+
+.mano-cabeza {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-2);
+}
+
+.mano-nombre {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: 0.6em;
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--texto);
+}
+
+/* Recibe el foco al abrir para que el lector de pantalla lea el nombre; no es un control. */
+.mano-nombre:focus {
+  outline: none;
+}
+
+.mano-cifra {
+  flex: 0 0 auto;
+  font-family: var(--fuente-rotulada);
+  font-size: 1.7rem;
+  line-height: 1;
+  color: var(--tinta);
+}
+
+.mano-cuantas {
+  flex: 0 0 auto;
+  font-size: 0.8rem;
+  color: var(--texto-tenue);
+}
+
+.mano-cerrar {
+  flex: 0 0 auto;
+  width: var(--toque-min);
+  height: var(--toque-min);
+  margin-right: calc(-1 * var(--espacio-1));
+  border: 0;
+  border-radius: 3px;
+  background: none;
+  color: var(--texto);
+  font-size: 1.2rem;
+}
+
+.mano-cerrar:hover,
+.mano-cerrar:focus-visible {
+  background: var(--tinta);
+  color: var(--fondo);
+}
+
+/* Las variantes una al lado de la otra, para compararlas sin pasar de a una. La ultima que entra
+   queda cortada a proposito: es lo que dice que hay mas para el costado. */
+.mano-variantes {
+  display: flex;
+  gap: var(--espacio-1);
+  margin: 0;
+  padding: 0 0 var(--espacio-1);
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  scrollbar-color: var(--borde) transparent;
+}
+
+.mano-variante {
+  flex: 0 0 clamp(8.4rem, 41vw, 9.6rem);
+  scroll-snap-align: start;
+}
+
+/* El dibujo entero es el boton: se toca y suena (`D-129`). */
+.mano-dibujo {
+  display: block;
+  width: 100%;
+  padding: 6px 6px 2px;
+  border: 2px solid var(--borde);
+  border-radius: var(--radio);
+  background: none;
+  color: inherit;
+  font: inherit;
+}
+
+.mano-dibujo:hover,
+.mano-dibujo:focus-visible,
+.mano-dibujo.sonando {
+  border-color: var(--tinta);
+}
+
+.mano-dibujo.sonando .mano-rotulo {
+  background: var(--tinta);
+  color: var(--fondo);
+}
+
+.mano-rotulo {
+  display: block;
+  white-space: nowrap;
+  margin-bottom: 4px;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--texto-tenue);
+}
+
+.mano-leyenda {
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--texto-tenue);
+}
+
+/* Pantalla baja (el telefono acostado): se achica el dibujo antes que tapar la letra. */
+@media (max-height: 30rem) {
+  .tema:has(.mano:not([hidden])) .herramientas {
+    position: static;
+  }
+
+  .mano-variante {
+    flex-basis: 6.4rem;
+  }
+
+  .mano-leyenda {
+    display: none;
+  }
 }
 
 /*
@@ -341,9 +828,23 @@
   font-family: ui-monospace, "Consolas", monospace;
   font-size: 0.95rem;
   line-height: 1.35;
-  /* Los versos largos no se parten: se scrollea la caja. Partir un verso mueve el
-     acorde de lugar y arruina la alineacion, que es lo unico que hay que cuidar. */
+  /* Los versos largos los parte la isla, con sus acordes (`pliegue.ts`, `D-128`). Sin JavaScript
+     se corre la caja: si los partiera el navegador, los acordes quedarian en otra silaba. */
   overflow-x: auto;
+}
+
+/* Partidos ya no hay nada que correr; lo unico que asoma es la zona del dedo de cada acorde. */
+.cancion.plegada {
+  overflow-x: clip;
+}
+
+.verso {
+  margin-bottom: 0.15em;
+}
+
+/* Donde empieza una estrofa. */
+.verso.aire {
+  margin-top: 1.1em;
 }
 
 .seccion-cancion {
@@ -378,18 +879,70 @@
   color: var(--texto);
 }
 
-.renglon-tab {
+/* La tablatura se corre de costado ella sola, sin llevarse la letra. */
+.tablatura {
+  margin: 0.6em 0;
   white-space: pre;
   color: var(--texto-tenue);
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--borde) transparent;
+}
+
+.tablatura:focus-visible {
+  outline: 2px solid var(--acento-2);
 }
 
 /* Lo que escribio el que transcribio, y no se canta: `GUITARRA:`, `(X4)`, `Riff 2 x7`.
    No es tablatura y no es letra. Se muestra —es informacion util para el que toca— pero
    en tinta tenue y en cursiva, para que a simple vista no se confunda con un verso. */
-.renglon-anotacion {
-  white-space: pre;
+.anotacion,
+.renglon-anotado {
   color: var(--texto-tenue);
   font-style: italic;
+}
+
+.anotacion {
+  margin: 0.4em 0;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.sin-tablatura .de-tablatura {
+  display: none;
+}
+
+/* El tema que sigue en el disco. */
+.vecinos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--espacio-1);
+  margin: var(--espacio-3) 0;
+}
+
+.vecino {
+  padding: var(--espacio-1) 0.8rem;
+  border: 2px solid var(--apoyo);
+  border-radius: var(--radio);
+  color: var(--texto);
+  text-decoration: none;
+}
+
+.vecino-sigue {
+  grid-column: 2;
+  text-align: right;
+}
+
+.vecino:hover,
+.vecino:focus-visible {
+  border-color: var(--tinta);
+  color: var(--tinta);
+}
+
+.vecino-cual {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--texto-tenue);
 }
 
 /* Lo que la fuente no nos dio. Se dice, no se esconde. */
@@ -405,23 +958,44 @@
    Armar cancionero: elegir temas y llevarselos
    ------------------------------------------------------------------ */
 
+/* Abajo, donde esta el pulgar. */
 .armador-barra {
   position: sticky;
-  top: 0;
+  bottom: 0;
   z-index: 3;
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: var(--espacio-2);
-  padding: var(--espacio-2) 0;
+  gap: var(--espacio-1);
+  padding: var(--espacio-1) 0 calc(var(--espacio-1) + env(safe-area-inset-bottom));
   background: var(--fondo);
-  border-bottom: var(--linea) solid var(--cat-letras);
+  border-top: var(--linea) solid var(--cat-letras);
 }
 
 .armador-cuenta {
-  font-family: var(--fuente-rotulada);
-  font-size: 0.9rem;
-  color: var(--cat-letras);
+  flex: 1 1 auto;
+  margin: 0;
+  line-height: 1.2;
+  font-weight: 600;
+}
+
+.armador-estado {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--texto-tenue);
+}
+
+.armador-barra .boton-recorte {
+  flex: 0 0 auto;
+}
+
+.disco-titulo {
+  min-width: 0;
+}
+
+.disco-cabecera .opcion {
+  margin-left: auto;
+  flex: 0 0 auto;
 }
 
 .elegir {
@@ -433,30 +1007,82 @@
   cursor: pointer;
 }
 
+/* La casilla es del sitio, no del navegador: borde grueso, y llena con su tilde cuando esta. */
 .elegir input {
-  width: 22px;
-  height: 22px;
+  appearance: none;
+  display: grid;
+  place-content: center;
+  width: 24px;
+  height: 24px;
+  margin: 0;
   flex: 0 0 auto;
-  accent-color: var(--acento);
+  border: 2px solid var(--texto-tenue);
+  border-radius: 3px;
+  background: var(--fondo);
+}
+
+.elegir input:checked {
+  border-color: var(--tinta);
+  background: var(--tinta);
+}
+
+.elegir input:checked::before {
+  content: "✔";
+  color: var(--fondo);
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.elegir input:focus-visible {
+  outline: var(--linea) solid var(--acento-2);
+  outline-offset: 2px;
+}
+
+.elegir:has(:checked) .pista-titulo {
+  color: var(--tinta);
 }
 
 .elegir:hover {
   background: var(--fondo-elevado);
 }
 
-.armador-vacio {
-  color: var(--texto-tenue);
-  font-style: italic;
-}
-
 @media (min-width: 46rem) {
+  /* Elegir no es leer: el ancho de lectura no hace falta, y en dos columnas entra un disco entero. */
+  .contenido-sitio:has(.cancionero-intro) {
+    max-width: 46rem;
+  }
+
+  .pistas {
+    columns: 2;
+    column-gap: 0;
+  }
+
+  .pista,
+  .pista:first-child {
+    break-inside: avoid;
+    border-top: 0;
+    border-bottom: 1px solid var(--borde);
+  }
+
+  .buscando .pistas {
+    columns: auto;
+  }
+
+  .tapas {
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+  }
+
   .disco-tapa {
     width: 96px;
     height: 96px;
   }
+
+  .acordes-del-tema {
+    flex-wrap: wrap;
+  }
 }
 
-/* Los vecinos de un tema en su disco (`D-125`): el de antes, el que sigue y la historia. */
+/* La historia del tema y del disco, abajo de la letra (`D-125`). El de antes y el que sigue van en `.vecinos`. */
 .tema-vecinos {
   margin-top: var(--espacio-3);
   border-top: var(--linea) solid var(--apoyo);
@@ -506,4 +1132,11 @@
   margin-bottom: var(--espacio-1);
   border: 2px solid var(--apoyo);
   border-radius: 3px;
+}
+
+.puerta-faciles {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--toque-min);
+  color: var(--acento);
 }

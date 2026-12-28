@@ -7,17 +7,21 @@
  * sitio agrega es que **la página viste el disco al que pertenece el tema** y que dice
  * de dónde salió la letra.
  *
- * **Dos cosas que se hacen en el navegador y no en build**, porque dependen de quién
- * está mirando: transportar (el que canta no llega a la nota del disco) y el autoscroll
- * (las manos están ocupadas con la guitarra). El resto es HTML estático — `D-02`,
+ * **Lo que se hace en el navegador y no en build** depende de quién está mirando: transportar (el
+ * que canta no llega a la nota del disco), el autoscroll (las manos están ocupadas con la guitarra),
+ * partir los versos al ancho de la pantalla (`D-128`) y tocar un acorde para ver sus variantes
+ * (`D-127`). La forma más usada de cada acorde ya viene dibujada. El resto es HTML estático — `D-02`,
  * arquitectura de islas.
  */
 import Base from '../../layouts/Base.astro';
 import '../../styles/cancionero.css';
 import crudo from '../../data/cancionero.json';
-import { cargar, AVISO_SIN_LETRA, type Cancionero, type TemaCancionero } from '../../lib/cancionero/banco.ts';
+import { cargar, porDisco, AVISO_SIN_LETRA, type Cancionero, type TemaCancionero } from '../../lib/cancionero/banco.ts';
+import { TEMA, TODOS_LOS_ACORDES } from '../../lib/cancionero/copy.ts';
+import { fichaDeAcorde } from '../../lib/cancionero/diagrama.ts';
+import { escribirCeldas, ubicar } from '../../lib/cancionero/pliegue.ts';
 import { pintarTema, creditoDeFuente } from '../../lib/cancionero/vista.ts';
-import { FICHAS, porDisco } from '../../lib/cancionero/banco.ts';
+import { FICHAS } from '../../lib/cancionero/banco.ts';
 import { normalizarDuro } from '../../lib/letra/temas.ts';
 import { VECINOS_DE_TEMA } from '../../lib/sitio/copy.ts';
 import { bajadaDeTema, comoScript, datosDeTema, tituloDeTema } from '../../lib/sitio/seo.ts';
@@ -25,26 +29,28 @@ import redondopedia from '../../data/redondopedia.json';
 
 export function getStaticPaths() {
   const temas = cargar(crudo as unknown as Cancionero);
-  // El de antes y el que sigue en el disco, salteando los que no tenemos (`D-125`).
-  return porDisco(temas).flatMap((disco) => {
-    const enOrden = disco.pistas.flatMap((p) => (p.tema ? [p.tema] : []));
-    return enOrden.map((tema, i) => ({
+  // Los vecinos de disco: se escucha un disco entero, y se lee igual.
+  return porDisco(temas).flatMap((d) => {
+    const pistas = d.pistas.flatMap((p) => (p.tema ? [p.tema] : []));
+    return pistas.map((tema, i) => ({
       params: { slug: tema.slug },
-      props: { tema, antes: enOrden[i - 1] ?? null, despues: enOrden[i + 1] ?? null },
+      props: { tema, anterior: pistas[i - 1] ?? null, siguiente: pistas[i + 1] ?? null },
     }));
   });
 }
 
 interface Props {
   tema: TemaCancionero;
-  antes: TemaCancionero | null;
-  despues: TemaCancionero | null;
+  anterior: TemaCancionero | null;
+  siguiente: TemaCancionero | null;
 }
 
-const { tema, antes, despues } = Astro.props;
+const { tema, anterior, siguiente } = Astro.props;
 const ficha = FICHAS.find((f) => f.slug === tema.disco)!;
 const secciones = pintarTema(tema);
 const credito = creditoDeFuente(tema);
+const conAcordes = tema.acordesUsados.length > 0;
+const conTablatura = tema.contenido === 'letra' && secciones.some((s) => s.bloques.some((b) => b.clase === 'tablatura'));
 // Por título y no por slug, como `slugDeLetra`: la Redondopedia escribe `ji-ji-ji` y el cancionero `jijiji`.
 const articulo = redondopedia.articulos.find(
   (a) => a.tipo === 'tema' && normalizarDuro(a.titulo) === normalizarDuro(tema.titulo),
@@ -75,37 +81,57 @@ const aviso = tema.contenido === 'letra' ? null : AVISO_SIN_LETRA[tema.contenido
       </p>
     </header>
 
-    {
-      tema.acordesUsados.length > 0 && (
-        <div class="herramientas">
-          {tema.tono && (
-            <div class="herramienta">
-              <span class="herramienta-nombre">Tono</span>
-              <span class="herramienta-valor" data-tono-actual>{tema.tono}</span>
-            </div>
-          )}
-          <div class="herramienta">
-            <span class="herramienta-nombre">Transportar</span>
-            <button type="button" data-transportar="-1" aria-label="Bajá medio tono">−</button>
-            <span class="herramienta-valor" data-semitonos>0</span>
-            <button type="button" data-transportar="1" aria-label="Subí medio tono">+</button>
+    <div class="herramientas">
+      {
+        conAcordes && (
+          <div class="herramienta herramienta-tono">
+            <button type="button" data-transportar="-1" aria-label={TEMA.bajaMedio}>−</button>
+            <button type="button" class="tono" data-tono-disco aria-label={TEMA.volverAlDisco} disabled>
+              <span class="tono-nombre">{TEMA.tono}</span>
+              <span class="tono-valor" aria-live="polite">
+                {tema.tono && <b data-tono-actual>{tema.tono}</b>}
+                <span data-semitonos>{tema.tono ? '' : '0'}</span>
+              </span>
+            </button>
+            <button type="button" data-transportar="1" aria-label={TEMA.subiMedio}>+</button>
           </div>
-          <div class="herramienta">
-            <span class="herramienta-nombre">Solo</span>
-            <button type="button" data-autoscroll aria-pressed="false">Bajar solo</button>
-            <button type="button" data-velocidad="-1" aria-label="Más lento">−</button>
-            <span class="herramienta-valor" data-velocidad-valor>2</span>
-            <button type="button" data-velocidad="1" aria-label="Más rápido">+</button>
-          </div>
-        </div>
-      )
-    }
+        )
+      }
+      <div class="herramienta">
+        <button type="button" class="solo" data-autoscroll aria-pressed="false">{TEMA.bajaSolo}</button>
+        <span class="ritmo" data-ritmo hidden>
+          <button type="button" data-velocidad="-1" aria-label={TEMA.masLento}>−</button>
+          <span class="ritmo-valor" data-velocidad-valor aria-live="polite">2</span>
+          <button type="button" data-velocidad="1" aria-label={TEMA.masRapido}>+</button>
+        </span>
+      </div>
+    </div>
+
+    <div class="lectura" data-lectura hidden>
+      <div class="herramienta">
+        <button type="button" class="letra-chica" data-tamano="-1" aria-label={TEMA.achica}>A</button>
+        <button type="button" class="letra-grande" data-tamano="1" aria-label={TEMA.agranda}>A</button>
+      </div>
+      {conTablatura && <button type="button" class="opcion" data-tablatura aria-pressed="true">{TEMA.conTablatura}</button>}
+      {
+        tema.contenido === 'letra' && (
+          <button type="button" class="opcion" data-sumar={tema.slug} aria-label={TEMA.sumar} aria-pressed="false">{TEMA.suma}</button>
+        )
+      }
+      <a class="opcion opcion-armar" data-armar-con href="/letras-y-acordes/armar-cancionero/" hidden />
+    </div>
 
     {
-      tema.acordesUsados.length > 0 && (
-        <ul class="acordes-del-tema" aria-label="Acordes del tema">
+      conAcordes && (
+        <ul class="acordes-del-tema" aria-label={TODOS_LOS_ACORDES}>
+          <li data-capo hidden>
+            <button type="button" class="ficha-acorde ficha-capo" aria-pressed="false">
+              <span class="ficha-cifra" />
+              <span />
+            </button>
+          </li>
           {tema.acordesUsados.map((a) => (
-            <li data-acorde={a}>{a}</li>
+            <li set:html={fichaDeAcorde(a, a)} />
           ))}
         </ul>
       )
@@ -116,20 +142,23 @@ const aviso = tema.contenido === 'letra' ? null : AVISO_SIN_LETRA[tema.contenido
     <div class="cancion">
       {
         secciones.map((seccion) => (
-          <section class="seccion-cancion">
+          <section class:list={['seccion-cancion', { 'de-tablatura': seccion.soloTablatura }]}>
             {seccion.etiqueta && <span class="seccion-etiqueta">{seccion.etiqueta}</span>}
-            {seccion.renglones.map((r) =>
-              r.clase === 'tab' || r.clase === 'anotacion' ? (
-                <div class={`renglon renglon-${r.clase}`}>{r.texto}</div>
+            {seccion.bloques.map((b) =>
+              b.clase === 'tablatura' ? (
+                <div class="tablatura de-tablatura" role="group" aria-label={TEMA.tablatura} tabindex="0" set:text={b.renglones.join('\n')} />
+              ) : b.clase === 'anotacion' ? (
+                <p class:list={['anotacion', { 'de-tablatura': b.deTablatura }]} set:text={b.texto} />
               ) : (
-                <>
-                  {r.marcas.length > 0 && (
-                    <div class="renglon renglon-acordes" data-marcas={JSON.stringify(r.marcas)}>
-                      {r.acordes}
-                    </div>
+                <div class:list={['verso', { aire: b.aire }]} data-celdas={b.arriba.length > 0 ? JSON.stringify(b.arriba) : undefined}>
+                  {b.arriba.length > 0 && (
+                    <div
+                      class:list={['renglon', b.anotado ? 'renglon-anotado' : 'renglon-acordes']}
+                      set:text={escribirCeldas(ubicar(b.arriba))}
+                    />
                   )}
-                  {r.clase === 'letra' && <div class="renglon renglon-letra">{r.texto}</div>}
-                </>
+                  {b.abajo && <div class="renglon renglon-letra" set:text={b.abajo} />}
+                </div>
               ),
             )}
           </section>
@@ -137,7 +166,26 @@ const aviso = tema.contenido === 'letra' ? null : AVISO_SIN_LETRA[tema.contenido
       }
     </div>
 
-    <p class="tema-origen" style="margin-top: var(--espacio-3)">
+    {
+      (anterior || siguiente) && (
+        <nav class="vecinos" aria-label={ficha.titulo}>
+          {anterior && (
+            <a class="vecino" rel="prev" href={`/letras-y-acordes/${anterior.slug}/`}>
+              <span class="vecino-cual">← {TEMA.anterior}</span>
+              {anterior.titulo}
+            </a>
+          )}
+          {siguiente && (
+            <a class="vecino vecino-sigue" rel="next" href={`/letras-y-acordes/${siguiente.slug}/`}>
+              <span class="vecino-cual">{TEMA.siguiente} →</span>
+              {siguiente.titulo}
+            </a>
+          )}
+        </nav>
+      )
+    }
+
+    <p class="tema-origen">
       {credito}
       {tema.fuente.url && (
         <>
@@ -149,20 +197,6 @@ const aviso = tema.contenido === 'letra' ? null : AVISO_SIN_LETRA[tema.contenido
 
     <nav class="tema-vecinos" aria-label={VECINOS_DE_TEMA.rotulo}>
       <ul>
-        {antes && (
-          <li>
-            <a href={`/letras-y-acordes/${antes.slug}/`}>
-              <span class="tema-vecinos-cual">{VECINOS_DE_TEMA.anterior}</span> {antes.titulo}
-            </a>
-          </li>
-        )}
-        {despues && (
-          <li>
-            <a href={`/letras-y-acordes/${despues.slug}/`}>
-              <span class="tema-vecinos-cual">{VECINOS_DE_TEMA.siguiente}</span> {despues.titulo}
-            </a>
-          </li>
-        )}
         {articulo && <li><a href={`/redondopedia/${articulo.slug}/`}>{VECINOS_DE_TEMA.tema}</a></li>}
         <li><a href={`/letras-y-acordes/discos/${tema.disco}/`}>{VECINOS_DE_TEMA.masDelDisco(ficha.titulo)}</a></li>
         <li><a href={`/redondopedia/${tema.disco}/`}>{VECINOS_DE_TEMA.disco(ficha.titulo)}</a></li>

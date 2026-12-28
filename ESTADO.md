@@ -7,6 +7,18 @@
 
 **Última actualización:** 2026-12-28
 
+> ## 🎸 LETRAS Y ACORDES (2026-12-28) — `D-127`, `D-128`, `D-129`
+>
+> En Letras y acordes, tocar un acorde muestra cómo se hace, con hasta seis variantes. Rama `worktree-acordes-dibujados`,
+> integrada a `main` por su PR #148 el 28/12, con el OK del usuario. Motor en `src/lib/cancionero/posiciones.ts`, dibujo en `diagrama.ts`, panel en `src/scripts/mano.ts`.
+> Probado en Edge sin ventana a 320, 375, acostado y PC. **Falta** probarlo en un celular de verdad con una guitarra.
+>
+> Encima, una sesión de pulido (`D-128`): los versos se parten con sus acordes en vez de correrse de costado
+> (`pliegue.ts`), la barra es una fila, se busca por título o por verso, y los temas se suman al cancionero desde su ficha.
+> Después (`D-129`): cada variante suena (`src/lib/audio/cuerda.ts`), se ofrece el capo que saca cejillas (`capo.ts`) y las
+> palabras que la ingesta había roto se corrigen al mostrar (`renglon.ts`). El check de Vercel en rojo del PR es de una cuenta
+> vieja y no frena nada.
+
 > ## 🔎 QUE EL SITIO SE ENCUENTRE EN GOOGLE (2026-12-28) — `D-125`, `D-126`
 >
 > Rama `worktree-seo`, integrada a `main` por su PR el 28/12, con el OK del usuario.

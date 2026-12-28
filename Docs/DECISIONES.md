@@ -10005,3 +10005,60 @@ a `contenido`, la pantalla a `experiencia` y la historia `US-` a `producto`.
     participa. Se corre a mano, después de publicar.
 - **Qué se descartó:** comprar o canjear enlaces y texto de relleno (va contra las reglas de Google y contra las nuestras).
 - **Sin medir:** la velocidad con PageSpeed, que contestó cupo agotado. El servidor contesta en unos 0,2 s.
+
+## D-127 — Los acordes se tocan, y muestran cómo se hacen
+
+- **Fecha:** 2026-12-28.
+- **Estado:** activa. Pedido del usuario: *"Agrega a las letras y acordes, imagenes de como hacer el acorde, de varias
+  formas […] que tocando las letras del acorde se muestre, es importante que se vea bien y se entienda"*.
+- **Qué se decide:** cada tema muestra arriba sus acordes dibujados, y tocar cualquiera, ahí o adentro de la letra, abre
+  «la mano»: un panel pegado abajo con hasta seis variantes una al lado de la otra. No tapa la letra ni pide cerrarse para
+  mirar otro acorde.
+- **Las posiciones se calculan** (`src/lib/cancionero/posiciones.ts`), no se copian de una tabla: así hay dibujo también
+  para lo transportado y para cifras como `Eb/Ab`. Va primero la forma de siempre; si lleva cejilla, después la más fácil;
+  las demás suben por el mástil. Son 87 cifras en los doce tonos, y `posiciones.test.ts` cuida que ninguna quede sin
+  dibujo, que suene a lo que dice y que se pueda tocar con cuatro dedos.
+- **Dos lecturas que siguen a cifraclub**, de donde salen casi todas: `C9` es la novena agregada, sin séptima, y `C°` es el
+  disminuido con séptima.
+- **De paso:** los acordes que la fuente escribió como texto (`D    G    RIFF`) ahora se tocan y se transportan; antes
+  quedaban en el tono viejo. El renglón de acordes sin JavaScript venía corrido un espacio, y ya no. El cancionero que se
+  descarga lleva los dibujos.
+- **Número:** nació como `D-125`, y así lo nombra su commit; pasó a `D-127` porque `worktree-seo` tomó `D-125` y `D-126`.
+- **Falta:** el visto de `experiencia`, y pegar el panel en el lienzo.
+- **Para volver atrás:** revertir el commit de esta decisión.
+
+## D-128 — Letras y acordes, pulido para tocar con el teléfono apoyado
+
+- **Fecha:** 2026-12-28.
+- **Estado:** activa. Pedido del usuario: *"Hace una sesion entera de pulido y mejora de ui/ux de letras y acordes"*.
+- **Los versos se parten en vez de correrse de costado.** El verso y sus acordes se cortan en la misma columna
+  (`src/lib/cancionero/pliegue.ts`), así cada acorde sigue sobre su sílaba en cualquier ancho y tamaño de letra. La
+  tablatura no se puede partir: se corre ella sola, sin llevarse la letra.
+- **La barra pegada es una fila, no tres:** el tono con sus dos flechas (tocarlo vuelve al del disco) y «Que baje solo».
+  Mientras baja, en el teléfono el lugar del tono lo toma la velocidad, y la pantalla no se apaga.
+- **Se guarda en el aparato** el tamaño de la letra, si va la tablatura, la velocidad y los temas elegidos
+  (`aparato.ts`). No sale del teléfono.
+- **El índice se busca** por título o por un pedazo de letra, se salta a un disco por su tapa y se filtran los temas sin
+  cejilla. El sello «cifra», que tenían casi todos, pasó a decir cuántos acordes lleva cada tema.
+- **El cancionero se junta leyendo:** cada tema se suma desde su ficha y el armador ya lo trae marcado. La barra va abajo,
+  y se puede marcar un disco entero.
+- **Errores que había y se fueron:** tocar «Frenar» con el dedo frenaba y arrancaba de nuevo; cambiar la velocidad frenaba;
+  en el archivo descargado los acordes y la letra se corrían de costado por separado; y los acordes que la fuente trae
+  marcados y también escritos salían dos veces.
+- **Falta:** el visto de `experiencia`, y pegar las tres pantallas en el lienzo.
+- **Para volver atrás:** revertir el commit de esta decisión; `D-127` queda como estaba.
+
+## D-129 — Cada acorde suena, el capo que lo hace fácil, y las palabras enteras
+
+2026-12-28, hilo principal, pedido del usuario («Continua mejorando»). Mismo PR que `D-127` y `D-128`.
+
+- **Cada manera de hacer un acorde se toca y suena.** Es una guitarra sintetizada en el momento (`src/lib/audio/cuerda.ts`):
+  no baja archivos y suena la posición exacta del dibujo. No es audio de la banda.
+- **El capo.** Si ponerlo entre el traste 1 y el 5 saca dos cejillas o la única que hay, va primero en la tira de acordes.
+  Al tocarlo cambian las posiciones y el tono que suena sigue siendo el mismo (`capo.ts`). La tablatura no se mueve.
+- **Las palabras rotas se corrigen al mostrar** (`renglon.ts`): la ingesta había leído notas adentro de palabras («G  O DE
+  GUITARRA», «D PITE», «E  amor»). La ficha usa además el corrector de los juegos (`tipeo.ts`, `D-113`), que acá no se
+  aplicaba. Los acordes siguen a su sílaba, y `cancionero.json` queda como vino.
+- **Descartado:** el tema entero en la ficha. Hay mp3 de tres temas sobre 104.
+- **Falta:** oírlo en un celular de verdad, y el visto de `experiencia`.
+- **Para volver atrás:** revertir el commit de esta decisión.

@@ -16,8 +16,12 @@
 import { BUSCADORES } from '../../lib/sitio/copy.ts';
 import Base from '../../layouts/Base.astro';
 import '../../styles/cancionero.css';
+import Buscador from '../../components/cancionero/Buscador.astro';
 import crudo from '../../data/cancionero.json';
 import { cargar, porDisco, seCanta, type Cancionero } from '../../lib/cancionero/banco.ts';
+import { ARMADOR, cuantosAcordes, elegidos, todoEl } from '../../lib/cancionero/copy.ts';
+import { sinCejilla } from '../../lib/cancionero/posiciones.ts';
+import { tapa } from '../../lib/sitio/arte.ts';
 
 const temas = cargar(crudo as unknown as Cancionero);
 // Solo entran los que se pueden cantar: un instrumental o una tablatura suelta no son
@@ -26,7 +30,6 @@ const discos = porDisco(temas).map((d) => ({
   ...d,
   pistas: d.pistas.filter((p) => p.tema && seCanta(p.tema)),
 }));
-const total = discos.reduce((n, d) => n + d.pistas.length, 0);
 ---
 
 <Base
@@ -38,20 +41,10 @@ const total = discos.reduce((n, d) => n + d.pistas.length, 0);
 >
   <section class="cancionero-intro">
     <h1>Armá tu cancionero</h1>
-    <p>
-      Marcá los temas que querés y llevátelos en un solo archivo: índice arriba, los
-      acordes alineados igual que acá, y el botón de bajar solo para cuando tengas las
-      manos ocupadas. Se abre sin internet.
-    </p>
-    <p>Hay {total} temas para elegir.</p>
+    <p>Marcá los temas y llevátelos en un archivo que abre sin internet.</p>
   </section>
 
-  <div class="armador-barra">
-    <span class="armador-cuenta" data-cuenta>0 elegidos</span>
-    <button class="boton-recorte" type="button" data-armar disabled>Armar el cancionero</button>
-    <button class="boton-recorte" type="button" data-limpiar>Empezar de nuevo</button>
-    <span class="armador-vacio" data-estado></span>
-  </div>
+  <Buscador />
 
   <form data-armador>
     {
@@ -62,25 +55,36 @@ const total = discos.reduce((n, d) => n + d.pistas.length, 0);
           aria-labelledby={`elegir-${disco.slug}`}
         >
           <header class="disco-cabecera">
+            {tapa(disco.slug) && (
+              <img class="disco-tapa" src={tapa(disco.slug)} alt="" aria-hidden="true" loading="lazy" />
+            )}
             <h2 class="disco-titulo" id={`elegir-${disco.slug}`}>
               {disco.titulo}
               <span class="disco-dato">{disco.anio} · {disco.pistas.length} temas</span>
             </h2>
+            <button type="button" class="opcion todo-el-disco" data-todo aria-label={todoEl(disco.titulo)} aria-pressed="false" hidden>
+              {ARMADOR.todo}
+            </button>
           </header>
           <ul class="pistas">
             {disco.pistas.map((p) => (
-              <li class="pista">
+              <li
+                class="pista"
+                data-titulo={p.titulo}
+                data-slug={p.tema!.slug}
+                data-facil={sinCejilla(p.tema!.acordesUsados) ? '' : undefined}
+              >
                 <label class="elegir">
                   <input
                     type="checkbox"
                     name="tema"
                     value={p.tema!.slug}
-                    data-titulo={p.titulo}
-                    data-disco={disco.titulo}
                   />
                   <span class="pista-numero">{p.pista}</span>
                   <span class="pista-titulo">{p.titulo}</span>
-                  {p.tema!.acordesUsados.length > 0 && <span class="sello-cifra">cifra</span>}
+                  {p.tema!.acordesUsados.length > 0 && (
+                    <span class="pista-dato">{cuantosAcordes(p.tema!.acordesUsados.length)}</span>
+                  )}
                 </label>
               </li>
             ))}
@@ -90,5 +94,16 @@ const total = discos.reduce((n, d) => n + d.pistas.length, 0);
     }
   </form>
 
+  {/* Abajo y pegada: se elige con el pulgar, y la cuenta tiene que estar siempre a la vista. */}
+  <div class="armador-barra">
+    <p class="armador-cuenta" role="status">
+      <span data-cuenta>{elegidos(0)}</span>
+      <span class="armador-estado" data-estado></span>
+    </p>
+    <button class="opcion" type="button" data-limpiar hidden>{ARMADOR.vacia}</button>
+    <button class="boton-recorte" type="button" data-armar disabled>{ARMADOR.arma}</button>
+  </div>
+
+  <script src="../../scripts/buscar-tema.ts"></script>
   <script src="../../scripts/armar-cancionero.ts"></script>
 </Base>
