@@ -1,0 +1,41 @@
+---
+/** Los temas para arrancar con la guitarra (`D-126`): qué es fácil lo decide `faciles.ts`, no el gusto. */
+import Base from '../../layouts/Base.astro';
+import PistaConAcordes from '../../components/PistaConAcordes.astro';
+import '../../styles/cancionero.css';
+import crudo from '../../data/cancionero.json';
+import { cargar, FICHAS, type Cancionero } from '../../lib/cancionero/banco.ts';
+import { faciles } from '../../lib/cancionero/faciles.ts';
+import { BUSCADORES, FACILES } from '../../lib/sitio/copy.ts';
+
+const temas = cargar(crudo as unknown as Cancionero);
+const tituloDe = new Map(FICHAS.map((f) => [f.slug, f.titulo]));
+const grupos = [
+  { id: 'sin-cejilla', titulo: FACILES.sinCejilla, temas: faciles(temas, 0) },
+  { id: 'una-cejilla', titulo: FACILES.unaCejilla, temas: faciles(temas, 1) },
+];
+---
+
+<Base
+  titulo={`${FACILES.titulo} — Fichín Ricotero`}
+  descripcion={BUSCADORES['/letras-y-acordes/faciles-para-guitarra/'].descripcion}
+  buscador={BUSCADORES['/letras-y-acordes/faciles-para-guitarra/']}
+  miga={FACILES.titulo}
+  volverA={{ href: '/letras-y-acordes/', texto: 'Letras y acordes' }}
+  discoDelPie="la-mosca-y-la-sopa"
+>
+  <section class="cancionero-intro">
+    <h1>{FACILES.titulo}</h1>
+    <p>{FACILES.bajada}</p>
+  </section>
+  {grupos.map((g) => (
+    <section class="disco" aria-labelledby={g.id}>
+      <header class="disco-cabecera">
+        <h2 class="disco-titulo" id={g.id}>{g.titulo}</h2>
+      </header>
+      <ul class="pistas">
+        {g.temas.map((t) => <PistaConAcordes tema={t} dato={tituloDe.get(t.disco)} />)}
+      </ul>
+    </section>
+  ))}
+</Base>

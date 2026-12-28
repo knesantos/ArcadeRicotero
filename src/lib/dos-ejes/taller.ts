@@ -74,9 +74,9 @@ export function cuadrantesDelBanco(): CuadranteCrudo[] {
   return [...banco.cuadrantes].sort((a, b) => a.id.localeCompare(b.id));
 }
 
-/** El dominio que se pinta en la tarjeta, de `astro.config.mjs` y de ningún otro lado. */
+/** El dominio que se pinta en la tarjeta, de `astro.config.mjs` y de ningún otro lado. Se pinta sin `www`. */
 export function sitioDelTaller(config = readFileSync('astro.config.mjs', 'utf-8')): string {
-  const m = /site:\s*'https?:\/\/([^'/]+)/.exec(config);
+  const m = /site:\s*'https?:\/\/(?:www\.)?([^'/]+)/.exec(config);
   if (!m) throw new Error('astro.config.mjs no declara `site`');
   return m[1]!;
 }

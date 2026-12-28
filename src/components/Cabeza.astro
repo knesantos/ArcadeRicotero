@@ -62,11 +62,20 @@ interface EnX {
   adentro?: string;
 }
 
-type Props = Base & ConImagen & EnX;
+interface Buscador {
+  /** La ruta que vale para el buscador, si no es esta misma (`D-125`). */
+  canonica?: string;
+  /** La pantalla no va a ningún buscador: herramientas, puentes y la de sin señal. */
+  sinIndice?: boolean;
+}
 
-const { titulo, descripcion, imagen: propia, imagenAlt, reproductor, incrustable, adentro = null } = Astro.props;
+type Props = Base & ConImagen & EnX & Buscador;
+
+const { titulo, descripcion, imagen: propia, imagenAlt, reproductor, incrustable, adentro = null, canonica, sinIndice = false } =
+  Astro.props;
 
 const url = new URL(Astro.url.pathname, Astro.site).href;
+const urlCanonica = new URL(canonica ?? Astro.url.pathname, Astro.site).href;
 const imagen = new URL(propia ?? '/tarjeta.png', Astro.site).href;
 const alt = imagenAlt ?? PORTAL.altTarjeta;
 
@@ -98,6 +107,11 @@ const reproductorUrl = reproductor && new URL(`${reproductor}?incrustado`, Astro
     }
   </script>
 )}
+
+{/* La dirección que vale (`D-125`): los desafíos (`?g=…`), `?incrustado` y la dirección de Vercel son
+    la misma página, y sin esto el buscador las cuenta aparte. */}
+{sinIndice && <meta name="robots" content="noindex" />}
+{(!sinIndice || canonica) && <link rel="canonical" href={urlCanonica} />}
 
 <meta name="theme-color" content={token('--fondo')} />
 

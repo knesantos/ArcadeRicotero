@@ -23,7 +23,7 @@ import Caratula from '../components/Caratula.astro';
 import PieImprenta from '../components/PieImprenta.astro';
 import { cargarBanco, type BancoCrudo } from '../lib/quiz/banco.ts';
 import { PANTALLA_0, FICHIN } from '../lib/quiz/copy.ts';
-import { PORTAL } from '../lib/sitio/copy.ts';
+import { BUSCADORES, PORTAL } from '../lib/sitio/copy.ts';
 import { caratulaDe, tapasConCaratula } from '../lib/sitio/caratula.ts';
 import crudo from '../data/quiz.json';
 
@@ -42,8 +42,8 @@ const TITULO = 'Preguntas ricoteras — Fichín Ricotero';
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content={PANTALLA_0.subtitulo} />
-    <title>{TITULO}</title>
+    <meta name="description" content={BUSCADORES['/quiz/'].descripcion} />
+    <title>{BUSCADORES['/quiz/'].titulo}</title>
     <Cabeza titulo={TITULO} descripcion={PANTALLA_0.subtitulo} />
   </head>
   <body class="con-grano">

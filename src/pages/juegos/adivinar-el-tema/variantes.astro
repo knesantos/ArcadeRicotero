@@ -15,6 +15,7 @@ import '../../../styles/escritorio.css';
 import { catalogo, type Manifiesto } from '../../../lib/tema/catalogo.ts';
 import { PARTIDA } from '../../../lib/tema/copy.ts';
 import { VARIANTES } from '../../../lib/tema/variantes/copy.ts';
+import { BUSCADORES } from '../../../lib/sitio/copy.ts';
 import Cabeza from '../../../components/Cabeza.astro';
 import PieImprenta from '../../../components/PieImprenta.astro';
 import Caratula from '../../../components/Caratula.astro';
@@ -43,8 +44,8 @@ const TITULO = `${VARIANTES.titulo} de Adiviná el tema — Fichín Ricotero`;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content={VARIANTES.descripcion} />
-    <title>{TITULO}</title>
+    <meta name="description" content={BUSCADORES['/juegos/adivinar-el-tema/variantes/'].descripcion} />
+    <title>{BUSCADORES['/juegos/adivinar-el-tema/variantes/'].titulo}</title>
     <Cabeza titulo={TITULO} descripcion={VARIANTES.descripcion} />
   </head>
   <body class="con-grano juego-tema juego-variantes">

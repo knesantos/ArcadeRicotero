@@ -33,7 +33,7 @@ import FranjaEnX from '../../components/FranjaEnX.astro';
 import PieImprenta from '../../components/PieImprenta.astro';
 import Caratula from '../../components/Caratula.astro';
 import { caratulaDe, tapasConCaratula } from '../../lib/sitio/caratula.ts';
-import { PORTAL } from '../../lib/sitio/copy.ts';
+import { BUSCADORES, PORTAL } from '../../lib/sitio/copy.ts';
 import { fondoTapa, discosDe } from '../../lib/sitio/arte.ts';
 import { claseDisco } from '../../lib/tema/paleta.ts';
 import manifiesto from '../../data/adivinar-tema.json';
@@ -97,8 +97,8 @@ const bajadaCorta = (() => {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content={PANTALLA_0.subtitulo} />
-    <title>{TITULO}</title>
+    <meta name="description" content={BUSCADORES['/juegos/adivinar-el-tema/'].descripcion} />
+    <title>{BUSCADORES['/juegos/adivinar-el-tema/'].titulo}</title>
     <Cabeza titulo={TITULO} descripcion={PANTALLA_0.subtitulo} incrustable />
   </head>
   <body class="con-grano juego-tema">
