@@ -6473,6 +6473,7 @@ grande. Por eso hay dos en la prisión y dos en los techos.
 
 ## D-74 — El sitio se muda a una cuenta Hobby de Vercel
 
+- **Reemplazada por `D-130`** (2026-12-28): el sitio volvió a la cuenta Pro. Lo de abajo queda como historia.
 - **Fecha:** 2026-10-17
 - **Estado:** cerrada — pedido directo del usuario, textual: *"Estoy pensando mudar el proyecto de
   vercel a una cuenta free para poder usar mi cuenta pro en otro proyecto de mayor importancia."*
@@ -10062,3 +10063,21 @@ a `contenido`, la pantalla a `experiencia` y la historia `US-` a `producto`.
 - **Descartado:** el tema entero en la ficha. Hay mp3 de tres temas sobre 104.
 - **Falta:** oírlo en un celular de verdad, y el visto de `experiencia`.
 - **Para volver atrás:** revertir el commit de esta decisión.
+
+---
+
+## D-130 — El sitio está en la cuenta Pro de Vercel, y la gratuita se saca
+
+- **Fecha:** 2026-12-28, cuando se anotó. Cuándo volvió a la Pro no quedó registrado.
+- **Estado:** activa. Reemplaza a `D-74`. El usuario, textual: *"esta es la cuenta que tiene a fichin, la gratis que lo tenia
+  antes es la que sacamos, porque no podia tener dos cuentas diferentes con el mismo github"*.
+- **Dónde está:** proyecto `arcade-ricotero` del equipo Pro. Sirve `www.fichinricotero.com.ar`, la raíz (308 a `www`) y
+  `arcade-ricotero.vercel.app`, que por eso volvió a responder. `arcade-ricotero-ochre.vercel.app`, la dirección que `D-74` anotó
+  para la gratuita, contesta 503.
+- **El check rojo «Deployment was blocked» de los PR** enlaza a `vercel.com/knesantos`, el equipo gratuito que falta
+  descolgar. No frena una fusión.
+- **El dominio también está en la Pro desde el 2026-12-28.** La zona DNS de `fichinricotero.com.ar` seguía en la gratuita; se pasó con
+  *Move* y se aceptó desde las notificaciones de la Pro. Llegaron los registros propios (TXT y CAA) y el sitio respondió sin
+  corte. A futuro el usuario quizás la lleve a Cloudflare.
+- **Queda en la gratuita** el proyecto viejo `arcade-ricotero`, pausado.
+- **El TXT `google-site-verification` de la raíz no se borra:** sostiene la verificación en Search Console.
