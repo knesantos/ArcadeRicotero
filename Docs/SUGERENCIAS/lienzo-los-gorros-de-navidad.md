@@ -1,5 +1,7 @@
 # Para pegar en el lienzo: los gorros de Navidad (`D-123`, `T-565`)
 
+> **[CANCELADO] 2026-12-28:** los gorros se sacaron (`D-124`). No hace falta pegarla.
+
 La regla del diseño pide pasar primero por el lienzo. El 24/12 no hubo tiempo, así que esto se
 pega después, en la hoja 01 (marca). No agrega ningún color, ninguna fuente ni ninguna medida.
 

@@ -9930,7 +9930,7 @@ a `contenido`, la pantalla a `experiencia` y la historia `US-` a `producto`.
 ## D-123 — Los gorros de Navidad, y se sacan solos después de Reyes
 
 - **Fecha:** 2026-12-24.
-- **Estado:** activa. Pedido del usuario: *"navidad argentina, nada de nieve ni cosas asi [...] cambiaria la corona del logo
+- **Estado:** reemplazada por `D-124` el 2026-12-28. Pedido del usuario: *"navidad argentina, nada de nieve ni cosas asi [...] cambiaria la corona del logo
   por un gorrito navideño nada mas"*, y después *"ponele un gorrito a la mosca"*.
 - **Qué se decide:** en temporada la marca lleva un gorro en vez de la corona, y la mosca de la portada lleva el suyo. Nada
   más: ni textos, ni nieve, ni luces, ni movimiento nuevo.
@@ -9945,3 +9945,16 @@ a `contenido`, la pantalla a `experiencia` y la historia `US-` a `producto`.
 - **Qué queda con la corona:** el favicon, los iconos, `tarjeta.png`, las tarjetas para compartir y las redes.
 - **Número:** nació como `D-122`; pasó a `D-123` porque Speed Insights entró antes a `main`.
 - **Pendiente:** pegarlo en el lienzo (`Docs/SUGERENCIAS/lienzo-los-gorros-de-navidad.md`).
+
+---
+
+## D-124 — Los gorros de Navidad se sacan antes de Reyes
+
+- **Fecha:** 2026-12-28.
+- **Estado:** activa. Pedido del usuario: *"Saca el gorrito de navidad de la pagina"*. Reemplaza a `D-123`.
+- **Qué se decide:** la marca vuelve a la corona y la mosca va sin gorro, desde ya y para todos.
+- **Cómo:** se borraron `src/lib/sitio/navidad.ts`, su test y `src/styles/navidad.css`, y `Cabeza.astro` ya no pone
+  `data-navidad`. `?navidad=si` no hace nada.
+- **Qué queda:** los dibujos de `public/marca/navidad/` y su receta en `scripts/generar-logo.py`. Los usa el reel `DIF-40`
+  y sirven para otro año.
+- **Para volver atrás:** revertir el commit de esta decisión.
