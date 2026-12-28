@@ -6,13 +6,17 @@
  * el resto con un velo ni atrapa el foco, y tocar otro acorde le cambia lo de adentro.
  */
 
-import { diagrama, rotulo } from '../lib/cancionero/diagrama.ts';
+import { callarGuitarra, tocar } from '../lib/audio/cuerda.ts';
+import { describir, diagrama, rotulo } from '../lib/cancionero/diagrama.ts';
 import { nombreHablado, posicionesDe } from '../lib/cancionero/posiciones.ts';
-import { CERRAR, LEYENDA, variantes } from '../lib/cancionero/copy.ts';
+import { CERRAR, LEYENDA, oirVariante, variantes } from '../lib/cancionero/copy.ts';
 
 export interface Mano {
-  /** Muestra el acorde, abriendo el panel si hacía falta. `desde` es lo que se tocó. */
-  mostrar(acorde: string, desde?: HTMLElement): void;
+  /**
+   * Muestra el acorde, abriendo el panel si hacía falta. `desde` es lo que se tocó, y `capo` el
+   * traste donde está puesto: cambia lo que suena, no el dibujo.
+   */
+  mostrar(acorde: string, capo: number, desde?: HTMLElement): void;
   cerrar(): void;
 }
 
@@ -57,12 +61,13 @@ export function crearMano(tema: HTMLElement, alCerrar: () => void): Mano {
     if (panel.hidden) return;
     const teniaFoco = panel.contains(document.activeElement);
     panel.hidden = true;
+    callarGuitarra();
     tema.style.removeProperty('padding-bottom');
     alCerrar();
     if (teniaFoco && origen?.isConnected) origen.focus({ preventScroll: true });
   }
 
-  function mostrar(acorde: string, desde?: HTMLElement): void {
+  function mostrar(acorde: string, capo: number, desde?: HTMLElement): void {
     const posiciones = posicionesDe(acorde);
     if (posiciones.length === 0) {
       cerrar();
@@ -75,8 +80,17 @@ export function crearMano(tema: HTMLElement, alCerrar: () => void): Mano {
     tira.replaceChildren(
       ...posiciones.map((p) => {
         const li = crear('li', 'mano-variante');
-        li.innerHTML = diagrama(acorde, p, { notas: true });
-        li.prepend(crear('span', 'mano-rotulo', rotulo(p)));
+        const boton = crear('button', 'mano-dibujo');
+        boton.type = 'button';
+        boton.innerHTML = diagrama(acorde, p, { notas: true });
+        boton.prepend(crear('span', 'mano-rotulo', rotulo(p)));
+        boton.setAttribute('aria-label', oirVariante(rotulo(p), describir(p)));
+        boton.addEventListener('click', () => {
+          for (const b of tira.querySelectorAll('.sonando')) b.classList.remove('sonando');
+          boton.classList.add('sonando');
+          void tocar(p.trastes, capo);
+        });
+        li.append(boton);
         return li;
       }),
     );

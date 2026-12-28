@@ -2,10 +2,11 @@
 
 /* La mano: cómo se hace un acorde. */
 export const CERRAR = 'Cerrá el acorde';
-export const LEYENDA = '1 índice · 2 mayor · 3 anular · 4 meñique · ✕ no se toca · ○ al aire';
+export const LEYENDA = '1 índice · 2 mayor · 3 anular · 4 meñique · ✕ no se toca · ○ al aire. Tocá un dibujo y suena.';
 export const TODOS_LOS_ACORDES = 'Acordes del tema. Tocá uno para ver cómo se hace';
 
 export const variantes = (n: number): string => (n === 1 ? 'Una manera' : `${n} maneras`);
+export const oirVariante = (donde: string, dedos: string): string => `Escuchalo. ${donde}: ${dedos}`;
 export const verAcorde = (nombre: string): string => `Mirá cómo se hace ${nombre}`;
 
 /* La ficha de un tema. */
@@ -29,6 +30,10 @@ export const TEMA = {
   siguiente: 'Después, en el disco',
 } as const;
 
+/** La ficha del capo: el traste, y para qué. */
+export const CAPO = { facil: 'más fácil', puesto: '✔ puesto' } as const;
+export const capoEn = (traste: number): string => `Capo ${traste}`;
+export const ponerCapo = (traste: number): string => `Más fácil, con capo en el traste ${traste}`;
 export const armaloCon = (n: number): string => (n === 1 ? 'Armalo con 1 tema' : `Armalo con ${n} temas`);
 
 /* El índice y el armador comparten la búsqueda. */

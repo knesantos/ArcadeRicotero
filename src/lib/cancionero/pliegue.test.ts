@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { cargar, type Cancionero } from './banco.ts';
 import { renglonDeAcordes } from './acordes.ts';
 import { celdasDeMarcas, celdasDeTrozos, escribirCeldas, partir, SANGRIA, ubicar } from './pliegue.ts';
+import { limpiarRenglon } from './renglon.ts';
 import { pintarTema } from './vista.ts';
 
 const temas = cargar(JSON.parse(readFileSync('src/data/cancionero.json', 'utf8')) as Cancionero);
@@ -72,7 +73,7 @@ test('lo que la fuente trae marcado y también escrito sale una sola vez, y el c
   const intro = de('jijiji')[0]!;
   assert.equal(escribirCeldas(ubicar(intro.arriba)), '[Intro] Dm  A7(4)/E  Eº');
   assert.ok(intro.anotado);
-  const golfo = de('queso-ruso').find((b) => b.abajo.startsWith('Paso de moda'))!;
+  const golfo = de('queso-ruso').find((b) => b.abajo.startsWith('Pasó de moda'))!;
   assert.match(escribirCeldas(ubicar(golfo.arriba)), /^B {2}-C#m\s+B -C#m$/);
 });
 
@@ -86,7 +87,7 @@ test('ningún texto del cancionero se pierde al pintarlo', () => {
     );
     let desde = 0;
     for (const l of t.secciones.flatMap((s) => s.lineas)) {
-      const pedazo = junta(l.texto ?? '');
+      const pedazo = junta(limpiarRenglon((l.texto ?? '').trimEnd(), l.t === 'letra', l.acordes).texto);
       const lugar = pintado.indexOf(pedazo, desde);
       assert.ok(lugar >= 0, `${t.slug}: ${l.texto}`);
       desde = lugar + pedazo.length;

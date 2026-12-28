@@ -11,8 +11,10 @@
  */
 
 import { acordesEnTexto } from './acordes.ts';
+import { esAnotacion } from './anotacion.ts';
 import type { Linea, Seccion, TemaCancionero } from './banco.ts';
 import { celdasDeMarcas, celdasDeTrozos, type Celda } from './pliegue.ts';
+import { limpiarRenglon } from './renglon.ts';
 
 /** Un verso con lo que lleva arriba, una tablatura entera, o algo que anotó el que transcribió. */
 export type Bloque =
@@ -30,6 +32,12 @@ export type Bloque =
 
 /** `[Tab - Intro - 2x]`, `Parte 1 de 3`: el cartel de una tablatura. Sin ella no dice nada. */
 const CARTEL_DE_TABLATURA = /^\s*(?:\[?\(?tab(?:latura)?\b|parte \d+ de \d+\s*$)/i;
+
+/** «G  O DE SAXO» entró como letra porque no se entendía; corregido, es un cartel. */
+function cartel(crudo: string): boolean {
+  const { texto } = limpiarRenglon(crudo, false);
+  return texto !== crudo && (esAnotacion(texto) || !/\p{Ll}{3}/u.test(texto));
+}
 
 const enBlanco = (l: Linea): boolean => l.t === 'letra' && !l.texto?.trim() && !l.acordes?.length;
 
@@ -53,9 +61,11 @@ function bloquesDe(seccion: Seccion, usados: readonly string[], separan: number)
   const bloques: Bloque[] = [];
   let vacios = 0;
   const { lineas } = seccion;
+  /** El texto que se lee, con las palabras que la fuente rompió. */
+  const leer = (l: Linea, encima = l.acordes) => limpiarRenglon((l.texto ?? '').trimEnd(), l.t === 'letra', encima);
   for (let i = 0; i < lineas.length; i++) {
     const l = lineas[i]!;
-    const texto = (l.texto ?? '').trimEnd();
+    const { texto, mover } = leer(l);
     if (enBlanco(l)) {
       vacios++;
       continue;
@@ -74,7 +84,7 @@ function bloquesDe(seccion: Seccion, usados: readonly string[], separan: number)
     const trozos = acordesEnTexto(texto, usados, l.t === 'letra');
     const estanEscritos = l.acordes?.every(([a]) => trozos?.some((t) => t.esAcorde && t.texto === a)) ?? true;
     if (l.acordes?.length && !(trozos && estanEscritos) && l.t !== 'anotacion') {
-      bloques.push({ clase: 'verso', arriba: celdasDeMarcas(l.acordes), anotado: false, abajo: l.t === 'letra' ? texto : '', aire });
+      bloques.push({ clase: 'verso', arriba: celdasDeMarcas(l.acordes.map(([a, col]) => [a, mover(col)])), anotado: false, abajo: l.t === 'letra' ? texto : '', aire });
       continue;
     }
     if (!texto) continue;
@@ -86,24 +96,27 @@ function bloquesDe(seccion: Seccion, usados: readonly string[], separan: number)
       // El que transcribió puso los acordes en un renglón y la letra en el de abajo: son un par, y
       // se cortan juntos.
       const sigue = lineas[i + 1];
+      const celdas = celdasDeTrozos(trozos);
       const suya =
         sigue?.t === 'letra' &&
         !sigue.acordes?.length &&
+        !cartel(sigue.texto ?? '') &&
         !!sigue.texto?.trim() &&
         !CARTEL_DE_TABLATURA.test(sigue.texto) &&
         !acordesEnTexto(sigue.texto, usados, true);
+      const letra = suya ? leer(sigue!, celdas.map(([t, col]) => [t, col])) : null;
       bloques.push({
         clase: 'verso',
-        arriba: celdasDeTrozos(trozos),
+        arriba: letra ? celdas.map(([t, col, ...resto]) => [t, letra.mover(col), ...resto]) : celdas,
         anotado: trozos.some((t) => !t.esAcorde && /\p{L}/u.test(t.texto)),
-        abajo: suya ? sigue!.texto!.trimEnd() : '',
+        abajo: letra?.texto ?? '',
         aire,
       });
       if (suya) i++;
       continue;
     }
     bloques.push(
-      l.t === 'letra'
+      l.t === 'letra' && !cartel(l.texto ?? '')
         ? { clase: 'verso', arriba: [], anotado: false, abajo: texto, aire }
         : { clase: 'anotacion', texto, deTablatura: false },
     );

@@ -112,6 +112,12 @@ const aviso = tema.contenido === 'letra' ? null : AVISO_SIN_LETRA[tema.contenido
     {
       conAcordes && (
         <ul class="acordes-del-tema" aria-label={TODOS_LOS_ACORDES}>
+          <li data-capo hidden>
+            <button type="button" class="ficha-acorde ficha-capo" aria-pressed="false">
+              <span class="ficha-cifra" />
+              <span />
+            </button>
+          </li>
           {tema.acordesUsados.map((a) => (
             <li set:html={fichaDeAcorde(a, a)} />
           ))}

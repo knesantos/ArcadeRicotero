@@ -10000,3 +10000,18 @@ a `contenido`, la pantalla a `experiencia` y la historia `US-` a `producto`.
   marcados y también escritos salían dos veces.
 - **Falta:** el visto de `experiencia`, y pegar las tres pantallas en el lienzo.
 - **Para volver atrás:** revertir el commit de esta decisión; `D-127` queda como estaba.
+
+## D-129 — Cada acorde suena, el capo que lo hace fácil, y las palabras enteras
+
+2026-12-28, hilo principal, pedido del usuario («Continua mejorando»). Mismo PR que `D-127` y `D-128`.
+
+- **Cada manera de hacer un acorde se toca y suena.** Es una guitarra sintetizada en el momento (`src/lib/audio/cuerda.ts`):
+  no baja archivos y suena la posición exacta del dibujo. No es audio de la banda.
+- **El capo.** Si ponerlo entre el traste 1 y el 5 saca dos cejillas o la única que hay, va primero en la tira de acordes.
+  Al tocarlo cambian las posiciones y el tono que suena sigue siendo el mismo (`capo.ts`). La tablatura no se mueve.
+- **Las palabras rotas se corrigen al mostrar** (`renglon.ts`): la ingesta había leído notas adentro de palabras («G  O DE
+  GUITARRA», «D PITE», «E  amor»). La ficha usa además el corrector de los juegos (`tipeo.ts`, `D-113`), que acá no se
+  aplicaba. Los acordes siguen a su sílaba, y `cancionero.json` queda como vino.
+- **Descartado:** el tema entero en la ficha. Hay mp3 de tres temas sobre 104.
+- **Falta:** oírlo en un celular de verdad, y el visto de `experiencia`.
+- **Para volver atrás:** revertir el commit de esta decisión.
