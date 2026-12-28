@@ -5,11 +5,21 @@
 >
 > Regla: un estado **nunca baja por inferencia**. Solo el usuario degrada un estado.
 
-**Última actualización:** 2026-12-24
+**Última actualización:** 2026-12-28
+
+> ## 🎂 SIN GORROS, Y DOS REELS (2026-12-28) — `D-124`, `DIF-41`, `DIF-42`
+>
+> Rama `aniversario`, integrada a `main` por su PR el 28/12, con el OK del usuario.
+>
+> - **Los gorros se sacaron** (`D-124`): vuelve la corona. Los dibujos quedan en `public/marca/navidad/`.
+> - **`DIF-41`, el aniversario** (hoy a las 21): `scripts/reels/cincuenta.mjs`. La fecha va rotulada como leyenda (`RES-05`).
+> - **`DIF-42`, pasá el teléfono** (31/12 a las 19): `scripts/reels/mesa.mjs`. El quinto tema no se nombra en la pieza ni en
+>   el posteo; cuál es está en `QUINTO_TEMA`.
+> - Los dos posteos son borradores y los sube el usuario a mano. `DIF-14`, que estaba para hoy, pasó al 8 de enero.
 
 > ## 🎅 LOS GORROS DE NAVIDAD (2026-12-24) — `D-123`, `T-565`
 >
-> Integrado con la v1.2.0 (PR #145). La marca lleva un gorro en vez de la corona y la mosca de la
+> **Sacados el 28/12 (`D-124`).** Integrado con la v1.2.0 (PR #145). La marca lleva un gorro en vez de la corona y la mosca de la
 > portada lleva el suyo. El encadenado va sin gorro, por pedido del usuario. Se apagan solos el 7 de enero de 2027. Para
 > probar: `?navidad=si` y `?navidad=no`. Falta pegarlo en el lienzo (`Docs/SUGERENCIAS/lienzo-los-gorros-de-navidad.md`).
 
