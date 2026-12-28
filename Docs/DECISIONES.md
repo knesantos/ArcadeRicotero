@@ -9959,7 +9959,7 @@ a `contenido`, la pantalla a `experiencia` y la historia `US-` a `producto`.
   y sirven para otro año.
 - **Para volver atrás:** revertir el commit de esta decisión.
 
-## D-125 — Los acordes se tocan, y muestran cómo se hacen
+## D-127 — Los acordes se tocan, y muestran cómo se hacen
 
 - **Fecha:** 2026-12-28.
 - **Estado:** activa. Pedido del usuario: *"Agrega a las letras y acordes, imagenes de como hacer el acorde, de varias
@@ -9976,5 +9976,27 @@ a `contenido`, la pantalla a `experiencia` y la historia `US-` a `producto`.
 - **De paso:** los acordes que la fuente escribió como texto (`D    G    RIFF`) ahora se tocan y se transportan; antes
   quedaban en el tono viejo. El renglón de acordes sin JavaScript venía corrido un espacio, y ya no. El cancionero que se
   descarga lleva los dibujos.
+- **Número:** nació como `D-125`, y así lo nombra su commit; pasó a `D-127` porque `worktree-seo` tomó `D-125` y `D-126`.
 - **Falta:** el visto de `experiencia`, y pegar el panel en el lienzo.
 - **Para volver atrás:** revertir el commit de esta decisión.
+
+## D-128 — Letras y acordes, pulido para tocar con el teléfono apoyado
+
+- **Fecha:** 2026-12-28.
+- **Estado:** activa. Pedido del usuario: *"Hace una sesion entera de pulido y mejora de ui/ux de letras y acordes"*.
+- **Los versos se parten en vez de correrse de costado.** El verso y sus acordes se cortan en la misma columna
+  (`src/lib/cancionero/pliegue.ts`), así cada acorde sigue sobre su sílaba en cualquier ancho y tamaño de letra. La
+  tablatura no se puede partir: se corre ella sola, sin llevarse la letra.
+- **La barra pegada es una fila, no tres:** el tono con sus dos flechas (tocarlo vuelve al del disco) y «Que baje solo».
+  Mientras baja, en el teléfono el lugar del tono lo toma la velocidad, y la pantalla no se apaga.
+- **Se guarda en el aparato** el tamaño de la letra, si va la tablatura, la velocidad y los temas elegidos
+  (`aparato.ts`). No sale del teléfono.
+- **El índice se busca** por título o por un pedazo de letra, se salta a un disco por su tapa y se filtran los temas sin
+  cejilla. El sello «cifra», que tenían casi todos, pasó a decir cuántos acordes lleva cada tema.
+- **El cancionero se junta leyendo:** cada tema se suma desde su ficha y el armador ya lo trae marcado. La barra va abajo,
+  y se puede marcar un disco entero.
+- **Errores que había y se fueron:** tocar «Frenar» con el dedo frenaba y arrancaba de nuevo; cambiar la velocidad frenaba;
+  en el archivo descargado los acordes y la letra se corrían de costado por separado; y los acordes que la fuente trae
+  marcados y también escritos salían dos veces.
+- **Falta:** el visto de `experiencia`, y pegar las tres pantallas en el lienzo.
+- **Para volver atrás:** revertir el commit de esta decisión; `D-127` queda como estaba.

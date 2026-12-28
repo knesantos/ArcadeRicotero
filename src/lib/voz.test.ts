@@ -92,7 +92,7 @@ const MODULOS: ReadonlyArray<readonly [string, Record<string, unknown>]> = [
   ['taxi', taxi],
   // `D-120`, "El impostor". Entra con el juego, por la misma lección.
   ['impostor', impostor],
-  // `D-125`, los acordes dibujados de Letras y acordes.
+  // `D-127`, los acordes dibujados de Letras y acordes.
   ['cancionero', cancionero],
   // `D-96`, "Alien Duce invaders": los textos de `CNT-43`.
   ['invaders', invaders],

@@ -351,3 +351,14 @@ export function posicionesDe(texto: string, cuantas = 6): readonly Posicion[] {
   memoria.set(clave, salida);
   return salida;
 }
+
+/** ¿Se puede tocar entero sin poner una cejilla? Falso si algún acorde no tiene dibujo. */
+export function sinCejilla(acordes: readonly string[]): boolean {
+  return (
+    acordes.length > 0 &&
+    acordes.every((a) => {
+      const [deSiempre] = posicionesDe(a);
+      return !!deSiempre && !deSiempre.cejilla;
+    })
+  );
+}

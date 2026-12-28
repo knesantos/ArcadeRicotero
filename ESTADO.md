@@ -7,11 +7,15 @@
 
 **Última actualización:** 2026-12-28
 
-> ## 🎸 LOS ACORDES, DIBUJADOS (2026-12-28) — `D-125`
+> ## 🎸 LETRAS Y ACORDES (2026-12-28) — `D-127`, `D-128`
 >
 > En Letras y acordes, tocar un acorde muestra cómo se hace, con hasta seis variantes. Rama `worktree-acordes-dibujados`,
-> **sin integrar**. Motor en `src/lib/cancionero/posiciones.ts`, dibujo en `diagrama.ts`, panel en `src/scripts/mano.ts`.
+> PR #148, **sin integrar**. Motor en `src/lib/cancionero/posiciones.ts`, dibujo en `diagrama.ts`, panel en `src/scripts/mano.ts`.
 > Probado en Edge sin ventana a 320, 375, acostado y PC. **Falta** probarlo en un celular de verdad con una guitarra.
+>
+> Encima, una sesión de pulido (`D-128`): los versos se parten con sus acordes en vez de correrse de costado
+> (`pliegue.ts`), la barra es una fila, se busca por título o por verso, y los temas se suman al cancionero desde su ficha.
+> El check de Vercel del PR quedó en «Deployment was blocked»: lo tiene que mirar el usuario en su cuenta.
 >
 > **Dato roto que apareció y no se tocó:** la ingesta leyó `RE` y `SOL` adentro de palabras, y hay renglones que dicen
 > «D PITE ESTRIBILLO» (repite) y «G  O DE GUITARRA» (solo de).

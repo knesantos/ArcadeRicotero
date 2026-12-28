@@ -10,41 +10,105 @@
  * Todo acá es puro: entra el tema, sale texto. Corre en build y en el navegador.
  */
 
-import { renglonDeAcordes, type Marca } from './acordes.ts';
+import { acordesEnTexto } from './acordes.ts';
 import type { Linea, Seccion, TemaCancionero } from './banco.ts';
+import { celdasDeMarcas, celdasDeTrozos, type Celda } from './pliegue.ts';
+
+/** Un verso con lo que lleva arriba, una tablatura entera, o algo que anotó el que transcribió. */
+export type Bloque =
+  | {
+      readonly clase: 'verso';
+      readonly arriba: readonly Celda[];
+      /** El renglón de arriba trae palabras (`Intro: D  G`), no solo acordes. */
+      readonly anotado: boolean;
+      readonly abajo: string;
+      /** Empieza una estrofa: va separado del anterior. */
+      readonly aire: boolean;
+    }
+  | { readonly clase: 'tablatura'; readonly renglones: readonly string[] }
+  | { readonly clase: 'anotacion'; readonly texto: string; readonly deTablatura: boolean };
+
+/** `[Tab - Intro - 2x]`, `Parte 1 de 3`: el cartel de una tablatura. Sin ella no dice nada. */
+const CARTEL_DE_TABLATURA = /^\s*(?:\[?\(?tab(?:latura)?\b|parte \d+ de \d+\s*$)/i;
+
+const enBlanco = (l: Linea): boolean => l.t === 'letra' && !l.texto?.trim() && !l.acordes?.length;
 
 /**
- * El renglón de acordes como una sola cadena, con los espacios ya puestos.
- *
- * Sale monoespaciado a propósito: la fuente alineó los acordes contando caracteres, así
- * que la única manera de que caigan sobre la sílaba correcta es contar caracteres
- * también. Ver `.cancion` en `cancionero.css`.
+ * Algunas fuentes dejan un renglón vacío después de cada verso y otras solo entre estrofas. En las
+ * primeras, un vacío solo no dice nada: la estrofa la marcan dos.
  */
-export function textoDeAcordes(marcas: readonly Marca[], semitonos = 0, tono?: string | null): string {
-  return renglonDeAcordes(marcas, semitonos, tono)
-    .map((c) => ' '.repeat(c.hueco) + c.acorde)
-    .join('');
+function vaciosQueSeparan(tema: TemaCancionero): number {
+  let sueltos = 0;
+  let versos = 0;
+  for (const { lineas } of tema.secciones) {
+    lineas.forEach((l, i) => {
+      if (l.t === 'letra' && l.texto?.trim()) versos++;
+      if (enBlanco(l) && i > 0 && !enBlanco(lineas[i - 1]!) && lineas[i + 1] && !enBlanco(lineas[i + 1]!)) sueltos++;
+    });
+  }
+  return sueltos > versos * 0.4 ? 2 : 1;
 }
 
-/** Un renglón listo para pintar: el de acordes (si hay) y el de letra. */
-export interface RenglonPintado {
-  readonly clase: 'letra' | 'tab' | 'anotacion' | 'instrumental';
-  /** El renglón de acordes ya espaciado. Cadena vacía si esta línea no lleva. */
-  readonly acordes: string;
-  /** Las marcas crudas, para que el navegador pueda re-transportar sin volver a pedir. */
-  readonly marcas: readonly Marca[];
-  readonly texto: string;
-}
+function bloquesDe(seccion: Seccion, usados: readonly string[], separan: number): Bloque[] {
+  const bloques: Bloque[] = [];
+  let vacios = 0;
+  const { lineas } = seccion;
+  for (let i = 0; i < lineas.length; i++) {
+    const l = lineas[i]!;
+    const texto = (l.texto ?? '').trimEnd();
+    if (enBlanco(l)) {
+      vacios++;
+      continue;
+    }
+    const aire = vacios >= separan && bloques.length > 0;
+    vacios = 0;
 
-/** Pasa una línea del dataset a la forma que la página pinta. */
-export function pintarLinea(linea: Linea, semitonos = 0, tono?: string | null): RenglonPintado {
-  const marcas = linea.acordes ?? [];
-  return {
-    clase: linea.t,
-    acordes: marcas.length ? textoDeAcordes(marcas, semitonos, tono) : '',
-    marcas,
-    texto: linea.texto ?? '',
-  };
+    if (l.t === 'tab') {
+      const anterior = bloques.at(-1);
+      if (anterior?.clase === 'tablatura') (anterior.renglones as string[]).push(texto);
+      else bloques.push({ clase: 'tablatura', renglones: [texto] });
+      continue;
+    }
+    // A veces la fuente trae los mismos acordes marcados y escritos (`[Intro] Dm  A7`): mandan los
+    // escritos, que además dicen dónde va el paréntesis o el cartel. Si no, salen dos veces.
+    const trozos = acordesEnTexto(texto, usados, l.t === 'letra');
+    const estanEscritos = l.acordes?.every(([a]) => trozos?.some((t) => t.esAcorde && t.texto === a)) ?? true;
+    if (l.acordes?.length && !(trozos && estanEscritos) && l.t !== 'anotacion') {
+      bloques.push({ clase: 'verso', arriba: celdasDeMarcas(l.acordes), anotado: false, abajo: l.t === 'letra' ? texto : '', aire });
+      continue;
+    }
+    if (!texto) continue;
+    if (CARTEL_DE_TABLATURA.test(texto)) {
+      bloques.push({ clase: 'anotacion', texto, deTablatura: true });
+      continue;
+    }
+    if (trozos) {
+      // El que transcribió puso los acordes en un renglón y la letra en el de abajo: son un par, y
+      // se cortan juntos.
+      const sigue = lineas[i + 1];
+      const suya =
+        sigue?.t === 'letra' &&
+        !sigue.acordes?.length &&
+        !!sigue.texto?.trim() &&
+        !CARTEL_DE_TABLATURA.test(sigue.texto) &&
+        !acordesEnTexto(sigue.texto, usados, true);
+      bloques.push({
+        clase: 'verso',
+        arriba: celdasDeTrozos(trozos),
+        anotado: trozos.some((t) => !t.esAcorde && /\p{L}/u.test(t.texto)),
+        abajo: suya ? sigue!.texto!.trimEnd() : '',
+        aire,
+      });
+      if (suya) i++;
+      continue;
+    }
+    bloques.push(
+      l.t === 'letra'
+        ? { clase: 'verso', arriba: [], anotado: false, abajo: texto, aire }
+        : { clase: 'anotacion', texto, deTablatura: false },
+    );
+  }
+  return bloques;
 }
 
 /**
@@ -72,17 +136,25 @@ export function etiquetaDeSeccion(seccion: Seccion): string | null {
 /** Una sección lista para pintar. */
 export interface SeccionPintada {
   readonly etiqueta: string | null;
-  readonly renglones: readonly RenglonPintado[];
+  readonly bloques: readonly Bloque[];
+  /** Solo trae tablatura: se va entera cuando se la saca. */
+  readonly soloTablatura: boolean;
 }
 
-export function pintarTema(
-  tema: TemaCancionero,
-  semitonos = 0,
-): readonly SeccionPintada[] {
-  return tema.secciones.map((s) => ({
-    etiqueta: etiquetaDeSeccion(s),
-    renglones: s.lineas.map((l) => pintarLinea(l, semitonos, tema.tono)),
-  }));
+export function pintarTema(tema: TemaCancionero): readonly SeccionPintada[] {
+  const separan = vaciosQueSeparan(tema);
+  return tema.secciones.flatMap((s) => {
+    const bloques = bloquesDe(s, tema.acordesUsados, separan);
+    const etiqueta = etiquetaDeSeccion(s);
+    if (bloques.length === 0 && !etiqueta) return [];
+    return [
+      {
+        etiqueta,
+        bloques,
+        soloTablatura: bloques.length > 0 && bloques.every((b) => b.clase === 'tablatura' || (b.clase === 'anotacion' && b.deTablatura)),
+      },
+    ];
+  });
 }
 
 /**
