@@ -282,6 +282,15 @@
   color: var(--tinta);
 }
 
+/* El margen devuelve lo que suma el relleno: se agranda el toque, no la cabecera. */
+.disco-titulo a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--toque-min);
+  margin-block: calc((1em - var(--toque-min)) / 2);
+  color: inherit;
+}
+
 .disco-dato {
   display: block;
   margin-top: 4px;
@@ -1071,4 +1080,63 @@ button.ficha-acorde:focus-visible,
   .acordes-del-tema {
     flex-wrap: wrap;
   }
+}
+
+/* La historia del tema y del disco, abajo de la letra (`D-125`). El de antes y el que sigue van en `.vecinos`. */
+.tema-vecinos {
+  margin-top: var(--espacio-3);
+  border-top: var(--linea) solid var(--apoyo);
+  padding-top: var(--espacio-2);
+}
+
+.tema-vecinos ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tema-vecinos a {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--espacio-2);
+  min-height: var(--toque-min);
+  color: var(--texto);
+}
+
+.tema-vecinos a:hover,
+.tema-vecinos a:focus-visible {
+  color: var(--tinta);
+}
+
+.tema-vecinos-cual {
+  color: var(--texto-tenue);
+  font-size: 0.9rem;
+}
+
+/* La página de un disco y la de los temas fáciles (`D-126`). */
+.pista-acordes {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--texto-tenue);
+}
+
+.disco-figura {
+  margin: var(--espacio-3) 0;
+}
+
+.disco-figura img {
+  display: block;
+  width: min(100%, 300px);
+  height: auto;
+  margin-bottom: var(--espacio-1);
+  border: 2px solid var(--apoyo);
+  border-radius: 3px;
+}
+
+.puerta-faciles {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--toque-min);
+  color: var(--acento);
 }

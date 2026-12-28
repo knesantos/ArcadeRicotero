@@ -1,0 +1,26 @@
+---
+/** Un renglón de tema con los acordes que usa: lo comparten la página de un disco y la de los fáciles (`D-126`). */
+import type { TemaCancionero } from '../lib/cancionero/banco.ts';
+
+interface Props {
+  tema: TemaCancionero;
+  numero?: number;
+  /** Lo que va al lado del título: el disco, cuando la lista mezcla discos. */
+  dato?: string;
+}
+const { tema, numero, dato } = Astro.props;
+const falta = tema.contenido === 'instrumental' ? 'instrumental' : tema.contenido === 'solo-tablatura' ? 'solo tablatura' : null;
+---
+
+<li class="pista">
+  <a href={`/letras-y-acordes/${tema.slug}/`}>
+    {numero !== undefined && <span class="pista-numero">{numero}</span>}
+    <span class="pista-titulo">
+      {tema.titulo}
+      {(tema.acordesUsados.length > 0 || dato) && (
+        <span class="pista-acordes">{[dato, tema.acordesUsados.join(' ')].filter(Boolean).join(' · ')}</span>
+      )}
+    </span>
+    {falta && <span class="pista-falta">{falta}</span>}
+  </a>
+</li>

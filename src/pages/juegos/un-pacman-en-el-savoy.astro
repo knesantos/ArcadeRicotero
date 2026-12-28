@@ -18,7 +18,7 @@ import Cabeza from '../../components/Cabeza.astro';
 import Caratula from '../../components/Caratula.astro';
 import PieImprenta from '../../components/PieImprenta.astro';
 import { caratulaDe, tapasConCaratula } from '../../lib/sitio/caratula.ts';
-import { PORTAL } from '../../lib/sitio/copy.ts';
+import { BUSCADORES, PORTAL } from '../../lib/sitio/copy.ts';
 import { AREA, CASETE, MARCADOR, PIE, PORTADA, SELLOS } from '../../lib/savoy/copy.ts';
 import { ALTO, ANCHO, problemasDelPlano } from '../../lib/savoy/plano.ts';
 import type { Hotel } from '../../lib/savoy/mundo.ts';
@@ -45,8 +45,8 @@ const TOTAL = HOTEL.pisos.length;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content={CASETE.baja} />
-    <title>{TITULO}</title>
+    <meta name="description" content={BUSCADORES['/juegos/un-pacman-en-el-savoy/'].descripcion} />
+    <title>{BUSCADORES['/juegos/un-pacman-en-el-savoy/'].titulo}</title>
     <Cabeza titulo={TITULO} descripcion={CASETE.baja} />
   </head>
   <body class="con-grano juego-bondi juego-savoy">

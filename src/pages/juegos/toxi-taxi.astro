@@ -25,7 +25,7 @@ import Cabeza from '../../components/Cabeza.astro';
 import Caratula from '../../components/Caratula.astro';
 import PieImprenta from '../../components/PieImprenta.astro';
 import { caratulaDe, tapasConCaratula } from '../../lib/sitio/caratula.ts';
-import { PORTAL } from '../../lib/sitio/copy.ts';
+import { BUSCADORES, PORTAL } from '../../lib/sitio/copy.ts';
 import { PANTALLA_COMPLETA } from '../../lib/bondi/copy.ts';
 import { AREA, CASETE, MARCADOR, PIE, PORTADA, SELLOS, TECLAS } from '../../lib/taxi/copy.ts';
 import { problemasDeLaCiudad, type Banco } from '../../lib/taxi/ciudad.ts';
@@ -62,8 +62,8 @@ const DOBLAR = [
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content={CASETE.baja} />
-    <title>{TITULO}</title>
+    <meta name="description" content={BUSCADORES['/juegos/toxi-taxi/'].descripcion} />
+    <title>{BUSCADORES['/juegos/toxi-taxi/'].titulo}</title>
     <Cabeza titulo={TITULO} descripcion={CASETE.baja} />
   </head>
   <body class="con-grano juego-taxi">

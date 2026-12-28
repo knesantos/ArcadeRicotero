@@ -33,6 +33,7 @@
  *
  * Y suena de lejos un disco (`lib/bestiario/sonido.ts`), prendido desde que se entra.
  */
+import { BANDA } from '../../../lib/sitio/seo.ts';
 import Base from '../../../layouts/Base.astro';
 import FichaBestia from '../../../components/bestiario/FichaBestia.astro';
 import VeloDeLlegada from '../../../components/bestiario/VeloDeLlegada.astro';
@@ -205,6 +206,8 @@ const titulo = `${region.nombre} — ${BESTIARIO.enLaPortada.titulo} — Fichín
 <Base
   titulo={titulo}
   descripcion={`${region.nombre}: ${region.canta}`}
+  buscador={{ titulo: `${region.nombre} — El bestiario de los Redondos — Fichín Ricotero`, descripcion: `${region.nombre}: ${region.canta} Los personajes de las canciones de ${BANDA}, con el verso donde aparecen.` }}
+  miga={region.nombre}
   volverA={{ href: '/redondopedia/bestiario/', texto: CAMINO.volver }}
   discoDelPie="lobo-suelto"
   incrustable="/redondopedia/bestiario/"

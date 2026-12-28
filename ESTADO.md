@@ -10,7 +10,7 @@
 > ## 🎸 LETRAS Y ACORDES (2026-12-28) — `D-127`, `D-128`, `D-129`
 >
 > En Letras y acordes, tocar un acorde muestra cómo se hace, con hasta seis variantes. Rama `worktree-acordes-dibujados`,
-> PR #148, **sin integrar**. Motor en `src/lib/cancionero/posiciones.ts`, dibujo en `diagrama.ts`, panel en `src/scripts/mano.ts`.
+> PR #148, **sin integrar**, con `main` adentro (`D-125` y `D-126` incluidas). Motor en `src/lib/cancionero/posiciones.ts`, dibujo en `diagrama.ts`, panel en `src/scripts/mano.ts`.
 > Probado en Edge sin ventana a 320, 375, acostado y PC. **Falta** probarlo en un celular de verdad con una guitarra.
 >
 > Encima, una sesión de pulido (`D-128`): los versos se parten con sus acordes en vez de correrse de costado
@@ -18,6 +18,18 @@
 > Después (`D-129`): cada variante suena (`src/lib/audio/cuerda.ts`), se ofrece el capo que saca cejillas (`capo.ts`) y las
 > palabras que la ingesta había roto se corrigen al mostrar (`renglon.ts`). El check de Vercel en rojo del PR es de una cuenta
 > vieja y no frena nada.
+
+> ## 🔎 QUE EL SITIO SE ENCUENTRE EN GOOGLE (2026-12-28) — `D-125`, `D-126`
+>
+> Rama `worktree-seo`, integrada a `main` por su PR el 28/12, con el OK del usuario.
+>
+> - **Hecho:** `sitemap.xml` (192 páginas) y `robots.txt` que salen del build, dirección canónica con `www`, títulos y bajadas que
+>   nombran a la banda, datos estructurados, y enlaces entre los temas de un disco y con la Redondopedia.
+> - **Segunda vuelta (`D-126`):** una página por disco, los temas fáciles para la guitarra, y `npm run avisar-buscadores -- --mandar`,
+>   que avisa a Bing y se corre una vez publicado.
+> - **Falta, del usuario, con la rama ya publicada:** alta en Search Console (dominio `fichinricotero.com.ar`, TXT en el DNS de
+>   Vercel), mandar `https://www.fichinricotero.com.ar/sitemap.xml` y pedir la indexación de la portada, el índice de letras y el quiz. Pedirle a LU24
+>   que enlace al sitio en su nota.
 
 > ## 🎂 SIN GORROS, Y DOS REELS (2026-12-28) — `D-124`, `DIF-41`, `DIF-42`
 >

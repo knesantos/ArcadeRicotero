@@ -13,6 +13,7 @@
  *
  * Molinetes abiertos (`D-14`): no pide cuenta, ni mail, ni nada. Elegís y te lo llevás.
  */
+import { BUSCADORES } from '../../lib/sitio/copy.ts';
 import Base from '../../layouts/Base.astro';
 import '../../styles/cancionero.css';
 import Buscador from '../../components/cancionero/Buscador.astro';
@@ -34,6 +35,8 @@ const discos = porDisco(temas).map((d) => ({
 <Base
   titulo="Armá tu cancionero — Fichín Ricotero"
   descripcion="Elegí los temas y llevate un cancionero propio: un HTML con índice, acordes y autoscroll."
+  buscador={BUSCADORES['/letras-y-acordes/armar-cancionero/']}
+  miga="Armá tu cancionero"
   volverA={{ href: '/letras-y-acordes/', texto: 'Letras y acordes' }}
 >
   <section class="cancionero-intro">

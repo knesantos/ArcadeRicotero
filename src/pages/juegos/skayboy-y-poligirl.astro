@@ -27,7 +27,7 @@ import '../../styles/sitio.css';
 import '../../styles/skayboy.css';
 import Cabeza from '../../components/Cabeza.astro';
 import PieImprenta from '../../components/PieImprenta.astro';
-import { PORTAL } from '../../lib/sitio/copy.ts';
+import { BUSCADORES, PORTAL } from '../../lib/sitio/copy.ts';
 import { CASETE, FIN_DE_NIVEL, FINAL, MENU, PANTALLA, PANTALLA_COMPLETA, PIE_HOMENAJE, TECLAS } from '../../lib/skayboy/copy.ts';
 import { nivelesASembrar, problemasDelBanco, type Banco } from '../../lib/skayboy/niveles.ts';
 import { ladoDelNumero, ladosDelMenu, planoDelNivel } from '../../lib/skayboy/menu.ts';
@@ -99,8 +99,8 @@ const PISO = [
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content={CASETE.baja} />
-    <title>{TITULO}</title>
+    <meta name="description" content={BUSCADORES['/juegos/skayboy-y-poligirl/'].descripcion} />
+    <title>{BUSCADORES['/juegos/skayboy-y-poligirl/'].titulo}</title>
     <Cabeza titulo={TITULO} descripcion={CASETE.baja} />
   </head>
   <body class="con-grano juego-skayboy">

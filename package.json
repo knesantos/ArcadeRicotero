@@ -28,6 +28,7 @@
     "recortar-bestiario": "node --experimental-strip-types scripts/recortar-bestiario.mjs",
     "sincronizar-bestiario": "node --experimental-strip-types scripts/sincronizar-bestiario.mjs",
     "redes": "node --experimental-strip-types scripts/redes.mjs",
+    "avisar-buscadores": "node scripts/avisar-buscadores.mjs",
     "reels": "node scripts/reels.mjs"
   },
   "dependencies": {

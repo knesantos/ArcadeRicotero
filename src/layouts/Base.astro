@@ -13,6 +13,7 @@ import '../styles/sitio.css';
 import Cabeza from '../components/Cabeza.astro';
 import PieImprenta from '../components/PieImprenta.astro';
 import FranjaEnX from '../components/FranjaEnX.astro';
+import { comoScript, migas } from '../lib/sitio/seo.ts';
 import { conRecorteReal, medidas, recorte } from '../lib/sitio/arte.ts';
 
 interface Props {
@@ -56,6 +57,11 @@ interface Props {
    * el bestiario.
    */
   incrustable?: string;
+  /** Lo que lee un buscador (`D-125`), si no es lo mismo que la tarjeta al compartir. */
+  buscador?: { titulo: string; descripcion: string };
+  /** El nombre de la página en las migas del buscador. Sin esto no lleva migas. */
+  miga?: string;
+  sinIndice?: boolean;
 }
 
 const {
@@ -68,6 +74,9 @@ const {
   discoDelPie,
   lugar,
   incrustable,
+  buscador = { titulo, descripcion },
+  miga,
+  sinIndice = false,
 } = Astro.props;
 
 // La pieza del collage que este cascaron pega por su cuenta, con sus medidas leidas del
@@ -87,9 +96,18 @@ const hayPlanos =
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content={descripcion} />
-    <title>{titulo}</title>
-    <Cabeza titulo={titulo} descripcion={descripcion} incrustable={Boolean(incrustable)} adentro={incrustable} />
+    <meta name="description" content={buscador.descripcion} />
+    <title>{buscador.titulo}</title>
+    <Cabeza titulo={titulo} descripcion={descripcion} incrustable={Boolean(incrustable)} adentro={incrustable} sinIndice={sinIndice} />
+    {
+      miga && (
+        <script
+          is:inline
+          type="application/ld+json"
+          set:html={comoScript(migas(Astro.site!, Astro.url.pathname, miga, volverA?.href))}
+        />
+      )
+    }
     <slot name="cabeza" />
   </head>
   <body class="con-grano">

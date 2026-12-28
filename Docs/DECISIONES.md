@@ -9959,6 +9959,53 @@ a `contenido`, la pantalla a `experiencia` y la historia `US-` a `producto`.
   y sirven para otro año.
 - **Para volver atrás:** revertir el commit de esta decisión.
 
+---
+
+## D-125 — Que el sitio se encuentre en Google
+
+- **Fecha:** 2026-12-28.
+- **Estado:** activa. Pedido del usuario: *"Quiero que hagas una mejora de SEO, que la pagina aparezca lo mas alto posible en
+  google sin pagar nada cuando busquen letras, acordes, juegos de los redondos, cosas de los redondos, canciones etc"*.
+- **Qué había:** ni `robots.txt`, ni mapa del sitio, ni dirección canónica. `og:url` apuntaba a la dirección sin `www`, que
+  redirige. `arcade-ricotero.vercel.app` vuelve a responder 200 (`D-74` la daba por muerta) con una copia entera. Los títulos
+  no nombraban a la banda: «Jijiji — letra y acordes — Fichín Ricotero».
+- **La dirección que vale es la que lleva `www`:** es la que contesta. `site` pasa a `https://www.fichinricotero.com.ar`, y toda
+  página se declara canónica a sí misma. Los desafíos, `?incrustado` y la copia de Vercel cuentan como la misma página; las cuatro
+  postales de «¿Qué tipo de ricotero sos?» apuntan al juego. En lo que se dibuja sigue sin `www`.
+- **`sitemap.xml` y `robots.txt` salen del build** (`src/integraciones/mapa-del-sitio.ts`): 181 páginas. Una página nueva entra
+  sola; si no declara canónica ni `noindex`, el build falla.
+- **Los títulos y las bajadas para el buscador** viven en `BUSCADORES` (`sitio/copy.ts`) y dicen qué hay con las palabras con que
+  se lo busca. La tarjeta al compartir no cambia. Un juego nuevo sin los suyos rompe `seo.test.ts`.
+- **Datos estructurados:** el nombre del sitio, las migas y, en cada tema, la canción con su disco.
+- **Lo único nuevo que se ve:** abajo de cada letra, el tema de antes y el que sigue en el disco y la historia en la Redondopedia; en
+  la ficha de cada disco, el enlace a sus letras. No se agregó texto de relleno para el buscador.
+- **Lo que no se puede asegurar:** el puesto. En letras y acordes compiten sitios enormes; en juegos hay lugar.
+- **Falta, y es del usuario:** dar de alta el sitio en Search Console y mandar el mapa. Pide su cuenta de Google.
+
+---
+
+## D-126 — Una página por disco, los temas fáciles y el aviso a Bing
+
+- **Fecha:** 2026-12-28.
+- **Estado:** activa. Sigue a `D-125`. Pedido del usuario: *"hace una investigacion de como subir aun mas sin pagar nada y
+  aplicala"*.
+- **Qué se encontró** (consultado el 2026-12-28; los resultados son de un buscador de terceros, orientan y no son el puesto en Google):
+  - Google dice que lo que más pesa es el contenido útil y propio, que la mayoría de las páginas las encuentra por enlaces, y que
+    no indexa imágenes puestas por CSS (<https://developers.google.com/search/docs/fundamentals/seo-starter-guide>,
+    <https://developers.google.com/search/docs/appearance/google-images>).
+  - Para "letras de Oktubre" salen páginas de disco (letras.com, CMTV). Nosotros teníamos los diez juntos en una sola.
+  - Para "canciones fáciles en guitarra de los Redondos" salen sobre todo videos y páginas generales de la banda.
+  - Crónica y La Posta Digital ya enlazan al sitio. LU24 lo nombra y no se le encontró enlace.
+- **Qué se hizo:**
+  - `/letras-y-acordes/discos/<disco>/`: la tapa como imagen de verdad, los temas en orden y los acordes de cada uno.
+  - `/letras-y-acordes/faciles-para-guitarra/`: sin cejilla, o con una sola. Lo decide `faciles.ts` con la cifra. Afuera quedan los
+    que se resuelven más con tablatura y los que tienen menos de doce acordes escritos.
+  - Los artículos de tema se titulan «significado e historia» para el buscador, y los de disco, «la historia del disco».
+  - `npm run avisar-buscadores` avisa a Bing y a los demás de IndexNow (<https://www.indexnow.org/documentation>). Google no
+    participa. Se corre a mano, después de publicar.
+- **Qué se descartó:** comprar o canjear enlaces y texto de relleno (va contra las reglas de Google y contra las nuestras).
+- **Sin medir:** la velocidad con PageSpeed, que contestó cupo agotado. El servidor contesta en unos 0,2 s.
+
 ## D-127 — Los acordes se tocan, y muestran cómo se hacen
 
 - **Fecha:** 2026-12-28.

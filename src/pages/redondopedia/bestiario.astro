@@ -29,7 +29,7 @@
  */
 import Base from '../../layouts/Base.astro';
 import { BESTIARIO } from '../../lib/bestiario/copy.ts';
-import { REDONDOPEDIA } from '../../lib/sitio/copy.ts';
+import { BUSCADORES, REDONDOPEDIA } from '../../lib/sitio/copy.ts';
 import {
   LADO,
   dibujarRecinto,
@@ -153,6 +153,8 @@ const titulo = `${BESTIARIO.enLaPortada.titulo} — La Redondopedia — Fichín 
 <Base
   titulo={titulo}
   descripcion={BESTIARIO.enLaPortada.resumen}
+  buscador={BUSCADORES['/redondopedia/bestiario/']}
+  miga="El bestiario"
   volverA={{ href: '/redondopedia/', texto: REDONDOPEDIA.volverPortada }}
   discoDelPie="lobo-suelto"
   incrustable="/redondopedia/bestiario/"
