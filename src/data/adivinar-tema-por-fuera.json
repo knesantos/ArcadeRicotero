@@ -3,7 +3,1206 @@
   "contratoVersion": 3,
   "juego": "adivinar-tema-por-fuera",
   "modoRespuesta": "buscador",
-  "actualizado": "2026-12-18",
-  "nota": "El audio del nivel 'Por fuera de la banda' (D-109): los Fundamentalistas, Skay y los ineditos. Lista de archivos que EXISTEN, igual que adivinar-tema.json, y separada de el para que las pantallas que leen los 105 nunca vean un tema que no es de la banda. Los mp3 van en las mismas carpetas (public/audio/fragmentos y public/audio/temas). La escribe scripts/ingerir-fragmentos.mjs. Vacia: el nivel se ve en la portada, sin audio todavia, y no se puede elegir.",
-  "fragmentos": []
+  "actualizado": "2026-12-29",
+  "nota": "El audio del nivel 'Por fuera de la banda' (D-109): los Fundamentalistas, Skay y los ineditos. Lista de archivos que EXISTEN, igual que adivinar-tema.json, y separada de el para que las pantallas que leen los 105 nunca vean un tema que no es de la banda. Los mp3 van en las mismas carpetas (public/audio/fragmentos y public/audio/temas). La escribe scripts/generar-por-fuera.mjs (desde los discos, con ffmpeg) o scripts/ingerir-fragmentos.mjs.",
+  "fragmentos": [
+    {
+      "slug": "a-bailar-que-no-hay-infierno",
+      "titulo": "A bailar que no hay infierno",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0,
+      "sorteo": true
+    },
+    {
+      "slug": "a-la-luz-de-la-luna",
+      "titulo": "A la luz de la luna",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0.01,
+      "sorteo": true
+    },
+    {
+      "slug": "a-los-pajaros-que-cantan-sobre-las-selvas-de-internet",
+      "titulo": "A los pájaros que cantan sobre las selvas de internet",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0.01,
+      "sorteo": true
+    },
+    {
+      "slug": "abalorios",
+      "titulo": "Abalorios",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0,
+      "sorteo": true
+    },
+    {
+      "slug": "adieu-bye-bye-aufwiedersehen",
+      "titulo": "Adieu! Bye Bye! Aufwiedersehen!",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0.01,
+      "sorteo": true
+    },
+    {
+      "slug": "alcolito",
+      "titulo": "Alcolito",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0.01,
+      "sorteo": true
+    },
+    {
+      "slug": "amnesia",
+      "titulo": "Amnesia",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0,
+      "sorteo": true
+    },
+    {
+      "slug": "amok-amok",
+      "titulo": "Amok! Amok!",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0.01,
+      "sorteo": true
+    },
+    {
+      "slug": "angeles-caidos",
+      "titulo": "Ángeles caídos",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0.01,
+      "sorteo": true
+    },
+    {
+      "slug": "aplausos-en-el-cosmos",
+      "titulo": "Aplausos en el cosmos",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0.01,
+      "sorteo": true
+    },
+    {
+      "slug": "arca-monster",
+      "titulo": "Arca monster",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0,
+      "sorteo": true
+    },
+    {
+      "slug": "arcano-xiv",
+      "titulo": "Arcano XIV",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0.01,
+      "sorteo": true
+    },
+    {
+      "slug": "arriba-el-telon",
+      "titulo": "Arriba el telón",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0,
+      "sorteo": true
+    },
+    {
+      "slug": "astrolabio",
+      "titulo": "Astrolabio",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0,
+      "sorteo": true
+    },
+    {
+      "slug": "aves-migratorias",
+      "titulo": "Aves migratorias",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0.01,
+      "sorteo": true
+    },
+    {
+      "slug": "babas-del-diablo",
+      "titulo": "Babas del Diablo",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0,
+      "sorteo": true
+    },
+    {
+      "slug": "beemedobleve",
+      "titulo": "Beemedobleve",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0,
+      "sorteo": true
+    },
+    {
+      "slug": "black-russian",
+      "titulo": "Black Russian",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0.01,
+      "sorteo": true
+    },
+    {
+      "slug": "boggart-blues",
+      "titulo": "Boggart blues",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0.01,
+      "sorteo": true
+    },
+    {
+      "slug": "bye-bye",
+      "titulo": "Bye bye",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0,
+      "sorteo": true
+    },
+    {
+      "slug": "cada-pequena-muerte",
+      "titulo": "Cada pequeña muerte",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0.01,
+      "sorteo": true
+    },
+    {
+      "slug": "cancion-de-cuna",
+      "titulo": "Canción de cuna",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0.01,
+      "sorteo": true
+    },
+    {
+      "slug": "cancion-para-un-goldfish",
+      "titulo": "Canción para un Goldfish",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0,
+      "sorteo": true
+    },
+    {
+      "slug": "cancion-para-un-terrorista-bonito",
+      "titulo": "Canción para un terrorista bonito",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0.02,
+      "sorteo": true
+    },
+    {
+      "slug": "carrousel",
+      "titulo": "Carrousel",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0,
+      "sorteo": true
+    },
+    {
+      "slug": "cascaras",
+      "titulo": "Cáscaras",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0.01,
+      "sorteo": true
+    },
+    {
+      "slug": "ceremonia-durante-la-tormenta",
+      "titulo": "Ceremonia durante la tormenta",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0,
+      "sorteo": true
+    },
+    {
+      "slug": "chante-noire",
+      "titulo": "Chante Noire",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0,
+      "sorteo": true
+    },
+    {
+      "slug": "chau-mohicano",
+      "titulo": "Chau mohicano",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0,
+      "sorteo": true
+    },
+    {
+      "slug": "chico-bomba",
+      "titulo": "Chico bomba",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0.01,
+      "sorteo": true
+    },
+    {
+      "slug": "cicatrices",
+      "titulo": "Cicatrices",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0.01,
+      "sorteo": true
+    },
+    {
+      "slug": "ciudad-baigon",
+      "titulo": "Ciudad baigón",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0.03,
+      "sorteo": true
+    },
+    {
+      "slug": "con-los-ojos-cerrados",
+      "titulo": "Con los ojos cerrados",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0,
+      "sorteo": true
+    },
+    {
+      "slug": "corre-corre-corre",
+      "titulo": "¡Corre, corre, corre!",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0.01,
+      "sorteo": true
+    },
+    {
+      "slug": "donde-estas",
+      "titulo": "¿Dónde estás?",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0.01,
+      "sorteo": true
+    },
+    {
+      "slug": "dragones",
+      "titulo": "Dragones",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0.01,
+      "sorteo": true
+    },
+    {
+      "slug": "egotrip",
+      "titulo": "Egotrip",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0.01,
+      "sorteo": true
+    },
+    {
+      "slug": "el-callejon-de-los-milagros",
+      "titulo": "El callejón de los milagros",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0.01,
+      "sorteo": true
+    },
+    {
+      "slug": "el-candor-de-las-bestias",
+      "titulo": "El candor de las bestias",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0.01,
+      "sorteo": true
+    },
+    {
+      "slug": "el-carguero-del-sur",
+      "titulo": "El carguero del sur",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0,
+      "sorteo": true
+    },
+    {
+      "slug": "el-charro-chino",
+      "titulo": "El charro chino",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0.01,
+      "sorteo": true
+    },
+    {
+      "slug": "el-equilibrista",
+      "titulo": "El equilibrista",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0,
+      "sorteo": true
+    },
+    {
+      "slug": "el-fantasma-del-5-piso",
+      "titulo": "El fantasma del 5º piso",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0.01,
+      "sorteo": true
+    },
+    {
+      "slug": "el-golem-de-paternal",
+      "titulo": "El golem de Paternal",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0.01,
+      "sorteo": true
+    },
+    {
+      "slug": "el-gourmet-del-infierno",
+      "titulo": "El gourmet del infierno",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0.01,
+      "sorteo": true
+    },
+    {
+      "slug": "el-martillo-de-las-brujas-malleus-maleficarum",
+      "titulo": "El martillo de las brujas (Malleus maleficarum)",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0.01,
+      "sorteo": true
+    },
+    {
+      "slug": "el-ojo-testigo",
+      "titulo": "El ojo testigo",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0,
+      "sorteo": true
+    },
+    {
+      "slug": "el-pozo-de-la-serpiente",
+      "titulo": "El pozo de la serpiente",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0.01,
+      "sorteo": true
+    },
+    {
+      "slug": "el-que-la-seca-la-llena",
+      "titulo": "El que la seca, la llena",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0,
+      "sorteo": true
+    },
+    {
+      "slug": "el-redentor-secreto",
+      "titulo": "El redentor secreto",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0,
+      "sorteo": true
+    },
+    {
+      "slug": "el-regreso-de-mao",
+      "titulo": "El regreso de Mao",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0.01,
+      "sorteo": true
+    },
+    {
+      "slug": "el-ruisenor-el-amor-y-la-muerte",
+      "titulo": "El ruiseñor, el amor y la muerte",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0.01,
+      "sorteo": true
+    },
+    {
+      "slug": "el-sueno-de-la-calle-nueva-york",
+      "titulo": "El sueño de la calle Nueva York",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0,
+      "sorteo": true
+    },
+    {
+      "slug": "el-sueno-del-jinete",
+      "titulo": "El sueño del jinete",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0,
+      "sorteo": true
+    },
+    {
+      "slug": "el-tabano-en-la-oreja",
+      "titulo": "El tábano en la oreja",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0.01,
+      "sorteo": true
+    },
+    {
+      "slug": "el-tesoro-de-los-inocentes",
+      "titulo": "El tesoro de los inocentes",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0.01,
+      "sorteo": true
+    },
+    {
+      "slug": "el-tio-alberto-en-el-dia-de-la-bicicleta",
+      "titulo": "El tío Alberto en el Día de la Bicicleta",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0.01,
+      "sorteo": true
+    },
+    {
+      "slug": "el-valor-del-encanto",
+      "titulo": "El valor del encanto",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0.01,
+      "sorteo": true
+    },
+    {
+      "slug": "el-viaje-de-las-particulas",
+      "titulo": "El viaje de las partículas",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0.01,
+      "sorteo": true
+    },
+    {
+      "slug": "el-viaje-de-mary",
+      "titulo": "El viaje de Mary",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0.01,
+      "sorteo": true
+    },
+    {
+      "slug": "en-el-camino",
+      "titulo": "En el camino",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0,
+      "sorteo": true
+    },
+    {
+      "slug": "en-la-cueva-de-san-andres",
+      "titulo": "En la cueva de San Andrés",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0.01,
+      "sorteo": true
+    },
+    {
+      "slug": "en-la-fragua",
+      "titulo": "En la fragua",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0,
+      "sorteo": true
+    },
+    {
+      "slug": "entre-el-cielo-y-la-tierra",
+      "titulo": "Entre el cielo y la tierra",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0,
+      "sorteo": true
+    },
+    {
+      "slug": "epilogo",
+      "titulo": "Epílogo",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0,
+      "sorteo": true
+    },
+    {
+      "slug": "esdrujulas-en-orbita",
+      "titulo": "Esdrújulas en órbita",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0.01,
+      "sorteo": true
+    },
+    {
+      "slug": "falenas-en-celo",
+      "titulo": "Falenas en celo",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0,
+      "sorteo": true
+    },
+    {
+      "slug": "flores-secas",
+      "titulo": "Flores secas",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0,
+      "sorteo": true
+    },
+    {
+      "slug": "gengis-khan",
+      "titulo": "Gengis Khan",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0,
+      "sorteo": true
+    },
+    {
+      "slug": "habia-una-vez",
+      "titulo": "Había una vez…",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0.01,
+      "sorteo": true
+    },
+    {
+      "slug": "inventario",
+      "titulo": "Inventario",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0,
+      "sorteo": true
+    },
+    {
+      "slug": "kazachok",
+      "titulo": "Kazachok",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0.01,
+      "sorteo": true
+    },
+    {
+      "slug": "kazoo",
+      "titulo": "Kazoo",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0,
+      "sorteo": true
+    },
+    {
+      "slug": "kermesse",
+      "titulo": "Kermesse",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0.01,
+      "sorteo": true
+    },
+    {
+      "slug": "la-calle-del-limbo",
+      "titulo": "La calle del limbo",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0.01,
+      "sorteo": true
+    },
+    {
+      "slug": "la-ciudad-de-los-encandilados",
+      "titulo": "La ciudad de los encandilados",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0.01,
+      "sorteo": true
+    },
+    {
+      "slug": "la-doble-marca",
+      "titulo": "La doble marca",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0.01,
+      "sorteo": true
+    },
+    {
+      "slug": "la-estatua-de-sal",
+      "titulo": "La estatua de sal",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0,
+      "sorteo": true
+    },
+    {
+      "slug": "la-fiesta-del-karma",
+      "titulo": "La fiesta del karma",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0,
+      "sorteo": true
+    },
+    {
+      "slug": "la-grieta",
+      "titulo": "La grieta",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0.01,
+      "sorteo": true
+    },
+    {
+      "slug": "la-ley-del-embudo",
+      "titulo": "La ley del embudo",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0,
+      "sorteo": true
+    },
+    {
+      "slug": "la-luna-en-fez",
+      "titulo": "La luna en Fez",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0.01,
+      "sorteo": true
+    },
+    {
+      "slug": "la-moda-no-es-vanguardia",
+      "titulo": "La moda no es vanguardia",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0.01,
+      "sorteo": true
+    },
+    {
+      "slug": "la-muerte-y-yo",
+      "titulo": "La muerte y yo",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0,
+      "sorteo": true
+    },
+    {
+      "slug": "la-nube-el-globo-y-el-rio",
+      "titulo": "La nube, el globo y el río",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0,
+      "sorteo": true
+    },
+    {
+      "slug": "la-oscuridad",
+      "titulo": "La oscuridad",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0,
+      "sorteo": true
+    },
+    {
+      "slug": "la-pajarita-pechiblanca-scherzo",
+      "titulo": "La pajarita pechiblanca (Scherzo)",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0,
+      "sorteo": true
+    },
+    {
+      "slug": "la-pared-rojo-lacre",
+      "titulo": "La pared rojo lacre",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0,
+      "sorteo": true
+    },
+    {
+      "slug": "la-pequena-mamba",
+      "titulo": "La pequeña mamba",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0.01,
+      "sorteo": true
+    },
+    {
+      "slug": "la-piba-de-blockbuster",
+      "titulo": "La piba de Blockbuster",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0.01,
+      "sorteo": true
+    },
+    {
+      "slug": "la-procesion",
+      "titulo": "La procesión",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0.01,
+      "sorteo": true
+    },
+    {
+      "slug": "la-rueda-de-las-vanidades",
+      "titulo": "La rueda de las vanidades",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0,
+      "sorteo": true
+    },
+    {
+      "slug": "la-trama-invisible",
+      "titulo": "La trama invisible",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0.01,
+      "sorteo": true
+    },
+    {
+      "slug": "la-ultima-primavera",
+      "titulo": "La última primavera",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0.01,
+      "sorteo": true
+    },
+    {
+      "slug": "lagrimas-y-cenizas",
+      "titulo": "Lágrimas y cenizas",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0.01,
+      "sorteo": true
+    },
+    {
+      "slug": "las-flores-del-tiempo",
+      "titulo": "Las flores del tiempo",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0.01,
+      "sorteo": true
+    },
+    {
+      "slug": "las-supersticiones-traen-mala-suerte",
+      "titulo": "Las supersticiones traen mala suerte",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0.01,
+      "sorteo": true
+    },
+    {
+      "slug": "late",
+      "titulo": "Late",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0.01,
+      "sorteo": true
+    },
+    {
+      "slug": "lejos-de-casa",
+      "titulo": "Lejos de casa",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0.01,
+      "sorteo": true
+    },
+    {
+      "slug": "lluvia-sobre-bagdad",
+      "titulo": "Lluvia sobre Bagdad",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0.01,
+      "sorteo": true
+    },
+    {
+      "slug": "los-caminos-del-viento",
+      "titulo": "Los caminos del viento",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0.01,
+      "sorteo": true
+    },
+    {
+      "slug": "memorias-de-un-perro-mutante",
+      "titulo": "Memorias de un perro mutante",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0.01,
+      "sorteo": true
+    },
+    {
+      "slug": "meroe-y-los-sortilegios",
+      "titulo": "Meroe y los sortilegios",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0.01,
+      "sorteo": true
+    },
+    {
+      "slug": "mi-caramel-machiato",
+      "titulo": "Mi caramel machiato",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0.01,
+      "sorteo": true
+    },
+    {
+      "slug": "mi-genio-amor",
+      "titulo": "Mi genio amor",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0.01,
+      "sorteo": true
+    },
+    {
+      "slug": "nene-nena",
+      "titulo": "Nene nena",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0,
+      "sorteo": true
+    },
+    {
+      "slug": "nike-es-la-cultura",
+      "titulo": "Nike es la cultura",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0.01,
+      "sorteo": true
+    },
+    {
+      "slug": "no-es-dios-todo-lo-que-reluce-lux-perpetua-luceat-eis",
+      "titulo": "No es Dios todo lo que reluce (Lux perpetua luceat eis)",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0.01,
+      "sorteo": true
+    },
+    {
+      "slug": "oda-a-la-sin-nombre",
+      "titulo": "Oda a la sin nombre",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0.01,
+      "sorteo": true
+    },
+    {
+      "slug": "olas",
+      "titulo": "Olas",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0,
+      "sorteo": true
+    },
+    {
+      "slug": "omar-emir",
+      "titulo": "Omar Emir",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0,
+      "sorteo": true
+    },
+    {
+      "slug": "ostende-hotel",
+      "titulo": "Ostende Hotel",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0,
+      "sorteo": true
+    },
+    {
+      "slug": "otras-puertas-otros-mundos",
+      "titulo": "Otras puertas, otros mundos",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0.01,
+      "sorteo": true
+    },
+    {
+      "slug": "pabellon-septimo-relato-de-horacio",
+      "titulo": "Pabellón séptimo (relato de Horacio)",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0.01,
+      "sorteo": true
+    },
+    {
+      "slug": "palomas-y-escaleras",
+      "titulo": "Palomas y escaleras",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0,
+      "sorteo": true
+    },
+    {
+      "slug": "panasonic-y-el-mundo-a-sus-pies",
+      "titulo": "Panasonic y el mundo a sus pies",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0.01,
+      "sorteo": true
+    },
+    {
+      "slug": "paria",
+      "titulo": "Paria",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0,
+      "sorteo": true
+    },
+    {
+      "slug": "pinturas-de-guerra",
+      "titulo": "Pinturas de guerra",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0.01,
+      "sorteo": true
+    },
+    {
+      "slug": "plumas-de-condor-al-viento",
+      "titulo": "Plumas de cóndor al viento",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0.01,
+      "sorteo": true
+    },
+    {
+      "slug": "presagio",
+      "titulo": "Presagio",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0.01,
+      "sorteo": true
+    },
+    {
+      "slug": "pura-suerte",
+      "titulo": "Pura suerte",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0.01,
+      "sorteo": true
+    },
+    {
+      "slug": "quisiera-llevarte",
+      "titulo": "Quisiera llevarte",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0.01,
+      "sorteo": true
+    },
+    {
+      "slug": "reina-momo-la-tomatita",
+      "titulo": "Reina Momo (La Tomatita)",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0,
+      "sorteo": true
+    },
+    {
+      "slug": "rock-de-las-abejas",
+      "titulo": "Rock de las abejas",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0.01,
+      "sorteo": true
+    },
+    {
+      "slug": "roxana-porcellana",
+      "titulo": "Roxana Porcellana",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0,
+      "sorteo": true
+    },
+    {
+      "slug": "satelital",
+      "titulo": "Satelital",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0.01,
+      "sorteo": true
+    },
+    {
+      "slug": "sindrome-del-trapecista",
+      "titulo": "Síndrome del trapecista",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0,
+      "sorteo": true
+    },
+    {
+      "slug": "soldadito-de-plomo",
+      "titulo": "Soldadito de plomo",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0,
+      "sorteo": true
+    },
+    {
+      "slug": "sombra-golondrina",
+      "titulo": "Sombra golondrina",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0.01,
+      "sorteo": true
+    },
+    {
+      "slug": "strangerdanger",
+      "titulo": "Strangerdanger",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0,
+      "sorteo": true
+    },
+    {
+      "slug": "submarino-soluble",
+      "titulo": "Submarino soluble",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0.01,
+      "sorteo": true
+    },
+    {
+      "slug": "suelo-chaman",
+      "titulo": "Suelo chamán",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0,
+      "sorteo": true
+    },
+    {
+      "slug": "tal-vez-manana",
+      "titulo": "Tal vez mañana",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0.01,
+      "sorteo": true
+    },
+    {
+      "slug": "tam-tam",
+      "titulo": "Tam-Tam",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0.01,
+      "sorteo": true
+    },
+    {
+      "slug": "tarde-de-lluvia",
+      "titulo": "Tarde de lluvia",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0.01,
+      "sorteo": true
+    },
+    {
+      "slug": "territorio-canibal",
+      "titulo": "Territorio caníbal",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0,
+      "sorteo": true
+    },
+    {
+      "slug": "to-beef-or-not-to-beef",
+      "titulo": "To beef or not to beef",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0.01,
+      "sorteo": true
+    },
+    {
+      "slug": "todos-a-los-botes",
+      "titulo": "Todos a los botes!",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0.01,
+      "sorteo": true
+    },
+    {
+      "slug": "tomasito-podes-oirme-tomasito-podes-verme",
+      "titulo": "Tomasito podés oírme? Tomasito podés verme?",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0.07,
+      "sorteo": true
+    },
+    {
+      "slug": "torito-es-muerto",
+      "titulo": "Torito es muerto",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0.01,
+      "sorteo": true
+    },
+    {
+      "slug": "tsunami",
+      "titulo": "Tsunami",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0,
+      "sorteo": true
+    },
+    {
+      "slug": "un-fugaz-resplandor",
+      "titulo": "Un fugaz resplandor",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0.01,
+      "sorteo": true
+    },
+    {
+      "slug": "un-par-de-fantasmas",
+      "titulo": "Un par de fantasmas",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0,
+      "sorteo": true
+    },
+    {
+      "slug": "un-tal-brigitte-bardot",
+      "titulo": "Un tal Brigitte Bardot",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0,
+      "sorteo": true
+    },
+    {
+      "slug": "una-rata-muerta-entre-los-geranios",
+      "titulo": "Una rata muerta entre los Geranios",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0.01,
+      "sorteo": true
+    },
+    {
+      "slug": "vino-mariani",
+      "titulo": "Vino Mariani",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0,
+      "sorteo": true
+    },
+    {
+      "slug": "ya-lo-sabes",
+      "titulo": "Ya lo sabés...",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0.01,
+      "sorteo": true
+    },
+    {
+      "slug": "yo-soy-la-maquina",
+      "titulo": "Yo soy la máquina",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0,
+      "sorteo": true
+    },
+    {
+      "slug": "zzzzzzz",
+      "titulo": "Zzzzzzz...",
+      "duracionSeg": 10,
+      "entero": false,
+      "inicioSeg": 0.01,
+      "sorteo": true
+    }
+  ],
+  "medicion": {
+    "medido": "2026-12-29",
+    "umbralDb": -30,
+    "ventanaMs": 10,
+    "con": "scripts/generar-por-fuera.mjs"
+  }
 }

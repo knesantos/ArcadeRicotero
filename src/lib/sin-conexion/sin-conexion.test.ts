@@ -4,7 +4,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import vm from 'node:vm';
-import { armarLista } from '../../integraciones/sin-conexion.ts';
+import { armarLista, audioApagado } from '../../integraciones/sin-conexion.ts';
 
 const GUARDIAN = readFileSync('src/integraciones/guardian.js', 'utf-8');
 
@@ -48,6 +48,23 @@ test('la lista sigue lo que nombra cada pantalla, y deja afuera los temas entero
         '/tapas/pasadas/gulp-clave.png',
       ],
     );
+  } finally {
+    rmSync(salida, { recursive: true, force: true });
+  }
+});
+
+test('con el nivel de por fuera apagado no se bajan sus temas (D-109)', () => {
+  const apagado = audioApagado(false);
+  assert.ok(apagado.has('/audio/fragmentos/black-russian.mp3'));
+  assert.ok(!apagado.has('/audio/fragmentos/jijiji.mp3'), 'los de la banda se bajan siempre');
+  assert.equal(audioApagado(true).size, 0, 'prendido, entran todos');
+
+  const salida = mkdtempSync(join(tmpdir(), 'fichin-'));
+  try {
+    mkdirSync(join(salida, 'juegos'), { recursive: true });
+    mkdirSync(join(salida, 'audio/fragmentos'), { recursive: true });
+    for (const s of ['jijiji', 'black-russian']) writeFileSync(join(salida, `audio/fragmentos/${s}.mp3`), s);
+    assert.deepEqual(armarLista(salida, apagado).map(([ruta]) => ruta), ['/audio/fragmentos/jijiji.mp3']);
   } finally {
     rmSync(salida, { recursive: true, force: true });
   }

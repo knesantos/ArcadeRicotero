@@ -9371,6 +9371,18 @@ en `src/lib/tema/por-fuera.ts`, queda en `false`: «Adiviná el tema» no muestr
 lista al teléfono, y «Más o menos» no pregunta por los discos solistas, que salían del mismo archivo (24 datos de `D-116`: el
 pozo queda en 560 y «La gente», en 29). Los datos y sus tests se quedan. Prenderlo es decisión del usuario.
 
+### Enmienda del 2026-12-29: ya tiene audio, sigue apagado
+
+149 de los 164 temas tienen su fragmento (issue #3): los 86 de Skay, 53 de los 66 de los Fundamentalistas y 10 de los 12
+inéditos. Faltan *Porco Rex* entero, *Patricio Disco Show* y *Quema el celo*.
+
+- **Los recorta `npm run generar-por-fuera -- "<carpeta>"`**, con ffmpeg: 10 s desde el primer sonido (`T-533`), 96 kbps mono,
+  sin silencio adelante. Deja también el manifiesto medido, sin pasar por `ingerir-fragmentos` ni `medir-fragmentos`.
+- **Cuatro inéditos más, como leyenda:** *Mi genio amor*, *Kazachok*, *Omar Emir* y *Reina Momo (La Tomatita)*.
+- **«Jugalo sin señal» no baja estos 18 MB mientras el nivel esté apagado.** Al prender `SALE_POR_FUERA` entran solos.
+- **`SALE_POR_FUERA` sigue en `false`.** Prenderlo cambia también su test y suma 24 preguntas a «Más o menos».
+- **Sigue pendiente** cotejar los títulos contra las carátulas (duda 2 de `INV-420`).
+
 ---
 
 ## D-110 — «Más o menos»: una contra la otra, y la pregunta nombra las dos

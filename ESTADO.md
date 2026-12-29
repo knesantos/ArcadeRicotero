@@ -5,7 +5,18 @@
 >
 > Regla: un estado **nunca baja por inferencia**. Solo el usuario degrada un estado.
 
-**Última actualización:** 2026-12-28
+**Última actualización:** 2026-12-29
+
+> ## 🎧 EL AUDIO DE «POR FUERA DE LA BANDA» (2026-12-29) — enmienda de `D-109`, issue #3
+>
+> Rama `issue-3-audio-por-fuera-de-la-banda`, **sin integrar**. El nivel ya tiene 149 de 164 temas con audio, recortados sin
+> silencio adelante; el usuario los escuchó y dio el OK. **Sigue apagado** (`SALE_POR_FUERA`, en `src/lib/tema/por-fuera.ts`).
+>
+> - **Probado prendido**, en Edge sin ventana a 375 px: una vuelta entera, el buscador y el resultado, sin errores.
+> - **Falta el audio de:** *Porco Rex* entero (13), *Patricio Disco Show* y *Quema el celo*. Para sumarlos:
+>   `npm run generar-por-fuera -- "<carpeta>"`, que agrega solo lo nuevo.
+> - **Falta:** decidir si se prende (suma 24 preguntas a «Más o menos» y 18 MB a «Jugalo sin señal»), cotejar los títulos con las
+>   carátulas (duda 2 de `INV-420`) y probarlo en un teléfono de verdad.
 
 > ## 🎸 LETRAS Y ACORDES (2026-12-28) — `D-127`, `D-128`, `D-129`
 >
@@ -402,7 +413,7 @@
 > - **Queda:** nadie lo jugó con sonido ni en un teléfono de verdad (el panel estaba oculto: las animaciones no se
 >   vieron correr); la banda pegada de la portada quedó más alta con el segundo botón, sin medir si molesta.
 
-> ## 🎚️ "ADIVINÁ EL TEMA" POR FUERA DE LA BANDA (`D-109`, 2026-12-18) — armado, **falta el audio**
+> ## 🎚️ "ADIVINÁ EL TEMA" POR FUERA DE LA BANDA (`D-109`, 2026-12-18) — armado, con audio desde el 2026-12-29 (ver arriba)
 >
 > **En `main`** por el PR #126 (2026-12-22), rama `worktree-tema-por-fuera`. Nació como `D-98`; se renumeró al integrar. Pedido del usuario: *"meter temas del indio solari y los fundamentalistas, skay y los ineditos al adivina el
 > tema como una subida de dificultad"*, y después *"Armá lo demás"*.

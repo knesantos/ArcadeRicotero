@@ -13,6 +13,7 @@ import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from '
 import { fileURLToPath } from 'node:url';
 import { dirname, join, posix } from 'node:path';
 import type { AstroIntegration } from 'astro';
+import { SALE_POR_FUERA } from '../lib/tema/por-fuera.ts';
 
 /** [ruta pública, huella del contenido, peso en bytes] */
 export type Archivo = readonly [ruta: string, huella: string, peso: number];
@@ -52,7 +53,19 @@ export function pantallas(salida: string): string[] {
 const enDisco = (salida: string, ruta: string): string =>
   join(salida, ruta.endsWith('/') ? `${ruta}index.html` : ruta);
 
-export function armarLista(salida: string): Archivo[] {
+/**
+ * El audio de «Por fuera de la banda» (`D-109`) mientras el nivel esté apagado: son 18 MB de temas
+ * que nadie puede jugar. Al prender `SALE_POR_FUERA` entran solos.
+ */
+export function audioApagado(sale: boolean = SALE_POR_FUERA): ReadonlySet<string> {
+  if (sale) return new Set();
+  const { fragmentos } = JSON.parse(readFileSync('src/data/adivinar-tema-por-fuera.json', 'utf-8')) as {
+    fragmentos: ReadonlyArray<{ slug: string }>;
+  };
+  return new Set(fragmentos.map((f) => `/audio/fragmentos/${f.slug}.mp3`));
+}
+
+export function armarLista(salida: string, sinEstos: ReadonlySet<string> = new Set()): Archivo[] {
   const vistos = new Map<string, Archivo>();
   const cola = [...pantallas(salida), ...SUELTOS];
   for (const carpeta of ENTERAS) {
@@ -63,7 +76,7 @@ export function armarLista(salida: string): Archivo[] {
     }
   }
   for (let ruta = cola.pop(); ruta; ruta = cola.pop()) {
-    if (vistos.has(ruta)) continue;
+    if (vistos.has(ruta) || sinEstos.has(ruta)) continue;
     const archivo = enDisco(salida, ruta);
     if (!existsSync(archivo) || !statSync(archivo).isFile()) continue;
     const bytes = readFileSync(archivo);
@@ -84,7 +97,7 @@ export default function sinConexion(): AstroIntegration {
     hooks: {
       'astro:build:done': ({ dir, logger }) => {
         const salida = fileURLToPath(dir);
-        const lista = armarLista(salida);
+        const lista = armarLista(salida, audioApagado());
         const plantilla = readFileSync(join(dirname(fileURLToPath(import.meta.url)), 'guardian.js'), 'utf-8');
         writeFileSync(join(salida, 'sin-conexion.json'), JSON.stringify(lista));
         writeFileSync(

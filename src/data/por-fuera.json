@@ -1,7 +1,7 @@
 {
-  "$comment": "D-109. Sale de INV-420 (RES-420 a RES-433). Quedaron afuera, a propósito: El blues del noticiero (está en el vivo En directo, 1992: no es inédito), Mariposa Pontiac (es Mariposa Pontiac - Rock del país, de Último bondi a Finisterre: RES-20) y los títulos que la gente llama inéditos y salieron en disco (RES-432). Un tal Brigitte Bardot no está en los 105 de RES-20, pero su título no está firme: va como leyenda (RES-433).",
+  "$comment": "D-109. Sale de INV-420 (RES-420 a RES-433). Quedaron afuera, a propósito: El blues del noticiero (está en el vivo En directo, 1992: no es inédito), Mariposa Pontiac (es Mariposa Pontiac - Rock del país, de Último bondi a Finisterre: RES-20) y los títulos que la gente llama inéditos y salieron en disco (RES-432). Un tal Brigitte Bardot no está en los 105 de RES-20, pero su título no está firme: va como leyenda (RES-433). Mi genio amor, Kazachok, Omar Emir y Reina Momo se sumaron el 2026-12-29 como leyenda: los cuentan la wiki de fans (RES-328) y las listas de piratas.",
   "fuente": "INV-420",
-  "actualizado": "2026-12-18",
+  "actualizado": "2026-12-29",
   "bandas": [
     {
       "origen": "fundamentalistas",
@@ -332,6 +332,34 @@
       "rotulo": "leyenda",
       "res": null,
       "nota": "Dicen que es de las primeras que compusieron Skay y el Indio, y que está en el demo de 1982 como «Brigitte». El título no está firme."
+    },
+    {
+      "titulo": "Mi genio amor",
+      "anio": 1985,
+      "rotulo": "leyenda",
+      "res": null,
+      "nota": "Dicen que la hicieron el Indio y Tito Fargo, entre 1984 y 1985. Es el inédito más conocido y nunca entró a un disco."
+    },
+    {
+      "titulo": "Kazachok",
+      "anio": 1985,
+      "rotulo": "leyenda",
+      "res": null,
+      "nota": "Circula en grabaciones piratas de los ochenta. Las fechas no coinciden y nunca entró a un disco."
+    },
+    {
+      "titulo": "Omar Emir",
+      "anio": 1987,
+      "rotulo": "leyenda",
+      "res": null,
+      "nota": "Un instrumental que circula en un pirata de Cemento, de mayo de 1987. No está en ningún disco."
+    },
+    {
+      "titulo": "Reina Momo (La Tomatita)",
+      "anio": 2000,
+      "rotulo": "leyenda",
+      "res": null,
+      "nota": "Dicen que iba para Momo Sampler y quedó afuera. La cuenta la gente: no hay nota de prensa que lo confirme."
     }
   ]
 }
