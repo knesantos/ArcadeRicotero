@@ -15,6 +15,7 @@
     "hoja-de-escucha": "node --experimental-strip-types scripts/hoja-de-escucha.mjs",
     "generar-fragmentos": "node --experimental-strip-types scripts/generar-fragmentos.mjs",
     "generar-marca-social": "node scripts/generar-marca-social.mjs",
+    "generar-por-fuera": "node --experimental-strip-types scripts/generar-por-fuera.mjs",
     "ingerir-popularidad": "node --experimental-strip-types scripts/ingerir-popularidad.mjs",
     "ingerir-fragmentos": "node --experimental-strip-types scripts/ingerir-fragmentos.mjs",
     "medir-fragmentos": "node --experimental-strip-types scripts/medir-fragmentos.mjs",
