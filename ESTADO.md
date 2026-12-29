@@ -37,7 +37,8 @@
 > Rama `aniversario`, integrada a `main` por su PR el 28/12, con el OK del usuario.
 >
 > - **Los gorros se sacaron** (`D-124`): vuelve la corona. Los dibujos quedan en `public/marca/navidad/`.
-> - **`DIF-41`, el aniversario** (hoy a las 21): `scripts/reels/cincuenta.mjs`. La fecha va rotulada como leyenda (`RES-05`).
+> - **`DIF-41`, el aniversario** (hoy a las 21): `scripts/reels/cincuenta.mjs`. El video va sin el rótulo
+>   de leyenda, por pedido del usuario; que la fecha es la que circula (`RES-05`) lo dice el texto del posteo.
 > - **`DIF-42`, pasá el teléfono** (31/12 a las 19): `scripts/reels/mesa.mjs`. El quinto tema no se nombra en la pieza ni en
 >   el posteo; cuál es está en `QUINTO_TEMA`.
 > - Los dos posteos son borradores y los sube el usuario a mano. `DIF-14`, que estaba para hoy, pasó al 8 de enero.

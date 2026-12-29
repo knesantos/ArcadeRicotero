@@ -4,8 +4,8 @@
 //
 // Pedido del usuario (2026-12-28): *"Hoy es el aniversario de la banda, arma un reel que diga para festejar el aniversario
 // pasar un rato en el fichin"*. La fecha (28 de diciembre de 1976) circula y nadie la confirmó: es `leyenda` en
-// `la-formacion` (`RES-05`), así que lleva el rótulo a la vista, igual que en el almanaque del portal, y la línea de las
-// velitas es la de ahí (`src/lib/sitio/copy.ts`). La torta es una pila de buñuelos de ricota, los de la primera noche.
+// `la-formacion` (`RES-05`). En el video va sin el rótulo, por pedido del usuario (2026-12-28); lo dice el texto del
+// posteo. La línea de las velitas es la del portal (`src/lib/sitio/copy.ts`). La torta es una pila de buñuelos de ricota, los de la primera noche.
 //
 // En el tubo no hay capturas: cada pedazo es el juego corriendo con su piloto (`estreno/juegos.ts` y `regalo/savoy.ts`).
 import { readFileSync } from 'node:fs';
@@ -70,8 +70,7 @@ ${estilosDeTiteres()}
 ${tintas}
 #velas{position:absolute;inset:0}
 #cincuenta{position:absolute;left:14px;right:14px;top:88px;text-align:center;font:400 3.75rem/1 var(--fuente-titular);color:var(--marca-rojo);white-space:nowrap}
-#fecha{position:absolute;left:0;right:0;top:158px;display:flex;justify-content:center;align-items:center;gap:9px;font:400 .95rem/1 var(--fuente-rotulada);color:var(--texto)}
-#fecha b{font-weight:400;border:2px solid var(--papel);border-radius:3px;padding:5px 8px 6px;color:var(--papel)}
+#fecha{position:absolute;left:0;right:0;top:158px;display:flex;justify-content:center;align-items:center;font:400 1.15rem/1 var(--fuente-rotulada);color:var(--texto)}
 #torta{position:absolute;left:32px;top:206px;width:296px;height:303px;overflow:visible}
 .linea{position:absolute;left:172px;translate:-50% 0;white-space:nowrap;background:var(--papel);color:var(--fondo);border-radius:3px;padding:10px 14px 12px;font-family:var(--fuente-luzbelito);font-size:1.6rem;line-height:1.08;text-align:center;z-index:12;opacity:0}
 #negro{position:absolute;inset:0;background:var(--fondo);z-index:11;opacity:0}
@@ -83,7 +82,7 @@ ${tintas}
 .b{position:absolute;overflow:visible;transform-origin:50% 100%;opacity:0;z-index:6}
 `;
 const cuerpo = `
-<section id="velas"><div id="cincuenta">CINCUENTA</div><div id="fecha"><b>◆ LEYENDA</b>28 de diciembre de 1976</div>
+<section id="velas"><div id="cincuenta">CINCUENTA</div><div id="fecha">28 de diciembre de 1976</div>
 <svg id="torta" viewBox="0 0 316 324"><g transform="translate(0 46)">${vela(CINCO, 82, 0, 2)}${vela(CERO, 164, 1, 2)}
 <ellipse cx="158" cy="246" rx="150" ry="22" fill="var(--papel)" stroke="var(--fondo)" stroke-width="4"/><ellipse cx="158" cy="242" rx="118" ry="13" fill="none" stroke="var(--papel-borde)" stroke-width="3"/>
 ${BUNUELOS.map(bunuelo).join('')}</g></svg></section>
