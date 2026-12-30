@@ -751,6 +751,10 @@ const ESTADOS_TAPA = [
   '.pasada--clara',
   '.pasada--media',
   '.pasada--clave',
+  // Los modos (2026-12-20): la tinta pedida a mano en la imprenta, y la cinta que tapa el
+  // titulo. Sin regla, la tinta pedida esperaria su turno y la cinta no taparia nada.
+  '.pasada--ya',
+  '.cinta-titulo',
   // La mesa de serigrafía (ronda de pulida, 2026-11-20): el pedazo que vuelve a su lugar, la
   // hoja en una sola tinta, las dos maneras de pasar la racleta, la tinta que se usó, el sello
   // del cierre y su marca, y las hojas de la soga según cómo salieron.
@@ -912,6 +916,13 @@ interface SinTablero {
 const ISLAS: Readonly<Record<string, Tablero | SinTablero>> = {
   'partida.ts': { juego: 'US-01, el quiz', fuente: JS, estados: ESTADOS },
   'partida-tema.ts': { juego: 'US-02, adivinar el tema', fuente: JS_TEMA, estados: ESTADOS_TEMA },
+  // `D-121`: los otros modos. La isla es la lista; la partida y la mesa viven en `variantes/`.
+  'partida-variantes.ts': {
+    juego: 'D-121, otros modos de adivinar el tema',
+    fuente: ['partida', 'mesa', 'vistas', 'tarjeta-modo'].map((f) => leer(`src/scripts/variantes/${f}.ts`)).join('\n'),
+    estados: ['.espejo--derecho', '.tijera--pegada', '.canal--abierto', '.canal--callado', '.banda--abierta', '.pulsador--vivo', '.pulsador--afuera', '.turno--apuro'],
+    hoja: 'src/styles/variantes.css',
+  },
   'partida-letra.ts': { juego: 'US-03, completar la letra', fuente: JS_COMPLETAR, estados: ESTADOS_COMPLETAR },
   'partida-tapa.ts': { juego: 'US-04, adivinar la tapa', fuente: JS_TAPA, estados: ESTADOS_TAPA },
   'partida-dos-ejes.ts': { juego: 'US-06, el test de dos ejes', fuente: JS_EJES, estados: ESTADOS_EJES },
@@ -939,6 +950,34 @@ const ISLAS: Readonly<Record<string, Tablero | SinTablero>> = {
     fuente: leer('src/scripts/partida-bondi.ts'),
     estados: ['.bondi-tecla--apretada', '.bondi-naipe--tenido', '.bondi-valor--apura'],
     hoja: 'src/styles/bondi.css',
+  },
+  // `D-95`: el área es un canvas; en el DOM la isla pinta la tecla apretada, los toques de
+  // bocina que quedan (forma llena contra hueca) y el reloj que apura (subrayado).
+  'partida-taxi.ts': {
+    juego: 'D-95, toxi taxi',
+    fuente: leer('src/scripts/partida-taxi.ts'),
+    estados: ['.taxi-tecla--apretada', '.taxi-toque--tenido', '.taxi-valor--apura'],
+    hoja: 'src/styles/taxi.css',
+  },
+  'partida-impostor.ts': {
+    sinTablero:
+      'D-120, el impostor: cada pantalla se pinta entera y ninguna pieza cambia de estado; y es a propósito, porque una clase de estado en la tarjeta secreta sería una pista. Su hoja es impostor.css',
+  },
+  // `D-96`: "Alien Duce invaders". Su único estado es el dedo apoyado en la tira de mando, y no
+  // es solo color: es el borde entero el que cambia de tinta.
+  'partida-invaders.ts': {
+    juego: 'D-96, alien duce invaders',
+    fuente: leer('src/scripts/partida-invaders.ts'),
+    estados: ['.invaders-tira--apoyada'],
+    hoja: 'src/styles/invaders.css',
+  },
+  // `D-119`: "Un pacman en el Savoy". Su único estado es la flecha apretada de la cruz, que se
+  // llena entera: figura en hueco, no solo otro color.
+  'partida-savoy.ts': {
+    juego: 'D-119, un pacman en el Savoy',
+    fuente: leer('src/scripts/partida-savoy.ts'),
+    estados: ['.savoy-flecha--apretada'],
+    hoja: 'src/styles/savoy.css',
   },
 
   // Lo que comparten los dos juegos de sacar temas (`US-02` y `US-07`): la columna arriba
@@ -1001,11 +1040,14 @@ const ISLAS: Readonly<Record<string, Tablero | SinTablero>> = {
     hoja: 'src/styles/camino.css',
   },
 
-  'analitica.ts': { sinTablero: 'la analitica de Vercel (D-56); pega un script y no toca el DOM visible' },
+  'analitica.ts': { sinTablero: 'la analitica y la velocidad de Vercel (D-56, D-122); pega dos scripts y no toca el DOM visible' },
   'armar-cancionero.ts': { sinTablero: 'arma un HTML autocontenido que se descarga; sus estilos viajan adentro de ese archivo, no en las hojas del sitio' },
   'cancion.ts': { sinTablero: 'transportar y bajar solo en la ficha de un tema; no hay partida ni respuesta que senalar' },
+  'buscar-tema.ts': { sinTablero: 'el buscador del cancionero (D-128); filtra una lista, y su hoja es cancionero.css' },
+  'mano.ts': { sinTablero: 'el panel que muestra como se hace un acorde (D-127); no hay partida, y su hoja es cancionero.css' },
   'en-x.ts': { sinTablero: 'el posteo de X ya escrito cuando el juego se juega adentro de un posteo (T-513); no crea elementos ni clases' },
   'compartir.ts': { sinTablero: 'el boton de compartir de tapa, letra y dos ejes (con la tarjeta fija de su identidad, D-57); sus tres clases son las de compartir de juego.css' },
+  'llevatelo.ts': { sinTablero: 'los pasos para ponerlo en la pantalla de inicio y la bajada para jugar sin señal (D-100); no es un juego' },
   'correccion.ts': { sinTablero: 'el boton de correccion compartido; abre un formulario, no pinta estado de partida' },
   'diagnostico-audio.ts': { sinTablero: 'pantalla de medicion; sus reglas viven en el <style> de su propia pagina y la cubre la red derivada' },
   'hoja-recital.ts': { sinTablero: 'pincel de canvas de la hoja de "Armá tu recital" (D-72); dibuja pixeles, no crea nodos con clase' },
@@ -1019,6 +1061,7 @@ const ISLAS: Readonly<Record<string, Tablero | SinTablero>> = {
   'tarjeta-pared.ts': { sinTablero: 'pincel de canvas de la tarjeta de US-03 (el muro de la vuelta); dibuja pixeles, no crea nodos con clase' },
   'tarjeta-tirada.ts': { sinTablero: 'pincel de canvas de la tarjeta de US-04 (la tirada colgada a secar); dibuja pixeles, no crea nodos con clase' },
   'tarjeta-fichin.ts': { sinTablero: 'pincel de canvas de la tarjeta de US-01 (la chapa del fichin con la planilla); dibuja pixeles, no crea nodos con clase' },
+  'tarjeta-invaders.ts': { sinTablero: 'pincel de canvas de la tarjeta de US-13 (la chapa con la ultima pantalla de la partida); dibuja pixeles, no crea nodos con clase' },
   'tarjeta-fichas.ts': { sinTablero: 'pincel de canvas de la tarjeta de US-10 (la racha, la ficha boca abajo y la pila); dibuja pixeles, no crea nodos con clase' },
 };
 
@@ -1331,6 +1374,24 @@ function botonesSinMouse(css: string): string[] {
   if (!leyendaBase || !/display:\s*none/.test(leyendaBase.cuerpo)) problemas.push('la leyenda de teclas no nace escondida en el teléfono');
   return problemas;
 }
+
+test('Alien Duce invaders: cada aparato lee solo sus controles, y la tira se va con los del dedo', () => {
+  const { conMouse, sinMouse } = partirPorMouse(leer('src/styles/invaders.css'));
+  const esconde = (css: string, clase: string) =>
+    reglas(css).some((r) => r.selector.includes(clase) && /display:\s*none/.test(r.cuerpo));
+  assert.ok(esconde(conMouse, '.invaders-con-dedo') && esconde(conMouse, '.invaders-tira'), 'con mouse, solo las teclas');
+  assert.ok(esconde(sinMouse, '.invaders-con-teclas'), 'sin mouse, las teclas no se ven');
+  assert.ok(!esconde(sinMouse, '.invaders-con-dedo'), 'sin mouse, el dedo se ve');
+});
+
+test('Un pacman en el Savoy: cada aparato lee solo sus controles, y la cruz se va con los del dedo', () => {
+  const { conMouse, sinMouse } = partirPorMouse(leer('src/styles/savoy.css'));
+  const esconde = (css: string, clase: string) =>
+    reglas(css).some((r) => r.selector.includes(clase) && /display:\s*none/.test(r.cuerpo));
+  assert.ok(esconde(conMouse, '.savoy-con-dedo') && esconde(conMouse, '.savoy-cruz'), 'con mouse, solo las teclas');
+  assert.ok(esconde(sinMouse, '.savoy-con-teclas'), 'sin mouse, las teclas no se ven');
+  assert.ok(!esconde(sinMouse, '.savoy-con-dedo'), 'sin mouse, el dedo se ve');
+});
 
 test('D-55: con mouse no hay botones de Skayboy en pantalla; sin mouse, sí', () => {
   assert.deepEqual(botonesSinMouse(SKAYBOY), []);

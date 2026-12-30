@@ -1,0 +1,305 @@
+/*
+ * La hoja de "El impostor" (`D-120`). Todo prefijado con `.juego-impostor`.
+ *
+ * Dos medidas mandan. La tarjeta secreta es de alto fijo y casi toda papel claro: lo que se ve de
+ * reojo y lo que ilumina la cara es igual para quien tiene el bicho y para quien no. Y la mesa de
+ * nueve entra en un teléfono apoyado en el medio, de tres en tres.
+ */
+.juego-impostor .impostor-tenue {
+  color: var(--texto-tenue);
+  margin: 0 0 var(--espacio-2);
+}
+
+.juego-impostor .impostor-rotulo {
+  margin: var(--espacio-2) 0 var(--espacio-1);
+  font-family: var(--fuente-rotulada);
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.juego-impostor .impostor-titulo {
+  margin: var(--espacio-2) 0 var(--espacio-1);
+  font-family: var(--fuente-rotulada);
+  font-size: 1.75rem;
+  font-weight: 400;
+  line-height: 1.15;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+/* El foco lo pone la isla para el lector de pantalla; no es algo que se pueda tocar. */
+.juego-impostor .impostor-titulo:focus {
+  outline: none;
+}
+
+.juego-impostor .impostor-titulo--grande {
+  font-size: 2.75rem;
+  color: var(--tinta-disco);
+}
+
+/* ---- La portada: quiénes juegan ---- */
+
+.juego-impostor .impostor-lista {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--espacio-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.juego-impostor .impostor-fila {
+  display: flex;
+  gap: var(--espacio-1);
+}
+
+.juego-impostor .impostor-campo {
+  flex: 1;
+  min-width: 0;
+  min-height: var(--toque-min);
+  padding: 0 var(--espacio-2);
+  background: var(--fondo);
+  color: var(--texto);
+  border: var(--linea) solid var(--borde);
+  border-radius: var(--radio);
+  font: inherit;
+  font-size: 1.1rem;
+}
+
+.juego-impostor .impostor-campo::placeholder {
+  color: var(--texto-tenue);
+  opacity: 1;
+}
+
+.juego-impostor .impostor-sacar {
+  width: var(--toque-min);
+  min-height: var(--toque-min);
+  background: transparent;
+  color: var(--texto-tenue);
+  border: var(--linea) solid var(--borde);
+  border-radius: var(--radio);
+  font-size: 1rem;
+}
+
+/* El redondel del sistema marca cuál va: no depende del color. */
+.juego-impostor .impostor-mazos {
+  display: grid;
+  /* Los tres en fila desde 360 px; en un teléfono más angosto baja uno. */
+  grid-template-columns: repeat(auto-fit, minmax(6.25rem, 1fr));
+  gap: var(--espacio-1);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.juego-impostor .impostor-mazo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: var(--toque-min);
+  padding: 0 0.4rem;
+  border: var(--linea) solid var(--borde);
+  border-radius: var(--radio);
+  font-weight: 700;
+}
+
+.juego-impostor .impostor-mazo:has(:checked) {
+  border-color: var(--tinta-disco);
+}
+
+.juego-impostor .impostor-mazo input {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+  accent-color: var(--tinta-disco);
+}
+
+/* Los dos botones van juntos y pegados al borde de abajo: con ocho en la lista, «Repartí» sigue a
+   mano sin bajar. */
+.juego-impostor .impostor-pie {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  gap: var(--espacio-1);
+  padding: var(--espacio-1) 0;
+  background: var(--fondo);
+}
+
+.juego-impostor .impostor-pie > button {
+  flex: 1;
+  width: auto;
+  margin: 0;
+}
+
+/* ---- El reparto ---- */
+
+.juego-impostor .impostor-centro {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  min-height: 65svh;
+  text-align: center;
+}
+
+.juego-impostor .impostor-numero {
+  margin: 0;
+  font-family: var(--fuente-rotulada);
+  font-size: 7rem;
+  line-height: 1.1;
+}
+
+.juego-impostor .impostor-tarjeta {
+  display: grid;
+  /* El renglón del nombre mide siempre cuatro líneas: si el largo estirara la tarjeta, la tarjeta
+     corta sería la del impostor. El más largo es un tema, el del Capitán Buscapina. */
+  grid-template-rows: auto auto 6rem auto;
+  align-items: center;
+  justify-items: center;
+  width: min(100%, 20rem);
+  margin-inline: auto;
+  padding: var(--espacio-3) var(--espacio-2);
+  background: var(--papel);
+  color: var(--fondo);
+  border: var(--linea) solid var(--papel-borde);
+  border-radius: var(--radio);
+  text-align: center;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.juego-impostor .impostor-sello,
+.juego-impostor .impostor-pista {
+  margin: 0;
+  color: var(--papel-tenue);
+}
+
+.juego-impostor .impostor-marco {
+  width: 11rem;
+  height: 11rem;
+  margin: var(--espacio-1) 0;
+  background: var(--fondo);
+  border: var(--linea) solid var(--fondo);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.juego-impostor .impostor-dibujo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  -webkit-touch-callout: none;
+}
+
+.juego-impostor .impostor-nombre {
+  margin: 0;
+  color: var(--fondo);
+  font-family: var(--fuente-rotulada);
+  font-size: 1.25rem;
+  font-weight: 400;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.juego-impostor .impostor-cierra {
+  color: var(--texto-tenue);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- La mesa: tres por tres ---- */
+
+.juego-impostor .impostor-mesa {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--espacio-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.juego-impostor .impostor-mesa > li {
+  display: grid;
+}
+
+.juego-impostor .impostor-ficha {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  align-items: center;
+  padding: 0;
+  background: var(--papel);
+  color: var(--fondo);
+  border: var(--linea) solid var(--papel-borde);
+  border-radius: 3px;
+  overflow: hidden;
+  text-align: center;
+}
+
+.juego-impostor .impostor-ficha-dibujo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: contain;
+  background: var(--fondo);
+}
+
+.juego-impostor .impostor-ficha-nombre {
+  padding: 0.35rem 0.25rem;
+  font-family: var(--fuente);
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.15;
+  overflow-wrap: break-word;
+}
+
+.juego-impostor .impostor-gente {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--espacio-1);
+}
+
+.juego-impostor .impostor-gente .opcion {
+  min-height: 4rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+/* ---- La tabla de la noche ---- */
+
+.juego-impostor .impostor-tabla {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.juego-impostor .impostor-tabla li {
+  display: flex;
+  gap: var(--espacio-2);
+  align-items: baseline;
+  padding: var(--espacio-1) 0;
+  border-bottom: 1px solid var(--borde);
+}
+
+.juego-impostor .impostor-tabla-nombre {
+  flex: 1;
+  font-weight: 700;
+}
+
+.juego-impostor .impostor-suma {
+  color: var(--tinta-disco);
+  font-weight: 700;
+}
+
+.juego-impostor .impostor-total {
+  color: var(--texto-tenue);
+  font-variant-numeric: tabular-nums;
+}
+
+/* En la computadora entran los nueve sin bajar. */
+@media (min-width: 64rem) {
+  .juego-impostor .impostor-mesa {
+    max-width: min(34rem, calc((100svh - 17rem) * 0.8));
+    margin-inline: auto;
+  }
+}

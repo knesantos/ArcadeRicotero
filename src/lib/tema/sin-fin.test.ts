@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import {
   FICHAS,
   FILAS_TARJETA,
+  FACILES_AL_ABRIR,
   armarCola,
   cuestaFicha,
   termino,
@@ -40,9 +41,11 @@ test('la cola es el pozo entero, sin repetir un tema', () => {
   assert.equal(new Set(cola.map((t) => t.slug)).size, POZO.length);
 });
 
-test('la cola va de lo fácil a lo difícil', () => {
+test('la cola va de lo fácil a lo difícil; los fáciles que no abren cuentan como medios (D-108)', () => {
   const cola = armarCola(POZO, azarFijo(3));
-  const niveles = cola.map((t) => ORDEN_DIFICULTAD[t.dificultad]!);
+  const niveles = cola.map((t, i) =>
+    i >= FACILES_AL_ABRIR && t.dificultad === 'facil' ? ORDEN_DIFICULTAD.media! : ORDEN_DIFICULTAD[t.dificultad]!,
+  );
   for (let i = 1; i < niveles.length; i++) assert.ok(niveles[i]! >= niveles[i - 1]!, `posición ${i}`);
 });
 

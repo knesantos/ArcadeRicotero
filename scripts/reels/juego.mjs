@@ -12,37 +12,60 @@ export const ESCALERA = [
   { s: 10, rotulo: '10 s', vale: 10 },
 ];
 
-const barras = Array.from({ length: 46 }, (_, i) => 10 + Math.round(26 * Math.abs(Math.sin(i * 1.7) * Math.cos(i * 0.43))));
+const barras = Array.from({ length: 46 }, (_, i) => 6 + Math.round(20 * Math.abs(Math.sin(i * 1.7) * Math.cos(i * 0.43))));
+
+/** El ancho de la partida: termina donde arrancan los botones de Instagram (`SEGURO`, en comun.mjs). */
+const ANCHO_JUEGO = 272;
+
+/**
+ * La escena ocupa todo el ancho y sube por atrás de la cámara del teléfono: lo que el celular tapa ahí es cielo o
+ * monte. Los títeres se encuadran de 84 para abajo, y la línea que canta va en una cinta sobre el borde de abajo.
+ */
+export const ESCENA = { ancho: 360, alto: 290 };
+export const CSS_ESCENA = `
+.logo{top:90px;left:auto;right:20px;width:44px;z-index:5}
+#ventana{position:absolute;left:0;top:0;width:${ESCENA.ancho}px;height:${ESCENA.alto}px;border-bottom:4px solid var(--cat-mitologia);overflow:hidden;background:var(--fondo)}
+#ventana svg{display:block;width:100%;height:100%}
+/* La escena sigue debajo de la partida: ahí Instagram pone el texto del posteo, y sin nada encima no queda un hueco. */
+#abajo{position:absolute;left:0;right:0;top:532px;bottom:0;border-top:4px solid var(--cat-mitologia);overflow:hidden}
+#abajo svg{display:block;width:100%;height:100%}
+#canta p{position:absolute;left:50%;translate:-50% 0;top:268px;z-index:6;white-space:nowrap;font-family:var(--fuente-luzbelito);font-size:1.1rem;line-height:1;color:var(--texto);
+  background:var(--fondo);border:3px solid var(--cat-mitologia);border-radius:3px;padding:7px 10px;rotate:-1.2deg;opacity:0}
+`;
 
 export const CSS_JUEGO = `
-#juego{position:absolute;left:14px;right:14px;top:344px;bottom:8px}
-#surco{position:absolute;left:0;right:0;top:0;height:40px;display:flex;align-items:center;gap:2px}
+#juego{position:absolute;left:44px;width:${ANCHO_JUEGO}px;top:314px;height:206px}
+#surco{position:absolute;left:0;right:0;top:0;height:28px;display:flex;align-items:center;gap:2px}
 #surco i{flex:1;background:var(--borde);border-radius:1px}
 #surco i.suena{background:var(--cat-mitologia)}
-#aguja{position:absolute;top:-4px;width:3px;height:48px;background:var(--texto);left:0;opacity:0}
-#juego .premios{top:48px;left:0;width:332px}
-#intentos{position:absolute;left:0;right:0;top:142px;list-style:none;padding:0;font-family:var(--fuente);font-size:.92rem}
-#intentos li{display:flex;align-items:center;gap:8px;height:22px;opacity:0}
+#aguja{position:absolute;top:-2px;width:3px;height:32px;background:var(--texto);left:0;opacity:0}
+#juego .premios{top:36px;left:0;width:${ANCHO_JUEGO}px}
+#juego .premios th,#juego .premios td{padding:.26rem 0}
+#juego .premios th{width:3rem;padding-inline:.3rem;font-size:.52rem;letter-spacing:.02em}
+#juego .premios td{font-size:.7rem}
+#juego .premios tr+tr td{font-size:.9rem}
+#intentos{position:absolute;left:0;right:0;top:98px;list-style:none;padding:0;font-family:var(--fuente);font-size:.92rem}
+#intentos li{display:flex;align-items:center;gap:8px;height:21px;opacity:0}
 #intentos li .marca{width:20px;font-weight:700;text-align:center}
-#intentos li .quien{width:22px;height:22px;border:2px solid var(--borde);border-radius:3px;background-size:cover;background-position:center}
+#intentos li .quien{width:20px;height:20px;border:2px solid var(--borde);border-radius:3px;background-size:cover;background-position:center}
 #intentos li.mal .titulo{text-decoration:line-through 2px;color:var(--texto-tenue)}
 #intentos li.mal .marca{color:var(--acento-4)}
 #intentos li.bien .marca,#intentos li.bien .titulo{color:var(--acento-3)}
 #intentos li .vale{margin-left:auto;font-family:var(--fuente-rotulada);font-size:.8rem;color:var(--texto-tenue)}
 #intentos li.bien .vale{color:var(--acento-3)}
-#caja{position:absolute;left:0;right:0;top:212px;height:38px;border:2px solid var(--borde);border-radius:3px;background:var(--fondo);
+#caja{position:absolute;left:0;width:168px;top:166px;height:38px;border:2px solid var(--borde);border-radius:3px;background:var(--fondo);
   padding:0 12px;display:flex;align-items:center;font-size:1rem;color:var(--texto)}
 #caja.vacia{color:var(--texto-tenue)}
-#sugerencia{position:absolute;left:0;right:0;top:176px;height:34px;border:2px solid var(--borde);border-bottom:0;border-radius:3px 3px 0 0;background:var(--fondo);
+#sugerencia{position:absolute;left:0;width:168px;top:134px;height:32px;border:2px solid var(--borde);border-bottom:0;border-radius:3px 3px 0 0;background:var(--fondo);
   padding:0 12px;display:flex;align-items:center;font-size:.95rem;color:var(--texto);opacity:0;z-index:2}
 #sugerencia.tocada{background:var(--cat-mitologia);color:var(--fondo)}
 #caja .cursor{display:inline-block;width:2px;height:1.15em;background:var(--texto);margin-left:2px;vertical-align:middle}
-#boton{position:absolute;left:0;right:0;top:256px;height:40px;border-radius:var(--radio);background:var(--cat-mitologia);color:var(--fondo);
-  font-family:var(--fuente-rotulada);font-size:1.12rem;display:flex;align-items:center;justify-content:center;letter-spacing:.02em}
+#boton{position:absolute;left:176px;right:0;top:166px;height:38px;border-radius:var(--radio);background:var(--cat-mitologia);color:var(--fondo);
+  font-family:var(--fuente-rotulada);font-size:1rem;display:flex;align-items:center;justify-content:center;letter-spacing:.02em}
 #boton.apretado{scale:.96}
-#grito{position:absolute;right:18px;top:300px;z-index:30;font-family:var(--fuente-rotulada);font-size:2.6rem;color:var(--acento-3);
+#grito{position:absolute;right:48px;top:282px;z-index:30;font-family:var(--fuente-rotulada);font-size:2.6rem;color:var(--acento-3);
   border:4px solid currentColor;border-radius:3px;padding:2px 14px;background:var(--fondo);opacity:0}
-#tacha{position:absolute;right:22px;top:308px;z-index:30;font-family:var(--fuente-rotulada);font-size:1.4rem;color:var(--acento-4);
+#tacha{position:absolute;right:48px;top:302px;z-index:30;font-family:var(--fuente-rotulada);font-size:1.4rem;color:var(--acento-4);
   border:3px solid currentColor;border-radius:3px;padding:2px 10px;background:var(--fondo);opacity:0}
 `;
 
@@ -80,7 +103,7 @@ function juego(t){
   let prendidas=0;
   if(k>=0){const p=PASOS[k];const sono=cl(t-p.t,0,ESC[p.paso].s);prendidas=Math.max(t>=p.t?1:0,Math.round(sono/10*barrasJ.length))}
   barrasJ.forEach((b,i)=>b.classList.toggle('suena',i<prendidas));
-  const ag=$('#aguja');ag.style.opacity=k<0?0:1;ag.style.left=(332*prendidas/barrasJ.length)+'px';
+  const ag=$('#aguja');ag.style.opacity=k<0?0:1;ag.style.left=(${ANCHO_JUEGO}*prendidas/barrasJ.length)+'px';
   // La caja: lo que se está tipeando ahora, letra por letra.
   const caja=$('#caja'),boton=$('#boton');
   let texto='',escribe=false;

@@ -46,6 +46,8 @@
 
 import {
   sortearPartida,
+  sortearCanta,
+  sortearBajada,
   resolverCuadrante,
   disposicion,
   planoFijo,
@@ -69,6 +71,7 @@ import {
 } from '../lib/dos-ejes/copy.ts';
 import { rutaDeTarjeta, rutaDePieza, slugDe } from '../lib/dos-ejes/arte.ts';
 import { leerDesafio } from '../lib/desafio.ts';
+import { abrirMemoria, guardadoDelAparato } from '../lib/memoria.ts';
 import { GUINOS, TIRA, lunaDe, paradaDe } from '../lib/dos-ejes/noche.ts';
 import { despertarSalida } from '../lib/audio/contexto.ts';
 import { sonarEfecto } from '../lib/audio/efectos.ts';
@@ -92,8 +95,13 @@ const anuncio = $('#ejes-anuncio');
 let ronda: ItemServido[] = [];
 let paso = 0;
 const elegidos: Polo[] = [];
-/** Lo que ya salió en esta visita: "Empezá otra noche" no lo repite (`BR-37`). Sin `localStorage`. */
-const vistos = new Set<string>();
+/**
+ * Lo que ya salió en este aparato: escenas, líneas que cantan y bajadas (`D-111`, `D-117`). Se
+ * anota cuando se muestra, no cuando se sortea. No guarda qué se eligió ni qué manera tocó.
+ */
+const memoria = abrirMemoria(JUEGO, guardadoDelAparato());
+/** La línea que canta de cada momento, sorteada una vez por noche. */
+let cantan = new Map<string, string>();
 /** Mientras corre la pausa, nada más entra: es lo que cierra el doble toque. */
 let bloqueado = false;
 /** La tarjeta del resultado, bajada al pintarlo: así se comparte en el mismo toque. */
@@ -149,7 +157,11 @@ function enfocar(destino: HTMLElement): void {
 /** La pausa de la elección, en milisegundos, leída del token (`tokens.css`). */
 const pausa = (): number => duracionDe('--pausa-eleccion');
 
-const momentoDe = (id: string) => banco.momentos.find((m) => m.id === id)!;
+/** El momento con la línea que canta de esta noche. */
+const momentoDe = (id: string) => {
+  const m = banco.momentos.find((x) => x.id === id)!;
+  return { nombre: m.nombre, canta: cantan.get(id) ?? m.canta };
+};
 
 /* ------------------------------------------------------------------
    El lugar de la noche.
@@ -312,6 +324,12 @@ function cortarRelojes(): void {
 
 function pintarPregunta(pase: Pase, antes?: Polo): void {
   const item = ronda[paso]!;
+  memoria.anotar(item.id);
+  if (!cantan.has(item.momento)) {
+    const canta = sortearCanta(banco.momentos.find((m) => m.id === item.momento)!, memoria.vistos());
+    memoria.anotar(canta.id);
+    cantan.set(item.momento, canta.texto);
+  }
   const momento = momentoDe(item.momento);
   cortarRelojes();
   bloqueado = false;
@@ -498,7 +516,7 @@ function volverAnterior(): void {
    ------------------------------------------------------------------ */
 
 /** Una de las cuatro maneras de la grilla, con su bajada para leer adentro. */
-function manera(c: Cuadrante, tuya: boolean, delAmigo: boolean): HTMLElement {
+function manera(c: Cuadrante, bajada: string, tuya: boolean, delAmigo: boolean): HTMLElement {
   const li = el('li', 'ejes-manera');
   if (tuya) li.classList.add('ejes-manera--tuya');
   if (delAmigo) li.classList.add('ejes-manera--suya');
@@ -508,7 +526,7 @@ function manera(c: Cuadrante, tuya: boolean, delAmigo: boolean): HTMLElement {
   if (tuya) sellos.append(el('span', 'ejes-manera-sello', RESULTADO.tuya));
   if (delAmigo) sellos.append(el('span', 'ejes-manera-sello ejes-manera-sello--suya', RESULTADO.suya));
   resumen.append(sellos, el('span', 'ejes-manera-nombre', c.nombre));
-  detalle.append(resumen, el('p', 'ejes-manera-nombra', lineaQueNombra(c.luzOscuridad, c.ordenCaos)), el('p', 'ejes-manera-bajada', c.bajada));
+  detalle.append(resumen, el('p', 'ejes-manera-nombra', lineaQueNombra(c.luzOscuridad, c.ordenCaos)), el('p', 'ejes-manera-bajada', bajada));
   li.append(detalle);
   return li;
 }
@@ -599,7 +617,7 @@ function plano(id: string): HTMLElement {
  * la que comparte tu polo de luz-oscuridad, abajo la que comparte el de orden-caos. Los
  * rótulos de los márgenes son los polos, no las maneras: dicen qué tienen en común.
  */
-function grilla(id: string, d: Disposicion): HTMLElement {
+function grilla(id: string, d: Disposicion, bajada: string): HTMLElement {
   const { celdas, renglones, columnas } = d;
   const seccion = el('section', 'ejes-cuatro');
   const titulo = el('h3', 'ejes-cuatro-titulo', RESULTADO.lasCuatro);
@@ -634,7 +652,7 @@ function grilla(id: string, d: Disposicion): HTMLElement {
     const rotulo = el('li', 'ejes-grilla-renglon', `${EJES[lo]} · ${POLOS[lo]}`);
     rotulo.setAttribute('aria-hidden', 'true');
     lista.append(rotulo);
-    for (const c of celdas.slice(r * 2, r * 2 + 2)) lista.append(manera(c, c.id === id, c.id === suyo?.id));
+    for (const c of celdas.slice(r * 2, r * 2 + 2)) lista.append(manera(c, c.id === id ? bajada : c.bajada, c.id === id, c.id === suyo?.id));
   });
   tabla.append(lista);
   seccion.append(tabla);
@@ -644,6 +662,8 @@ function grilla(id: string, d: Disposicion): HTMLElement {
 function pintarResultado(): void {
   const r = resolverCuadrante(banco, elegidos);
   const c = banco.cuadrantes.find((x) => x.id === r.id)!;
+  const bajada = sortearBajada(c, memoria.vistos());
+  memoria.anotar(bajada.id);
 
   // El lugar no se tira: se muda al resultado, parado donde terminó la noche, y amanece.
   cortarRelojes();
@@ -695,7 +715,7 @@ function pintarResultado(): void {
   // dicho acá arriba, donde se ve sin bajar.
   hoja.append(el('p', 'ejes-polos ejes-polos--cae', selloDePolos(c.luzOscuridad, c.ordenCaos)));
   hoja.append(el('p', 'ejes-nombra', lineaQueNombra(c.luzOscuridad, c.ordenCaos)));
-  hoja.append(el('p', 'ejes-bajada', r.bajada));
+  hoja.append(el('p', 'ejes-bajada', bajada.texto));
   zonaResultado.append(hoja);
 
   const acciones = el('div', 'ejes-acciones pie-resultado jugo-entra');
@@ -737,7 +757,7 @@ function pintarResultado(): void {
     /* sin plano, nada más cambia */
   }
 
-  zonaResultado.append(grilla(r.id, disposicion(banco, r.id)));
+  zonaResultado.append(grilla(r.id, disposicion(banco, r.id), bajada.texto));
 
   const bajar = el('a', 'ejes-bajar', RESULTADO.bajar) as HTMLAnchorElement;
   bajar.href = rutaDeTarjeta(r.id);
@@ -760,7 +780,7 @@ function pintarResultado(): void {
 
 function empezar(): void {
   try {
-    ronda = sortearPartida(banco, Math.random, vistos);
+    ronda = sortearPartida(banco, Math.random, memoria.vistos());
   } catch {
     // Una celda vacía: el banco que valida `banco.test.ts` no lo permite, pero si pasa, la
     // portada lo dice en una línea seca y el botón sigue ahí (`UX-36` §4.8). Que "Empezá"
@@ -773,7 +793,7 @@ function empezar(): void {
     }
     return;
   }
-  for (const i of ronda) vistos.add(i.id);
+  cantan = new Map();
   paso = 0;
   elegidos.length = 0;
   momentoAnterior = undefined;
@@ -877,14 +897,13 @@ function etiquetaDelAmigo(c: Cuadrante): HTMLElement {
 
 /*
  * Si alguien llegó por un enlace viejo (`?g=dos-ejes&r=CU-n`, sin postal), la tapa le pega la
- * etiqueta del amigo en lugar del índice, como en la postal, y se va el renglón del lugar
- * (`UX-36` §3.3). **No se redirige** a la postal: `ADR-02` punto 6 dice que los enlaces viejos
+ * etiqueta del amigo en lugar del índice, como en la postal (`UX-36` §3.3; el renglón del lugar
+ * ya no existe desde `D-93`). **No se redirige** a la postal: `ADR-02` punto 6 dice que los enlaces viejos
  * se leen donde están. Y **no se pisa el subtítulo**: ahí está lo que no se pide —saber nada,
  * haber ido—, que es lo que más necesita leer el que llega por el enlace de otro.
  */
 if (suyo && !app.dataset['desafio']) {
   zonaInicio.querySelector('.ejes-tapa-etiqueta')?.replaceWith(etiquetaDelAmigo(suyo));
-  zonaInicio.querySelector<HTMLElement>('.donde-estas')?.setAttribute('hidden', '');
 }
 
 $('#empezar').addEventListener('click', empezar);

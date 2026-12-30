@@ -92,12 +92,10 @@ izquierda). Mirados uno por uno contra el master: **ninguno toca el título.**
 | `lobo-suelto` | dificil | `lobo-suelto-…-cd1-frontal.jpg` | `[0.53, 0.47]` | los dos colmillos y el hocico partido | Un rasgo suelto de la cara del lobo. **Clave en el álbum doble:** el encuadre no puede dejar ver ninguno de los dos títulos, o el ítem descarta dos opciones |
 | `cordero-atado` | dificil | `lobo-suelto-…-cd2-frontal.jpg` | `[0.68, 0.28]` | el ojo verde entre las plumas azules | Ídem, del otro volumen, y deliberadamente de otra zona para que los dos ítems del doble no se parezcan |
 | `momo-sampler` | dificil | `momo-sampler-frontal.jpg` | `[0.57, 0.48]` | la cara de piedra del medallón | El medallón es el motivo y está centrado; el título corre por el borde |
-| `la-mosca-y-la-sopa` | dificil | `la-mosca-y-la-sopa-trasera.jpg` | `[0.79, 0.50]` | la olla con el cucharón | **Sale de la trasera y no del frontal**, y no es un capricho: `RES-44` audita el frontal como rediseño con foto de recital, **no arte de Rocambole**. Recortar de ahí le firmaría un trabajo que no es suyo. La trasera trae el collage real. Ojo: esa cara tiene el título dos veces en el lomo y la lista de temas arriba — el centro cae sobre la olla, que es la misma pieza que `UX-05` ya había elegido para este disco en tres superficies |
+| `la-mosca-y-la-sopa` | dificil | `la-mosca-y-la-sopa-frontal-real.jpg` | `[0.79, 0.35]` | el haz de luz sobre la gente | Desde el 2026-12-19 sale del frente, la misma imagen que se imprime al acertar; antes salía de la trasera y el detalle no coincidía con lo revelado. Cae lejos del rótulo y de la mosca. Se acredita como autoría sin confirmar (`RES-44`) |
 
-**Un detalle que no es casual y conviene que se sostenga:** la olla de *La mosca y la sopa*
-es el mismo recorte que `UX-05` usa en el casete del portal, en la categoría `letras` del
-quiz y en la pantalla de "Completá la letra". Cuatro superficies, una pieza. Eso es
-coherencia de marca, no ahorro de trabajo.
+La olla de la contratapa sigue en el casete, la categoría `letras` del quiz y "Completá la letra"
+(`UX-05`); el zoom del juego ya no la usa.
 
 ---
 

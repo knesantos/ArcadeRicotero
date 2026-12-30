@@ -5,6 +5,7 @@
  *   npm run redes -- piezas [DIF-XX]  imprime las piezas de lo aprobado (o de un posteo); los reels los graba `npm run reels`
  *   npm run redes -- lote             arma lote.json + lote.md con lo aprobado, para cargarlo a mano
  *   npm run redes -- perfil           imprime la foto de perfil (1080) y el banner de X (1500x500)
+ *   npm run redes -- salida [filtro]  la salida de las cuentas (DIF-03, DIF-04): adelanto, elegí jugador, destacadas y la hoja de textos
  *   npm run redes -- canales          lista los canales conectados en Buffer
  *   npm run redes -- cola [--prueba]  manda lo aprobado a la cola de Buffer, cada uno a su hora
  *
@@ -25,6 +26,9 @@ import { pathToFileURL } from 'node:url';
 import sharp from 'sharp';
 
 import { SITIO, validar } from '../src/lib/difusion/calendario.ts';
+import { validarSalida } from '../src/lib/difusion/salida.ts';
+import { contextoDeLaSalida } from '../src/lib/difusion/salida-contexto.ts';
+import { hojaDeTextos, piezasDeLaSalida } from './redes/salida.mjs';
 
 const CALENDARIO = 'Docs/DIFUSION/calendario.json';
 const SALIDA = 'public/redes';
@@ -146,21 +150,49 @@ async function fotografiar(html, ancho, alto, destino) {
 }
 
 /**
- * La cara de las cuentas (`D-82`): la FR redonda en la foto de perfil, y la marca con el
- * nombre en el banner. Los dos salen de `public/marca/`, que imprime `generar-logo.py`.
+ * La cara de las cuentas, en clave fichín (`DIF-04`): la foto de perfil es la ficha acuñada con la FR
+ * coronada (`D-82`), y el banner de X, la marquesina del mueble. La marca sale de `public/marca/`, que
+ * imprime `generar-logo.py`: acá no se dibuja, se monta.
  */
 function paginaPerfil(ancho, alto) {
   const raiz = pathToFileURL(resolve('.')).href;
   const cuadrada = ancho === alto;
-  const marca = cuadrada ? 'fr-redondo.svg' : 'fichin-ricotero.svg';
-  return `<!doctype html><html lang="es"><head><meta charset="utf-8">
+  const fuente = (familia, archivo) => `@font-face{font-family:'${familia}';src:url('${raiz}/public/fuentes/${archivo}')}`;
+  const cabeza = `<!doctype html><html lang="es"><head><meta charset="utf-8">
 <link rel="stylesheet" href="${raiz}/src/styles/tokens.css">
 <style>
-html,body{margin:0;width:${ancho}px;height:${alto}px;overflow:hidden}
-body{background:var(--fondo);display:grid;place-items:center;box-sizing:border-box;
-  ${cuadrada ? '' : 'border:12px solid var(--marca-rojo);'}}
-img{display:block;${cuadrada ? `width:${ancho}px;height:${alto}px` : `height:${Math.round(alto * 0.84)}px;width:auto`}}
-</style></head><body><img src="${raiz}/public/marca/${marca}" alt=""></body></html>`;
+${fuente('Archivo Black', 'archivo-black.woff2')}
+${fuente('Patricio Rey Fan', 'patricio-rey.woff')}
+*{box-sizing:border-box;margin:0}
+html,body{width:${ancho}px;height:${alto}px;overflow:hidden}
+body{background:var(--fondo);position:relative}
+body::after{content:'';position:absolute;inset:0;background-image:var(--textura-grano);background-size:140px;opacity:.2}`;
+  if (cuadrada) {
+    // La foto de perfil: la ficha del fichín (`DIF-04`), acuñada con la FR coronada de `D-82`. Las dos redes
+    // la recortan en círculo, y la ficha es un círculo: el canto queda al borde del recorte.
+    const r = ancho / 2;
+    return `${cabeza}
+.fr{position:absolute;left:50%;top:50%;width:${ancho * 0.56}px;transform:translate(-50%,-52%) rotate(-4deg)}
+</style></head><body>
+<svg viewBox="0 0 ${ancho} ${alto}" width="${ancho}" height="${alto}">
+  <circle cx="${r}" cy="${r}" r="${r * 0.9}" fill="var(--fondo)" stroke="var(--acento-2)" stroke-width="${r * 0.085}"/>
+  <circle cx="${r}" cy="${r}" r="${r * 0.76}" fill="none" stroke="var(--acento-2)" stroke-width="${r * 0.022}" stroke-dasharray="${r * 0.045} ${r * 0.045}"/>
+</svg>
+<img class="fr" src="${raiz}/public/marca/fr.svg" alt=""></body></html>`;
+  }
+  // El banner de X: la marquesina del mueble. Abajo a la izquierda queda libre, que ahí X pone la foto.
+  return `${cabeza}
+body{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:34px;padding:0 100px 0 420px}
+.marquesina{display:flex;align-items:center;gap:26px;border:8px solid var(--marca-rojo);padding:22px 40px 22px 30px}
+.marquesina img{height:130px;display:block}
+.marquesina span{font-family:var(--fuente-marca-firma);font-size:66px;color:var(--marca-rojo);white-space:nowrap;transform:rotate(-2deg)}
+.coin{position:relative;margin-right:20px;font-family:var(--fuente-rotulada);font-size:46px;line-height:1;color:var(--papel);white-space:nowrap}
+.coin svg{position:absolute;left:-14px;top:-4px;width:calc(100% + 28px);height:calc(100% + 8px);overflow:visible}
+.coin path{fill:none;stroke:var(--marca-rojo);stroke-width:12;stroke-linecap:round}
+</style></head><body>
+<div class="marquesina"><img src="${raiz}/public/marca/fr.svg" alt=""><span>FICHÍN RICOTERO</span></div>
+<div class="coin">INSERT COIN<svg viewBox="0 0 300 70" preserveAspectRatio="none"><path d="M4 52 C 70 40, 150 30, 296 14"/></svg></div>
+</body></html>`;
 }
 
 async function imprimir(p) {
@@ -239,13 +271,29 @@ if (orden === 'validar') {
   mkdirSync(SALIDA, { recursive: true });
   await fotografiar(paginaPerfil(1080, 1080), 1080, 1080, `${SALIDA}/perfil.jpg`);
   await fotografiar(paginaPerfil(1500, 500), 1500, 500, `${SALIDA}/banner-x.jpg`);
+} else if (orden === 'salida') {
+  // La salida de las cuentas en clave fichín (`DIF-03`, `DIF-04`): adelanto, elegí jugador, destacadas y la hoja de textos.
+  const salida = JSON.parse(readFileSync('Docs/DIFUSION/salida.json', 'utf-8'));
+  const malos = validarSalida(salida, contextoDeLaSalida(cal));
+  if (malos.length) {
+    console.error(`La salida tiene ${malos.length} problema(s):\n- ${malos.join('\n- ')}`);
+    process.exit(1);
+  }
+  mkdirSync(`${SALIDA}/salida`, { recursive: true });
+  const solo = resto.length ? resto : null;
+  for (const [html, ancho, alto, destino] of piezasDeLaSalida(salida)) {
+    if (solo && !solo.some((s) => destino.includes(s))) continue;
+    await fotografiar(html, ancho, alto, destino);
+  }
+  writeFileSync('Docs/DIFUSION/salida-textos.md', hojaDeTextos(salida, cal));
+  console.log('  Docs/DIFUSION/salida-textos.md');
 } else if (orden === 'canales') {
   const canales = await canalesDeBuffer();
   for (const c of canales) console.log(`${c.service.padEnd(10)} ${c.name}${c.isQueuePaused ? '  (cola en pausa)' : ''}`);
 } else if (orden === 'cola') {
   await cargarCola(cal, resto.includes('--prueba'));
 } else {
-  console.error(`No conozco "${orden}". Usá validar, piezas, lote, perfil, canales o cola.`);
+  console.error(`No conozco "${orden}". Usá validar, piezas, lote, perfil, salida, canales o cola.`);
   process.exit(1);
 }
 

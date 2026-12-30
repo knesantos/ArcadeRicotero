@@ -81,6 +81,13 @@ export interface OpcionesEscalonar {
    * Un cupo de 0 se lee como 1: el punto 1 de `BR-01` no se negocia.
    */
   readonly cupoPrimerNivel?: number;
+
+  /**
+   * Quién entra antes adentro de su nivel: el número más chico primero, y entre iguales
+   * manda el barajado. Existe para que «Adiviná el tema» deje atrás lo que sonó hace poco
+   * (`D-108`); sin esto, el sorteo es el de siempre.
+   */
+  readonly despues?: (item: Escalonable) => number;
 }
 
 const nivelDe = (it: Escalonable): string =>
@@ -91,11 +98,13 @@ function escalonarConCupo<T extends Escalonable>(
   largo: number,
   cupo: number,
   azar: () => number,
+  despues: (item: Escalonable) => number,
 ): T[] {
   if (items.length === 0 || largo <= 0) return [];
   const piso = Math.min(...items.map((it) => ORDEN_DIFICULTAD[nivelDe(it)]!));
-  const deAbajo = barajar(items.filter((it) => ORDEN_DIFICULTAD[nivelDe(it)] === piso), azar);
-  const deArriba = barajar(items.filter((it) => ORDEN_DIFICULTAD[nivelDe(it)] !== piso), azar);
+  const sortear = (xs: readonly T[]) => barajar(xs, azar).sort((a, b) => despues(a) - despues(b));
+  const deAbajo = sortear(items.filter((it) => ORDEN_DIFICULTAD[nivelDe(it)] === piso));
+  const deArriba = sortear(items.filter((it) => ORDEN_DIFICULTAD[nivelDe(it)] !== piso));
 
   const tope = Math.max(1, Math.min(cupo, largo));
   const elegidos = deAbajo.slice(0, tope);
@@ -122,8 +131,9 @@ export function escalonar<T extends Escalonable>(
   azar: () => number = Math.random,
   opciones: OpcionesEscalonar = {},
 ): T[] {
+  const despues = opciones.despues ?? (() => 0);
   if (opciones.cupoPrimerNivel !== undefined) {
-    return escalonarConCupo(items, largo, opciones.cupoPrimerNivel, azar);
+    return escalonarConCupo(items, largo, opciones.cupoPrimerNivel, azar, despues);
   }
 
   const porNivel = new Map<string, T[]>();
@@ -139,7 +149,7 @@ export function escalonar<T extends Escalonable>(
 
   const salida: T[] = [];
   for (const nivel of niveles) {
-    for (const it of barajar(porNivel.get(nivel)!, azar)) {
+    for (const it of barajar(porNivel.get(nivel)!, azar).sort((a, b) => despues(a) - despues(b))) {
       if (salida.length >= largo) return salida;
       salida.push(it);
     }

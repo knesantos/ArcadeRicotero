@@ -30,6 +30,19 @@ test('con Range contesta 206 con el pedazo y la caché del archivo', async () =>
   assert.equal(await r.text(), '01');
 });
 
+test('el tramo sale bien aunque el archivo llegue en varios pedazos y diga cuánto mide', async () => {
+  const pedazos = ['012', '3456', '789'];
+  const enPartes = {
+    fetch: async () =>
+      new Response(new ReadableStream({ pull: (c) => (pedazos.length ? c.enqueue(new TextEncoder().encode(pedazos.shift())) : c.close()) }), {
+        headers: { 'content-length': '10' },
+      }),
+  };
+  const r = await worker.fetch(new Request('https://x.test/suena/a.mp3', { headers: { range: 'bytes=2-7' } }), { ASSETS: enPartes });
+  assert.equal(r.headers.get('content-length'), '6');
+  assert.equal(await r.text(), '234567');
+});
+
 test('sin Range, o con If-Range viejo, va entero; pasado el final, 416; lo que no está, 404', async () => {
   const entero = await pedir();
   assert.equal(entero.status, 200);

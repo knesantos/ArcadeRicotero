@@ -1,0 +1,337 @@
+{
+  "$comment": "D-109. Sale de INV-420 (RES-420 a RES-433). Quedaron afuera, a propósito: El blues del noticiero (está en el vivo En directo, 1992: no es inédito), Mariposa Pontiac (es Mariposa Pontiac - Rock del país, de Último bondi a Finisterre: RES-20) y los títulos que la gente llama inéditos y salieron en disco (RES-432). Un tal Brigitte Bardot no está en los 105 de RES-20, pero su título no está firme: va como leyenda (RES-433).",
+  "fuente": "INV-420",
+  "actualizado": "2026-12-18",
+  "bandas": [
+    {
+      "origen": "fundamentalistas",
+      "nombre": "Indio Solari y los Fundamentalistas del Aire Acondicionado",
+      "discos": [
+        {
+          "slug": "el-tesoro-de-los-inocentes",
+          "titulo": "El tesoro de los inocentes (Bingo Fuel)",
+          "anio": 2004,
+          "res": "RES-420",
+          "temas": [
+            "Nike es la cultura",
+            "Amnesia",
+            "El tesoro de los inocentes",
+            "La piba de Blockbuster",
+            "Tomasito podés oírme? Tomasito podés verme?",
+            "Mi caramel machiato",
+            "La muerte y yo",
+            "Adieu! Bye Bye! Aufwiedersehen!",
+            "Pabellón séptimo (relato de Horacio)",
+            "El charro chino",
+            "Canción para un Goldfish",
+            "Tsunami",
+            "To beef or not to beef",
+            "Ciudad baigón"
+          ]
+        },
+        {
+          "slug": "porco-rex",
+          "titulo": "Porco Rex",
+          "anio": 2007,
+          "res": "RES-420",
+          "temas": [
+            "Pedía siempre temas en la radio...",
+            "Ramas desnudas",
+            "Sopa de lágrimas (Para el pibe delete)",
+            "Te estás quedando sin balas de plata...",
+            "Tatuaje",
+            "Porco Rex",
+            "Veneno paciente",
+            "Porque será que Dios no me quiere?",
+            "Y mientras tanto el sol se muere...",
+            "Martinis y tafiroles",
+            "Flight 956",
+            "Vuelo a Sidney",
+            "Bebamos de las copas lindas"
+          ]
+        },
+        {
+          "slug": "el-perfume-de-la-tempestad",
+          "titulo": "El perfume de la tempestad",
+          "anio": 2010,
+          "res": "RES-421",
+          "temas": [
+            "Todos a los botes!",
+            "No es Dios todo lo que reluce (Lux perpetua luceat eis)",
+            "Ceremonia durante la tormenta",
+            "Torito es muerto",
+            "Satelital",
+            "Chante Noire",
+            "Vino Mariani",
+            "Zzzzzzz...",
+            "El tábano en la oreja",
+            "Submarino soluble",
+            "Black Russian",
+            "Una rata muerta entre los Geranios"
+          ]
+        },
+        {
+          "slug": "pajaritos-bravos-muchachitos",
+          "titulo": "Pajaritos, bravos muchachitos",
+          "anio": 2013,
+          "res": "RES-421",
+          "temas": [
+            "A los pájaros que cantan sobre las selvas de internet",
+            "Beemedobleve",
+            "A la luz de la luna",
+            "Las supersticiones traen mala suerte",
+            "Amok! Amok!",
+            "Chau mohicano",
+            "Arca monster",
+            "Cada pequeña muerte",
+            "Babas del Diablo",
+            "Había una vez…",
+            "Un par de fantasmas",
+            "La pajarita pechiblanca (Scherzo)"
+          ]
+        },
+        {
+          "slug": "el-ruisenor-el-amor-y-la-muerte",
+          "titulo": "El ruiseñor, el amor y la muerte",
+          "anio": 2018,
+          "res": "RES-422",
+          "temas": [
+            "Pinturas de guerra",
+            "La oscuridad",
+            "El callejón de los milagros",
+            "El ruiseñor, el amor y la muerte",
+            "Strangerdanger",
+            "El martillo de las brujas (Malleus maleficarum)",
+            "El tío Alberto en el Día de la Bicicleta",
+            "Canción para un terrorista bonito",
+            "La pequeña mamba",
+            "La moda no es vanguardia",
+            "A bailar que no hay infierno",
+            "La ciudad de los encandilados",
+            "Ostende Hotel",
+            "Panasonic y el mundo a sus pies",
+            "El que la seca, la llena"
+          ]
+        }
+      ]
+    },
+    {
+      "origen": "skay",
+      "nombre": "Skay y los Fakires",
+      "discos": [
+        {
+          "slug": "a-traves-del-mar-de-los-sargazos",
+          "titulo": "A través del mar de los sargazos",
+          "anio": 2002,
+          "firma": "Skay Beilinson",
+          "res": "RES-424",
+          "temas": [
+            "Gengis Khan",
+            "Kermesse",
+            "El pozo de la serpiente",
+            "Alcolito",
+            "Kazoo",
+            "Oda a la sin nombre",
+            "Memorias de un perro mutante",
+            "Con los ojos cerrados",
+            "Síndrome del trapecista",
+            "Astrolabio",
+            "Entre el cielo y la tierra",
+            "La grieta",
+            "Lágrimas y cenizas"
+          ]
+        },
+        {
+          "slug": "talisman",
+          "titulo": "Talismán",
+          "anio": 2004,
+          "firma": "Skay Beilinson",
+          "res": "RES-424",
+          "temas": [
+            "El golem de Paternal",
+            "Flores secas",
+            "¿Dónde estás?",
+            "Dragones",
+            "Abalorios",
+            "Bye bye",
+            "El gourmet del infierno",
+            "Lluvia sobre Bagdad",
+            "La ley del embudo",
+            "Paria",
+            "Presagio",
+            "Boggart blues"
+          ]
+        },
+        {
+          "slug": "la-marca-de-cain",
+          "titulo": "La marca de Caín",
+          "anio": 2007,
+          "firma": "Skay y los Seguidores de la Diosa Kali",
+          "res": "RES-424",
+          "temas": [
+            "Ángeles caídos",
+            "Canción de cuna",
+            "Los caminos del viento",
+            "Soldadito de plomo",
+            "Arcano XIV",
+            "El viaje de las partículas",
+            "Tal vez mañana",
+            "El fantasma del 5º piso",
+            "Meroe y los sortilegios",
+            "La doble marca"
+          ]
+        },
+        {
+          "slug": "donde-vas",
+          "titulo": "¿Dónde vas?",
+          "anio": 2010,
+          "firma": "Skay y los Seguidores de la Diosa Kali",
+          "res": "RES-425",
+          "temas": [
+            "La luna en Fez",
+            "En el camino",
+            "Aves migratorias",
+            "Territorio caníbal",
+            "La rueda de las vanidades",
+            "Tarde de lluvia",
+            "El viaje de Mary",
+            "Lejos de casa",
+            "Suelo chamán",
+            "La pared rojo lacre",
+            "Aplausos en el cosmos"
+          ]
+        },
+        {
+          "slug": "la-luna-hueca",
+          "titulo": "La luna hueca",
+          "anio": 2013,
+          "res": "RES-425",
+          "temas": [
+            "Sombra golondrina",
+            "Ya lo sabés...",
+            "La fiesta del karma",
+            "El redentor secreto",
+            "Falenas en celo",
+            "Arriba el telón",
+            "La nube, el globo y el río",
+            "El sueño del jinete",
+            "Cicatrices",
+            "La última primavera"
+          ]
+        },
+        {
+          "slug": "el-engranaje-de-cristal",
+          "titulo": "El engranaje de cristal",
+          "anio": 2016,
+          "res": "RES-426",
+          "temas": [
+            "Cáscaras",
+            "Quisiera llevarte",
+            "Egotrip",
+            "El equilibrista",
+            "En la fragua",
+            "La procesión",
+            "Chico bomba",
+            "La calle del limbo",
+            "El carguero del sur",
+            "Epílogo"
+          ]
+        },
+        {
+          "slug": "en-el-corazon-del-laberinto",
+          "titulo": "En el corazón del laberinto",
+          "anio": 2019,
+          "res": "RES-426",
+          "temas": [
+            "El sueño de la calle Nueva York",
+            "El ojo testigo",
+            "Late",
+            "El valor del encanto",
+            "Tam-Tam",
+            "Plumas de cóndor al viento",
+            "En la cueva de San Andrés",
+            "La estatua de sal",
+            "Las flores del tiempo",
+            "Esdrújulas en órbita"
+          ]
+        },
+        {
+          "slug": "espejismos",
+          "titulo": "Espejismos",
+          "anio": 2023,
+          "res": "RES-426",
+          "temas": [
+            "La trama invisible",
+            "Carrousel",
+            "Un fugaz resplandor",
+            "Palomas y escaleras",
+            "Inventario",
+            "El candor de las bestias",
+            "Otras puertas, otros mundos",
+            "Yo soy la máquina",
+            "Olas",
+            "¡Corre, corre, corre!"
+          ]
+        }
+      ]
+    }
+  ],
+  "ineditos": [
+    {
+      "titulo": "Pura suerte",
+      "anio": 1982,
+      "rotulo": "hecho",
+      "res": "RES-427",
+      "nota": "Está en el demo de estudio de hacia 1982 que publicó Lalo Mir en 2024. Nunca entró a un disco."
+    },
+    {
+      "titulo": "Nene nena",
+      "anio": 1982,
+      "rotulo": "hecho",
+      "res": "RES-427",
+      "nota": "Del demo de 1982. Se tocó en el Fundart en 1986 y en Montevideo en 1989, y nunca se grabó en un disco."
+    },
+    {
+      "titulo": "El regreso de Mao",
+      "anio": 1985,
+      "rotulo": "hecho",
+      "res": "RES-428",
+      "nota": "Sonó en el Palladium en 1985 y en el Fundart en 1986. Nunca se grabó en estudio."
+    },
+    {
+      "titulo": "Patricio Disco Show",
+      "anio": 1986,
+      "rotulo": "hecho",
+      "res": "RES-428",
+      "nota": "Se tocó en el Teatro Fundart en agosto de 1986. El título sale de una sola nota de prensa."
+    },
+    {
+      "titulo": "Roxana Porcellana",
+      "anio": 1985,
+      "rotulo": "hecho",
+      "res": "RES-429",
+      "nota": "Está en el audio de consola del Palladium, diciembre de 1985. El título sale de una sola nota de prensa."
+    },
+    {
+      "titulo": "Quema el celo",
+      "anio": 1995,
+      "rotulo": "hecho",
+      "res": "RES-430",
+      "nota": "Se tocaba en vivo desde 1982. Se grabó en 1995 para Luzbelito, quedó afuera, y el Indio la publicó en 2021."
+    },
+    {
+      "titulo": "Rock de las abejas",
+      "anio": 1995,
+      "rotulo": "hecho",
+      "res": "RES-430",
+      "nota": "Se tocó en vivo entre 1986 y 1998. Se grabó para Luzbelito, quedó afuera, y el Indio la publicó en 2021."
+    },
+    {
+      "titulo": "Un tal Brigitte Bardot",
+      "anio": 1982,
+      "rotulo": "leyenda",
+      "res": null,
+      "nota": "Dicen que es de las primeras que compusieron Skay y el Indio, y que está en el demo de 1982 como «Brigitte». El título no está firme."
+    }
+  ]
+}

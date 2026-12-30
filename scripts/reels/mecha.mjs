@@ -2,8 +2,10 @@
 // No se graba el bestiario: la pieza se arma de cero con las piezas impresas del perro y del baldío, y
 // la pose de cada cuadro la calcula `marcas()` (`rig-dinamita.ts`), la misma que mueve al títere en el sitio.
 // Ningún cartel dice quién es: lo dicen la mecha, el cartucho y el baldío.
-import { CSS_BASE, JS_BASE, cartel, datos, estilosDeTiteres } from './comun.mjs';
-import { CSS_JUEGO, conToques, jsJuego, markupJuego, mezclar, ruidos, sonidosDeTipeo } from './juego.mjs';
+import { conSerie } from './serie.mjs';
+import { CSS_BASE, JS_BASE, cartel, datos, estilosDeTiteres, golpesDelCierre } from './comun.mjs';
+import { ruidosDeSalon } from './tubo.mjs';
+import { CSS_ESCENA, CSS_JUEGO, ESCALERA, ESCENA, conToques, jsJuego, markupJuego, mezclar, ruidos, sonidosDeTipeo } from './juego.mjs';
 import { FFMPEG, FPS, REPO, correr, grabar, juntar, trabajo } from './motor.mjs';
 import { LUGAR, QUIETO, marcas } from '../../src/lib/bestiario/rig-dinamita.ts';
 import { dinamitaEn } from '../../src/lib/bestiario/arte-dinamita.ts';
@@ -95,8 +97,8 @@ function momento(t) {
 function camara(t) {
   const cerca = rampa(t, 6.2, ACIERTO) * (1 - rampa(t, ACIERTO, ACIERTO + 0.25));
   const lejos = meseta(t, ACIERTO, ACIERTO + 0.15, ACIERTO + 1.6, ACIERTO + 2.6);
-  let w = 235 - 55 * cerca + 110 * lejos;
-  let [x, y] = [762 - 10 * cerca, 552 - 6 * cerca - 40 * lejos];
+  let w = 262 - 46 * cerca + 46 * lejos;
+  let [x, y] = [762 - 10 * cerca, 528 - 2 * cerca - 4 * lejos];
   const u = t - ACIERTO;
   if (u > 0 && u < 0.9) { const f = (1 - u / 0.9) * 9; x += Math.sin(u * 97) * f; y += Math.cos(u * 83) * f; }
   // Un respingo de cámara en cada error.
@@ -104,7 +106,7 @@ function camara(t) {
   return [x, y, w];
 }
 
-const ANCHO = 332, ALTO = 270;
+const { ancho: ANCHO, alto: ALTO } = ESCENA;
 const cuadros = Array.from({ length: Math.round(DURACION * FPS) }, (_, i) => {
   const t = i / FPS;
   const { transform, opacity, d } = marcas(momento(t));
@@ -116,12 +118,7 @@ const cuadros = Array.from({ length: Math.round(DURACION * FPS) }, (_, i) => {
 /* ------------------------------------------------------------------ la pieza */
 const css = `
 ${estilosDeTiteres()}
-.logo{top:14px;left:14px;width:40px}
-#canta{position:absolute;left:66px;right:14px;top:10px;height:44px;display:flex;align-items:center}
-#canta p{position:absolute;font-family:var(--fuente-rotulada);font-size:1.05rem;line-height:1.1;color:var(--texto);opacity:0}
-#ventana{position:absolute;left:14px;top:62px;width:${ANCHO}px;height:${ALTO}px;border:3px solid var(--cat-mitologia);border-radius:3px;overflow:hidden;rotate:-.6deg;background:var(--fondo)}
-#ventana svg{display:block;width:100%;height:100%}
-#ventana::after{content:'';position:absolute;top:-9px;left:40%;width:74px;height:20px;background:color-mix(in srgb,var(--papel) 40%,transparent);rotate:-3deg}
+${CSS_ESCENA}
 #blanco{position:absolute;inset:0;background:var(--papel);opacity:0;pointer-events:none}
 ${CSS_JUEGO}
 `;
@@ -135,13 +132,15 @@ const cuerpo = `
 <g id="perro">${dinamitaEn(QUIETO)}</g>
 <image href="/bestiario/baldio-frente.webp" x="0" y="520" width="1500" height="120" preserveAspectRatio="none"/>
 </svg><div id="blanco"></div></div>
+<div id="abajo"><svg viewBox="560 428 360 104" preserveAspectRatio="xMidYMid slice">
+<image href="/bestiario/baldio-lejos.webp" x="0" y="0" width="1500" height="640" preserveAspectRatio="none"/>
+<image href="/bestiario/baldio-frente.webp" x="0" y="428" width="1500" height="120" preserveAspectRatio="none"/></svg></div>
 ${markupJuego(INTENTOS)}
 ${cartel({
   titulo: 'Adiviná el tema',
   fuente: 'var(--fuente-lobo-suelto)',
   color: 'var(--cat-mitologia)',
   canta: 'Sacala antes de que te explote.',
-  nombra: `${datos('adivinar-tema.json').fragmentos.length} temas, de una décima de segundo para arriba. Gratis y sin cuenta, desde el teléfono.`,
   url: 'fichinricotero.com.ar',
 })}`;
 
@@ -161,7 +160,7 @@ window.__cuadro=t=>{
   $('#blanco').style.opacity=t>=${ACIERTO}?.85*(1-cl((t-${ACIERTO})/.22)):0;
   ver($('#c1'),t,.2,6.2); ver($('#c2'),t,6.4,${ACIERTO});
   juego(t);
-  $('#cartel').style.opacity=t>=${CARTEL}?1:0;
+  cierre(t,${CARTEL});
 };`;
 
 const html = `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=360,initial-scale=1"><style>${CSS_BASE}${css}</style></head><body>${cuerpo}<script>${js}</script></body></html>`;
@@ -170,8 +169,11 @@ await grabar({ html, local: true, duracion: DURACION, salida: video });
 
 // El sonido: la escalera del tema, las teclas, el "no era", el acierto y el estallido.
 const r = await ruidos(T, correr, FFMPEG);
-const golpes = [...sonidosDeTipeo(INTENTOS, r), [r.nada, E1], [r.nada, E2], [r.bien, ACIERTO, 0.8], [r.bum, ACIERTO + 0.02, 1.1]];
+const ru = await ruidosDeSalon(T);
+const golpes = [...sonidosDeTipeo(INTENTOS, r), [r.nada, E1], [r.nada, E2], [r.bien, ACIERTO, 0.8], [r.bum, ACIERTO + 0.02, 1.1], ...golpesDelCierre(CARTEL, ru)];
 const audio = `${T}/audio.m4a`;
 await mezclar({ fragmento: `${REPO}/public/audio/fragmentos/${TEMA}.mp3`, pasos: PASOS, sigue: { t: ACIERTO + 0.3, desde: 2, dura: 8 }, golpes, duracion: DURACION, salida: audio, correr, FFMPEG });
-await juntar(video, audio, DESTINO);
+// Los tres escalones y el tema cuando la saca se oyen solos; el resto lo tapa el tema de la serie.
+const suena = [...PASOS.map((p) => [p.t, p.t + ESCALERA[p.paso].s]), [ACIERTO, ACIERTO + 8.1]];
+await juntar(video, await conSerie({ serie: 'juegos', reel: DESTINO, responde: [TEMA], audio, suena, duracion: DURACION }), DESTINO);
 console.log(`listo: ${DESTINO}`);

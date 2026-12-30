@@ -1,15 +1,15 @@
 /**
  * Las cinemáticas de "Último bondi a Finisterre" (`D-94`, enmienda de `T-540`).
  *
- * Seis funciones cortas que cuentan lo que el juego no puede contar jugando: de qué raja el
+ * Diez funciones cortas que cuentan lo que el juego no puede contar jugando: de qué raja el
  * Zumba, por qué se baja del bondi en cada cuadra, y cómo termina. La historia sale de la letra
  * de «Gualicho» —el amor del que raja, el beso nuevo, el gualicho de olvidar apretado en las
  * manos— y el final lo pidió el usuario (2026-12-09): **llega con su amor nuevo, y no olvida.**
  *
  * - **La entrada** (cinco planos) explica el juego mientras cuenta: la pieza con la tele, la
  *   noche que se fue, el amor que lo corre (el reloj), el gualicho y los naipes, y el bondi.
- * - **Cuatro entreactos**, uno antes de cada cuadra desde la segunda: por qué está otra vez a
- *   pata. El tercero trae a la del beso nuevo.
+ * - **Ocho entreactos**, uno antes de cada cuadra desde la segunda: por qué está otra vez a
+ *   pata. El cuarto trae a la del beso nuevo.
  * - **El final** (cuatro planos): Finisterre, los dos mirando el agua, la mano abierta con un
  *   gualicho que no hizo nada, y el corazón que lo corrió todo el juego sentado al lado.
  *
@@ -66,7 +66,7 @@ import type { Tinta } from './tintas.ts';
 
 // ---- El programa -----------------------------------------------------------------------
 
-export type CualCine = 'intro' | 'entre-1' | 'entre-2' | 'entre-3' | 'entre-4' | 'final';
+export type CualCine = 'intro' | 'entre-1' | 'entre-2' | 'entre-3' | 'entre-4' | 'entre-5' | 'entre-6' | 'entre-7' | 'entre-8' | 'final';
 
 /** Cada plano tiene su nombre, que es también la clave de su texto en `CINE.planos`. */
 export type IdPlano =
@@ -77,9 +77,13 @@ export type IdPlano =
   | 'ultimo'
   | 'frenazo'
   | 'atras'
+  | 'rama'
   | 'refugio'
   | 'seFue'
+  | 'corte'
+  | 'chancho'
   | 'alfajor'
+  | 'rafaga'
   | 'llegada'
   | 'hombro'
   | 'mano'
@@ -106,11 +110,15 @@ export const CINES: Readonly<Record<CualCine, readonly Plano[]>> = {
   ],
   'entre-1': [{ id: 'frenazo', cuadros: 280 }],
   'entre-2': [{ id: 'atras', cuadros: 340 }],
-  'entre-3': [
+  'entre-3': [{ id: 'rama', cuadros: 320 }],
+  'entre-4': [
     { id: 'refugio', cuadros: 320 },
     { id: 'seFue', cuadros: 250 },
   ],
-  'entre-4': [{ id: 'alfajor', cuadros: 320 }],
+  'entre-5': [{ id: 'corte', cuadros: 320 }],
+  'entre-6': [{ id: 'chancho', cuadros: 290 }],
+  'entre-7': [{ id: 'alfajor', cuadros: 320 }],
+  'entre-8': [{ id: 'rafaga', cuadros: 320 }],
   final: [
     { id: 'llegada', cuadros: 360, suena: 'riff' },
     { id: 'hombro', cuadros: 330 },
@@ -122,7 +130,7 @@ export const CINES: Readonly<Record<CualCine, readonly Plano[]>> = {
 /** Qué función va antes de la cuadra `indice` (la primera es la 0). `null` si no va ninguna. */
 export function cineAntesDe(indice: number): CualCine | null {
   if (indice === 0) return 'intro';
-  if (indice >= 1 && indice <= 4) return `entre-${indice}` as CualCine;
+  if (indice >= 1 && indice <= 8) return `entre-${indice}` as CualCine;
   return null;
 }
 
@@ -224,9 +232,10 @@ interface Calle {
   readonly nivel: Nivel;
 }
 
-/** La cuadra `cual`, con el mundo en blanco: nadie corre, nadie cuelga, el bondi espera. */
-function calle(c: Toma, cual: number): Calle {
-  const i = Math.min(cual, c.telon.niveles.length - 1);
+/** La cuadra `id`, con el mundo en blanco: nadie corre, nadie cuelga, el bondi espera. */
+function calle(c: Toma, id: string): Calle {
+  // Por su id y no por su lugar: las cuadras se pueden correr sin que cambie el decorado.
+  const i = Math.max(0, c.telon.niveles.findIndex((n) => n.id === id));
   const nivel = c.telon.niveles[i]!;
   let escena = c.telon.escenas[i];
   if (!escena) {
@@ -390,7 +399,7 @@ function pieza(c: Toma): void {
 function ventana(c: Toma): void {
   const { t } = c.o;
   const { k, T } = c;
-  const lugar = calle(c, 0);
+  const lugar = calle(c, 'BON-01');
   const x = 26 + k * 0.44;
   andando(lugar.m, x, 44);
   mostrar(c, lugar, 0);
@@ -420,7 +429,7 @@ function ventana(c: Toma): void {
 /** El raje: corre por la calle y el amor atrás. Es el reloj de cada cuadra, dicho sin reloj. */
 function raje(c: Toma): void {
   const { k } = c;
-  const lugar = calle(c, 0);
+  const lugar = calle(c, 'BON-01');
   const { m, nivel } = lugar;
   const x = nivel.paradaX - 230 + k * PASO;
   andando(m, x, VEL_MAX);
@@ -436,7 +445,7 @@ function gualicho(c: Toma): void {
   const { t } = c.o;
   const { k, pincel } = c;
   const e = c.taller.estampas;
-  const lugar = calle(c, 0);
+  const lugar = calle(c, 'BON-01');
   const zx = Math.min(92, Math.floor(c.ancho / 2) - 8);
   parado(lugar.m, zx);
   lugar.m.zumba.gualicho = 200;
@@ -466,7 +475,7 @@ function gualicho(c: Toma): void {
 /** El último: llega corriendo, el bondi arranca apenas lo ve, y se le cuelga de atrás. */
 function ultimo(c: Toma): void {
   const { k } = c;
-  const lugar = calle(c, 0);
+  const lugar = calle(c, 'BON-01');
   const { m, nivel } = lugar;
   const b = m.bondi;
   const SALTA = 150;
@@ -500,7 +509,7 @@ function ultimo(c: Toma): void {
 function frenazo(c: Toma): void {
   const { t } = c.o;
   const { k, T } = c;
-  const lugar = calle(c, 1);
+  const lugar = calle(c, 'BON-02');
   const { m } = lugar;
   const llega = Math.min(86, Math.floor(c.ancho * 0.4));
   // El bondi: clavado un instante, y después se va por la derecha sin mirar atrás.
@@ -536,7 +545,7 @@ function frenazo(c: Toma): void {
 /** Antes de la tercera: colgado, mira para atrás, el amor lo viene siguiendo, y se suelta. */
 function atras(c: Toma): void {
   const { k, T } = c;
-  const lugar = calle(c, 1);
+  const lugar = calle(c, 'BON-02');
   const { m, nivel } = lugar;
   const b = m.bondi;
   const SUELTA = T - 96;
@@ -567,11 +576,60 @@ function atras(c: Toma): void {
   mostrar(c, lugar, dondeEsta(Math.min(k, SUELTA)) - c.ancho * 0.5, destello);
 }
 
-/** Antes de la cuarta, primer plano: paró de llover, y bajo el refugio hay un beso nuevo. */
+/** Antes de la cuarta: colgado y a oscuras, se lo lleva puesto una rama. */
+function rama(c: Toma): void {
+  const { t } = c.o;
+  const { k } = c;
+  const lugar = calle(c, 'BON-06');
+  const { m, nivel } = lugar;
+  const b = m.bondi;
+  const GOLPE = 150;
+  const bondiEn = (cuadro: number): number => nivel.paradaX + 20 + (54 * cuadro) / 60;
+  b.estado = 'rueda';
+  b.vx = 54;
+  b.x = bondiEn(k);
+  const ramaX = bondiEn(GOLPE) - 2;
+  const z = m.zumba;
+  if (k < GOLPE) colgado(m);
+  else {
+    const p = (k - GOLPE) / 22;
+    z.x = bondiEn(GOLPE) - 9 - 12 * frena(p);
+    z.y = mezcla(nivel.pisoBondi - 40, PIE, p * p);
+    if (k < GOLPE + 92) m.fase = 'golpeado';
+  }
+  const cam = mostrar(c, lugar, bondiEn(Math.min(k, GOLPE)) - c.ancho * 0.5);
+  // El árbol de la esquina, adelante de todo: el bondi pasa por atrás y la rama queda a su altura.
+  const x = ramaX - cam;
+  const cabecea = c.quieto || k < GOLPE ? 0 : Math.round(Math.sin((k - GOLPE) * 0.35) * Math.max(0, 4 - (k - GOLPE) / 18));
+  const tx = x + 34;
+  t('tinta', tx - 1, 0, 11, SUELO + 12);
+  t('tronco', tx, 0, 9, SUELO + 12);
+  t('madera', tx + 1, 0, 2, SUELO + 12);
+  t('cal', tx, SUELO - 26, 9, 30);
+  t('revoque-sombra', tx + 6, SUELO - 26, 3, 30);
+  for (let i = 0; i < 9; i++) {
+    const y = 78 + i * 2 + Math.round((cabecea * i) / 8);
+    t('tinta', tx - 4 - i * 4, y - 1, 5, 6 - Math.floor(i / 3));
+    t('tronco', tx - 4 - i * 4, y, 5, 4 - Math.floor(i / 3));
+  }
+  for (const [dx, dy, r] of [[0, 92, 6], [9, 86, 7], [-7, 99, 5], [17, 92, 5], [3, 102, 4]] as const) {
+    disco(t, 'hoja-sombra', x + dx, dy + cabecea, r);
+    disco(t, 'hoja', x + dx - 1, dy - 1 + cabecea, r - 2);
+  }
+  // Las hojas que caen con él.
+  if (k > GOLPE && !c.quieto) {
+    for (let i = 0; i < 6; i++) {
+      const cae = (k - GOLPE) * (0.5 + azar(i, 95) * 0.4);
+      if (cae < 56) t('hoja-luz', x - 14 + i * 6 + Math.round(Math.sin(k * 0.1 + i) * 3), 88 + cae, 2, 1);
+    }
+  }
+}
+
+/** Antes de la quinta, primer plano: paró de llover, y bajo el refugio hay un beso nuevo. */
 function refugio(c: Toma): void {
   const { k, pincel } = c;
   const e = c.taller.estampas;
-  const lugar = calle(c, 3);
+  const lugar = calle(c, 'BON-04');
   const ELLA = 112;
   const llega = k > 236 ? mezcla(86, 96, (k - 236) / 30) : 86;
   if (k < 126) andando(lugar.m, mezcla(-14, 86, k / 126), 46);
@@ -586,10 +644,10 @@ function refugio(c: Toma): void {
   }
 }
 
-/** Antes de la cuarta, segundo plano: ella se va a tomar el último, y él atrás. */
+/** Antes de la quinta, segundo plano: ella se va a tomar el último, y él atrás. */
 function seFue(c: Toma): void {
   const { k, T, pincel } = c;
-  const lugar = calle(c, 3);
+  const lugar = calle(c, 'BON-04');
   if (k < T - 56) parado(lugar.m, 96);
   else andando(lugar.m, 96 + (k - (T - 56)) * PASO, VEL_MAX);
   mostrar(c, lugar, 0);
@@ -598,11 +656,118 @@ function seFue(c: Toma): void {
   sello(pincel, c.taller.estampas.nueva!, paso, x, SUELO - 24 - paso);
 }
 
-/** Antes de la quinta: bajó al kiosco por un alfajor, y el bondi se fue con ella adentro. */
+/** Antes de la sexta: la calle está cortada, el bondi dobla, y quedan los techos. */
+function corte(c: Toma): void {
+  const { t } = c.o;
+  const { k, T } = c;
+  const lugar = calle(c, 'BON-07');
+  const { m } = lugar;
+  const b = m.bondi;
+  const VALLA = 118;
+  // Frena adelante de la valla, lo piensa, y se va marcha atrás.
+  if (k < 70) {
+    b.estado = 'rueda';
+    b.vx = 60;
+    b.x = mezcla(-70, VALLA - LARGO_BONDI - 10, frena(k / 70));
+  } else if (k < 130) {
+    b.estado = 'arranca';
+    b.x = VALLA - LARGO_BONDI - 10;
+  } else {
+    const tt = (k - 130) / 60;
+    b.estado = 'rueda';
+    b.vx = 30;
+    b.x = VALLA - LARGO_BONDI - 10 - 26 * tt * tt;
+  }
+  const SUBE = T - 92;
+  const z = m.zumba;
+  if (k < 84) m.zumba.x = -60;
+  else if (k < SUBE) parado(m, VALLA + 12, k > 150 && k < 200 ? -1 : 1);
+  else {
+    // Corre hasta la medianera y se sube de un salto.
+    const q = k - SUBE;
+    const pared = 160;
+    const correr = Math.ceil((pared - 14 - (VALLA + 12)) / PASO);
+    if (q < correr) andando(m, VALLA + 12 + q * PASO, VEL_MAX);
+    else {
+      const p = Math.min(1, (q - correr) / 30);
+      z.mira = 1;
+      z.x = mezcla(pared - 14, pared + 18, p);
+      z.y = mezcla(PIE, PIE - 2 * TILE, p) - Math.sin(p * Math.PI) * 22;
+      z.enPiso = p >= 1;
+      z.vy = p < 0.5 ? -1 : 1;
+      if (p >= 1) andando(m, pared + 18 + (q - correr - 30) * PASO, VEL_MAX), (z.y = PIE - 2 * TILE);
+    }
+  }
+  const cam = mostrar(c, lugar, 0);
+  // La valla, cruzada de lado a lado.
+  const vx = VALLA - cam;
+  for (const px of [vx, vx + 26]) t('tinta', px, SUELO - 22, 3, 22);
+  for (const vy of [SUELO - 21, SUELO - 12]) {
+    t('tinta', vx - 4, vy - 1, 37, 7);
+    for (let i = 0; i < 7; i++) t(i % 2 === 0 ? 'rojo' : 'blanco', vx - 3 + i * 5, vy, 5, 5);
+  }
+  if (c.quieto || c.reloj % 40 < 22) disco(t, 'ambar-luz', vx + 14, SUELO - 25, 2);
+}
+
+/** Antes de la séptima: sube el inspector, y él no sacó boleto. */
+function chancho(c: Toma): void {
+  const { t } = c.o;
+  const { k } = c;
+  const lugar = calle(c, 'BON-07');
+  const { m, nivel } = lugar;
+  const b = m.bondi;
+  const SALTA = 142;
+  const SE_VA = 190;
+  if (k >= SE_VA) {
+    const tt = (k - SE_VA) / 60;
+    b.estado = 'rueda';
+    b.vx = 40 * tt;
+    b.x = nivel.paradaX + 34 * tt * tt;
+  }
+  const z = m.zumba;
+  const enBaranda = nivel.paradaX - ANCHO_ZUMBA + 1;
+  if (k < SALTA) colgado(m);
+  else if (k < SALTA + 14) {
+    const p = (k - SALTA) / 14;
+    z.x = enBaranda - 10 * p;
+    z.y = mezcla(nivel.pisoBondi - 40, PIE, p * p);
+    z.mira = -1;
+    z.enPiso = false;
+    z.vy = 1;
+  } else andando(m, enBaranda - 10 - (k - SALTA - 14) * PASO * 0.8, -VEL_MAX * 0.8);
+
+  const cam = mostrar(c, lugar, nivel.paradaX - c.ancho * 0.48);
+  // El inspector: gorra, saco y la mano estirada pidiendo el boleto.
+  const camina = Math.min(1, k / 110);
+  const ix = Math.round(mezcla(nivel.paradaX + 84, nivel.paradaX + 10, camina)) - cam;
+  const iy = SUELO - 25;
+  if (k < SE_VA + 8) {
+    const paso = camina < 1 && !c.quieto ? Math.floor(k / 8) % 2 : 0;
+    t('tinta', ix - 1, iy, 12, 25);
+    t('jean-sombra', ix + 1, iy, 8, 3);
+    t('jean-sombra', ix - 2, iy + 3, 8, 1);
+    t('amarillo', ix + 4, iy + 1, 2, 1);
+    t('piel', ix + 1, iy + 4, 7, 5);
+    t('tinta', ix + 2, iy + 5, 1, 1);
+    t('pelo', ix + 1, iy + 7, 4, 1);
+    t('jean', ix, iy + 9, 10, 9);
+    t('blanco', ix + 2, iy + 9, 2, 4);
+    t('rojo', ix + 2, iy + 10, 1, 4);
+    t('gris-sombra', ix + 1, iy + 18, 3, 6 - paso);
+    t('gris-sombra', ix + 6, iy + 18, 3, 5 + paso);
+    if (camina >= 1) {
+      t('tinta', ix - 8, iy + 10, 9, 4);
+      t('jean', ix - 5, iy + 11, 6, 2);
+      t('piel', ix - 7, iy + 11, 2, 2);
+    }
+  }
+}
+
+/** Antes de la octava: bajó al kiosco por un alfajor, y el bondi se fue con ella adentro. */
 function alfajor(c: Toma): void {
   const { t } = c.o;
   const { k } = c;
-  const lugar = calle(c, 3);
+  const lugar = calle(c, 'BON-04');
   const { m, nivel } = lugar;
   const b = m.bondi;
   if (k >= 44) {
@@ -632,6 +797,35 @@ function alfajor(c: Toma): void {
     t('tinta', zx + 9 - cam, PIE + 9, 5, 4);
     t('blanco', zx + 10 - cam, PIE + 10, 3, 2);
   }
+}
+
+/** Antes de la novena: ya se ve el mar, y una ráfaga lo arranca de la baranda. */
+function rafaga(c: Toma): void {
+  const { k } = c;
+  const lugar = calle(c, 'BON-09');
+  const { m, nivel } = lugar;
+  const b = m.bondi;
+  const VUELA = 130;
+  // El viento de la partida: calma, dos papeles, y la ráfaga en contra justo cuando se suelta.
+  m.cuadro = 170 + k;
+  const bondiEn = (cuadro: number): number => nivel.paradaX + 40 + (44 * cuadro) / 60;
+  b.estado = 'rueda';
+  b.vx = 44;
+  b.x = bondiEn(k);
+  const z = m.zumba;
+  const suelta = bondiEn(VUELA) - ANCHO_ZUMBA + 1;
+  if (k < VUELA) colgado(m);
+  else {
+    const p = Math.min(1, (k - VUELA) / 52);
+    z.x = suelta - 62 * p;
+    z.y = mezcla(nivel.pisoBondi - 40, PIE, p * p) - Math.sin(p * Math.PI) * 20;
+    z.mira = 1;
+    if (p < 1) {
+      z.enPiso = false;
+      z.vy = p < 0.4 ? -1 : 1;
+    } else if (k < VUELA + 104) m.fase = 'golpeado';
+  }
+  mostrar(c, lugar, bondiEn(Math.min(k, VUELA)) - c.ancho * 0.56);
 }
 
 // ---- El final: Finisterre --------------------------------------------------------------
@@ -807,9 +1001,13 @@ const PINTORES: Readonly<Record<IdPlano, (c: Toma) => void>> = {
   ultimo,
   frenazo,
   atras,
+  rama,
   refugio,
   seFue,
+  corte,
+  chancho,
   alfajor,
+  rafaga,
   llegada,
   hombro,
   mano,

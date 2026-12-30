@@ -3,6 +3,7 @@ name: experiencia
 description: Diseña los flujos de sesión corta en móvil, la navegación entre pantallas y el sistema visual de cada sección (qué disco viste y cómo entran las tapas reales). Usar cuando haya que definir una pantalla nueva o el recorrido de una partida.
 tools: Read, Write, Edit, Glob, Grep
 model: sonnet
+effort: medium
 color: pink
 ---
 

@@ -13,6 +13,10 @@
 import type { Disco } from '../letra/discos.ts';
 import type { Mes, RotuloDeTaco } from './almanaque.ts';
 import { CASETE as CASETE_BONDI } from '../bondi/copy.ts';
+import { CASETE as CASETE_INVADERS } from '../invaders/copy.ts';
+import { CASETE as CASETE_SAVOY } from '../savoy/copy.ts';
+import { CASETE as CASETE_TAXI } from '../taxi/copy.ts';
+import { CASETE as CASETE_IMPOSTOR } from '../impostor/copy.ts';
 import { CASETE as CASETE_SKAYBOY } from '../skayboy/copy.ts';
 import { ENTRADA as ENTRADA_BESTIARIO } from '../bestiario/camino.ts';
 
@@ -22,8 +26,10 @@ export const PORTAL = {
   /** El nombre, como se escribe cuando lo lee otro sistema: la pestaña, la tarjeta al
    *  compartir, el titulo de la pagina. La versacal es del logo, no del nombre. */
   nombre: 'Fichín Ricotero',
-  bajada:
-    'Entrá, que los molinetes van abiertos. ' +
+  /** La que se lee en la puerta: una frase (`D-93`). */
+  bajada: 'Entrá, que los molinetes están abiertos.',
+  /** Lo que lee otro sistema —la pestaña, la tarjeta al compartir—, que no ve la portada. */
+  descripcion:
     'Juegos y enciclopedia sobre Patricio Rey y sus Redonditos de Ricota: sin cuenta, ' +
     'sin pagar la entrada, sepas lo que sepas.',
   ladoA: 'Lado A · Para jugar',
@@ -97,56 +103,12 @@ export const PORTAL = {
     'en baja resolución.',
 } as const;
 
-/**
- * Los nombres del lugar (`CNT-13`, `T-184`/`T-188` del ciclo 11).
- *
- * Un renglón por lugar del sitio, y hace un trabajo que ningún degradado hace: **decir
- * dónde estás parado**. El título ya dice qué es la pantalla; esto dice en qué lugar te
- * deja. Es la línea que canta de la regla de las dos líneas
- * (`.claude/rules/voz-ricotera.md` §5), y por eso todos cumplen lo mismo: ocho palabras o
- * menos, segunda persona, una imagen física y barata —moneda, aguja, papel, diente,
- * tinta, guitarra, archivo, puerta— y ninguno explica lo que acaba de decir.
- *
- * **La prueba que los once tienen que pasar, y `CNT-13` §5 y §8 la corrieron uno por uno:**
- * tapá el renglón. Si el que llegó por un enlace todavía sabe qué es esto y qué botón tocar,
- * está bien escrito. Ninguno de los once es la única fuente de nada: si se borraran todos,
- * el sitio seguiría siendo jugable y entendible. Eso es lo que los deja ser atmósfera.
- *
- * **`dos-ejes` no tuvo renglón hasta el 2026-10-01, y fue a propósito:** no tenía puerta en
- * el portal, y un lugar sin nombre es mejor que un nombre de relleno (`CNT-13` §1). Ese día
- * consiguió casete y `contenido` le escribió el undécimo (`CNT-26`, `CNT-13` §8).
+/*
+ * Los renglones del lugar (`CNT-13`) vivieron acá hasta `D-93`: un renglón por pantalla que decía
+ * dónde estabas parado ("La aguja te tiembla sobre el surco."). Se sacaron todos a pedido del
+ * usuario, en la poda de texto del 2026-12-03: eran una segunda línea que canta al lado de la
+ * bajada, y `CNT-13` mismo decía que el sitio se entendía igual sin ellos.
  */
-export const LUGARES = {
-  portal: 'Estás en la puerta, con las dos cintas.',
-  quiz: 'Se te cae una moneda en la ranura.',
-  tema: 'La aguja te tiembla sobre el surco.',
-  porLaLetra: 'Un papel arrugado te pesa en el bolsillo.',
-  letra: 'Te falta un diente en la sonrisa.',
-  tapa: 'Tenés tinta fresca pegada en los dedos.',
-  cancionero: 'Tenés la guitarra cruzada en las piernas.',
-  redondopedia: 'Tenés todo el archivo tirado en el piso.',
-  /* `US-08`. **No nombra ninguna de las cuatro filas**, y es a proposito: nombrar una le
-     daria a esa el lugar de la imagen, y las cuatro tienen que pesar lo mismo (`BR-22`).
-     Lo que nombra es el desorden previo, que es de donde sale el impulso de ordenar. */
-  ponelos: 'Se te desordenó la pila de discos.',
-  /* `US-10` (`CNT-25` §3.1): el juego es decidir antes de dar vuelta algo. */
-  masOMenos: 'Tenés una ficha boca abajo en la mano.',
-  /* `US-06` (`CNT-26`, `CNT-13` §8): viste *Luzbelito*, la cabeza con la vela. Una vela que
-     alumbra **media** cara: luz y oscuridad a la vez, sin decir cuál de las dos es la buena. */
-  // `CNT-30` §6.4: la vela salió de lo nuevo del juego (`D-57` punto 9), el micro con la vuelta
-  // 1 de arreglos (un pasaje pago es el veto 3 de `BR-36`), y "nadie te pide nada en la
-  // puerta" con la vuelta 2: era la cuarta vez que la pantalla decía "nada", y la puerta de un
-  // recital es donde se pide la entrada. "Con las manos vacías" se leía como llegar sin regalo
-  // (vuelta 3): queda la imagen de la previa, sin plata y sin puerta.
-  // `CNT-31` §10 (`D-62`): la imagen pasa a ser la de la vuelta (el barro en las zapatillas),
-  // porque la línea que canta de la previa dejó de ser la campera; el portal y la última hoja
-  // comparten objeto. A 320 px el renglón no puede pasar de 30 caracteres: con «seco» (35)
-  // partía en dos y dejaba «Empezá la noche» bajo el pliegue (`REV-20`, `FIND-111` de `REV-19`).
-  dosEjes: 'Traés barro en las zapatillas.',
-  /* `D-72`: "Armá tu recital". La hoja de la lista va pegada con cinta al piso del escenario,
-     al lado del pie del micrófono: la imagen es el papel en blanco y la cinta en la mano. */
-  recital: 'Tenés cinta y una lista en blanco.',
-} as const;
 
 /**
  * Los cinco casetes del portal.
@@ -266,6 +228,45 @@ export const JUEGOS: readonly Casete[] = [
     accion: 'JUGÁ',
   },
   {
+    // `IDEA-17`, `D-96`: el matamarcianos con los bichos del disco. La copia vive en
+    // `invaders/copy.ts` (`CNT-43`), como la del plataformas: acá se reusa. Va pegado a su
+    // hermano del mismo disco.
+    titulo: CASETE_INVADERS.titulo,
+    baja: CASETE_INVADERS.baja,
+    variante: 'discos',
+    // La lista "Niveles de estación" de la contratapa: el detalle de la tapa ya es del
+    // plataformas y el bondi interplanetario de "Adiviná la tapa" (`D-49`).
+    arte: '/tapas/detalle/bondi-niveles.jpg',
+    href: '/juegos/alien-duce-invaders/',
+    accion: 'JUGÁ',
+  },
+  {
+    // `D-95`: el fichín de manejar sobre la letra de «Toxi-Taxi». La copia vive en
+    // `taxi/copy.ts`, como la del bondi: acá se reusa. Va pegado a los otros dos de fichín.
+    titulo: CASETE_TAXI.titulo,
+    baja: CASETE_TAXI.baja,
+    // Viste *La mosca y la sopa*, que es el disco del tema: la variante `letras` es esa tinta
+    // (`--cat-letras`).
+    variante: 'letras',
+    // El detalle ampliado de la tapa. La olla es de "Completá la letra" y la tapa entera del
+    // cancionero, y `D-49` no deja repetir una pieza en el portal.
+    arte: '/tapas/detalle/la-mosca-y-la-sopa-zoom.jpg',
+    href: '/juegos/toxi-taxi/',
+    accion: 'JUGÁ',
+  },
+  {
+    // `IDEA-07`, `D-119`: el pac-man con la letra de «Un Pacman en el Savoy». La copia vive en
+    // `savoy/copy.ts`: acá se reusa. Va pegado a los otros de fichín.
+    titulo: CASETE_SAVOY.titulo,
+    baja: CASETE_SAVOY.baja,
+    // Viste *¡Bang! ¡Bang!… Estás liquidado*, que es el disco del tema.
+    variante: 'bang',
+    // El de la gorra, de cerca: es la gorra que lleva puesta el pac-man.
+    arte: '/tapas/detalle/bang-bang-estas-liquidado-zoom.jpg',
+    href: '/juegos/un-pacman-en-el-savoy/',
+    accion: 'JUGÁ',
+  },
+  {
     titulo: 'Completá la letra',
     baja: 'Lo tenés en la punta de la lengua. Falta una palabra del verso y hay cuatro para elegir.',
     variante: 'letras',
@@ -294,7 +295,7 @@ export const JUEGOS: readonly Casete[] = [
   {
     titulo: 'Preguntas ricoteras',
     // `T-535`: decía "Ocho preguntas y ninguna piadosa […] en dos minutos". Desde `BR-19` la
-    // partida no son ocho: es el banco entero, hasta que se apagan las tres vidas. La promesa
+    // partida no son ocho: es una tirada de 40 (`D-112`), hasta que se apagan las tres vidas. La promesa
     // dice lo que hay, que es además lo que dice la portada del juego (`quiz/copy.ts`, A2').
     baja: 'Tres vidas y ninguna pregunta piadosa. Historia, discos, letras y mitología: arranca fácil y dura lo que aguantes.',
     variante: 'marca',
@@ -343,6 +344,18 @@ export const JUEGOS: readonly Casete[] = [
     arte: '/tapas/detalle/oktubre-zoom.jpg',
     href: '/juegos/arma-tu-recital/',
     accion: 'ARMÁ',
+  },
+  {
+    // `D-120`: el primero para jugar en ronda con un solo teléfono. La copia vive en
+    // `impostor/copy.ts`. Entra al final, como entran los nuevos.
+    titulo: CASETE_IMPOSTOR.titulo,
+    baja: CASETE_IMPOSTOR.baja,
+    // El muñeco del antifaz, de la tapa de *Un baión para el ojo idiota*: alguien con la cara
+    // tapada. Es la figura entera; el detalle ampliado ya es de "Más o menos" (`D-49`).
+    variante: 'baion',
+    arte: '/arte/muneco-antifaz.png',
+    href: '/juegos/el-impostor/',
+    accion: 'JUGÁ',
   },
 ] as const;
 
@@ -402,10 +415,6 @@ export const CASETE_BESTIARIO: Casete = {
  */
 export const LADO_B: readonly Casete[] = [CASETE_CANCIONERO, CASETE_REDONDOPEDIA, CASETE_BESTIARIO];
 
-/** Los números chicos en letra: en una frase que se lee, "seis" y no "6". */
-const EN_LETRAS = ['cero', 'uno', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve', 'diez'];
-const enLetras = (n: number): string => EN_LETRAS[n] ?? String(n);
-
 /**
  * El almanaque del portal (`D-84`): un mes, un afiche.
  *
@@ -421,8 +430,8 @@ const enLetras = (n: number): string => EN_LETRAS[n] ?? String(n);
  * escrita acá: si una fecha se corrige, el afiche se corrige solo.
  *
  * Las dos líneas de `voz-ricotera.md` §5 en cada afiche: nombra el sello con la estampa del
- * cumpleaños (registro 3); canta una línea con un objeto adentro (registro 1); cuenta en
- * registro 2 solo lo que la ficha respalda. Tapada la que canta, el afiche sigue diciendo qué
+ * cumpleaños (registro 3) y canta una línea con un objeto adentro (registro 1). La línea que
+ * contaba en registro 2 salió con `D-93`: repetía lo que dicen los tacos. Tapada la que canta, el afiche sigue diciendo qué
  * es y qué botón tocar. `contenido` leyó las de noviembre y diciembre el 2026-10-29.
  */
 export interface AficheDelMes {
@@ -434,8 +443,6 @@ export interface AficheDelMes {
   readonly cumple: { readonly slug: string; readonly rotulo: RotuloDeTaco };
   /** La que canta (registro 1). */
   readonly canta: string;
-  /** La que cuenta (registro 2), con los números que el almanaque saca de las fichas. */
-  readonly cuenta: (cuentas: { readonly discosDelMes: number; readonly totalDiscos: number }) => string;
   /** El nombre de la lista de tacos, para quien no ve la grilla. */
   readonly calendario: string;
   /** El botón: imperativo, y adónde lleva. */
@@ -469,8 +476,6 @@ export const ALMANAQUE: readonly AficheDelMes[] = [
     cumple: { slug: 'oktubre', rotulo: 'hecho' },
     /** Un objeto de la casa, un gesto, y nada que explicar. */
     canta: 'Sacá el disco del sobre, soplale el polvo.',
-    cuenta: ({ discosDelMes, totalDiscos }) =>
-      `De los ${enLetras(totalDiscos)} discos, ${enLetras(discosDelMes)} salieron en octubre.`,
     calendario: 'Los discos que salieron en octubre',
     /** El juego de adivinar el tema, con el disco ya elegido. */
     boton: { texto: 'ADIVINÁ TEMAS DE OKTUBRE', href: '/juegos/adivinar-el-tema/?disco=oktubre' },
@@ -487,8 +492,6 @@ export const ALMANAQUE: readonly AficheDelMes[] = [
     cumple: { slug: 'ultimo-bondi-a-finisterre', rotulo: 'hecho' },
     /** Un objeto del colectivo, un gesto, y nada que explicar: la portada es el viaje. */
     canta: 'Agarrate del pasamanos, que arranca.',
-    /** Lo que la ficha tiene en `hecho`: la fecha, los diez temas y el sello. */
-    cuenta: () => 'Salió el 18 de noviembre del 98. Diez temas, y sello nuevo: Patricio Rey Discos.',
     /** Los tacos del mes son las paradas del bondi. */
     calendario: 'Las paradas de noviembre',
     /** El juego de adivinar el tema, con el disco ya elegido, como el de octubre. */
@@ -518,9 +521,6 @@ export const ALMANAQUE: readonly AficheDelMes[] = [
     cumple: { slug: 'la-formacion', rotulo: 'leyenda' },
     /** Un objeto, un gesto, y la duda adentro. */
     canta: 'Soplá las velitas, por las dudas.',
-    /** La prosa de la ficha, acortada. El rótulo ya dice qué es; esta línea no lo repite. */
-    cuenta: () =>
-      'Circula que la banda nació el 28 de diciembre de 1976, Día de los Inocentes. Nadie lo confirmó ni lo desmintió del todo.',
     calendario: 'Las fechas de diciembre',
     boton: { texto: 'LEÉ CÓMO EMPEZÓ', href: '/redondopedia/la-formacion/' },
     nombres: { 'debut-en-obras': 'Obras', 'huracan-93-94': 'Huracán', 'la-formacion': 'La formación' },
@@ -654,3 +654,147 @@ export const PIE_DE_TAPA: Readonly<Record<Disco, string>> = {
   'ultimo-bondi-a-finisterre': 'Tapa: Rocambole (Ricardo Cohen), en baja resolución.',
   'momo-sampler': 'Tapa: Rocambole (Ricardo Cohen), en baja resolución.',
 };
+
+/**
+ * El título y la bajada que lee un buscador, por ruta (`D-125`). No se ven en la pantalla: salen en
+ * la pestaña y en el resultado de Google. Nombran a la banda y dicen qué hay con las palabras con
+ * que la gente lo busca; la tarjeta al compartir sigue con el nombre del juego.
+ */
+export const BUSCADORES = {
+  '/': {
+    titulo: 'Juegos, letras y acordes de los Redondos — Fichín Ricotero',
+    descripcion:
+      'Juegos de Patricio Rey y sus Redonditos de Ricota, las letras de los diez discos con sus acordes y la historia de la banda. Gratis y sin cuenta.',
+  },
+  '/quiz/': {
+    titulo: 'Trivia de los Redondos: preguntas ricoteras — Fichín Ricotero',
+    descripcion:
+      'Preguntas y respuestas sobre Patricio Rey y sus Redonditos de Ricota: historia, discos, letras y mitología. De fácil a difícil, con tres vidas.',
+  },
+  '/juegos/adivinar-el-tema/': {
+    titulo: 'Adiviná el tema: qué canción de los Redondos suena — Fichín Ricotero',
+    descripcion:
+      'Suena una décima de segundo de una canción de los Redonditos de Ricota y decís cuál es. Si no la sacás, te damos más. Se juega gratis en el celular.',
+  },
+  '/juegos/adivinar-el-tema/variantes/': {
+    titulo: 'Adiviná el tema de los Redondos: otros modos — Fichín Ricotero',
+    descripcion:
+      'Cinco maneras de adivinar canciones de los Redondos: al revés, dos a la vez, picado, pista por pista y en ronda.',
+  },
+  '/juegos/adivinar-por-la-letra/': {
+    titulo: 'Adiviná la canción de los Redondos por la letra — Fichín Ricotero',
+    descripcion:
+      'Te mostramos un verso de los Redonditos de Ricota y decís de qué canción es. Si no sale, van dos versos, después cuatro, después ocho.',
+  },
+  '/juegos/completar-la-letra/': {
+    titulo: 'Completá la letra de los Redondos — Fichín Ricotero',
+    descripcion:
+      'Falta una palabra en un verso de los Redonditos de Ricota y hay cuatro para elegir. Un juego con las letras de sus canciones.',
+  },
+  '/juegos/adivinar-la-tapa/': {
+    titulo: 'Adiviná la tapa: los discos de los Redondos — Fichín Ricotero',
+    descripcion:
+      'Las tapas de los discos de los Redonditos de Ricota, dibujadas por Rocambole, y cuatro discos para elegir. ¿De cuál es?',
+  },
+  '/juegos/mas-o-menos/': {
+    titulo: 'Más o menos: los números de los Redondos — Fichín Ricotero',
+    descripcion:
+      'Años, temas, discos y recitales de Patricio Rey y sus Redonditos de Ricota: te damos un número y decís si es más o menos.',
+  },
+  '/juegos/ponelos-en-fila/': {
+    titulo: 'Ordená los temas y discos de los Redondos — Fichín Ricotero',
+    descripcion:
+      'Ponelos en fila: agarrás los temas, los discos o las tapas de los Redonditos de Ricota y armás tu propio orden, del pogo al quietito.',
+  },
+  '/juegos/arma-tu-recital/': {
+    titulo: 'Armá tu recital de los Redondos — Fichín Ricotero',
+    descripcion:
+      'Escribí la lista de temas del recital de los Redonditos de Ricota que te gustaría: dónde, en qué orden y con qué bises.',
+  },
+  '/juegos/dos-ejes/': {
+    titulo: 'Test: ¿qué tipo de ricotero sos? — Fichín Ricotero',
+    descripcion:
+      'Una noche de recital de los Redondos, de la previa a la vuelta, y al final te decimos qué tipo de ricotero sos. Sin puntaje y sin saber nada de la banda.',
+  },
+  '/juegos/el-impostor/': {
+    titulo: 'El impostor de los Redondos, para jugar en ronda — Fichín Ricotero',
+    descripcion:
+      'El impostor con temas, discos y personajes de los Redonditos de Ricota. Un solo celular, de tres a ocho jugadores.',
+  },
+  '/juegos/skayboy-y-poligirl/': {
+    titulo: 'Skayboy y Poligirl: plataformas ricoteras de a dos — Fichín Ricotero',
+    descripcion:
+      'Un juego de plataformas ricotero para jugar de a dos en el mismo celular, o solo: cielo para uno, infierno para el otro.',
+  },
+  '/juegos/ultimo-bondi/': {
+    titulo: 'Último bondi a Finisterre, el juego de los Redondos — Fichín Ricotero',
+    descripcion:
+      'Un juego de plataformas sobre el disco de los Redonditos de Ricota: nueve cuadras de noche, tres vidas y el último bondi.',
+  },
+  '/juegos/toxi-taxi/': {
+    titulo: 'Toxi Taxi, el juego de los Redondos — Fichín Ricotero',
+    descripcion:
+      'De taxi por la ciudad de los Redonditos de Ricota: elegí pasaje, cobrá y no frenes, que tu sombra viene pegada.',
+  },
+  '/juegos/alien-duce-invaders/': {
+    titulo: 'Alien Duce invaders, el juego de los Redondos — Fichín Ricotero',
+    descripcion:
+      'Marcianitos con las canciones de Patricio Rey y sus Redonditos de Ricota. Un fichín de los de antes, gratis en el celular.',
+  },
+  '/juegos/un-pacman-en-el-savoy/': {
+    titulo: 'Un pacman en el Savoy, el juego de los Redondos — Fichín Ricotero',
+    descripcion:
+      'El pacman de los Redonditos de Ricota, en el Savoy. Un fichín de los de antes para jugar gratis en el celular.',
+  },
+  '/letras-y-acordes/': {
+    titulo: 'Letras y acordes de los Redondos, disco por disco — Fichín Ricotero',
+    descripcion:
+      'Las canciones de Patricio Rey y sus Redonditos de Ricota en orden, de Gulp! a Momo Sampler: letras con los acordes arriba de cada verso.',
+  },
+  '/letras-y-acordes/armar-cancionero/': {
+    titulo: 'Armá tu cancionero de los Redondos — Fichín Ricotero',
+    descripcion:
+      'Elegí las canciones de los Redonditos de Ricota y llevate un cancionero propio, con índice, letras y acordes para la guitarra.',
+  },
+  '/letras-y-acordes/faciles-para-guitarra/': {
+    titulo: 'Canciones fáciles de los Redondos para guitarra — Fichín Ricotero',
+    descripcion:
+      'Temas de Patricio Rey y sus Redonditos de Ricota para arrancar con la guitarra: los que no llevan cejilla y los que llevan una sola, con letra y acordes.',
+  },
+  '/redondopedia/': {
+    titulo: 'La Redondopedia: la historia de los Redondos — Fichín Ricotero',
+    descripcion:
+      'La enciclopedia de Patricio Rey y sus Redonditos de Ricota: discos, canciones, personas, recitales y leyendas, cada cosa con su rótulo.',
+  },
+  '/redondopedia/en-vivo/': {
+    titulo: 'Los recitales de los Redondos: fechas y listas de temas — Fichín Ricotero',
+    descripcion:
+      'Los recitales de Patricio Rey y sus Redonditos de Ricota: dónde tocaron, cuándo y qué temas sonaron, según lo que anotó la gente.',
+  },
+  '/redondopedia/bestiario/': {
+    titulo: 'El bestiario de los Redondos: los personajes de sus letras — Fichín Ricotero',
+    descripcion:
+      'Los bichos y la gente de las canciones de los Redonditos de Ricota, cada uno en su recinto y con el verso donde aparece.',
+  },
+} as const satisfies Record<string, { titulo: string; descripcion: string }>;
+
+/** Los temas para arrancar con la guitarra (`D-126`). */
+export const FACILES = {
+  titulo: 'Fáciles para la guitarra',
+  puerta: 'Mirá los más fáciles',
+  bajada: 'Contados por la cifra que tenemos: cuántos acordes te piden acostar el dedo.',
+  sinCejilla: 'Sin cejilla',
+  unaCejilla: 'Con una sola cejilla',
+} as const;
+
+/** Los enlaces de abajo de la letra de un tema. */
+export const VECINOS_DE_TEMA = {
+  rotulo: 'Seguí con el disco',
+  anterior: 'Antes',
+  siguiente: 'Después',
+  disco: (titulo: string) => `La historia de ${titulo}`,
+  tema: 'La historia del tema',
+  masDelDisco: (titulo: string) => `Todas las letras de ${titulo}`,
+  otrosDiscos: 'Seguí con otro disco',
+  letrasDelDisco: 'Leé las letras del disco, con los acordes →',
+} as const;

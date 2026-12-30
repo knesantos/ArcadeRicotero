@@ -128,7 +128,7 @@ const SIN_CARATULA = new Set(['src/pages/juegos/skayboy-y-poligirl.astro']);
 const rutaDe = (pagina: string): string =>
   pagina === 'src/pages/quiz.astro' ? '/quiz/' : `/juegos/${pagina.split('/').pop()!.replace('.astro', '')}/`;
 
-test('el barrido encuentra las nueve páginas de juego', () => {
+test('el barrido encuentra una página por cada casete del lado A', () => {
   assert.equal(PAGINAS.length, JUEGOS.length);
 });
 

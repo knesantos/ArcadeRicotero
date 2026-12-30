@@ -36,6 +36,10 @@
  *    Es también el orden de "Todos los temas" (`D-69`), que son los 105 de un saque.
  * 3. Los conjuntos sorteados, por el barajado determinista de su semilla.
  *
+ * Los de `D-118` (por lo que figura, por lo que dura, por lo que nombra) entran en el mismo
+ * orden canónico. **Quiénes entran sale de los datos**, así que si un dato cambia, un link viejo
+ * abriría con otras fichas: `conjuntos.test.ts` tiene la huella de cada uno y se cae.
+ *
  * Si alguna de las tres cambia, **los links viejos abren corridos y nadie se entera**. Es
  * el defecto que `VERSION_REPARTO` existe para volver ruidoso: cambiar el orden obliga a
  * subir esa versión.
@@ -44,7 +48,9 @@
 import { DISCOS } from '../letra/discos.ts';
 import { rutaFicha } from '../tapa/pasadas.ts';
 import { CONJUNTOS } from './copy.ts';
+import { masFiguran, nombraLugar, temasConClase, RARO_HASTA, type BestiaDelCatalogo } from './datos.ts';
 import type { Conjunto, Ficha, FormatoFicha } from './tablero.ts';
+import { ORDEN_BESTIARIO } from './orden-bestiario.ts';
 
 export type { Conjunto, Ficha, FormatoFicha };
 
@@ -54,6 +60,10 @@ export interface TemaDelCatalogo {
   readonly titulo: string;
   readonly disco: string;
   readonly pista: number;
+  /** Lo que dura en el disco, o `null` si `RES-20` no lo midió. */
+  readonly segundos?: number | null;
+  /** Cuántas veces figura en el conteo citado; 0 si no figura, `undefined` sin conteo. */
+  readonly veces?: number;
 }
 
 /** Un disco del catálogo, desde `FICHAS`. */
@@ -72,7 +82,40 @@ export interface Catalogo {
    * le dice a la isla qué ficha puede sonar. Opcional, porque sin él el juego se juega mudo.
    */
   readonly conAudio?: readonly string[];
+  /** Cuándo se consultó el conteo. Sin él no se arman los conjuntos de «figura». */
+  readonly consultado?: string;
+  /** Las fichas del bestiario, para los conjuntos de bichos y de personajes (`D-118`). */
+  readonly bestias?: readonly BestiaDelCatalogo[];
+  /** El orden canónico del bestiario; sin él, el del repo (`orden-bestiario.ts`). */
+  readonly ordenBestias?: readonly string[];
 }
+
+/** En qué estante de la elección va un conjunto (`D-118`). */
+export type Estante = 'siempre' | 'suena' | 'dicen' | 'bestiario';
+export const ESTANTES: readonly Estante[] = ['siempre', 'suena', 'dicen', 'bestiario'];
+
+/** Los conjuntos derivados de datos, con su estante, en el orden en que se ofrecen. */
+export const DERIVADOS = [
+  { id: 'tocados', estante: 'suena' },
+  { id: 'raros', estante: 'suena' },
+  { id: 'largos', estante: 'suena' },
+  { id: 'cortos', estante: 'suena' },
+  { id: 'bestiario', estante: 'bestiario' },
+  { id: 'bichos', estante: 'dicen' },
+  { id: 'personajes', estante: 'bestiario' },
+  { id: 'lugares', estante: 'dicen' },
+] as const satisfies readonly { readonly id: string; readonly estante: Estante }[];
+
+export type IdDerivado = (typeof DERIVADOS)[number]['id'];
+
+/** Cuántos entran en «los más largos» y «los más cortos». */
+export const LARGO_POR_DURACION = 12;
+
+/** Cuántos sorteos anteriores se cuidan de no repetir en «Doce al azar». */
+export const SORTEOS_SIN_REPETIR = 4;
+
+/** Cuántas semillas se prueban, como mucho, hasta dar con una que no repita. */
+const INTENTOS_DE_SEMILLA = 3000;
 
 /** Lo que la pantalla de elección muestra de cada conjunto, sin armarlo entero. */
 export interface Resumen {
@@ -83,6 +126,7 @@ export interface Resumen {
   readonly formato: FormatoFicha;
   /** El disco que viste la entrada, cuando el conjunto es de un disco solo. */
   readonly disco: string | null;
+  readonly estante: Estante;
 }
 
 /** Cuántos temas trae el conjunto sorteado. Doce entran en una sesión de dos o tres minutos. */
@@ -210,6 +254,81 @@ function discoDeId(id: string): string | null {
   return DISCOS[Number(m[1]) - 1] ?? null;
 }
 
+/** Los temas de un conjunto derivado de datos, en el orden canónico. */
+function temasDerivados(cat: Catalogo, id: IdDerivado): readonly TemaDelCatalogo[] {
+  const todos = todosLosTemas(cat);
+  switch (id) {
+    case 'tocados': {
+      const mas = masFiguran(todos);
+      return todos.filter((t) => mas.has(t.slug));
+    }
+    case 'raros':
+      return todos.filter((t) => t.veces !== undefined && t.veces <= RARO_HASTA);
+    case 'largos':
+    case 'cortos': {
+      const signo = id === 'largos' ? -1 : 1;
+      const medidos = todos
+        .map((t, i) => ({ t, i }))
+        .filter((x) => typeof x.t.segundos === 'number')
+        .sort((a, b) => signo * (a.t.segundos! - b.t.segundos!) || a.i - b.i)
+        .slice(0, LARGO_POR_DURACION);
+      return medidos.sort((a, b) => a.i - b.i).map((x) => x.t);
+    }
+    case 'bichos': {
+      const con = temasConClase(cat.bestias ?? [], 'bestia');
+      return todos.filter((t) => con.has(t.slug));
+    }
+    case 'lugares':
+      return todos.filter((t) => nombraLugar(t.titulo));
+    case 'personajes':
+    case 'bestiario':
+      return [];
+  }
+}
+
+/** El dibujo chico de una ficha del bestiario, impreso por `scripts/miniaturas-bestiario.mjs`. */
+export const miniaturaDe = (id: string): string => `/bestiario-mini/${id}.webp`;
+
+/**
+ * El prefijo de «Doce del bestiario». Detrás va cuántas fichas tenía el bestiario y la semilla
+ * (`bz122-a1b2c3`): el sorteo se hace sobre las primeras de `orden-bestiario.ts`, así el link
+ * sigue trayendo las mismas doce cuando se sume un bicho.
+ */
+export const PREFIJO_BESTIAS = 'bz';
+
+/** ¿Es un conjunto de fichas del bestiario? Tiene sus propios juegos de filas. */
+export const esDelBestiario = (id: string): boolean =>
+  /^(bestiario|personajes)(-\d+)?$/.test(id) || id.startsWith(PREFIJO_BESTIAS);
+
+/** Las primeras `n` fichas del orden canónico, o `null` si el orden no tiene tantas. */
+function primerasBestias(cat: Catalogo, n: number): readonly BestiaDelCatalogo[] | null {
+  const porId = new Map((cat.bestias ?? []).map((b) => [b.id, b]));
+  const orden = cat.ordenBestias ?? ORDEN_BESTIARIO;
+  if (n > orden.length) return null;
+  const salida = orden.slice(0, n).flatMap((id) => porId.get(id) ?? []);
+  return salida.length === n ? salida : null;
+}
+
+/** Cuántas fichas del orden canónico existen hoy: con eso se arman los links nuevos. */
+const cuantasBestias = (cat: Catalogo): number => {
+  const hay = new Set((cat.bestias ?? []).map((b) => b.id));
+  return (cat.ordenBestias ?? ORDEN_BESTIARIO).filter((id) => hay.has(id)).length;
+};
+
+/** La ficha de un bicho: su nombre, su dibujo y, si sale en un tema, de cuál. */
+function fichaDeBestia(cat: Catalogo, b: BestiaDelCatalogo): Ficha {
+  const t = cat.temas.find((x) => x.slug === b.tema);
+  return {
+    slug: b.id,
+    titulo: b.nombre,
+    disco: t?.disco ?? '',
+    pie: t?.titulo ?? CONJUNTOS.bestiario.sinTema,
+    imagen: null,
+    miniatura: miniaturaDe(b.id),
+    ...(t ? { tema: t.slug } : {}),
+  };
+}
+
 /**
  * Arma el conjunto que pide un id, o `null` si el id no nombra ninguno.
  *
@@ -254,6 +373,36 @@ export function armarConjunto(cat: Catalogo, id: string): Conjunto | null {
       : null;
   }
 
+  // «Todo el bestiario» y «Los personajes» dicen en su id con cuántas fichas se armaron.
+  const entero = /^(bestiario|personajes)(?:-(\d{1,3}))?$/.exec(id);
+  if (entero) {
+    const cual = entero[1] as 'bestiario' | 'personajes';
+    const n = entero[2] ? Number(entero[2]) : cuantasBestias(cat);
+    const primeras = primerasBestias(cat, n) ?? [];
+    const fichas = primeras.filter((b) => cual === 'bestiario' || b.clase === 'personaje').map((b) => fichaDeBestia(cat, b));
+    if (fichas.length === 0) return null;
+    const { nombre, bajada } = CONJUNTOS[cual];
+    return { id: `${cual}-${n}`, nombre, bajada, formato: 'titulo', fichas };
+  }
+
+  const derivado = DERIVADOS.find((d) => d.id === id)?.id;
+  if (derivado) {
+    const fichas = temasDerivados(cat, derivado).map((t) => fichaDeTema(cat, t, true));
+    if (fichas.length === 0) return null;
+    const c = CONJUNTOS[derivado];
+    const conFuente = derivado === 'tocados' || derivado === 'raros';
+    if (conFuente && !cat.consultado) return null;
+    const bajada = typeof c.bajada === 'function' ? c.bajada(cat.consultado ?? '') : c.bajada;
+    return {
+      id,
+      nombre: c.nombre,
+      bajada,
+      formato: 'titulo',
+      fichas,
+      ...(conFuente ? { fuente: bajada } : {}),
+    };
+  }
+
   if (id.startsWith(PREFIJO_SORTEO)) {
     // La semilla es el id entero, no solo su cola: así dos prefijos distintos nunca
     // podrían sortear lo mismo si algún día hubiera un segundo tipo de sorteo.
@@ -270,6 +419,17 @@ export function armarConjunto(cat: Catalogo, id: string): Conjunto | null {
       formato: 'titulo',
       fichas,
     };
+  }
+
+  const bz = /^bz(\d{2,3})-[a-z0-9]{6}$/.exec(id);
+  if (bz) {
+    const n = Number(bz[1]);
+    const primeras = n < LARGO_SORTEO ? null : primerasBestias(cat, n);
+    if (!primeras) return null;
+    const fichas = barajar(primeras, azarDeSemilla(id))
+      .slice(0, LARGO_SORTEO)
+      .map((b) => fichaDeBestia(cat, b));
+    return { id, nombre: CONJUNTOS.doceBestias.nombre, bajada: CONJUNTOS.doceBestias.bajada, formato: 'titulo', fichas };
   }
 
   const disco = discoDeId(id);
@@ -290,33 +450,63 @@ export function armarConjunto(cat: Catalogo, id: string): Conjunto | null {
 }
 
 /**
+ * Una semilla para «Doce al azar» que no repita lo de los últimos sorteos (`D-118`).
+ *
+ * **No toca el barajado**: la semilla sigue diciendo sola qué doce son, así que los links
+ * viejos abren igual. Lo que se elige es la semilla: se prueban varias y queda la primera que
+ * no trae ningún tema reciente, o la que menos trae. `vistos` es la memoria del aparato
+ * (`memoria.ts`), del más viejo al más nuevo.
+ */
+export function semillaSinRepetir(
+  cat: Catalogo,
+  vistos: readonly string[],
+  rnd: () => number = Math.random,
+  otra: () => string = () => semillaNueva(rnd),
+): string {
+  const hace = new Set(vistos.slice(-LARGO_SORTEO * SORTEOS_SIN_REPETIR));
+  let mejor = otra();
+  if (hace.size === 0) return mejor;
+  let menos = Infinity;
+  let id = mejor;
+  for (let k = 0; k < INTENTOS_DE_SEMILLA; k++) {
+    const repetidos = armarConjunto(cat, id)?.fichas.filter((f) => hace.has(f.slug)).length ?? 0;
+    if (repetidos < menos) {
+      mejor = id;
+      menos = repetidos;
+    }
+    if (menos === 0) break;
+    id = otra();
+  }
+  return mejor;
+}
+
+/**
  * Los conjuntos que ofrece la pantalla de elección, en el orden en que se muestran.
  *
  * El sorteado va **con una semilla nueva cada vez que se arma esta lista**: entrar dos
- * veces al juego no ofrece los mismos doce temas. Es lo único que impide que este juego se
- * agote en una partida, que es su riesgo estructural — un conjunto ordenado queda ordenado
- * para siempre.
+ * veces al juego no ofrece los mismos doce temas, y con `vistos` tampoco los de hace poco. Los
+ * derivados solo aparecen si el catálogo trae el dato del que salen.
  */
-export function conjuntosOfrecidos(cat: Catalogo, rnd: () => number = Math.random): readonly Resumen[] {
-  const resumir = (c: Conjunto, disco: string | null): Resumen => ({
-    id: c.id,
-    nombre: c.nombre,
-    bajada: c.bajada,
-    cuantas: c.fichas.length,
-    formato: c.formato,
-    disco,
-  });
-
+export function conjuntosOfrecidos(
+  cat: Catalogo,
+  rnd: () => number = Math.random,
+  vistos: readonly string[] = [],
+): readonly Resumen[] {
   const salida: Resumen[] = [];
-  // "Todos los temas" va primero: es el conjunto entero, y el que se pidió por nombre.
-  for (const id of [ID_TODOS, 'discos', 'tapas', 'abren', 'cierran', semillaNueva(rnd)]) {
-    const c = armarConjunto(cat, id);
-    if (c) salida.push(resumir(c, null));
-  }
-  for (const d of DISCOS) {
-    const id = idDeDisco(d);
+  const sumar = (id: string | null, estante: Estante, disco: string | null = null): void => {
     const c = id ? armarConjunto(cat, id) : null;
-    if (c) salida.push(resumir(c, d));
+    if (!c) return;
+    salida.push({ id: c.id, nombre: c.nombre, bajada: c.bajada, cuantas: c.fichas.length, formato: c.formato, disco, estante });
+  };
+  // "Todos los temas" va primero: es el conjunto entero, y el que se pidió por nombre.
+  for (const id of [ID_TODOS, 'discos', 'tapas', 'abren', 'cierran']) sumar(id, 'siempre');
+  sumar(semillaSinRepetir(cat, vistos, rnd), 'siempre');
+  const n = cuantasBestias(cat);
+  if (n >= LARGO_SORTEO) {
+    const otra = (): string => `${PREFIJO_BESTIAS}${n}-${semillaNueva(rnd).slice(PREFIJO_SORTEO.length)}`;
+    sumar(semillaSinRepetir(cat, vistos, rnd, otra), 'bestiario');
   }
+  for (const d of DERIVADOS) sumar(d.id, d.estante);
+  for (const d of DISCOS) sumar(idDeDisco(d), 'siempre', d);
   return salida;
 }

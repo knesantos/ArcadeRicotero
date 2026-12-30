@@ -3,6 +3,7 @@ name: contenido
 description: Escribe el banco de preguntas y sus distractores por juego, define el tono editorial y mantiene la nota de derechos. Pide un hecho externo como ficha a investigador. Usar cuando falta una pregunta, un distractor o la nota de derechos.
 tools: Read, Write, Edit, Glob, Grep
 model: sonnet
+effort: medium
 color: orange
 ---
 

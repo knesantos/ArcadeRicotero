@@ -12,9 +12,9 @@
  *   le corta: la lágrima se queda ahí, no cae (*"ahora ya no llora / casi ya no llora"*). La cadena del
  *   grillete se mece con cada hipo.
  * - **Esconde la cara.** Más de vez en cuando baja la cabeza a las rodillas y se queda un rato.
- * - **La drácula.** Cuando taconea cerca, la sigue con los ojos abiertos y al rojo vivo (*"atrapó un
+ * - **El drácula.** Cuando taconea cerca, lo sigue con los ojos abiertos y al rojo vivo (*"atrapó un
  *   beso bienhechor / con ojos al rojo vivo"*), y a cada taco que apoya pega un respingo chico: es fácil
- *   para el gatillo. La lee de la escena (`#dracula-entera`, `[data-parte="taco"]`), sin tocarla.
+ *   para el gatillo. Lo lee de la escena (`#dracula-entera`, `[data-parte="taco"]`), sin tocarlo.
  *
  * Tocado, **chilla**: se agarra del barrote, echa la cabeza para atrás y chilla con los ojos apretados; y
  * se le corta de golpe, te mira, traga y vuelve a abrazarse las rodillas (`chillidoEn`). Dice su verso.
@@ -47,18 +47,18 @@ export const TIEMPOS = {
   seca: 6,
 } as const;
 
-/** Hasta dónde la sigue con los ojos: si la drácula pasa más lejos que esto, sigue mirando la calle. */
+/** Hasta dónde lo sigue con los ojos: si el drácula pasa más lejos que esto, sigue mirando la calle. */
 const ALCANCE = 330;
 
 export interface Estado {
   modo: Modo;
   lagrima: number;
   mira: Punto;
-  /** Cuántos respingos pegó con los tacos de la drácula. */
+  /** Cuántos respingos pegó con los tacos del drácula. */
   respingos: number;
 }
 
-/** La `x` de la drácula, leída de la transformación de su títere en la escena, o `null` si no está. */
+/** La `x` del drácula, leída de la transformación de su títere en la escena, o `null` si no está. */
 export function xDeLaDracula(transform: string | null | undefined): number | null {
   const m = /translate\(\s*(-?[\d.]+)/.exec(transform ?? '');
   return m ? Number(m[1]) : null;
@@ -71,7 +71,7 @@ export function armarEsclavoCon(marcos: readonly SVGGElement[], esc: Escenario, 
   const titere: SVGGElement = g;
   const p = partes(titere);
   const entre = ([a, b]: readonly [number, number]): number => a + (b - a) * azar();
-  // La drácula: se la mira, no se la toca.
+  // El drácula: se lo mira, no se lo toca.
   const svg = marcos[0]?.ownerSVGElement ?? null;
   const dracula = svg?.querySelector<SVGGElement>('#dracula-entera') ?? null;
   const taco = svg?.querySelector<SVGGraphicsElement>('[data-parte="taco"]') ?? null;
@@ -140,7 +140,7 @@ export function armarEsclavoCon(marcos: readonly SVGGElement[], esc: Escenario, 
     }
   }
 
-  /** Adónde mira y cómo, sin lo que le pasa: la calle, vos, o la drácula si taconea cerca. */
+  /** Adónde mira y cómo, sin lo que le pasa: la calle, vos, o el drácula si taconea cerca. */
   function mirada(t: number): Gesto {
     const x = xDeLaDracula(dracula?.getAttribute('transform'));
     if (x !== null && draculaAntes !== null && Math.abs(x - draculaAntes) > 0.05) caminaHasta = t + 1.4;
@@ -149,8 +149,8 @@ export function armarEsclavoCon(marcos: readonly SVGGElement[], esc: Escenario, 
     if (t < vosHasta) return { ...GESTOS.vos, lagrima };
     if (x !== null && t < caminaHasta && Math.abs(x - ESCLAVO.x) < ALCANCE) {
       // La sigue con los ojos: la tiene siempre a la izquierda, a la altura de la cara.
-      const haciaElla = Math.max(-1, Math.min(0.2, (x - ESCLAVO.x) / 220));
-      return { ...base, mira: [haciaElla, 0.12], cabeza: -2.5, parpados: [0.16, 0.18], rojo: 0.8 };
+      const haciaEl = Math.max(-1, Math.min(0.2, (x - ESCLAVO.x) / 220));
+      return { ...base, mira: [haciaEl, 0.12], cabeza: -2.5, parpados: [0.16, 0.18], rojo: 0.8 };
     }
     return base;
   }
@@ -197,7 +197,7 @@ export function armarEsclavoCon(marcos: readonly SVGGElement[], esc: Escenario, 
     // La lágrima que quedó en la mejilla vuelve al borde del ojo de a poco, y ahí se queda.
     if (modo === 'quieto') lagrima = hacia(lagrima, GESTOS.calle.lagrima, (paso * 0.25) / TIEMPOS.seca);
 
-    // Un taco de la drácula, cerca: el respingo.
+    // Un taco del drácula, cerca: el respingo.
     const golpe = Number(taco?.getAttribute('opacity') ?? 0);
     if (golpe > 0.9 && tacoAntes <= 0.9 && t < caminaHasta && modo !== 'chillido' && t - respingoEn > 0.6) {
       respingoEn = t;

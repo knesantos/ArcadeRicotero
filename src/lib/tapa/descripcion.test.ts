@@ -42,51 +42,63 @@ function erroresDeSchema(instancia: unknown): readonly string[] {
   return (validar.errors ?? []).map((e) => `${e.instancePath} ${e.message ?? ''}`.trim());
 }
 
-/** El banco real con un solo ítem tocado. */
-function tocado(cambio: (item: { imagen: { descripcion?: string } }) => void): BancoCrudo {
+const RECORTES = LISTOS.flatMap((i) => i.imagen.encuadres.map((e) => ({ id: e.archivo, descripcion: e.descripcion ?? '' })));
+
+/** El banco real con un solo recorte tocado. */
+function tocado(cambio: (recorte: { descripcion?: string }) => void): BancoCrudo {
   const b = leer();
-  cambio(b.items[0] as unknown as { imagen: { descripcion?: string } });
+  cambio(b.items[0]!.imagen.encuadres[0] as { descripcion?: string });
   return b;
 }
 
-test('CTR-05 v2: el banco declara la version que trae la descripcion', () => {
-  assert.equal(CRUDO.contratoVersion, 2);
+/** Un ítem con la descripción de su primer recorte cambiada (o sacada). */
+function conDescripcion(base: ItemCrudo, descripcion: string | undefined): ItemCrudo {
+  const [primero, ...resto] = base.imagen.encuadres;
+  const { descripcion: _fuera, ...sin } = primero!;
+  return {
+    ...base,
+    imagen: { ...base.imagen, encuadres: [descripcion === undefined ? sin : { ...sin, descripcion }, ...resto] },
+  };
+}
+
+test('CTR-05 v3: el banco declara la version que trae los recortes', () => {
+  assert.equal(CRUDO.contratoVersion, 3);
 });
 
-test('todo item listo trae la descripcion de su recorte', () => {
-  const sin = LISTOS.filter((i) => (i.imagen.descripcion?.trim().length ?? 0) < DESCRIPCION_MIN).map((i) => i.id);
+test('todo recorte de un item listo trae su descripcion', () => {
+  const sin = RECORTES.filter((r) => r.descripcion.trim().length < DESCRIPCION_MIN).map((r) => r.id);
   assert.deepEqual(sin, [], `sin descripcion: ${sin.join(', ')}`);
 });
 
-test('ninguna descripcion nombra el disco ni usa una palabra del titulo de una opcion', () => {
-  const malas = LISTOS.flatMap((i) => {
-    const fugas = fugasDeDescripcion(i.imagen.descripcion ?? '', i.opciones.map((o) => o.texto));
-    return fugas.length ? [`${i.id}: ${fugas.join('; ')}`] : [];
+test('ninguna descripcion nombra un disco ni usa una palabra de un titulo', () => {
+  // Cualquiera de los diez puede salir como opcion: se mira contra todos (`D-115`).
+  const malas = RECORTES.flatMap((r) => {
+    const fugas = fugasDeDescripcion(r.descripcion, TITULOS_DE_DISCO);
+    return fugas.length ? [`${r.id}: ${fugas.join('; ')}`] : [];
   });
   assert.deepEqual(malas, []);
 });
 
 test('dos recortes no comparten descripcion: cada una describe el suyo', () => {
-  const todas = LISTOS.map((i) => i.imagen.descripcion);
-  assert.equal(new Set(todas).size, todas.length);
+  assert.equal(new Set(RECORTES.map((r) => r.descripcion)).size, RECORTES.length);
 });
 
 test('registro 3: las descripciones van sin exclamacion, sin suspensivos y sin pregunta', () => {
-  const malas = LISTOS.filter((i) => /[¡!¿?…]|\.\.\./.test(i.imagen.descripcion ?? '')).map((i) => i.id);
+  const malas = RECORTES.filter((r) => /[¡!¿?…]|\.\.\./.test(r.descripcion)).map((r) => r.id);
   assert.deepEqual(malas, []);
 });
 
 test('la descripcion viaja al navegador, y el alt la usa sin nombrar el disco', () => {
-  for (const item of cargarBanco(CRUDO)) {
-    const alt = PARTIDA.altRecorte(item.imagen.descripcion);
-    assert.ok(alt.includes(item.imagen.descripcion), `${item.id}: el alt no trae la descripcion`);
-    assert.deepEqual(fugasDeDescripcion(alt, item.opciones.map((o) => o.texto)), [], `${item.id}: el alt regala`);
+  for (const e of cargarBanco(CRUDO).flatMap((i) => i.imagen.encuadres)) {
+    const alt = PARTIDA.altRecorte(e.descripcion);
+    assert.ok(alt.includes(e.descripcion), `${e.ruta}: el alt no trae la descripcion`);
+    assert.deepEqual(fugasDeDescripcion(alt, TITULOS_DE_DISCO), [], `${e.ruta}: el alt regala`);
   }
 });
 
 test('la isla usa la descripcion como alt del recorte', () => {
   const fuente = readFileSync('src/scripts/partida-tapa.ts', 'utf-8');
-  assert.match(fuente, /\.alt = PARTIDA\.altRecorte\(item\.imagen\.descripcion\)/);
+  assert.match(fuente, /\.alt = PARTIDA\.altRecorte\(recorte\.descripcion\)/);
 });
 
 // ------------------------------------------------------------ las reglas, en rojo
@@ -117,31 +129,26 @@ test('en verde: la palabra de un disco que no es opcion del item no es fuga', ()
 
 test('en rojo: el build se cae si un item listo no trae descripcion', () => {
   const base = LISTOS[0]!;
-  const { descripcion: _fuera, ...imagen } = base.imagen;
-  assert.throws(() => verificarInvariantes([{ ...base, imagen } as ItemCrudo]), BancoInvalido);
-  assert.throws(
-    () => verificarInvariantes([{ ...base, imagen: { ...base.imagen, descripcion: 'Una tapa.' } }]),
-    BancoInvalido,
-  );
+  assert.throws(() => verificarInvariantes([conDescripcion(base, undefined)]), BancoInvalido);
+  assert.throws(() => verificarInvariantes([conDescripcion(base, 'Una tapa.')]), BancoInvalido);
 });
 
 test('en rojo: el build se cae si la descripcion regala la respuesta', () => {
   const base = LISTOS[0]!;
-  const regala = { ...base.imagen, descripcion: `El pedazo de arriba de la tapa de ${base.imagen.disco}, con letras.` };
-  assert.throws(() => verificarInvariantes([{ ...base, imagen: regala }]), /regala la respuesta/);
+  const regala = `El pedazo de arriba de la tapa de ${base.imagen.disco}, con letras.`;
+  assert.throws(() => verificarInvariantes([conDescripcion(base, regala)]), /regala la respuesta/);
 });
 
 test('un borrador puede no tener descripcion todavia', () => {
-  const base = LISTOS[0]!;
-  const { descripcion: _fuera, ...imagen } = base.imagen;
-  assert.doesNotThrow(() => verificarInvariantes([{ ...base, estado: 'borrador', imagen } as ItemCrudo]));
+  const borrador = { ...conDescripcion(LISTOS[0]!, undefined), estado: 'borrador' as const };
+  assert.doesNotThrow(() => verificarInvariantes([borrador]));
 });
 
 test('el schema, en verde con el banco real y en rojo sin descripcion, corta o con la version vieja', () => {
   assert.deepEqual(erroresDeSchema(CRUDO), []);
-  assert.ok(erroresDeSchema(tocado((i) => delete i.imagen.descripcion)).length > 0, 'acepto un listo sin descripcion');
-  assert.ok(erroresDeSchema(tocado((i) => (i.imagen.descripcion = 'Una tapa.'))).length > 0, 'acepto una de 9 letras');
-  assert.ok(erroresDeSchema({ ...CRUDO, contratoVersion: 1 }).length > 0, 'acepto contratoVersion 1');
+  assert.ok(erroresDeSchema(tocado((r) => delete r.descripcion)).length > 0, 'acepto un recorte sin descripcion');
+  assert.ok(erroresDeSchema(tocado((r) => (r.descripcion = 'Una tapa.'))).length > 0, 'acepto una de 9 letras');
+  assert.ok(erroresDeSchema({ ...CRUDO, contratoVersion: 2 }).length > 0, 'acepto contratoVersion 2');
 });
 
 test('los diez titulos del codigo son los diez del schema', () => {

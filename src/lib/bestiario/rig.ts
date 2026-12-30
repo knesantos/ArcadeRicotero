@@ -217,11 +217,11 @@ export const CIELO_VACA = {
 } as const;
 
 /* ------------------------------------------------------------------
-   La prisión de Barbazul y la drácula con tacones (`D-73`, octava vuelta)
+   La prisión de Barbazul y el drácula con tacones (`D-73`, octava vuelta)
    ------------------------------------------------------------------ */
 
 /**
- * Dónde gira cada pieza de la drácula, en coordenadas de títere: el (0, 0) es el piso entre los
+ * Dónde gira cada pieza del drácula, en coordenadas de títere: el (0, 0) es el piso entre los
  * dos tacos, y arriba es negativo. Lo dibuja `arte-prision.ts` y lo mueve la isla.
  */
 export const DRACULA_ARMADO = {
@@ -293,7 +293,7 @@ export const BANDERAS: ReadonlyArray<{ poligono: ReadonlyArray<readonly [number,
 export const deLaTapa = ([x, y]: readonly [number, number]): [number, number] => [PRISION.tapa.x + x * PRISION.tapa.escala, PRISION.tapa.y + y * PRISION.tapa.escala];
 
 /**
- * La drácula: dónde arranca (y dónde queda quieta con movimiento reducido), el piso por donde
+ * El drácula: dónde arranca (y dónde queda quieto con movimiento reducido), el piso por donde
  * camina, de dónde a dónde, y de qué tamaño va.
  */
 export const DRACULA = { x: 380, piso: 624, desde: 296, hasta: 590, escala: 0.8 } as const;
@@ -317,7 +317,7 @@ export const BARBAZUL_ARMADO = {
   barba: [0, -510],
   /**
    * Los ojos: el centro de cada uno y el tamaño del blanco. Las pupilas no están impresas: las
-   * dibuja la página y las mueve la isla, porque miran a la drácula cuando pasa.
+   * dibuja la página y las mueve la isla, porque miran al drácula cuando pasa.
    */
   ojos: [
     { centro: [-23.8, -555], radio: [12, 5.5] },

@@ -2708,7 +2708,7 @@
         },
         {
           "etiqueta": "Duración",
-          "valor": "4:04 según RES-20; 4:02 según Wikipedia, con grabación fechada en 1984 — diferencia menor",
+          "valor": "4:04 según el artículo del disco; 4:02 según Wikipedia, con grabación fechada en 1984 — diferencia menor",
           "rotulo": "hecho",
           "fuente": "RES-20 (INV-20); RES-48 (INV-48)"
         },
@@ -2727,7 +2727,7 @@
       ],
       "cuerpo": [
         {
-          "texto": "Criminal Mambo es la pista 11 de las 12 que tiene [[gulp|Gulp!]] (1985), firmada como casi todo el cancionero por el dúo [[indio-solari|Indio Solari]]–[[skay-beilinson|Skay Beilinson]]. RES-20 le da 4:04 de duración; una fuente externa anota 4:02 y ubica la grabación en 1984 — diferencia menor, no bloqueante.",
+          "texto": "Criminal Mambo es la pista 11 de las 12 que tiene [[gulp|Gulp!]] (1985), firmada como casi todo el cancionero por el dúo [[indio-solari|Indio Solari]]–[[skay-beilinson|Skay Beilinson]]. El artículo del disco le da 4:04 de duración; una fuente externa anota 4:02 y ubica la grabación en 1984 — diferencia menor, no bloqueante.",
           "rotulo": "hecho",
           "fuente": "RES-20 (INV-20); RES-48 (INV-48)",
           "quien": null
@@ -3035,7 +3035,7 @@
           "etiqueta": "Leyenda de título",
           "valor": "Variante \"Perra dinamita\" entre fans, sin fuente independiente que la sostenga",
           "rotulo": "leyenda",
-          "fuente": "RES-48 (INV-48)"
+          "fuente": null
         }
       ],
       "cuerpo": [
@@ -3066,7 +3066,7 @@
         {
           "texto": "Entre fans circula una variante del título, «Perra dinamita». Se buscó de nuevo una fuente independiente que la sostenga y no apareció ninguna — no se confirma ni se descarta: queda anotada como leyenda sin fuente identificable.",
           "rotulo": "leyenda",
-          "fuente": "RES-48 (INV-48)",
+          "fuente": null,
           "quien": null
         },
         {

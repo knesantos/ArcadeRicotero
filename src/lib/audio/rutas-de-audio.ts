@@ -39,7 +39,20 @@ export const PUERTA_DE_ETIQUETA = '/suena';
 
 /** La url que va en el `src` de un `<audio>`. Lo que no vive en `/audio/` sale como entró. */
 export function paraEtiqueta(url: string): string {
-  return url.startsWith('/audio/') ? PUERTA_DE_ETIQUETA + url.slice('/audio'.length) : url;
+  return !cerrada && url.startsWith('/audio/') ? PUERTA_DE_ETIQUETA + url.slice('/audio'.length) : url;
+}
+
+/** `true` si la puerta falló en esta visita: el Worker sin cupo diario, por ejemplo. */
+let cerrada = false;
+
+/**
+ * Se le pone a cada `<audio>` que entra por la puerta. Si con señal un archivo no carga, lo que
+ * sigue sonando en esta visita va directo a `/audio/`, que no tiene tope. Se pierde ese intento.
+ */
+export function cuidarPuerta(el: HTMLAudioElement): void {
+  el.addEventListener('error', () => {
+    if (el.src.includes(`${PUERTA_DE_ETIQUETA}/`) && navigator.onLine) cerrada = true;
+  });
 }
 
 /** El recorte de una bestia. Existe solo para las de `bestiario-sincro.json`. */
@@ -61,4 +74,12 @@ export function urlDeFragmento(slug: string): string {
  */
 export function urlDeTema(slug: string): string {
   return `${CARPETA_TEMAS}/${slug}.mp3`;
+}
+
+/** Dónde viven los temas separados en batería, bajo, guitarra y voz (`D-121`). */
+export const CARPETA_PISTAS = '/audio/pistas';
+
+/** Una pista separada. Existe solo para los temas de `pistas-tema.json`. */
+export function urlDePista(slug: string, pista: string): string {
+  return `${CARPETA_PISTAS}/${slug}.${pista}.mp3`;
 }

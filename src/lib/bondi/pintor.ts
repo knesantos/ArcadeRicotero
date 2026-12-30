@@ -28,6 +28,7 @@ import {
   TILE,
   cajaDe,
   faseDelRayo,
+  vientoEn,
   pielDe,
   type Bicho,
   type Clima,
@@ -164,15 +165,20 @@ export function armarTaller(paleta: Paleta, fabrica: Fabrica, carteles: Carteles
 
 // ---- El cielo --------------------------------------------------------------------------
 
-/** Llueve en dos de los cinco climas. En los otros tres el cielo está abierto. */
+/** Llueve en dos de los siete climas. En los otros el cielo está abierto. */
 function llueve(clima: Clima): boolean {
   return clima === 'chaparron' || clima === 'tormenta';
+}
+
+/** Los dos climas con el sol asomando: el último barrio y la costanera. */
+function aclara(clima: Clima): boolean {
+  return clima === 'amanecer' || clima === 'viento';
 }
 
 export function pintarCielo(o: Obra, ancho: number, clima: Clima): void {
   const { t } = o;
   const bandas: readonly (readonly [Tinta, number])[] =
-    clima === 'amanecer'
+    aclara(clima)
       ? [
           ['alba-1', 0],
           ['alba-2', 40],
@@ -195,22 +201,31 @@ export function pintarCielo(o: Obra, ancho: number, clima: Clima): void {
     }
   }
 
-  const cuantas: Readonly<Record<Clima, number>> = { noche: 0.5, chaparron: 0.12, tormenta: 0, madrugada: 0.3, amanecer: 0.1 };
+  const cuantas: Readonly<Record<Clima, number>> = {
+    noche: 0.5,
+    chaparron: 0.12,
+    tormenta: 0,
+    // Sin una luz prendida en el barrio, es la única vez que se ven todas.
+    apagon: 0.9,
+    madrugada: 0.3,
+    amanecer: 0.1,
+    viento: 0.06,
+  };
   const estrellas = Math.round(ancho * cuantas[clima]);
   // Al amanecer quedan las de arriba, las últimas en apagarse.
-  const hasta = clima === 'amanecer' ? 34 : 112;
+  const hasta = aclara(clima) ? 34 : 112;
   for (let i = 0; i < estrellas; i++) {
     const x = Math.floor(azar(i, 11) * ancho);
     const y = Math.floor(azar(i, 12) * hasta);
     const r = azar(i, 13);
-    t(r > 0.7 ? 'estrella' : clima === 'amanecer' ? 'alba-2' : 'noche-4', x, y, 1, 1);
+    t(r > 0.7 ? 'estrella' : aclara(clima) ? 'alba-2' : 'noche-4', x, y, 1, 1);
     if (r > 0.94) {
       t('estrella', x - 1, y, 3, 1);
       t('estrella', x, y - 1, 1, 3);
     }
   }
 
-  if (clima === 'amanecer') {
+  if (aclara(clima)) {
     // El sol todavía no salió: asoma atrás de los edificios y raya el cielo de al lado.
     const cx = Math.floor(ancho * 0.66);
     const cy = 126;
@@ -229,7 +244,7 @@ export function pintarCielo(o: Obra, ancho: number, clima: Clima): void {
       t('alba-2', x + 6, y - 2, largo - 16, 2);
       t('alba-4', x + 3, y + 3, largo - 8, 1);
     }
-  } else if (clima !== 'tormenta') {
+  } else if (clima !== 'tormenta' && clima !== 'apagon') {
     const baja = clima === 'madrugada';
     const cx = Math.floor(ancho * (baja ? 0.2 : 0.74));
     const cy = clima === 'noche' ? 30 : baja ? 58 : 36;
@@ -288,7 +303,24 @@ export function pintarCielo(o: Obra, ancho: number, clima: Clima): void {
 /** El ancho de la tira del fondo: se repite, así que el último edificio cierra justo. */
 const ANCHO_LEJOS = 256;
 
-function pintarLejos(o: Obra, capa: 0 | 1): void {
+/** La costanera no tiene edificios atrás: tiene el mar, y el murallón que lo ataja. */
+function pintarMarDeLejos(o: Obra, capa: 0 | 1): void {
+  const { t } = o;
+  if (capa === 0) {
+    t('mar', 0, 112, ANCHO_LEJOS, ALTO - 112);
+    t('alba-4', 0, 112, ANCHO_LEJOS, 1);
+    for (let y = 115; y < 140; y += 5) t('mar-sombra', 0, y, ANCHO_LEJOS, 2);
+    for (let i = 0; i < 34; i++) t(i % 4 === 0 ? 'sol-luz' : 'mar-luz', Math.floor(azar(i, 81) * (ANCHO_LEJOS - 5)), 114 + Math.floor(azar(i, 82) * 22), 2 + (i % 3), 1);
+    return;
+  }
+  t('tinta', 0, 131, ANCHO_LEJOS, 1);
+  t('revoque-luz', 0, 132, ANCHO_LEJOS, 2);
+  t('revoque', 0, 134, ANCHO_LEJOS, ALTO - 134);
+  for (let x = 12; x < ANCHO_LEJOS; x += 32) t('revoque-sombra', x, 134, 1, 10);
+}
+
+function pintarLejos(o: Obra, capa: 0 | 1, clima: Clima): void {
+  if (clima === 'viento') return pintarMarDeLejos(o, capa);
   const { t } = o;
   const base = capa === 0 ? 134 : 152;
   const tinta: Tinta = capa === 0 ? 'lejos-1' : 'lejos-2';
@@ -302,7 +334,7 @@ function pintarLejos(o: Obra, capa: 0 | 1): void {
     for (let wy = y + 4; wy < base - 5; wy += 7) {
       for (let wx = x + 3; wx < x + w - 3; wx += 5) {
         const r = azar(wx * 31 + wy, i + capa * 100);
-        if (r < 0.1) t(r < 0.02 ? 'ventana-fria' : capa === 0 ? 'ambar' : 'ventana', wx, wy, 2, 2);
+        if (r < 0.1 && clima !== 'apagon') t(r < 0.02 ? 'ventana-fria' : capa === 0 ? 'ambar' : 'ventana', wx, wy, 2, 2);
       }
     }
     const r = azar(i, 9 + capa);
@@ -333,6 +365,8 @@ const ANCHO_FACHADA: Readonly<Record<string, number>> = {
   baldio: 112,
   verduleria: 112,
   obra: 128,
+  // Nada: el cielo abierto que se ve desde una terraza, o el mar desde la costanera.
+  cielo: 128,
 };
 
 function ventana(o: Obra, x: number, y: number, w: number, h: number, prendida: boolean, reja: boolean): void {
@@ -745,6 +779,8 @@ function pintarFachada(o: Obra, f: Fachada): void {
       return verduleria(o, f.x, f.semilla);
     case 'obra':
       return obraEnConstruccion(o, f.x, f.semilla);
+    case 'cielo':
+      return;
     default:
       return baldio(o, f.x, f.semilla, f.ancho);
   }
@@ -811,6 +847,7 @@ function pintarPiso(o: Obra, n: Nivel, col: number, fila: number, ch: string): v
 
 function pintarPozo(o: Obra, n: Nivel, col: number): void {
   const { t } = o;
+  // Entre terraza y terraza no hay obra: hay un pasillo, y se ve oscuro hasta abajo.
   const x = col * TILE;
   t('tinta', x, SUELO, TILE, ALTO - SUELO);
   t('noche-1', x, SUELO + 6, TILE, 10);
@@ -1018,15 +1055,81 @@ function pintarCornisa(o: Obra, x: number, y: number, largo: number): void {
   for (let dx = x + 4; dx < x + w - 4; dx += 4) t('revoque', dx, y + 6, 2, 2);
 }
 
+/** Un cuerpo de casa visto de canto: la membrana arriba, el ladrillo de la medianera abajo. */
+function pintarTerraza(o: Obra, n: Nivel, col: number, fila: number): void {
+  const { t } = o;
+  const x = col * TILE;
+  const y = fila * TILE;
+  t('ladrillo-sombra', x, y, TILE, TILE);
+  for (let i = 0; i < 4; i++) {
+    for (let fx = (i % 2) * 4 - 4; fx < TILE; fx += 8) {
+      if (azar(x + fx, y + i) < 0.42) continue;
+      const ix = Math.max(0, fx);
+      t('ladrillo', x + ix, y + i * 4, Math.min(TILE, fx + 7) - ix, 3);
+    }
+  }
+  // Una ventanita de baño, cada tanto.
+  if (azar(col, fila * 3) > 0.93 && pielDe(n, col, fila - 1) === 'L') {
+    t('tinta', x + 3, y + 3, 10, 9);
+    t('ambar', x + 4, y + 4, 8, 7);
+    t('tinta', x + 7, y + 4, 1, 7);
+  }
+  if (pielDe(n, col - 1, fila) !== 'L') t('tinta', x, y, 1, TILE);
+  if (pielDe(n, col + 1, fila) !== 'L') t('tinta', x + TILE - 1, y, 1, TILE);
+  if (pielDe(n, col, fila - 1) === 'L') return;
+  t('tinta', x, y, TILE, 6);
+  t('chapa', x, y, TILE, 4);
+  t('chapa-luz', x, y, TILE, 1);
+  if (col % 2 === 0) t('chapa-sombra', x, y + 1, 1, 3);
+}
+
+/** El tanque de agua, de fibrocemento, sobre sus dos patas de ladrillo. */
+function pintarTanque(o: Obra, x: number, y: number, w: number, h: number): void {
+  const { t } = o;
+  t('tinta', x, y, w, h);
+  t('gris-sombra', x + 1, y + 1, w - 2, h - 6);
+  t('gris', x + 2, y + 1, w - 10, h - 6);
+  t('blanco', x + 4, y + 4, 2, h - 12);
+  t('tinta', x, y + 4, w, 1);
+  t('gris', x + 1, y + 1, w - 2, 3);
+  t('blanco', x + 1, y + 1, w - 2, 1);
+  for (const px of [x + 3, x + w - 9]) t('ladrillo', px, y + h - 5, 6, 5);
+}
+
+/** La soga con la ropa: rebota como un toldo. La sábana es la que devuelve. */
+function pintarSoga(o: Obra, x: number, y: number, largo: number, semilla: number): void {
+  const { t } = o;
+  const w = largo * TILE;
+  t('tinta', x - 2, y - 4, 2, 10);
+  t('tinta', x + w, y - 4, 2, 10);
+  t('blanco', x - 1, y, w + 2, 1);
+  t('tinta', x, y + 1, w, 1);
+  const ropa: readonly Tinta[] = ['blanco', 'celeste', 'rojo', 'cal', 'amarillo', 'jean-luz'];
+  for (let i = 0; i < largo; i++) {
+    const px = x + i * TILE + 1;
+    const color = ropa[Math.floor(azar(semilla, i + 70) * ropa.length)]!;
+    const alto = 9 + Math.floor(azar(semilla + i, 71) * 5);
+    t('tinta', px, y + 1, 14, alto + 1);
+    t(color, px + 1, y + 2, 12, alto - 1);
+    // Una remera de cada dos: se le van las mangas.
+    if (i % 2 === 1) {
+      t('tinta', px, y + 6, 3, alto - 4);
+      t('tinta', px + 11, y + 6, 3, alto - 4);
+    }
+    t('madera-luz', px + 2, y - 1, 1, 3);
+    t('madera-luz', px + 11, y - 1, 1, 3);
+  }
+}
+
 // ---- Lo que adorna la cuadra -----------------------------------------------------------
 
-function pintarFarol(o: Obra, cx: number, base: number): void {
+function pintarFarol(o: Obra, cx: number, base: number, prendido: boolean): void {
   const { t, pincel } = o;
   const alto = 92;
   const y = base - alto;
   // El cono de luz, en tres escalones.
   const lx = cx + 11;
-  for (let paso = 0; paso < 3; paso++) {
+  for (let paso = 0; prendido && paso < 3; paso++) {
     pincel.globalAlpha = 0.07;
     for (let dy = 6; dy < alto; dy += 2) {
       const medio = 3 + Math.floor((dy * (10 + paso * 9)) / alto);
@@ -1034,7 +1137,7 @@ function pintarFarol(o: Obra, cx: number, base: number): void {
     }
   }
   pincel.globalAlpha = 0.22;
-  t('sodio-luz', lx - 26, base, 52, 2);
+  if (prendido) t('sodio-luz', lx - 26, base, 52, 2);
   pincel.globalAlpha = 1;
   // El poste.
   t('tinta', cx - 2, base - 8, 5, 8);
@@ -1046,8 +1149,17 @@ function pintarFarol(o: Obra, cx: number, base: number): void {
   t('gris', cx - 1, y, 11, 1);
   t('tinta', cx + 6, y + 1, 11, 4);
   t('chapa-sombra', cx + 7, y + 1, 9, 2);
-  t('sodio-luz', cx + 8, y + 3, 7, 2);
-  t('sodio', cx + 7, y + 5, 9, 1);
+  t(prendido ? 'sodio-luz' : 'gris-sombra', cx + 8, y + 3, 7, 2);
+  t(prendido ? 'sodio' : 'tinta', cx + 7, y + 5, 9, 1);
+}
+
+/** La antena de la tele, torcida por el viento de la semana pasada. */
+function pintarAntena(o: Obra, cx: number, base: number): void {
+  const { t } = o;
+  t('gris-sombra', cx, base - 40, 1, 40);
+  t('gris', cx - 9, base - 38, 19, 1);
+  for (const [dx, medio] of [[-8, 5], [-3, 4], [2, 3], [7, 2]] as const) t('gris', cx + dx, base - 38 - medio, 1, medio * 2 + 1);
+  t('gris-sombra', cx - 3, base - 1, 7, 1);
 }
 
 function pintarArbol(o: Obra, cx: number, base: number): void {
@@ -1138,10 +1250,25 @@ function pintarPoste(o: Obra, cx: number, base: number, final: boolean): void {
 /** El ancho de cada hoja de cuadra. El nivel entero no entra en un canvas de teléfono viejo. */
 export const ANCHO_TRAMO = 256;
 
+/** La paleta de un barrio sin luz: las mismas fachadas, con cada tinta de lamparita apagada. */
+function sinLuz(paleta: Paleta): Paleta {
+  return {
+    ...paleta,
+    ambar: paleta['noche-2'],
+    'ambar-luz': paleta['noche-3'],
+    ventana: paleta['noche-3'],
+    'ventana-fria': paleta['noche-3'],
+    interior: paleta['noche-2'],
+    sodio: paleta['gris-sombra'],
+    'sodio-luz': paleta['gris-sombra'],
+  };
+}
+
 function pintarTramo(o: Obra, n: Nivel, fachadas: readonly Fachada[], indice: number): void {
   const x0 = indice * ANCHO_TRAMO;
   const x1 = x0 + ANCHO_TRAMO;
-  for (const f of fachadas) if (f.x < x1 + 24 && f.x + f.ancho > x0 - 24) pintarFachada(o, f);
+  const deFachada = n.clima === 'apagon' ? obraEn(o.pincel, sinLuz(o.paleta), o.carteles, x0) : o;
+  for (const f of fachadas) if (f.x < x1 + 24 && f.x + f.ancho > x0 - 24) pintarFachada(deFachada, f);
 
   const c0 = Math.floor(x0 / TILE) - 7;
   const c1 = Math.floor(x1 / TILE) + 1;
@@ -1158,7 +1285,8 @@ function pintarTramo(o: Obra, n: Nivel, fachadas: readonly Fachada[], indice: nu
   }
 
   // Lo que se pisa por arriba: de atrás para adelante.
-  for (let fila = 0; fila < FILAS - 2; fila++) {
+  // (Las terrazas bajan hasta el borde de la pantalla: por eso acá van todas las filas.)
+  for (let fila = 0; fila < FILAS; fila++) {
     for (let col = Math.max(0, c0); col <= Math.min(n.columnas - 1, c1); col++) {
       const ch = pielDe(n, col, fila);
       const x = col * TILE;
@@ -1166,6 +1294,13 @@ function pintarTramo(o: Obra, n: Nivel, fachadas: readonly Fachada[], indice: nu
       const primero = pielDe(n, col - 1, fila) !== ch;
       if (ch === 'X') pintarCajon(o, x, y);
       else if (ch === 'A') pintarAire(o, x, y);
+      else if (ch === 'L') pintarTerraza(o, n, col, fila);
+      else if (ch === 'S' && primero) pintarSoga(o, x, y, largoDeLaTira(n, col, fila, 'S'), col);
+      else if (ch === 'Q' && primero && pielDe(n, col, fila - 1) !== 'Q') {
+        let alto = 0;
+        while (pielDe(n, col, fila + alto) === 'Q') alto++;
+        pintarTanque(o, x, y, largoDeLaTira(n, col, fila, 'Q') * TILE, alto * TILE);
+      }
       else if (ch === 'T' && primero) pintarToldo(o, x, y, largoDeLaTira(n, col, fila, 'T'), col);
       else if (ch === 'B' && primero) pintarBalcon(o, x, y, largoDeLaTira(n, col, fila, 'B'));
       else if (ch === 'P' && primero) pintarRefugio(o, x, y, largoDeLaTira(n, col, fila, 'P'));
@@ -1183,7 +1318,8 @@ function pintarTramo(o: Obra, n: Nivel, fachadas: readonly Fachada[], indice: nu
 
   for (const d of n.decorados) {
     if (d.cx < x0 - 48 || d.cx > x1 + 48) continue;
-    if (d.tipo === 'farol') pintarFarol(o, d.cx, d.base);
+    if (d.tipo === 'farol') pintarFarol(o, d.cx, d.base, n.clima !== 'apagon');
+    else if (d.tipo === 'antena') pintarAntena(o, d.cx, d.base);
     else if (d.tipo === 'arbol') pintarArbol(o, d.cx, d.base);
     else if (d.tipo === 'tacho') pintarTacho(o, d.cx, d.base);
     else if (d.tipo === 'cabina') pintarCabina(o, d.cx, d.base);
@@ -1373,7 +1509,7 @@ export function armarEscena(taller: Taller, nivel: Nivel, ancho: number): Escena
   pintarCielo(obraEn(cielo.pincel, paleta, carteles), ancho, nivel.clima);
   const lejos = [0, 1].map((capa) => {
     const hoja = fabrica(ANCHO_LEJOS, ALTO);
-    pintarLejos(obraEn(hoja.pincel, paleta, carteles), capa as 0 | 1);
+    pintarLejos(obraEn(hoja.pincel, paleta, carteles), capa as 0 | 1, nivel.clima);
     return hoja;
   }) as [Hoja, Hoja];
   return { nivel, ancho, cielo, lejos, fachadas: repartirFachadas(nivel), tramos: [] };
@@ -1502,7 +1638,7 @@ function pintarBicho(o: Obra, taller: Taller, m: Mundo, b: Bicho, cam: number, q
       if (fase === 0) break;
       const col = Math.floor((b.x + w / 2) / TILE);
       let fila = 0;
-      while (fila < FILAS && !'#~%XVU'.includes(pielDe(m.nivel, col, fila))) fila++;
+      while (fila < FILAS && !'#~%XVULQ'.includes(pielDe(m.nivel, col, fila))) fila++;
       const piso = fila * TILE;
       const cx = Math.round(b.x + w / 2) - cam;
       if (fase === 1) {
@@ -1584,6 +1720,98 @@ function pintarLluvia(o: Obra, clima: Clima, ancho: number, cuadro: number, cam:
   pincel.globalAlpha = 1;
 }
 
+/** Cada luz que queda en el apagón: dónde está y hasta dónde llega. */
+interface Luz {
+  readonly x: number;
+  readonly y: number;
+  readonly r: number;
+}
+
+/**
+ * El apagón: todo oscuro menos lo que está cerca del Zumba, de un fueguito o del bondi.
+ *
+ * No hay ni un degradado: son dos capas de tinta plana con alfa, recortadas en renglones de
+ * cuatro pixeles, así que el borde de la luz baja en dos escalones. Lo de afuera no desaparece:
+ * queda en silueta, que es lo que deja saltar un pozo sin adivinar.
+ */
+function pintarOscuridad(o: Obra, m: Mundo, ancho: number, cam: number, quieto: boolean): void {
+  const { t, pincel } = o;
+  const z = m.zumba;
+  const tiembla = quieto ? 0 : Math.floor(m.cuadro / 9) % 3 === 0 ? 2 : 0;
+  const luces: Luz[] = [{ x: z.x + ANCHO_ZUMBA / 2 - cam, y: z.y + 8, r: z.gualicho > 0 ? 74 : 54 }];
+  for (const b of m.bichos) if (b.tipo === 'linyera') luces.push({ x: b.x + 8 - cam, y: b.y + 4, r: (b.estado === 1 ? 46 : 26) + tiembla });
+  const piso = m.nivel.pisoBondi;
+  luces.push({ x: m.bondi.x + 34 - cam, y: piso - 30, r: 46 }, { x: m.bondi.x + 92 - cam, y: piso - 30, r: 52 });
+  for (const [suma, alfa] of [[0, 0.46], [16, 0.62]] as const) {
+    pincel.globalAlpha = alfa;
+    for (let y = 0; y < ALTO; y += 4) {
+      const claros: [number, number][] = [];
+      for (const l of luces) {
+        const dy = y + 2 - l.y;
+        const r = l.r + suma;
+        if (Math.abs(dy) >= r) continue;
+        const medio = Math.round(Math.sqrt(r * r - dy * dy) / 2) * 2;
+        if (l.x + medio > 0 && l.x - medio < ancho) claros.push([Math.round(l.x) - medio, Math.round(l.x) + medio]);
+      }
+      claros.sort((a, b) => a[0] - b[0]);
+      let x = 0;
+      for (const [desde, hasta] of claros) {
+        if (desde > x) t('noche-1', x, y, desde - x, 4);
+        x = Math.max(x, hasta);
+      }
+      if (x < ancho) t('noche-1', x, y, ancho - x, 4);
+    }
+  }
+  pincel.globalAlpha = 1;
+  // Lo que se ve igual en lo oscuro: los ojos de los bichos, el filo del vidrio y los naipes.
+  for (const b of m.bichos) {
+    if (!b.vivo || b.x - cam < -20 || b.x - cam > ancho + 20) continue;
+    const [w] = cajaDe(b.tipo);
+    const x = b.x - cam;
+    if (b.tipo === 'rata' || b.tipo === 'perro') {
+      const cara = b.vx > 0 ? x + w - 3 : x + 1;
+      const alto = b.tipo === 'rata' ? 1 : 2;
+      t(b.tipo === 'rata' ? 'rojo-luz' : 'amarillo', cara, b.y + alto, 1, 1);
+      t(b.tipo === 'rata' ? 'rojo-luz' : 'amarillo', cara + 2, b.y + alto, 1, 1);
+    } else if (b.tipo === 'vidrios') {
+      t('ventana-fria', x + 2, b.y, 1, 1);
+      t('blanco', x + 7, b.y - 1, 1, 1);
+    } else if (b.tipo === 'naipe') {
+      t('estrella', x + 4, b.y + 2, 2, 7);
+      t('estrella', x + 1, b.y + 5, 8, 1);
+    } else if (b.tipo === 'birra' || b.tipo === 'faso' || b.tipo === 'gualicho') {
+      t(b.tipo === 'gualicho' ? 'violeta-luz' : 'ambar-luz', x + Math.floor(w / 2), b.y + 3, 1, 2);
+    }
+  }
+}
+
+/** El viento de la costanera: primero pasan dos papeles, después la ráfaga raya el aire. */
+function pintarViento(o: Obra, m: Mundo, ancho: number, cam: number): void {
+  const { t, pincel } = o;
+  const { fase, sentido } = vientoEn(m.nivel.clima, m.cuadro);
+  if (fase === 0) return;
+  const largo = ancho + 80;
+  const vuelta = (x: number): number => (((Math.floor(x) % largo) + largo) % largo) - 40;
+  const vel = fase === 1 ? 1.6 : 4.6;
+  if (fase === 2) {
+    pincel.globalAlpha = 0.5;
+    const rayas = Math.round(ancho / 14);
+    for (let i = 0; i < rayas; i++) {
+      const x = vuelta(azar(i, 61) * largo + sentido * m.cuadro * (vel + azar(i, 63) * 2) - cam * 0.6);
+      t('blanco', x, 14 + Math.floor(azar(i, 62) * 124), 10 + Math.floor(azar(i, 64) * 16), 1);
+    }
+    pincel.globalAlpha = 1;
+  }
+  const papeles = fase === 1 ? 4 : 9;
+  for (let i = 0; i < papeles; i++) {
+    const x = vuelta(azar(i, 65) * largo + sentido * m.cuadro * (vel + azar(i, 66)) - cam * 0.8);
+    const y = 40 + Math.floor(azar(i, 67) * 92) + Math.round(Math.sin(m.cuadro * 0.13 + i * 2) * 5);
+    const parado = Math.floor(m.cuadro / 5 + i) % 2 === 0;
+    t('tinta', x - 1, y - 1, parado ? 4 : 6, parado ? 6 : 4);
+    t(i % 3 === 0 ? 'hoja-luz' : 'blanco', x, y, parado ? 2 : 4, parado ? 4 : 2);
+  }
+}
+
 /** Pinta un cuadro entero. `camX` es el borde izquierdo de la pantalla, en px del nivel. */
 export function pintarCuadro(pincel: Pincel, taller: Taller, escena: Escena, m: Mundo, camX: number, extras: Extras): void {
   const o = obraEn(pincel, taller.paleta, taller.carteles);
@@ -1624,6 +1852,9 @@ export function pintarCuadro(pincel: Pincel, taller: Taller, escena: Escena, m: 
   }
 
   for (const b of visibles) if (b.tipo === 'rayo') pintarBicho(o, taller, m, b, cam, extras.quieto);
+
+  if (m.nivel.clima === 'apagon') pintarOscuridad(o, m, ancho, cam, extras.quieto);
+  if (m.nivel.clima === 'viento') pintarViento(o, m, ancho, cam);
 
   for (const ch of extras.chispas) {
     const x = Math.round(ch.x) - cam;

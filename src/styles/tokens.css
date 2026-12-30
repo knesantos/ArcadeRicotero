@@ -251,10 +251,10 @@
   --bestia-vaca-rosa: #efafd3; /* el muneco, donde le da la luz: la ubre y el hocico */
   --bestia-vaca-rosa-honda: #d082aa; /* el muneco en la sombra */
   --bestia-vaca-celeste: #b9b5e8; /* el antifaz del muneco: la pantalla de la tele */
-  /* Octava vuelta (D-73): la drácula con tacones y la prision de Barbazul, tallados como la
+  /* Octava vuelta (D-73): el drácula con tacones y la prision de Barbazul, tallados como la
      gente de la tapa de *Oktubre* (`grabado.ts`). La plancha es `--fondo` (la tapa mide #111211),
      el rojo de las banderas es `--disco-oktubre-tinta`, y el gris que Rocambole conto que agrego
-     es `--disco-oktubre-apoyo`: con el se tallan los planos de atras, para que la drácula se
+     es `--disco-oktubre-apoyo`: con el se tallan los planos de atras, para que el drácula se
      despegue de la pared. Aca se mide el blanco de la gente tallada, en las caras del frente.
      Ninguno escribe texto: no entran al test AA. Faltan en el lienzo (T-435). */
   --bestia-dracula-papel: #e8eadd; /* el blanco de las caras talladas del frente de Oktubre */
@@ -2139,7 +2139,7 @@
      - la cuenta: lo que tarda un número en llegar a su valor cuando suma (el puntaje, el
        reloj del resultado). La lee la isla; sube en escalones, no en un deslizamiento. */
   --duracion-golpe: 400ms;
-  --duracion-creditos: 7s; /* lo que tardan en subir los creditos del final de Skayboy y Poligirl: medio segundo por renglon */
+  --duracion-creditos: 10s; /* lo que tardan en subir los creditos del final de Skayboy y Poligirl: medio segundo por renglon */
   --duracion-inercia: 900ms;
   --duracion-cuenta: 600ms;
   /* INFORMACION, no movimiento (como `--pausa-eleccion`): lo que espera el audio nuevo despues
@@ -2439,6 +2439,141 @@
   --bn-mar-sombra: #142a4d;
   --bn-mar-luz: #6fa3c9;
   --bn-niebla: #4a5088; /* la madrugada, después de la tormenta */
+
+  /* ------------------------------------------------------------------
+     El hotel de "Un pacman en el Savoy" (`D-119`): las tintas del área de juego. Prefijo `--sv-`,
+     y son de ese juego y de nadie más: lo que pasa adentro del tubo es pixel (`D-41`).
+
+     El hall sale de la tapa de *¡Bang! ¡Bang!… Estás liquidado*: la pared violeta manchada, el
+     marco colorado del cuadro y el ocre de la gorra, mirados sobre `public/tapas/`. El resto
+     se eligió a ojo alrededor de eso: no está medido en ninguna tapa y no dice estarlo. La isla
+     las lee con `getComputedStyle` y `savoy/tintas.ts` lleva la lista.
+     ------------------------------------------------------------------ */
+  --sv-papel-hall: #3f2a55; /* la pared de la tapa */
+  --sv-mota-hall: #5d4478;
+  --sv-borde-hall: #d9532c; /* el marco del cuadro */
+  --sv-suelo-hall: #120b18;
+  --sv-raya-hall: #1d1326;
+  --sv-papel-salon: #541f33;
+  --sv-mota-salon: #7a3349;
+  --sv-borde-salon: #e5a83f;
+  --sv-suelo-salon: #17090f;
+  --sv-raya-salon: #261019;
+  --sv-papel-cocina: #1d474d;
+  --sv-mota-cocina: #2e6a72;
+  --sv-borde-cocina: #ece4cf;
+  --sv-suelo-cocina: #0a1416;
+  --sv-raya-cocina: #122326;
+  --sv-papel-casino: #17492f;
+  --sv-mota-casino: #286b47;
+  --sv-borde-casino: #d8b13a;
+  --sv-suelo-casino: #07130c;
+  --sv-raya-casino: #0f2217;
+  --sv-papel-habitaciones: #2a3769;
+  --sv-mota-habitaciones: #415294;
+  --sv-borde-habitaciones: #d58abb;
+  --sv-suelo-habitaciones: #0a0d1b;
+  --sv-raya-habitaciones: #13182e;
+  --sv-papel-galeria: #553c1b;
+  --sv-mota-galeria: #7c5a2c;
+  --sv-borde-galeria: #ef7a45;
+  --sv-suelo-galeria: #140e07;
+  --sv-raya-galeria: #231a0e;
+  --sv-papel-azotea: #2b3040;
+  --sv-mota-azotea: #454d64;
+  --sv-borde-azotea: #93b9de;
+  --sv-suelo-azotea: #090b12;
+  --sv-raya-azotea: #131722;
+  --sv-pac: #ffd23c;
+  --sv-pac-sombra: #dc9c1e;
+  --sv-gorra: #a8712d; /* la gorra del de la tapa */
+  --sv-gorra-luz: #d29c4b;
+  --sv-gorra-sombra: #6c451c;
+  --sv-ricota: #f8f0da;
+  --sv-ricota-sombra: #cdb98b;
+  --sv-vidrio: #f6f8f4;
+  --sv-iris: #2b9ed2;
+  --sv-iris-luz: #97e0f5;
+  --sv-sermon: #e5372d;
+  --sv-sermon-sombra: #9d1f20;
+  --sv-ladrido: #f78cb4;
+  --sv-ladrido-sombra: #b8527c;
+  --sv-rayo: #45cfe3;
+  --sv-rayo-sombra: #1f8499;
+  --sv-risa: #f4923a;
+  --sv-risa-sombra: #ae5c1c;
+  --sv-rubia: #ffe588;
+  --sv-rubia-sombra: #d8b03a;
+  --sv-susto: #4148dc;
+  --sv-susto-sombra: #2a2f96;
+  --sv-susto-cara: #f7cfa6;
+  --sv-susto-claro: #ebe8f6;
+  --sv-mono: #8c5c36;
+  --sv-mono-cara: #e4b58d;
+  --sv-piel: var(--bn-piel);
+  --sv-piel-sombra: var(--bn-piel-sombra);
+  --sv-pelo: var(--bn-pelo);
+  --sv-pelo-luz: var(--bn-pelo-luz);
+  --sv-cana: #c9c6c2;
+  --sv-blanco: var(--bn-blanco);
+  --sv-gris: var(--bn-gris);
+  --sv-gris-sombra: var(--bn-gris-sombra);
+  --sv-negro: var(--bn-tinta);
+  --sv-rojo: var(--bn-rojo);
+  --sv-rojo-sombra: var(--bn-rojo-sombra);
+  --sv-oro: #f0bf45;
+  --sv-oro-sombra: #a67a20;
+  --sv-madera: var(--bn-madera);
+  --sv-madera-luz: #a86f42;
+  --sv-verde: #3f8f58;
+  --sv-azul: var(--bn-jean);
+  --sv-violeta: #7c4f9e;
+  --sv-noche: #10132c;
+  --sv-luna: var(--bn-luna);
+  --sv-lluvia: var(--bn-lluvia);
+
+  /* ------------------------------------------------------------------
+     La noche de "Toxi Taxi" (`D-95`): las tintas del área de juego del taxi. Prefijo `--tx-`,
+     y son de ese juego y de nadie más: lo que pasa adentro del tubo es pixel (`D-41`).
+
+     El tema es de *La mosca y la sopa*, así que lo que guía es de esa tapa (`RES-37`), por
+     alias y sin duplicar el hex: el naranja quemado marca adónde hay que ir y el petróleo
+     techa los lugares. El taxi es negro y amarillo, como los de la calle. El resto se eligió
+     a ojo alrededor de eso; no está medido en ninguna tapa y no dice estarlo. La isla las
+     lee con `getComputedStyle` y `taxi/tintas.ts` lleva la lista: una tinta que el dibujo
+     nombra y acá no está rompe `taxi/dibujo.test.ts`.
+     ------------------------------------------------------------------ */
+  --tx-noche: #07080f; /* lo que no se ve */
+  --tx-asfalto: #25262f;
+  --tx-asfalto-luz: #4a4c5a; /* la raya del medio */
+  --tx-vereda: #8d8a84;
+  --tx-vereda-sombra: #5f5d5a;
+  --tx-techo-1: #5b4a52; /* los techos de las manzanas */
+  --tx-techo-2: #4a5560;
+  --tx-techo-3: #6a5a44;
+  --tx-techo-sombra: #2e2a33;
+  --tx-tanque: #b9b4a6; /* el tanque de agua, la claraboya */
+  --tx-pasto: #2f6b45;
+  --tx-pasto-luz: #4d9460;
+  --tx-arbol: #1b4530;
+  --tx-arbol-luz: #2c6a47;
+  --tx-cal: #e8e4d6; /* las rayas de la cancha, el monumento */
+  --tx-jaula: #a9a79f; /* los barrotes */
+  --tx-lugar: var(--disco-la-mosca-y-la-sopa-apoyo); /* el techo de un lugar: el petróleo de la tapa */
+  --tx-lugar-luz: #2a7f92;
+  --tx-toldo: #c63d2c;
+  --tx-amarillo: #f2c230; /* el techo del taxi, el cordón de la parada */
+  --tx-amarillo-sombra: #a87f16;
+  --tx-tinta: #0a0912; /* la chapa negra, el contorno */
+  --tx-vidrio: #7fb7c9;
+  --tx-faro: #fff3c4;
+  --tx-sombra: #3b2a55; /* el otro taxi */
+  --tx-ojo: #e8503a; /* sus dos luces */
+  --tx-mosca: #14121a;
+  --tx-mosca-ala: #b8c2d0;
+  --tx-destino: var(--disco-la-mosca-y-la-sopa-tinta); /* adónde hay que ir: el naranja de la tapa */
+  --tx-piel: #e9b58c; /* el pasaje que espera */
+  --tx-fiera: #d9432f;
 }
 
 * {
@@ -2568,6 +2703,17 @@ a[role='button'] {
   from {
     opacity: 0;
     filter: brightness(var(--hondura-transito));
+  }
+}
+
+/* El escritorio en grande (`D-107`). Desde 64 rem la hoja del juego usa el ancho que deja la
+   carátula —el tope es para un monitor muy ancho, donde el mouse ya viajaría de más— y la
+   carátula se angosta. Pisa los 38 y 19 rem de `D-54`, que en 1920 px dejaban el juego en un
+   tercio de la ventana. Cómo se reparte cada tablero vive en `escritorio.css`. */
+@media (min-width: 64rem) {
+  :root {
+    --ancho-tablero: 62rem;
+    --ancho-caratula: 15rem;
   }
 }
 

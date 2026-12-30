@@ -1,0 +1,22 @@
+---
+/** El buscador del índice y del armador. Sin JavaScript no hace nada, así que no se muestra. */
+import { BUSCAR } from '../../lib/cancionero/copy.ts';
+---
+
+<div class="buscador" data-buscador hidden>
+  <div class="buscador-campo">
+    <input
+      type="search"
+      data-buscar
+      placeholder={BUSCAR.ayuda}
+      aria-label={BUSCAR.rotulo}
+      autocomplete="off"
+      autocapitalize="off"
+      spellcheck="false"
+      enterkeyhint="search"
+    />
+    <button type="button" data-buscar-limpia aria-label={BUSCAR.limpia} hidden>✕</button>
+  </div>
+  <button type="button" class="opcion" data-sin-cejilla aria-pressed="false">{BUSCAR.sinCejilla}</button>
+  <p class="buscador-cuenta" data-buscar-cuenta role="status"></p>
+</div>

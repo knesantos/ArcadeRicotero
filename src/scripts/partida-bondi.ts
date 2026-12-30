@@ -48,6 +48,7 @@ import {
   ALTO_ZUMBA,
   ANCHO_ZUMBA,
   PUNTOS,
+  VIENTO_CICLO,
   crearMundo,
   jugarTiempo,
   segundosQueQuedan,
@@ -62,7 +63,6 @@ import { armarEscena, armarTaller, camaraDe, pintarCuadro, type Chispa, type Esc
 import {
   alimentarMusica,
   armarSonido,
-  arrancarMusica,
   callar,
   cargarTema,
   cortarTema,
@@ -75,6 +75,7 @@ import {
   tocarParte,
   tocarTema,
 } from '../lib/bondi/sonido.ts';
+import { prepararMusica } from '../lib/audio/ocho-bits.ts';
 import { leerPaleta, type Tinta } from '../lib/bondi/tintas.ts';
 import { botonCompartir } from './compartir.ts';
 
@@ -360,8 +361,18 @@ function arrancar(): void {
     }));
     mostrarTarjeta(
       PERDISTE.titulo,
-      [PERDISTE.hasta(cuadra, CUADRAS[indice]?.nombre ?? ''), PERDISTE.puntos(puntos)],
-      [boton(RESULTADO.deNuevo, 'primario', () => empezarCuadra(0, null)), compartir, enlaceAlFichin()],
+      [PERDISTE.hasta(cuadra, CUADRAS[indice]?.nombre ?? ''), indice > 0 ? PERDISTE.puntosYSeguir(puntos) : PERDISTE.puntos(puntos)],
+      // Desde la segunda cuadra se puede seguir donde se perdió: con tres vidas y los puntos en
+      // cero, para que la marca siga siendo la de una noche entera. La cinemática no se repite.
+      // No lleva "Volvé al fichín": con cuatro botones no entra en un teléfono, y el enlace ya
+      // está arriba de todo.
+      indice > 0
+        ? [
+            boton(PERDISTE.desdeAca, 'primario', () => empezarCuadra(cuadra - 1, null)),
+            boton(RESULTADO.deNuevo, 'secundario', () => empezarCuadra(0, null)),
+            compartir,
+          ]
+        : [boton(RESULTADO.deNuevo, 'primario', () => empezarCuadra(0, null)), compartir, enlaceAlFichin()],
       salida,
     );
   }
@@ -400,7 +411,6 @@ function arrancar(): void {
     tarjeta!.hidden = true;
     ponerEstado('jugando');
     rotularCuadra();
-    arrancarMusica();
     canvas!.focus({ preventScroll: true });
   }
 
@@ -570,6 +580,10 @@ function arrancar(): void {
           break;
         case 'rayo':
           destello = 1;
+          break;
+        case 'viento':
+          // Se dice una vez por cuadra: después se aprende solo.
+          if (mundo.cuadro < VIENTO_CICLO) avisar(AVISOS.viento);
           break;
         case 'amor':
           avisar(AVISOS.amor);
@@ -868,10 +882,10 @@ function arrancar(): void {
     // El `<audio>` del tema se habilita acá, antes de cualquier espera: en un iPhone el permiso
     // del toque no pasa a través de una promesa.
     if (ENTERO) prepararEntero(ENTERO);
+    prepararMusica();
     void despertarSalida().then(() => {
       armarSonido();
-      arrancarMusica();
-      // Sin el tema entero, los dos pedazos se piden recién acá: nadie los baja sin tocar.
+        // Sin el tema entero, los dos pedazos se piden recién acá: nadie los baja sin tocar.
       if (!ENTERO) {
         void cargarTema(PEDAZOS.riff);
         void cargarTema(PEDAZOS.verso);

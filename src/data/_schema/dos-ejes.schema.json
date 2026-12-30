@@ -51,7 +51,7 @@
       "comment": "nombre es el sello (registro 3); canta es la linea de registro 1. El texto es de contenido (CNT-30).",
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "nombre", "canta"],
+      "required": ["id", "nombre", "canta", "otrasCantan"],
       "properties": {
         "id": { "enum": ["previa", "ida", "vereda", "adentro", "vuelta"] },
         "nombre": {
@@ -65,13 +65,25 @@
           "minLength": 6,
           "maxLength": 80,
           "not": { "pattern": "[Bb]ulacio|[Oo]lavarr|[Cc]roma[ñn]" }
+        },
+        "otrasCantan": {
+          "comment": "D-117: otras lineas que cantan para el mismo momento. En cada noche sale una entre canta y estas.",
+          "type": "array",
+          "minItems": 2,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 6,
+            "maxLength": 80,
+            "not": { "pattern": "[Bb]ulacio|[Oo]lavarr|[Cc]roma[ñn]" }
+          }
         }
       }
     },
     "cuadrante": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "luzOscuridad", "ordenCaos", "nombre", "bajada", "estado"],
+      "required": ["id", "luzOscuridad", "ordenCaos", "nombre", "bajada", "otrasBajadas", "estado"],
       "properties": {
         "id": { "type": "string", "pattern": "^CU-[1-4]$" },
         "luzOscuridad": { "enum": ["luz", "oscuridad"] },
@@ -87,6 +99,13 @@
           }
         },
         "bajada": { "type": "string", "minLength": 10, "maxLength": 240 },
+        "otrasBajadas": {
+          "comment": "D-117: otras bajadas de la misma manera, para el resultado en pantalla. La tarjeta y la grilla de las otras tres usan siempre bajada.",
+          "type": "array",
+          "minItems": 2,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 10, "maxLength": 240 }
+        },
         "estado": { "enum": ["borrador", "listo"] }
       }
     },

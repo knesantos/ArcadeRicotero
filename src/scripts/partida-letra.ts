@@ -34,6 +34,8 @@
 
 import { armarRonda, contarAciertos } from '../lib/quiz/ronda.ts';
 import { tramo } from '../lib/quiz/tramo.ts';
+import { abrirMemoria, guardadoDelAparato, turnos } from '../lib/memoria.ts';
+import { llaveDeVisto } from '../lib/letra/visto.ts';
 import { botonCorreccion } from './correccion.ts';
 import type { Item, Opcion } from '../lib/letra/banco.ts';
 import { PANTALLA_0, PARTIDA, RESULTADO, TRAMOS, TARJETA } from '../lib/letra/copy.ts';
@@ -48,6 +50,7 @@ import { golpear, estampar, volar, contar, duracionDe, armarInterruptorDeRuidos 
 import { armarCasillas, pintarCasillas, vibrarAcierto } from './sacar-temas.ts';
 
 const LARGO_RONDA = 8;
+const memoria = abrirMemoria('letra', guardadoDelAparato());
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const portada = $('portada');
@@ -197,9 +200,11 @@ $('jugar')?.addEventListener('click', arrancar);
 }
 
 function comenzar(): void {
+  // Lo que salió hace poco en este teléfono queda atrás en su nivel (`D-111`, `D-113`).
   // Un verso por tema (`T-532`): el contexto de uno suele traer la respuesta del otro.
   ronda = armarRonda(banco, Math.min(LARGO_RONDA, banco.length), Math.random, {
     grupo: (item) => item.tema.slug,
+    despues: turnos(banco, memoria.vistos(), llaveDeVisto, (item) => item.dificultad),
   });
   indice = 0;
   elegidas = [];
@@ -307,6 +312,8 @@ function moverLaTapada(semillaTexto: string): void {
  */
 function pintarPregunta(destapa = true): void {
   const item = ronda[indice]!;
+  // Se anota al mostrarlo, no al sortearlo: lo que no se llegó a ver puede volver a salir.
+  memoria.anotar(llaveDeVisto(item));
   zonaPartida.classList.remove('partida--revelada');
 
   const cabeceraNueva = armarCabecera();

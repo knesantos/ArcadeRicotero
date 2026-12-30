@@ -20,6 +20,7 @@
 import { token } from '../lib/sitio/tokens.ts';
 import { PORTAL } from '../lib/sitio/copy.ts';
 import { REPRODUCTOR } from '../lib/en-x.ts';
+import { APP } from '../lib/sin-conexion/copy.ts';
 
 interface Base {
   /** El titulo de la tarjeta. Suele ser el mismo `<title>` de la pantalla. */
@@ -61,11 +62,20 @@ interface EnX {
   adentro?: string;
 }
 
-type Props = Base & ConImagen & EnX;
+interface Buscador {
+  /** La ruta que vale para el buscador, si no es esta misma (`D-125`). */
+  canonica?: string;
+  /** La pantalla no va a ningún buscador: herramientas, puentes y la de sin señal. */
+  sinIndice?: boolean;
+}
 
-const { titulo, descripcion, imagen: propia, imagenAlt, reproductor, incrustable, adentro = null } = Astro.props;
+type Props = Base & ConImagen & EnX & Buscador;
+
+const { titulo, descripcion, imagen: propia, imagenAlt, reproductor, incrustable, adentro = null, canonica, sinIndice = false } =
+  Astro.props;
 
 const url = new URL(Astro.url.pathname, Astro.site).href;
+const urlCanonica = new URL(canonica ?? Astro.url.pathname, Astro.site).href;
 const imagen = new URL(propia ?? '/tarjeta.png', Astro.site).href;
 const alt = imagenAlt ?? PORTAL.altTarjeta;
 
@@ -98,6 +108,11 @@ const reproductorUrl = reproductor && new URL(`${reproductor}?incrustado`, Astro
   </script>
 )}
 
+{/* La dirección que vale (`D-125`): los desafíos (`?g=…`), `?incrustado` y la dirección de Vercel son
+    la misma página, y sin esto el buscador las cuenta aparte. */}
+{sinIndice && <meta name="robots" content="noindex" />}
+{(!sinIndice || canonica) && <link rel="canonical" href={urlCanonica} />}
+
 <meta name="theme-color" content={token('--fondo')} />
 
 {/*
@@ -122,6 +137,10 @@ const reproductorUrl = reproductor && new URL(`${reproductor}?incrustado`, Astro
 
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="/icono-180.png" />
+{/* La app en la pantalla de inicio (`D-100`). El iPhone toma el nombre de abajo del ícono de la
+    segunda etiqueta, y Android lo toma de la ficha. */}
+<link rel="manifest" href="/manifest.webmanifest" />
+<meta name="apple-mobile-web-app-title" content={APP.nombreCorto} />
 
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content={PORTAL.nombre} />
@@ -151,7 +170,7 @@ const reproductorUrl = reproductor && new URL(`${reproductor}?incrustado`, Astro
 <meta name="twitter:image" content={imagen} />
 <meta name="twitter:image:alt" content={alt} />
 
-{/* La analítica de Vercel (`D-56`). Esta cabeza va en todas las pantallas, quiz incluido,
+{/* La analítica y la velocidad de Vercel (`D-56`, `D-122`). Esta cabeza va en todas las pantallas, quiz incluido,
     así que se engancha una sola vez y acá. */}
 <script>
   import '../scripts/analitica.ts';

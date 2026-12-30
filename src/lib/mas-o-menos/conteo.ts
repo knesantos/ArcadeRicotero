@@ -17,7 +17,8 @@
  *
  * **La misma que el cancionero del sitio muestra como letra** (`CTR-06`): las líneas
  * `t: "letra"` que no son anotación del transcriptor (`anotacion.ts`), con la marca de
- * tramo que a veces le cuelga al final recortada (`sinEtiquetaFinal`). No es el filtro
+ * tramo que a veces le cuelga al final recortada (`sinEtiquetaFinal`), y sin los avisos del que
+ * transcribió (`notas.ts`, desde el 2026-12-23). No es el filtro
  * estricto de `versos.ts`: aquel descarta de más porque le cuesta poco, y acá descartar de
  * más le baja el número a una palabra que el jugador puede ir a buscar a la letra y
  * encontrar. Lo que el filtro laxo deja pasar —la jerga de guitarra— se ataja del otro
@@ -36,6 +37,7 @@
  */
 
 import { esAnotacion } from '../cancionero/anotacion.ts';
+import { esNotaDeTablatura, limpiarNotas } from '../cancionero/notas.ts';
 import { sinEtiquetaFinal } from '../cancionero/taller.ts';
 
 /** Lo que este módulo lee de un tema del cancionero. */
@@ -109,7 +111,9 @@ export function lineasCantadas(tema: TemaContable): string[] {
     for (const linea of seccion.lineas) {
       if (linea.t !== 'letra' || typeof linea.texto !== 'string') continue;
       if (!linea.texto.trim() || esAnotacion(linea.texto)) continue;
-      salida.push(sinEtiquetaFinal(linea.texto));
+      // El aviso del transcriptor no se canta: «OJO ESCUCHEN LA CANCION» sumaba un tema a «ojo».
+      const limpia = sinEtiquetaFinal(limpiarNotas(linea.texto));
+      if (limpia.trim() && !esNotaDeTablatura(limpia)) salida.push(limpia);
     }
   }
   return salida;

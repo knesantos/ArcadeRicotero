@@ -391,7 +391,8 @@ test('🔴 cada pieza con su estado: palanca, placa, compuerta y caja (CTR-16.10
   trazos = trazosDe(mundo);
   assert.deepEqual(en(trazos, 4, 7), ['palancaActiva']);
   assert.deepEqual(en(trazos, 9, 7), ['placaPisada']);
-  assert.deepEqual([...en(trazos, 12, 5), ...en(trazos, 12, 6)], ['compuertaAbierta', 'compuertaAbierta']);
+  assert.deepEqual(en(trazos, 12, 5), ['compuertaAbierta'], 'la reja recogida, en la celda de arriba');
+  assert.deepEqual(en(trazos, 12, 6), [], 'y abajo, aire: por ahí se pasa');
 });
 
 test('🔴 la caja se dibuja donde está, no donde arrancó, y en enteros', () => {
@@ -1281,7 +1282,7 @@ test('🔴 mostrarContador escribe solo lo que cambia: el DOM no se toca sesenta
 
 test('🔴 la victoria del sexto es la misma que la de cualquier otro, con el mismo toque, que vuelve al primero (UX-33 §2.3, §2.4)', () => {
   const sexto = BANCO.niveles.at(-1)!;
-  assert.equal(sexto.id, 'NIV-12', 'el último de la fila (D-86: son doce)');
+  assert.equal(sexto.id, 'NIV-18', 'el último de la fila');
   const nivel = BANCO.niveles.at(-1)!;
   const { traza } = leerTraza(nivel.id, SOLUCIONES.soluciones[nivel.id]!.deUno);
   const mundo = crearMundo(BANCO, nivel);

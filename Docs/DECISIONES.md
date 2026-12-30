@@ -3043,7 +3043,7 @@ durante la entrevista de instanciación— y decisiones de estructura del propio
   - **Dos ajustes a la regla de la lista, después de `REV-18`.** La elección de conjunto de
     "Ponelos en fila" (`#eleccion`) también esconde la lista: ya se tocó "Empezá"
     (`FIND-103`). Y en "Adiviná la tapa" la carátula esconde también la pieza en partida,
-    porque el ojo de buey es de *Último bondi*, la respuesta de `TP-006` (`FIND-100`; el mismo
+    porque el ojo de buey es de *Último bondi*, la respuesta de `TP-006` (`FIND-102`; el mismo
     motivo del `sinPasada` de su pie, `D-35` excepción 3). Queda la etiqueta con el nombre.
   - **La carátula va última en el documento**, aunque se vea a la izquierda: primera, ponía
     once enlaces entre el teclado y el "Jugá" (`UX-35` §6.2, `FIND-105`). Tiene tope de alto y
@@ -4851,7 +4851,7 @@ plataformas con `kaplay` y el camino que camina de costado) y se le mostró una 
 textual: *"Dale con el camino con cruces: una página por región, scroll que camina de costado y
 flechas en el cruce. Arrancá por el monte y la pastura como prueba."* La escribe el hilo principal en
 la rama `bestiario/camino-con-cruces`, sobre `main` en `159b1bc`. **Se escribió como novena**
-porque la drácula y la carga de a una, de `ciclo-24/bestiario`, ya se habían escrito como séptima y
+porque el drácula y la carga de a una, de `ciclo-24/bestiario`, ya se habían escrito como séptima y
 octava; **se renumeró a séptima al integrar**, porque esta llegó antes a `main` (PR #54). Las de
 `ciclo-24/bestiario` pasan a octava y novena cuando entren, como dice `integrar.md`.
 
@@ -4917,7 +4917,7 @@ bichos se mueven adentro de las escenas, solo lo que se ve.
 - `T-474`: el cartel del cruce y la puerta "Entrá caminando" al lienzo (hoja 08, componentes). No
   trajeron tintas nuevas: todo sale de `tokens.css`.
 
-### Enmienda del 2026-10-18 (8): la drácula con tacones, tallada, en la prisión de Barbazul
+### Enmienda del 2026-10-18 (8): el drácula con tacones, tallado, en la prisión de Barbazul
 
 Pedido del usuario, textual, el mismo de la sexta vuelta: *"hace otro ciclo sobre el bestiario
 redondo. Agrega otro personaje y pulilo a fondo, se creativo que qeude como uno de rocambole."* Le
@@ -4926,8 +4926,8 @@ encima del #52"*. La escribe el hilo principal en la rama `ciclo-24/bestiario`, 
 `ciclo-23/bestiario` en `b30b481`. Se escribió como séptima enmienda y pasó a octava al integrar:
 el camino con cruces (PR #54) llegó antes a `main` con la séptima (`integrar.md`).
 
-- **Por qué ella.** La prisión de Barbazul viste *Oktubre* (`D-19`), y de los diez que viven ahí la
-  única que sale de un tema de ese disco es la drácula con tacones (*"Preso en mi ciudad"*). Así el
+- **Por qué él.** La prisión de Barbazul viste *Oktubre* (`D-19`), y de los diez que viven ahí el
+  único que sale de un tema de ese disco es el drácula con tacones (*"Preso en mi ciudad"*). Así el
   personaje y su recinto comparten la técnica de la tapa, que en el bestiario todavía no estaba. No
   está en ninguna tapa: se inventa en esa estética (`T-440`).
 - **La técnica es la de la gente de *Oktubre*: grabado** (`lib/bestiario/grabado.ts`). La plancha
@@ -4941,8 +4941,8 @@ el camino con cruces (PR #54) llegó antes a `main` con la séptima (`integrar.m
   salió rayada como una cebra, por exceso de medio tono; la que quedó es la cuarta.
 - **Los colores son los de la tapa.** La plancha es `--fondo`; el blanco de la gente se midió en las
   caras del frente (`--bestia-dracula-papel`); lo de atrás del recinto se talla con el gris que
-  Rocambole contó que agregó (`--disco-oktubre-apoyo`), y así la drácula, tallada en blanco, se
-  despega de la pared sin un contorno. **El único color es el rojo de las banderas**, y ella lo lleva
+  Rocambole contó que agregó (`--disco-oktubre-apoyo`), y así el drácula, tallado en blanco, se
+  despega de la pared sin un contorno. **El único color es el rojo de las banderas**, y él lo lleva
   adentro: la boca, el cuello alto de la capa por dentro y el forro.
 - **Es un títere de papel de trece piezas**: la espalda de la capa con el cuello alto, las dos
   piernas con medias y tacos aguja, el vestido con el escote, la cabeza (con la boca y la mandíbula
@@ -4970,17 +4970,17 @@ el camino con cruces (PR #54) llegó antes a `main` con la séptima (`integrar.m
   la fiera la estás buscando vos): la puerta chirría y va y viene. Los demás del recinto son ojos en
   lo oscuro, como en los otros recintos de noche: Barbazul en su puerta, la guardia en la garita, el
   pichón en el alféizar, el pajarito en su jaula.
-- **La estampa de la drácula dice qué es del dibujo**: la capa y la cara no salen de la letra; la
-  gente y las banderas de la ventana sí son de verdad. La ficha la retrata con la capa abierta.
+- **La estampa del drácula dice qué es del dibujo**: la capa y la cara no salen de la letra; la
+  gente y las banderas de la ventana sí son de verdad. La ficha lo retrata con la capa abierta.
 - **Pulida de la vuelta.** La escala la decidió el navegador: a 0,94 era más alta que las puertas de
   las celdas y quedó en 0,8. La cara se apretó a planos (los ojos redondos le daban cara de asustada;
   ahora el párpado pesa y las cejas bajan en V). El foco se corrió a la derecha porque le quedaba de
   aureola. El fondo pasó de 215 kB a 118 kB: los planos de atrás van sin motas, que lejos no se ven
   y pesan mucho, y se imprime un poco más comprimido (`calidad` en `Pieza`, nuevo). Las 23 piezas
   nuevas pesan 385 kB.
-- **Lo que vigila `bestiario.test.ts`**: que la drácula tenga cada parte que mueve la isla, con su
+- **Lo que vigila `bestiario.test.ts`**: que el drácula tenga cada parte que mueve la isla, con su
   imagen y su bisagra en el hombro; que el forro arranque plegado (sin la isla, la capa está
-  cerrada); que la prisión tenga a sus diez y que la jaula de la fiera no tenga ojos; que la
+  cerrada); que la prisión tenga a sus diez y que la jaula de la fiera no tenga ojos; que el
   drácula camine por el piso del pasillo sin meterse en la jaula; que la calle y las banderas sean
   la tapa de *Oktubre*, con cada asta adentro de la ventana; que la talla salga igual en cada
   impresión y no corte nada donde no hay luz; y que la isla no se lleve `grabado.ts` ni
@@ -5001,7 +5001,7 @@ el camino con cruces (PR #54) llegó antes a `main` con la séptima (`integrar.m
 
 ### Enmienda del 2026-10-18 (9): lo que pesa llega cuando se acerca (`T-445`)
 
-Pedido del usuario: que la tarea `T-445`, propuesta al cerrar la vuelta de la drácula, se hiciera en
+Pedido del usuario: que la tarea `T-445`, propuesta al cerrar la vuelta del drácula, se hiciera en
 la misma sesión (*"Do this task here"*). La escribe el hilo principal en `ciclo-24/bestiario`, encima
 de la octava vuelta. Se escribió como octava enmienda y pasó a novena al integrar, por la misma razón.
 
@@ -5055,9 +5055,9 @@ Pedido del usuario, textual: *"Armá un fondo bien rocambole para cada uno de lo
 redondo [...] un entorno adecuado para cada parte del mapa. Si ya tiene un entorno hecho bien buscá cómo
 mejorarlo."* Y a mitad de camino: *"ahora el bestiario es una especie de aventura scrolleable. Que tus
 fondos lo tengan en cuenta."* La escribe el hilo principal en la rama `bestiario/fondos-rocambole`, sobre
-`main` en `159b1bc`, en paralelo con la drácula (`ciclo-24/bestiario`, que hizo la prisión) y el camino
+`main` en `159b1bc`, en paralelo con el drácula (`ciclo-24/bestiario`, que hizo la prisión) y el camino
 con cruces (`bestiario/camino-con-cruces`). Por eso la prisión no está acá. Es la décima porque el camino entró
-a `main` como la (7) (PR #54), y la drácula y la carga de a una como la (8) y la (9) (PR #56).
+a `main` como la (7) (PR #54), y el drácula y la carga de a una como la (8) y la (9) (PR #56).
 
 - **Cierra `T-443`**: los seis recintos que seguían con las figuras del plano pasan a ser de noche,
   pintados a aerógrafo en tres capas (`lib/bestiario/arte-entornos.ts`). Cada uno viste la tapa de su
@@ -5110,7 +5110,7 @@ Pedido del usuario, textual, el de la sexta y la octava enmienda: *"hace otro ci
 redondo. Agrega otro personaje y pulilo a fondo, se creativo que qeude como uno de rocambole."* La
 escribe el hilo principal en la rama `ciclo-25/bestiario`, sacada de `ciclo-24/bestiario` (PR #56) en
 `82c4453`, como la vuelta anterior se sacó de la suya, y con `origin/main` adentro en `46d36d1`. **El
-número:** en `main` la (7) es el camino con cruces, la (8) y la (9) son la drácula y la carga de a una,
+número:** en `main` la (7) es el camino con cruces, la (8) y la (9) son el drácula y la carga de a una,
 y la (10), los seis entornos (PR #57); esta es la (11). Si otra rama llega antes con la (11), se
 renumera esta al integrar (`integrar.md`).
 
@@ -5132,9 +5132,9 @@ renumera esta al integrar (`integrar.md`).
 - **Es un títere de ocho piezas**: la levita cruzada con los zapatos de punta, la cabeza, la barba
   (que cuelga de la cara), cada brazo en dos tramos y el manojo de llaves, que cuelga del puño. Las
   pupilas y los párpados no están impresos: son de la página, porque la isla los mueve.
-- **Te recibe.** Barbazul está adelante a la izquierda, en la entrada del pasillo, delante de la
+- **Te recibe.** Barbazul está adelante a la izquierda, en la entrada del pasillo, delante del
   drácula y detrás de la columna: es lo primero que se ve, y en el teléfono la escena arranca con él
-  entero. Respira; mira a la drácula cuando taconea, y de a ratos te mira a vos; se alisa la barba con
+  entero. Respira; mira al drácula cuando taconea, y de a ratos te mira a vos; se alisa la barba con
   la mano (un brazo de dos tramos que alcanza la barba de verdad, sin que el codo salte de una solución
   a otra), o sacude el manojo. **La barba y el manojo cuelgan**: llegan tarde a cada movimiento y se
   mecen, con un resorte.
@@ -5142,20 +5142,20 @@ renumera esta al integrar (`integrar.md`).
   cabecea, se lleva la mano al pecho y con la otra te abre el paso, manojo en mano, mirándote por
   debajo de las cejas. **Al fondo, su puerta se entreabre sola**: del cuarto sale el rojo de las
   banderas y la luz corre por el piso en diagonal hasta sus pies, como una alfombra. Lo que hay adentro
-  no se dibuja. La puerta se cierra antes de que él se enderece; y si la drácula está quieta, se da
-  vuelta a mirarlo. La primera prueba derramaba la luz derecho para adelante, y la drácula, que camina
+  no se dibuja. La puerta se cierra antes de que él se enderece; y si el drácula está quieto, se da
+  vuelta a mirarlo. La primera prueba derramaba la luz derecho para adelante, y el drácula, que camina
   por ahí, la tapaba casi siempre.
 - **La llave chiquita del manojo tiene la mancha**: es la del cuento de Perrault, no la de la letra, y
   la estampa lo dice. Las llaves ya no cuelgan del clavo de la pared, al lado de la puerta: el clavo
   quedó vacío.
-- **Se acomodó la prisión**: la drácula camina desde `x` 296 (antes 196), para no taparle la cara; la
+- **Se acomodó la prisión**: el drácula camina desde `x` 296 (antes 196), para no taparle la cara; la
   jaulita del pajarito y los ojos del reo y del esclavo se corrieron para no quedar detrás de él.
 - Las diez piezas nuevas pesan 224 kB y esperan en el `<noscript>` de la prisión como las demás. La
   isla pasa de 27,3 a 31,3 kB.
 - **Lo que vigila `bestiario.test.ts`**: que Barbazul tenga cada parte que mueve la isla, con su imagen
   y cada pivote adentro de su pieza; que la mano alcance la barba y el pecho; que el azul sea solo de la
   barba, corrido, con su token; que el manojo tenga una sola mancha roja; que entre entero en la escena
-  sin meterse en la jaula y que la drácula no le tape la cara; que la puerta arranque cerrada y su luz
+  sin meterse en la jaula y que el drácula no le tape la cara; que la puerta arranque cerrada y su luz
   llegue a sus pies; y que la isla no se lleve `arte-barbazul.ts`.
 
 #### Abierto, sin trabar
@@ -5189,7 +5189,7 @@ alguna entra antes con este número, se renumera al integrar, como dice `integra
   luz roja de ocasión que falla. Él se tira del otro lado de la medianera (lo que baja del canto del muro no
   se ve: `atila-pared`), y lo delata el vaho, que va afuera del recorte y sube igual. Después asoman el funyi
   y los ojos, miran para los dos lados, y vuelve. **Tocado, abre el gabán como un vendedor de vereda**, con
-  las dos hojas que giran en la costura como la capa de la drácula. En el forro tiene relojes, cucharitas,
+  las dos hojas que giran en la costura como la capa del drácula. En el forro tiene relojes, cucharitas,
   una llave, un eslabón de la cadena del lobo (por algo anda suelto), la dentadura del caníbal desdentado
   (por eso enseña a masticar sin dientes) y la sirena de la cana, que se prende (por eso compró matraca
   nueva, de ocasión). Y guiña. La ficha lo retrata así, abierto.
@@ -5436,13 +5436,13 @@ partes; en el bajo, el rato molhado; en el templo, el Morta; en la prisión, el 
   Se bambolea a estribor como un resorte flojo y gotea aceite en una mancha que crece y se seca. **Tocado, relincha de
   más**: tira la cabeza para arriba con el grito del interior del disco, se le escapa un chorro de aceite, brinca y cae
   escorado (*"brinca y cae levemente hacia su estribor"*). Hubo cinco vueltas.
-- **El esclavo sensible y chillón, tallado, preso en su celda** (*Preso en mi ciudad*, *Oktubre*, el tema de la
+- **El esclavo sensible y chillón, tallado, preso en su celda** (*Preso en mi ciudad*, *Oktubre*, el tema del
   drácula). Está tallado como la gente de la tapa (`grabado.ts`), y la vara es el pibe del flequillo del frente: cara
   blanca, párpado pesado, pelo negro tupido y la mitad de la cara comida por la sombra. Vive en la celda del fondo a la
   derecha, al lado de la ventana, detrás de su reja, que se vuelve a tallar delante de él, idéntica a la del fondo. Está
   sentado en un catre, abrazado a las rodillas, con grillete y cadena. Su único color es el rojo de *"ojos al rojo
   vivo"*, el que la tapa le pone en el ojo al hombre de barba del frente. Mira la calle por la reja de la ventana.
-  **Casi llora**: le dan tres hipos, y la lágrima baja y no cae (*"ahora ya casi no llora"*). Cuando la drácula taconea
+  **Casi llora**: le dan tres hipos, y la lágrima baja y no cae (*"ahora ya casi no llora"*). Cuando el drácula taconea
   cerca, pega un respingo con cada taco: *fácil para el gatillo*, sin armas. **Tocado, chilla**: se agarra del barrote,
   echa la cabeza atrás, y el chillido se le corta de golpe; te mira, traga y vuelve a abrazarse las rodillas. La cuenta
   trae un testimonio del memoir sobre *atrapado en libertad* (`RES-21`, pp. 210-211). El tono, pedido en el brief: un
@@ -5904,7 +5904,7 @@ ramas: la última era `T-511`.
 #### Cuáles, y por qué esos
 
 Uno por entorno con pocos títeres para los bichos que tiene, entre los que seguían siendo ojos o una silueta pintada en el piso.
-Se descartaron la drácula con tacones y el lobo suelto, que ya eran títeres de las primeras vueltas.
+Se descartaron el drácula con tacones y el lobo suelto, que ya eran títeres de las primeras vueltas.
 
 - **El chivato** (la prisión, *Murga purga*, *Momo sampler*): un chivito murguero parado en dos patas, con levita de lentejuelas,
   galera entre los cuernos, la oreja pegada a la reja de la celda del reo, la libretita y el lápiz atrás de la oreja. La palabra
@@ -6473,6 +6473,7 @@ grande. Por eso hay dos en la prisión y dos en los techos.
 
 ## D-74 — El sitio se muda a una cuenta Hobby de Vercel
 
+- **Reemplazada por `D-130`** (2026-12-28): el sitio volvió a la cuenta Pro. Lo de abajo queda como historia.
 - **Fecha:** 2026-10-17
 - **Estado:** cerrada — pedido directo del usuario, textual: *"Estoy pensando mudar el proyecto de
   vercel a una cuenta free para poder usar mi cuenta pro en otro proyecto de mayor importancia."*
@@ -6784,7 +6785,7 @@ scrollear rápido y la llave de silencio del iPhone.
 ### Lo que queda afuera, y por qué
 
 - **Los recintos de títeres no se alargaron.** Su arte es de 900 y sus títeres caminan por lugares
-  fijos (la drácula por el pasillo, Pierre en el agua). Alargarlos pide pintar de nuevo cada fondo; el
+  fijos (el drácula por el pasillo, Pierre en el agua). Alargarlos pide pintar de nuevo cada fondo; el
   usuario dijo que lo chico por naturaleza está bien que no se camine.
 - **El plano todavía muestra los recintos uno debajo del otro**, en el flujo de la página (`T-491`).
 - **Los diez personajes nuevos** de la sesión que corre al mismo tiempo (`bestiario/diez`) entran a
@@ -6795,7 +6796,7 @@ scrollear rápido y la llave de silencio del iPhone.
 
 `npm test` (1707), `npm run check` (0 errores) y `npm run build` (179 páginas). En el navegador del
 panel, a 375×812: la prisión, el galpón, la mesa, la ruta, Cybersiberia, el monte y la pastura de
-punta a punta, con el cruce al final; la drácula tocada abre la capa y su ficha flota abajo. A
+punta a punta, con el cruce al final; el drácula tocado abre la capa y su ficha flota abajo. A
 1280×800, la ruedita camina de costado en la mesa sin mover la página. El plano arma sus recintos con
 el módulo nuevo. **No se oyó** nada: el panel no tiene parlantes (`T-490`).
 
@@ -7808,7 +7809,7 @@ además la luz (el cono del farol) y lo que cruza lejos, y la escena sigue enter
 
 - **Los barrotes de la prisión** ya no cruzan la cara de nadie: son una reja a la que le limaron el
   medio. Arriba cuelgan los cabos, abajo quedan los tocones, y el medio queda libre. **El
-  reflector** está clavado lejos de donde se para la drácula y barre más ligero: las rayas le pasan.
+  reflector** está clavado lejos de donde se para el drácula y barre más ligero: las rayas le pasan.
 - **Ninguna pieza de adelante tapa más de un quinto del alto**, y lo mide un test en la imagen
   impresa de todas las regiones: en ventanas del ancho de un dedo, el alto medio de lo opaco (así una
   hoja de pasto fina no cuenta y una tira ancha sí). La losa del monte era otra vez la tira alta de lo
@@ -7873,7 +7874,7 @@ y que el motor recibe los pedidos, no cómo suena.
   sitio (`--acento-2`) y más gruesa; el de los títeres, un contorno entero de 3 px despegado del
   dibujo (era una raya punteada fina). Sigue siendo una forma y no solo un color.
 - **Los títeres grandes tampoco se mueven si no se ven** (`vigia.ts`): Luzbelito, Momo, Pierre y
-  Barbazul. Se miran en la misma tanda que el elenco. La drácula no: anda por el pasillo, y quieta
+  Barbazul. Se miran en la misma tanda que el elenco. El drácula no: anda por el pasillo, y quieto
   fuera de la vista no volvería.
 - **El lobo de la pastura mira** igual que el del monte.
 
@@ -7885,14 +7886,14 @@ cuadro sí y uno no, y el alfa se reescribe con menos frecuencia. Lo que queda e
 componer cuatro capas grandes más la luz sobre una escena que sola ya gasta 11; bajarlo de verdad es
 sacar capas, y para eso está el alivio. El monte quedó en 9,9 ms y 60 cuadros por segundo.
 
-**Lo que no entró**: la mirada y la respiración de Barbazul, la drácula y Limón.
+**Lo que no entró**: la mirada y la respiración de Barbazul, el drácula y Limón.
 
 `aire.test.ts` queda en 29 y `mirada.test.ts` en 5. `npm test` 2337, `npm run check`,
 `npm run build` (200 páginas).
 
 ### Enmienda — sexta ronda (2026-11-13): el canto a medida, la nevisca, las ofrendas y tres que miran
 
-Pedido de la auditoría de la quinta: bajar Cybersiberia, el filo a medida, mirada para Barbazul, la
+Pedido de la auditoría de la quinta: bajar Cybersiberia, el filo a medida, mirada para Barbazul, el
 drácula y Limón, el piso de tres regiones, la franja muerta y el haz liso del templo, y el doble toque.
 
 1. **Cybersiberia: una capa menos, y no alcanzó.** La nevada y la ventisca se fundieron en una sola
@@ -7918,8 +7919,8 @@ drácula y Limón, el piso de tres regiones, la franja muerta y el haz liso del 
    0,9 en el esclavo; 0,6 en Dinamita) pero **se ve poco**: es un borde de dos unidades, blanco sobre
    grabado blanco en la prisión y lila bajo la lluvia en los techos. En los astilleros el botija queda
    fuera del cono y no se lo vio prendido. El templo no tiene títeres de piezas bajo el foco.
-3. **Barbazul, la drácula y Limón miran y respiran** (`recintos.ts`). Barbazul deja de mirar a la
-   drácula y te sigue con las pupilas, levantando los párpados; la drácula, parada, vuelve la cabeza
+3. **Barbazul, el drácula y Limón miran y respiran** (`recintos.ts`). Barbazul deja de mirar al
+   drácula y te sigue con las pupilas, levantando los párpados; el drácula, parado, vuelve la cabeza
    y abre los ojos; Limón, cuando no corre, mira de reojo al dedo. Los dos de la prisión crecen apenas
    desde los pies al tomar aire; Limón se hincha desde donde apoya, a los tirones cuando jadea.
 4. **El piso del árbol, la mesa y el galpón** (`arte-suelo.ts`). El árbol, aerógrafo: montoncitos de
@@ -7957,7 +7958,7 @@ buscaba la primera capa del templo, que ahora son las ofrendas. Cinco tests nuev
    con medio haz encima ya está prendido. Dos arreglos de medición: a los títeres altos no les tocaba
    nunca (se medía el ángulo a la coronilla; ahora al medio del cuerpo) y se los descartaba por altos.
    En los astilleros el cono se inclinó 24° hacia el agua (`rumbo`), que es para donde mira el brazo
-   del farol, y ahora cruza al botija. **Visto:** la drácula, prendida en rojo, clara. El botija se
+   del farol, y ahora cruza al botija. **Visto:** el drácula, prendido en rojo, claro. El botija se
    prende a 0,2 o 0,25: el cono le pasa por encima pero el canto naranja sobre él **casi no se
    distingue** en la captura.
 3. **Las seis luces con el haz nuevo, miradas en escena.** Astilleros, Cybersiberia, techos, galpón y
@@ -8166,6 +8167,8 @@ reimprimir sus pisos y mirar los títeres contra las piezas nuevas.
 
 **Verde:** `npm test` 2523, `astro check` 0 errores, `astro build` 200 páginas.
 
+---
+
 ## D-92 — Los diez juegos, pulidos: el objeto de cada bajada y el movimiento atado al estado
 
 - **Fecha:** 2026-11-17 a 2026-11-21
@@ -8247,6 +8250,61 @@ lo hizo protagonista: está en la portada, viaja a la partida, y el resultado se
 - **Textos nuevos sin el visto de `contenido`.** `UX-` y `CNT-` describen las pantallas de antes.
 - **La rama `worktree-pulida-jugabilidad`** (`T-531` a `T-536`) toca los mismos archivos de cuatro
   juegos. La que se integre segunda va a tener choques.
+
+## D-93 — La poda de texto: una línea que nombra, una que canta, y nada más antes del botón
+
+- **Fecha:** 2026-12-03
+- **Estado:** activa. Pedido del usuario, textual: *"Hay que hacer una pulida a las interfaces, tiene mucho texto al pedo,
+  las bajadas son muy largas, sobre todo en los juegos y en el home"*. El hilo principal midió cada portada y propuso qué
+  borrar; el usuario aceptó todo, *"con una pequeña corrección: Entrá, que los molinetes están abiertos."*. Rama
+  `worktree-poda-textos`, sobre `main` en `7f9dc01`. La tarea es `T-538`. Antes de numerar se miraron todas las ramas:
+  `D-92` era la última.
+- **Deshace:** los renglones de lugar de `CNT-13` (y su undécimo, `CNT-26`), y el resto de la bajada que el escritorio
+  sumaba en los casetes (`UX-35` §2).
+- **Consume:** `voz-ricotera.md` §5 (la regla de las dos líneas), la memoria *texto mínimo en piezas*.
+
+### Qué salió
+
+- **Los renglones de lugar, en todas las pantallas** ("La aguja te tiembla sobre el surco.", "Estás en la puerta, con las
+  dos cintas.", los del lado B, el bestiario y la noche en vivo). Eran una segunda línea que canta al lado de la bajada, y
+  `CNT-13` ya decía que el sitio se entendía igual sin ellos. En *Completá la letra* el paño de la pared no quedó vacío:
+  ahí va pintada la bajada, que pasa a ser el `#subtitulo` del juego.
+- **El home:** la bajada queda en *"Entrá, que los molinetes están abiertos."* (lo demás pasa a `PORTAL.descripcion`, que
+  solo lee la pestaña y la tarjeta al compartir); los casetes muestran la primera oración también en la computadora; el
+  afiche del mes pierde la línea que contaba, que repetía los tacos.
+- **Los juegos, una frase cada uno:** las tablas de puntos de *Adiviná el tema* y *Sacalo por la letra* (se aprende
+  jugando), los contadores de temas sueltos, la segunda frase de cada bajada, el "arranca fácil y se pone bravo" del quiz y de
+  la tapa. El aviso de sonido queda en *"Sin sonido no se juega: subí el volumen."*.
+- **El quiz se llama como su casete:** el `h1` es *Preguntas ricoteras* (era *"Entrá, sepas lo que sepas."*), y el
+  subtítulo ya no se imprime: el hueco solo se llena cuando llega un desafío.
+- **Al desplegable de créditos** (`PieImprenta`, prop `nota`): de dónde salen los números de *Más o menos*.
+
+### Qué no salió, y por qué
+
+- **El pie de homenaje de *Skayboy y Poligirl*** se queda a la vista: `BR-26` pide que esté *"visible sin tocar nada… No
+  detrás de un `<details>`"*, y la propuesta lo mandaba a los créditos. Si se quiere mover, primero se enmienda `BR-26`.
+- **La hoja de *Armá tu recital*** (los cuatro pasos escritos en la lista, de `D-92`) se queda: es el objeto del juego, y la
+  bajada larga que la propuesta quería cortar ya era solo para el lector de pantalla. Esa sí quedó en una frase.
+- Las leyendas de teclas de *Skayboy* no estaban repetidas: la frase larga es solo para el lector de pantalla, y la del menú
+  aparece solo en pantalla completa con mouse, cuando las teclas dibujadas se esconden.
+
+### Ningún código interno en pantalla (2026-12-21)
+
+- Pedido del usuario, textual: *"En la poda de textos entra todo lo que suene como codigo interno, como RES-05 o algo asi, si es
+  una fuente que haya un link a la redondopedia o lo que sea pero en ningun lado de la pagina nada de codigos internos"*.
+- **Los datos siguen guardando la ficha.** Lo que se imprime sale de `src/lib/fuentes-publicas.ts`: cada ficha, con el nombre de
+  su fuente pública y el enlace que la investigación ya citaba. Un libro va sin enlace. Una ficha sin fuente declarada rompe el
+  build, y `codigos.test.ts` falla si un código vuelve al texto de los datos.
+- Cambia la Redondopedia, el bestiario, «Más o menos», cuatro notas de «En vivo», dos datos de «Criminal Mambo» y tres
+  explicaciones de «Adiviná la tapa».
+- **No cambia** el reporte de corrección que se manda por correo: lleva el código de la ficha porque es para quien lo arregla.
+
+### Tres recortes en las pantallas que llegaron después (2026-12-22)
+
+- Aprobados por el usuario, textual: *"Sumá los tres"*.
+- *Último bondi*: la portada deja qué hacer y saca la línea de los naipes (la cinemática del gualicho la sigue contando).
+- *Jugá sin fin*: la regla queda en *"Cinco fichas. Cada error se come una."*.
+- *Llevate el fichín*: sale la frase que explicaba qué es ponerlo en la pantalla de inicio. Los pasos quedan.
 
 ## D-94 — Último bondi a Finisterre: un plataformas de vereda sobre «Gualicho»
 
@@ -8453,6 +8511,420 @@ cada cuadra el Zumba queda un momento atrás de la tecla de caminar, que es tran
 medias. A 568 × 320 (un iPhone SE viejo de costado) los sellos en columna pisan el borde de la tarjeta.
 Y falta el visto de `experiencia` al modo, y pasar por el lienzo las dos medidas del relleno.
 
+### Enmienda del 2026-12-19 (`T-549`): nueve cuadras
+
+Pedido del usuario, textual: *"Hace mas niveles de ultimo bondi a finisterre"*. Cuántas, cuáles y dónde
+van lo decidió el hilo principal.
+
+**Lo que se decide**
+
+1. **Cuatro cuadras nuevas, metidas en el medio.** La noche sigue terminando en el amanecer y en el
+   mismo final. El orden en que se juegan es el del banco, no el del número: `BON-01`, `02`, `03`, `06`,
+   `04`, `07`, `08`, `05`, `09`. Los ids viejos no se corrieron.
+2. **Cada una trae algo propio:**
+   - `BON-06` «El barrio a oscuras»: clima `apagon`. Se ve lo que alumbran el Zumba, los fuegos y el
+     bondi; las ventanas y los faroles están apagados.
+   - `BON-07` «Por arriba de los techos»: terrazas, tanques de agua y sogas con ropa, que se atraviesan
+     de abajo y rebotan como un toldo.
+   - `BON-08` «La feria todavía dormida»: pilas de cajones y toldos encadenados.
+   - `BON-09` «Con el viento en la cara»: clima `viento`. Ciclo fijo de siete segundos: calma, un
+     segundo de aviso y dos de ráfaga, una en contra y la siguiente a favor. Empuja en el salto, apenas
+     al caminar y nada al que está quieto. No hay azar.
+3. **Una cinemática antes de cada una** (`rama`, `corte`, `chancho`, `rafaga`), de un plano y una línea.
+   Las que antes eran `entre-3` y `entre-4` ahora son `entre-4` y `entre-7`, sin cambios adentro.
+4. **Cuatro tramos más de «Gualicho»** en `partes`, calculados por compás. Nadie los escuchó.
+5. **Al perder se puede seguir desde esa cuadra** (2026-12-21, con el visto del usuario: *"Agregalo"*).
+   Desde la segunda cuadra, la tarjeta ofrece primero "Seguí desde acá": tres vidas y los puntos en
+   cero, así la marca sigue midiendo una noche de un tirón. "Jugá de nuevo" vuelve a la primera. No se
+   guarda en el aparato: si se cierra la página, se arranca de nuevo. En esa tarjeta no va "Volvé al
+   fichín", porque con cuatro botones no entra en un teléfono y el enlace ya está arriba.
+
+**Verificado**
+
+- El piloto pasa las nueve y junta los 45 naipes; a tres de ellos llega con un desvío escrito en
+  `mundo.test.ts` (`RUTAS`), porque derecho no los agarra. En `BON-09` pierde una vida.
+- En el navegador, a 375 × 812: `BON-06` y `BON-09` jugadas de punta a punta por el piloto, `BON-07` en
+  juego, el plano del chancho y el paso de la última cuadra al final. Lo demás se miró pintado a PNG.
+- `npm test` (2821), `check` y `build` en verde.
+
+**Lo que queda**
+
+- Nadie las jugó con el dedo ni escuchó los tramos nuevos.
+- Las cuatro líneas nuevas y los cuatro nombres no tienen el visto de `contenido`.
+
+## D-95 — Toxi Taxi: un fichín de taxi visto de arriba, sobre «Toxi-Taxi»
+
+- **Fecha:** 2026-12-10
+- **Estado:** activa. Pedido del usuario, textual: *"arma diseña y construi crazy toxi taxi el juego de
+  la cancion toxi taxi una parodia del juego crazy taxi."* La escribe el hilo principal en la rama
+  `worktree-toxi-taxi`, sobre `main` en `dc3813b`. La tarea es `T-542`. Antes de numerar se miraron las
+  ramas remotas: `D-93` y `T-538` son de `worktree-poda-textos`, y `T-541` lo tomó
+  `worktree-ultimo-bondi` (la pantalla completa del bondi), las dos sin integrar.
+- **Consume:** `D-94` (el molde: mundo puro, piloto, pintor con tintas de la hoja), `D-41` (pixel
+  adentro del canvas, imprenta afuera), `D-54` (la carátula), `D-19` (la mezcla: viste *La mosca y la
+  sopa*), `D-17`, `D-49`, `diseno-marca.md`, `voz-ricotera.md` y el criterio del 2026-11-21 (juegos de
+  nicho: no se ablandan por el novato).
+
+### La idea
+
+Un taxi de noche por una ciudad chica, vista de arriba. Se levanta pasaje, se lo lleva y se cobra, con
+el reloj corriendo; cada viaje cobrado le suma segundos. Es el género del taxi contra reloj, y nada más
+que el género.
+
+### Lo que se decide
+
+1. **Se llama «Toxi Taxi», y es un juego propio.** Del pedido toma el género (levantar, llevar, cobrar,
+   contra reloj) y la broma del título, que ya es de la banda. No toma el nombre del juego de las
+   maquinitas, ni su vista, ni sus personajes, ni su ciudad: acá la ciudad es una grilla de manzanas
+   vista de arriba y las reglas salen del tema. `D-17` además no deja un título en inglés.
+2. **La letra no se copia.** Las mecánicas salen de sus imágenes y los textos están escritos de nuevo;
+   el pie dice de qué tema viene. Al terminar suena el recorte de diez segundos que el sitio ya tenía
+   (`/audio/fragmentos/toxi-taxi.mp3`), no el tema entero.
+3. **Las cinco reglas**, una por imagen del tema:
+   - **La sombra.** Un taxi oscuro repite tu camino unos metros atrás. Si frenás contra una pared, te
+     enredás o volvés sobre tus pasos, te alcanza: ocho segundos menos.
+   - **Las moscas.** Enjambres que vagan por las calles; adentro de uno el taxi anda a menos de la mitad.
+   - **El toque.** La bocina: clava a la sombra un rato y espanta a las moscas cercanas. Hay tres, tope
+     cinco, y cada viaje cobrado devuelve una.
+   - **Cada noche se ve menos.** Cada tres viajes cae una noche: el círculo de luz se achica, la sombra
+     viene más pegada, cada viaje suma menos segundos y hay un enjambre más.
+   - **La fiera.** Uno de cada cuatro pasajes: paga el triple, el taxi va más rápido, y nunca sube ni
+     baja en el zoológico.
+4. **Reloj y plata.** Arranca en 60 segundos con el primer movimiento y termina cuando llega a cero. La
+   tarifa es la distancia por la calle; llegar antes del par deja propina de la mitad. La mejor marca
+   queda en `localStorage`. No hay vidas.
+5. **Motor propio y chico**, como en `D-94`: `src/lib/taxi/mundo.ts` es puro, de paso fijo y con azar de
+   semilla, y `piloto.ts` lo juega solo en los tests. La ciudad es dato: `src/data/taxi.json`, con su
+   schema; `problemasDeLaCiudad` falla el build si hay un callejón sin salida o un lugar sin vereda.
+   **El JSON y el schema los escribió el hilo principal**, por el precedente de `D-94`.
+6. **El dibujo es código.** `pintor.ts` pinta con rectángulos y 31 tintas `--tx-*` nuevas en
+   `tokens.css`; `dibujo.test.ts` falla si aparece una tinta ajena. **Excepción declarada, adentro del
+   tubo:** la noche es un círculo de luz con el borde tramado en damero, no un degradado.
+7. **Sonido sintetizado**, por el contexto compartido del sitio, y se puede apagar.
+8. **Se juega con una cruz y un botón en pantalla, deslizando el dedo sobre el área, o con el teclado**
+   (flechas o WASD, barra o X para el toque, P o Escape pausa). El giro se pide antes de la esquina y el
+   taxi dobla cuando puede.
+9. **Casete nuevo en el portal**, sexto, pegado al del bondi, con el detalle ampliado de la tapa de
+   *La mosca y la sopa* (`/tapas/detalle/la-mosca-y-la-sopa-zoom.jpg`), que no usaba nadie (`D-49`).
+
+### Verificado
+
+- `src/lib/taxi/mundo.test.ts` (15) y `dibujo.test.ts` (7): la ciudad es válida, el piloto juega
+  partidas enteras y cobra viajes, y cada regla de arriba tiene su test.
+- En el navegador, a 375 × 812: portada, partida jugada por el piloto hasta la noche 4, la tarjeta del
+  final, «Jugá de nuevo», el teclado, la cruz, el toque y la pausa. El casete en la portada del sitio,
+  y la pantalla a ancho de escritorio. Sin errores en la consola.
+- `npm test` (2791), `npm run check` y `npm run build`, en verde.
+
+### Lo que queda
+
+- **Nadie lo jugó con el dedo en un teléfono ni escuchó el sonido.** Las partidas enteras las jugó el
+  piloto; a mano se probó cada control, no una partida. La dificultad está sin calibrar con gente.
+- **Las tintas `--tx-*` no pasaron por el lienzo**, la pantalla no tiene `UX-`, los textos
+  (`src/lib/taxi/copy.ts`) no tienen el visto de `contenido` y no hay `IDEA-` ni `US-` en `producto`.
+- Sin probar con el teléfono acostado, con lector de pantalla, con movimiento reducido de verdad ni
+  adentro de `?incrustado`.
+
+### Enmienda del 2026-12-10 (`T-543`): elegir pasaje, la racha y el jugo
+
+Pedido del usuario, textual: *"megjoralo mucho"*. No toma un `D-` nuevo: cambia los puntos 3 y 4 de
+esta decisión y le suma tres. Primera ronda, hecha por el hilo principal en la misma rama.
+
+1. **Hay que elegir.** Ya no espera un pasaje sino **tres a la vez**, cada uno en su parada. Sobre la
+   cabeza llevan una, dos o tres monedas según lo lejos que van (menos de 16 cuadras, de 16 a 23, 24 o
+   más). El que va lejos paga más y suma más segundos; el reloj ya no suma lo mismo por cualquier viaje
+   (`bono(noche, cuadras)`). Si al bajar uno hay otro esperando en esa parada, sube de una.
+2. **Nadie espera toda la noche.** Cada pasaje aguanta 24 segundos (la fiera, 16); los últimos 6
+   titila, él y su flecha. Si se va, a un segundo y medio aparece otro en otra parada.
+3. **La fiera cambia** (punto 3 de arriba): es uno de cada cinco pasajes que *aparecen*, no el cuarto
+   viaje. Se la ve esperando y hay que decidir si se va por ella antes de que se canse.
+4. **La racha.** Cada viaje cobrado sin que alcance la sombra hace valer un 20 % más el siguiente,
+   hasta el doble. La sombra la corta. Se ve como un sello al lado de los sellos del mueble.
+5. **La propina se gana**: el par bajó de 1,4 a 1,2 veces el viaje derecho, y una barrita sobre el taxi
+   muestra cuánto queda.
+6. **El jugo** (`src/lib/taxi/jugo.ts`, aparte del mundo y sin reglas): monedas que saltan al cobrar,
+   el número cobrado y los segundos subiendo en una letra propia de 3 × 5, el pasaje que se baja y
+   camina a su puerta, humo del caño (fuego con la fiera), el anillo del bocinazo, el sacudón cuando
+   alcanza la sombra (y la vibración del teléfono), la luz adelantada hacia donde va el taxi y la noche
+   que baja de a poco en vez de saltar. Con movimiento reducido no se pinta nada de eso salvo los
+   números, quietos.
+7. **La ciudad de noche**: sendas peatonales en las bocas de cada esquina, un farol por esquina y los
+   carteles de los lugares prendidos, que se ven aunque esté oscuro. El taxi tiene ruedas y luz de
+   freno; las luces de la sombra se ponen azules cuando un toque la clava.
+8. **Un pulso de fondo** (`latir()` en `sonido.ts`): un bajo propio de ocho notas, sintetizado, que
+   acelera cada noche, sube una quinta con la fiera y suma un tic en los últimos diez segundos.
+9. **El final dice más en menos**: una chapa según la plata (de «Peón de una noche» a «El que no
+   frena»), la cuenta en una línea y la mejor racha. Entra en el área sin correrla.
+
+Sin tintas nuevas: todo se pinta con las 31 que había.
+
+**Calibrado con el piloto** (30 semillas): entre 2 y 3 minutos por partida y de 8.000 a 18.000 de
+guita. El piloto no frena nunca, así que una persona va a quedar bastante abajo.
+
+**Verificado.** `mundo.test.ts` (19) y `dibujo.test.ts` (10). En el navegador a 375 × 812: los tres
+pasajes con sus monedas, las flechas, la racha, los números, la noche 5 con faroles y carteles, el
+final con la chapa, teclado y bocina. `npm test` (2798), `check` y `build` en verde.
+
+**Queda.** Lo mismo de arriba, y más fuerte: **el pulso de fondo no lo escuchó nadie** (puede cansar o
+tapar los efectos; el nivel es `NIVEL_PULSO`), y elegir pasaje, la paciencia y la racha están
+calibrados con el piloto, no con gente. Para la próxima ronda, en orden: probarlo con el dedo y ajustar
+dificultad y volumen; tránsito o cortes de calle que obliguen a cambiar de camino; una pantalla de
+arranque que muestre las reglas dibujadas en vez de escritas; y una segunda ciudad.
+
+### Enmienda del 2026-12-17 (T-544): la pasada antes de integrar
+
+Pedido del usuario: *"en que estado quedo el juego? Ahora ya tiene mas costo subir juegos que no esten muy
+bien pulidos. Exploto de gente"*. No se integra hasta pasar una vuelta de pulido: se jugó en el navegador
+a 375 × 812, acostado y en la computadora, y un revisor en frío (subagente) leyó el código buscando lo que
+sufre un teléfono.
+
+1. **Se lee lo que hay que hacer.** El que espera para el taxi con el brazo en alto y lo agita (más
+   ligero si se está por ir); la fiera para las orejas. Las monedas de lo que paga van adentro de la
+   marca, donde frena el taxi: arriba del pasajero pisaban el cartel del lugar. Las flechas, dibujadas a
+   mano en ocho poses: la cuenta de triángulos daba manchas que no apuntaban a ningún lado.
+2. **La primera noche se ve la ciudad entera** (`LUZ_ENTERA`). Con el taxi contra un borde, media
+   pantalla negra parecía un juego roto. Desde la segunda noche oscurece como antes, corrido una noche, y
+   baja en unos tres segundos en vez de diecisiete.
+3. **El sonido vuelve** después de bloquear el teléfono: «Seguí» y «Jugá de nuevo» vuelven a despertar
+   la salida, que iOS suspende y no devuelve sola.
+4. **Acostado, el área se queda con el alto que dejan** el marcador, el rumbo, los sellos y el pie, en
+   vez de un porcentaje fijo que tiraba los sellos bajo el pliegue.
+5. **Las animaciones van por el reloj**, no por la cuenta de cuadros: a 120 Hz titilaban al doble. Fuera
+   de la partida se pinta a 15 cuadros por segundo, no a 60.
+6. Detalles: una notebook con pantalla táctil conserva la cruz y la bocina; el pulgar apoyado no
+   selecciona ni abre la lupa; P o Escape apretadas no alternan la pausa; el dedo que se suelta afuera
+   del área no queda armado; el sello de racha se va en la tarjeta final; el botón de sonido no dice
+   además "pulsado"; el piloto de desarrollo maneja una sola partida.
+
+**Queda, y es lo que importa:** jugarlo con el dedo en un teléfono de verdad y escucharlo. Eso no lo
+puede hacer el hilo principal.
+
+### Enmienda del 2026-12-19 (`T-548`): tránsito, pantalla completa y la portada que se juega sola
+
+Pedido del usuario: *"continua mejorando el juego."* (`T-547` es de `sin-conexion`, sin integrar.)
+
+1. **Tránsito.** Autos y colectivos que andan por su mano: tres la primera noche, uno más por noche, ocho
+   a lo sumo, uno de cada tres colectivo. Toparse con uno deja al taxi al 30 % medio segundo (un colectivo,
+   tres cuartos), y ahí la sombra se acerca. **Nunca traba:** el topado se corre al cordón y el taxi sigue.
+   La bocina los corre antes. Parado no se topa con nadie. Entre ellos hacen fila y ceden en el cruce, con
+   un tope de espera. No corta la racha. De noche se les ven los faros, blancos: los rojos son de la sombra.
+2. **Pantalla completa**, el modo del bondi (`T-541`) con atributo propio (`data-taxi-pantalla`):
+   `montarPantalla()` recibe el atributo y lo demás es lo mismo. En un teléfono se entra con «Jugá». **Nada
+   va encima del área**, al revés que en el bondi: acá se va para los cuatro lados y un pasaje tapado por el
+   mando no se ve. De costado, el mando y el marcador van en las dos columnas que sobran. Lo que se gana de
+   pantalla se gasta en ver más ciudad (`medidaEnPantalla`, hasta la ciudad entera), no en agrandar el pixel.
+3. **La portada se juega sola.** Maneja el piloto, callado, y la tarjeta queda en un renglón y el botón. Las
+   reglas escritas bajan a dos frases. **Excepción declarada a «nada se mueve en bucle»** (`diseno-marca.md`):
+   el movimiento es el juego mismo, no un adorno; el sello «Pará» la frena y con movimiento reducido no arranca.
+4. **Lo que había dejado anotado la revisión:** la barra apretada al terminar ya no toca «Jugá de nuevo» (el
+   foco va a la tarjeta); un arrastre en diagonal no dobla hasta que un eje gana claro; el recorte del tema
+   que tardó en bajar no suena en la partida siguiente, y si falló se vuelve a pedir; las flechas no corren la
+   página en pausa; Escape solo frena, y se sigue con P o con el sello.
+
+**Calibrado con el piloto** (200 semillas): de 96 a 162 segundos, mediana 131; 10.164 de guita y 3 topadas de
+mediana. **Verificado** con `transito.test.ts` y `pantalla.test.ts`, y en el navegador con teléfono emulado
+(375 × 812 y 740 × 360, puntero táctil) y a 1280 × 800: la portada, «Jugá», la cruz y la bocina tocadas, la
+pausa, el final, «Achicá», «Jugá de nuevo» y Escape. Sin errores en la consola.
+
+**Queda.** El dedo y el oído de alguien en un teléfono de verdad, incluida la pantalla del sistema y el giro.
+Para otra ronda: una segunda ciudad.
+
+**Y la música (2026-12-21, misma tarea).** Cuando entró `D-101` a `main`, el taxi dejó el bajo inventado
+que sonaba de fondo, porque al usuario no le gustó la música de fichín inventada. Pasó a la de 8 bits, pero
+no a «Ji ji ji», que ya suena en los otros dos: el usuario pidió *"agrega musica de 8 bits de los redondos
+que se hay usado menos al juego"* y trajo «Motorpsico» en 8 bits («MOTORPSICO - PATRICIO REY Y SUS
+REDONDITOS DE RICOTA ~ 8 BITS ~ Tribute», sin el nombre de quien la hizo). Es
+`public/audio/8bits/motorpsico.mp3`, tal como llegó: 4:55, estéreo, 3,2 MB. **Pasa el tope de la bajada sin
+señal (2,5 MB), así que sin señal el taxi juega callado**; en la PC no hay ffmpeg para pasarla a mono, y
+recortarla le comía el último minuto. `prepararMusica()` recibe ahora qué tema. Suena mientras el taxi anda, apurada en los
+últimos segundos, y se calla sola en la pausa, en la tarjeta y en la portada que se juega sola. Al final
+sigue sonando el recorte de «Toxi-Taxi». Verificado en el navegador: el primer toque baja el archivo y no
+hay errores. Nadie la escuchó.
+
+**Las obras y una revisión en frío (`T-551`, 2026-12-21).** Pedido del usuario: *"continua mejorando el
+juego"*. Desde la tercera noche, **cada noche cortan una calle más, hasta cuatro**: una valla amarilla y
+negra atravesada en una cuadra recta, con baliza que titila y que se ve en lo oscuro. La segunda noche no,
+porque ya oscurece y dos cambios juntos eran mucho. Una obra nunca va en una esquina, ni a menos de tres
+baldosas de una parada, ni a menos de cinco del taxi, ni encima de un auto o de las moscas, y nunca deja
+una calle sin salida: `obras.test.ts` lo prueba en treinta semillas, y el piloto termina igual. Con obras,
+las partidas del piloto duran de 96 a 161 s, con mediana de 128 (antes, 131).
+Una revisión de `revisor` con contexto fresco no encontró nada grave. Se corrigieron sus cuatro detalles:
+- el foco vuelve a «Jugá» al parar en la portada;
+- los avisos que caen juntos se leen todos;
+- un segundo dedo no corta el deslizamiento del primero;
+- el área no se pasa del tubo con algunas densidades de pantalla.
+
+Además, la cruz y el toque andan con un clic sin puntero, el de un lector de pantalla o del teclado.
+
+**En el celu, el dedo es el mando (`T-552`, 2026-12-21).** Pedido del usuario: *"que en el celu funcione
+con swaps para jugar en vez de el teclado y doble toque para el "toque" asi se puede jugar en pantalla
+completa re facil"*. Donde hay pantalla táctil (`pointer: coarse`) ya no se dibujan la cruz ni el botón de
+bocina:
+- **deslizar dobla** hacia donde va el dedo;
+- **dos toques seguidos**, en menos de 340 ms y a menos de 60 px uno de otro, tocan bocina;
+- un toque solo no hace nada.
+
+En pantalla completa vale cualquier lugar menos los sellos y la tarjeta. Fuera de ella, solo el área,
+para que el resto deje correr la página. Al empezar, un aviso dice cómo se maneja, y la portada trae la
+línea del celu. Para un lector de pantalla, la cruz y la bocina quedan recortadas a un pixel.
+Verificado en el navegador emulando un teléfono: deslizar dobló, el doble toque gastó un toque y uno solo
+no hizo nada. Falta probarlo con un dedo de verdad: el tiempo del doble toque puede necesitar ajuste.
+
+---
+
+## D-96 — El matamarcianos del bondi: los bichos del disco, 8 bits con *Alien Duce* y tres vidas
+
+- **Fecha:** 2026-12-17
+- **Estado:** aceptada — decidida por el usuario en la fase 0 de `IDEA-17`, eligiendo entre tres
+  opciones por pregunta; **el mismo día cambió el punto 2** (ver abajo). La escribe el hilo
+  principal en la rama `worktree-matamarcianos`, sobre `main` en `dc3813b`. Antes de numerar
+  se miraron las ramas remotas: `main` llega a `D-94` y `worktree-toxi-taxi` tiene `D-95`.
+- **Consume:** `IDEA-17` (`PRD-backlog-ideas.md`), `D-94` (el plataformas de *Último bondi*, ya en
+  `main`), `D-73` (bestiario), `D-37` punto 4 y `D-50` (ningún tema suena adentro de un juego),
+  `D-41`, `D-19`, y el criterio del usuario del 2026-11-21 (juegos de nicho: no se ablandan).
+
+### Lo que se decide
+
+1. **Los invasores son los 17 bichos del bestiario que salen de temas de *Último bondi a
+   Finisterre*.** Cada oleada es un tema del disco: el Alien Duce con Porco Rex y el gavilán, los
+   buitres de la tele y los camellos prestigiosos, Drogocop, el Capitán Buscapina con el Rey
+   Garufa, Súper Wálter, Comboman y la princesita sapito, el señor de los cielos, el bicho del
+   gran bonete y el jocker burlón, el angelito frito, la pequeña novia del carioca y el Zumba.
+   Todo queda adentro del disco de la nave. Se pixelan de nuevo (`D-41`): el dibujo del
+   bestiario es la referencia, no el sprite.
+2. **Efectos en 8 bits y *Alien Duce* sonando durante la partida.** Cambiado por el usuario el
+   mismo día, textual: *"que suenen efectos en 8 bits y ademas un tema alien duce de bondi a
+   finisterre"*. La primera respuesta había sido solo efectos, sin tema.
+   - **Los efectos** se sintetizan en onda cuadrada, como los de `D-94`: disparo, explosión,
+     cambio de oleada y un pulso de marcha que se acelera a medida que bajan los invasores.
+   - ***Alien Duce* suena durante la partida.** Es una **excepción declarada** a `D-37` punto 4
+     (*ninguna pantalla de juego pone temas*), como fue `D-39` para Skayboy y como lo es
+     *Gualicho* en el menú y las cinemáticas del plataformas (`D-94`, `T-540`). El fundamento
+     de `D-37` era no soplarle la respuesta al que juega, y acá no hay nada que adivinar.
+   - **El archivo:** hoy el sitio tiene solo los pedazos de diez segundos
+     (`public/audio/fragmentos/alien-duce.mp3`). El tema entero va en
+     `public/audio/temas/alien-duce.mp3` (`D-22`) y lo trae el usuario, como trajo
+     *Gualicho*. Hasta entonces, el repuesto son los pedazos, igual que en `D-94`.
+   - El molde es `src/lib/bondi/sonido.ts`: el tema por un `<audio>` que va bajando de a
+     tramos, colgado del mismo volumen maestro, que se puede apagar y no se pide antes del
+     primer toque. Cómo convive el pulso de marcha con el tema lo resuelve `arquitectura`.
+3. **Tres vidas y récord local.** Se pierde cuando se acaban las naves o los invasores llegan
+   abajo. La mejor marca queda en `localStorage`, sin cuenta. Las oleadas se calibran para que
+   una partida dure dos o tres minutos.
+
+### Alternativas descartadas
+
+- **Todo el bestiario (122 bichos)** como invasores: más variedad, pero pierde la unidad con el
+  disco de la nave y multiplica el dibujo. **Los de *Último bondi* más un jefe final**: queda
+  abierto para una enmienda si el juego lo pide, no para la primera versión.
+- **Solo efectos, sin tema** (la primera respuesta): la cambió el usuario el mismo día.
+- **El tema de la oleada al terminar**: quedó atrás del tema sonando en la partida. Si suena
+  entero o solo en ciertos momentos (la oleada de los bichos de *Alien Duce*, el final) queda
+  abierto: el usuario puede ajustarlo.
+- **Una vida** (más corta y más dura de entrada) y **oleadas fijas sin perder** (blanda: va contra
+  el criterio de juegos de nicho).
+
+### Lo que queda
+
+- **El nombre, provisorio: *Alien Duce invaders*.** Lo puso el usuario el mismo día, textual: *"Por
+  ahora el nombre es Alien Duce invaders"*. *Último bondi a Finisterre* ya era el plataformas de
+  `D-94`. *Invaders* es un anglicismo, y `D-17` los veta en lo que se lee: queda como excepción
+  declarada y provisoria, elegida por el usuario. `voz.test.ts` no lo atrapa porque la palabra
+  no está en su glosario, y no se agrega. Las alternativas de `contenido` están en `CNT-43`.
+- **La ficha de `IDEA-17` quedó vieja en dos puntos** porque se escribió sobre una rama atrasada
+  respecto de `main`: trata a `IDEA-04` como guardada (en `main` ya es el juego de `D-94`) y da
+  Kaplay como motor, cuando `D-94` eligió un mundo propio de paso fijo con figuras en grilla y
+  sonido sintetizado, que es el molde que conviene reusar acá. Lo corrige `producto` al promoverla.
+- Promover `IDEA-17` a `US-XX` con su piso de oleadas (`BR-16`).
+- **El mp3 entero de *Alien Duce***: el usuario lo bajó el mismo día. Entra a `public/audio/temas/` con
+  los parámetros del tema entero de `generar-fragmentos.mjs` (128 kbps estéreo, `loudnorm` a −14 LUFS).
+
+### Enmienda del 2026-12-19: la racha, un paisaje por oleada y tiros propios
+
+Pedido del usuario, textual: *"Continua mejorando el juego"*. La elige el hilo principal, sin tocar el
+alcance de `US-13`: siguen afuera el jefe final, las armas que mejoran y las naves de regalo.
+
+**El problema.** Las siete oleadas se veían iguales y se jugaban parecido, y tirar sin parar rendía lo
+mismo que apuntar. Con el dedo apoyado disparando (`UX-41` §1), soltarlo no tenía ninguna ventaja.
+
+**Lo que cambia:**
+
+1. **La racha.** Cada bicho que cae sin errar un tiro suma uno. A los 5, 12 y 24 seguidos cada bicho
+   vale el doble, el triple y el cuádruple. La cortan un tiro que se va por arriba y una nave rota;
+   un tiro que choca con otro en el aire, no. Se ve en el marcador (`×2`), en la estela del tiro y en
+   las chispas, y se oye: el bicho que cae suena más agudo. La regla se dice una vez por partida,
+   cuando la racha sube por primera vez. Premia la puntería sin ablandar nada.
+2. **Un paisaje por oleada** (`src/lib/invaders/escenas.ts`), sacado del tema: las teles prendidas, las
+   antenas, el árbol del gran bonete, los monoblocks con el patrullero, la barca en el mar, la nieve
+   de Cybersiberia y el amanecer con el faro. Es una noche que avanza y termina cuando aclara. Cuál va
+   en cada oleada lo dice `invaders.json` (`escena`). Son dibujos, no datos: ninguno afirma de qué
+   habla el tema.
+3. **Tiros propios** (`BR-42`): Drogocop tira ráfagas de tres y la pequeña novia tira corazones que
+   bajan meciéndose.
+4. **La formación entra por los costados** y la nave se puede acomodar entre oleadas. Antes quedaba
+   clavada un segundo y medio.
+5. **El golpe se siente:** el área se sacude un pixel nativo durante un quinto de segundo.
+
+Con movimiento reducido no hay chispas ni sacudida, el paisaje queda quieto y la formación aparece en
+su lugar. No se agregó ninguna tinta.
+
+**De paso:** el sello «Marca nueva» iba crema sobre papel crema y no se leía. Va en la tinta del fondo.
+
+**Calibración:** el piloto limpia las siete con las tres semillas del test; con la 1996 tarda 2:09 (antes, 1:56).
+El que apunta y no esquiva sigue sin llegar a la séptima. Con gente no se midió.
+
+### Enmienda del 2026-12-21: el jefe final
+
+El hilo principal lo propuso al cerrar la ronda 1 y el usuario lo aprobó, textual: *"Armá la ronda 2"*.
+**Cambia el alcance de `US-13`**, que lo dejaba afuera salvo enmienda. Las armas que mejoran, las naves de
+regalo, el modo infinito y el ranking siguen afuera.
+
+1. **Quién es.** El último bondi, grande, con el Zumba colgado del estribo: *«El zumba se colgó / del Bondi
+   a Finisterre»*. Viene después de la séptima, en el mismo amanecer, y su rótulo es el verso que sigue.
+2. **Cómo se le gana.** Solo le duele el Zumba. La chapa del bondi se come el tiro y no corta la racha: hay
+   que apuntar, como desde la ronda 1. Aguanta 24 tiros, en tres tramos.
+3. **Qué hace.** Abre un abanico de balas hacia la nave, el Zumba tira ráfagas de tres y desde el segundo
+   tramo el bondi suelta zumbas en picada y él se pasa de estribo. En cada tramo va más rápido. Antes de
+   atacar prende las luces del techo casi medio segundo: el aviso se ve, no solo se oye.
+4. **También se pierde por invasión** (`BR-43`): baja un poco en cada borde.
+5. **El final.** El bondi se cae a los estallidos y el Zumba queda parado en la vereda. El bono por nave
+   (`BR-41`) se cobra acá y no al limpiar la séptima.
+6. **La curva vive en datos** (`BR-42`): `jefe` en `invaders.json`. Ninguna tinta nueva.
+
+**Calibración:** el piloto lo baja en 22 a 24 segundos con las seis semillas probadas, y la partida entera le
+lleva entre 2:13 y 2:34. El que apunta y no esquiva pierde las tres naves en el último tramo. Con gente no
+se midió.
+
+### Enmienda del 2026-12-21: las paradas, el bondi que pasa y una curva pareja
+
+Pedido del usuario, textual: *"Armá la ronda 3"*. Qué entra lo elige el hilo principal. Las armas que mejoran,
+las naves de regalo, el modo infinito y el ranking siguen afuera.
+
+**El problema, medido** con el que apunta y no esquiva nunca, 12 semillas. Naves rotas por oleada: 0,4 · 0,8 · 0,9 ·
+**4,6** · 1,8 · 2,0 · 3,4. Las tres primeras casi no apretaban, Drogocop era un salto y después aflojaba. Además abajo
+no había nada que cuidar, y arriba nada que tentara a arriesgar la racha.
+
+1. **Dos paradas de bondi en la vereda.** Se comen las balas de los dos lados, de a pedazos. No se arreglan en toda la
+   partida. El tiro que da en una no corta la racha, y un bicho que baja se la lleva puesta.
+   - **Son dos y no tres** porque la nave arranca en el medio: con tres, el primer tiro de cualquiera rompía su parada.
+2. **El último bondi pasa de lejos**, una vez por oleada, por arriba de la formación. Darle vale 200 por la racha, y
+   **llega a la final con un golpe menos de vida** (`bondi.abolla`). Errarle corta la racha: ahí está la decisión.
+3. **La curva sube pareja.** Tiran más seguido desde la primera, y Drogocop, que ya aprieta con las ráfagas, tira de a
+   una ráfaga por vez.
+4. **La nave rota vibra** en los teléfonos que lo permiten, salvo con movimiento reducido.
+
+Ninguna tinta nueva. La curva sigue en `invaders.json` (`pasa`, `bondi`).
+
+**Calibración, corregida el 2026-12-22 por `REV-27`.** En la primera versión de esta ronda Drogocop seguía de pico.
+- **La curva:** el mismo que no esquiva, con 100 semillas, pierde 0,8 · 1,7 · 1,6 · 2,6 · 3,5 · 4,2 · 4,1. La cadencia baja en
+  las siete, y un test lo pide (`BR-42`).
+- **El jefe:** la enmienda anterior decía que el que no esquiva pierde las tres naves, y se había medido un solo recorrido.
+  Según dónde arrancaba la nave, ganaba 11 de 29. Ahora el jefe anda más rápido (0,6 · 0,9 · 1,2) y ese jugador gana 2 de 142.
+- **El piloto** gana con las doce semillas probadas y tarda entre 2:27 y 2:58. La pelea con el jefe le lleva 27 a 31 segundos.
+- Con gente no se midió.
+
+---
+
 ## D-97 — El reto de «Adiviná el tema»: los mismos temas, una largada y un duelo
 
 - **Fecha:** 2026-12-17
@@ -8509,6 +8981,8 @@ un teléfono de verdad con sonido, ni el `navigator.share` real: en Edge sin ven
 el respaldo del portapapeles. Los textos de `RETO` en `src/lib/tema/copy.ts` no tienen el visto de
 `contenido`.
 
+---
+
 ## D-98 — «Jugá sin fin»: Adiviná el tema hasta gastar cinco fichas
 
 - **Fecha:** 2026-12-18. **Tarea:** `T-546`. **Lo escribe:** el hilo principal, en la rama
@@ -8545,3 +9019,1065 @@ el respaldo del portapapeles. Los textos de `RETO` en `src/lib/tema/copy.ts` no 
   temas); puntos que bajan con cada tema que avanzás (el pedido dice que la gracia es la distancia, no
   el puntaje, y la escalera ya castiga pedir audio); y una pantalla aparte para el modo (es el mismo
   juego con otra regla de salida).
+
+---
+
+## D-99 — La dificultad de los juegos con canciones combina lo tocado en vivo y lo escuchado en Spotify
+
+- **Fecha:** 2026-12-18
+- **Estado:** aceptada — decisión directa del usuario. Textual: *"Quiero que marquemos la
+  'dificultad' o que tan conocidos son los temas de los redondos por las cantidades de escuchas
+  en spotify"*. Puesto a elegir entre reemplazar el conteo en vivo, combinarlo o solo mostrar las
+  escuchas como sello, contestó: *"Se combina"*. **Enmienda `D-46`**, que sigue vigente en su
+  principio.
+- **Consume:** `D-27`, `D-46`, `RES-51`, `RES-440` (`INV-440`), `CTR-19`. **Crea:** `CTR-21`
+  (`src/data/_schema/spotify.schema.json`).
+- **Números:** `D-99` y no `D-98`, que lo usan dos PR abiertos (#125, el modo sin fin, y #126,
+  por fuera de la banda). `RES-440` … `RES-459` (`INV-440`) porque `RES-420` … `RES-439` los
+  reservó #126. Nació como `D-98`/`RES-420` y se renumeró antes de subir.
+
+- **Contexto.** `D-46` llevó la dificultad de todo juego con canciones al conteo citado de
+  setlist.fm. Spotify estaba cerrado por `RES-51`: la API nunca publicó reproducciones y desde
+  febrero de 2026 tampoco el índice `popularity`. `RES-440` encontró la vía que faltaba, que es la
+  misma de `D-45`: la página de canciones de kworb.net publica las reproducciones acumuladas en
+  Spotify de cada tema, y se citan a mano con URL y fecha. Cubre 104 de los 105 temas; falta
+  `pianito-jam`. Y corrige a `RES-51`, que había mirado la página equivocada de kworb.
+
+- **Decisión.** La dificultad de "Adiviná el tema", "Sacalo por la letra" y "Completá la letra"
+  sale de **las dos medidas a la vez, por puesto**:
+  1. En cada fuente, cada tema del pozo tiene un **alcance**: cuántos temas del pozo tienen al
+     menos tanto como él (la misma medida que ya usaban los tercios de `CTR-19.15`).
+  2. El tema vale la suma de sus dos alcances. **Las dos fuentes pesan igual.** Los números
+     crudos no se suman nunca: 101 veces en setlist.fm y 97 millones de reproducciones no son
+     cosas que se puedan sumar (`CTR-07.7`, `CTR-19`).
+  3. Un tema que una fuente no lista toma ahí el **peor puesto** (*"sin escucha por ahora es
+     difícil"*, `D-27`, aplicado a cada mitad). Uno que no figura en ninguna queda `dificil`.
+  4. Con ese puntaje se reparte con las reglas de siempre, sin cambiarles una línea: el corte de
+     8 Fáciles de `US-02` y los tercios de `US-07` y `US-03`, con empates que bajan enteros.
+
+- **Dónde vive.** `src/lib/escuchas.ts` (`combinarConteos()`, pura, con sus tests en
+  `escuchas.test.ts`) arma un conteo combinado para cada pozo, y lo reciben `catalogo()`,
+  `scripts/generar-por-la-letra.mjs` y `scripts/generar-letra.mjs`. `en-vivo.ts` no cambió. Los
+  datos están en `src/data/spotify.json` (`CTR-21`), escrito a mano desde la ficha. Ningún script
+  lee kworb.
+
+- **Por qué combinar y no reemplazar.** Las dos miden lo conocido desde lados distintos. El
+  recital es donde la gente aprendió los temas (`D-46`), y Spotify es donde los escucha hoy el que
+  llegó después. Y no dicen lo mismo: *Un poco de amor francés* es el más escuchado en Spotify y
+  queda 32.º de 99 en los setlists; *Ñam fri fruli fali fru* es el segundo de los setlists y queda
+  31.º de 104 en Spotify. Cada una sola deja afuera algo que la gente sabe.
+
+- **Lo que movió.** "Adiviná el tema": 17 temas cambiaron de nivel. "Sacalo por la letra": 21
+  (los Fáciles siguen siendo 30). "Completá la letra": se regeneró con `--reanclar`. Las confirmaciones a mano siguen
+  apuntando al mismo verso que se eligió; lo que se corrió fue el id.
+
+- **Consecuencias.**
+  1. **`D-46` consecuencia 3 sigue en pie**: las vistas de YouTube (`CTR-07`) no entran.
+  2. **El campo `dificultadSegun` de los bancos sigue diciendo `en-vivo`** aunque ahora mida las
+     dos cosas. Cambiarle el nombre es un cambio de contrato (`CTR-09`, `CTR-04`) y es de
+     `arquitectura`. Hoy no se lee en ninguna pantalla.
+  3. **El rótulo de `D-46` consecuencia 4** ("lo más tocado en vivo según los setlists") no llegó
+     nunca a una pantalla. Si se escribe, tiene que nombrar las dos fuentes y decir que el número
+     de Spotify es de kworb y no de Spotify. Registro 3, sin "el más popular".
+  4. **Los números se cotejaron el 2026-12-21** contra la tabla real de kworb (`RES-440` salvedad
+     3): los de la primera lectura estaban todos un poco abajo y se corrigieron, sin mover ningún
+     nivel. La vigencia es de 180 días, como la del conteo.
+## D-100 — El fichín en el bolsillo: el ícono en la pantalla de inicio y los juegos sin señal
+
+**Fecha:** 2026-12-18 · **Tarea:** `T-547` · **Decide:** el usuario (el pedido) y el hilo principal (cómo).
+
+Pedido del usuario, textual: *"hay que hacer un video para instagram de como hacer para guardarla en
+favorito y que parezca una app, tambien hay que pensar en la funcionalidad de poder jugar sin
+conexion [...] poder jugar sin conexion al adivina el tema seria muy bueno"*.
+
+1. **Se instala como una app.** El sitio trae su ficha (`/manifest.webmanifest`) y los íconos de
+   Android. Antes tenía solo el ícono del iPhone y se abría como una pestaña más. El nombre de abajo
+   del ícono es «Fichín».
+2. **`/llevatelo/`** muestra los pasos de cada teléfono, con los nombres que usa el teléfono, y
+   tiene el botón que baja los juegos. Se entra desde la tercera cinta del portal y desde abajo del
+   botón de «Adiviná el tema».
+3. **Se bajan los once juegos**, no solo «Adiviná el tema»: son 15 MB, 7,6 de los recortes de ese juego
+   y 2,4 de la música de 8 bits (`D-101`). Quedan afuera los temas enteros, la Redondopedia, el bestiario y las letras con acordes.
+   «Último bondi» suena con sus dos pedazos de repuesto.
+4. **Se baja solo si la persona lo pide.** Nadie gasta 15 MB de datos por entrar. Y el guardián
+   (`/sw.js`, un *service worker*) se instala recién ahí: quien no lo pidió no lo tiene, así que un
+   error en esa pieza no le puede romper el sitio.
+5. **La lista sale del build** (`src/integraciones/sin-conexion.ts`): parte de las pantallas de juego
+   y sigue lo que nombran. Un juego o un recorte nuevo entra solo.
+6. **Con señal se ve siempre lo último.** Las pantallas van primero a la red; la copia sale si no hay
+   red o si tarda más de cuatro segundos. Cuando el sitio cambia, se baja solo lo que cambió.
+7. **En iPhone la bajada se hace desde el ícono**, no desde Safari: la app de la pantalla de inicio
+   guarda sus cosas aparte (https://webkit.org/blog/14403/updates-to-storage-policy/), y lo bajado en
+   Safari no aparecería. La pantalla lo dice y ahí no muestra el botón.
+
+**Molinetes (`D-14`):** nada de esto hace falta para jugar, y no pide cuenta ni tienda.
+
+**Consecuencia para `D-14`:** lo que alguien bajó queda en su teléfono aunque el sitio se dé de baja.
+`BAJAR-EL-SITIO.md` dice cómo se borra también de ahí.
+
+**Verificado** con `chrome-headless-shell` a 375 × 812: se bajaron los juegos, se apagó el servidor, y
+abrieron los once; «Adiviná el tema» se jugó entero (los recortes sonaron y las tapas se vieron). Con
+una versión nueva en la que cambió una pantalla, se pidió solo esa. `sin-conexion.test.ts` cubre la
+lista, el modo sin red y el audio por pedazos que exige Safari.
+
+**Queda:** probarlo en un iPhone y en un Android de verdad, que desde acá no se puede. Los textos no
+tienen el visto de `contenido`.
+
+---
+
+## D-101 — Los juegos de pixel y el reel suenan con «Ji ji ji» en 8 bits
+
+**Fecha:** 2026-12-18 · **Tarea:** `T-547` · **Decide:** el usuario (que sea un 8 bits de verdad) y el hilo principal (cuál y dónde).
+
+Al usuario no le gustó la música de fichín inventada (*"creo que es mejor o dejar un tema o armar un 8bits
+o buscar un 8bits real de los redondos"*), encontró una compilación en YouTube y pidió *"usemos un tema de
+estos de 8 bits para los juegos y para los videos"*.
+
+1. **El tema es «Ji ji ji»**, el más reconocible de los ocho de la compilación. Es
+   `public/audio/8bits/jijiji.mp3`: 3:56, mono, 2,4 MB.
+2. **Suena en los dos juegos de pixel**, mientras se juega. En «Último bondi» reemplaza el arpegio que
+   armaba el sitio (cambia ese punto de `D-94`); el menú y las cinemáticas siguen con «Gualicho». En
+   «Skayboy y Poligirl» es nueva: desde que se sacó la cinta no tenía música.
+3. **Se calla con lo que ya había**: el sello de sonido de «Último bondi» y la tecla del menú de
+   «Skayboy», que ahora dice «Apagá el sonido» porque calla todo. En pausa y en el menú no suena.
+4. **«Adiviná el tema» no la usa**: ahí la grabación original es el juego.
+5. **También sin señal**: entra en la bajada de `D-100`.
+6. **El reel `DIF-33`** usa el mismo archivo, sin pitidos encima.
+
+**Procedencia:** «Redondos en 8 Bit, Pixel Art & Chiptune Compilation!», de YouTube, bajada por el usuario.
+**Falta el nombre del canal** para darle crédito. Si llega un reclamo, se baja (`D-14`).
+
+**Verificado** en `chrome-headless-shell` con la política de sonido de un teléfono: arranca con el primer
+toque, para en el menú, retoma donde estaba y se calla con la tecla, con señal y sin señal. `ocho-bits.test.ts`
+cubre lo mismo. Nadie la escuchó todavía: el volumen está puesto por medición.
+
+---
+
+## D-102 — Adiviná la tapa de cuatro maneras: imprenta, detalle, remolino y colores
+
+- **Fecha:** 2026-12-20
+- **Estado:** aceptada — pedido directo del usuario, textual: *"hay que mejorar el adivina la tapa,
+  el detalle es el modo facil, hay que hacer uno que sea con una barra de colores osea mostrando
+  los colores por proporcion, otra que sean las tapas en un super remolino de efecto que la
+  deforme mucho, y otra mas facil con los efectos que usamos nosotros de revelacion."* La escribe
+  el hilo principal en la rama `difusion/salida`. Antes de numerar se miraron las ramas remotas:
+  la más alta llega a `D-99`, y otra sesión reservó `D-100` y `D-101` en `worktree-sin-conexion`.
+- **Consume:** `US-04`, `UX-13` (el zoom y su regla: no se gana leyendo el título), `ADR-05.4`
+  (las pasadas de serigrafía), `D-21`, `D-14`, `BR-01`.
+
+### Lo que se decide
+
+1. **La portada elige el modo**, cuatro botones del más fácil al más bravo (`src/lib/tapa/modos.ts`):
+   - **Imprenta** (la más fácil): la tapa entera se imprime de a una tinta —las mismas pasadas
+     clara, media y clave del reveal—. Arranca con la clara y quien juega pide las otras con
+     "Pedí otra tinta". Se contesta cuando se quiere.
+   - **Detalle**: el zoom de `UX-13`, sin cambios. Es el modo fácil que ya existía.
+   - **Remolino**: la tapa entera retorcida alrededor del centro (`remolino.ts`), 9, 12 o 15
+     radianes según la dificultad del ítem. El borde no gira; lo que deforma es la diferencia.
+   - **Colores** (la más brava): una barra con las tintas de la tapa, cada una del ancho de lo
+     que ocupa (`colores.ts`, k-medias sobre la ficha a 64 px). Hasta 8, 6 o 5 tintas según la
+     dificultad. La primera versión cortaba por la mediana y daba cuartos y octavos con cualquier
+     tapa; se corrigió el 2026-12-21.
+2. **Una cinta tapa el título en la imprenta.** Dónde cae el de cada tapa está en
+   `src/data/tapa-cintas.json`; Gulp! y ¡Bang! ¡Bang! no llevan (`UX-13` §1). Se despega al
+   contestar. El remolino la llevó un día y salió: con esa torsión ningún título se lee, y la
+   cinta se volvía una espiral de papel que tapaba medio dibujo.
+3. **El banco no cambia.** Los cuatro modos usan los mismos diez ítems y la misma ronda de seis;
+   la tapa entera sale por convención de slug (`slugDeRecorte` → `estampaDe`), como ya hacía el
+   reveal. Si un disco no tuviera estampa, el modo cae al recorte.
+4. **El reveal es el de siempre** en los cuatro: acertar imprime las tintas que faltan y fija la
+   foto; fallar deja la clave. En colores la tapa se imprime arriba de su barra.
+5. **El resultado dice el modo** ("Jugaste en remolino.") y el texto para compartir también. El
+   enlace del desafío no lo lleva: quien lo recibe elige el suyo. Se suma "Probá de otra manera".
+
+### Lo que queda abierto
+
+- `UX-13` y la ficha de palabras del juego no nombran los modos. Está pedido a `experiencia` y a
+  `contenido` en `Docs/SUGERENCIAS/HILO-para-experiencia-y-contenido-modos-de-la-tapa.md`.
+- La cinta se ubicó mirando las diez, no la vigila un test. Si cambia una ficha de `public/tapas/`, se vuelve a mirar.
+## D-105 — «¿Qué tipo de ricotero sos?»: cada respuesta contesta la pregunta, y el convite se acepta o se pasa
+
+- **Fecha:** 2026-12-21
+- **Estado:** aceptada — **la pidió el usuario**: *"algunas no se entienden o como que no tienen que ver
+  con lo que se pregunta. Por ejemplo la de la merca, no se entiende si estás aceptando o no, que la droga
+  se pueda aceptar todo bien o dejar pasar todo bien también, que no tenga nunca nada malo. Que sea lógico
+  y fácil de entender."*
+- **Enmienda:** `D-62` puntos 2 y 3. **Consume:** `US-06`, `BR-36`, `BR-38`, `CNT-31`.
+- **Qué cambia.**
+  1. **El convite se contesta de frente.** En los tres ítems donde algo pasa de mano en mano y te llega
+     —el fernet (`EJ-029`), el porro (`EJ-048`), la merca (`EJ-049`)— las opciones dicen si aceptás o
+     pasás: «Tomo y lo paso» / «Lo paso sin tomar», «Pego una y lo paso» / «Lo paso sin probar», «Acepto
+     y sigo la fiesta» / «No, gracias, estoy bien». Aceptar es luz (sumarse a la ronda), pasar es
+     oscuridad (quedarse con lo propio), que es lo que `D-62` punto 2 ya decía con otras palabras. Las
+     dos se dicen con el mismo orgullo: ninguna es la mala, y el resultado nunca juzga.
+  2. **La sustancia la nombra la escena, no la opción.** La guarda de `banco.test.ts` sigue igual: ninguna
+     opción dice merca, birra ni porro. Lo que se retira de `D-62` es la idea de que la merca solo podía
+     ser paisaje y de que el que no toma no podía caer en un polo por eso.
+  3. **Cada respuesta contesta lo que se pregunta.** Vuelta 8 del banco: 28 de los 30 ítems activos
+     cambian el enunciado, una opción o las dos. Lo que se arregló: opciones que no respondían la escena
+     («Le encuentro un detalle», «Me pongo medias gruesas», «Me doy una ducha»), opciones que no se
+     entendían («Le doy el dato justo», «Lo parto en tramos», «Le busco el ritmo»), y `EJ-050`, que
+     estaba en el momento «adentro» y hablaba de mañana. Lo de antes queda en la `notaInterna` de cada ítem.
+- **Lo que no cambia:** los vetos de `BR-36` y `BR-38`, el largo de las opciones (cinco palabras, 28
+  caracteres), los ids, los polos y el sorteo. `CNT-30` y `CNT-31` (carpeta de `contenido`) citan los
+  textos viejos como historia; manda `src/data/dos-ejes.json`.
+- **Verificación:** `node --test src/lib/dos-ejes/*.test.ts` (79 en verde).
+## D-106 · Dieciocho niveles en Skayboy y Poligirl, en dos lados
+
+- **Fecha:** 2026-12-19
+- **Pedido del usuario, textual:** *"Hace mas niveles y puli skay boy y poli girl"*.
+- **Los seis nuevos** (`NIV-13` a `NIV-18`, escalón 3), todos de a dos: «Vos por abajo, yo por arriba»,
+  «Un paso vos, un paso yo», «Tirámela desde arriba», «Abajo no hay nada», «El que llega primero,
+  espera» y «Cerrá la puerta cuando salgas». Cada uno tiene su traza grabada (`CTR-18`) y cumple la
+  tolerancia de cuatro cuadros (`BR-29`); entre los dos se abren paso la misma cantidad de veces
+  (`BR-23.1`). No se tocó ninguno de los doce de antes.
+- **Las trazas largas se graban con guion.** La búsqueda ciega de `resolver-niveles.mjs` agota su
+  presupuesto en `NIV-16`, `NIV-17` y `NIV-18`. `scripts/guiar-nivel.mjs` la lleva por tramos y
+  graba el mismo renglón; el test las vuelve a jugar enteras, igual que a las otras.
+- **El menú muestra nueve niveles por vez, «Lado A» y «Lado B».** Los dieciocho juntos no entraban
+  en un teléfono parado sin desplazar. Abre del lado del nivel que toca. En la computadora, con el
+  tubo a x4, vuelve el nombre de cada nivel al lado del plano.
+- **La compuerta abierta se dibuja solo arriba.** Se dibujaba en cada celda del tramo y quedaba una
+  reja flotando en medio del paso, que parecía cerrada; `sala.txt` ya decía que iba una sola.
+- **Los créditos del final** duran 10 s: medio segundo por renglón, como antes, con seis más.
+- **Descartado:** la lista de dieciocho que se desplaza (en la primera pantalla no se ve que hay
+  más), y agrandar el tubo del teléfono parado a una escala que no es entera (rompe el pixel,
+  `ADR-08.3`).
+
+---
+
+## D-107 — En la computadora el juego se juega en grande
+
+- **Fecha:** 2026-12-21
+- **Estado:** aceptada — **la pidió el usuario**: *"que en desktop aproveche todo el espacio posible, que se
+  lean las cosas en grande y que sea cómodo de leer y jugar. Pasó que lo jugaron en algunos streams y los
+  juegos y letras quedaban medio chicos en desktop"*.
+- **Enmienda:** `D-54` (carátula y tablero de 38 rem), que había descartado agrandar el teléfono. La evidencia
+  nueva es el stream: ahí la ventana se ve achicada, y una letra de 11 px no se lee.
+- **Qué cambia**, desde 64 rem de ancho y solo en las pantallas de juego:
+  1. **La letra crece con la ventana.** El cuerpo base va de 16 a 36 px según ancho y alto. A 1920 × 950 es de
+     23: la pregunta pasa a 44 px y las opciones a 32.
+  2. **La hoja ocupa lo que hay.** De 608 a 1426 px a 1920 de ancho; la carátula baja a 15 rem.
+  3. **Dos columnas donde hay dos cosas**: de un lado lo que se mira, del otro lo que se contesta. La
+     respuesta aparece al lado, sin bajar a buscarla.
+  4. **La lista del buscador abre para abajo.** En el teléfono sigue abriendo para arriba, por el teclado.
+  5. **Skayboy sigue en múltiplos enteros** (`UX-28`), con cuatro escalones más, de ×5 a ×8, y el menú y las
+     teclas crecen con él.
+- **Lo que no cambia:** el teléfono (medido a 375 × 812: los mismos cuerpos de letra), la portada, la
+  Redondopedia y la pieza que se incrusta en X.
+- **Dónde vive:** `src/styles/escritorio.css`, que cada juego importa al final; las dos medidas, en
+  `tokens.css`; Skayboy, en `skayboy.css`.
+- **Lo que queda más largo que la ventana:** Ponelos en fila con todos los temas, las listas de Armá tu
+  recital y el resultado de «¿Qué tipo de ricotero sos?». Son listas: se bajan.
+- **Pendiente:** llevarlo al lienzo y a `UX-10`, `UX-28` y `UX-35`
+  (`Docs/SUGERENCIAS/HILO-para-experiencia-escritorio-en-grande.md`).
+- **Número:** la `D-106` está tomada en la rama `worktree-skayboy-niveles`.
+
+---
+
+## D-108 — «Adiviná el tema» se acuerda de lo que sonó: no repetir de una partida a la otra
+
+- **Fecha:** 2026-12-22
+- **Estado:** activa. Pedido del usuario, textual: *"mucha gente lo esta jugando muy seguido, es importante
+  que el modo infinito y el normal no sean repetitivos, osea que no salgan siempre las mismas canciones en
+  el mismo orden"*. La escribe el hilo principal en la rama `temas-sin-repetir`, sobre `main` en `250c057`.
+  La tarea es `T-553`. **Enmienda `D-98`** en el orden de «Jugá sin fin».
+- **Números:** `D-102` … `D-107` y hasta `T-552` estaban tomados en ramas remotas sin integrar.
+
+**El problema, medido.** El sorteo ya barajaba, pero sin memoria, y «sin fin» ponía los 8 fáciles
+adelante: con cinco fichas, de los primeros cinco temas de una corrida se repetían en promedio 3,1 de la
+anterior.
+
+**Lo que se decide.**
+1. El aparato guarda en `localStorage` (`arcade.tema.oidos`) los temas que sonaron, del más viejo al más
+   nuevo. No sale del teléfono. Sin dónde guardar, dura lo que dure la página.
+2. En el sorteo, **por nivel**, la mitad que sonó más recién queda al final. La mitad y no todo lo
+   escuchado, para que con pocos temas no se termine saliendo siempre en el mismo orden.
+3. «Jugá sin fin» abre con **2 fáciles** y no con todos. Los otros salen mezclados en el tramo del medio.
+4. El reto (`D-97`) no cambia: los dos juegan los temas que viajan en el link. Lo que suena en un reto
+   también queda anotado.
+
+**Lo que cambia de `D-98` y de `BR-01`.** En «sin fin», un fácil puede salir entre medios. La cola sigue
+siendo el pozo entero sin repetir, y los difíciles siguen al final. La alternativa era dejar los otros
+fáciles afuera de la corrida, que respetaba el orden a costa de que un disco solo dejara temas sin sonar.
+
+**Lo que no cambia.** La vuelta de cuatro sigue siendo un fácil y tres entre medios y difíciles, en la
+misma proporción. Ningún tema sale del pozo. No se tocó ningún texto.
+
+---
+
+## D-109 — "Adiviná el tema" sube un escalón: por fuera de la banda
+
+- **Fecha:** 2026-12-18
+- **Estado:** aceptada. **El nivel está armado y se ve, pero no se juega: falta el audio.**
+- **Pedido del usuario, textual:** *"Hay que meter temas del indio solari y los fundamentalistas,
+  skay y los ineditos al adivina el tema como una subida de dificultad"*. Cuando se le explicó que el
+  audio tenía que salir de sus discos, dijo: *"Armá lo demás"*.
+- **Contexto:** `PRD-redondopedia.md` §3 prohibía usar en los juegos material de los Fundamentalistas,
+  de Skay o de Los Decoradores. El modo de falla era concreto: un tema del Indio solista en la vuelta
+  de siempre, el que se sabe los 105 contesta "eso no es de los Redondos" y el juego se lo marca
+  error. La misma regla dejó una sola forma de abrirla: *una categoría separada y rotulada*, con una
+  `BR-` explícita. Por ahí entra esto.
+- **Decisión:**
+  1. **Un pozo más en la portada, "Por fuera de la banda"**, abajo de "Todos los discos". Se ve
+     siempre y no tiene candado: el molinete es para entrar, no para la dificultad (`D-14`). Un
+     renglón chico dice quiénes están adentro: el Indio con los Fundamentalistas, Skay y los inéditos.
+  2. **No se mezcla.** Con ese pozo se sortean solo temas de afuera; con cualquier otro, solo los 105.
+     Ningún tema de afuera aparece en la vuelta de siempre ni en su buscador.
+  3. **En la subida, el buscador ofrece todo**, los 105 y los de afuera. Así el que cree que suena a
+     *Oktubre* lo puede arriesgar, y si era del Indio solista el juego le dice que no con la verdad.
+     Si el desplegable ofreciera solo los de afuera, sería la respuesta.
+  4. **Al revelar, el tema dice de quién es**, entero y en registro 3: "Indio Solari y los
+     Fundamentalistas del Aire Acondicionado", "Skay y los Fakires", o la banda madre si es un
+     inédito. Un inédito además cuenta qué se sabe; si no tiene fuente, va con el sello `◆ LEYENDA`.
+  5. **Todo el nivel es Difícil.** No hay Fácil que abra la vuelta: es la subida.
+  6. **Entra la obra de estudio entera de los dos**: los cinco discos de los Fundamentalistas (66
+     temas) y los ocho de Skay (86). Se decidió incluir toda la obra de Skay, no solo la etapa con los
+     Seguidores de la Diosa Kali (2007–2010): para la gente es todo "lo de Skay". Cada disco firma con
+     el nombre de su etapa (`RES-423`).
+  7. **Los inéditos son los que no están en ningún disco de estudio y no pisan los 105 de `RES-20`.**
+     Entran ocho: siete como hecho (`RES-427` a `RES-430`) y *Un tal Brigitte Bardot* como leyenda
+     (`RES-433`). Quedan afuera *Mariposa Pontiac* (está en *Último bondi*), *El blues del noticiero*
+     (está en el vivo *En directo*) y los falsos inéditos de `RES-432`.
+- **Cómo se hace cumplir:** `src/lib/tema/por-fuera.ts` corre en build y lo tira si pasa cualquiera
+  de estas cosas: un título de afuera da el mismo slug que uno de los 105; dos temas de afuera
+  comparten slug; un inédito está rotulado como hecho sin citar su ficha; o un mp3 no es de la lista.
+  La lista está en `src/data/por-fuera.json`, valida contra `_schema/por-fuera.schema.json` y sale de
+  `INV-420`. El audio tiene su manifiesto aparte, `src/data/adivinar-tema-por-fuera.json`, para que
+  las seis pantallas que leen el de los 105 nunca vean un tema que no es de la banda. Los mp3 van en
+  las mismas carpetas (`public/audio/fragmentos`, `public/audio/temas`), con el slug del título.
+- **Números:** nació como `D-98` y `BR-41`; al integrar (2026-12-22) pasó a `D-109` y `BR-46`, porque `D-98` es
+  de «Jugá sin fin» y `BR-41` de Alien Duce invaders. `D-109` y no `D-97`, que lo usa la rama `worktree-reto-tema` (el reto de este mismo
+  juego, sin integrar). `BR-46` (la pega `producto`), `RES-420` a `RES-433` (`INV-420`).
+- **Consecuencias:**
+  - `PRD-redondopedia.md` §3 queda reabierta, en la dirección que ella misma previó. Lo que tiene que
+    escribir `producto` está en `Docs/SUGERENCIAS/HILO-para-producto-br-46-por-fuera-de-la-banda.md`.
+  - **La respuesta correcta sigue siendo lo único estricto.** Los títulos salen de Wikipedia, y
+    `INV-420` avisa que los signos y las mayúsculas no son parejos. **Antes de que un tema tenga
+    audio**, `revisor` lo coteja contra su carátula (duda 2 de `INV-420`). Que el buscador perdone una
+    mayúscula no tapa un título mal escrito.
+  - **El reto de `D-97` y el nivel nuevo tocan la misma isla** (`partida-tema.ts`). La que llegue
+    segunda a `main` resuelve el choque. El reto con un tema de afuera no está pensado.
+- **Lo que falta, y es del usuario:** el audio. Hay que copiar los mp3 (fragmentos de 15 s y, si se
+  quiere, el tema entero) con el slug del título en `public/audio/fragmentos/` y
+  `public/audio/temas/`, y después correr `npm run ingerir-fragmentos` y
+  `npm run medir-fragmentos -- --por-fuera`. `generar-fragmentos` (el que recorta con ffmpeg desde
+  los discos) todavía no conoce esta lista.
+
+### Enmienda del 2026-12-24: todavía no sale
+
+Pedido del usuario, textual: *"que no salga nada de por fuera de la banda y eso, todavia no lo sumamos"*. `SALE_POR_FUERA`,
+en `src/lib/tema/por-fuera.ts`, queda en `false`: «Adiviná el tema» no muestra el nivel (antes se veía apagado) ni manda su
+lista al teléfono, y «Más o menos» no pregunta por los discos solistas, que salían del mismo archivo (24 datos de `D-116`: el
+pozo queda en 560 y «La gente», en 29). Los datos y sus tests se quedan. Prenderlo es decisión del usuario.
+
+---
+
+## D-110 — «Más o menos»: una contra la otra, y la pregunta nombra las dos
+
+- **Fecha:** 2026-12-21, numerada al integrar el 2026-12-22 (el 107 y el 109 ya eran de otros).
+- **Estado:** activa. Pedido del usuario: no se entendía contra qué se compara y la pregunta pesaba de más.
+- **Qué se decide:** en un duelo la pregunta nombra las dos cosas (`DUELO`, en `src/lib/mas-o-menos/copy.ts`), cada ficha
+  dice qué es, en el medio va «contra» y cada tecla dice contra qué. Los duelos salen 3 de cada 4 veces; antes, la mitad.
+  Se reescribieron las preguntas que no decían de quién hablaban. Ningún número cambió.
+- **Con `D-93`:** la bajada es la de la poda (una frase) y las fuentes se nombran sin códigos internos.
+- **Pendiente:** `CTR-20` (`arquitectura`) y el PRD (`producto`) todavía dicen "la mitad de las veces".
+
+---
+
+## D-111 — Ningún juego de banco repite de una partida a la otra
+
+- **Fecha:** 2026-12-23
+- **Estado:** activa. Pedido del usuario, textual: *"Que los juegos que no son tipo arcade, no sean
+  repetitivos, que se puedan jugar una y otra vez sin que se sientan repetitivos"*. La escribe el hilo
+  principal en la rama `sin-repetir`. La tarea es `T-554`. **Extiende `D-108`** a los demás juegos.
+- **Quedan afuera** los arcade: Alien Duce invaders, Skayboy y Poligirl, Toxi Taxi y Último bondi.
+- **Números reservados:** `D-103` y `D-104` son del PR #130. `D-112` quiz, `D-113` Completá la letra,
+  `D-114` Sacalo por la letra, `D-115` Adiviná la tapa, `D-116` Más o menos, `D-117` ¿Qué tipo de
+  ricotero sos?, `D-118` Ponelos en fila y Armá tu recital. Las tareas, de `T-555` a `T-561`, en ese orden.
+
+**El problema, medido sobre `main` en `3db16f5`.** El quiz sirve el banco entero de fácil a difícil, así
+que toda partida abre con las mismas 12 fáciles. «Completá la letra» juega 69 versos de 1.315. «Adiviná la
+tapa» usa 6 de 10 discos por ronda. «¿Qué tipo de ricotero sos?» tiene 3 ítems por casillero. Y salvo
+«Adiviná el tema», ninguno se acuerda de lo que ya salió al recargar la página.
+
+**Lo que se decide.** Cada juego guarda en el teléfono (`arcade.<juego>.vistos`) lo que ya mostró, y en el
+sorteo de cada nivel sale primero lo que nunca salió, después lo que salió hace mucho y al final la mitad
+más nueva (`turnos()`). El que saca de a uno agota el banco antes de repetir (`enEspera()`). Hasta la
+segunda vuelta de crítica eran dos escalones y volvía lo visto con banco sin estrenar: el quiz repetía
+desde la cuarta partida. El cambio alcanza a «Adiviná el tema» (`D-108`). El código es uno solo, `src/lib/memoria.ts`, y
+`armarRonda()` y `escalonar()` lo reciben en `despues`. Además cada juego agranda su banco o sus maneras
+de preguntar; eso se decide en la decisión de cada uno.
+
+**Lo que no cambia.** Ningún ítem sale del banco por haberse visto, la dificultad no baja adentro de la
+partida (`BR-01`), y nada sale del teléfono.
+
+---
+
+## D-112 — El quiz juega una tirada de 40, sorteada de un banco de 152
+
+- **Fecha:** 2026-12-23
+- **Estado:** activa. Aplica `D-111` al quiz. **Reemplaza el apartado 2 de `BR-19`** (la partida como banco
+  entero y el escalón que dura lo que su pozo). Las vidas y los tres desenlaces no cambian.
+
+**El problema.** La partida era el banco entero: 44 preguntas, siempre las mismas. De las 10 primeras se
+repetían 8,3 de una partida a la siguiente.
+
+**Lo que se decide.**
+
+1. **La partida es una tirada de 40:** 12 fáciles, 16 medias y 12 difíciles (`src/lib/quiz/tirada.ts`). Cada
+   escalón trae las mismas de cada categoría: 3, 4 y 3. Son múltiplos de cuatro por eso, y 40 porque es el
+   largo que tenía `BR-19`. La victoria es llegar al final de la tirada con vidas en pie.
+2. **La memoria de `D-111`, con la clave `quiz`.** Se anota la pregunta cuando se muestra.
+3. **El banco pasa de 44 a 152:** 38 por categoría; 52 fáciles, 52 medias y 48 difíciles (`QZ-067` a `QZ-174`).
+4. **El libro del Indio entra como testimonio, casi todo en el escalón difícil**, a pedido del usuario: *"no
+   todo el mundo leyo el libro pero sirven mucho"*. Los hechos van con palabras propias y con la página del PDF.
+5. **El piso de `US-01` en `pisos.test.ts` sube a 150:** 35 por categoría, 50 fáciles, 50 medias y 45 difíciles.
+6. **La victoria deja de decir «Llegaste con las tres vidas prendidas»**, que mentía si habías perdido alguna
+   (ya lo marcaba `REV-24`). Dice «Llegaste al final y seguís en pie.»
+
+**Medido** (simulación; repetidas de la partida anterior, según cuántas se llegaron a ver):
+
+| Se vieron | Antes | Tirada sin memoria | Ahora |
+|---|---|---|---|
+| 10 | 8,3 | 1,8 | 0 |
+| 20 | 15,8 | 3,9 | 0,01 |
+| la partida completa | todas | 10,6 | 0 |
+
+**La firmeza, revisada contra las fichas.** `QZ-135` pasó a leyenda (`RES-334` lo es). `QZ-118`, `QZ-119`,
+`QZ-150`, `QZ-153` y `QZ-155` pasaron a testimonio, porque los sostiene el libro. `QZ-109` cambió de pregunta: su
+ficha decía "según fuente". En `QZ-080`, `QZ-082`, `QZ-108`, `QZ-112`, `QZ-113`, `QZ-154` y `QZ-160` se sacó o se
+atribuyó un detalle de la explicación. `src/lib/quiz/firmeza.test.ts` compara cada ítem con el rótulo de su ficha;
+no ve las fichas mixtas ni los detalles de la explicación, que los lee una persona.
+
+**Descartado.** Cambiar la mezcla de `armarRonda()`: la comparten letra y tapa. Achicar la partida a 20: con
+tres vidas la mayoría termina mucho antes, y el que sabe se quedaba sin escalón difícil.
+
+**Consecuencia.** Un desafío compartido con el quiz de 44 se muestra pero no se compara con uno de 40: es la
+regla que ya tenía `ADR-02` para escalas distintas.
+
+**Queda para otros roles.** `producto`: `BR-19` apartado 2 y el piso de `US-01` en `PRD-alcance-v1.md` todavía
+dicen banco entero y 40. `contenido`: el visto de las 108 nuevas y sumarlas a `CNT-41`, y poner al día
+el título de la victoria en `CNT-10`. `revisor`: las dudas
+de abajo.
+
+**Dudas que quedaron.**
+
+- `QZ-117` (el medallón de *Momo Sampler*) va como leyenda: `RES-06` lo da por reportado y `RES-334` es la wiki.
+- `QZ-089` usa «Vivir solo cuesta vida», como el cancionero. La wiki lo escribe «cuesta la vida»; esa forma no
+  es una opción, así que nadie pierde una vida por eso.
+- Cultura general sin ficha: Finisterre, el baión, el rey Momo, Mister Ed, Barbazul, *Canción animal*, el Dakota.
+
+---
+
+## D-113 — «Completá la letra» con banco grande y memoria
+
+- **Fecha:** 2026-12-23
+- **Estado:** activa. Extiende `D-111`. La tarea es `T-556`.
+
+**Lo que se decide.** El banco pasa de 69 a 308 versos listos, elegidos leyendo cada verso, con sus tres
+distractores a mano. El juego se acuerda de lo que ya salió (`arcade.letra.vistos`).
+
+| | Antes | Ahora |
+|---|---|---|
+| Listos | 69 | 308 |
+| Fácil / media / difícil | 31 / 15 / 23 | 103 / 95 / 110 |
+| Temas | 38 | 69 |
+
+**La memoria usa una clave propia**, `slug|antes|respuesta|despues` (`src/lib/letra/visto.ts`), y
+`recientes()` en vez de `despuesDe()`. Los ids `CL-xxx` son posicionales: al agregar versos se corren, y
+la memoria quedaría apuntando a otro.
+
+**Repetición, simulada** (200 tandas de 10 rondas de 8, `src/lib/letra/repeticion.test.ts`):
+
+| | Versos repetidos de una ronda a la siguiente | Repetidos en diez rondas (de 80) |
+|---|---|---|
+| Antes (69, sin memoria) | 1,32 | 35,8 |
+| 308 sin memoria | 0,28 | 11,8 |
+| 308 con memoria | 0 | 0 |
+
+**Se tocó un test del quiz**, carpeta que no era de esta rama: en `src/lib/quiz/ronda-grupo.test.ts` el
+«rojo» de un verso por tema pedía más de 300 rondas con tema repetido sobre 1000 sin agrupar; con el banco en 310
+versos dan 289, así que el umbral quedó en 150. Va en un commit aparte (`67db1fb`).
+
+**Anotaciones de la tablatura.** Se colaban como verso («4to VERSO: (igual)», «Sólo de viola»). El
+filtro nuevo es `src/lib/cancionero/notas.ts`, común a los dos juegos, con su test (`notas.test.ts`).
+De lo publicado en este banco salieron 14 líneas y se limpiaron 11. Dos versos elegidos se quedaron sin
+vecino al sacarlas y se quitaron.
+
+**La respuesta no está en el título.** El título se lee arriba del verso, así que el generador descarta
+todo hueco con una palabra suya. Siete ítems cambiaron de hueco.
+
+**Ortografía y palabras cortadas.** Los errores de tipeo, las tildes que faltan, los espacios sueltos y las
+sílabas partidas por los acordes se corrigen al armar los bancos (`src/lib/cancionero/tipeo.ts`); lo dudoso
+quedó como estaba. `cancionero.json` no se tocó. `tipeo.test.ts` falla si a un juego llega un verso sin corregir.
+
+**Queda dicho.**
+- Muchos distractores no están en el cancionero y van declarados en `fuera`
+  (`src/data/letra-distractores.json`).
+- Con el banco más grande, el generador avisa (no frena) que varios temas pasan las 8 líneas distintas de
+  letra publicadas (precaución de `CTR-04.4`). Según `D-14` no bloquea.
+- Tres versos elegidos antes siguen en `baja`.
+
+---
+
+## D-114 — «Sacalo por la letra» con varios tramos por tema y memoria
+
+- **Fecha:** 2026-12-23
+- **Estado:** activa. Extiende `D-111`. La tarea es `T-557`.
+
+**Lo que se decide.** Cada tema tiene hasta tres tramos de letra y en cada partida sale uno. El primero es
+el de siempre; los otros no arrancan la canción, no son estribillo ni interjección, y pasan el mismo
+filtro contra regalar el título. No se aflojó ninguna compuerta. El juego no repite tema de una ronda a la
+otra y, cuando un tema vuelve, sale un tramo que no se vio (o el más viejo).
+
+**Tramos sobre los 89 temas:** 28 tienen tres, 25 tienen dos y 36 tienen uno (170 tramos).
+`por-la-letra.json` pesa 110 KB.
+
+**Anotaciones y arranques** (filtro `CNT-11` v12). Se leyeron los tramos de a uno. De lo publicado
+salieron 28 líneas de tablatura y se limpiaron 14 (`src/lib/cancionero/notas.ts`, con `notas.test.ts`).
+En una segunda lectura, pedida por el usuario, cayeron de «Todo preso es político» el crédito del
+transcriptor («Trancripcion de rodrigo martin tomas») y una marca suelta («medio»), y se corrigió «S, de
+alguien» por «Sé de alguien» en *Maldición*.
+Los versos que son la segunda mitad de una frase ya no abren un tramo (`src/lib/por-la-letra/arranques.ts`,
+lista a mano). El piso de `pisos.test.ts` quedó en 53 temas con dos tramos o más y 165 tramos.
+
+**El primer verso no canta el título.** No puede traer ninguna palabra con peso del título
+(`cantaElTitulo`, sin tildes y con plurales). Cuando ningún arranque sirve, el tramo se ordena para
+empezar por otro bloque. Queda una salvedad: `pierre-el-vitricida` abre con «es un viticida...», que
+casi es el título y es el único verso del tema sin «Pierre». También salió un verso comido por la
+fuente («as, lo tuyo no es el Rock»), de los dos juegos.
+
+**Cambia la forma del archivo** (`contratoVersion` 3): `tramos: [{desde, versos}]` en lugar de `desde` y
+`versos`. Se actualizaron el schema, `banco.test.ts` y `scripts/reels/jugador.mjs` (usa el primer tramo).
+
+**Repetición, simulada** (20 rondas de 5, `src/lib/por-la-letra/repeticion.test.ts`):
+
+| | Temas repetidos de la ronda anterior | Temas con letra ya vista, en 100 apariciones |
+|---|---|---|
+| Antes | 0,28 | 39,2 |
+| Ahora | 0 | 4,6 |
+
+**Queda dicho.** `CTR-09`, el documento de `arquitectura` en `Docs/ARQ/`, todavía describe la versión 2 del
+archivo: es de su dueño y no se tocó. Con más tramos hay más letra publicada por tema (`CTR-04.4`,
+precaución que según `D-14` no bloquea).
+
+---
+
+## D-115 — «Adiviná la tapa»: las mismas diez tapas, miradas de otra manera
+
+- **Fecha:** 2026-12-23
+- **Estado:** activa. La pide `D-111`; la tarea es `T-558`. Extiende `D-102`. Pedido del usuario en la
+  misma sesión, textual: *"diferentes efectos y con diferentes parametros, es decir tipo el remeloino pero
+  para el otro lado o efectos diferentes de ese tipo defornmando mucho"*.
+
+**El problema.** Hay diez tapas y no va a haber más; la ronda usa seis, y cada tapa tenía un encuadre fijo,
+una sola torsión y las mismas tres opciones. La segunda partida ya era la misma.
+
+**Lo que se decide.**
+
+1. **Detalle:** cinco recortes por tapa (50 en total), de zonas distintas y sin título ni letras que lo
+   regalen, cada uno con su descripción. El recorte de siempre queda como el primero.
+2. **La deformadora** (el modo del remolino): seis efectos con parámetros sorteados en cada partida:
+   remolino en los dos sentidos y con el centro corrido, ondas, vidrio de baldosas, bulto (infla o chupa),
+   tiras corridas y caleidoscopio. «Momo Sampler» no usa el caleidoscopio: queda irreconocible. El título
+   se pixela antes de deformar.
+3. **Colores:** varían las tintas (una más o una menos), el orden (de mayor a menor, al revés, por luz o
+   revuelto) y la barra puede ir acostada.
+4. **Opciones:** los tres distractores se sortean entre `parecidos` (cinco discos por tapa); en las
+   difíciles salen los tres más parecidos.
+5. **«Barajalas»**, un quinto modo donde cada tapa llega de otra manera. Va primero en la lista.
+6. **Memoria** (`arcade.tapa.vistos`): primero las tapas que no salieron, después el recorte, el efecto,
+   la manera y el orden de barra menos vistos.
+
+**El pie, mientras se juega,** es igual para las diez («Tapa en baja resolución. El crédito, cuando
+respondas.»): el autor solo ya delataba el disco. El crédito se escribe en el mismo pie al revelar
+(`D-21`, condición 1; `src/lib/tapa/pie.test.ts`).
+
+**El contrato.** `CTR-05` pasa a la versión 3: `parecidos` reemplaza a `opciones` y
+`imagen.encuadres[]` reemplaza al encuadre único.
+
+**Medido** (2000 partidas simuladas, `src/lib/tapa/sorteo.test.ts`): de las seis combinaciones
+tapa y recorte de una partida, antes se repetían 3,66 en promedio en la siguiente; ahora 0. Las cuatro tapas
+que no salieron entran siempre en la partida que sigue. Las 40 imágenes nuevas pesan 1,0 MB.
+
+**Queda para después:** `Docs/ARQ/ARQ-schema-adivinar-tapa.md` sigue describiendo la v2; los textos de los
+modos nuevos no pasaron por `contenido` ni `experiencia`; `scripts/redes/historias-juga.mjs` se adaptó a la
+forma nueva; las tres imágenes salen (probadas en el scratchpad, el video no porque no hay `ffmpeg`), pero el
+guion se frena antes: `CL-267` de `letra.json` está en `borrador` (ya era así en la rama de base).
+
+---
+
+## D-116 — «Más o menos»: más datos, otras preguntas y memoria del teléfono
+
+- **Fecha:** 2026-12-23
+- **Estado:** activa. Extiende `D-111`. La tarea es `T-559`.
+
+El pozo tenía 273 preguntas y 190 eran de dos clases. Pasa a 584:
+
+| Familia | Antes | Ahora |
+|---|---|---|
+| La banda | 16 | 29 |
+| La gente | 16 | 53 |
+| Los recitales | 12 | 24 |
+| Los discos | 19 | 156 |
+| Las palabras | 20 | 132 |
+| Lo que dura | 94 | 94 |
+| En vivo | 96 | 96 |
+
+- **Lo derivado sale en build (`D-13`):** el año del disco que trae cada tema, lo que dura cada disco,
+  su tema más largo, cuántos pasan los cuatro minutos, el tema más anotado de cada disco, los discos
+  del Indio y de Skay (año y cantidad de temas) y cuántas palabras distintas tiene cada letra.
+- **Lo cargado a mano:** 38 datos nuevos (`MM-46` a `MM-93`, sin el 51) y 20 palabras (`MP-21` a `MP-40`).
+  Varios datos de año que eran sueltos ahora se comparan de a dos (`anio-hito`).
+- **Maneras nuevas de comparar:** «¿El tema «Jijiji» salió antes o después que «Juguetes perdidos»?»,
+  «¿El disco «Oktubre» entero dura más o menos que «Luzbelito»?» y «¿La letra de «X» usa más o menos
+  palabras distintas que la de «Y»?». La de letras va solo de a dos, con 50 % de diferencia o más.
+- **Sorteo:** primero la familia, después la clase de pregunta (pesa la raíz de lo que le queda sin
+  ver) y después el dato.
+- **Segunda vuelta, después de jugarlo:**
+  - La mesa nunca pone un número absurdo: cada pregunta tiene su rango (edades 16 a 45, años de la
+    banda 1976 a 2001, los de después 2002 a 2025, cantidades entre el menor y el mayor de su clase).
+  - Salieron las catorce restas de almanaque (`MM-06`, `09`, `23`, `58`, `63` a `66`, `77`, `94` a `98`):
+    quedan como `retirado`. No se reemplazaron.
+  - Ninguna pregunta pasa de 100 letras: frases cortas, nombres cortos para los títulos eternos y un
+    cupo por duelo. Un nombre de más de 24 letras no va en la tecla: queda «Antes» o «Más» sola.
+  - Los hitos se cruzan entre parientes: la historia de la banda, lo de después y los nombres de banda.
+  - La pregunta de las letras sale menos (cerca de 1 de cada 20).
+- **Memoria (`D-111`):** `arcade.mas-o-menos.vistos` con lo que se mostró, y
+  `arcade.mas-o-menos.arranque.vistos` para no arrancar con las tres familias de las últimas partidas.
+- **Lo que viaja:** lo repetido va una vez (`moldes` y `titulos`); así 584 preguntas entran en el tope
+  de 160 KB (unos 120 KB; antes 110 con 273).
+
+**Medido** (diez corridas seguidas de ocho preguntas): se repetía el 26 % de los datos; ahora 15 % sin
+memoria y 3 % con memoria.
+
+**Lo que quedó afuera y por qué**
+
+- *La banda* (29) y *Los recitales* (24) quedan abajo de 35: mejor menos que preguntar restas.
+- *A través del mar de los sargazos* (12 o 13 temas según la fuente) y *Espejismos* (compilado) no
+  preguntan cantidad de temas. *Gulp!* y *Cordero atado* no entran en las sumas de duraciones.
+- «amigo», «tiempo», «rock», «fin» y «sol» no son palabras del juego: el cancionero trae anotaciones
+  tipeadas como letra que les inflan la cuenta, o son también un acorde.
+
+**Para revisar**
+
+- `MM-57` (unos 15 músicos, «según Wikipedia») es cifra redonda.
+- Las cuentas de palabras distintas dependen de cómo se transcribió cada letra.
+- `src/lib/fuentes-publicas.ts` es compartido: se sumaron fichas (`RES-74` sin enlace, `RES-73.1`).
+- Las cuentas de palabras saltean las anotaciones con el mismo filtro de los juegos de letras
+  (`notas.ts`). Al sumarlo cambiaron dos: «ojo» baja de 17 a 16 temas (contaba «OJO ESCUCHEN LA
+  CANCION», de *La bestia pop*) y «negro» de 6 a 5 («(album negro)», de *El lobo caído*).
+- Seguimiento: el cancionero todavía muestra esas líneas en la página de letras y acordes.
+
+---
+
+## D-117 — «¿Qué tipo de ricotero sos?»: ocho escenas por casillero, textos que se turnan y memoria entre visitas
+
+- **Fecha:** 2026-12-23
+- **Estado:** activa. Baja `D-111` a este juego. La tarea es `T-560`.
+- **Enmienda:** `BR-37` regla 3 (*«nada se guarda entre visitas»*), el borde del criterio 6 y el piso de
+  `US-06` (de 30 a 80). **Consume:** `D-57`, `D-62`, `D-105`, `BR-17`, `BR-36`, `BR-38`, `CTR-08`.
+
+**El problema.** Había 3 escenas por casillero (5 momentos por 2 ejes) y la memoria se perdía al recargar.
+
+**Lo que se decide.**
+
+1. **Ocho escenas listas por casillero, 80 en total.** Entran 50, `EJ-059` a `EJ-108`, con la vara de `D-105`:
+   las dos respuestas contestan lo que se pregunta y ninguna es la buena. El piso lo vigilan
+   `banco.test.ts` y `pisos.test.ts`.
+2. **La línea que canta de cada momento tiene cuatro versiones** (`canta` y `otrasCantan`). Se sortea una por
+   momento y por noche.
+3. **La bajada del resultado tiene cuatro versiones** (`bajada` y `otrasBajadas`). La sorteada se lee en la hoja
+   y en tu casilla de la grilla. **La tarjeta y las otras tres casillas usan siempre `bajada`**, así que no hubo
+   que regenerar ninguna imagen. Los nombres, los ids `CU-n` y la cuenta no cambian: los enlaces compartidos
+   abren igual.
+4. **Memoria en el teléfono** (`arcade.dos-ejes.vistos`, `memoria.ts`): escenas, líneas y bajadas. En cada
+   casillero sale primero lo que nunca se vio; cuando se vio entero, espera la mitad más nueva. Se anota al
+   mostrar, no al sortear.
+
+**Por qué se enmienda `BR-37`.** Decía que guardar no compraba nada, porque con tres por casillero la cuarta noche
+repetía igual. Con ocho sí compra: ocho noches limpias, en el mismo día o en ocho. A su pregunta de qué ve la persona
+con esa memoria: nada, solo deja de repetírsele. **No se guarda qué se eligió ni qué manera tocó**, y sigue sin haber
+historial ni cuenta de noches.
+
+**Medido** (mil simulaciones, una noche por visita, 10 escenas por noche). Escenas ya vistas en cada noche:
+
+| Noche | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
+|---|---|---|---|---|---|---|---|---|---|
+| Antes | 0 | 3,3 | 5,6 | 7,0 | 8,1 | 8,6 | 9,1 | 9,4 | 9,6 |
+| Ahora | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 10 |
+
+Desde la novena se repite todo, pero ninguna escena vuelve antes de cinco noches.
+
+**Contra las muletillas** (lectura de la orquestadora, 2026-12-23). La oscuridad era casi siempre mirar, oír o callarse:
+17 respuestas de ese lado pasan a hacer algo propio (juntar yuyos, un crucigrama, barquitos de papel), y cuatro de luz
+cambian de gesto. El barro, el humo y la mugre quedan en 2 de las 50 escenas nuevas (eran 15), solo donde son lo que
+pasa; el piso por casillero de `BR-38` se sigue cumpliendo.
+
+**Una noche no se parece a sí misma.** `sortearPartida()` reparte juntas las noches que quedan y cambia escenas hasta que
+en ninguna haya dos con la misma palabra fuerte ni dos respuestas con la misma palabra de peso (`parecidos()`). Al azar
+eran unos 2,6 parecidos por noche; ahora, casi ninguno en las seis primeras y alguno en 4 de cada 100 en la séptima y la
+octava. Se probó antes quedarse con la mejor de 60 noches sorteadas y se descartó: amontonaba lo que chocaba en la octava.
+Un test corre 400 noches y falla si más del 5 % trae algo parecido.
+
+**La forma del archivo.** El schema suma `otrasCantan` y `otrasBajadas`, obligatorias. `contratoVersion` sigue en 2.
+**Para `arquitectura`:** anotarlo en `CTR-08`. 
+
+**La lectura de `revisor`** (2026-12-23, a pedido del usuario; tres vueltas, un solo lector). A ciegas acertó qué mide
+cada respuesta en las 50. Observó 25 (10 altas, 15 medias): una respuesta mejor parada que la otra, escenas que
+repetían otra, opciones que se podían hacer a la vez. Se reescribieron las 25 y una respuesta de `EJ-086`. En la segunda
+vuelta, 26 de 26 a ciegas y seis observaciones más (`EJ-078`, `088`, `091`, `092`, `099`, `101`), también corregidas;
+releídos en una tercera vuelta,
+junto con lo que se reescribió por las muletillas (27 de 27 a ciegas; cinco retoques más, ya hechos y sin otra lectura). Se sacó además un «cuándo no» de una bajada
+de `CU-4`. Las líneas que cantan quedaron sin observaciones.
+
+**La guarda que se afinó.** «Ninguna opción apunta al nombre de una manera» lee ahora también las bajadas nuevas, y
+deja pasar ocho palabras que no nombran nada (*queda, quedo, rato, falta, cuánto, viene, quien, mira*).
+
+**Verificación:** `npm test`, `npm run check` y `npm run build` en verde; dos noches completas en el build a 375 × 667,
+con una recarga en el medio: ninguna escena repetida, sin desborde y sin errores del juego (en la última corrida, solo el 404 del contador de visitas de Vercel, que en la PC no existe). La postal `cu-3` y el enlace viejo
+`?g=dos-ejes&r=CU-3` abren con su nombre.
+
+---
+
+## D-118 — «Ponelos en fila» y «Armá tu recital»: motivos para volver
+
+- **Fecha:** 2026-12-23
+- **Estado:** activa. Extiende `D-111`. La tarea es `T-561`.
+
+Ninguno de los dos tiene banco ni puntaje: la repetición venía de abrir la misma hoja en blanco.
+No se les agrega puntaje ni respuesta correcta (`BR-22`); se les agregan ideas que cambian lo que
+se arma.
+
+**Ponelos en fila**
+
+- Siete conjuntos derivados del catálogo, sin títulos copiados (`D-13`): los que más figuran (16),
+  los que casi no figuran (22), los más largos (12), los más cortos (12), los que tienen bicho (38),
+  los personajes del bestiario (50) y los que nombran un lugar (11). Los dos de «figura» citan
+  setlist.fm y la fecha (`CTR-19`). Los lugares salen de una lista corta de palabras de lugar.
+- La pantalla de elección no crece: debajo de «Todos los temas» hay tres estantes («De siempre»,
+  «Por cómo suenan», «Por lo que dicen») y se ve uno por vez.
+- Quince juegos de filas, que se sortean como propuesta al abrir un tablero vacío y se aceptan o
+  se dejan pasar. Las filas de siempre son las de arranque.
+- «Doce al azar» elige una semilla que no repita temas de los últimos cuatro sorteos. El barajado
+  y el orden canónico no se tocaron (`ADR-06`).
+
+**Armá tu recital**
+
+- 36 consignas (`src/lib/recital/consignas.ts`), 32 que la pantalla puede verificar. Se sortean al
+  armar una lista nueva, se cambian o se sacan. Solo dicen «Cumplida», «Todavía no está» o
+  «Esta vez quedó afuera».
+- La consigna viaja en el link (`k=`), en el texto y en la imagen. Los links sin `k` abren igual.
+- Memoria `recital` (`D-111`): no repite las consignas recientes, y «Sorteá uno» saltea los temas
+  que sorteó hace poco.
+- La página ahora lee el conteo de setlist.fm (no las listas de recitales) para las consignas.
+
+**Segunda pasada (2026-12-23): el bestiario y las pantallas**
+
+- **«Todo el bestiario»** (122 fichas), **«Doce del bestiario»** (con memoria) y «Los personajes»
+  viven en una solapa propia, «Bestiario». Las solapas quedaron en un renglón: Clásicos, Sonido,
+  Letra, Bestiario. El sorteo por región no se hizo: pedía otra fila de botones.
+- Cada ficha del bestiario muestra su dibujo: `scripts/miniaturas-bestiario.mjs` los imprime desde
+  el índice del bestiario a `public/bestiario-mini/` (251 KB en total, se bajan al abrir el
+  conjunto). **Se vuelve a correr si cambia un dibujo o se suma una ficha.**
+- Links: «Doce del bestiario» lleva cuántas fichas había (`bz122-…`), así no cambia si se suma un
+  bicho **al final** de `bestiario.json`. «Todo el bestiario» y «Los personajes» no abren un link
+  viejo si se suma una ficha.
+- El techo del reparto (`ADR-06`) pasó de 120 a **160** fichas. Hay que pasarlo al ADR.
+- El bestiario tiene sus cuatro juegos de filas y abre con uno puesto; los de temas no se le
+  proponen. «Con tu viejo» pasó a «Con los de casa» y «La escuchás callado» a «Ni respirás».
+- La propuesta de filas es una pregunta con «Usalas» y «Otras»; se ignora repartiendo.
+- Recital: la consigna sin cumplir dice «Así como está, no la cumple.». El estado sigue saliendo
+  recién con los temas mínimos para salir a tocar.
+
+**Tercera pasada (2026-12-23)**
+
+- **Links del bestiario, reemplaza lo dicho arriba:** el orden canónico es
+  `src/lib/ponelos/orden-bestiario.ts`, que solo crece por el final; los ids llevan cuántas fichas
+  había (`bestiario-122`, `personajes-122`, `bz122-…`) y un link viejo abre con las de entonces.
+  **Al sumar un bicho hay que agregar su id abajo** (el test falla si falta) e imprimir su
+  miniatura.
+- El nombre de la ficha en mano se achica según su palabra más larga: medidos los 227 a 375 px,
+  ninguno se corta (cuerpo mínimo 12,3 px).
+- La barra del recital dice «Faltan 5 para tocar.» y puede ocupar dos renglones.
+
+---
+
+## D-119 — «Un pacman en el Savoy»: el fichín de siempre, con la letra y la banda adentro
+
+- **Fecha:** 2026-12-23. Nació como `D-112` y se renumeró al armar el release: ese número lo tomó el quiz.
+- **Estado:** activa. Pedido del usuario, textual: *"Un Pacman en el Savoy esta hecho y jugable, una parodia de el juego
+  "pacman" y la cancion con ese nombre. Esteticamente como un pacman pero rocambolesco. Lleno de detalles sobre el team,
+  manteniendo el gameplay de un pacman. Al menos 5 niveles."* «Team» puede ser «tema»: están los dos, la letra y la banda.
+- **Qué se decide:**
+  1. **Las reglas son las del original:** limpiar el laberinto, cuatro que persiguen (cada uno con la cabeza de los cuatro
+     del original), una pastilla que los da vuelta, un regalo al medio, un túnel, tres vidas y una ficha extra. Lo único
+     agregado es **el mono**: pasa una vez por piso y, si lo agarrás, paga el próximo golpe por vos.
+  2. **De la letra:** redonditos de ricota por puntos, ojos de vidrio por pastillas, «las nuevas supersticiones» por
+     fantasmas (el Sermón, el Ladrido, el Rayo y la Risa rubia), el mono, el casino donde el hambre dura distinto cada vez,
+     y un verso por título de piso. La gorra del pac-man es la del hombre de la tapa.
+  3. **Siete pisos, de menor a mayor:** hall, salón, cocina, casino, piezas, galería y azotea. Entre uno y otro sube el
+     ascensor con uno de la banda y su instrumento, y suena el pedazo del tema; en la azotea están los siete.
+     Las paredes van lisas, sin objetos clavados: a cada piso lo distinguen sus tintas (el usuario, 2026-12-24:
+     *"que queden mas limpios y simples los escenarios"*).
+  4. **Qué es invento:** el hotel entero, qué hay en cada piso, la ropa y los disfraces. Queda anotado acá y no en la
+     pantalla (el usuario, textual: *"no hace falta aclarar que el hotel es un invento o cosas asi"*).
+     El sitio no le hace decir nada a nadie de la banda.
+  5. **Motor propio y no uno adoptado**, contra la letra de `BR-15`, por lo mismo que `D-94`: así un piloto lo juega
+     entero en los tests y no suma una dependencia.
+  6. **Quien pierde puede seguir desde el piso donde quedó**, con los puntos en cero y sin anotar marca. Los molinetes
+     abiertos, sin ablandar los pisos.
+- **Cómo se hace cumplir:** `src/lib/savoy/mundo.test.ts` (un piloto limpia los siete pisos con cinco semillas),
+  `dibujo.test.ts` (cada tinta existe y se usa), `savoy.schema.json`, y `problemasDelPlano`, que tira el build si un
+  laberinto no se puede recorrer.
+- **El sonido:** en la partida suena la figura de guitarra del tema en 8 bits. En el ascensor suena el tema de verdad:
+  un tramo distinto por piso si el sitio lo tiene entero (`D-22`, mismo mecanismo que *Gualicho* en `D-94`), y si no, el
+  fragmento de diez segundos. Lo pidió el usuario, textual (2026-12-23): *"Me gusta que los juegos de canciones tengan
+  recortes de sus temas"*. Los cortes están en `savoy.json`, en `partes`.
+- **Pendiente:** la historia `US-14` y sacar `IDEA-07` del backlog (`producto`), y las tintas `--sv-*` en el lienzo. Está en
+  `Docs/SUGERENCIAS/HILO-pacman-en-el-savoy.md`.
+
+---
+
+## D-120 — «El impostor»: el primer juego para la ronda, con un solo teléfono
+
+- **Fecha:** 2026-12-23. **Tarea:** `T-563`. La escribe el hilo principal en la rama `worktree-el-impostor`, sobre
+  `main` en `3db16f5`, con `D-111` adentro (usa `src/lib/memoria.ts`). `D-119` y `T-562` quedan libres para el modo de
+  la ronda de «Adiviná el tema», que se arma en otra sesión.
+- **Estado:** activa. Pedido del usuario, textual: *"arma el impostor, me imagino mostrando a el bicho y con su nombre
+  para los que no saben ayuda mas. Hay que pensar bien como hacer que no lo vea el impostor y no se note quien es el
+  impostor. Algo como mostrar impostor o no, una cuenta regresiva para pasar y que el proximo espere. El tema es que se
+  pueden olvidar del dibujo"*.
+- **Qué es:** de tres a ocho personas y un teléfono que va de mano en mano. Todos ven el mismo bicho del bestiario menos
+  uno. Tiran una palabra cada uno, dos vueltas, y señalan. No es multijugador en tiempo real: sigue sin backend.
+
+**Lo que se decide.**
+
+1. **La tarjeta es la misma para todos.** Igual tamaño, papel claro (que es casi toda la luz que rebota en la cara) y
+   tres renglones. El nombre reserva tres líneas: si uno largo la estirara, la corta sería la del impostor.
+2. **Los tiempos son fijos y nada los acorta:** 3 segundos para que el teléfono cambie de mano, 3 para tapar la
+   pantalla y 5 de tarjeta, que se cierra sola. Con un botón para cerrar, el que no tiene nada que mirar cierra primero.
+   Si el teléfono se apaga con la tarjeta abierta, vuelve al pase.
+3. **Contra el olvido, la mesa de nueve.** Mientras hablan quedan a la vista nueve bichos con su nombre, y el secreto es
+   uno. Al que se olvidó le alcanza con verlo, y al impostor le da con qué disimular. Además hay «Me olvidé cuál era»,
+   que recorre el mismo camino para cualquiera y por eso no delata.
+4. **Al impostor cazado le queda una:** elegir el bicho entre los nueve.
+5. **Puntos:** escaparse, 2 al impostor. Cazado, 1 a cada uno del resto. Cazado y saca el bicho, 1 al impostor.
+6. **El azar no da pistas:** el impostor puede ser el que arranca, y los secretos que ya salieron no entran a la mesa ni
+   de relleno.
+7. **Juegan 91 de los 122 bichos:** los que tienen retrato en su ficha. Los imprime `scripts/imprimir-impostor.mjs` en
+   `public/impostor/`; un títere nuevo entra volviendo a correrlo.
+
+8. **Tres mazos: bichos, temas o discos** (sumados el mismo día). Pedido del usuario, textual: *"que el impostor pueda ser de
+   bestiario o de temas directamente"* y *"o con albumes que se pueda jugar tambien"*. Se elige en la portada. Los 104 temas salen del cancionero y llevan la tapa de su
+   disco, que comparten entre 8 y 12 temas: ayuda a ubicarse y no canta cuál es. Los discos son los
+   diez: la mesa muestra nueve y deja afuera el de la ronda anterior. Con temas y discos tampoco vale decir una palabra
+   del título. Cada mazo se acuerda por separado de lo que ya salió, y la tabla de la noche sigue al cambiar de mazo.
+
+**Descartado:** mostrar el bicho mientras se mantiene apretado (cada uno mira un tiempo distinto) y decirle al impostor
+un bicho parecido en vez de avisarle (el que no conoce la banda no se entera de que es él).
+
+**Pendiente:** jugarlo con gente de verdad, que es lo que dice si 5 segundos y dos vueltas están bien. Los textos esperan
+a `contenido`, la pantalla a `experiencia` y la historia `US-` a `producto`.
+
+---
+
+## D-121 — «Otros modos»: cinco vueltas de tuerca de «Adiviná el tema», detrás de una sola puerta
+
+- **Fecha:** 2026-12-24.
+- **Estado:** activa. Pedido del usuario: *"Armalo en el sitio ahora, diseña bien como se integra en el juego ya hecho,
+  debe darte las variantes pero sin apabullar"*. Eligió los modos y los probó antes en un prototipo.
+- **Qué se decide:**
+  1. **Los cinco:** Al revés, Dos a la vez, Picado (la cinta cortada y desordenada), Pista por pista (batería, bajo,
+     guitarra y voz) y Pasá el teléfono (de dos a seis, un solo aparato).
+  2. **Una sola puerta en la portada:** «Otros modos», a la par de «Jugá sin fin». Los cinco viven en su página,
+     `/juegos/adivinar-el-tema/variantes/`; `?modo=` abre uno directo. No suman un casete al fichín.
+  3. **Se le recomiendan al que vuela** (*"que hace menos de 45 segundos que che proba con estots"*): si sacó **los
+     cuatro** temas en menos de 45 segundos, el resultado le muestra tres modos, primero los que no jugó. Se piden los
+     cuatro para que pasar rápido no cuente como ser bueno. No sale en «sin fin».
+  4. **En «Pasá el teléfono» no hay opciones para elegir:** el que toca escribe, con 20 segundos. Si le erra queda
+     afuera de ese tema y se larga de nuevo con una cuenta de cinco, para que estén todos listos. Gana el que llega a 5.
+- **Qué suena:** los temas de la banda que ya se jugaban, con la memoria de `D-108`. «Pista por pista» se juega con los
+  12 temas que tienen las pistas separadas (`src/data/pistas-tema.json`, 3,8 MB en `public/audio/pistas/`).
+  «Por fuera de la banda» no entra. Los cinco se juegan sin señal (`D-100`).
+- **Dónde está:** cuentas en `src/lib/tema/variantes/cuentas.ts`, textos en `copy.ts` de ahí mismo, pantallas en
+  `src/scripts/variantes/`, estilo en `src/styles/variantes.css`.
+- **Pendiente:** los textos los puso el hilo principal; cuando `contenido` pase por el juego, los toma en su `CNT-XX`.
+
+---
+
+## D-122 — Entra Speed Insights, la gratis: qué tan rápido le anda el sitio a la gente
+
+- **Fecha:** 2026-12-24
+- **Estado:** activa. Pedido del usuario: *"Se pueden activar las speed insigths gratis? no las plus solo las normales?"*
+  y, con la respuesta a la vista, *"Agregalo"*, midiendo todas las visitas.
+- **Consume:** `D-15`, `D-56`, `ADR-08.7`. **Reemplaza** la parte de `D-15` que dejaba Speed Insights sin activar.
+- **Qué se decide:** `@vercel/speed-insights` (pineado exacto, 2.1.1) entra por la isla de `D-56`,
+  `src/scripts/analitica.ts`, en todas las pantallas y solo en el sitio publicado. Va por isla y no con el componente
+  del paquete por las mismas razones de `D-56`. Es el tercer miembro de `PAQUETES_DE_CLIENTE`.
+- **Qué da la gratis** ([documentación de Vercel](https://vercel.com/docs/speed-insights/limits-and-pricing), leída el
+  2026-12-24): un puntaje general (Real Experience Score) de las últimas 24 horas o 7 días, y el conteo por página de
+  las que dan bien o a mejorar. El detalle por métrica y las páginas que dan mal son de Plus, que es paga y no se activa.
+- **El cupo:** 10.000 eventos cada 30 días, compartidos por los proyectos gratis del equipo. Si se pasa, Vercel deja de
+  medir al menos 14 días; el sitio sigue andando y no se cobra nada.
+- **No sigue el recorte de la analítica,** que desde el 2026-12-19 mide una de cada diez vistas porque cada una se
+  cobra: acá no hay cobro, y el usuario eligió medir todas.
+- **Si el cupo queda chico:** se baja `sampleRate` en la isla, que mide solo una parte de las visitas.
+- **En `astro preview`** la consola avisa que no encuentra `/_vercel/speed-insights/script.js`, igual que con `D-56`.
+
+---
+
+## D-123 — Los gorros de Navidad, y se sacan solos después de Reyes
+
+- **Fecha:** 2026-12-24.
+- **Estado:** reemplazada por `D-124` el 2026-12-28. Pedido del usuario: *"navidad argentina, nada de nieve ni cosas asi [...] cambiaria la corona del logo
+  por un gorrito navideño nada mas"*, y después *"ponele un gorrito a la mosca"*.
+- **Qué se decide:** en temporada la marca lleva un gorro en vez de la corona, y la mosca de la portada lleva el suyo. Nada
+  más: ni textos, ni nieve, ni luces, ni movimiento nuevo.
+- **El encadenado de *Oktubre* va sin gorro.** Estaba en el pedido; el usuario vio las pruebas y lo sacó: *"na oktubre va sin
+  gorrito"*.
+- **Cuándo:** del 24 de diciembre de 2026 al 6 de enero de 2027 inclusive, hora de Argentina. Lo decide el navegador en
+  `src/lib/sitio/navidad.ts`, antes del primer cuadro. `?navidad=si` y `?navidad=no` lo fuerzan. Sin JavaScript, corona.
+- **Cómo:** `Cabeza.astro` pone `data-navidad` y `src/styles/navidad.css` cambia cada imagen por su ruta. Ninguna página de
+  juego se toca, y un juego nuevo toma el gorro solo. Los dibujos los imprime `scripts/generar-logo.py` en
+  `public/marca/navidad/`; los originales no cambian. El gorro de la mosca va impreso con ella, así la sigue cuando vuela, y
+  sus tonos de luz y sombra se mezclan de los tokens.
+- **Qué queda con la corona:** el favicon, los iconos, `tarjeta.png`, las tarjetas para compartir y las redes.
+- **Número:** nació como `D-122`; pasó a `D-123` porque Speed Insights entró antes a `main`.
+- **Pendiente:** pegarlo en el lienzo (`Docs/SUGERENCIAS/lienzo-los-gorros-de-navidad.md`).
+
+---
+
+## D-124 — Los gorros de Navidad se sacan antes de Reyes
+
+- **Fecha:** 2026-12-28.
+- **Estado:** activa. Pedido del usuario: *"Saca el gorrito de navidad de la pagina"*. Reemplaza a `D-123`.
+- **Qué se decide:** la marca vuelve a la corona y la mosca va sin gorro, desde ya y para todos.
+- **Cómo:** se borraron `src/lib/sitio/navidad.ts`, su test y `src/styles/navidad.css`, y `Cabeza.astro` ya no pone
+  `data-navidad`. `?navidad=si` no hace nada.
+- **Qué queda:** los dibujos de `public/marca/navidad/` y su receta en `scripts/generar-logo.py`. Los usa el reel `DIF-40`
+  y sirven para otro año.
+- **Para volver atrás:** revertir el commit de esta decisión.
+
+---
+
+## D-125 — Que el sitio se encuentre en Google
+
+- **Fecha:** 2026-12-28.
+- **Estado:** activa. Pedido del usuario: *"Quiero que hagas una mejora de SEO, que la pagina aparezca lo mas alto posible en
+  google sin pagar nada cuando busquen letras, acordes, juegos de los redondos, cosas de los redondos, canciones etc"*.
+- **Qué había:** ni `robots.txt`, ni mapa del sitio, ni dirección canónica. `og:url` apuntaba a la dirección sin `www`, que
+  redirige. `arcade-ricotero.vercel.app` vuelve a responder 200 (`D-74` la daba por muerta) con una copia entera. Los títulos
+  no nombraban a la banda: «Jijiji — letra y acordes — Fichín Ricotero».
+- **La dirección que vale es la que lleva `www`:** es la que contesta. `site` pasa a `https://www.fichinricotero.com.ar`, y toda
+  página se declara canónica a sí misma. Los desafíos, `?incrustado` y la copia de Vercel cuentan como la misma página; las cuatro
+  postales de «¿Qué tipo de ricotero sos?» apuntan al juego. En lo que se dibuja sigue sin `www`.
+- **`sitemap.xml` y `robots.txt` salen del build** (`src/integraciones/mapa-del-sitio.ts`): 181 páginas. Una página nueva entra
+  sola; si no declara canónica ni `noindex`, el build falla.
+- **Los títulos y las bajadas para el buscador** viven en `BUSCADORES` (`sitio/copy.ts`) y dicen qué hay con las palabras con que
+  se lo busca. La tarjeta al compartir no cambia. Un juego nuevo sin los suyos rompe `seo.test.ts`.
+- **Datos estructurados:** el nombre del sitio, las migas y, en cada tema, la canción con su disco.
+- **Lo único nuevo que se ve:** abajo de cada letra, el tema de antes y el que sigue en el disco y la historia en la Redondopedia; en
+  la ficha de cada disco, el enlace a sus letras. No se agregó texto de relleno para el buscador.
+- **Lo que no se puede asegurar:** el puesto. En letras y acordes compiten sitios enormes; en juegos hay lugar.
+- **Falta, y es del usuario:** dar de alta el sitio en Search Console y mandar el mapa. Pide su cuenta de Google.
+
+---
+
+## D-126 — Una página por disco, los temas fáciles y el aviso a Bing
+
+- **Fecha:** 2026-12-28.
+- **Estado:** activa. Sigue a `D-125`. Pedido del usuario: *"hace una investigacion de como subir aun mas sin pagar nada y
+  aplicala"*.
+- **Qué se encontró** (consultado el 2026-12-28; los resultados son de un buscador de terceros, orientan y no son el puesto en Google):
+  - Google dice que lo que más pesa es el contenido útil y propio, que la mayoría de las páginas las encuentra por enlaces, y que
+    no indexa imágenes puestas por CSS (<https://developers.google.com/search/docs/fundamentals/seo-starter-guide>,
+    <https://developers.google.com/search/docs/appearance/google-images>).
+  - Para "letras de Oktubre" salen páginas de disco (letras.com, CMTV). Nosotros teníamos los diez juntos en una sola.
+  - Para "canciones fáciles en guitarra de los Redondos" salen sobre todo videos y páginas generales de la banda.
+  - Crónica y La Posta Digital ya enlazan al sitio. LU24 lo nombra y no se le encontró enlace.
+- **Qué se hizo:**
+  - `/letras-y-acordes/discos/<disco>/`: la tapa como imagen de verdad, los temas en orden y los acordes de cada uno.
+  - `/letras-y-acordes/faciles-para-guitarra/`: sin cejilla, o con una sola. Lo decide `faciles.ts` con la cifra. Afuera quedan los
+    que se resuelven más con tablatura y los que tienen menos de doce acordes escritos.
+  - Los artículos de tema se titulan «significado e historia» para el buscador, y los de disco, «la historia del disco».
+  - `npm run avisar-buscadores` avisa a Bing y a los demás de IndexNow (<https://www.indexnow.org/documentation>). Google no
+    participa. Se corre a mano, después de publicar.
+- **Qué se descartó:** comprar o canjear enlaces y texto de relleno (va contra las reglas de Google y contra las nuestras).
+- **Sin medir:** la velocidad con PageSpeed, que contestó cupo agotado. El servidor contesta en unos 0,2 s.
+
+## D-127 — Los acordes se tocan, y muestran cómo se hacen
+
+- **Fecha:** 2026-12-28.
+- **Estado:** activa. Pedido del usuario: *"Agrega a las letras y acordes, imagenes de como hacer el acorde, de varias
+  formas […] que tocando las letras del acorde se muestre, es importante que se vea bien y se entienda"*.
+- **Qué se decide:** cada tema muestra arriba sus acordes dibujados, y tocar cualquiera, ahí o adentro de la letra, abre
+  «la mano»: un panel pegado abajo con hasta seis variantes una al lado de la otra. No tapa la letra ni pide cerrarse para
+  mirar otro acorde.
+- **Las posiciones se calculan** (`src/lib/cancionero/posiciones.ts`), no se copian de una tabla: así hay dibujo también
+  para lo transportado y para cifras como `Eb/Ab`. Va primero la forma de siempre; si lleva cejilla, después la más fácil;
+  las demás suben por el mástil. Son 87 cifras en los doce tonos, y `posiciones.test.ts` cuida que ninguna quede sin
+  dibujo, que suene a lo que dice y que se pueda tocar con cuatro dedos.
+- **Dos lecturas que siguen a cifraclub**, de donde salen casi todas: `C9` es la novena agregada, sin séptima, y `C°` es el
+  disminuido con séptima.
+- **De paso:** los acordes que la fuente escribió como texto (`D    G    RIFF`) ahora se tocan y se transportan; antes
+  quedaban en el tono viejo. El renglón de acordes sin JavaScript venía corrido un espacio, y ya no. El cancionero que se
+  descarga lleva los dibujos.
+- **Número:** nació como `D-125`, y así lo nombra su commit; pasó a `D-127` porque `worktree-seo` tomó `D-125` y `D-126`.
+- **Falta:** el visto de `experiencia`, y pegar el panel en el lienzo.
+- **Para volver atrás:** revertir el commit de esta decisión.
+
+## D-128 — Letras y acordes, pulido para tocar con el teléfono apoyado
+
+- **Fecha:** 2026-12-28.
+- **Estado:** activa. Pedido del usuario: *"Hace una sesion entera de pulido y mejora de ui/ux de letras y acordes"*.
+- **Los versos se parten en vez de correrse de costado.** El verso y sus acordes se cortan en la misma columna
+  (`src/lib/cancionero/pliegue.ts`), así cada acorde sigue sobre su sílaba en cualquier ancho y tamaño de letra. La
+  tablatura no se puede partir: se corre ella sola, sin llevarse la letra.
+- **La barra pegada es una fila, no tres:** el tono con sus dos flechas (tocarlo vuelve al del disco) y «Que baje solo».
+  Mientras baja, en el teléfono el lugar del tono lo toma la velocidad, y la pantalla no se apaga.
+- **Se guarda en el aparato** el tamaño de la letra, si va la tablatura, la velocidad y los temas elegidos
+  (`aparato.ts`). No sale del teléfono.
+- **El índice se busca** por título o por un pedazo de letra, se salta a un disco por su tapa y se filtran los temas sin
+  cejilla. El sello «cifra», que tenían casi todos, pasó a decir cuántos acordes lleva cada tema.
+- **El cancionero se junta leyendo:** cada tema se suma desde su ficha y el armador ya lo trae marcado. La barra va abajo,
+  y se puede marcar un disco entero.
+- **Errores que había y se fueron:** tocar «Frenar» con el dedo frenaba y arrancaba de nuevo; cambiar la velocidad frenaba;
+  en el archivo descargado los acordes y la letra se corrían de costado por separado; y los acordes que la fuente trae
+  marcados y también escritos salían dos veces.
+- **Falta:** el visto de `experiencia`, y pegar las tres pantallas en el lienzo.
+- **Para volver atrás:** revertir el commit de esta decisión; `D-127` queda como estaba.
+
+## D-129 — Cada acorde suena, el capo que lo hace fácil, y las palabras enteras
+
+2026-12-28, hilo principal, pedido del usuario («Continua mejorando»). Mismo PR que `D-127` y `D-128`.
+
+- **Cada manera de hacer un acorde se toca y suena.** Es una guitarra sintetizada en el momento (`src/lib/audio/cuerda.ts`):
+  no baja archivos y suena la posición exacta del dibujo. No es audio de la banda.
+- **El capo.** Si ponerlo entre el traste 1 y el 5 saca dos cejillas o la única que hay, va primero en la tira de acordes.
+  Al tocarlo cambian las posiciones y el tono que suena sigue siendo el mismo (`capo.ts`). La tablatura no se mueve.
+- **Las palabras rotas se corrigen al mostrar** (`renglon.ts`): la ingesta había leído notas adentro de palabras («G  O DE
+  GUITARRA», «D PITE», «E  amor»). La ficha usa además el corrector de los juegos (`tipeo.ts`, `D-113`), que acá no se
+  aplicaba. Los acordes siguen a su sílaba, y `cancionero.json` queda como vino.
+- **Descartado:** el tema entero en la ficha. Hay mp3 de tres temas sobre 104.
+- **Falta:** oírlo en un celular de verdad, y el visto de `experiencia`.
+- **Para volver atrás:** revertir el commit de esta decisión.
+
+---
+
+## D-130 — El sitio está en la cuenta Pro de Vercel, y la gratuita se saca
+
+- **Fecha:** 2026-12-28, cuando se anotó. Cuándo volvió a la Pro no quedó registrado.
+- **Estado:** activa. Reemplaza a `D-74`. El usuario, textual: *"esta es la cuenta que tiene a fichin, la gratis que lo tenia
+  antes es la que sacamos, porque no podia tener dos cuentas diferentes con el mismo github"*.
+- **Dónde está:** proyecto `arcade-ricotero` del equipo Pro. Sirve `www.fichinricotero.com.ar`, la raíz (308 a `www`) y
+  `arcade-ricotero.vercel.app`, que por eso volvió a responder. `arcade-ricotero-ochre.vercel.app`, la dirección que `D-74` anotó
+  para la gratuita, contesta 503.
+- **El check rojo «Deployment was blocked» de los PR** enlaza a `vercel.com/knesantos`, el equipo gratuito que falta
+  descolgar. No frena una fusión.
+- **El dominio también está en la Pro desde el 2026-12-28.** La zona DNS de `fichinricotero.com.ar` seguía en la gratuita; se pasó con
+  *Move* y se aceptó desde las notificaciones de la Pro. Llegaron los registros propios (TXT y CAA) y el sitio respondió sin
+  corte. A futuro el usuario quizás la lleve a Cloudflare.
+- **Queda en la gratuita** el proyecto viejo `arcade-ricotero`, pausado.
+- **El TXT `google-site-verification` de la raíz no se borra:** sostiene la verificación en Search Console.

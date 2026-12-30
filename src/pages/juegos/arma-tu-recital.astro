@@ -17,8 +17,10 @@
  * ## Lo que esta página hace en build
  *
  * Manda el catálogo —los 105 temas con su duración, los diez discos, qué temas tienen
- * recorte— y **los lugares** de `lugares-recital.json`. No lee nada de recitales de verdad:
- * ni el índice de setlist.fm ni las listas enteras, que son de "En vivo".
+ * recorte— y **los lugares** de `lugares-recital.json`. No lee ninguna lista de recital de
+ * verdad: ni el índice de noches ni las listas enteras, que son de "En vivo". Desde `D-118`
+ * sí lee **el conteo** de cuántas veces figura cada tema (`CTR-19`), para las consignas, y la
+ * consigna que sale de ahí lo dice en pantalla.
  *
  * `leerDuraciones()` y `FICHAS` importan `node:fs` y corren solo acá, en el frontmatter. La
  * isla importa `lib/recital/*` y `lib/desafio.ts`, que no llegan a Node (`islas.test.ts`).
@@ -26,29 +28,49 @@
 import '../../styles/tokens.css';
 import '../../styles/juego.css';
 import '../../styles/sitio.css';
+import '../../styles/escritorio.css';
 import Cabeza from '../../components/Cabeza.astro';
 import PieImprenta from '../../components/PieImprenta.astro';
 import Caratula from '../../components/Caratula.astro';
 import { caratulaDe, tapasConCaratula } from '../../lib/sitio/caratula.ts';
 import { PANTALLA_0, ARMADO } from '../../lib/recital/copy.ts';
-import { PORTAL, LUGARES } from '../../lib/sitio/copy.ts';
+import { BUSCADORES, PORTAL } from '../../lib/sitio/copy.ts';
 import { leerDuraciones, slugDeTitulo } from '../../lib/letra/temas.ts';
 import { FICHAS } from '../../lib/cancionero/banco.ts';
 import { indexarFragmentos, type Manifiesto } from '../../lib/tema/catalogo.ts';
 import manifiesto from '../../data/adivinar-tema.json';
 import lugaresRecital from '../../data/lugares-recital.json';
+import setlistfm from '../../data/setlistfm.json';
+import bestiario from '../../data/bestiario.json';
+import { masFiguran, nombraLugar, temasConClase, vecesPorSlug } from '../../lib/ponelos/datos.ts';
+import { fechaDeConsulta } from '../../lib/recital/listas.ts';
 
 /**
  * El catálogo de los 105, **en el orden de `RES-20`**. Ese orden es el que viaja en el link
  * (`desafio.ts`, la quinta forma): un tema se nombra por su lugar en esta lista.
  */
-const temas = leerDuraciones().map((t) => ({
-  slug: slugDeTitulo(t.titulo),
-  titulo: t.titulo,
-  disco: t.disco,
-  pista: t.pista,
-  segundos: t.segundos,
-}));
+// Lo que las consignas miran de cada tema (`D-118`): todo sale de los datos del repo.
+const veces = vecesPorSlug(setlistfm.conteo.temas);
+const anios = new Map(FICHAS.map((f) => [f.slug, f.anio]));
+const bichos = temasConClase(bestiario.bestias, 'bestia');
+const personajes = temasConClase(bestiario.bestias, 'personaje');
+const base = leerDuraciones().map((t) => {
+  const slug = slugDeTitulo(t.titulo);
+  return {
+    slug,
+    titulo: t.titulo,
+    disco: t.disco,
+    pista: t.pista,
+    segundos: t.segundos,
+    anio: anios.get(t.disco)!,
+    veces: veces.get(slug) ?? 0,
+    bicho: bichos.has(slug),
+    personaje: personajes.has(slug),
+    lugar: nombraLugar(t.titulo),
+  };
+});
+const clasicos = masFiguran(base);
+const temas = base.map((t) => ({ ...t, clasico: clasicos.has(t.slug) }));
 
 /** Qué temas tienen recorte. Mismo manifiesto y misma verificación que "Adiviná el tema". */
 const conAudio = [...indexarFragmentos(manifiesto as unknown as Manifiesto, new Set(temas.map((t) => t.slug))).keys()];
@@ -65,6 +87,7 @@ const catalogo = {
   discos: FICHAS.map((f) => ({ slug: f.slug, titulo: f.titulo, anio: f.anio })),
   conAudio,
   lugares,
+  consultado: fechaDeConsulta(setlistfm.conteo.consultado),
 };
 
 const caratula = caratulaDe('/juegos/arma-tu-recital/');
@@ -77,8 +100,8 @@ const TITULO = `${PANTALLA_0.titulo} — Fichín Ricotero`;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content={PANTALLA_0.subtitulo} />
-    <title>{TITULO}</title>
+    <meta name="description" content={BUSCADORES['/juegos/arma-tu-recital/'].descripcion} />
+    <title>{BUSCADORES['/juegos/arma-tu-recital/'].titulo}</title>
     <Cabeza titulo={TITULO} descripcion={PANTALLA_0.subtitulo} />
   </head>
   <body class="con-grano">
@@ -89,7 +112,6 @@ const TITULO = `${PANTALLA_0.titulo} — Fichín Ricotero`;
         </header>
         <p class="marca"><img src="/marca/fichin-ricotero.svg" alt="Fichín Ricotero" width="1540" height="1450" /></p>
         <h1>{PANTALLA_0.titulo}</h1>
-        <p class="donde-estas">{LUGARES.recital}</p>
         {/* La hoja en blanco, pegada con cinta al piso del escenario: el objeto del juego, y el
             mecanismo escrito en ella. Es dibujo y atajo del botón (la isla la engancha): no toma
             foco ni se lee; lo mismo lo dice el párrafo de abajo, que queda para el lector. */}

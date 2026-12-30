@@ -10,22 +10,17 @@
  * andan y que nadie pidio tocar — y el sitio esta **desplegado**, asi que se habrian roto
  * en vivo.
  *
- * Entonces esto **compone sobre** lo que ya hay: `armarRonda(banco, banco.length)` sirve
- * el banco entero ya ordenado por nivel y barajado adentro de cada nivel, que es
+ * Entonces esto **compone sobre** lo que ya hay: `sortearTirada()` elige qué preguntas
+ * entran y `armarRonda()` las ordena por nivel y las baraja adentro de cada nivel, que es
  * exactamente el orden que `BR-19` necesita. Este archivo le pone las vidas encima y
  * decide cuando la partida termina.
  *
- * ## El escalon dura lo que dura el pozo, y no son 10
+ * ## El escalon tiene largo fijo, y lo dice `tirada.ts` (`D-112`)
  *
- * El usuario pidio *"cada 10 preguntas aumenta la dificultad"*. `BR-19` apartado 2 se
- * desvia a proposito y sirve **10 / 15 / 15**, que son los pozos reales del banco. El
- * motivo esta escrito entero alla, pero el resumen es que un escalon parejo de 10 deja
- * items sin usar, y eso vuelve **imposible** la otra instruccion del mismo usuario: que
- * agotar el banco de 40 sea la victoria. Entre las dos gana la del desenlace.
- *
- * Consecuencia practica: **este archivo no tiene ninguna constante de largo de escalon.**
- * El escalon es el pozo, y el pozo lo define el banco. Si `contenido` carga cinco faciles
- * mas, el primer escalon pasa a durar 15 sin que nadie toque codigo.
+ * Hasta `D-112` la partida era el banco entero y el escalon duraba lo que durara su pozo.
+ * Con un banco de 150 eso daba una partida de una hora y repetia las mismas preguntas
+ * siempre. Ahora se juega una tirada de 40, sorteada, y la victoria es llegar al final de
+ * la tirada con vidas en pie. Con un banco chico el escalon sale mas corto y nada se rompe.
  *
  * ## Tres desenlaces, no dos
  *
@@ -37,6 +32,7 @@
  */
 
 import { armarRonda, type Jugable } from './ronda.ts';
+import { sortearTirada, type Sorteable } from './tirada.ts';
 import type { Dificultad } from './banco.ts';
 
 /** `BR-19` apartado 1. Se pierde una **solo** por responder incorrecto. */
@@ -52,7 +48,7 @@ export const VIDAS_INICIALES = 3;
 export type Desenlace = 'jugando' | 'victoria' | 'derrota' | 'retirada';
 
 export interface Partida<T extends Jugable> {
-  /** El banco entero, ordenado por `armarRonda`: pozo facil, pozo medio, pozo dificil. */
+  /** La tirada, ordenada por `armarRonda`: escalon facil, medio y dificil. */
   readonly orden: readonly T[];
   /** Cual se esta jugando. Al terminar queda apuntando a la ultima respondida. */
   readonly indice: number;
@@ -67,7 +63,7 @@ export interface Resultado {
   readonly desenlace: Exclude<Desenlace, 'jugando'>;
   /** Numero de la ultima pregunta respondida, en base 1. */
   readonly pregunta: number;
-  /** Cuantas tiene el banco entero. */
+  /** Cuantas tiene la tirada. */
   readonly total: number;
   /** En que nivel estaba al momento del desenlace. `null` si se retiro sin responder. */
   readonly nivel: Dificultad | null;
@@ -84,19 +80,20 @@ export interface Resultado {
 export class PartidaImposible extends Error {}
 
 /**
- * Arranca una partida con el banco entero.
+ * Arranca una partida con una tirada sorteada del banco.
  *
- * El `largo` que recibe `armarRonda` es `banco.length` y no un numero fijo: es la unica
- * linea de este archivo que implementa el apartado 2 de `BR-19`, y por eso esta sola y
- * comentada. Todo lo demas de esta funcion es estado inicial.
+ * @param despues  `despuesDe()` de `lib/memoria.ts`: lo que salio hace poco en este aparato
+ *                 entra ultimo al sorteo, para que la partida siguiente traiga otras
  */
-export function comenzar<T extends Jugable>(
+export function comenzar<T extends Sorteable>(
   banco: readonly T[],
   azar: () => number = Math.random,
+  despues?: (item: T) => number,
 ): Partida<T> {
   if (banco.length === 0) throw new PartidaImposible('el banco esta vacio');
+  const tirada = sortearTirada(banco, azar, despues);
   return {
-    orden: armarRonda(banco, banco.length, azar),
+    orden: armarRonda(tirada, tirada.length, azar),
     indice: 0,
     vidas: VIDAS_INICIALES,
     elegidas: [],
@@ -139,7 +136,7 @@ function correcta<T extends Jugable>(item: T): string | null {
  * El orden de las dos condiciones del final importa y es la unica sutileza del archivo:
  * **quedarse sin vidas gana sobre haber llegado al final.** `BR-19` apartado 3, ultimo
  * punto: perder la tercera vida en la pregunta 40 es derrota, no victoria, porque la
- * condicion que puso el usuario fue "sin morir". Si se evaluara primero el fin del banco,
+ * condicion que puso el usuario fue "sin morir". Si se evaluara primero el fin de la tirada,
  * la peor partida posible terminaria festejando.
  */
 export function responder<T extends Jugable>(p: Partida<T>, texto: string): Partida<T> {

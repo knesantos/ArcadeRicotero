@@ -102,6 +102,11 @@ export interface EntornoDePantalla {
   readonly agrandar: HTMLButtonElement;
   /** El sello que achica: sale del modo, y de la del sistema si estaba. */
   readonly achicar: HTMLButtonElement;
+  /**
+   * El atributo que se pone en `<html>`, como clave de `dataset`. Lo comparte "Toxi Taxi"
+   * (`taxi/pantalla.ts`), que trae el suyo para que cada hoja lea solo su modo.
+   */
+  readonly atributo?: string;
   /** Después de entrar o de salir: la isla suelta las teclas, frena la partida y mide de nuevo. */
   readonly alCambiar: () => void;
 }
@@ -115,6 +120,7 @@ export interface ModoDePantalla {
 
 export function montarPantalla(entorno: EntornoDePantalla): ModoDePantalla {
   const { documento, ventana, fichin, agrandar, achicar, alCambiar } = entorno;
+  const atributo = entorno.atributo ?? 'bondiPantalla';
   const d = documento as DocumentoConPrefijo;
   const orientacion = entorno.orientacion as Orientacion | undefined;
   const contenedor = fichin as ConPrefijo;
@@ -125,7 +131,7 @@ export function montarPantalla(entorno: EntornoDePantalla): ModoDePantalla {
   /** Dónde estaba la página al entrar: al salir se vuelve al mueble, no al título. */
   let dondeEstaba = { x: 0, y: 0 };
 
-  const enElModo = (): boolean => documento.documentElement.dataset.bondiPantalla === 'completa';
+  const enElModo = (): boolean => documento.documentElement.dataset[atributo] === 'completa';
   const enPantallaDelSistema = (): Element | null => d.fullscreenElement ?? d.webkitFullscreenElement ?? null;
 
   /**
@@ -146,7 +152,7 @@ export function montarPantalla(entorno: EntornoDePantalla): ModoDePantalla {
   function entrar(): void {
     if (enElModo()) return;
     dondeEstaba = { x: ventana.scrollX, y: ventana.scrollY };
-    documento.documentElement.dataset.bondiPantalla = 'completa';
+    documento.documentElement.dataset[atributo] = 'completa';
     pintarSellos();
     alCambiar();
   }
@@ -167,7 +173,7 @@ export function montarPantalla(entorno: EntornoDePantalla): ModoDePantalla {
       /* sin orientación que soltar */
     }
     const estaba = enElModo();
-    delete documento.documentElement.dataset.bondiPantalla;
+    delete documento.documentElement.dataset[atributo];
     pintarSellos();
     if (!estaba) return;
     ventana.scrollTo(dondeEstaba.x, dondeEstaba.y);

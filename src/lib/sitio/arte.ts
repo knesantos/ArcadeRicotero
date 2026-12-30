@@ -73,6 +73,10 @@ const DISCO_DE: Record<string, string> = {
   'bondi-engranajes': 'Último bondi a Finisterre',
   /* `D-94`: la pieza del casete de "Último bondi a Finisterre", el plataformas. */
   'ultimo-bondi-a-finisterre-zoom': 'Último bondi a Finisterre',
+  /* `D-95`: la pieza del casete de "Toxi Taxi". */
+  'la-mosca-y-la-sopa-zoom': 'La mosca y la sopa',
+  /* `D-96`: la lista de la contratapa, la pieza del casete de "Alien Duce invaders". */
+  'bondi-niveles': 'Último bondi a Finisterre',
   'gulp-pincelada': 'Gulp!',
   'gulp-logo': 'Gulp!',
   /* Va junto con el derivado, no despues: un derivado que llega a pantalla sin su fila
@@ -250,7 +254,11 @@ export function discoDeRecorte(ruta: string): string | null {
   if (detalle) return DISCO_DE[detalle[1]!] ?? null;
 
   const archivo = ruta.split('/').pop();
-  const slug = Object.keys(FIGURA_DE_DISCO).find((s) => FIGURA_DE_DISCO[s] === archivo);
+  // La figura del pie y la calcomanía de un disco pueden no ser la misma pieza (`D-120`: el muñeco
+  // del antifaz es solo calcomanía), y las dos acreditan.
+  const slug =
+    Object.keys(FIGURA_DE_DISCO).find((s) => FIGURA_DE_DISCO[s] === archivo) ??
+    Object.keys(STICKER_DISCO).find((s) => STICKER_DISCO[s] === archivo);
   return slug ? (TITULO_DE_DISCO[slug] ?? null) : null;
 }
 

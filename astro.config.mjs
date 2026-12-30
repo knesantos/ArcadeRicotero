@@ -1,5 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import mapaDelSitio from './src/integraciones/mapa-del-sitio.ts';
+import sinConexion from './src/integraciones/sin-conexion.ts';
 
 // Salida estatica pura (D-15): sin adapter, sin serverless, sin runtime.
 // Entra en el tier gratuito de Vercel, asi que el sitio sobrevive aunque la
@@ -19,11 +21,16 @@ export default defineConfig({
   // es de donde salen. El nombre del proyecto es el que usa `BAJAR-EL-SITIO.md`
   // (`vercel remove arcade-ricotero`). **Si el sitio termina en otro dominio, se cambia
   // aca y en ningun otro lado.** Desde `D-59` es fichinricotero.com.ar, comprado en NIC.
-  site: 'https://fichinricotero.com.ar',
+  // Va con `www` porque es la que contesta: la otra redirige a esta (`D-125`).
+  site: 'https://www.fichinricotero.com.ar',
   output: 'static',
   build: { format: 'directory' },
   compressHTML: true,
+  // Jugar sin conexion (`D-100`): al terminar el build arma la lista de lo que se baja.
+  integrations: [sinConexion(), mapaDelSitio()],
   vite: {
+    // Cloudflare pone `WORKERS_CI` al construir: allá no existen los scripts de la analítica de Vercel.
+    define: { 'import.meta.env.EN_CLOUDFLARE': JSON.stringify(process.env.WORKERS_CI === '1') },
     plugins: [
       {
         name: 'fichin-puerta-del-audio',

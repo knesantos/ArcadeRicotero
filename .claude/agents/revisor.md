@@ -4,6 +4,7 @@ description: Verifica lo entregado contra los criterios declarados, con contexto
 tools: Read, Glob, Grep, Bash
 disallowedTools: Write, Edit
 model: sonnet
+effort: medium
 color: red
 ---
 

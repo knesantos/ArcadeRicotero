@@ -34,11 +34,10 @@ export const PANTALLA_0 = {
   /** Registro 1: tres palabras, imperativo voseado, y nombra la mecánica sin traducirla. */
   titulo: 'Ponelos en fila',
   /**
-   * Registro 3. Dice el mecanismo y **avisa que no hay orden correcto**, que es lo único
-   * que alguien podría entender mal antes de tocar: el que llega esperando un puntaje
-   * tiene que enterarse acá y no al final.
+   * Registro 3. Desde `D-93`, una frase: "Elegí qué repartir" ya lo dice el botón, y que no
+   * hay orden correcto lo dice el juego en la elección.
    */
-  subtitulo: 'Elegí qué repartir. Te toca una por vez, las filas las nombrás vos, y no hay orden correcto.',
+  subtitulo: 'Las filas las nombrás vos.',
   /** Registro 1: imperativo voseado, y dice lo primero que hay que hacer. */
   boton: 'Elegí qué repartir',
   volver: 'AL FICHÍN',
@@ -54,6 +53,9 @@ export const ELECCION = {
    * tracklist de uno. Registro 3: el rótulo de la pestaña dice qué hay adentro y se calla.
    */
   batea: 'Disco por disco',
+  /** Los estantes de conjuntos (`D-118`): se ve uno por vez. Registro 3. */
+  estantes: { siempre: 'Clásicos', suena: 'Sonido', dicen: 'Letra', bestiario: 'Bestiario' },
+  estantesAria: 'Qué estante mirás',
   /**
    * El nombre accesible de cada disco de la batea. La tapa se mira, pero el nombre se dice:
    * quien no la ve, o no la reconoce, tiene que saber qué va a repartir antes de tocar.
@@ -114,6 +116,25 @@ export const CONJUNTOS = {
     nombre: 'Doce al azar',
     bajada: 'Doce temas sorteados de los ciento cinco.',
   },
+  /*
+   * Los de `D-118`. Los dos primeros salen de un dato citado, así que la bajada es el rótulo
+   * (`CTR-19`): qué se mide, de dónde y de cuándo. «Figura», nunca «se tocó».
+   */
+  tocados: {
+    nombre: 'Los que más figuran',
+    bajada: (fecha: string) => `Listas de setlist.fm al ${fecha}. No cuenta recitales.`,
+  },
+  raros: {
+    nombre: 'Los que casi no figuran',
+    bajada: (fecha: string) => `Tres veces o menos en setlist.fm, al ${fecha}.`,
+  },
+  largos: { nombre: 'Los más largos', bajada: 'Doce que no se terminan más.' },
+  cortos: { nombre: 'Los más cortos', bajada: 'Doce que se van antes de agarrarlos.' },
+  doceBestias: { nombre: 'Doce del bestiario', bajada: 'Salen de la jaula de a doce.' },
+  bestiario: { nombre: 'Todo el bestiario', bajada: 'Bichos, gente y fierros, todos juntos.', sinTema: 'El galpón' },
+  bichos: { nombre: 'Los que tienen bicho', bajada: 'Temas donde anda un animal del bestiario.' },
+  personajes: { nombre: 'Los personajes', bajada: 'La gente del bestiario, con nombre y todo.' },
+  lugares: { nombre: 'Los que nombran un lugar', bajada: 'Títulos con dirección: andá poniéndolos.' },
   /** Uno por disco. El nombre lo completa el título real, que sale de `FICHAS`. */
   temas: {
     nombre: (disco: string) => `Los temas de ${disco}`,
@@ -236,6 +257,16 @@ export const PARTIDA = {
     n === 1 ? `Mostrá la que no se ve de ${fila}` : `Mostrá las ${n} que no se ven de ${fila}`,
   /** La misma pestaña con la fila abierta entera. (El nombre de la fila se lo suma la isla, para el lector.) */
   plegala: 'Plegala',
+
+  /* ---- Los juegos de filas (`D-118`) ---- */
+
+  /** El sello del juego de filas que se propone. Registro 3. */
+  filasDeEstaVez: '¿Probás con estas?',
+  usalas: 'Usalas',
+  otrasFilas: 'Otras',
+  usasteFilas: (filas: string) => `Las filas ahora son ${filas}.`,
+  propusiste: (filas: string) => `Filas propuestas: ${filas}.`,
+  sorteaFilas: 'Sorteá unas filas',
 
   /* ---- Las filas propias (`D-69`) ---- */
 

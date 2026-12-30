@@ -18,7 +18,7 @@ detallado. Deben ser las bestias importantes."*
 
 1. **Cadena de dos o tres bestias**, nunca más. Solo las que tienen diseño propio (`arte-<slug>.ts`
    o recorte de tapa): las diez del elenco (`D-73`, enmienda 15), el lobo, el cordero, el perro,
-   Luzbelito, Momo, Pierre, la drácula, Barbazul, el negro Atila, la vaca y Limón.
+   Luzbelito, Momo, Pierre, el drácula, Barbazul, el negro Atila, la vaca y Limón.
 2. **Cada bestia importante está en una sola cadena.** Así una pista no se pisa con otra.
 3. **La pista es un gesto más una línea.** La bestia, tocada, mira o señala hacia la siguiente, y la
    ficha suma una línea de pista en registro 1: ocho palabras como mucho, en imperativo voseado, sin

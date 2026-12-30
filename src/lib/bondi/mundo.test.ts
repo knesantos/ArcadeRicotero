@@ -9,10 +9,13 @@ import {
   PUNTOS,
   TILE,
   VIDAS_INICIALES,
+  VIENTO_CICLO,
+  VIENTO_SOPLA,
   avanzar,
   crearMundo,
   jugarTiempo,
   segundosQueQuedan,
+  vientoEn,
   type Evento,
   type Mando,
   type Mundo,
@@ -45,7 +48,7 @@ function repetir(inicial: Mundo, traza: readonly Mando[]): Evento[] {
 
 test('el banco de niveles está bien escrito, y uno roto se nota', () => {
   assert.deepEqual(problemasDelBanco(banco), []);
-  assert.equal(niveles.length, 5, 'son cinco cuadras');
+  assert.equal(niveles.length, 9, 'son nueve cuadras');
 
   // La copia es de escritura: el tipo del banco es de solo lectura, y acá se lo rompe a propósito.
   const roto = JSON.parse(JSON.stringify(banco)) as { niveles: { tramos: string[][] }[] };
@@ -159,7 +162,7 @@ test('quedarse parado no sale gratis: se acaba el reloj y el amor lo alcanza', (
   assert.equal(m.vidas, 0);
 });
 
-test('las cinco cuadras se pueden pasar: el piloto llega y se cuelga del bondi', () => {
+test('las nueve cuadras se pueden pasar: el piloto llega y se cuelga del bondi', () => {
   for (const nivel of niveles) {
     const corrida = pilotear(crearMundo(nivel), { punto: null }, (m) => m.fase === 'colgado');
     assert.equal(corrida.mundo.fase, 'colgado', `${nivel.id}: el piloto no llegó (quedó en la columna ${Math.round(corrida.mundo.zumba.x / TILE)})`);
@@ -182,12 +185,55 @@ test('las cinco cuadras se pueden pasar: el piloto llega y se cuelga del bondi',
 
 /**
  * Los naipes están para el que se desvía, y un naipe que no se alcanza es una promesa rota: el
- * full da una vida. El piloto va por cada uno. `RUTAS` es por dónde hay que tomar carrera en el
- * único que no sale derecho (subirse a un toldo desde más adelante).
+ * full da una vida. El piloto va por cada uno. `RUTAS` es por dónde hay que tomar carrera en los
+ * que no salen derecho (subirse a un toldo desde más adelante, a una pila de cajones).
  */
-const RUTAS: Readonly<Record<string, number>> = { 'BON-02-4': 140 };
+const RUTAS: Readonly<Record<string, number>> = { 'BON-02-4': 140, 'BON-06-3': 122, 'BON-08-2': 62 };
 
-test('los veinticinco naipes se alcanzan', () => {
+test('el viento avisa, sopla en el salto, y a quien está parado no lo mueve', () => {
+  const costa = niveles.find((n) => n.clima === 'viento')!;
+  const saltar = (cuadro: number): number => {
+    const m = crearMundo(costa);
+    for (let i = 0; i < 20; i++) avanzar(m, MANDO_SUELTO);
+    m.cuadro = cuadro;
+    const x = m.zumba.x;
+    avanzar(m, { izquierda: false, derecha: false, salto: true });
+    for (let i = 0; i < 30; i++) avanzar(m, { izquierda: false, derecha: false, salto: true });
+    return m.zumba.x - x;
+  };
+  assert.equal(vientoEn('viento', 0).fase, 0, 'arranca en calma');
+  assert.equal(saltar(10), 0, 'en calma, el salto sube derecho');
+  const sopla = VIENTO_CICLO - VIENTO_SOPLA;
+  assert.ok(saltar(sopla) < -8, 'la primera ráfaga va en contra');
+  assert.ok(saltar(VIENTO_CICLO + sopla) > 8, 'y la segunda, a favor');
+
+  const quieto = crearMundo(costa);
+  const eventos: Evento[] = [];
+  for (let i = 0; i < 20; i++) avanzar(quieto, MANDO_SUELTO);
+  const x0 = quieto.zumba.x;
+  for (let i = 20; i < VIENTO_CICLO; i++) {
+    avanzar(quieto, MANDO_SUELTO);
+    eventos.push(...quieto.eventos);
+  }
+  assert.equal(quieto.zumba.x, x0, 'parado en la vereda no lo corre');
+  assert.equal(eventos.filter((e) => e === 'viento').length, 1, 'avisa una vez por ráfaga');
+  for (const nivel of niveles) if (nivel.clima !== 'viento') assert.equal(vientoEn(nivel.clima, sopla).fase, 0);
+});
+
+test('la soga con ropa devuelve el salto, como un toldo', () => {
+  const m = crearMundo(niveles.find((n) => n.id === 'BON-07')!);
+  const col = m.nivel.piel[6]!.indexOf('SSSS');
+  m.zumba.x = (col + 1) * TILE;
+  m.zumba.y = 3 * TILE;
+  const eventos: Evento[] = [];
+  for (let i = 0; i < 40; i++) {
+    avanzar(m, MANDO_SUELTO);
+    eventos.push(...m.eventos);
+  }
+  assert.ok(eventos.includes('rebote'));
+});
+
+test('los cuarenta y cinco naipes se alcanzan', () => {
   for (const nivel of niveles) {
     for (const semilla of nivel.semillas.filter((s) => s.tipo === 'naipe')) {
       const cual = `${nivel.id}-${semilla.dato + 1}`;

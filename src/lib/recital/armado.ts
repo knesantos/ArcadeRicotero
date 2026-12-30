@@ -25,6 +25,7 @@
  */
 
 import { MAX_TEMAS_RECITAL, MAX_BISES_RECITAL } from '../desafio.ts';
+import { enEspera } from '../memoria.ts';
 
 export { MAX_TEMAS_RECITAL, MAX_BISES_RECITAL };
 
@@ -153,6 +154,26 @@ export function sortear(a: Armado, candidatos: readonly number[], azar: () => nu
   const libres = candidatos.filter((i) => tiraDe(a, i) === null);
   if (libres.length === 0) return null;
   return libres[Math.min(libres.length - 1, Math.floor(azar() * libres.length))]!;
+}
+
+/** La clave de un tema sorteado en la memoria del aparato (`memoria.ts`). */
+export const claveTema = (slug: string): string => `t:${slug}`;
+
+/**
+ * «Sorteá uno» sin proponer siempre lo mismo (`D-118`): entre los que se pueden sumar, primero
+ * los que nunca salieron sorteados y, si ya salieron todos, los que salieron hace más. `vistos` es
+ * la memoria del aparato, del más viejo al más nuevo.
+ */
+export function sortearSinRepetir(
+  a: Armado,
+  candidatos: readonly number[],
+  slugDe: (i: number) => string,
+  vistos: readonly string[],
+  azar: () => number = Math.random,
+): number | null {
+  const hace = enEspera(candidatos, vistos, (i) => claveTema(slugDe(i)));
+  const frescos = candidatos.filter((i) => !hace.has(claveTema(slugDe(i))));
+  return sortear(a, frescos, azar) ?? sortear(a, candidatos, azar);
 }
 
 /** El orden en que suena: la lista y después los bises. */

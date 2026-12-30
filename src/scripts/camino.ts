@@ -673,7 +673,7 @@ function medirFilos(): void {
       const x = ((r.left + r.width / 2 - caja.left) / z + cam) / escala;
       const y = ((r.top - caja.top) / z + lente.y) / escala;
       const d = deCostado ? (x - anclaX) * -Math.sign(l.r.rumbo!) : Math.abs(x - anclaX);
-      // Los muy altos (la drácula, Barbazul) no llevan la medialuna genérica, que les quedaría como un
+      // Los muy altos (el drácula, Barbazul) no llevan la medialuna genérica, que les quedaría como un
       // sombrero; el canto impreso sí, porque les sigue la silueta.
       if (Math.abs(d) < alcance && r.height > innerHeight * 0.7 && !vestirConFilo(g)) continue;
       if (d > (deCostado ? 20 : -1) && d < alcance && (deCostado || y > l.r.y + 40)) cerca.push({ x, y: y + 6, cy: y + r.height / z / escala / 2, ancho: Math.min(170, r.width / z / escala), d, g });

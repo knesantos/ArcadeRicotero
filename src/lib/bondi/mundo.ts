@@ -19,7 +19,8 @@
  *   full es una vida.
  * - *"Gualicho de olvidar, apretado en las manos"*: el gualicho. Mientras dura, nada lo lastima.
  * - *"Puede ser chaparrón, pero también tormenta"*: los tres climas. En el chaparrón los charcos
- *   patinan; en la tormenta caen rayos.
+ *   patinan; en la tormenta caen rayos. Los otros climas no son de la letra: en el apagón solo se ve
+ *   lo que está cerca (eso es del dibujo), y en la costanera el viento lo lleva en el aire.
  *
  * La birra, el faso, el linyera con su fueguito, la parada y la vereda los pidió el usuario
  * (2026-12-09), y son de la calle, no de la letra.
@@ -47,7 +48,7 @@ export const SOLIDO = 1;
 /** Se sube por abajo y se pisa por arriba: toldos, balcones, techos de parada. */
 export const PASANTE = 2;
 
-export type Clima = 'noche' | 'chaparron' | 'tormenta' | 'madrugada' | 'amanecer';
+export type Clima = 'noche' | 'chaparron' | 'tormenta' | 'apagon' | 'madrugada' | 'amanecer' | 'viento';
 
 export type TipoBicho =
   | 'birra'
@@ -73,7 +74,7 @@ export interface Semilla {
 }
 
 export interface Decorado {
-  readonly tipo: 'farol' | 'arbol' | 'tacho' | 'cabina' | 'poste' | 'parada';
+  readonly tipo: 'farol' | 'arbol' | 'tacho' | 'cabina' | 'poste' | 'antena' | 'parada';
   readonly cx: number;
   readonly base: number;
 }
@@ -183,6 +184,7 @@ export type Evento =
   | 'seFue'
   | 'rayo'
   | 'maceta'
+  | 'viento'
   | 'amor';
 
 export interface Mundo {
@@ -231,6 +233,8 @@ const GRAVEDAD_CAE = 1050;
 const CAIDA_MAX = 330;
 /** Con faso: cae como una pluma. */
 const CAIDA_FASO = 42;
+/** Las pieles que devuelven el salto: el toldo y la soga con ropa. */
+const REBOTAN = 'TS';
 const REBOTE_TOLDO = 318;
 const REBOTE_TOLDO_SUAVE = 200;
 const REBOTE_PISA = 215;
@@ -300,6 +304,14 @@ export const RAYO_CICLO = 210;
 export const RAYO_AVISO = 66;
 export const RAYO_CAE = 16;
 
+/** El ciclo del viento, en cuadros: calma, avisa, sopla. Una ráfaga en contra y la otra a favor. */
+export const VIENTO_CICLO = 420;
+export const VIENTO_AVISO = 60;
+export const VIENTO_SOPLA = 120;
+/** Lo que la ráfaga lo corre en el aire, en px/s. En el piso, apenas lo frena o lo apura. */
+const VIENTO_AIRE = 26;
+const VIENTO_PISO = 8;
+
 // ---- Leer el nivel ---------------------------------------------------------------------
 
 export function celda(n: Nivel, col: number, fila: number): number {
@@ -319,6 +331,19 @@ export function faseDelRayo(b: Bicho, cuadro: number): 0 | 1 | 2 {
   if (t >= RAYO_CICLO - RAYO_CAE) return 2;
   if (t >= RAYO_CICLO - RAYO_CAE - RAYO_AVISO) return 1;
   return 0;
+}
+
+/**
+ * El viento de este cuadro. `fase`: `0` calma, `1` avisa, `2` sopla. `sentido` es para dónde va
+ * (`-1` en contra, `1` a favor). Sale de la cuenta de cuadros, como los rayos: se puede aprender.
+ */
+export function vientoEn(clima: Clima, cuadro: number): { readonly fase: 0 | 1 | 2; readonly sentido: 1 | -1 } {
+  const sentido = Math.floor(cuadro / VIENTO_CICLO) % 2 === 0 ? -1 : 1;
+  if (clima !== 'viento') return { fase: 0, sentido };
+  const t = cuadro % VIENTO_CICLO;
+  if (t >= VIENTO_CICLO - VIENTO_SOPLA) return { fase: 2, sentido };
+  if (t >= VIENTO_CICLO - VIENTO_SOPLA - VIENTO_AVISO) return { fase: 1, sentido };
+  return { fase: 0, sentido };
 }
 
 // ---- Armar el mundo --------------------------------------------------------------------
@@ -463,10 +488,14 @@ function moverZumba(m: Mundo, mando: Mando): void {
   if (z.vy > tope) z.vy = tope;
 
   // Primero de costado.
-  let nx = z.x + z.vx * DT;
+  // Parado no lo corre nadie: el viento se siente en el salto, y en el piso solo si camina.
+  const viento = vientoEn(n.clima, m.cuadro);
+  const sopla = viento.fase !== 2 ? 0 : viento.sentido * (!z.enPiso ? VIENTO_AIRE : z.vx !== 0 ? VIENTO_PISO : 0);
+  const vx = z.vx + sopla;
+  let nx = z.x + vx * DT;
   if (tocaSolido(n, nx, z.y, ANCHO_ZUMBA, ALTO_ZUMBA)) {
-    if (z.vx > 0) nx = Math.floor((nx + ANCHO_ZUMBA) / TILE) * TILE - ANCHO_ZUMBA;
-    else if (z.vx < 0) nx = Math.floor(nx / TILE) * TILE + TILE;
+    if (vx > 0) nx = Math.floor((nx + ANCHO_ZUMBA) / TILE) * TILE - ANCHO_ZUMBA;
+    else if (vx < 0) nx = Math.floor(nx / TILE) * TILE + TILE;
     if (tocaSolido(n, nx, z.y, ANCHO_ZUMBA, ALTO_ZUMBA)) nx = z.x;
     z.vx = 0;
   }
@@ -495,7 +524,7 @@ function moverZumba(m: Mundo, mando: Mando): void {
       // El pasante sostiene solo si venía de arriba.
       else if (tipo === PASANTE && piesAntes <= techoDeLaFila + 0.5) {
         apoya = true;
-        if (pielDe(n, c, fila) === 'T') rebota = true;
+        if (REBOTAN.includes(pielDe(n, c, fila))) rebota = true;
       }
     }
     if (apoya) {
@@ -843,6 +872,7 @@ export function avanzar(m: Mundo, mando: Readonly<Mando>): void {
     m.zumba.vy = 0;
     return;
   }
+  if (vientoEn(m.nivel.clima, m.cuadro).fase === 1 && vientoEn(m.nivel.clima, m.cuadro - 1).fase === 0) m.eventos.push('viento');
   moverBichos(m, piesAntes);
   if (m.fase === 'jugando') moverAmor(m);
   moverBondi(m, piesAntes);

@@ -10,9 +10,9 @@
 
 export const PANTALLA_0 = {
   titulo: 'Adiviná la tapa',
-  subtitulo:
-    'Rocambole dibujó; vos ponés el disco. Arranca fácil y se pone bravo.',
-  boton: 'Empezá',
+  subtitulo: 'Rocambole dibujó; vos ponés el disco.',
+  /** Lo que va arriba de los cuatro modos: una instrucción, registro 3. */
+  elegi: 'Elegí cómo la mirás',
   /**
    * Lo que lee el que llega por el enlace de un amigo, en lugar de la bajada (`ADR-02`,
    * forma `marcador`). El puntaje es lo que **dice** el otro: cualquiera edita la URL.
@@ -21,6 +21,44 @@ export const PANTALLA_0 = {
     nombre
       ? `${nombre} dice que adivinó ${aciertos} de ${total} tapas. Arranca fácil: a ver cuántas te salen.`
       : `Te desafiaron con ${aciertos} de ${total} tapas. Arranca fácil: a ver cuántas te salen.`,
+} as const;
+
+/**
+ * La mezcla (`D-115`) y las cuatro maneras (`modos.ts`), de la más fácil a la más brava. El botón nombra en voseo
+ * imperativo (`D-17`) y la bajada dice seco qué se ve. `nombre` es como lo dice el
+ * resultado y el texto para compartir.
+ */
+export const MODOS_COPY = {
+  mezcla: {
+    boton: 'Barajalas',
+    bajada: 'Cada tapa llega de otra manera.',
+    nombre: 'de todas las maneras',
+    pregunta: '¿De qué disco es esta tapa?',
+  },
+  imprenta: {
+    boton: 'Mirala imprimirse',
+    bajada: 'Entera, tinta por tinta. La más fácil.',
+    nombre: 'en la imprenta',
+    pregunta: '¿De qué disco es esta tapa?',
+  },
+  detalle: {
+    boton: 'Mirá un pedazo',
+    bajada: 'Un recorte que se achica.',
+    nombre: 'por un pedazo',
+    pregunta: '¿De qué disco es este pedazo de tapa?',
+  },
+  remolino: {
+    boton: 'Enderezala',
+    bajada: 'Entera, pero deformada. Nunca igual.',
+    nombre: 'en la deformadora',
+    pregunta: '¿Qué tapa quedó deformada acá?',
+  },
+  colores: {
+    boton: 'Leé los colores',
+    bajada: 'Solo sus tintas, por lo que ocupa cada una. La más brava.',
+    nombre: 'por los colores',
+    pregunta: '¿De qué tapa son estas tintas?',
+  },
 } as const;
 
 export const PARTIDA = {
@@ -34,8 +72,12 @@ export const PARTIDA = {
   altRecorte: (descripcion: string) =>
     descripcion ? `Pedazo de la tapa a adivinar. ${descripcion}` : 'Arte de tapa sin identificar: es lo que hay que adivinar.',
   pregunta: '¿De qué disco es esta tapa?',
-  preguntaDetalle: '¿De qué disco es este pedazo de tapa?',
   seguir: 'Seguí',
+  /** Imprenta: pedir la tinta siguiente, y cuando ya están las tres. */
+  otraTinta: 'Pedí otra tinta',
+  sinTinta: 'Ya están las tres tintas',
+  altRemolino: 'Tapa sin identificar, deformada: es lo que hay que adivinar.',
+  altColores: 'Las tintas de una tapa sin identificar, cada una del ancho de lo que ocupa.',
   ok: '¡La tenías!',
   no: 'No era esa.',
   eraLa: 'Era',
@@ -53,6 +95,12 @@ export const PARTIDA = {
    */
   altTapaEntera: (disco: string) => `Tapa de ${disco}`,
   altTapaClave: (disco: string) => `Tapa de ${disco}, en una tinta`,
+  /**
+   * El pie mientras se juega (`D-21`, condición 1 · `D-115`): igual para las diez, porque el autor
+   * delata el disco. La imagen sigue teniendo su pie en la misma pantalla; el nombre llega al revelar.
+   */
+  creditoEnJuego: 'Tapa en baja resolución. El crédito, cuando respondas.',
+  /** El crédito, cuando la tapa ya se ve entera. */
   credito: (autor: string) => `Tapa: ${autor}, en baja resolución.`,
 
   edicion: (e: string) => `La imagen es de: ${e}.`,
@@ -100,11 +148,14 @@ export const RESULTADO = {
   titulo: 'Cómo te fue',
   puntaje: (aciertos: number, total: number) => `${aciertos} de ${total}`,
   denuevo: 'Otra vuelta',
+  otroModo: 'Probá de otra manera',
+  /** Bajo el puntaje: de qué manera se jugó. */
+  modo: (nombre: string) => `Jugaste ${nombre}.`,
   volver: 'Volvé al fichín',
   /** Compartir (`CNT-26`): texto y enlace, sin tarjeta, como "Más o menos". */
   compartir: 'Compartí',
-  paraCompartir: (aciertos: number, total: number) =>
-    `Adiviné ${aciertos} de ${total} tapas en el fichín ricotero. ¿Vos cuántas adivinás?`,
+  paraCompartir: (aciertos: number, total: number, modo?: string) =>
+    `Adiviné ${aciertos} de ${total} tapas${modo ? ` ${modo}` : ''} en el fichín ricotero. ¿Vos cuántas adivinás?`,
   copiado: 'Se copió el enlace.',
   aManoTitulo: 'Copiá esto y mandalo',
 } as const;

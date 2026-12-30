@@ -121,6 +121,6 @@ export function estampaDe(slug: string): Estampa | null {
  */
 export function slugDeRecorte(archivo: string): Disco | null {
   const base = archivo.replace(/\.jpg$/, '').replace(/^.*\//, '');
-  const slug = base.endsWith('-zoom') ? base.slice(0, -'-zoom'.length) : base;
+  const slug = base.replace(/-zoom(-\d+)?$/, '');
   return esDisco(slug) ? slug : null;
 }

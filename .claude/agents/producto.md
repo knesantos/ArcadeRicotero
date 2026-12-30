@@ -3,6 +3,7 @@ name: producto
 description: Define el alcance de la v1, confirma qué títulos entran, fija el piso de ítems por título y redacta los criterios de aceptación con prioridad. Usar cuando haya que decidir el alcance o falte un criterio de aceptación.
 tools: Read, Write, Edit, Glob, Grep
 model: sonnet
+effort: medium
 color: blue
 ---
 

@@ -478,7 +478,7 @@ const HUECO = `M${PB.x0} ${PB.piso} L${PB.x0} ${PB.arriba} Q${(PB.x0 + PB.x1) / 
 /**
  * Lo que la luz del cuarto alcanza del piso: no se abre derecho para adelante como la de la
  * ventana, corre en diagonal hasta los pies de Barbazul, como una alfombra que él te tiende. Así
- * se ve aunque la drácula tape la puerta.
+ * se ve aunque el drácula tape la puerta.
  */
 const ALFOMBRA = { hasta: [150, 640] as P, abre: 82 } as const;
 const DERRAME: readonly P[] = [[PB.x0, PB.piso], [PB.x1, PB.piso], [ALFOMBRA.hasta[0] + ALFOMBRA.abre + 8, 646], [ALFOMBRA.hasta[0] - ALFOMBRA.abre - 8, 646]];

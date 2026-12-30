@@ -17,7 +17,7 @@ import {
  */
 
 function dato(id: string, familia: Familia, medida: string, valor: number, escala: Dato['escala'] = 'entero'): Dato {
-  return { id, familia, medida, pregunta: `¿${id}?`, valor, escala, fuente: 'prueba' };
+  return { id, familia, medida, pregunta: `¿${id}?`, valor, escala, fuente: 'prueba', rango: [0, 1_000_000] };
 }
 
 const POZO: readonly Dato[] = [

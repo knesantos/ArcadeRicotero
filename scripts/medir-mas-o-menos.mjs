@@ -13,20 +13,21 @@
  */
 
 import { pozoDelSitio } from '../src/lib/mas-o-menos/pozo-del-sitio.ts';
+import { desempacar } from '../src/lib/mas-o-menos/partida.ts';
 import { variantesSinDeclarar } from '../src/lib/mas-o-menos/conteo.ts';
 
 const { isla, fuentes } = pozoDelSitio();
 
-console.log(`Pozo: ${isla.datos.length} preguntas`);
+console.log(`Pozo: ${desempacar(isla).length} preguntas`);
 const porFamilia = new Map();
-for (const d of isla.datos) porFamilia.set(d.familia, (porFamilia.get(d.familia) ?? 0) + 1);
+for (const d of desempacar(isla)) porFamilia.set(d.familia, (porFamilia.get(d.familia) ?? 0) + 1);
 for (const [familia, n] of porFamilia) console.log(`  ${familia.padEnd(14)} ${n}`);
 
 console.log(
   `\nPalabras (en cuántos temas, sobre ${fuentes.corpus.temas.length} temas con letra de ${fuentes.totalDeTemas}):`,
 );
 for (const p of fuentes.banco.palabras) {
-  const dato = isla.datos.find((d) => d.id === `palabra-${p.id.toLowerCase()}`);
+  const dato = desempacar(isla).find((d) => d.id === `palabra-${p.id.toLowerCase()}`);
   const sueltas = variantesSinDeclarar(p, fuentes.corpus);
   const numero = dato ? String(dato.valor).padStart(3) : '  —';
   console.log(`  ${p.id} ${p.palabra.padEnd(10)} ${numero}  [${p.estado}]  formas: ${p.formas.join(', ')}`);

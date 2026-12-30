@@ -1,0 +1,26 @@
+---
+/**
+ * La fuente de un párrafo o de un dato, con nombre y enlace en lugar del código de la ficha
+ * (`D-93`, `lib/fuentes-publicas.ts`). `antes` es el rótulo ("hecho"), y va pegado con su separador.
+ */
+import { fuentesPublicas } from '../lib/fuentes-publicas.ts';
+
+interface Props {
+  fichas: string | null | undefined;
+  slug?: string;
+  antes?: string;
+  separador?: string;
+}
+
+const { fichas, slug, antes = '', separador = ' · ' } = Astro.props;
+const fuentes = fichas ? fuentesPublicas(fichas, slug) : [];
+---
+
+{antes}{antes && fuentes.length > 0 && separador}{
+  fuentes.map((f, i) => (
+    <Fragment>
+      {i > 0 && ', '}
+      {f.url ? <a href={f.url} rel="noopener">{f.nombre}</a> : f.nombre}
+    </Fragment>
+  ))
+}

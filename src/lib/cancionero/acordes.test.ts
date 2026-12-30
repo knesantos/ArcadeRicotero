@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  parsear, escribir, transportar, transportarTono, renglonDeAcordes, acordesDelTema,
+  acordesEnTexto, parsear, escribir, transportar, transportarTono, renglonDeAcordes, acordesDelTema,
 } from './acordes.ts';
 
 test('parsea las formas que trae la fuente', () => {
@@ -78,4 +78,29 @@ test('el renglon ordena por columna aunque la fuente venga desordenada', () => {
 test('la lista de acordes del tema no repite', () => {
   assert.deepEqual(acordesDelTema(['C', 'G', 'C', 'Am'], 0), ['C', 'G', 'Am']);
   assert.deepEqual(acordesDelTema(['C', 'D'], 2), ['D', 'E']);
+});
+
+test('los acordes escritos como texto se encuentran, y la letra no se confunde con uno', () => {
+  const usados = ['D', 'G', 'A', 'E5', 'Cm'];
+  const hallados = (texto: string, esLetra: boolean) =>
+    acordesEnTexto(texto, usados, esLetra)?.filter((t) => t.esAcorde).map((t) => t.texto) ?? [];
+  assert.deepEqual(hallados('D            G           RIFF', false), ['D', 'G']);
+  assert.deepEqual(hallados('Intro: [E5 Cm]', false), ['E5', 'Cm']);
+  assert.deepEqual(hallados('D                MOTIVO  1', true), ['D']);
+  assert.deepEqual(hallados('[E5 D]', true), ['E5', 'D']);
+  assert.deepEqual(hallados('A veces la noche', true), []);
+  assert.deepEqual(hallados('A BRILLAR MI AMOR', true), []);
+  assert.deepEqual(hallados('GUITARRA', false), []);
+  assert.deepEqual(hallados('D PITE ESTRIBILLO', false), []);
+  assert.deepEqual(hallados('D:   x 5 7 7 x x', false), []);
+  assert.deepEqual(hallados('E5 - A5 (4v)', false), ['E5', 'A5']);
+  assert.deepEqual(hallados('D   (RIFF A)   Riff G', false), ['D']);
+  assert.deepEqual(hallados('A||---------7-5-7-5----|X2', false), []);
+  assert.deepEqual(
+    acordesEnTexto('[Intro] Dm  A7(4)/E', ['A7', 'Dm', 'A7(4)/E'], false)!.filter((t) => t.esAcorde).map((t) => t.texto),
+    ['Dm', 'A7(4)/E'],
+  );
+  // No se pierde ni un caracter del renglon.
+  const renglon = 'Intro: [E5 Cm] (x2)';
+  assert.equal(acordesEnTexto(renglon, usados, false)!.map((t) => t.texto).join(''), renglon);
 });

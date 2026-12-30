@@ -12,6 +12,8 @@ import {
   dondeSeRetoma,
   enLaFila,
   fichasDelMenu,
+  ladoDelNumero,
+  ladosDelMenu,
   finDeNivel,
   momentoDe,
   mostrarFinDeNivel,
@@ -38,32 +40,43 @@ function ganado(nivel: Nivel) {
 
 const QUIETOS = { skayboy: QUIETO, poligirl: QUIETO };
 
-test('la fila tiene los doce niveles del banco, en orden: lo que el menú muestra (D-86)', () => {
-  assert.equal(FILA.length, 12);
+test('la fila tiene los dieciocho niveles del banco, en orden: lo que el menú muestra (D-86)', () => {
+  assert.equal(FILA.length, 18);
   assert.deepEqual(
     FILA.map((n) => numeroDelNivel(FILA, n.id)),
-    [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+    [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18],
   );
   assert.equal(numeroDelNivel(FILA, 'NIV-99'), undefined);
 });
 
 test('enLaFila nombra el nivel con su número y el total; uno no sembrado, nada', () => {
-  assert.deepEqual(enLaFila(FILA, TERCERO), { id: TERCERO.id, numero: 3, total: 12, nombre: TERCERO.nombre });
+  assert.deepEqual(enLaFila(FILA, TERCERO), { id: TERCERO.id, numero: 3, total: 18, nombre: TERCERO.nombre });
   assert.equal(enLaFila(FILA, { id: 'NIV-99', nombre: 'x' }), undefined);
   assert.equal(enLaFila(FILA.slice(0, 2), TERCERO), undefined, 'en producción solo se siembran los listos');
+});
+
+test('los lados: nueve niveles cada uno, sin huecos ni repetidos, y con pocos hay uno solo', () => {
+  assert.deepEqual(ladosDelMenu(18), [
+    { lado: 1, desde: 1, hasta: 9 },
+    { lado: 2, desde: 10, hasta: 18 },
+  ]);
+  assert.deepEqual(ladosDelMenu(4), [{ lado: 1, desde: 1, hasta: 4 }]);
+  for (const { lado, desde, hasta } of ladosDelMenu(FILA.length)) {
+    for (let n = desde; n <= hasta; n++) assert.equal(ladoDelNumero(n), lado);
+  }
 });
 
 test('las fichas: una por nivel, todas tocables, las pasadas lo dicen y la armada también (D-61 punto 2)', () => {
   const avance = conPasado(conPasado(SIN_AVANCE, PRIMERO.id), TERCERO.id);
   const fichas = fichasDelMenu(FILA, avance, SEGUNDO.id);
-  assert.equal(fichas.length, 12);
+  assert.equal(fichas.length, 18);
   assert.deepEqual(
     fichas.map((f) => [f.numero, f.pasado, f.actual]),
     [
       [1, true, false],
       [2, false, true],
       [3, true, false],
-      ...[4, 5, 6, 7, 8, 9, 10, 11, 12].map((n) => [n, false, false]),
+      ...[4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18].map((n) => [n, false, false]),
     ],
   );
   // Los nombres son los de `CNT-21`, tal cual, y nadie queda bloqueado: una ficha no tiene ningún
@@ -151,8 +164,8 @@ test('repetir arma el mismo nivel de cero', () => {
 test('la tarjeta de fin de nivel: solo ganado, nombra el pasado y el que sigue', () => {
   assert.equal(finDeNivel(crearMundo(BANCO, PRIMERO), FILA), null, 'sin ganar no hay tarjeta');
   assert.deepEqual(finDeNivel(ganado(PRIMERO), FILA), {
-    pasado: { id: PRIMERO.id, numero: 1, total: 12, nombre: PRIMERO.nombre },
-    sigue: { id: SEGUNDO.id, numero: 2, total: 12, nombre: SEGUNDO.nombre },
+    pasado: { id: PRIMERO.id, numero: 1, total: 18, nombre: PRIMERO.nombre },
+    sigue: { id: SEGUNDO.id, numero: 2, total: 18, nombre: SEGUNDO.nombre },
     ultimo: false,
   });
 });
@@ -161,7 +174,7 @@ test('en el sexto la tarjeta dice que era el último y que lo que sigue es el pr
   const fin = finDeNivel(ganado(SEXTO), FILA);
   assert.equal(fin?.ultimo, true);
   assert.equal(fin?.sigue.id, PRIMERO.id);
-  assert.equal(fin?.pasado.numero, 12);
+  assert.equal(fin?.pasado.numero, 18);
 });
 
 test('un nivel ganado que no está en lo sembrado no tiene tarjeta: no hay a dónde seguir', () => {

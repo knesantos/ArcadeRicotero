@@ -5,7 +5,13 @@
     "allowImportingTsExtensions": true,
     "noEmit": true,
     "erasableSyntaxOnly": true,
-    "verbatimModuleSyntax": true
+    "verbatimModuleSyntax": true,
+    "paths": {
+      "@taxi/*": ["./src/*"],
+      "@invaders/*": ["./src/*"],
+      "@bondi/*": ["./src/*"],
+      "@skayboy/*": ["./src/*"]
+    }
   },
   "include": [".astro/types.d.ts", "**/*"],
   "exclude": ["dist", "node_modules"]

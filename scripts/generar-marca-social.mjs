@@ -3,10 +3,11 @@
  *
  *   node scripts/generar-marca-social.mjs
  *
- * Produce tres archivos en `public/`:
+ * Produce seis archivos en `public/`:
  *
  *   · `tarjeta.png`  (1200x630) — la imagen de la tarjeta al compartir (`og:image`)
  *   · `icono-180.png` (180x180)  — el icono de pantalla de inicio
+ *   · `icono-192.png`, `icono-512.png`, `icono-recortable-512.png` — los de la app (`D-100`)
  *   · `favicon.svg`              — el icono de la pestaña
  *
  * **Las tres son la marca** (`D-82`): la FR coronada que imprime `scripts/generar-logo.py` en
@@ -64,15 +65,20 @@ async function tarjeta() {
   return `tarjeta.png ${A}x${AL}`;
 }
 
-/** El icono de pantalla de inicio: la marca redonda sobre la tinta, que iOS recorta. */
-async function icono() {
-  const lado = 180;
-  const redondo = await marca('fr-redondo.svg', lado);
+/**
+ * Los iconos de pantalla de inicio: la marca redonda sobre la tinta. El de 180 es el del iPhone,
+ * que lo recorta solo; los de 192 y 512, los de la app en Android (`D-100`). El recortable lleva
+ * la marca al 78 %, porque Android le come los bordes con la forma que quiera.
+ */
+async function icono(nombre, lado, ocupa = 1) {
+  const alto = Math.round(lado * ocupa);
+  const redondo = await marca('fr-redondo.svg', alto);
+  const borde = Math.round((lado - alto) / 2);
   await sharp({ create: { width: lado, height: lado, channels: 3, background: hex('--fondo') } })
-    .composite([{ input: redondo, left: 0, top: 0 }])
+    .composite([{ input: redondo, left: borde, top: borde }])
     .png({ compressionLevel: 9 })
-    .toFile('public/icono-180.png');
-  return `icono-180.png ${lado}x${lado}`;
+    .toFile(`public/${nombre}`);
+  return `${nombre} ${lado}x${lado}`;
 }
 
 /** La pestaña: la marca redonda en vector, tal cual sale de `generar-logo.py`. */
@@ -81,4 +87,4 @@ function favicon() {
   return 'favicon.svg';
 }
 
-for (const hecho of [await tarjeta(), await icono(), favicon()]) console.log('generado:', hecho);
+for (const hecho of [await tarjeta(), await icono('icono-180.png', 180), await icono('icono-192.png', 192), await icono('icono-512.png', 512), await icono('icono-recortable-512.png', 512, 0.78), favicon()]) console.log('generado:', hecho);

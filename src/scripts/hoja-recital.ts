@@ -29,6 +29,8 @@ export interface DatosHojaRecital {
   readonly rotuloBises: string;
   /** Cuántos temas y cuánto dura. */
   readonly cuenta: string;
+  /** La consigna con la que se armó (`D-118`), ya escrita, o nada. */
+  readonly consigna?: string;
   readonly credito: string;
   readonly sitio: string;
 }
@@ -157,7 +159,8 @@ export async function dibujarHojaRecital(datos: DatosHojaRecital): Promise<Blob 
   }
 
   // El pie: cuántos y cuánto dura, el crédito y dónde se arma.
-  ajustado(datos.cuenta, MARGEN_HOJA, plan.yPie + 24, anchoUtil, 34, ROTULADA, c.tintaPapel);
+  const cuenta = datos.consigna ? `${datos.cuenta} · ${datos.consigna}` : datos.cuenta;
+  ajustado(cuenta, MARGEN_HOJA, plan.yPie + 24, anchoUtil, 34, ROTULADA, c.tintaPapel);
   ajustado(datos.credito, MARGEN_HOJA, plan.yPie + 74, anchoUtil, 24, ROTULADA, c.tenue);
   ajustado(datos.sitio, MARGEN_HOJA, plan.yPie + 108, anchoUtil, 24, ROTULADA, c.tenue);
   ctx.restore();

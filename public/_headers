@@ -22,6 +22,14 @@
   Cache-Control: public, max-age=604800, stale-while-revalidate=86400
 /tarjeta.png
   Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+/icono-192.png
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+/icono-512.png
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+/icono-recortable-512.png
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+/manifest.webmanifest
+  Cache-Control: public, max-age=86400, stale-while-revalidate=86400
 /bestiario/*
   Cache-Control: public, max-age=86400
 

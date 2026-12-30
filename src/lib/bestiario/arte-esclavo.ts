@@ -2,7 +2,7 @@
  * El esclavo sensible y chillón (`D-73`, decimoquinta vuelta), preso en una celda de la prisión de
  * Barbazul.
  *
- * Sale de *"Preso en mi ciudad"* (*Oktubre*, 1986), la misma canción que la drácula con tacones: *"Fue un
+ * Sale de *"Preso en mi ciudad"* (*Oktubre*, 1986), la misma canción que el drácula con tacones: *"Fue un
  * esclavo sensible y chillón / y fácil para el gatillo / atrapó un beso bienhechor / con ojos al rojo
  * vivo. / Ahora ya no llora (casi ya no llora...)"*. No está en ninguna tapa: se inventa en la de su
  * disco, que es la de su recinto (`D-19`, `T-440`). **Está tallado como la gente de *Oktubre***

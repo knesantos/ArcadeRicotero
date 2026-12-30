@@ -24,7 +24,7 @@
  * segundos por tema (`scripts/en-vivo.ts`, con la rocola de `D-72`).
  */
 import Base from '../../layouts/Base.astro';
-import { REDONDOPEDIA } from '../../lib/sitio/copy.ts';
+import { BUSCADORES, REDONDOPEDIA } from '../../lib/sitio/copy.ts';
 import { EN_VIVO } from '../../lib/recital/copy.ts';
 import { fondoTapa, discosDe } from '../../lib/sitio/arte.ts';
 import { leerTemas, slugDeTitulo } from '../../lib/letra/temas.ts';
@@ -96,6 +96,8 @@ const indice = [...porAnio(setlistfm.indice).entries()];
 <Base
   titulo={`${EN_VIVO.titulo} — La Redondopedia — Fichín Ricotero`}
   descripcion={EN_VIVO.enLaPortada.resumen}
+  buscador={BUSCADORES['/redondopedia/en-vivo/']}
+  miga={EN_VIVO.titulo}
   volverA={{ href: '/redondopedia/', texto: REDONDOPEDIA.volverPortada }}
   tapas={tapasUsadas}
   discoDelPie="gulp"
@@ -103,7 +105,6 @@ const indice = [...porAnio(setlistfm.indice).entries()];
   <div class="portada-redondopedia en-vivo-portada">
     {fondoCabecera && <div class="tapa-fondo tapa-fondo--gulp-pincelada" aria-hidden="true" />}
     <h1 class="titulo-seccion">{EN_VIVO.titulo}</h1>
-    <p class="donde-estas">{EN_VIVO.dondeEstas}</p>
     <p class="bajada-portal">{EN_VIVO.bajada}</p>
     {/* Es una página larga: los tres bloques y el juego, a un toque desde arriba. */}
     <nav class="en-vivo-saltos" aria-label={EN_VIVO.saltos}>

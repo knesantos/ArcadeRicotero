@@ -1,7 +1,7 @@
 ---
 /**
  * "Último bondi a Finisterre" (`IDEA-04`, `D-94`): un plataformas de vereda sobre la letra de
- * «Gualicho». El Zumba corre cinco cuadras de noche y cada una termina colgándose del bondi.
+ * «Gualicho». El Zumba corre nueve cuadras de noche y cada una termina colgándose del bondi.
  * Antes de cada cuadra y al final, una cinemática corta cuenta la historia (`bondi/cine.ts`).
  *
  * **Los dos idiomas de `D-41`:** lo que pasa adentro del `<canvas>` es pixel (lo pinta
@@ -29,7 +29,7 @@ import Cabeza from '../../components/Cabeza.astro';
 import Caratula from '../../components/Caratula.astro';
 import PieImprenta from '../../components/PieImprenta.astro';
 import { caratulaDe, tapasConCaratula } from '../../lib/sitio/caratula.ts';
-import { PORTAL } from '../../lib/sitio/copy.ts';
+import { BUSCADORES, PORTAL } from '../../lib/sitio/copy.ts';
 import { AREA, CASETE, CINE, MARCADOR, PANTALLA_COMPLETA, PIE, PORTADA, SELLOS, TECLAS } from '../../lib/bondi/copy.ts';
 import { problemasDelBanco, type Banco } from '../../lib/bondi/niveles.ts';
 import { urlDeTema } from '../../lib/audio/rutas-de-audio.ts';
@@ -68,8 +68,8 @@ const TITULO = `${CASETE.titulo} — Fichín Ricotero`;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content={CASETE.baja} />
-    <title>{TITULO}</title>
+    <meta name="description" content={BUSCADORES['/juegos/ultimo-bondi/'].descripcion} />
+    <title>{BUSCADORES['/juegos/ultimo-bondi/'].titulo}</title>
     <Cabeza titulo={TITULO} descripcion={CASETE.baja} />
   </head>
   <body class="con-grano juego-bondi">
@@ -125,7 +125,6 @@ const TITULO = `${CASETE.titulo} — Fichín Ricotero`;
                   pasada, vereda, final). Una sola pieza de papel encima del área. */}
               <section id="tarjeta" class="bondi-tarjeta" aria-labelledby="tarjeta-titulo">
                 <h2 id="tarjeta-titulo" class="bondi-tarjeta-titulo">{PORTADA.acotacion}</h2>
-                <p class="bondi-tarjeta-linea">{PORTADA.junta}</p>
                 <div class="bondi-tarjeta-botones">
                   <button type="button" id="jugar" class="primario">{PORTADA.boton}</button>
                   {/* Aparece cuando la entrada ya se vio una vez: ahí "Jugá" va derecho a la vereda. */}

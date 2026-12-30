@@ -37,6 +37,30 @@ export function leerTramo(cabecera: string | null, largo: number): Tramo | 'afue
   return desde >= largo ? 'afuera' : { desde, hasta };
 }
 
+/** Deja pasar solo el tramo, a medida que llega: un tema de once megas no entra entero en memoria. */
+function cortar(cuerpo: ReadableStream<Uint8Array>, { desde, hasta }: Tramo): ReadableStream<Uint8Array> {
+  const lector = cuerpo.getReader();
+  let van = 0;
+  return new ReadableStream<Uint8Array>({
+    async pull(control) {
+      for (;;) {
+        const { done, value } = await lector.read();
+        if (done) return control.close();
+        const inicio = van;
+        van += value.byteLength;
+        if (van <= desde) continue;
+        control.enqueue(value.subarray(Math.max(0, desde - inicio), hasta + 1 - inicio));
+        if (van > hasta) {
+          control.close();
+          await lector.cancel();
+        }
+        return;
+      }
+    },
+    cancel: (motivo) => lector.cancel(motivo),
+  });
+}
+
 export default {
   async fetch(pedido: Request, entorno: Entorno): Promise<Response> {
     const url = new URL(pedido.url);
@@ -51,19 +75,28 @@ export default {
       return new Response(entero.body, { status: 200, headers: cabeceras });
     }
 
-    const bytes = await entero.arrayBuffer();
-    const tramo = leerTramo(rango, bytes.byteLength);
+    // El largo suele venir en la cabecera; si no, hay que tener el archivo entero para saberlo.
+    let cuerpo = entero.body;
+    let largo = Number(entero.headers.get('content-length') ?? NaN);
+    if (!Number.isInteger(largo) || cuerpo === null) {
+      const bytes = await entero.arrayBuffer();
+      largo = bytes.byteLength;
+      cuerpo = new Response(bytes).body;
+    }
+    const tramo = leerTramo(rango, largo);
     // Con `If-Range` de otra versión del archivo, va entero: pegar pedazos de dos sería ruido.
     const condicion = pedido.headers.get('if-range');
     const otraVersion = condicion !== null && condicion !== entero.headers.get('etag');
-    if (tramo === null || otraVersion) return new Response(bytes, { status: 200, headers: cabeceras });
+    if (tramo === null || otraVersion) return new Response(cuerpo, { status: 200, headers: cabeceras });
 
     cabeceras.delete('Content-Length');
     if (tramo === 'afuera') {
-      cabeceras.set('Content-Range', `bytes */${bytes.byteLength}`);
+      await cuerpo?.cancel();
+      cabeceras.set('Content-Range', `bytes */${largo}`);
       return new Response(null, { status: 416, headers: cabeceras });
     }
-    cabeceras.set('Content-Range', `bytes ${tramo.desde}-${tramo.hasta}/${bytes.byteLength}`);
-    return new Response(bytes.slice(tramo.desde, tramo.hasta + 1), { status: 206, headers: cabeceras });
+    cabeceras.set('Content-Range', `bytes ${tramo.desde}-${tramo.hasta}/${largo}`);
+    cabeceras.set('Content-Length', String(tramo.hasta - tramo.desde + 1));
+    return new Response(cuerpo && cortar(cuerpo, tramo), { status: 206, headers: cabeceras });
   },
 };

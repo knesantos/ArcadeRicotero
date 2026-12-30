@@ -3,8 +3,8 @@
 > De: hilo principal · 2026-10-18 · Depende de: `D-73` y `src/data/bestiario.json`
 > Prioridad fijada por el usuario en el chat, el 2026-10-18.
 
-Hoy tienen figura propia siete bestias: el lobo, el cordero, el perro, Luzbelito, Momo, Pierre y la
-drácula, esta última en el PR #56. Las otras 113 son ojos en lo oscuro, o el glifo del mapa en las
+Hoy tienen figura propia siete bestias: el lobo, el cordero, el perro, Luzbelito, Momo, Pierre y el
+drácula, este último en el PR #56. Las otras 113 son ojos en lo oscuro, o el glifo del mapa en las
 regiones que todavía no tienen escena. El usuario eligió **27 que pasan primero a diseño detallado**.
 
 ## Las que se pueden hacer ya: el fondo está hecho (7)

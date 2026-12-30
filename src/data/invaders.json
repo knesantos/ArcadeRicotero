@@ -1,0 +1,174 @@
+{
+  "$schema": "./_schema/invaders.schema.json",
+  "juego": "invaders",
+  "version": 1,
+  "historia": "US-13",
+  "tema": "alien-duce",
+  "suena": { "desdeSeg": 0, "hastaSeg": 193.5, "vuelve": true },
+  "tiros": { "zigzag": 1.2, "recto": 1.9, "lento": 0.85, "rafaga": 1.7, "mecido": 1 },
+  "oleadas": [
+    {
+      "tema": "alien-duce",
+      "escena": "teles",
+      "columnas": 8,
+      "arriba": 24,
+      "intervalo": 34,
+      "intervaloMin": 5,
+      "paso": 2,
+      "baja": 6,
+      "cadencia": 50,
+      "apuro": 1,
+      "maxTiros": 3,
+      "valor": 10,
+      "picada": 0,
+      "pasa": 420,
+      "filas": [
+        { "figura": "el-alien-duce", "mueve": "fila", "tira": "zigzag" },
+        { "figura": "el-gavilan", "mueve": "fila", "tira": "recto" },
+        { "figura": "porco-rex", "mueve": "fila", "tira": "lento" }
+      ]
+    },
+    {
+      "tema": "estas-frito-angelito",
+      "escena": "antenas",
+      "columnas": 8,
+      "arriba": 28,
+      "intervalo": 32,
+      "intervaloMin": 5,
+      "paso": 2,
+      "baja": 6,
+      "cadencia": 42,
+      "apuro": 1.05,
+      "maxTiros": 4,
+      "valor": 12,
+      "picada": 0,
+      "pasa": 380,
+      "filas": [
+        { "figura": "el-angelito-frito", "mueve": "fila", "tira": "lento" },
+        { "figura": "los-buitres-de-la-tele", "mueve": "fila", "tira": "zigzag" },
+        { "figura": "los-camellos-prestigiosos", "mueve": "fila", "tira": "recto" }
+      ]
+    },
+    {
+      "tema": "el-arbol-del-gran-bonete",
+      "escena": "arbol",
+      "columnas": 8,
+      "arriba": 32,
+      "intervalo": 30,
+      "intervaloMin": 4,
+      "paso": 2,
+      "baja": 7,
+      "cadencia": 36,
+      "apuro": 1.1,
+      "maxTiros": 6,
+      "valor": 15,
+      "picada": 0,
+      "pasa": 340,
+      "filas": [
+        { "figura": "el-senor-de-los-cielos", "mueve": "fila", "tira": "recto" },
+        { "figura": "el-jocker-burlon", "mueve": "fila", "tira": "zigzag" },
+        { "figura": "el-bicho-del-gran-bonete", "mueve": "fila", "tira": "lento" }
+      ]
+    },
+    {
+      "tema": "drogocop",
+      "escena": "bloques",
+      "columnas": 8,
+      "arriba": 32,
+      "intervalo": 28,
+      "intervaloMin": 4,
+      "paso": 2,
+      "baja": 7,
+      "cadencia": 34,
+      "apuro": 1.15,
+      "maxTiros": 1,
+      "valor": 18,
+      "picada": 0,
+      "pasa": 340,
+      "filas": [
+        { "figura": "drogocop:arriba", "mueve": "fila", "tira": "recto" },
+        { "figura": "drogocop", "mueve": "ola", "tira": "rafaga" },
+        { "figura": "drogocop", "mueve": "vaiven", "tira": "rafaga" }
+      ]
+    },
+    {
+      "tema": "la-pequena-novia-del-carioca",
+      "escena": "mar",
+      "columnas": 8,
+      "arriba": 36,
+      "intervalo": 26,
+      "intervaloMin": 4,
+      "paso": 2,
+      "baja": 8,
+      "cadencia": 28,
+      "apuro": 1.2,
+      "maxTiros": 6,
+      "valor": 20,
+      "picada": 0,
+      "pasa": 320,
+      "filas": [
+        { "figura": "la-pequena-novia-del-carioca:arriba", "mueve": "ola", "tira": "mecido" },
+        { "figura": "la-pequena-novia-del-carioca", "mueve": "ola", "tira": "mecido" },
+        { "figura": "la-pequena-novia-del-carioca", "mueve": "ola", "tira": "mecido" }
+      ]
+    },
+    {
+      "tema": "las-increibles-andanzas-del-capitan-buscapina-en-cybersiberia",
+      "escena": "nieve",
+      "columnas": 6,
+      "arriba": 20,
+      "intervalo": 26,
+      "intervaloMin": 4,
+      "paso": 2,
+      "baja": 6,
+      "cadencia": 26,
+      "apuro": 1.25,
+      "maxTiros": 6,
+      "valor": 22,
+      "picada": 230,
+      "pasa": 360,
+      "filas": [
+        { "figura": "super-walter", "mueve": "picada", "tira": "recto" },
+        { "figura": "el-rey-garufa", "mueve": "vaiven", "tira": "lento" },
+        { "figura": "el-capitan-buscapina", "mueve": "fila", "tira": "zigzag" },
+        { "figura": "comboman", "mueve": "ola", "tira": "zigzag" },
+        { "figura": "la-princesita-sapito", "mueve": "fila", "tira": "lento" }
+      ]
+    },
+    {
+      "tema": "gualicho",
+      "escena": "alba",
+      "columnas": 5,
+      "arriba": 36,
+      "intervalo": 20,
+      "intervaloMin": 3,
+      "paso": 2,
+      "baja": 8,
+      "cadencia": 22,
+      "apuro": 1.5,
+      "maxTiros": 6,
+      "valor": 30,
+      "picada": 120,
+      "pasa": 240,
+      "filas": [
+        { "figura": "el-zumba:arriba", "mueve": "picada", "tira": "recto" },
+        { "figura": "el-zumba", "mueve": "vaiven", "tira": "recto" },
+        { "figura": "el-zumba", "mueve": "ola", "tira": "zigzag" }
+      ]
+    }
+  ],
+  "bondi": { "valor": 200, "velocidad": 0.7, "abolla": 1 },
+  "jefe": {
+    "vida": 24,
+    "valor": 50,
+    "premio": 3000,
+    "arriba": 22,
+    "baja": 4,
+    "apuro": 1.35,
+    "tramos": [
+      { "velocidad": 0.6, "cadencia": 88, "cambia": 0, "balas": 3, "ataques": ["abanico", "rafaga"] },
+      { "velocidad": 0.9, "cadencia": 74, "cambia": 210, "balas": 3, "ataques": ["suelta", "abanico", "rafaga"] },
+      { "velocidad": 1.2, "cadencia": 58, "cambia": 150, "balas": 5, "ataques": ["abanico", "suelta", "rafaga"] }
+    ]
+  }
+}

@@ -320,12 +320,12 @@ export const BITS_POR_FICHA = 3;
 export const VERSION_REPARTO = 1;
 
 /**
- * El techo de fichas de un reparto (`ADR-06.4`, paso 5). 120 son 45 bytes y 60 caracteres
- * de carga: el conjunto más grande que este juego puede llegar a tener —los 105 temas—
+ * El techo de fichas de un reparto (`ADR-06.4`, paso 5). 160 son 60 bytes y 80 caracteres
+ * de carga: el conjunto más grande de este juego —el bestiario entero, 122 (`D-118`)—
  * entra con lugar de sobra. Existe para que una carga inventada no haga trabajar al
  * navegador de balde.
  */
-export const MAX_ITEMS_REPARTO = 120;
+export const MAX_ITEMS_REPARTO = 160;
 
 /**
  * La casilla más alta que se puede **escribir** hoy: la cuarta fila.
@@ -531,7 +531,7 @@ export function leerReparto(
   const [version, conjunto, carga] = partes as [string, string, string];
   if (version !== String(VERSION_REPARTO) && version !== String(VERSION_REPARTO_CON_FILAS)) return null;
   if (!CONJUNTO.test(conjunto)) return null;
-  // 120 fichas son 45 bytes, y 45 bytes son 60 caracteres. El largo exacto lo decide el
+  // 160 fichas son 60 bytes, y 60 bytes son 80 caracteres. El largo exacto lo decide el
   // conjunto un par de lineas mas abajo; esto solo acota lo que se mira.
   if (!/^[A-Za-z0-9_-]{1,80}$/.test(carga)) return null;
 
@@ -571,6 +571,8 @@ export function leerReparto(
      bises    lo mismo para los bises, y puede venir vacío
      l        solo con `otro`: el nombre del lugar, escrito a mano
      c        la ciudad o localidad escrita a mano: obligatoria con `descampado`, opcional con `otro`
+     k        el id de la consigna con la que se armó (`D-118`), si tenía. Los links sin `k` son
+              los de antes y abren igual; un `k` que no se conoce no rompe la lista
 
    `l` y `c` son **el único texto libre de esta forma**, y entran como los nombres de fila de
    `D-69`: lista blanca al salir y al entrar (`limpiarLugar`), y se escriben con `textContent`.
@@ -642,7 +644,11 @@ export interface RecitalDelLink {
   readonly ciudad?: string;
   readonly lista: readonly number[];
   readonly bises: readonly number[];
+  /** El id de la consigna (`D-118`). No es texto libre: la pantalla busca su frase. */
+  readonly consigna?: string;
 }
+
+const CONSIGNA_RECITAL = /^[a-z][a-z-]{0,39}$/;
 
 /** Dos caracteres por tema: 36 × 36 = 1296 lugares, y el catálogo tiene 105. */
 function indiceEnBase36(i: number): string {
@@ -683,6 +689,7 @@ export function armarLinkRecital(base: string, juego: string, r: RecitalDelLink)
   const frag = new URLSearchParams({ r: valor });
   if (r.lugar === LUGAR_OTRO) frag.set('l', nombre);
   if ((r.lugar === LUGAR_OTRO || r.lugar === LUGAR_DESCAMPADO) && ciudad) frag.set('c', ciudad);
+  if (r.consigna && CONSIGNA_RECITAL.test(r.consigna)) frag.set('k', r.consigna);
   url.hash = frag.toString();
   return url.toString();
 }
@@ -734,9 +741,13 @@ export function leerRecital(
   if (lista.length === 0 || lista.length > MAX_TEMAS_RECITAL || bises.length > MAX_BISES_RECITAL) return null;
   const todos = [...lista, ...bises];
   if (new Set(todos).size !== todos.length) return null;
-  if (lugar === LUGAR_OTRO) return ciudad ? { lugar, nombre, ciudad, lista, bises } : { lugar, nombre, lista, bises };
-  if (lugar === LUGAR_DESCAMPADO) return { lugar, ciudad, lista, bises };
-  return { lugar, lista, bises };
+  const k = frag.get('k') ?? '';
+  const extra = CONSIGNA_RECITAL.test(k) ? { consigna: k } : {};
+  if (lugar === LUGAR_OTRO) {
+    return ciudad ? { lugar, nombre, ciudad, lista, bises, ...extra } : { lugar, nombre, lista, bises, ...extra };
+  }
+  if (lugar === LUGAR_DESCAMPADO) return { lugar, ciudad, lista, bises, ...extra };
+  return { lugar, lista, bises, ...extra };
 }
 
 // =========================================================================================

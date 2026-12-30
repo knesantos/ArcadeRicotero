@@ -36,6 +36,24 @@ que el código deje de ser público, en GitHub es *Settings → Change visibilit
 
 ---
 
+### Lo que la gente bajó para jugar sin señal (`D-100`)
+
+Desde `D-100` los juegos se pueden guardar en el teléfono, y esa copia **sigue andando aunque el
+sitio ya no responda**. Si el reclamo pide que tampoco quede ahí, antes de borrar el proyecto hay que
+publicar un `sw.js` que la borre, y dejarlo un tiempo: cada teléfono lo toma la próxima vez que abre
+el sitio con señal. Es este archivo, en `public/sw.js`, sacando `sinConexion()` de `astro.config.mjs`:
+
+```js
+self.addEventListener('install', () => self.skipWaiting());
+self.addEventListener('activate', (e) =>
+  e.waitUntil(caches.delete('fichin-sin-conexion').then(() => self.registration.unregister())));
+```
+
+Si el reclamo es sobre una sola cosa, no hace falta nada de esto: al sacar el archivo y publicar, la
+copia se actualiza sola la próxima vez que se abre con señal.
+
+---
+
 ## 2. Si el reclamo es sobre una sola cosa
 
 No siempre hace falta bajar todo. Según qué sea:

@@ -3,7 +3,7 @@
   // son gratis y sin tope. Solo `/suena/…`, el audio que toca un `<audio>`, pasa por el Worker
   // (ver `src/cloudflare/audio.ts`). Lo que no existe da 404 sin despertarlo.
   "$schema": "https://unpkg.com/wrangler/config-schema.json",
-  "name": "fichin-ricotero",
+  "name": "fichin-ricotero-prueba",
   "main": "./src/cloudflare/audio.ts",
   "compatibility_date": "2026-12-19",
   "workers_dev": true,

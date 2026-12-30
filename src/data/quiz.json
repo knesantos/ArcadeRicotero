@@ -2,7 +2,7 @@
   "contrato": "CTR-02",
   "contratoVersion": 1,
   "juego": "quiz",
-  "actualizado": "2026-11-20",
+  "actualizado": "2026-12-23",
   "items": [
     {
       "id": "QZ-001",
@@ -1212,7 +1212,7 @@
       "us": ["US-01"],
       "categoria": "mitologia",
       "dificultad": "facil",
-      "enunciado": "En los recitales, ¿cómo le dice la gente a las banderas?",
+      "enunciado": "En los recitales, ¿cómo les dice la gente a las banderas?",
       "opciones": [
         { "texto": "Trapos", "correcta": true },
         { "texto": "Lienzos", "correcta": false },
@@ -1343,6 +1343,2274 @@
       "sensibleA": [],
       "estado": "listo",
       "notaInterna": "Nuevo en el ciclo 20 por REV-22: reemplaza a QZ-064 en historia dificil. RES-05 lo da verificado. La explicacion dice «ultimos recitales fuera del pais» y no «ultimos recitales», que es la reconciliacion que pide RES-05 con Cordoba 2001 (QZ-054, que no se nombra)."
+    },
+    {
+      "id": "QZ-067",
+      "us": ["US-01"],
+      "categoria": "historia",
+      "dificultad": "facil",
+      "enunciado": "¿Cuál de estas cosas no hicieron nunca los Redondos, ni llenando canchas?",
+      "opciones": [
+        { "texto": "Salir a tocar por televisión", "correcta": true },
+        { "texto": "Grabar un disco en vivo", "correcta": false },
+        { "texto": "Salir a tocar a otro país", "correcta": false },
+        { "texto": "Filmar un videoclip", "correcta": false }
+      ],
+      "explicacion": "Crecieron sin tocar en televisión y sin publicitar los recitales. Igual, la gente se enteraba.",
+      "fuentes": ["RES-07"],
+      "esLeyenda": false,
+      "sensibleA": [],
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+    },
+    {
+      "id": "QZ-068",
+      "us": ["US-01"],
+      "categoria": "historia",
+      "dificultad": "facil",
+      "enunciado": "Después de la separación, el Indio armó otra banda. ¿Cuál?",
+      "opciones": [
+        { "texto": "Los Fundamentalistas", "correcta": true },
+        { "texto": "Los Fakires", "correcta": false },
+        { "texto": "Los Decoradores", "correcta": false },
+        { "texto": "Los Piojos", "correcta": false }
+      ],
+      "explicacion": "El nombre entero es Los Fundamentalistas del Aire Acondicionado, y arrancaron en 2004. Skay armó la suya, y en Los Decoradores tocaron varios de los otros.",
+      "fuentes": ["RES-47"],
+      "esLeyenda": false,
+      "sensibleA": [],
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+    },
+    {
+      "id": "QZ-069",
+      "us": ["US-01"],
+      "categoria": "historia",
+      "dificultad": "facil",
+      "enunciado": "La formación que duró hasta el final tenía cinco músicos. ¿Qué instrumento no era de ninguno?",
+      "opciones": [
+        { "texto": "El violín", "correcta": true },
+        { "texto": "El saxo", "correcta": false },
+        { "texto": "El bajo", "correcta": false },
+        { "texto": "La batería", "correcta": false }
+      ],
+      "explicacion": "El Indio cantaba y los otros cuatro se repartían cuerdas, parches y viento. Así fue desde 1987 hasta el último recital.",
+      "fuentes": ["RES-05"],
+      "esLeyenda": false,
+      "sensibleA": [],
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+    },
+    {
+      "id": "QZ-070",
+      "us": ["US-01"],
+      "categoria": "historia",
+      "dificultad": "facil",
+      "enunciado": "¿Qué anunció la banda en noviembre de 2001?",
+      "opciones": [
+        { "texto": "Que se separaba", "correcta": true },
+        { "texto": "Que cambiaba de cantante", "correcta": false },
+        { "texto": "Que se iba a vivir a Europa", "correcta": false },
+        { "texto": "Que cambiaba de nombre", "correcta": false }
+      ],
+      "explicacion": "Se separaba. El último recital había sido en agosto, y nadie lo presentó como una despedida. En diciembre quedó una fecha en Santa Fe con las entradas impresas.",
+      "fuentes": ["RES-05", "RES-307"],
+      "esLeyenda": false,
+      "sensibleA": [],
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+    },
+    {
+      "id": "QZ-071",
+      "us": ["US-01"],
+      "categoria": "historia",
+      "dificultad": "facil",
+      "enunciado": "En abril de 2000 llenaron dos noches el Monumental. ¿De qué club es esa cancha?",
+      "opciones": [
+        { "texto": "River", "correcta": true },
+        { "texto": "Boca", "correcta": false },
+        { "texto": "San Lorenzo", "correcta": false },
+        { "texto": "Racing", "correcta": false }
+      ],
+      "explicacion": "Fueron unas 70.000 personas por noche, según la cifra más firme: el pico de convocatoria de la banda.",
+      "fuentes": ["RES-309", "RES-05"],
+      "esLeyenda": false,
+      "sensibleA": [],
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+    },
+    {
+      "id": "QZ-072",
+      "us": ["US-01"],
+      "categoria": "historia",
+      "dificultad": "facil",
+      "enunciado": "¿Cuál de estos es el apodo de uno de los músicos de la banda?",
+      "opciones": [
+        { "texto": "Semilla", "correcta": true },
+        { "texto": "Raíz", "correcta": false },
+        { "texto": "Maceta", "correcta": false },
+        { "texto": "Tallo", "correcta": false }
+      ],
+      "explicacion": "Entró en 1982 y tocó en todos los discos de estudio, del primero al último.",
+      "fuentes": ["RES-337", "RES-05"],
+      "esLeyenda": false,
+      "sensibleA": [],
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+    },
+    {
+      "id": "QZ-073",
+      "us": ["US-01"],
+      "categoria": "historia",
+      "dificultad": "facil",
+      "enunciado": "¿Cuál de estos músicos nunca fue de los Redondos?",
+      "opciones": [
+        { "texto": "Charly García", "correcta": true },
+        { "texto": "Walter Sidotti", "correcta": false },
+        { "texto": "Sergio Dawi", "correcta": false },
+        { "texto": "Skay Beilinson", "correcta": false }
+      ],
+      "explicacion": "Los otros tres estuvieron en la formación que se armó en 1987 y no cambió hasta 2001. Un batero, un saxofonista y un guitarrista.",
+      "fuentes": ["RES-05"],
+      "esLeyenda": false,
+      "sensibleA": [],
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+    },
+    {
+      "id": "QZ-074",
+      "us": ["US-01"],
+      "categoria": "historia",
+      "dificultad": "facil",
+      "enunciado": "En los noventa la banda ya no entraba en los teatros. ¿Dónde pasó a tocar?",
+      "opciones": [
+        { "texto": "En canchas de fútbol", "correcta": true },
+        { "texto": "En playas de Brasil", "correcta": false },
+        { "texto": "En plazas de toros", "correcta": false },
+        { "texto": "En estaciones de tren", "correcta": false }
+      ],
+      "explicacion": "Primero Huracán, en 1993, y en 2000 la más grande de todas. Habían empezado en los setenta, en un teatro de su ciudad.",
+      "fuentes": ["RES-05", "RES-309", "RES-310"],
+      "esLeyenda": false,
+      "sensibleA": [],
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+    },
+    {
+      "id": "QZ-075",
+      "us": ["US-01"],
+      "categoria": "historia",
+      "dificultad": "facil",
+      "enunciado": "¿Quién era la voz de los Redondos?",
+      "opciones": [
+        { "texto": "El Indio Solari", "correcta": true },
+        { "texto": "Skay Beilinson", "correcta": false },
+        { "texto": "Sergio Dawi", "correcta": false },
+        { "texto": "Willy Crook", "correcta": false }
+      ],
+      "explicacion": "Se llamaba Carlos Alberto. Además de cantar, escribía las letras, y casi todo el catálogo lleva su firma al lado de la de Skay.",
+      "fuentes": ["RES-05"],
+      "esLeyenda": false,
+      "sensibleA": [],
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+    },
+    {
+      "id": "QZ-076",
+      "us": ["US-01"],
+      "categoria": "historia",
+      "dificultad": "facil",
+      "enunciado": "Sergio Dawi entró a la banda en 1987 y se quedó hasta el final. ¿Qué tocaba?",
+      "opciones": [
+        { "texto": "El saxo", "correcta": true },
+        { "texto": "La trompeta", "correcta": false },
+        { "texto": "El violín", "correcta": false },
+        { "texto": "El acordeón", "correcta": false }
+      ],
+      "explicacion": "También tocó la armónica y el piano. Venía de Dosaxos2, un dúo que tocó en la noche inaugural del Parakultural, y ahí lo vieron Skay y Poli.",
+      "fuentes": ["RES-319", "RES-05"],
+      "esLeyenda": false,
+      "sensibleA": [],
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+    },
+    {
+      "id": "QZ-077",
+      "us": ["US-01"],
+      "categoria": "discos",
+      "dificultad": "facil",
+      "enunciado": "¿Qué hacía Rocambole para la banda?",
+      "opciones": [
+        { "texto": "Las tapas y los afiches", "correcta": true },
+        { "texto": "El sonido en vivo", "correcta": false },
+        { "texto": "La venta de entradas", "correcta": false },
+        { "texto": "Los coros y los arreglos", "correcta": false }
+      ],
+      "explicacion": "También los videos y las escenografías. Decía que no ilustraba la música: era una parte más del mensaje.",
+      "fuentes": ["RES-06"],
+      "esLeyenda": false,
+      "sensibleA": [],
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+    },
+    {
+      "id": "QZ-078",
+      "us": ["US-01"],
+      "categoria": "discos",
+      "dificultad": "facil",
+      "enunciado": "Uno de estos discos es de otra banda. ¿Cuál?",
+      "opciones": [
+        { "texto": "Canción animal", "correcta": true },
+        { "texto": "Luzbelito", "correcta": false },
+        { "texto": "Momo Sampler", "correcta": false },
+        { "texto": "Gulp!", "correcta": false }
+      ],
+      "explicacion": "Es de Soda Stereo, de 1990. Los otros tres son de la banda, y entre el más viejo y el más nuevo hay quince años.",
+      "fuentes": ["RES-02"],
+      "esLeyenda": false,
+      "sensibleA": [],
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+    },
+    {
+      "id": "QZ-079",
+      "us": ["US-01"],
+      "categoria": "discos",
+      "dificultad": "facil",
+      "enunciado": "El segundo disco lleva el nombre de un mes, escrito con K. ¿Qué mes?",
+      "opciones": [
+        { "texto": "Octubre", "correcta": true },
+        { "texto": "Diciembre", "correcta": false },
+        { "texto": "Marzo", "correcta": false },
+        { "texto": "Agosto", "correcta": false }
+      ],
+      "explicacion": "Salió en 1986, un año después del primero. El primer tema también lleva el mes, pero con C: «Fuegos de octubre».",
+      "fuentes": ["RES-02", "RES-06"],
+      "esLeyenda": false,
+      "sensibleA": [],
+      "disco": "oktubre",
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+    },
+    {
+      "id": "QZ-080",
+      "us": ["US-01"],
+      "categoria": "discos",
+      "dificultad": "facil",
+      "enunciado": "La tapa del disco de 1986 es negra y de otro color, bien fuerte. ¿Cuál?",
+      "opciones": [
+        { "texto": "Rojo", "correcta": true },
+        { "texto": "Verde", "correcta": false },
+        { "texto": "Amarillo", "correcta": false },
+        { "texto": "Violeta", "correcta": false }
+      ],
+      "explicacion": "Rocambole contó que primero iba a llevar esos dos colores y nada más. Después le sumó el gris.",
+      "fuentes": ["RES-37"],
+      "esLeyenda": false,
+      "sensibleA": ["tapa"],
+      "disco": "oktubre",
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+    },
+    {
+      "id": "QZ-081",
+      "us": ["US-01"],
+      "categoria": "discos",
+      "dificultad": "facil",
+      "enunciado": "Uno de estos discos no existe. ¿Cuál?",
+      "opciones": [
+        { "texto": "El perro y la polenta", "correcta": true },
+        { "texto": "La mosca y la sopa", "correcta": false },
+        { "texto": "Momo Sampler", "correcta": false },
+        { "texto": "Lobo suelto, cordero atado", "correcta": false }
+      ],
+      "explicacion": "Los otros tres están en cualquier batea. Bichos y comida, eso sí, en los títulos de la banda sobran.",
+      "fuentes": ["RES-02"],
+      "esLeyenda": false,
+      "sensibleA": [],
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+    },
+    {
+      "id": "QZ-082",
+      "us": ["US-01"],
+      "categoria": "discos",
+      "dificultad": "facil",
+      "enunciado": "Un disco de 1991 tiene en el título una sopa y un bicho. ¿Qué bicho?",
+      "opciones": [
+        { "texto": "Una mosca", "correcta": true },
+        { "texto": "Una cucaracha", "correcta": false },
+        { "texto": "Una araña", "correcta": false },
+        { "texto": "Un grillo", "correcta": false }
+      ],
+      "explicacion": "Es el disco de «Tarea fina» y de «Un poco de amor francés». Rocambole contó que le puso a la tapa cerdos, peces y un gato momificado.",
+      "fuentes": ["RES-20", "RES-22"],
+      "esLeyenda": false,
+      "sensibleA": [],
+      "disco": "la-mosca-y-la-sopa",
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+    },
+    {
+      "id": "QZ-083",
+      "us": ["US-01"],
+      "categoria": "discos",
+      "dificultad": "facil",
+      "enunciado": "«¡Bang! ¡Bang!…» ¿Cómo sigue el título del disco de 1989?",
+      "opciones": [
+        { "texto": "Estás liquidado", "correcta": true },
+        { "texto": "Estás perdonado", "correcta": false },
+        { "texto": "Estás despedido", "correcta": false },
+        { "texto": "Estás invitado", "correcta": false }
+      ],
+      "explicacion": "Nueve temas y menos de treinta y tres minutos: de lo más corto que grabó la banda. Ahí están «Ropa sucia» y «Un Pacman en el Savoy».",
+      "fuentes": ["RES-20", "RES-102"],
+      "esLeyenda": false,
+      "sensibleA": [],
+      "disco": "bang-bang-estas-liquidado",
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+    },
+    {
+      "id": "QZ-084",
+      "us": ["US-01"],
+      "categoria": "discos",
+      "dificultad": "facil",
+      "enunciado": "El disco de 1998 se llama «Último bondi a…». ¿Adónde va?",
+      "opciones": [
+        { "texto": "Finisterre", "correcta": true },
+        { "texto": "Constitución", "correcta": false },
+        { "texto": "Liniers", "correcta": false },
+        { "texto": "Ushuaia", "correcta": false }
+      ],
+      "explicacion": "Es un cabo de Galicia, y el nombre quiere decir el fin de la tierra. En la tapa el bondi terminó siendo una nave.",
+      "fuentes": ["RES-02", "RES-22"],
+      "esLeyenda": false,
+      "sensibleA": [],
+      "disco": "ultimo-bondi-a-finisterre",
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+    },
+    {
+      "id": "QZ-085",
+      "us": ["US-01"],
+      "categoria": "discos",
+      "dificultad": "facil",
+      "enunciado": "«Momo Sampler», de 2000, lleva el nombre del rey Momo. ¿De qué fiesta es rey?",
+      "opciones": [
+        { "texto": "El carnaval", "correcta": true },
+        { "texto": "La Navidad", "correcta": false },
+        { "texto": "La vendimia", "correcta": false },
+        { "texto": "El Año Nuevo", "correcta": false }
+      ],
+      "explicacion": "Por eso tres de sus temas son murgas desde el título: la de los renegados, la de la virgencita y «Murga purga».",
+      "fuentes": ["RES-20"],
+      "esLeyenda": false,
+      "sensibleA": [],
+      "disco": "momo-sampler",
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+    },
+    {
+      "id": "QZ-086",
+      "us": ["US-01"],
+      "categoria": "discos",
+      "dificultad": "facil",
+      "enunciado": "El disco de 1988 se llama «Un baión para el ojo idiota». ¿Qué es un baión?",
+      "opciones": [
+        { "texto": "Un ritmo de Brasil", "correcta": true },
+        { "texto": "Un colirio", "correcta": false },
+        { "texto": "Un anteojo de sol", "correcta": false },
+        { "texto": "Un pez de río", "correcta": false }
+      ],
+      "explicacion": "Es música para bailar, del nordeste, con acordeón y triángulo. El ojo idiota es otra cosa: buscalo en la tapa.",
+      "fuentes": ["RES-20"],
+      "esLeyenda": false,
+      "sensibleA": [],
+      "disco": "un-baion-para-el-ojo-idiota",
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+    },
+    {
+      "id": "QZ-087",
+      "us": ["US-01"],
+      "categoria": "discos",
+      "dificultad": "facil",
+      "enunciado": "El primer disco, de 1985, se llama como un ruido de historieta. ¿Cuál?",
+      "opciones": [
+        { "texto": "Gulp!", "correcta": true },
+        { "texto": "¡Crash!", "correcta": false },
+        { "texto": "¡Splash!", "correcta": false },
+        { "texto": "¡Boing!", "correcta": false }
+      ],
+      "explicacion": "Es el ruido de tragar algo de golpe. El de 1989 también tiene ruido de historieta, pero de tiros.",
+      "fuentes": ["RES-02"],
+      "esLeyenda": false,
+      "sensibleA": [],
+      "disco": "gulp",
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+    },
+    {
+      "id": "QZ-088",
+      "us": ["US-01"],
+      "categoria": "letras",
+      "dificultad": "facil",
+      "enunciado": "«Violencia es…», canta el Indio en un tema de 1989. ¿Cómo sigue?",
+      "opciones": [
+        { "texto": "Mentir", "correcta": true },
+        { "texto": "Pelear", "correcta": false },
+        { "texto": "Callar", "correcta": false },
+        { "texto": "Gritar", "correcta": false }
+      ],
+      "explicacion": "Lo suelta después de una fila de imágenes duras: tropa riendo en la calle, carreteras valladas, una tierra que es una herida.",
+      "fuentes": ["RES-20"],
+      "esLeyenda": false,
+      "sensibleA": ["letra"],
+      "disco": "bang-bang-estas-liquidado",
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+    },
+    {
+      "id": "QZ-089",
+      "us": ["US-01"],
+      "categoria": "letras",
+      "dificultad": "facil",
+      "enunciado": "¿Cómo es el verso de «Ropa sucia»?",
+      "opciones": [
+        { "texto": "Vivir solo cuesta vida", "correcta": true },
+        { "texto": "Vivir solo cuesta plata", "correcta": false },
+        { "texto": "Vivir solo cuesta tiempo", "correcta": false },
+        { "texto": "Vivir solo cuesta coraje", "correcta": false }
+      ],
+      "explicacion": "El tema es de 1989, y en la misma letra hay tangos fatales y dientes clavados en el cuello.",
+      "fuentes": ["RES-20", "RES-48"],
+      "esLeyenda": false,
+      "sensibleA": ["letra"],
+      "disco": "bang-bang-estas-liquidado",
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+    },
+    {
+      "id": "QZ-090",
+      "us": ["US-01"],
+      "categoria": "letras",
+      "dificultad": "facil",
+      "enunciado": "«El futuro llegó…» ¿Cómo sigue el verso?",
+      "opciones": [
+        { "texto": "Hace rato", "correcta": true },
+        { "texto": "Sin avisar", "correcta": false },
+        { "texto": "Muy temprano", "correcta": false },
+        { "texto": "Por correo", "correcta": false }
+      ],
+      "explicacion": "Es de 1988. Un poco más adelante remata: «llegó como vos no lo esperabas».",
+      "fuentes": ["RES-20"],
+      "esLeyenda": false,
+      "sensibleA": ["letra"],
+      "disco": "un-baion-para-el-ojo-idiota",
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+    },
+    {
+      "id": "QZ-091",
+      "us": ["US-01"],
+      "categoria": "letras",
+      "dificultad": "facil",
+      "enunciado": "«Banderas en tu…, yo quiero verlas». ¿Dónde están las banderas?",
+      "opciones": [
+        { "texto": "En el corazón", "correcta": true },
+        { "texto": "En la ventana", "correcta": false },
+        { "texto": "En la mochila", "correcta": false },
+        { "texto": "En la terraza", "correcta": false }
+      ],
+      "explicacion": "Después dice de qué color son: rojas, negras y de lienzo blanco. Es de un tema de 1996.",
+      "fuentes": ["RES-20"],
+      "esLeyenda": false,
+      "sensibleA": ["letra"],
+      "disco": "luzbelito",
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+    },
+    {
+      "id": "QZ-092",
+      "us": ["US-01"],
+      "categoria": "letras",
+      "dificultad": "facil",
+      "enunciado": "¿A qué invita el Indio a su amor en «La bestia pop»?",
+      "opciones": [
+        { "texto": "A brillar", "correcta": true },
+        { "texto": "A bailar", "correcta": false },
+        { "texto": "A dormir", "correcta": false },
+        { "texto": "A volar", "correcta": false }
+      ],
+      "explicacion": "Lo canta en el primer disco, de 1985. Es de los coros que la gente se sabe aunque no tenga ningún disco.",
+      "fuentes": ["RES-20", "RES-08"],
+      "esLeyenda": false,
+      "sensibleA": ["letra"],
+      "disco": "gulp",
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+    },
+    {
+      "id": "QZ-093",
+      "us": ["US-01"],
+      "categoria": "letras",
+      "dificultad": "facil",
+      "enunciado": "«Si esta cárcel sigue así, todo preso es…» ¿Qué?",
+      "opciones": [
+        { "texto": "Político", "correcta": true },
+        { "texto": "Inocente", "correcta": false },
+        { "texto": "Culpable", "correcta": false },
+        { "texto": "Poeta", "correcta": false }
+      ],
+      "explicacion": "Y enseguida viene «reos de la sociedad». El tema es de 1988.",
+      "fuentes": ["RES-20"],
+      "esLeyenda": false,
+      "sensibleA": ["letra"],
+      "disco": "un-baion-para-el-ojo-idiota",
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+    },
+    {
+      "id": "QZ-094",
+      "us": ["US-01"],
+      "categoria": "letras",
+      "dificultad": "facil",
+      "enunciado": "En «Ji ji ji» piden dos cosas: que no mires y que no prendas algo. ¿Qué?",
+      "opciones": [
+        { "texto": "La luz", "correcta": true },
+        { "texto": "La radio", "correcta": false },
+        { "texto": "El motor", "correcta": false },
+        { "texto": "El fuego", "correcta": false }
+      ],
+      "explicacion": "El motivo viene en la línea siguiente: «la imagen te desfiguró».",
+      "fuentes": ["RES-20"],
+      "esLeyenda": false,
+      "sensibleA": ["letra"],
+      "disco": "oktubre",
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+    },
+    {
+      "id": "QZ-095",
+      "us": ["US-01"],
+      "categoria": "letras",
+      "dificultad": "facil",
+      "enunciado": "«Un ángel para tu…» ¿Cómo termina el título de este tema de 1993?",
+      "opciones": [
+        { "texto": "Soledad", "correcta": true },
+        { "texto": "Ventana", "correcta": false },
+        { "texto": "Memoria", "correcta": false },
+        { "texto": "Heladera", "correcta": false }
+      ],
+      "explicacion": "Según las listas que juntó la gente, es de los temas con los que más abrían los recitales.",
+      "fuentes": ["RES-20", "RES-303"],
+      "esLeyenda": false,
+      "sensibleA": [],
+      "disco": "lobo-suelto",
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+    },
+    {
+      "id": "QZ-096",
+      "us": ["US-01"],
+      "categoria": "letras",
+      "dificultad": "facil",
+      "enunciado": "«El lujo es…», dice ella en «Un poco de amor francés». ¿Qué es?",
+      "opciones": [
+        { "texto": "Vulgaridad", "correcta": true },
+        { "texto": "Necesidad", "correcta": false },
+        { "texto": "Felicidad", "correcta": false },
+        { "texto": "Mala suerte", "correcta": false }
+      ],
+      "explicacion": "«Dijo, y me conquistó». El tema es de 1991 y arranca con una tipa rapaz.",
+      "fuentes": ["RES-20"],
+      "esLeyenda": false,
+      "sensibleA": ["letra"],
+      "disco": "la-mosca-y-la-sopa",
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+    },
+    {
+      "id": "QZ-097",
+      "us": ["US-01"],
+      "categoria": "letras",
+      "dificultad": "facil",
+      "enunciado": "Un tema de 1988 tiene una vaca sola que mira el cielo justo a tiempo. ¿De dónde es?",
+      "opciones": [
+        { "texto": "De Cuba", "correcta": true },
+        { "texto": "De Suiza", "correcta": false },
+        { "texto": "De Holanda", "correcta": false },
+        { "texto": "De la India", "correcta": false }
+      ],
+      "explicacion": "Es «Aquella solitaria vaca cubana». La vaca rumia el silbido del viento, y la civilización la amaba.",
+      "fuentes": ["RES-20"],
+      "esLeyenda": false,
+      "sensibleA": ["letra"],
+      "disco": "un-baion-para-el-ojo-idiota",
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+    },
+    {
+      "id": "QZ-098",
+      "us": ["US-01"],
+      "categoria": "letras",
+      "dificultad": "facil",
+      "enunciado": "Hay un pibe que nunca se rendía y tuvo un palacete por un par de días. ¿De dónde era?",
+      "opciones": [
+        { "texto": "De los astilleros", "correcta": true },
+        { "texto": "De los tablones", "correcta": false },
+        { "texto": "De la estación", "correcta": false },
+        { "texto": "Del frigorífico", "correcta": false }
+      ],
+      "explicacion": "Es un tema de 1991. El pibe rapiñaba montado a los contenedores y tenía una guitarra roja.",
+      "fuentes": ["RES-20"],
+      "esLeyenda": false,
+      "sensibleA": ["letra"],
+      "disco": "la-mosca-y-la-sopa",
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+    },
+    {
+      "id": "QZ-099",
+      "us": ["US-01"],
+      "categoria": "mitologia",
+      "dificultad": "facil",
+      "enunciado": "¿Cómo se le dice a la gente que sigue a la banda?",
+      "opciones": [
+        { "texto": "Ricoteros", "correcta": true },
+        { "texto": "Redondeles", "correcta": false },
+        { "texto": "Patricios", "correcta": false },
+        { "texto": "Indianos", "correcta": false }
+      ],
+      "explicacion": "Es algo más que escuchar los discos: hay un idioma, una ropa y una manera de ir a los recitales. Acá se entra igual.",
+      "fuentes": ["RES-07"],
+      "esLeyenda": false,
+      "sensibleA": [],
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+    },
+    {
+      "id": "QZ-100",
+      "us": ["US-01"],
+      "categoria": "mitologia",
+      "dificultad": "facil",
+      "enunciado": "Luzbelito, el del disco de 1996, viene de Luzbel. ¿Quién es Luzbel?",
+      "opciones": [
+        { "texto": "El diablo", "correcta": true },
+        { "texto": "Un santo", "correcta": false },
+        { "texto": "Un payaso", "correcta": false },
+        { "texto": "Un pirata", "correcta": false }
+      ],
+      "explicacion": "Es uno de sus nombres viejos, y el diminutivo lo hace peor. El disco abre con él, y con la risa que le da.",
+      "fuentes": ["RES-20", "RES-168"],
+      "esLeyenda": false,
+      "sensibleA": [],
+      "disco": "luzbelito",
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+    },
+    {
+      "id": "QZ-101",
+      "us": ["US-01"],
+      "categoria": "mitologia",
+      "dificultad": "facil",
+      "enunciado": "En «Preso en mi ciudad» aparece un drácula. ¿Qué lleva puesto?",
+      "opciones": [
+        { "texto": "Tacones", "correcta": true },
+        { "texto": "Ojotas", "correcta": false },
+        { "texto": "Anteojos", "correcta": false },
+        { "texto": "Un casco", "correcta": false }
+      ],
+      "explicacion": "La letra le pone encima «el gran estilo siniestro». Está en el disco de 1986.",
+      "fuentes": ["RES-20"],
+      "esLeyenda": false,
+      "sensibleA": ["letra"],
+      "disco": "oktubre",
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+    },
+    {
+      "id": "QZ-102",
+      "us": ["US-01"],
+      "categoria": "mitologia",
+      "dificultad": "facil",
+      "enunciado": "Se cuenta que un recital del Indio hizo saltar unos aparatos, de tanto que saltaba la gente. ¿Qué miden?",
+      "opciones": [
+        { "texto": "Temblores", "correcta": true },
+        { "texto": "La lluvia", "correcta": false },
+        { "texto": "La presión", "correcta": false },
+        { "texto": "El viento", "correcta": false }
+      ],
+      "explicacion": "Dicen que los sismógrafos acusaron el salto. No apareció nunca un registro que lo pruebe…",
+      "fuentes": ["RES-159"],
+      "esLeyenda": true,
+      "rotuloLeyenda": "Circula entre la gente. No hay registro que lo confirme.",
+      "sensibleA": [],
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+    },
+    {
+      "id": "QZ-103",
+      "us": ["US-01"],
+      "categoria": "mitologia",
+      "dificultad": "facil",
+      "enunciado": "Buscapina es un remedio, y también un personaje de la banda. ¿Qué grado tiene?",
+      "opciones": [
+        { "texto": "Capitán", "correcta": true },
+        { "texto": "Sargento", "correcta": false },
+        { "texto": "Almirante", "correcta": false },
+        { "texto": "Coronel", "correcta": false }
+      ],
+      "explicacion": "Sus andanzas transcurren en Cybersiberia. Es del disco de 1998, y tuvo videoclip.",
+      "fuentes": ["RES-20", "RES-22"],
+      "esLeyenda": false,
+      "sensibleA": [],
+      "disco": "ultimo-bondi-a-finisterre",
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+    },
+    {
+      "id": "QZ-104",
+      "us": ["US-01"],
+      "categoria": "mitologia",
+      "dificultad": "facil",
+      "enunciado": "Al gordo Pierre le dicen «el vitricida». ¿Qué rompió?",
+      "opciones": [
+        { "texto": "Un vidrio", "correcta": true },
+        { "texto": "Un parlante", "correcta": false },
+        { "texto": "Una guitarra", "correcta": false },
+        { "texto": "Un récord", "correcta": false }
+      ],
+      "explicacion": "La letra lo cuenta en cuatro cosas: se ríe, tose, raja y rompe. Está en el disco de 1985.",
+      "fuentes": ["RES-20"],
+      "esLeyenda": false,
+      "sensibleA": ["letra"],
+      "disco": "gulp",
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+    },
+    {
+      "id": "QZ-105",
+      "us": ["US-01"],
+      "categoria": "mitologia",
+      "dificultad": "facil",
+      "enunciado": "En un tema de 1989, nuestro amo juega a ser otra cosa. ¿Qué?",
+      "opciones": [
+        { "texto": "El esclavo", "correcta": true },
+        { "texto": "El mendigo", "correcta": false },
+        { "texto": "El soldado", "correcta": false },
+        { "texto": "El bufón", "correcta": false }
+      ],
+      "explicacion": "«Nuestro amo juega al esclavo, de esta tierra que es una herida, que se abre todos los días».",
+      "fuentes": ["RES-20"],
+      "esLeyenda": false,
+      "sensibleA": ["letra"],
+      "disco": "bang-bang-estas-liquidado",
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+    },
+    {
+      "id": "QZ-106",
+      "us": ["US-01"],
+      "categoria": "mitologia",
+      "dificultad": "facil",
+      "enunciado": "En un tema de 1991 hay un taxi que viene y va, y tu sombra va detrás. ¿Cómo se llama?",
+      "opciones": [
+        { "texto": "Toxi-Taxi", "correcta": true },
+        { "texto": "Radio Taxi", "correcta": false },
+        { "texto": "Taxi Boy", "correcta": false },
+        { "texto": "Taxi Driver", "correcta": false }
+      ],
+      "explicacion": "Con ese tema abre el disco. En la letra pregunta dónde está la fiera más fiera.",
+      "fuentes": ["RES-20"],
+      "esLeyenda": false,
+      "sensibleA": ["letra"],
+      "disco": "la-mosca-y-la-sopa",
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+    },
+    {
+      "id": "QZ-107",
+      "us": ["US-01"],
+      "categoria": "historia",
+      "dificultad": "media",
+      "enunciado": "¿Qué tocaba Semilla, que estuvo en la banda desde 1982?",
+      "opciones": [
+        { "texto": "El bajo", "correcta": true },
+        { "texto": "La batería", "correcta": false },
+        { "texto": "El saxo", "correcta": false },
+        { "texto": "Los teclados", "correcta": false }
+      ],
+      "explicacion": "Está en todos los discos de estudio. También dibujó las letras de la tapa del doble de 1993.",
+      "fuentes": ["RES-337", "RES-36"],
+      "esLeyenda": false,
+      "sensibleA": [],
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+    },
+    {
+      "id": "QZ-108",
+      "us": ["US-01"],
+      "categoria": "historia",
+      "dificultad": "media",
+      "enunciado": "¿Quién fue el baterista desde 1987 hasta el final?",
+      "opciones": [
+        { "texto": "Walter Sidotti", "correcta": true },
+        { "texto": "Piojo Ábalos", "correcta": false },
+        { "texto": "Pepe Fenton", "correcta": false },
+        { "texto": "Sergio Dawi", "correcta": false }
+      ],
+      "explicacion": "Entró en 1987, el mismo año que Sergio Dawi. Con ellos dos quedó armada la formación que no se movió más.",
+      "fuentes": ["RES-318", "RES-05"],
+      "esLeyenda": false,
+      "sensibleA": [],
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+    },
+    {
+      "id": "QZ-109",
+      "us": ["US-01"],
+      "categoria": "historia",
+      "dificultad": "media",
+      "enunciado": "En abril de 2001 la banda tocó dos noches en el Estadio Centenario. ¿En qué país queda?",
+      "opciones": [
+        { "texto": "Uruguay", "correcta": true },
+        { "texto": "Chile", "correcta": false },
+        { "texto": "Brasil", "correcta": false },
+        { "texto": "Paraguay", "correcta": false }
+      ],
+      "explicacion": "Fue la última salida del país. En agosto fue el último recital, y en noviembre se separaron.",
+      "fuentes": ["RES-05"],
+      "esLeyenda": false,
+      "sensibleA": [],
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+    },
+    {
+      "id": "QZ-110",
+      "us": ["US-01"],
+      "categoria": "historia",
+      "dificultad": "media",
+      "enunciado": "¿Cómo se llama la banda de Skay desde 2012?",
+      "opciones": [
+        { "texto": "Los Fakires", "correcta": true },
+        { "texto": "Los Decoradores", "correcta": false },
+        { "texto": "Los Seguidores", "correcta": false },
+        { "texto": "Los Sargazos", "correcta": false }
+      ],
+      "explicacion": "Antes se había llamado Skay y los Seguidores de la Diosa Kali. El primer disco con el nombre nuevo es de 2013.",
+      "fuentes": ["RES-47"],
+      "esLeyenda": false,
+      "sensibleA": [],
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+    },
+    {
+      "id": "QZ-111",
+      "us": ["US-01"],
+      "categoria": "historia",
+      "dificultad": "media",
+      "enunciado": "¿Quién tocó el saxo en los dos primeros discos?",
+      "opciones": [
+        { "texto": "Willy Crook", "correcta": true },
+        { "texto": "Sergio Dawi", "correcta": false },
+        { "texto": "Roberto Pettinato", "correcta": false },
+        { "texto": "Daniel Melero", "correcta": false }
+      ],
+      "explicacion": "Se fue en 1987 para la última gira de Los Abuelos de la Nada. Después armó los Funky Torinos.",
+      "fuentes": ["RES-320"],
+      "esLeyenda": false,
+      "sensibleA": [],
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+    },
+    {
+      "id": "QZ-112",
+      "us": ["US-01"],
+      "categoria": "historia",
+      "dificultad": "media",
+      "enunciado": "En los ochenta, Enrique Symns subía al escenario en los recitales. ¿A hacer qué?",
+      "opciones": [
+        { "texto": "A decir monólogos", "correcta": true },
+        { "texto": "A tocar el piano", "correcta": false },
+        { "texto": "A pintar telones", "correcta": false },
+        { "texto": "A sortear entradas", "correcta": false }
+      ],
+      "explicacion": "Era periodista y había fundado la revista Cerdos & Peces. El Indio contó que una noche la gente se le puso brava, porque quería rock.",
+      "fuentes": ["RES-325"],
+      "esLeyenda": false,
+      "sensibleA": [],
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+    },
+    {
+      "id": "QZ-113",
+      "us": ["US-01"],
+      "categoria": "historia",
+      "dificultad": "media",
+      "enunciado": "En enero de 1978 hicieron su primera gira al interior. ¿A qué provincia?",
+      "opciones": [
+        { "texto": "A Salta", "correcta": true },
+        { "texto": "A Mendoza", "correcta": false },
+        { "texto": "A Misiones", "correcta": false },
+        { "texto": "A Neuquén", "correcta": false }
+      ],
+      "explicacion": "Habían debutado dos meses antes y no tenían disco. El primero iba a tardar siete años más.",
+      "fuentes": ["RES-05"],
+      "esLeyenda": false,
+      "sensibleA": [],
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+    },
+    {
+      "id": "QZ-114",
+      "us": ["US-01"],
+      "categoria": "historia",
+      "dificultad": "media",
+      "enunciado": "En agosto de 1997, un intendente prohibió dos recitales de la banda. ¿En qué ciudad?",
+      "opciones": [
+        { "texto": "Olavarría", "correcta": true },
+        { "texto": "Junín", "correcta": false },
+        { "texto": "Bahía Blanca", "correcta": false },
+        { "texto": "Pergamino", "correcta": false }
+      ],
+      "explicacion": "Para contestarle dieron la única conferencia de prensa televisada de su historia. El recital se hizo en otra ciudad, dos meses después.",
+      "fuentes": ["RES-308"],
+      "esLeyenda": false,
+      "sensibleA": [],
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+    },
+    {
+      "id": "QZ-115",
+      "us": ["US-01"],
+      "categoria": "historia",
+      "dificultad": "media",
+      "enunciado": "En diciembre de 1998 estrenaron un disco entero en una cancha. ¿En cuál?",
+      "opciones": [
+        { "texto": "Racing", "correcta": true },
+        { "texto": "Vélez", "correcta": false },
+        { "texto": "Ferro", "correcta": false },
+        { "texto": "Independiente", "correcta": false }
+      ],
+      "explicacion": "Dos noches, unas 50.000 personas en cada una. La crónica cuenta que la cancha se prendió recién con los temas viejos.",
+      "fuentes": ["RES-310"],
+      "esLeyenda": false,
+      "sensibleA": [],
+      "disco": "ultimo-bondi-a-finisterre",
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+    },
+    {
+      "id": "QZ-116",
+      "us": ["US-01"],
+      "categoria": "discos",
+      "dificultad": "media",
+      "enunciado": "La banda editó un solo disco en vivo, en 1992. ¿Cómo se llama?",
+      "opciones": [
+        { "texto": "En directo", "correcta": true },
+        { "texto": "Misa abierta", "correcta": false },
+        { "texto": "Rock en Obras", "correcta": false },
+        { "texto": "Noche de circo", "correcta": false }
+      ],
+      "explicacion": "Junta pedazos de dos recitales, uno de 1989 y otro de 1991. Salió con dos tapas distintas.",
+      "fuentes": ["RES-333"],
+      "esLeyenda": false,
+      "sensibleA": [],
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+    },
+    {
+      "id": "QZ-117",
+      "us": ["US-01"],
+      "categoria": "discos",
+      "dificultad": "media",
+      "enunciado": "Se cuenta que el CD de «Momo Sampler» traía algo que se podía sacar. ¿Qué?",
+      "opciones": [
+        { "texto": "Un medallón de metal", "correcta": true },
+        { "texto": "Una máscara de papel", "correcta": false },
+        { "texto": "Un naipe marcado", "correcta": false },
+        { "texto": "Un silbato de murga", "correcta": false }
+      ],
+      "explicacion": "Tenía una cara gritando y lo diseñó Rocambole. La gente le dice el escapulario.",
+      "fuentes": ["RES-334", "RES-06"],
+      "esLeyenda": true,
+      "rotuloLeyenda": "Lo cuenta la gente que tiene el disco. No está comprobado con la edición en la mano.",
+      "sensibleA": [],
+      "disco": "momo-sampler",
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+    },
+    {
+      "id": "QZ-118",
+      "us": ["US-01"],
+      "categoria": "discos",
+      "dificultad": "media",
+      "enunciado": "El Indio contó que Rocambole le sumó al arte del disco de 1986 un edificio en llamas. ¿Cuál?",
+      "opciones": [
+        { "texto": "La Catedral de La Plata", "correcta": true },
+        { "texto": "El Congreso de la Nación", "correcta": false },
+        { "texto": "El Kremlin de Moscú", "correcta": false },
+        { "texto": "El Teatro Colón", "correcta": false }
+      ],
+      "explicacion": "La idea de las banderas fue del Indio. La iglesia la puso Rocambole, y al Indio le encantó.",
+      "fuentes": ["RES-21", "RES-06"],
+      "esLeyenda": false,
+      "testimonio": {
+        "quien": "Indio Solari",
+        "obra": "Recuerdos que mienten un poco",
+        "ubicacion": "p. 224",
+        "afirmacion": "Cuenta que le pasó a Rocambole la idea de las banderas y que él agregó la multitud y la Catedral de La Plata en llamas."
+      },
+      "sensibleA": ["tapa"],
+      "disco": "oktubre",
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23). Pasa de hecho a testimonio: lo sostiene el libro, y RES-21 no da para más."
+    },
+    {
+      "id": "QZ-119",
+      "us": ["US-01"],
+      "categoria": "discos",
+      "dificultad": "media",
+      "enunciado": "Según el Indio, la tapa del disco de 1986 sale de unas imágenes que siempre había admirado. ¿De dónde eran?",
+      "opciones": [
+        { "texto": "De la Unión Soviética", "correcta": true },
+        { "texto": "De la China de Mao", "correcta": false },
+        { "texto": "De la Cuba de Fidel", "correcta": false },
+        { "texto": "Del México de Zapata", "correcta": false }
+      ],
+      "explicacion": "De ahí las banderas. Se las propuso a Rocambole, que le agregó la multitud.",
+      "fuentes": ["RES-21", "RES-06"],
+      "esLeyenda": false,
+      "testimonio": {
+        "quien": "Indio Solari",
+        "obra": "Recuerdos que mienten un poco",
+        "ubicacion": "p. 224",
+        "afirmacion": "Cuenta que siempre fue admirador de la imaginería soviética y que de ahí salió el concepto estético de Oktubre."
+      },
+      "sensibleA": ["tapa"],
+      "disco": "oktubre",
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23). Pasa de hecho a testimonio: lo sostiene el libro, y RES-21 no da para más."
+    },
+    {
+      "id": "QZ-120",
+      "us": ["US-01"],
+      "categoria": "discos",
+      "dificultad": "media",
+      "enunciado": "¿Cuál de estos temas no está en La mosca y la sopa?",
+      "opciones": [
+        { "texto": "Masacre en el puticlub", "correcta": true },
+        { "texto": "Salando las heridas", "correcta": false },
+        { "texto": "Fusilados por la cruz roja", "correcta": false },
+        { "texto": "Nueva Roma", "correcta": false }
+      ],
+      "explicacion": "Es de 1988: abre Un baión para el ojo idiota. Los otros tres son del disco de 1991.",
+      "fuentes": ["RES-20"],
+      "esLeyenda": false,
+      "sensibleA": [],
+      "disco": "un-baion-para-el-ojo-idiota",
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+    },
+    {
+      "id": "QZ-121",
+      "us": ["US-01"],
+      "categoria": "discos",
+      "dificultad": "media",
+      "enunciado": "¿Cuál de estos temas es del disco de 1998, el que tiene una nave en la tapa?",
+      "opciones": [
+        { "texto": "Gualicho", "correcta": true },
+        { "texto": "Botija rapado", "correcta": false },
+        { "texto": "Rato molhado", "correcta": false },
+        { "texto": "Gran Lady", "correcta": false }
+      ],
+      "explicacion": "Es la pista 4. «Botija rapado» y «Gran Lady» son del doble de 1993, y «Rato molhado» cierra el de 2000.",
+      "fuentes": ["RES-20"],
+      "esLeyenda": false,
+      "sensibleA": [],
+      "disco": "ultimo-bondi-a-finisterre",
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+    },
+    {
+      "id": "QZ-122",
+      "us": ["US-01"],
+      "categoria": "discos",
+      "dificultad": "media",
+      "enunciado": "Tres de estos discos son del Indio solista y uno es de Skay. ¿Cuál es el de Skay?",
+      "opciones": [
+        { "texto": "Talismán", "correcta": true },
+        { "texto": "El tesoro de los inocentes", "correcta": false },
+        { "texto": "El perfume de la tempestad", "correcta": false },
+        { "texto": "Pajaritos, bravos muchachitos", "correcta": false }
+      ],
+      "explicacion": "Es de 2004, el segundo que sacó. El primero había sido A través del mar de los sargazos.",
+      "fuentes": ["RES-424", "RES-47"],
+      "esLeyenda": false,
+      "sensibleA": [],
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+    },
+    {
+      "id": "QZ-123",
+      "us": ["US-01"],
+      "categoria": "letras",
+      "dificultad": "media",
+      "enunciado": "En «Vencedores vencidos», ¿quién escribe en la pared del que canta?",
+      "opciones": [
+        { "texto": "La tribu de su calle", "correcta": true },
+        { "texto": "El mudo con su voz", "correcta": false },
+        { "texto": "La novia de al lado", "correcta": false },
+        { "texto": "El perro del vecino", "correcta": false }
+      ],
+      "explicacion": "«Me voy corriendo a ver qué escribe en mi pared la tribu de mi calle». Sobre el final, la tribu se vuelve banda.",
+      "fuentes": ["RES-20"],
+      "esLeyenda": false,
+      "sensibleA": ["letra"],
+      "disco": "un-baion-para-el-ojo-idiota",
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+    },
+    {
+      "id": "QZ-124",
+      "us": ["US-01"],
+      "categoria": "letras",
+      "dificultad": "media",
+      "enunciado": "Según «El pibe de los astilleros», ¿a quiénes aman las minitas?",
+      "opciones": [
+        { "texto": "A los payasos", "correcta": true },
+        { "texto": "A los marineros", "correcta": false },
+        { "texto": "A los guitarristas", "correcta": false },
+        { "texto": "A los toreros", "correcta": false }
+      ],
+      "explicacion": "Y a la pasta del campeón, dice enseguida. El pibe les hacía promesas imprudentes y después se aburría.",
+      "fuentes": ["RES-20"],
+      "esLeyenda": false,
+      "sensibleA": ["letra"],
+      "disco": "la-mosca-y-la-sopa",
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+    },
+    {
+      "id": "QZ-125",
+      "us": ["US-01"],
+      "categoria": "letras",
+      "dificultad": "media",
+      "enunciado": "«Ángel de la soledad y de la…» ¿Cómo sigue?",
+      "opciones": [
+        { "texto": "Desolación", "correcta": true },
+        { "texto": "Ilusión", "correcta": false },
+        { "texto": "Tentación", "correcta": false },
+        { "texto": "Perdición", "correcta": false }
+      ],
+      "explicacion": "La que viene después es «preso de tu ilusión, vas a bailar». Dos rimas al hilo, y es fácil cruzarlas.",
+      "fuentes": ["RES-20"],
+      "esLeyenda": false,
+      "sensibleA": ["letra"],
+      "disco": "lobo-suelto",
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+    },
+    {
+      "id": "QZ-126",
+      "us": ["US-01"],
+      "categoria": "letras",
+      "dificultad": "media",
+      "enunciado": "«Yo voy en trenes, no tengo dónde ir. Algo me late y no es…» ¿Qué?",
+      "opciones": [
+        { "texto": "Mi corazón", "correcta": true },
+        { "texto": "Mi reloj", "correcta": false },
+        { "texto": "El vagón", "correcta": false },
+        { "texto": "Mi cabeza", "correcta": false }
+      ],
+      "explicacion": "Es de 1988, del tema que cierra el disco. No aclara qué es lo que late.",
+      "fuentes": ["RES-20"],
+      "esLeyenda": false,
+      "sensibleA": ["letra"],
+      "disco": "un-baion-para-el-ojo-idiota",
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+    },
+    {
+      "id": "QZ-127",
+      "us": ["US-01"],
+      "categoria": "letras",
+      "dificultad": "media",
+      "enunciado": "«Cuando la noche es más oscura…» ¿Qué pasa?",
+      "opciones": [
+        { "texto": "Se viene el día", "correcta": true },
+        { "texto": "Se apaga la radio", "correcta": false },
+        { "texto": "Se duerme el barrio", "correcta": false },
+        { "texto": "Se larga la lluvia", "correcta": false }
+      ],
+      "explicacion": "Se viene el día en tu corazón. En ese mismo tema trepa un monito y mea un diablo que no hace espuma.",
+      "fuentes": ["RES-20"],
+      "esLeyenda": false,
+      "sensibleA": ["letra"],
+      "disco": "luzbelito",
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+    },
+    {
+      "id": "QZ-128",
+      "us": ["US-01"],
+      "categoria": "letras",
+      "dificultad": "media",
+      "enunciado": "En «Ji ji ji», ¿con qué compara a los chicos del film?",
+      "opciones": [
+        { "texto": "Con bombas pequeñitas", "correcta": true },
+        { "texto": "Con perros callejeros", "correcta": false },
+        { "texto": "Con muñecos rotos", "correcta": false },
+        { "texto": "Con flores de plástico", "correcta": false }
+      ],
+      "explicacion": "«Esos chicos son como bombas pequeñitas». La letra habla como si estuviera mirando una película: hay film, hay imagen y hay montaje final.",
+      "fuentes": ["RES-20"],
+      "esLeyenda": false,
+      "sensibleA": ["letra"],
+      "disco": "oktubre",
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+    },
+    {
+      "id": "QZ-129",
+      "us": ["US-01"],
+      "categoria": "letras",
+      "dificultad": "media",
+      "enunciado": "«Yo no me caí del cielo», canta en un tema de 1985. ¿De dónde se cayó?",
+      "opciones": [
+        { "texto": "De un bar muy triste", "correcta": true },
+        { "texto": "De un tren de carga", "correcta": false },
+        { "texto": "De una cama ajena", "correcta": false },
+        { "texto": "De un balcón sin flores", "correcta": false }
+      ],
+      "explicacion": "Está en el primer disco. En el mismo tema avisa que hay mucho vino malicioso y poco del mejor.",
+      "fuentes": ["RES-20"],
+      "esLeyenda": false,
+      "sensibleA": ["letra"],
+      "disco": "gulp",
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+    },
+    {
+      "id": "QZ-130",
+      "us": ["US-01"],
+      "categoria": "letras",
+      "dificultad": "media",
+      "enunciado": "«Fijate de qué lado de la mecha te encontrás». ¿De qué tema es?",
+      "opciones": [
+        { "texto": "Queso ruso", "correcta": true },
+        { "texto": "Tarea fina", "correcta": false },
+        { "texto": "Blues de la artillería", "correcta": false },
+        { "texto": "Salando las heridas", "correcta": false }
+      ],
+      "explicacion": "Es el que cierra el disco de 1991. También pasa por ahí el electro de Elvis, rematado.",
+      "fuentes": ["RES-20"],
+      "esLeyenda": false,
+      "sensibleA": ["letra"],
+      "disco": "la-mosca-y-la-sopa",
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+    },
+    {
+      "id": "QZ-131",
+      "us": ["US-01"],
+      "categoria": "mitologia",
+      "dificultad": "media",
+      "enunciado": "En «Noticias de ayer» hay unas monjas revolucionarias. ¿De qué color son?",
+      "opciones": [
+        { "texto": "Verdes", "correcta": true },
+        { "texto": "Rojas", "correcta": false },
+        { "texto": "Violetas", "correcta": false },
+        { "texto": "Azules", "correcta": false }
+      ],
+      "explicacion": "Son «para gran consumo», dice la letra. Salen entre atracos bien iluminados y bandas derviches.",
+      "fuentes": ["RES-20"],
+      "esLeyenda": false,
+      "sensibleA": ["letra"],
+      "disco": "un-baion-para-el-ojo-idiota",
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+    },
+    {
+      "id": "QZ-132",
+      "us": ["US-01"],
+      "categoria": "mitologia",
+      "dificultad": "media",
+      "enunciado": "En las andanzas del Capitán Buscapina hay una princesita que se transforma. ¿En qué?",
+      "opciones": [
+        { "texto": "En sapito", "correcta": true },
+        { "texto": "En gatito", "correcta": false },
+        { "texto": "En muñeca", "correcta": false },
+        { "texto": "En lechuza", "correcta": false }
+      ],
+      "explicacion": "El cuento al revés. El Rey Garufa se queda solo y vaga con el corazón entre las manos.",
+      "fuentes": ["RES-20"],
+      "esLeyenda": false,
+      "sensibleA": ["letra"],
+      "disco": "ultimo-bondi-a-finisterre",
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+    },
+    {
+      "id": "QZ-133",
+      "us": ["US-01"],
+      "categoria": "mitologia",
+      "dificultad": "media",
+      "enunciado": "«Lavi-rap» nombra a Mister Ed, que era de una serie de televisión. ¿Qué era?",
+      "opciones": [
+        { "texto": "Un caballo que hablaba", "correcta": true },
+        { "texto": "Un robot mayordomo", "correcta": false },
+        { "texto": "Un perro detective", "correcta": false },
+        { "texto": "Un mono astronauta", "correcta": false }
+      ],
+      "explicacion": "Era una serie de los sesenta. En el tema anda sin red, con el Morta y con Huesito.",
+      "fuentes": ["RES-20"],
+      "esLeyenda": false,
+      "sensibleA": ["letra"],
+      "disco": "cordero-atado",
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+    },
+    {
+      "id": "QZ-134",
+      "us": ["US-01"],
+      "categoria": "mitologia",
+      "dificultad": "media",
+      "enunciado": "Dicen que el primer monologuista de la banda salía a escena disfrazado y en andas. ¿De qué?",
+      "opciones": [
+        { "texto": "De momia", "correcta": true },
+        { "texto": "De obispo", "correcta": false },
+        { "texto": "De gorila", "correcta": false },
+        { "texto": "De astronauta", "correcta": false }
+      ],
+      "explicacion": "Era Sergio Martínez, el Mufercho. Lo cargaban hasta el escenario con música tenebrosa, según cuentan.",
+      "fuentes": ["RES-324"],
+      "esLeyenda": true,
+      "rotuloLeyenda": "Lo cuenta la gente. Que fue el primer monologuista sí está documentado.",
+      "sensibleA": [],
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+    },
+    {
+      "id": "QZ-135",
+      "us": ["US-01"],
+      "categoria": "mitologia",
+      "dificultad": "media",
+      "enunciado": "Se cuenta que una banda de metal grabó «Vencedores vencidos» y que el Indio tocó con la musculosa de ellos. ¿Quiénes?",
+      "opciones": [
+        { "texto": "Hermética", "correcta": true },
+        { "texto": "Rata Blanca", "correcta": false },
+        { "texto": "V8", "correcta": false },
+        { "texto": "Almafuerte", "correcta": false }
+      ],
+      "explicacion": "Dicen que fue en Obras, en diciembre de 1990, y que les agradeció la versión antes de «Ropa sucia».",
+      "fuentes": ["RES-334"],
+      "esLeyenda": true,
+      "rotuloLeyenda": "Lo cuenta una página de fans. No lo cotejamos con otra fuente.",
+      "sensibleA": [],
+      "disco": "un-baion-para-el-ojo-idiota",
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23). Pasa de hecho a leyenda, que es lo que dice RES-334."
+    },
+    {
+      "id": "QZ-136",
+      "us": ["US-01"],
+      "categoria": "mitologia",
+      "dificultad": "media",
+      "enunciado": "En «Blues de la artillería» le cantan al as de un club. ¿De qué club?",
+      "opciones": [
+        { "texto": "El Club París", "correcta": true },
+        { "texto": "El Club Savoy", "correcta": false },
+        { "texto": "El Club Social", "correcta": false },
+        { "texto": "El Club Tortoni", "correcta": false }
+      ],
+      "explicacion": "«Lo tuyo no es el rock», le dicen. Le cierran los bares por donde va y todo lo suyo entra en una valija.",
+      "fuentes": ["RES-20"],
+      "esLeyenda": false,
+      "sensibleA": ["letra"],
+      "disco": "la-mosca-y-la-sopa",
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+    },
+    {
+      "id": "QZ-137",
+      "us": ["US-01"],
+      "categoria": "mitologia",
+      "dificultad": "media",
+      "enunciado": "La receta de los buñuelos del debut era de una ecónoma, y de ahí salió el nombre. ¿Quién era?",
+      "opciones": [
+        { "texto": "Patricia Rey", "correcta": true },
+        { "texto": "Petrona Rey", "correcta": false },
+        { "texto": "Rosa Redondo", "correcta": false },
+        { "texto": "Blanca Ricota", "correcta": false }
+      ],
+      "explicacion": "Le cambiaron una letra y quedó Patricio. Los buñuelos se repartieron en 1977, la noche del debut.",
+      "fuentes": ["RES-05"],
+      "esLeyenda": false,
+      "sensibleA": [],
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+    },
+    {
+      "id": "QZ-138",
+      "us": ["US-01"],
+      "categoria": "mitologia",
+      "dificultad": "media",
+      "enunciado": "En un tema de 1993, la hija de un trabajador volvió a Madrid. ¿De qué trabaja el padre?",
+      "opciones": [
+        { "texto": "De fletero", "correcta": true },
+        { "texto": "De herrero", "correcta": false },
+        { "texto": "De panadero", "correcta": false },
+        { "texto": "De carnicero", "correcta": false }
+      ],
+      "explicacion": "El que canta se quedó con un par de cartas en el buzón, sin valor para abrirlas, comiendo sopa de almejas.",
+      "fuentes": ["RES-20"],
+      "esLeyenda": false,
+      "sensibleA": ["letra"],
+      "disco": "lobo-suelto",
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+    },
+    {
+      "id": "QZ-139",
+      "us": ["US-01"],
+      "categoria": "mitologia",
+      "dificultad": "media",
+      "enunciado": "En un tema de 1998, alguien se cuelga del bondi, rajando del amor. ¿Quién?",
+      "opciones": [
+        { "texto": "El Zumba", "correcta": true },
+        { "texto": "El Morta", "correcta": false },
+        { "texto": "El Limón", "correcta": false },
+        { "texto": "El Garufa", "correcta": false }
+      ],
+      "explicacion": "Se va «detrás de un beso nuevo». El Indio lo vuelve a nombrar en el disco siguiente.",
+      "fuentes": ["RES-20", "RES-21"],
+      "esLeyenda": false,
+      "sensibleA": ["letra"],
+      "disco": "ultimo-bondi-a-finisterre",
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+    },
+    {
+      "id": "QZ-140",
+      "us": ["US-01"],
+      "categoria": "mitologia",
+      "dificultad": "media",
+      "enunciado": "El Alien Duce es «el pequeño gran matón». ¿De dónde?",
+      "opciones": [
+        { "texto": "De la Internet", "correcta": true },
+        { "texto": "De la Luna", "correcta": false },
+        { "texto": "Del barrio", "correcta": false },
+        { "texto": "De la aduana", "correcta": false }
+      ],
+      "explicacion": "La letra es de 1998, cuando muy poca gente tenía conexión. El tipo dice desde la tele que no quiere estar en la tele.",
+      "fuentes": ["RES-20"],
+      "esLeyenda": false,
+      "sensibleA": ["letra"],
+      "disco": "ultimo-bondi-a-finisterre",
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+    },
+    {
+      "id": "QZ-141",
+      "us": ["US-01"],
+      "categoria": "mitologia",
+      "dificultad": "media",
+      "enunciado": "El primer disco abre con Barbazul, que no es un invento del Indio. ¿De dónde viene?",
+      "opciones": [
+        { "texto": "De un cuento de Perrault", "correcta": true },
+        { "texto": "De una ópera de Verdi", "correcta": false },
+        { "texto": "De un tango de Discépolo", "correcta": false },
+        { "texto": "De un film de Disney", "correcta": false }
+      ],
+      "explicacion": "Es el marido que mata a sus mujeres y les prohíbe abrir una puerta. Del mismo autor es Caperucita.",
+      "fuentes": ["RES-21", "RES-20"],
+      "esLeyenda": false,
+      "sensibleA": [],
+      "disco": "gulp",
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+    },
+    {
+      "id": "QZ-142",
+      "us": ["US-01"],
+      "categoria": "historia",
+      "dificultad": "dificil",
+      "enunciado": "El 21 de septiembre de 1982 la banda tocó sin el Indio en un festival. ¿Por qué no fue?",
+      "opciones": [
+        { "texto": "Porque se tocaba de día", "correcta": true },
+        { "texto": "Porque estaba en Brasil", "correcta": false },
+        { "texto": "Porque perdió el micro", "correcta": false },
+        { "texto": "Porque no le pagaban", "correcta": false }
+      ],
+      "explicacion": "La banda lo votó, él votó en contra y no fue. En enero de ese año había aceptado por única vez, en Pan Caliente.",
+      "fuentes": ["RES-313", "RES-312"],
+      "esLeyenda": false,
+      "sensibleA": [],
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+    },
+    {
+      "id": "QZ-143",
+      "us": ["US-01"],
+      "categoria": "historia",
+      "dificultad": "dificil",
+      "enunciado": "Antes de los Redondos, Skay tocaba el bajo en una banda de versiones en inglés. ¿Cuál?",
+      "opciones": [
+        { "texto": "Diplodocum Red & Brown", "correcta": true },
+        { "texto": "Pappo's Blues", "correcta": false },
+        { "texto": "Vox Dei", "correcta": false },
+        { "texto": "Hurlingham Reggae Band", "correcta": false }
+      ],
+      "explicacion": "Fue a fines de los sesenta, en La Plata. En un recital de esa banda, en 1969, conoció a Poli.",
+      "fuentes": ["RES-336"],
+      "esLeyenda": false,
+      "sensibleA": [],
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+    },
+    {
+      "id": "QZ-144",
+      "us": ["US-01"],
+      "categoria": "historia",
+      "dificultad": "dificil",
+      "enunciado": "Antes de los Redondos, el Indio les escribía letras a Dulcemembriyo. ¿Quién tocaba ahí?",
+      "opciones": [
+        { "texto": "Federico Moura", "correcta": true },
+        { "texto": "Gustavo Cerati", "correcta": false },
+        { "texto": "Miguel Abuelo", "correcta": false },
+        { "texto": "Andrés Calamaro", "correcta": false }
+      ],
+      "explicacion": "También estaba Daniel Sbarra. Los dos terminaron en Virus, unos años después.",
+      "fuentes": ["RES-336"],
+      "esLeyenda": false,
+      "sensibleA": [],
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+    },
+    {
+      "id": "QZ-145",
+      "us": ["US-01"],
+      "categoria": "historia",
+      "dificultad": "dificil",
+      "enunciado": "El Indio recordó el micro del primer viaje a Salta. ¿Qué apodo le habían puesto?",
+      "opciones": [
+        { "texto": "El ex preso imaginario", "correcta": true },
+        { "texto": "El sultán ambulante", "correcta": false },
+        { "texto": "La ballena blanca", "correcta": false },
+        { "texto": "El último colectivo", "correcta": false }
+      ],
+      "explicacion": "Iban varios que habían estado presos de verdad. El viaje lo pagó Rocambole, que les debía plata por unos buzos.",
+      "fuentes": ["RES-21"],
+      "esLeyenda": false,
+      "testimonio": {
+        "quien": "Indio Solari",
+        "obra": "Recuerdos que mienten un poco",
+        "ubicacion": "p. 144",
+        "afirmacion": "Cuenta que al micro en el que viajaron a Salta le decían «El ex preso imaginario», porque llevaba a varios que habían estado presos."
+      },
+      "sensibleA": [],
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+    },
+    {
+      "id": "QZ-146",
+      "us": ["US-01"],
+      "categoria": "historia",
+      "dificultad": "dificil",
+      "enunciado": "El Indio contó que la madre quería ponerle otro nombre. ¿Cuál?",
+      "opciones": [
+        { "texto": "Norman Alberto", "correcta": true },
+        { "texto": "Jorge Omar", "correcta": false },
+        { "texto": "Leonardo Carlos", "correcta": false },
+        { "texto": "Patricio Alberto", "correcta": false }
+      ],
+      "explicacion": "El padre fue al Registro Civil, le dijo a todo que sí y volvió con un Carlos Alberto.",
+      "fuentes": ["RES-21"],
+      "esLeyenda": false,
+      "testimonio": {
+        "quien": "Indio Solari",
+        "obra": "Recuerdos que mienten un poco",
+        "ubicacion": "p. 13",
+        "afirmacion": "Cuenta que la madre quería llamarlo Norman Alberto y que el padre, en el Registro Civil, lo anotó como Carlos Alberto."
+      },
+      "sensibleA": [],
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+    },
+    {
+      "id": "QZ-147",
+      "us": ["US-01"],
+      "categoria": "historia",
+      "dificultad": "dificil",
+      "enunciado": "Al que repartía los primeros discos le decían el Arácnido. ¿Qué hacía en los ensayos, según el Indio?",
+      "opciones": [
+        { "texto": "Soltaba bichos", "correcta": true },
+        { "texto": "Se colgaba del techo", "correcta": false },
+        { "texto": "Tejía bufandas", "correcta": false },
+        { "texto": "Dormía en el bombo", "correcta": false }
+      ],
+      "explicacion": "Los llevaba en un frasco. Se llamaba Osvaldo, era amigo de Skay y salía a vender los discos en una caja de pizza.",
+      "fuentes": ["RES-21"],
+      "esLeyenda": false,
+      "testimonio": {
+        "quien": "Indio Solari",
+        "obra": "Recuerdos que mienten un poco",
+        "ubicacion": "p. 223",
+        "afirmacion": "Cuenta que a Osvaldo le decían El Arácnido porque llevaba bichos en un frasco y los largaba en la sala de ensayo para molestar."
+      },
+      "sensibleA": [],
+      "disco": "gulp",
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+    },
+    {
+      "id": "QZ-148",
+      "us": ["US-01"],
+      "categoria": "historia",
+      "dificultad": "dificil",
+      "enunciado": "El Indio contó que fue de los primeros en pedirles un autógrafo a unos chicos. ¿A quiénes?",
+      "opciones": [
+        { "texto": "A los hijos de Spinetta", "correcta": true },
+        { "texto": "A los sobrinos de Pappo", "correcta": false },
+        { "texto": "A los hijos de Charly", "correcta": false },
+        { "texto": "A los nietos de Pugliese", "correcta": false }
+      ],
+      "explicacion": "Todavía eran pibes y se hacían llamar Pechugo. Andaban por el estudio en 1989.",
+      "fuentes": ["RES-21"],
+      "esLeyenda": false,
+      "testimonio": {
+        "quien": "Indio Solari",
+        "obra": "Recuerdos que mienten un poco",
+        "ubicacion": "p. 283",
+        "afirmacion": "Cuenta que debe haber sido de los primeros en pedirles un autógrafo a los hijos de Spinetta, que se hacían llamar Pechugo."
+      },
+      "sensibleA": [],
+      "disco": "bang-bang-estas-liquidado",
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+    },
+    {
+      "id": "QZ-149",
+      "us": ["US-01"],
+      "categoria": "historia",
+      "dificultad": "dificil",
+      "enunciado": "Según el Indio, un guitarrista cayó a un ensayo y le sacó la guitarra a Skay. ¿Quién?",
+      "opciones": [
+        { "texto": "Pappo", "correcta": true },
+        { "texto": "Botafogo", "correcta": false },
+        { "texto": "Ricardo Mollo", "correcta": false },
+        { "texto": "David Lebón", "correcta": false }
+      ],
+      "explicacion": "Fue en la sala de la calle Treinta y Tres Orientales. Se puso a tocar con palanca y al Indio le pareció una muy buena demostración.",
+      "fuentes": ["RES-21"],
+      "esLeyenda": false,
+      "testimonio": {
+        "quien": "Indio Solari",
+        "obra": "Recuerdos que mienten un poco",
+        "ubicacion": "p. 281",
+        "afirmacion": "Recuerda que Pappo cayó un día a la sala de Treinta y Tres Orientales, le arrebató la guitarra a Skay y se puso a tocar."
+      },
+      "sensibleA": [],
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+    },
+    {
+      "id": "QZ-150",
+      "us": ["US-01"],
+      "categoria": "discos",
+      "dificultad": "dificil",
+      "enunciado": "El Indio contó que para modernizar el sonido de Oktubre llamaron a un tecladista. ¿A quién?",
+      "opciones": [
+        { "texto": "Daniel Melero", "correcta": true },
+        { "texto": "Lito Vitale", "correcta": false },
+        { "texto": "Tweety González", "correcta": false },
+        { "texto": "Andrés Calamaro", "correcta": false }
+      ],
+      "explicacion": "Según él, no funcionó del todo. Quedaron unas campanas, unos ruidos y unas explosiones.",
+      "fuentes": ["RES-21", "RES-327"],
+      "esLeyenda": false,
+      "testimonio": {
+        "quien": "Indio Solari",
+        "obra": "Recuerdos que mienten un poco",
+        "ubicacion": "p. 230",
+        "afirmacion": "Cuenta que convocaron a Daniel Melero para actualizar el sonido de Oktubre, y que no funcionó del todo."
+      },
+      "sensibleA": [],
+      "disco": "oktubre",
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23). Pasa de hecho a testimonio: lo sostiene el libro, y RES-21 no da para más."
+    },
+    {
+      "id": "QZ-151",
+      "us": ["US-01"],
+      "categoria": "discos",
+      "dificultad": "dificil",
+      "enunciado": "El Indio contó que la letra torcida de Oktubre salió de una revista. ¿A quién le hacían la nota?",
+      "opciones": [
+        { "texto": "A Oscar Niemeyer", "correcta": true },
+        { "texto": "A Diego Rivera", "correcta": false },
+        { "texto": "A Pablo Neruda", "correcta": false },
+        { "texto": "A Andy Warhol", "correcta": false }
+      ],
+      "explicacion": "Era un arquitecto brasileño. El título de la nota daba vuelta letras para que parecieran rusas, y el Indio armó un collage con eso.",
+      "fuentes": ["RES-21"],
+      "esLeyenda": false,
+      "testimonio": {
+        "quien": "Indio Solari",
+        "obra": "Recuerdos que mienten un poco",
+        "ubicacion": "p. 224",
+        "afirmacion": "Cuenta que una revista con una nota al arquitecto Oscar Niemeyer, titulada con letras invertidas que parecían cirílicas, le dio la idea para Oktubre."
+      },
+      "sensibleA": ["tapa"],
+      "disco": "oktubre",
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+    },
+    {
+      "id": "QZ-152",
+      "us": ["US-01"],
+      "categoria": "discos",
+      "dificultad": "dificil",
+      "enunciado": "Según el Indio, ¿cómo pensaron llamar al disco de 1989 antes de ponerle ¡Bang! ¡Bang!?",
+      "opciones": [
+        { "texto": "Olor a tigre", "correcta": true },
+        { "texto": "Muecas rotas", "correcta": false },
+        { "texto": "Rayo cruel", "correcta": false },
+        { "texto": "Perro manso", "correcta": false }
+      ],
+      "explicacion": "Viene de un verso de «Nuestro amo juega al esclavo». Al final ganaron los tiros.",
+      "fuentes": ["RES-21", "RES-330"],
+      "esLeyenda": false,
+      "testimonio": {
+        "quien": "Indio Solari",
+        "obra": "Recuerdos que mienten un poco",
+        "ubicacion": "p. 283",
+        "afirmacion": "Cuenta que el disco de 1989 estuvo cerca de titularse Olor a tigre, por un verso de «Nuestro amo juega al esclavo»."
+      },
+      "sensibleA": [],
+      "disco": "bang-bang-estas-liquidado",
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+    },
+    {
+      "id": "QZ-153",
+      "us": ["US-01"],
+      "categoria": "discos",
+      "dificultad": "dificil",
+      "enunciado": "Según el libro del Indio, una parte de Luzbelito se grabó en Brasil. ¿En qué ciudad?",
+      "opciones": [
+        { "texto": "San Pablo", "correcta": true },
+        { "texto": "Río de Janeiro", "correcta": false },
+        { "texto": "Porto Alegre", "correcta": false },
+        { "texto": "Salvador de Bahía", "correcta": false }
+      ],
+      "explicacion": "El resto lo hicieron en Fort Lauderdale y en Buenos Aires. Fue el disco que más estudios les llevó hasta ese momento.",
+      "fuentes": ["RES-21"],
+      "esLeyenda": false,
+      "testimonio": {
+        "quien": "Indio Solari",
+        "obra": "Recuerdos que mienten un poco",
+        "ubicacion": "p. 407",
+        "afirmacion": "Cuenta que Luzbelito llevó más estudios que los anteriores, y que se grabó en San Pablo, en Fort Lauderdale y en Buenos Aires."
+      },
+      "sensibleA": [],
+      "disco": "luzbelito",
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23). Pasa de hecho a testimonio: lo sostiene el libro, y RES-21 no da para más."
+    },
+    {
+      "id": "QZ-154",
+      "us": ["US-01"],
+      "categoria": "discos",
+      "dificultad": "dificil",
+      "enunciado": "El disco en vivo de 1992 trae un tema que no está en ningún otro. ¿Cuál?",
+      "opciones": [
+        { "texto": "Blues del noticiero", "correcta": true },
+        { "texto": "Mi genio amor", "correcta": false },
+        { "texto": "Pura suerte", "correcta": false },
+        { "texto": "Rock de las abejas", "correcta": false }
+      ],
+      "explicacion": "Rolling Stone puso ese disco entre los mejores en vivo del rock argentino.",
+      "fuentes": ["RES-333"],
+      "esLeyenda": false,
+      "sensibleA": [],
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+    },
+    {
+      "id": "QZ-155",
+      "us": ["US-01"],
+      "categoria": "discos",
+      "dificultad": "dificil",
+      "enunciado": "El Indio contó adónde fueron a mezclar Último bondi a Finisterre. ¿A qué ciudad?",
+      "opciones": [
+        { "texto": "A Nueva York", "correcta": true },
+        { "texto": "A Los Ángeles", "correcta": false },
+        { "texto": "A Londres", "correcta": false },
+        { "texto": "A Miami", "correcta": false }
+      ],
+      "explicacion": "En los estudios RPM. El doble de 1993, en cambio, se había mezclado entre Miami y Los Ángeles.",
+      "fuentes": ["RES-21"],
+      "esLeyenda": false,
+      "testimonio": {
+        "quien": "Indio Solari",
+        "obra": "Recuerdos que mienten un poco",
+        "ubicacion": "p. 454",
+        "afirmacion": "Cuenta que Último bondi a Finisterre se mezcló en Nueva York, en los estudios RPM."
+      },
+      "sensibleA": [],
+      "disco": "ultimo-bondi-a-finisterre",
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23). Pasa de hecho a testimonio: lo sostiene el libro, y RES-21 no da para más."
+    },
+    {
+      "id": "QZ-156",
+      "us": ["US-01"],
+      "categoria": "discos",
+      "dificultad": "dificil",
+      "enunciado": "El Indio contó que un dibujo animado canta en el final de Último bondi a Finisterre. ¿Cuál?",
+      "opciones": [
+        { "texto": "El Pájaro Loco", "correcta": true },
+        { "texto": "El Pato Donald", "correcta": false },
+        { "texto": "El Gallo Claudio", "correcta": false },
+        { "texto": "El Oso Yogui", "correcta": false }
+      ],
+      "explicacion": "Está en «¡Esto es to-to-todo amigos!», que cierra el disco. Él lo describe como una comparsa enloquecida.",
+      "fuentes": ["RES-21", "RES-20"],
+      "esLeyenda": false,
+      "testimonio": {
+        "quien": "Indio Solari",
+        "obra": "Recuerdos que mienten un poco",
+        "ubicacion": "p. 453",
+        "afirmacion": "Cuenta que en el caos del tema que cierra Último bondi a Finisterre canta el Pájaro Loco."
+      },
+      "sensibleA": [],
+      "disco": "ultimo-bondi-a-finisterre",
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+    },
+    {
+      "id": "QZ-157",
+      "us": ["US-01"],
+      "categoria": "discos",
+      "dificultad": "dificil",
+      "enunciado": "¿Cuál de estos temas del doble de 1993 es instrumental?",
+      "opciones": [
+        { "texto": "Sushi", "correcta": true },
+        { "texto": "Susanita", "correcta": false },
+        { "texto": "Gran Lady", "correcta": false },
+        { "texto": "La hija del fletero", "correcta": false }
+      ],
+      "explicacion": "Cierra el primer volumen. Como no tiene letra, en el cancionero de este sitio no está.",
+      "fuentes": ["RES-20", "RES-102"],
+      "esLeyenda": false,
+      "sensibleA": [],
+      "disco": "lobo-suelto",
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+    },
+    {
+      "id": "QZ-158",
+      "us": ["US-01"],
+      "categoria": "discos",
+      "dificultad": "dificil",
+      "enunciado": "Rocambole es un seudónimo. ¿De dónde lo sacó?",
+      "opciones": [
+        { "texto": "De un folletín francés", "correcta": true },
+        { "texto": "De un postre italiano", "correcta": false },
+        { "texto": "De un circo platense", "correcta": false },
+        { "texto": "De un tango reo", "correcta": false }
+      ],
+      "explicacion": "De «Las hazañas de Rocambole», del siglo XIX, que coleccionaba el padre. En el documento dice Ricardo Cohen.",
+      "fuentes": ["RES-06"],
+      "esLeyenda": false,
+      "sensibleA": [],
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+    },
+    {
+      "id": "QZ-159",
+      "us": ["US-01"],
+      "categoria": "letras",
+      "dificultad": "dificil",
+      "enunciado": "«Rockeros bonitos, educaditos, con grandes gastos». ¿De qué tema es?",
+      "opciones": [
+        { "texto": "Música para pastillas", "correcta": true },
+        { "texto": "Semen-Up", "correcta": false },
+        { "texto": "Motor psico", "correcta": false },
+        { "texto": "Superlógico", "correcta": false }
+      ],
+      "explicacion": "Es del disco de 1986. En el mismo tema hay gimnastas flacas y soviéticas, con zoquetes chinos.",
+      "fuentes": ["RES-20"],
+      "esLeyenda": false,
+      "sensibleA": ["letra"],
+      "disco": "oktubre",
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+    },
+    {
+      "id": "QZ-160",
+      "us": ["US-01"],
+      "categoria": "letras",
+      "dificultad": "dificil",
+      "enunciado": "«El tic no alcanza a tac». ¿De qué tema es?",
+      "opciones": [
+        { "texto": "Ya nadie va a escuchar tu remera", "correcta": true },
+        { "texto": "Fuegos de octubre", "correcta": false },
+        { "texto": "Canción para naufragios", "correcta": false },
+        { "texto": "Divina TV. Führer", "correcta": false }
+      ],
+      "explicacion": "Es el tema que cierra Oktubre.",
+      "fuentes": ["RES-20"],
+      "esLeyenda": false,
+      "sensibleA": ["letra"],
+      "disco": "oktubre",
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+    },
+    {
+      "id": "QZ-161",
+      "us": ["US-01"],
+      "categoria": "letras",
+      "dificultad": "dificil",
+      "enunciado": "«No va a morir frente al Dakota, no alcanzará». ¿De qué tema es?",
+      "opciones": [
+        { "texto": "Héroe del whisky", "correcta": true },
+        { "texto": "Rock para los dientes", "correcta": false },
+        { "texto": "Nadie es perfecto", "correcta": false },
+        { "texto": "Maldición va a ser un día hermoso", "correcta": false }
+      ],
+      "explicacion": "El Dakota es el edificio donde mataron a John Lennon. El tema abre el disco de 1989.",
+      "fuentes": ["RES-20"],
+      "esLeyenda": false,
+      "sensibleA": ["letra"],
+      "disco": "bang-bang-estas-liquidado",
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+    },
+    {
+      "id": "QZ-162",
+      "us": ["US-01"],
+      "categoria": "letras",
+      "dificultad": "dificil",
+      "enunciado": "«Zippo, una risa de mil dientes». ¿De qué tema es?",
+      "opciones": [
+        { "texto": "Cruz diablo!", "correcta": true },
+        { "texto": "Fanfarria del cabrío", "correcta": false },
+        { "texto": "Rock yugular", "correcta": false },
+        { "texto": "Nuotatori professionisti", "correcta": false }
+      ],
+      "explicacion": "Es la pista 2 de Luzbelito. Zippo va camino del infierno: nunca fue un listo de pesos, siempre de centavos.",
+      "fuentes": ["RES-20"],
+      "esLeyenda": false,
+      "sensibleA": ["letra"],
+      "disco": "luzbelito",
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+    },
+    {
+      "id": "QZ-163",
+      "us": ["US-01"],
+      "categoria": "letras",
+      "dificultad": "dificil",
+      "enunciado": "«Soy un gourmet que huele eternamente mal». ¿De qué tema es?",
+      "opciones": [
+        { "texto": "Yo caníbal", "correcta": true },
+        { "texto": "El arte del buen comer", "correcta": false },
+        { "texto": "Soga de Caín", "correcta": false },
+        { "texto": "Perdiendo el tiempo", "correcta": false }
+      ],
+      "explicacion": "Abre Cordero atado, y habla de menú, salsa y compotas viejas. Ojo con Pituca, que come en otro tema del mismo disco.",
+      "fuentes": ["RES-20"],
+      "esLeyenda": false,
+      "sensibleA": ["letra"],
+      "disco": "cordero-atado",
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+    },
+    {
+      "id": "QZ-164",
+      "us": ["US-01"],
+      "categoria": "letras",
+      "dificultad": "dificil",
+      "enunciado": "El Indio contó qué quiere decir «queso ruso». ¿Qué es?",
+      "opciones": [
+        { "texto": "Una bomba casera", "correcta": true },
+        { "texto": "Un billete falso", "correcta": false },
+        { "texto": "Una llave de lucha", "correcta": false },
+        { "texto": "Un trago de vodka", "correcta": false }
+      ],
+      "explicacion": "Una bocha de papel de diario rellena de tornillos y bulones. La mecha de la letra es una mecha de verdad.",
+      "fuentes": ["RES-21"],
+      "esLeyenda": false,
+      "testimonio": {
+        "quien": "Indio Solari",
+        "obra": "Recuerdos que mienten un poco",
+        "ubicacion": "p. 342",
+        "afirmacion": "Explica que se le dice queso ruso a una bomba casera, una bocha de papel de diario cargada con tornillos y bulones."
+      },
+      "sensibleA": [],
+      "disco": "la-mosca-y-la-sopa",
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+    },
+    {
+      "id": "QZ-165",
+      "us": ["US-01"],
+      "categoria": "letras",
+      "dificultad": "dificil",
+      "enunciado": "Según el Indio, «Canción para naufragios» salió de un dato: seis minutos. ¿Qué tarda eso?",
+      "opciones": [
+        { "texto": "Un misil en llegar a Rusia", "correcta": true },
+        { "texto": "Un barco en hundirse", "correcta": false },
+        { "texto": "Un submarino en subir", "correcta": false },
+        { "texto": "Un buzo sin respirar", "correcta": false }
+      ],
+      "explicacion": "Lo leyó en una revista militar que todavía guardaba. Es otra bomba en un disco lleno de bombas.",
+      "fuentes": ["RES-21"],
+      "esLeyenda": false,
+      "testimonio": {
+        "quien": "Indio Solari",
+        "obra": "Recuerdos que mienten un poco",
+        "ubicacion": "p. 238",
+        "afirmacion": "Cuenta que el tema se inspira en un dato de la Military Review: los seis minutos que tarda un misil en cruzar el océano y llegar a Rusia."
+      },
+      "sensibleA": [],
+      "disco": "oktubre",
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+    },
+    {
+      "id": "QZ-166",
+      "us": ["US-01"],
+      "categoria": "letras",
+      "dificultad": "dificil",
+      "enunciado": "«Se desgració el campeón del hiperfútbol», en Noticias de ayer. ¿De quién habla, según el Indio?",
+      "opciones": [
+        { "texto": "De Maradona", "correcta": true },
+        { "texto": "De Pelé", "correcta": false },
+        { "texto": "De Kempes", "correcta": false },
+        { "texto": "De Houseman", "correcta": false }
+      ],
+      "explicacion": "Dijo que era obvio. El tema es de 1988 y va contra las noticias que se tragan sin culpa.",
+      "fuentes": ["RES-21"],
+      "esLeyenda": false,
+      "testimonio": {
+        "quien": "Indio Solari",
+        "obra": "Recuerdos que mienten un poco",
+        "ubicacion": "p. 252",
+        "afirmacion": "Aclara que el campeón del hiperfútbol que se desgracia en «Noticias de ayer» es Maradona."
+      },
+      "sensibleA": ["letra"],
+      "disco": "un-baion-para-el-ojo-idiota",
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+    },
+    {
+      "id": "QZ-167",
+      "us": ["US-01"],
+      "categoria": "mitologia",
+      "dificultad": "dificil",
+      "enunciado": "«Dr. Saturno» es un tema de Momo Sampler. El Indio contó que antes era otro. ¿Quién?",
+      "opciones": [
+        { "texto": "Un perro suyo", "correcta": true },
+        { "texto": "Un vecino médico", "correcta": false },
+        { "texto": "Un mago de circo", "correcta": false },
+        { "texto": "Un gato de Skay", "correcta": false }
+      ],
+      "explicacion": "Un cuzco malísimo, capaz de hacer recular a un dogo. A sus ovejeros les puso Nambulú y Mullah.",
+      "fuentes": ["RES-21", "RES-20"],
+      "esLeyenda": false,
+      "testimonio": {
+        "quien": "Indio Solari",
+        "obra": "Recuerdos que mienten un poco",
+        "ubicacion": "p. 261",
+        "afirmacion": "Cuenta que tuvo un perro, una especie de cuzco muy malo, al que le había puesto Doctor Saturno."
+      },
+      "sensibleA": [],
+      "disco": "momo-sampler",
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+    },
+    {
+      "id": "QZ-168",
+      "us": ["US-01"],
+      "categoria": "mitologia",
+      "dificultad": "dificil",
+      "enunciado": "El Capitán Buscapina nació de un cómic que dibujó el Indio sobre un amigo. ¿Qué le andaba mal, según contó?",
+      "opciones": [
+        { "texto": "El hígado", "correcta": true },
+        { "texto": "La vista", "correcta": false },
+        { "texto": "La memoria", "correcta": false },
+        { "texto": "Las rodillas", "correcta": false }
+      ],
+      "explicacion": "Era Fenton, que había sido bajista de la banda. En el dibujo llevaba una capa con el sello del laboratorio.",
+      "fuentes": ["RES-21"],
+      "esLeyenda": false,
+      "testimonio": {
+        "quien": "Indio Solari",
+        "obra": "Recuerdos que mienten un poco",
+        "ubicacion": "p. 443",
+        "afirmacion": "Cuenta que dibujó a Fenton como un superhéroe con capa de laboratorio porque tenía problemas de hígado, y que de ahí viene Buscapina."
+      },
+      "sensibleA": [],
+      "disco": "ultimo-bondi-a-finisterre",
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+    },
+    {
+      "id": "QZ-169",
+      "us": ["US-01"],
+      "categoria": "mitologia",
+      "dificultad": "dificil",
+      "enunciado": "El Indio contó cómo terminó la solitaria vaca cubana. ¿Qué le cayó encima?",
+      "opciones": [
+        { "texto": "Un pedazo de satélite", "correcta": true },
+        { "texto": "Un rayo sin tormenta", "correcta": false },
+        { "texto": "Un avión de juguete", "correcta": false },
+        { "texto": "Un meteorito chico", "correcta": false }
+      ],
+      "explicacion": "Y la mató, pobre. Según él, la idea es la misma de «Masacre en el puticlub»: no saber qué están haciendo los poderosos, allá lejos.",
+      "fuentes": ["RES-21"],
+      "esLeyenda": false,
+      "testimonio": {
+        "quien": "Indio Solari",
+        "obra": "Recuerdos que mienten un poco",
+        "ubicacion": "p. 253",
+        "afirmacion": "Cuenta que a la vaca de «Aquella solitaria vaca cubana» le cayó encima un pedazo de satélite y la mató."
+      },
+      "sensibleA": [],
+      "disco": "un-baion-para-el-ojo-idiota",
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+    },
+    {
+      "id": "QZ-170",
+      "us": ["US-01"],
+      "categoria": "mitologia",
+      "dificultad": "dificil",
+      "enunciado": "El Indio recordó que un día escuchó «Barbazul versus el amor letal» en un lugar rarísimo. ¿Dónde?",
+      "opciones": [
+        { "texto": "En una calesita", "correcta": true },
+        { "texto": "En un velorio", "correcta": false },
+        { "texto": "En un zoológico", "correcta": false },
+        { "texto": "En una comisaría", "correcta": false }
+      ],
+      "explicacion": "Fue en Plaza Irlanda, cuando iba a comprar unas pizzas. Al calesitero le gustaba la banda y no le importó la letra.",
+      "fuentes": ["RES-21"],
+      "esLeyenda": false,
+      "testimonio": {
+        "quien": "Indio Solari",
+        "obra": "Recuerdos que mienten un poco",
+        "ubicacion": "p. 208",
+        "afirmacion": "Recuerda que cruzando Plaza Irlanda escuchó que la calesita giraba con «Barbazul versus el amor letal»."
+      },
+      "sensibleA": [],
+      "disco": "gulp",
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+    },
+    {
+      "id": "QZ-171",
+      "us": ["US-01"],
+      "categoria": "mitologia",
+      "dificultad": "dificil",
+      "enunciado": "«La parabellum del buen psicópata» le cambia las palabras a una historia vieja. ¿A cuál, según el Indio?",
+      "opciones": [
+        { "texto": "El buen samaritano", "correcta": true },
+        { "texto": "El hijo pródigo", "correcta": false },
+        { "texto": "El arca de Noé", "correcta": false },
+        { "texto": "El becerro de oro", "correcta": false }
+      ],
+      "explicacion": "Quiso poner al día la parábola. Decía que al hombre del futuro, para adaptarse, no le iba a quedar otra que ser un psicópata.",
+      "fuentes": ["RES-21"],
+      "esLeyenda": false,
+      "testimonio": {
+        "quien": "Indio Solari",
+        "obra": "Recuerdos que mienten un poco",
+        "ubicacion": "p. 284",
+        "afirmacion": "Explica que el título «La parabellum del buen psicópata» es una puesta al día de la parábola del buen samaritano."
+      },
+      "sensibleA": [],
+      "disco": "bang-bang-estas-liquidado",
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+    },
+    {
+      "id": "QZ-172",
+      "us": ["US-01"],
+      "categoria": "mitologia",
+      "dificultad": "dificil",
+      "enunciado": "Se cuenta que, al final de «Juguetes perdidos», suena al revés la introducción de otro tema. ¿Cuál?",
+      "opciones": [
+        { "texto": "Ella baila con todos", "correcta": true },
+        { "texto": "Blues de la libertad", "correcta": false },
+        { "texto": "Me matan, Limón!", "correcta": false },
+        { "texto": "Mariposa Pontiac", "correcta": false }
+      ],
+      "explicacion": "Dicen que aparece cuando el tema ya se apagó, así que hay que esperar un poco. Es del mismo disco.",
+      "fuentes": ["RES-331"],
+      "esLeyenda": true,
+      "rotuloLeyenda": "Circula entre la gente, sin otra fuente que lo confirme.",
+      "sensibleA": [],
+      "disco": "luzbelito",
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+    },
+    {
+      "id": "QZ-173",
+      "us": ["US-01"],
+      "categoria": "mitologia",
+      "dificultad": "dificil",
+      "enunciado": "«Pierre, el vitricida» sale de una noche en La Esquina del Sol. ¿Cómo estaba la sala, según el Indio?",
+      "opciones": [
+        { "texto": "Inundada", "correcta": true },
+        { "texto": "A oscuras", "correcta": false },
+        { "texto": "Vacía", "correcta": false },
+        { "texto": "Vallada", "correcta": false }
+      ],
+      "explicacion": "Había llovido por un agujero en el techo y tocaron igual. Un plomo sacó del agua una zapatilla llena de enchufes, como quien pesca.",
+      "fuentes": ["RES-21", "RES-340"],
+      "esLeyenda": false,
+      "testimonio": {
+        "quien": "Indio Solari",
+        "obra": "Recuerdos que mienten un poco",
+        "ubicacion": "p. 211",
+        "afirmacion": "Cuenta que «Pierre, el vitricida» nació de una noche en La Esquina del Sol en la que tocaron con la sala llena de agua."
+      },
+      "sensibleA": [],
+      "disco": "gulp",
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
+    },
+    {
+      "id": "QZ-174",
+      "us": ["US-01"],
+      "categoria": "mitologia",
+      "dificultad": "dificil",
+      "enunciado": "El Comboman que se devoran en el tema del Capitán Buscapina existía. ¿Qué era, según el Indio?",
+      "opciones": [
+        { "texto": "Una golosina", "correcta": true },
+        { "texto": "Un muñeco a cuerda", "correcta": false },
+        { "texto": "Un videojuego", "correcta": false },
+        { "texto": "Un luchador mexicano", "correcta": false }
+      ],
+      "explicacion": "Una porquería rellena que le trajo de un viaje a Walter, el batero, que andaba siempre con lo último de la tele en la boca.",
+      "fuentes": ["RES-21"],
+      "esLeyenda": false,
+      "testimonio": {
+        "quien": "Indio Solari",
+        "obra": "Recuerdos que mienten un poco",
+        "ubicacion": "p. 444",
+        "afirmacion": "Cuenta que cree haberle traído a Walter, de un viaje, una golosina que se llamaba Comboman."
+      },
+      "sensibleA": [],
+      "disco": "ultimo-bondi-a-finisterre",
+      "estado": "listo",
+      "notaInterna": "Nuevo en D-112 (T-555, 2026-12-23)."
     }
   ]
 }

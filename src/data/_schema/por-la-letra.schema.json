@@ -1,6 +1,6 @@
 {
  "$schema": "https://json-schema.org/draft/2020-12/schema",
- "$id": "https://ricotaarcade.local/schema/por-la-letra/2",
+ "$id": "https://ricotaarcade.local/schema/por-la-letra/3",
  "title": "CTR-09 — Banco de Sacalo por la letra (US-07)",
  "description": "Lo escribe scripts/generar-por-la-letra.mjs desde src/data/cancionero.json. Es la lista de lo que existe y validó, no de deseos: si un ítem está acá, pasó el filtro de CNT-11 y se puede jugar. No se edita a mano.",
  "type": "object",
@@ -21,7 +21,7 @@
    "const": "CTR-09"
   },
   "contratoVersion": {
-   "const": 2
+   "const": 3
   },
   "juego": {
    "const": "por-la-letra"
@@ -99,8 +99,7 @@
    "required": [
     "slug",
     "titulo",
-    "desde",
-    "versos",
+    "tramos",
     "dificultad",
     "dificultadSegun",
     "fuente"
@@ -118,18 +117,13 @@
      "maxLength": 80,
      "pattern": "^[^<>]+$"
     },
-    "desde": {
-     "comment": "Índice del primer verso de la ventana dentro de la lista de versos jugables del tema (los que pasan sirveComoVerso), base 0. Es lo que permite re-derivar el ítem contra el cancionero y detectar un banco viejo.",
-     "type": "integer",
-     "minimum": 0
-    },
-    "versos": {
-     "comment": "Exactamente 8: es el paso 4 de BR-20. Ni 7 (el último escalón no agregaría nada) ni 9 (el dato contradiría al contrato). Si BR-20 cambia, este número cambia y el banco se regenera.",
+    "tramos": {
+     "comment": "D-114: de uno a tres tramos de la letra; la isla sortea cuál sale y no repite hasta usarlos todos.",
      "type": "array",
-     "minItems": 8,
-     "maxItems": 8,
+     "minItems": 1,
+     "maxItems": 3,
      "items": {
-      "$ref": "#/$defs/verso"
+      "$ref": "#/$defs/tramo"
      }
     },
     "dificultad": {
@@ -164,6 +158,30 @@
     "properties": {
      "dificultad": {
       "const": "dificil"
+     }
+    }
+   }
+  },
+  "tramo": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "desde",
+    "versos"
+   ],
+   "properties": {
+    "desde": {
+     "comment": "Índice del primer verso del tramo dentro de la lista de versos jugables del tema que no delatan el título, base 0. Es lo que permite re-derivar el ítem contra el cancionero, y con el slug es el nombre del tramo en la memoria del teléfono.",
+     "type": "integer",
+     "minimum": 0
+    },
+    "versos": {
+     "comment": "Exactamente 8: es el paso 4 de BR-20. Ni 7 (el último escalón no agregaría nada) ni 9 (el dato contradiría al contrato). Si BR-20 cambia, este número cambia y el banco se regenera.",
+     "type": "array",
+     "minItems": 8,
+     "maxItems": 8,
+     "items": {
+      "$ref": "#/$defs/verso"
      }
     }
    }

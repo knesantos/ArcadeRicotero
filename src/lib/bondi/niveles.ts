@@ -22,7 +22,7 @@ export interface NivelCrudo {
 }
 
 /** Los momentos del juego que tienen su tramo del tema: el menú y cada cinemática. */
-export const MOMENTOS = ['menu', 'intro', 'entre-1', 'entre-2', 'entre-3', 'entre-4', 'final'] as const;
+export const MOMENTOS = ['menu', 'intro', 'entre-1', 'entre-2', 'entre-3', 'entre-4', 'entre-5', 'entre-6', 'entre-7', 'entre-8', 'final'] as const;
 export type Momento = (typeof MOMENTOS)[number];
 
 /** Un tramo del tema entero, en segundos del archivo. */
@@ -46,8 +46,8 @@ export interface Banco {
   readonly niveles: readonly NivelCrudo[];
 }
 
-const SOLIDOS = '#~%XVU';
-const PASANTES = 'TBPA=';
+const SOLIDOS = '#~%XVULQ';
+const PASANTES = 'TBPA=S';
 const BICHOS: Readonly<Record<string, TipoBicho>> = {
   b: 'birra',
   f: 'faso',
@@ -71,6 +71,7 @@ const DECORADOS: Readonly<Record<string, Decorado['tipo']>> = {
   c: 'tacho',
   k: 'cabina',
   s: 'poste',
+  a: 'antena',
 };
 
 /** Todos los caracteres que un mapa puede traer. */

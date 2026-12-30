@@ -1856,8 +1856,9 @@ test('D-91/t6v2: las nubes no pisan ninguna porción, la llegada es una línea y
   assert.ok(DISCO.claro >= 360);
   const pagina = readFileSync('src/pages/redondopedia/bestiario.astro', 'utf-8');
   const portada = pagina.slice(pagina.indexOf('<div class="portada-redondopedia bestiario-portada">'), pagina.indexOf('<section class="bestiario" id="plano"'));
-  // La que canta y el contador; la bajada de cuatro líneas que explicaba se fue (lo dice la línea de abajo del plano).
-  assert.match(portada, /class="donde-estas">\{BESTIARIO\.dondeEstas\}/);
+  // El contador; la bajada de cuatro líneas que explicaba se fue (lo dice la línea de abajo del
+  // plano), y el renglón del lugar también, con `D-93`.
+  assert.doesNotMatch(portada, /donde-estas/);
   assert.match(portada, /id="libreta"/);
   assert.doesNotMatch(portada, /bajada-portal/);
   assert.match(pagina, /class="bestiario-pie-plano">\{BESTIARIO\.alPlano\}/);

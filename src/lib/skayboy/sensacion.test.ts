@@ -373,7 +373,9 @@ test('los créditos del final son los niveles sembrados, en orden, y el cierre',
 });
 
 test('el final va del lado contrario a las puertas: no tapa a los dos que bailan', () => {
-  // En el nivel 12 las dos puertas están arriba a la derecha: los créditos van a la izquierda.
+  // En el último las dos puertas están arriba a la izquierda: los créditos van a la derecha.
+  assert.equal(ladoDelFinal(crearMundo(BANCO, nivel('NIV-18'))), 'derecha');
+  // En el 12, arriba a la derecha: van a la izquierda.
   const doce = crearMundo(BANCO, nivel('NIV-12'));
   assert.equal(ladoDelFinal(doce), 'izquierda');
   // Con una puerta en cada punta (nivel 1) no hay lado libre: va al medio.
