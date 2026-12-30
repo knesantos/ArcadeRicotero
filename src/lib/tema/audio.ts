@@ -49,7 +49,7 @@ export { CARPETA_FRAGMENTOS, CARPETA_TEMAS, urlDeFragmento, urlDeTema } from '..
 // Y además se importa, porque este archivo las usa adentro: `export ... from` vuelve a
 // publicar el nombre pero **no lo trae al ámbito local**, y sin esta línea el motor de
 // fragmentos se queda sin saber de dónde bajar un recorte.
-import { urlDeFragmento } from '../audio/rutas-de-audio.ts';
+import { paraEtiqueta, urlDeFragmento } from '../audio/rutas-de-audio.ts';
 
 /** Cuántos buffers decodificados se sostienen a la vez (`CTR-01.5`). */
 const MAX_BUFFERS = 3;
@@ -355,7 +355,7 @@ export class Reproductor {
       }
       this.repuesto = el;
     }
-    if (!el.src.endsWith(`${slug}.mp3`)) el.src = urlDeFragmento(slug);
+    if (!el.src.endsWith(`${slug}.mp3`)) el.src = paraEtiqueta(urlDeFragmento(slug));
 
     /*
      * **El corte va por posición del audio, no por reloj de pared, y era el otro defecto.**

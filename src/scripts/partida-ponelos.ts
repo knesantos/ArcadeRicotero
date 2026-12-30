@@ -66,7 +66,7 @@ import { ELECCION, PARTIDA, LAMINA, IMPRESO } from '../lib/ponelos/copy.ts';
 import { claseDisco } from '../lib/tema/paleta.ts';
 import { rutaFicha } from '../lib/tapa/pasadas.ts';
 import { DISCOS } from '../lib/letra/discos.ts';
-import { urlDeFragmento } from '../lib/audio/rutas-de-audio.ts';
+import { paraEtiqueta, urlDeFragmento } from '../lib/audio/rutas-de-audio.ts';
 import { armarLink, leerReparto, limpiarNombreFila, LARGO_MAX_NOMBRE_FILA } from '../lib/desafio.ts';
 import { dibujarLamina } from './lamina.ts';
 import { nombreArchivoLamina } from '../lib/ponelos/lamina.ts';
@@ -1749,7 +1749,7 @@ function escuchar(i: number): void {
     });
   }
   const vuelta = ++vueltaAudio;
-  audio.src = urlDeFragmento(tema.slug);
+  audio.src = paraEtiqueta(urlDeFragmento(tema.slug));
   sonando = i;
   temaSonando = tema;
   // Mudo mientras apoya la ficha anterior, si los ruidos están prendidos (si no, no hay golpe

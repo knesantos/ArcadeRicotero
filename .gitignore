@@ -52,3 +52,6 @@ tmp/
 
 # El lote de las redes se regenera con `npm run redes -- lote` (D-81)
 Docs/DIFUSION/lote/
+
+# Wrangler (Cloudflare)
+.wrangler/

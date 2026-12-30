@@ -5,6 +5,14 @@ import { defineConfig } from 'astro/config';
 // Entra en el tier gratuito de Vercel, asi que el sitio sobrevive aunque la
 // suscripcion Pro no. Arquitectura de islas por D-02: HTML estatico por defecto
 // y JavaScript solo adentro de cada juego.
+// La puerta del `<audio>` (`paraEtiqueta`, en `src/lib/audio/rutas-de-audio.ts`): en el sitio
+// publicado la atiende Cloudflare o Vercel; acá, en `dev` y en `preview`, se la lleva a `/audio/`.
+/** @type {import('vite').Connect.NextHandleFunction} */
+function puertaDelAudio(pedido, _respuesta, seguir) {
+  if (pedido.url?.startsWith('/suena/')) pedido.url = `/audio/${pedido.url.slice('/suena/'.length)}`;
+  seguir();
+}
+
 export default defineConfig({
   // El dominio publico. Existe por una sola razon: las etiquetas Open Graph piden URL
   // absoluta —un `og:image` relativo no lo levanta ningun previsualizador—, y `Astro.site`
@@ -15,4 +23,13 @@ export default defineConfig({
   output: 'static',
   build: { format: 'directory' },
   compressHTML: true,
+  vite: {
+    plugins: [
+      {
+        name: 'fichin-puerta-del-audio',
+        configureServer: (servidor) => void servidor.middlewares.use(puertaDelAudio),
+        configurePreviewServer: (servidor) => void servidor.middlewares.use(puertaDelAudio),
+      },
+    ],
+  },
 });

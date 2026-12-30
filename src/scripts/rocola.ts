@@ -16,7 +16,7 @@
  * El corte lo dice la pantalla, para que nadie espere el tema entero.
  */
 
-import { urlDeFragmento } from '../lib/audio/rutas-de-audio.ts';
+import { paraEtiqueta, urlDeFragmento } from '../lib/audio/rutas-de-audio.ts';
 
 export const SEGUNDOS_POR_TEMA = 10;
 
@@ -83,7 +83,7 @@ export function crearRocola(): Rocola {
       if (a.currentTime >= SEGUNDOS_POR_TEMA) siguiente();
       else vigilar(v, PLAZO.trabado, siguiente);
     };
-    a.src = url;
+    a.src = paraEtiqueta(url);
     a.currentTime = 0;
     vigilar(v, PLAZO.arranque, siguiente);
     void a.play().catch(() => {

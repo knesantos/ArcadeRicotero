@@ -26,6 +26,22 @@ export const CARPETA_TEMAS = '/audio/temas';
 /** Dónde viven los recortes del bestiario que arrancan en el verso de cada bestia (`D-78`). */
 export const CARPETA_BESTIARIO = '/audio/bestiario';
 
+/**
+ * La puerta del `<audio>`: la misma carpeta de audio, por otra ruta.
+ *
+ * Una etiqueta `<audio>` pide el archivo de a pedazos (`Range`), y Safari no suena si no se los
+ * dan. En Cloudflare los archivos estáticos no los dan: los da un Worker (`src/cloudflare/audio.ts`),
+ * que tiene un tope diario gratis. Por eso pasa por él **solo** lo que suena por etiqueta, y lo que
+ * se baja entero con `fetch` (el motor del reveal) sigue por `/audio/`, que no tiene tope. Vercel
+ * (`vercel.json`) y el servidor local (`astro.config.mjs`) la reescriben a `/audio/`.
+ */
+export const PUERTA_DE_ETIQUETA = '/suena';
+
+/** La url que va en el `src` de un `<audio>`. Lo que no vive en `/audio/` sale como entró. */
+export function paraEtiqueta(url: string): string {
+  return url.startsWith('/audio/') ? PUERTA_DE_ETIQUETA + url.slice('/audio'.length) : url;
+}
+
 /** El recorte de una bestia. Existe solo para las de `bestiario-sincro.json`. */
 export function urlDeRecorteBestia(id: string): string {
   return `${CARPETA_BESTIARIO}/${id}.mp3`;
