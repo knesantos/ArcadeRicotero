@@ -9910,7 +9910,7 @@ a `contenido`, la pantalla a `experiencia` y la historia `US-` a `producto`.
 ## D-122 — Entra Speed Insights, la gratis: qué tan rápido le anda el sitio a la gente
 
 - **Fecha:** 2026-12-24
-- **Estado:** activa. Pedido del usuario: *"Se pueden activar las speed insigths gratis? no las plus solo las normales?"*
+- **Estado:** reemplazada por `D-131` el 2026-12-29. Pedido del usuario: *"Se pueden activar las speed insigths gratis? no las plus solo las normales?"*
   y, con la respuesta a la vista, *"Agregalo"*, midiendo todas las visitas.
 - **Consume:** `D-15`, `D-56`, `ADR-08.7`. **Reemplaza** la parte de `D-15` que dejaba Speed Insights sin activar.
 - **Qué se decide:** `@vercel/speed-insights` (pineado exacto, 2.1.1) entra por la isla de `D-56`,
@@ -10081,3 +10081,21 @@ a `contenido`, la pantalla a `experiencia` y la historia `US-` a `producto`.
   corte. A futuro el usuario quizás la lleve a Cloudflare.
 - **Queda en la gratuita** el proyecto viejo `arcade-ricotero`, pausado.
 - **El TXT `google-site-verification` de la raíz no se borra:** sostiene la verificación en Search Console.
+
+---
+
+## D-131 — Menos pedidos al CDN: sale Speed Insights y se cachean el manifest y los íconos
+
+- **Fecha:** 2026-12-29.
+- **Estado:** activa. Reemplaza a `D-122`. El usuario: *"Hubo un aumento de consumo muy grande en las cdn request y me estan
+  cobrando mas de lo que querria"* y, con la propuesta a la vista, *"Dale, las dos cosas"*.
+- **Qué se midió** (panel de Vercel, 2026-12-29): el ciclo pasó los 10 millones de pedidos incluidos y cada millón más sale
+  unos US$ 3,2. En 12 horas el sitio hizo 416 mil: 57 mil eran de Speed Insights (14 %) y unos 29 mil, del manifest y dos
+  íconos de la app (7 %).
+- **Speed Insights sale entera.** La gratis admite 10.000 eventos cada 30 días y al pasarse deja de medir al menos 14
+  ([documentación](https://vercel.com/docs/speed-insights/limits-and-pricing)), pero los teléfonos siguen mandando: el panel
+  cuenta esos pedidos igual. `D-122` daba por hecho que no costaba nada, y no miró eso.
+- **Caché en `vercel.json`:** los tres íconos de la app, una semana, como el resto de la marca; el manifest, un día. Iban con
+  `max-age=0`. Si cambia un ícono, a quien ya entró le puede tardar una semana en llegar.
+- **No se tocó:** el JavaScript de «Adiviná el tema», que baja más de veinte archivos chicos y es el próximo recorte posible.
+- **Para volver atrás:** revertir el commit de esta decisión.
