@@ -5,7 +5,14 @@
 >
 > Regla: un estado **nunca baja por inferencia**. Solo el usuario degrada un estado.
 
-**Última actualización:** 2026-12-28
+**Última actualización:** 2026-12-30
+
+> ## 🚚 LA MUDANZA A CLOUDFLARE (2026-12-30) — `D-132`
+>
+> Rama `cloudflare-prueba`, **sin integrar**. El dominio sigue en Vercel y no se tocó nada ahí. La prueba está en
+> https://fichin-ricotero-prueba.santiagocanedo123.workers.dev, igual al build archivo por archivo.
+> **Próximo paso:** probarla en un iPhone (sección 4 de `Docs/SUGERENCIAS/mudanza-cloudflare.md`), integrar, y dar de alta la
+> zona. **No bajar el plan Pro de Vercel** hasta una semana después del corte: el sitio se pausaría.
 
 > ## 🎸 LETRAS Y ACORDES (2026-12-28) — `D-127`, `D-128`, `D-129`
 >
