@@ -16,7 +16,8 @@
  * El corte lo dice la pantalla, para que nadie espere el tema entero.
  */
 
-import { urlDeFragmento } from '../lib/audio/rutas-de-audio.ts';
+import { bajarCorto, cortarCorto, esperaCorto, sonarCorto } from '../lib/audio/corto.ts';
+import { cuidarPuerta, urlDeFragmento } from '../lib/audio/rutas-de-audio.ts';
 
 export const SEGUNDOS_POR_TEMA = 10;
 
@@ -62,7 +63,7 @@ export function crearRocola(): Rocola {
   function terminar(v: number): void {
     if (v !== vuelta) return;
     clearTimeout(vigia);
-    audio?.pause();
+    if (audio) cortarCorto(audio);
     actual = null;
     const f = alFin;
     alFin = null;
@@ -72,6 +73,7 @@ export function crearRocola(): Rocola {
   function sonar(slug: string, v: number, siguiente: () => void, url = urlDeFragmento(slug)): void {
     if (!audio) {
       audio = new Audio();
+      cuidarPuerta(audio);
       audio.preload = 'none';
     }
     const a = audio;
@@ -79,14 +81,12 @@ export function crearRocola(): Rocola {
     a.onended = () => v === vuelta && siguiente();
     a.onerror = () => v === vuelta && siguiente();
     a.ontimeupdate = () => {
-      if (v !== vuelta) return;
+      if (v !== vuelta || esperaCorto(a)) return;
       if (a.currentTime >= SEGUNDOS_POR_TEMA) siguiente();
       else vigilar(v, PLAZO.trabado, siguiente);
     };
-    a.src = url;
-    a.currentTime = 0;
     vigilar(v, PLAZO.arranque, siguiente);
-    void a.play().catch(() => {
+    void sonarCorto(a, url).catch(() => {
       // Sin gesto o sin red: no suena, y la lista no se queda colgada esperando.
       if (v === vuelta) terminar(v);
     });
@@ -121,6 +121,9 @@ export function crearRocola(): Rocola {
         const posicion = i++;
         alCambiar(posicion);
         sonar(slugs[posicion]!, v, siguiente);
+        // El que viene se baja mientras suena este, así no hay un hueco entre los dos.
+        const proximo = slugs[i];
+        if (proximo) bajarCorto(urlDeFragmento(proximo)).catch(() => {});
       };
       siguiente();
     },

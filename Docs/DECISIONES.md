@@ -10212,3 +10212,23 @@ a `contenido`, la pantalla a `experiencia` y la historia `US-` a `producto`.
   corte. A futuro el usuario quizás la lleve a Cloudflare.
 - **Queda en la gratuita** el proyecto viejo `arcade-ricotero`, pausado.
 - **El TXT `google-site-verification` de la raíz no se borra:** sostiene la verificación en Search Console.
+
+---
+
+## D-132 — El sitio se muda a Cloudflare, con Vercel detrás hasta el final
+
+- **Fecha:** 2026-12-30
+- **Estado:** en curso. El dominio sigue en Vercel. Cuando se corte, reemplaza a `D-130` y lo que `D-15`, `D-56` y `D-59`
+  tienen de Vercel. `D-131` es del PR #153.
+- **Pedido del usuario, textual:** *"Si ademas probablemente nos bajemos del plan pro de vercel, comenza a mudarlo, es
+  importante no que no se cuelgue nunca"*.
+- **Por qué:** el Fichín consumió 20,68 de los 26,25 dólares de infraestructura del ciclo, contra 20 de crédito. En Cloudflare
+  los archivos estáticos son gratis y sin tope.
+- **Qué se decidió:** el mismo código anda en los dos hostings; el Worker se pone delante de Vercel con una ruta, así volver
+  atrás es sacarla; y el plan Pro no se baja hasta una semana después del corte.
+- **El audio:** Cloudflare no contesta por pedazos y Safari lo necesita, así que todo `<audio>` pide por `/suena/`, un Worker
+  chico. Lo que se baja con `fetch` sigue por `/audio/`. Los recortes se bajan enteros y suenan desde la memoria
+  (`src/lib/audio/corto.ts`), porque un día como el 17/12 se pasaba del tope diario del Worker.
+- **Descartado:** cambiar el dominio de golpe con *Custom Domain*, porque volver atrás dependería del DNS.
+- **Los pasos:** `Docs/SUGERENCIAS/mudanza-cloudflare.md`.
+- **Integrada a `main`** el 2026-12-31 (PR #154). **Falta:** un iPhone de verdad y el corte.

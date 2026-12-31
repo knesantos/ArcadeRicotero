@@ -15,7 +15,7 @@
  * - **Por isla lo ve `islas.test.ts`**, que es el que lleva la cuenta de qué paquete de npm
  *   llega al teléfono de la gente.
  *
- * Solo corre en el sitio publicado. En `astro dev` ese archivo no existe, y el paquete en
+ * Solo corre en el sitio publicado en Vercel: en Cloudflare esos scripts no existen. En `astro dev` ese archivo no existe, y el paquete en
  * modo desarrollo se bajaría su versión de depuración de un CDN ajeno. Si un bloqueador lo
  * frena, no se pierde nada: ninguna pantalla depende de esto.
  */
@@ -33,8 +33,10 @@ const PARTE_QUE_SE_MIDE = 0.1;
  * La velocidad, en cambio, se mide en todas las visitas: la versión gratis no cobra en ningún
  * plan. Si se pasa el cupo, Vercel deja de medir un tiempo y el sitio sigue igual (`D-122`).
  */
-if (import.meta.env.PROD) injectSpeedInsights({ framework: 'astro' });
+const MIDE = import.meta.env.PROD && !import.meta.env.EN_CLOUDFLARE;
 
-if (import.meta.env.PROD && Math.random() < PARTE_QUE_SE_MIDE) {
+if (MIDE) injectSpeedInsights({ framework: 'astro' });
+
+if (MIDE && Math.random() < PARTE_QUE_SE_MIDE) {
   inject({ mode: 'production', framework: 'astro' });
 }

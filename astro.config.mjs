@@ -7,6 +7,14 @@ import sinConexion from './src/integraciones/sin-conexion.ts';
 // Entra en el tier gratuito de Vercel, asi que el sitio sobrevive aunque la
 // suscripcion Pro no. Arquitectura de islas por D-02: HTML estatico por defecto
 // y JavaScript solo adentro de cada juego.
+// La puerta del `<audio>` (`paraEtiqueta`, en `src/lib/audio/rutas-de-audio.ts`): en el sitio
+// publicado la atiende Cloudflare o Vercel; acá, en `dev` y en `preview`, se la lleva a `/audio/`.
+/** @type {import('vite').Connect.NextHandleFunction} */
+function puertaDelAudio(pedido, _respuesta, seguir) {
+  if (pedido.url?.startsWith('/suena/')) pedido.url = `/audio/${pedido.url.slice('/suena/'.length)}`;
+  seguir();
+}
+
 export default defineConfig({
   // El dominio publico. Existe por una sola razon: las etiquetas Open Graph piden URL
   // absoluta —un `og:image` relativo no lo levanta ningun previsualizador—, y `Astro.site`
@@ -20,4 +28,15 @@ export default defineConfig({
   compressHTML: true,
   // Jugar sin conexion (`D-100`): al terminar el build arma la lista de lo que se baja.
   integrations: [sinConexion(), mapaDelSitio()],
+  vite: {
+    // Cloudflare pone `WORKERS_CI` al construir: allá no existen los scripts de la analítica de Vercel.
+    define: { 'import.meta.env.EN_CLOUDFLARE': JSON.stringify(process.env.WORKERS_CI === '1') },
+    plugins: [
+      {
+        name: 'fichin-puerta-del-audio',
+        configureServer: (servidor) => void servidor.middlewares.use(puertaDelAudio),
+        configurePreviewServer: (servidor) => void servidor.middlewares.use(puertaDelAudio),
+      },
+    ],
+  },
 });

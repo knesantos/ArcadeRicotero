@@ -7,6 +7,13 @@
 
 **Última actualización:** 2026-12-31
 
+> ## 🚚 LA MUDANZA A CLOUDFLARE (2026-12-30) — `D-132`
+>
+> Rama `cloudflare-prueba`, **integrada a `main`** el 2026-12-31 por el PR #154, con el OK del usuario. El dominio sigue en Vercel y no se tocó nada ahí. La prueba está en
+> https://fichin-ricotero-prueba.santiagocanedo123.workers.dev, igual al build archivo por archivo.
+> El sonido ya pasó en iPhone simulado. **Próximo paso, del usuario:** publicar el Worker definitivo y dar de alta la
+> zona (sección 2 de `Docs/SUGERENCIAS/mudanza-cloudflare.md`). **No bajar el plan Pro de Vercel** hasta una semana después del corte: el sitio se pausaría.
+
 > ## ⏱️ ADIVINÁ EL TEMA AL MILISEGUNDO Y LOS DIEZ MEJORES DE TODOS (2026-12-31) — `D-103`, `D-104`, `T-566`
 >
 > **Integrado a `main`** el 2026-12-31 por el PR #130 (rama `worktree-tema-fichin-tiempos`), con el OK del usuario. Pedido del usuario: tiempo hasta el milisegundo, más

@@ -58,3 +58,6 @@ Docs/DIFUSION/lote/
 !public/audio/8bits/*.mp3
 # Los temas separados en batería, bajo, guitarra y voz, para «Pista por pista» (`D-121`).
 !public/audio/pistas/*.mp3
+
+# Wrangler (Cloudflare)
+.wrangler/

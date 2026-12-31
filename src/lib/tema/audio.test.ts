@@ -69,6 +69,7 @@ function conEntorno(estado: Estado, resumeFunciona = true) {
   // ahora depende de `currentTime`, asi que un doble congelado no probaria nada.
   g.Audio = function () {
     const el = {
+      addEventListener: () => {},
       src: '',
       currentTime: 0,
       preload: '',

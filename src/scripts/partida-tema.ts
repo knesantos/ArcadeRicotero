@@ -37,6 +37,7 @@ import {
   DURACION_FRAGMENTO_SEG,
 } from '../lib/tema/escalera.ts';
 import { Reproductor, urlDeTema } from '../lib/tema/audio.ts';
+import { cuidarPuerta, paraEtiqueta } from '../lib/audio/rutas-de-audio.ts';
 import { sonarAunqueEsteEnSilencio, laLlaveManda } from '../lib/audio/sesion.ts';
 import { PARTIDA, REVELACION, RESULTADO, TARJETA, TRAMOS, PANTALLA_0, SIN_SONIDO, SIN_FIN, RETO, RECORDS } from '../lib/tema/copy.ts';
 import {
@@ -1631,7 +1632,8 @@ function armarEntero(tema: Tema): void {
   quitarEntero();
   const audio = el('audio', 'revelacion-audio');
   audio.preload = 'none';
-  audio.src = urlDeTema(tema.slug);
+  cuidarPuerta(audio);
+  audio.src = paraEtiqueta(urlDeTema(tema.slug));
   audioEntero = audio;
 
   const pista = el('div', 'entero');

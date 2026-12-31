@@ -86,6 +86,13 @@ test('sin red: lo que no está en la lista no se toca', async () => {
   assert.equal(await sinRed([], {})('/audio/temas/gualicho.mp3', 'no-cors'), null);
 });
 
+test('sin red: la puerta del `<audio>` (`/suena/`) encuentra lo que se bajó de `/audio/`', async () => {
+  const pedir = sinRed([['/audio/a.mp3', 'h']], { '/audio/a.mp3?h=h': '0123456789' });
+  const r = (await pedir('/suena/a.mp3', 'no-cors', 'bytes=0-1'))!;
+  assert.equal(r.status, 206);
+  assert.equal(await r.text(), '01');
+});
+
 test('un audio pedido por pedazos vuelve cortado, como lo exige Safari', async () => {
   const pedir = sinRed([['/a.mp3', 'h']], { '/a.mp3?h=h': '0123456789' });
   const r = (await pedir('/a.mp3', 'no-cors', 'bytes=2-5'))!;
