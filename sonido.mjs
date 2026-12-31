@@ -24,7 +24,7 @@ async function wd(metodo, ruta, cuerpo) {
   const r = await fetch('http://localhost:4455' + ruta, {
     method: metodo,
     ...(cuerpo ? { body: JSON.stringify(cuerpo), headers: { 'content-type': 'application/json' } } : {}),
-    signal: AbortSignal.timeout(280000),
+    signal: AbortSignal.timeout(ruta === '/session' ? 540000 : 120000),
   });
   const { value } = await r.json();
   if (value?.error) throw new Error(`${value.error}: ${value.message}`);
@@ -38,7 +38,7 @@ const abrirSesion = async (cuerpo) => { for (let i = 1; ; i++) {
   catch (e) { console.log('sesión, intento', i, e.message.slice(0, 160)); if (i === 4) throw e; await espera(5000); } } };
 const ses = await abrirSesion({ capabilities: { alwaysMatch: {
   browserName: 'Safari', platformName: 'iOS', 'appium:automationName': 'XCUITest', 'appium:udid': aparato.udid,
-  'appium:wdaLaunchTimeout': 240000, 'appium:wdaConnectionTimeout': 240000, 'appium:newCommandTimeout': 300, 'appium:safariInitialUrl': B + '/redondopedia/', 'appium:webviewConnectTimeout': 60000 } } });
+  'appium:simulatorStartupTimeout': 300000, 'appium:wdaLaunchTimeout': 240000, 'appium:wdaConnectionTimeout': 240000, 'appium:newCommandTimeout': 300, 'appium:safariInitialUrl': B + '/redondopedia/', 'appium:webviewConnectTimeout': 60000 } } });
 const s = `/session/${ses.sessionId}`;
 const js = (script, ...args) => wd('POST', `${s}/execute/sync`, { script, args });
 const foto = async (n) => writeFileSync(`capturas/${n}.png`, Buffer.from(await wd('GET', `${s}/screenshot`), 'base64'));
@@ -91,6 +91,17 @@ async function tocar(sel, texto = '') {
       antes = JSON.stringify(r); await espera(300);
     }
     if (!r) continue;
+    // Tapado por algo pegado a la pantalla (la hoja del recital): se corre la página, como haría quien juega.
+    if (!(await js('const q = document.elementFromPoint(arguments[1], arguments[2]); return !!q && arguments[0].contains(q)', e, r.x, r.y))) {
+      let libre = null;
+      for (const baja of [-120, -60, 60, 120, 180]) {
+        await js('window.scrollBy({ top: arguments[0], behavior: "instant" })', baja); await espera(300);
+        libre = await js('const r = arguments[0].getBoundingClientRect(), x = r.x + r.width / 2, y = r.y + r.height / 2, q = document.elementFromPoint(x, y); return q && arguments[0].contains(q) ? { x, y } : null', e);
+        if (libre) break;
+      }
+      if (!libre) { console.log('  tapado:', sel); continue; }
+      r = libre;
+    }
     await dedo(r.x - corrido.x, r.y - corrido.y);
     await espera(400);
     if (await js('return window.__dio !== false')) return true;
@@ -124,7 +135,7 @@ async function prueba(nombre, f) {
   await foto(nombre.replace(/\W+/g, '-')).catch(() => {});
   console.log(...resultados.at(-1));
 }
-await calibrar();
+for (let i = 1; ; i++) { try { await calibrar(); break; } catch (e) { console.log('calibración, intento', i, e.message); if (i === 5) throw e; await espera(4000); } }
 const MP3 = '/audio/fragmentos/alien-duce.mp3';
 const boton = (cuerpo) => js(`document.body.innerHTML = '<main><button id="b" style="font-size:40px">TOCAR</button></main>';
   document.getElementById('b').onclick = async () => { const u = '${MP3}'; ${cuerpo} };`);
