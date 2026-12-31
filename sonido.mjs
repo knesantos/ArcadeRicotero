@@ -54,25 +54,36 @@ async function abrir(ruta) {
   await wd('POST', `${s}/url`, { url: B + ruta });
   await espera(2500);
   await js(ANOTAR);
+  if (!nativo) await js(PUENTE);
 }
 const ver = () => js(`return { e: __a.map(a => ({ src: a.src.startsWith('blob:') ? 'memoria' : new URL(a.src).pathname,
   t: +a.currentTime.toFixed(2), dur: +(a.duration || 0).toFixed(1), pausa: a.paused, mudo: a.muted,
   loop: a.loop, bytes: a.webkitAudioDecodedByteCount })), no: __no, err: __err }`);
 let corrido = { x: 0, y: 0 };
-const dedo = (x, y) => wd('POST', `${s}/actions`, { actions: [{ type: 'pointer', id: 'dedo', parameters: { pointerType: 'touch' }, actions: [
-  { type: 'pointerMove', duration: 0, x: Math.round(x), y: Math.round(y) }, { type: 'pointerDown', button: 0 },
-  { type: 'pause', duration: 80 }, { type: 'pointerUp', button: 0 }] }] });
+/** El simulador deja el dedo apoyado hasta que se lo sueltan aparte. */
+const dedo = async (x, y) => {
+  await wd('POST', `${s}/actions`, { actions: [{ type: 'pointer', id: 'dedo', parameters: { pointerType: 'touch' }, actions: [
+    { type: 'pointerMove', duration: 0, x: Math.round(x), y: Math.round(y) }, { type: 'pointerDown', button: 0 }] }] });
+  await wd('DELETE', `${s}/actions`);
+};
+let nativo = true;
+/** Si el simulador no arma el clic, se arma al levantar el dedo: adentro del mismo toque real. */
+const PUENTE = `let de = null;
+  addEventListener('touchstart', e => { de = e.target; }, { capture: true, passive: true });
+  addEventListener('touchend', e => { if (!e.isTrusted || !de) return; e.preventDefault(); const b = de.closest('button, a, summary, input') ?? de; de = null; b.click(); }, { passive: false });`;
 /** Mide dónde cae el dedo contra dónde se lo mandó. */
 async function calibrar() {
   await abrir('/redondopedia/');
   await js(`document.body.innerHTML = '<button id="todo" style="position:fixed;inset:0;width:100%;height:100%">x</button>'; window.__t = [];
-    for (const n of ['touchstart', 'pointerdown', 'click']) addEventListener(n, e => { const q = e.touches?.[0] ?? e;
-      __t.push({ n, x: q.clientX, y: q.clientY, real: e.isTrusted }); }, true);`);
+    for (const n of ['touchstart', 'touchend', 'pointerdown', 'click']) addEventListener(n, e => { const q = e.touches?.[0] ?? e;
+      __t.push({ n, x: q.clientX, y: q.clientY, ms: Math.round(e.timeStamp), real: e.isTrusted }); }, true);`);
   await dedo(200, 300); await espera(1500);
   const v = await js('return { t: __t, alto: innerHeight, vv: visualViewport.offsetTop }');
   console.log('calibración, dedo en 200,300:', JSON.stringify(v));
-  const q = v.t.find((x) => x.n === 'click') ?? v.t[0];
+  const q = v.t[0];
   if (!q) throw new Error('los toques no llegan a la página');
+  nativo = v.t.some((x) => x.n === 'click');
+  console.log('calibración, clic nativo:', nativo);
   corrido = { x: q.x - 200, y: q.y - 300 };
 }
 /** Toca el primer elemento visible que cumpla el selector y el texto. */
@@ -125,6 +136,12 @@ await prueba('control: sin toque Safari lo frena', async () => {
   const c = await js('return window.__c');
   if (c !== 'NotAllowedError') throw new Error('se esperaba NotAllowedError y dio ' + c);
   return c;
+});
+await prueba('control: con toque suena', async () => {
+  await abrir('/redondopedia/');
+  await boton(`const a = new Audio(u.replace('/audio', '/suena')); a.play().catch(() => {});`);
+  await pedir('#b');
+  return await suena();
 });
 await prueba('control: bajar 3 s y recien ahi play', async () => {
   await abrir('/redondopedia/');
