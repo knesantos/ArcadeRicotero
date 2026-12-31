@@ -22,7 +22,8 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - run: node sonido.mjs
+      - run: (brew install facebook/fb/idb-companion && pipx install fb-idb --python python3.12) > idb.txt 2>&1 || tail -5 idb.txt
+      - run: node diag.mjs
         env:
           IOS: ${{ matrix.ios }}
       - if: always()
