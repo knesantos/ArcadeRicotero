@@ -31,7 +31,15 @@ const requerida = (n) => process.env[n] ?? (() => { throw new Error(`Falta la va
 /** Lo que se juega. El tema no está en un banco con opciones: los distractores son de acá, de la misma época. */
 const TEMA = { slug: 'vencedores-vencidos', opciones: ['Ropa sucia', 'Vencedores vencidos', 'Mi perro dinamita', 'Rock para los dientes'] };
 const VERSO = datos('letra.json').items.find((i) => i.id === 'CL-267');
-const TAPA = datos('tapa.json').items.find((i) => i.id === 'TP-004');
+const ITEM_TAPA = datos('tapa.json').items.find((i) => i.id === 'TP-004');
+/** El banco no trae las opciones armadas (`D-115`): la buena y los tres discos más parecidos. */
+const TAPA = {
+  ...ITEM_TAPA,
+  opciones: [
+    { texto: ITEM_TAPA.imagen.disco, correcta: true },
+    ...ITEM_TAPA.parecidos.slice(0, 3).map((texto) => ({ texto, correcta: false })),
+  ],
+};
 if (VERSO.estado !== 'listo' || TAPA.estado !== 'listo') throw new Error('El verso y la tapa tienen que estar listos en su banco');
 const TITULO_TEMA = datos('cancionero.json').temas.find((t) => t.slug === TEMA.slug).titulo;
 const correcta = (it) => it.opciones.find((o) => o.correcta).texto;
@@ -142,7 +150,7 @@ h1{font-family:var(--fuente-marca-firma);font-size:96px}
 .cuadro::after{content:'';position:absolute;inset:0;background-image:var(--textura-grano);background-size:140px;opacity:.15}
 `)}${arriba(3, 'UN PEDAZO, NADA MÁS')}
 <h1>Adiviná la tapa</h1>
-<div class="cuadro"><img src="${raiz}/public/tapas/detalle/${TAPA.imagen.archivo}.jpg" alt=""></div>
+<div class="cuadro"><img src="${raiz}/public/tapas/detalle/${TAPA.imagen.encuadres[0].archivo}.jpg" alt=""></div>
 ${hueco('PEGATINA DE PRUEBA')}
 ${pie}</body></html>`;
 }

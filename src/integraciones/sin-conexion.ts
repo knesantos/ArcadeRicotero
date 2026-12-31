@@ -21,7 +21,7 @@ export type Archivo = readonly [ruta: string, huella: string, peso: number];
  * Carpetas que van enteras: los juegos arman estas rutas con el nombre del tema o del disco
  * (`/tapas/${slug}.jpg`), así que leyendo el código no aparecen.
  */
-const ENTERAS = ['audio/fragmentos', 'tapas', 'tarjetas', 'sprites', 'marca'];
+const ENTERAS = ['audio/fragmentos', 'audio/pistas', 'tapas', 'tarjetas', 'sprites', 'marca'];
 
 /** El verso que canta «Último bondi a Finisterre» cuando no tiene el tema entero (`partida-bondi.ts`). */
 const SUELTOS = ['/audio/bestiario/el-zumba.mp3'];
@@ -43,6 +43,9 @@ export function pantallas(salida: string): string[] {
   const juegos = readdirSync(join(salida, 'juegos'))
     .filter((j) => existsSync(join(salida, 'juegos', j, 'index.html')))
     .map((j) => `/juegos/${j}/`);
+  // «Otros modos» (`D-121`) cuelga adentro de su juego.
+  const modos = '/juegos/adivinar-el-tema/variantes/';
+  if (existsSync(join(salida, modos, 'index.html'))) juegos.push(modos);
   return ['/', '/llevatelo/', '/sin-senal/', '/quiz/', ...juegos];
 }
 

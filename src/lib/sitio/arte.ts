@@ -254,7 +254,11 @@ export function discoDeRecorte(ruta: string): string | null {
   if (detalle) return DISCO_DE[detalle[1]!] ?? null;
 
   const archivo = ruta.split('/').pop();
-  const slug = Object.keys(FIGURA_DE_DISCO).find((s) => FIGURA_DE_DISCO[s] === archivo);
+  // La figura del pie y la calcomanía de un disco pueden no ser la misma pieza (`D-120`: el muñeco
+  // del antifaz es solo calcomanía), y las dos acreditan.
+  const slug =
+    Object.keys(FIGURA_DE_DISCO).find((s) => FIGURA_DE_DISCO[s] === archivo) ??
+    Object.keys(STICKER_DISCO).find((s) => STICKER_DISCO[s] === archivo);
   return slug ? (TITULO_DE_DISCO[slug] ?? null) : null;
 }
 

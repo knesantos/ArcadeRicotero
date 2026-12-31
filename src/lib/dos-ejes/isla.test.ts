@@ -112,3 +112,12 @@ test('el plano es una imagen con su texto y no tiene nada que se toque (UX-38 §
   // La grilla sigue con su única `disposicion()`.
   assert.equal(ISLA.match(/disposicion\(banco/g)?.length, 1, 'la grilla calcula la disposición dos veces');
 });
+
+test('lo que salió se anota al mostrarlo y dura entre visitas (D-111, D-117)', () => {
+  assert.match(ISLA, /abrirMemoria\(JUEGO, guardadoDelAparato\(\)\)/, 'la memoria no es la del aparato');
+  assert.match(ISLA, /sortearPartida\(banco, Math\.random, memoria\.vistos\(\)\)/, 'el sorteo no mira la memoria');
+  const pinta = ISLA.slice(ISLA.indexOf('function pintarPregunta('), ISLA.indexOf('function elegir('));
+  assert.match(pinta, /memoria\.anotar\(item\.id\)/, 'la escena no se anota al mostrarla');
+  const empieza = ISLA.slice(ISLA.indexOf('function empezar('), ISLA.indexOf('function abrirElLibro('));
+  assert.ok(!/memoria\.anotar/.test(empieza), 'se anota al sortear: lo que no se llegó a ver se pierde');
+});

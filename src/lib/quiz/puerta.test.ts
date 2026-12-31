@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 
 import { puertaDelQuiz } from './puerta.ts';
 import { puertaHacia, hrefDelDisco, HREF_TAPAS } from '../puerta.ts';
+import { TIRADA } from './tirada.ts';
 import { comenzar, responder, retirarse, type Partida } from './vidas.ts';
 import { cargarBanco, type BancoCrudo, type Item } from './banco.ts';
 import { DISCOS } from '../letra/discos.ts';
@@ -101,8 +102,8 @@ test('T-535: ninguna fácil pide ubicar un tema o un verso en la discografía', 
   }
 });
 
-test('T-535: toda partida abre con el pozo fácil entero antes de la primera media', () => {
-  const faciles = BANCO.filter((i) => i.dificultad === 'facil').length;
+test('T-535: toda partida abre con el escalón fácil entero antes de la primera media', () => {
+  const faciles = TIRADA.facil;
   for (let s = 0; s < 100; s++) {
     let semilla = s + 7;
     const azar = () => ((semilla = (semilla * 1664525 + 1013904223) >>> 0) / 4294967296);

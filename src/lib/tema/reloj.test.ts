@@ -120,3 +120,15 @@ test('el total de la vuelta es la suma de los temas', () => {
   assert.equal(total([6_000, 11_000, 4_000, 43_000]), 64_000);
   assert.equal(duracion(total([6_000, 11_000, 4_000, 43_000])), '1 m 04 s');
 });
+
+test('cada tema se cierra en milisegundos enteros: la suma da lo mismo acá y en el servidor', () => {
+  let t = 0;
+  const c = new Cronometro(() => t);
+  const tiempos = [2096.4, 3975.4, 2466.4].map((dura) => {
+    c.arrancar();
+    t += dura;
+    return c.cerrar();
+  });
+  assert.deepEqual(tiempos, [2096, 3975, 2466]);
+  assert.equal(total(tiempos), 8537);
+});

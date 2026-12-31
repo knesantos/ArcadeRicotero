@@ -17,13 +17,14 @@ interface Crudo {
 export function servir(crudo: Crudo): Banco {
   return {
     preguntasPorEje: crudo.preguntasPorEje,
-    momentos: crudo.momentos.map(({ id, nombre, canta }) => ({ id, nombre, canta })),
-    cuadrantes: crudo.cuadrantes.map(({ id, luzOscuridad, ordenCaos, nombre, bajada, estado }) => ({
+    momentos: crudo.momentos.map(({ id, nombre, canta, otrasCantan }) => ({ id, nombre, canta, otrasCantan })),
+    cuadrantes: crudo.cuadrantes.map(({ id, luzOscuridad, ordenCaos, nombre, bajada, otrasBajadas, estado }) => ({
       id,
       luzOscuridad,
       ordenCaos,
       nombre,
       bajada,
+      otrasBajadas,
       estado,
     })),
     items: crudo.items

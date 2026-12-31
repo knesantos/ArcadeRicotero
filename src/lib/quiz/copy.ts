@@ -170,7 +170,7 @@ export function comparacion(r: Resultado, d: DesafioDeQuery): string {
 /** D1 — texto del tuit, uno por desenlace (`CNT-10` S1, S2, S3). */
 export function textoParaCompartir(r: Resultado): string {
   if (r.desenlace === 'victoria') {
-    return `Agoté las ${r.total} preguntas del fichín ricotero sin perder una vida. ¿Vos cuántas aguantás?`;
+    return `Llegué al final de las ${r.total} preguntas del fichín ricotero sin perder una vida. ¿Vos cuántas aguantás?`;
   }
   if (r.desenlace === 'derrota') {
     return `Las tres vidas se me apagaron en la pregunta ${r.pregunta} del fichín ricotero. ¿Vos hasta dónde llegás?`;
@@ -181,7 +181,7 @@ export function textoParaCompartir(r: Resultado): string {
 /** E1, E2, E3 — el encabezado de cada desenlace (`CNT-10`, registro 1). */
 export const DESENLACES: Record<Resultado['desenlace'], { titulo: string; rotulo: string }> = {
   derrota: { titulo: 'Se te apagaron las tres vidas.', rotulo: 'DERROTA' },
-  victoria: { titulo: 'Llegaste con las tres vidas prendidas.', rotulo: 'VICTORIA' },
+  victoria: { titulo: 'Llegaste al final y seguís en pie.', rotulo: 'VICTORIA' },
   retirada: { titulo: 'Te vas con las vidas que te quedan.', rotulo: 'RETIRADA' },
 };
 
@@ -343,7 +343,7 @@ export const FICHIN = {
   ruidosTecla: 'Ruidos',
   /** La salida del resultado, la cinta de siempre. */
   volver: 'Volvé al fichín',
-  /** La hazaña: agotar el banco sin perder una sola vida. */
+  /** La hazaña: terminar la partida sin perder una sola vida. */
   hazana: '¡Sin perder una!',
 } as const;
 

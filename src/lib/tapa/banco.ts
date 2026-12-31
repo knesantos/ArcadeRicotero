@@ -1,6 +1,6 @@
 /**
  * Tipos y carga del banco de "adivinar la tapa". Implementa `CTR-05`
- * (`Docs/ARQ/ARQ-schema-adivinar-tapa.md`) y la historia `US-04`.
+ * (`Docs/ARQ/ARQ-schema-adivinar-tapa.md`, v3 desde `D-115`) y la historia `US-04`.
  *
  * Es hermano de `src/lib/quiz/banco.ts` y hace lo mismo: pone tipos sobre el JSON y
  * saca del payload lo que el jugador no tiene que ver. Lo que cambia es que acá la
@@ -22,7 +22,6 @@
 import type { Dificultad } from '../quiz/banco.ts';
 
 export type Estado = 'borrador' | 'listo' | 'retirado';
-export type Encuadre = 'entera' | 'detalle';
 export type Auditoria =
   | 'original confirmada'
   | 'reedicion confirmada'
@@ -57,26 +56,25 @@ export interface Credito {
   readonly origen?: string;
 }
 
-export interface ImagenCruda {
+/** Un recorte de la tapa (`CTR-05` v3, `D-115`): cada partida sale uno. */
+export interface EncuadreCrudo {
   readonly archivo: string;
-  readonly encuadre: Encuadre;
-  readonly disco: string;
-  readonly edicion: string;
-  readonly auditoria: Auditoria;
-  readonly credito: Credito;
+  /** Dónde cae y cuánto ocupa, en fracciones de la tapa. Con esto lo imprime el generador. */
+  readonly centro: readonly [number, number];
+  readonly lado: number;
   /**
-   * Qué se ve en el recorte, para quien no lo ve (`CTR-05` v2, `T-534`). Es el `alt` de la
-   * imagen mientras se juega: no nombra el disco ni usa una palabra de su título. Obligatoria
-   * en un ítem `listo`; un borrador puede no tenerla todavía.
+   * Qué se ve en el recorte, para quien no lo ve (`T-534`). Es el `alt` de la imagen mientras
+   * se juega: no nombra ningún disco. Obligatoria en un ítem `listo`.
    */
   readonly descripcion?: string;
 }
 
-export interface OpcionCruda {
-  readonly texto: string;
-  readonly correcta: boolean;
-  /** Por qué este distractor es falso. Interna: no viaja al cliente. */
-  readonly nota?: string;
+export interface ImagenCruda {
+  readonly disco: string;
+  readonly edicion: string;
+  readonly auditoria: Auditoria;
+  readonly credito: Credito;
+  readonly encuadres: readonly EncuadreCrudo[];
 }
 
 export interface RotuloCrudo {
@@ -89,7 +87,8 @@ export interface ItemCrudo {
   readonly us: readonly string[];
   readonly dificultad: Dificultad;
   readonly imagen: ImagenCruda;
-  readonly opciones: readonly OpcionCruda[];
+  /** Los discos que más se confunden con este, del que más al que menos (`sorteo.ts`). */
+  readonly parecidos: readonly string[];
   readonly explicacion?: string;
   readonly rotulo?: RotuloCrudo;
   readonly fuentes: readonly string[];
@@ -107,18 +106,19 @@ export interface BancoCrudo {
   readonly items: readonly ItemCrudo[];
 }
 
-export interface Opcion {
-  readonly texto: string;
-  readonly correcta: boolean;
+export interface Encuadre {
+  readonly ruta: string;
+  readonly centro: readonly [number, number];
+  readonly lado: number;
+  /** El `alt` del recorte mientras se juega. Nunca nombra el disco. */
+  readonly descripcion: string;
 }
 
 export interface Imagen {
-  readonly ruta: string;
-  readonly encuadre: Encuadre;
+  readonly disco: string;
   readonly edicion: string;
   readonly credito: Credito;
-  /** El `alt` del recorte mientras se juega. Nunca nombra el disco. */
-  readonly descripcion: string;
+  readonly encuadres: readonly Encuadre[];
 }
 
 /** Lo que efectivamente viaja al navegador. Sin notas internas. */
@@ -126,23 +126,16 @@ export interface Item {
   readonly id: string;
   readonly dificultad: Dificultad;
   readonly imagen: Imagen;
-  readonly opciones: readonly Opcion[];
+  readonly parecidos: readonly string[];
   readonly explicacion?: string;
   readonly rotulo?: RotuloCrudo;
 }
 
 export class BancoInvalido extends Error {}
 
-/**
- * De dónde sale el archivo según el encuadre.
- *
- * Los produce `scripts/generar-tapas.mjs`: la tapa entera vive en `public/tapas/` y el
- * detalle recortado en `public/tapas/detalle/` (`D-21`, `UX-04`).
- */
-export function rutaImagen(imagen: Pick<ImagenCruda, 'archivo' | 'encuadre'>): string {
-  return imagen.encuadre === 'detalle'
-    ? `/tapas/detalle/${imagen.archivo}.jpg`
-    : `/tapas/${imagen.archivo}.jpg`;
+/** Los recortes los imprime `scripts/generar-tapas.mjs` en `public/tapas/detalle/` (`D-21`, `UX-04`). */
+export function rutaImagen(archivo: string): string {
+  return `/tapas/detalle/${archivo}.jpg`;
 }
 
 /** Quita del ítem todo lo que el jugador no tiene que ver. */
@@ -151,13 +144,17 @@ export function aPayload(item: ItemCrudo): Item {
     id: item.id,
     dificultad: item.dificultad,
     imagen: {
-      ruta: rutaImagen(item.imagen),
-      encuadre: item.imagen.encuadre,
+      disco: item.imagen.disco,
       edicion: item.imagen.edicion,
       credito: item.imagen.credito,
-      descripcion: item.imagen.descripcion ?? '',
+      encuadres: item.imagen.encuadres.map((e) => ({
+        ruta: rutaImagen(e.archivo),
+        centro: e.centro,
+        lado: e.lado,
+        descripcion: e.descripcion ?? '',
+      })),
     },
-    opciones: item.opciones.map((o) => ({ texto: o.texto, correcta: o.correcta })),
+    parecidos: item.parecidos,
     ...(item.explicacion ? { explicacion: item.explicacion } : {}),
     ...(item.rotulo ? { rotulo: item.rotulo } : {}),
   };
@@ -236,14 +233,13 @@ export function verificarInvariantes(items: readonly ItemCrudo[]): void {
     if (vistos.has(it.id)) throw new BancoInvalido(`id repetido: ${it.id}`);
     vistos.add(it.id);
 
-    const correctas = it.opciones.filter((o) => o.correcta).length;
-    if (correctas !== 1) {
-      throw new BancoInvalido(`${it.id}: tiene ${correctas} opciones correctas, tiene que haber 1`);
+    // Los distractores se sortean en cada partida y en las difíciles salen de acá (`D-115`).
+    const parecidos = new Set(it.parecidos);
+    if (parecidos.size < 3 || parecidos.size !== it.parecidos.length || parecidos.has(it.imagen.disco)) {
+      throw new BancoInvalido(`${it.id}: hacen falta tres parecidos distintos, y distintos del disco`);
     }
-    // BR-04: cuatro opciones, igual que el quiz.
-    if (it.opciones.length !== 4) {
-      throw new BancoInvalido(`${it.id}: tiene ${it.opciones.length} opciones, BR-04 fija 4`);
-    }
+    const desconocido = [it.imagen.disco, ...it.parecidos].find((t) => !TITULOS_DE_DISCO.includes(t));
+    if (desconocido) throw new BancoInvalido(`${it.id}: "${desconocido}" no es uno de los diez discos`);
     // D-21 y D-04: ninguna tapa llega a pantalla sin nombrar a Rocambole.
     if (!it.imagen.credito?.autor?.trim()) {
       throw new BancoInvalido(`${it.id}: la imagen no trae credito y ninguna tapa se publica sin firmar`);
@@ -259,15 +255,19 @@ export function verificarInvariantes(items: readonly ItemCrudo[]): void {
     if (!it.imagen.edicion?.trim()) {
       throw new BancoInvalido(`${it.id}: la imagen no declara que edicion es`);
     }
-    // `CTR-05` v2 (`T-534`): el recorte se describe, y la descripcion no cuenta la respuesta.
+    // `T-534`: cada recorte se describe, y ninguna descripcion cuenta la respuesta.
     // Va aca y no solo en el schema: `cargarBanco` es lo que corre el build.
-    const descripcion = it.imagen.descripcion?.trim() ?? '';
-    if (it.estado === 'listo' && descripcion.length < DESCRIPCION_MIN) {
-      throw new BancoInvalido(`${it.id}: el recorte no trae descripcion y no se puede jugar sin ver`);
-    }
-    const fugas = fugasDeDescripcion(descripcion, it.opciones.map((o) => o.texto));
-    if (fugas.length > 0) {
-      throw new BancoInvalido(`${it.id}: la descripcion del recorte regala la respuesta: ${fugas.join('; ')}`);
+    if (it.imagen.encuadres.length === 0) throw new BancoInvalido(`${it.id}: no tiene ningun recorte`);
+    for (const e of it.imagen.encuadres) {
+      const descripcion = e.descripcion?.trim() ?? '';
+      if (it.estado === 'listo' && descripcion.length < DESCRIPCION_MIN) {
+        throw new BancoInvalido(`${it.id}: el recorte ${e.archivo} no trae descripcion y no se puede jugar sin ver`);
+      }
+      // Cualquiera de los diez puede salir como opcion: se mira contra todos.
+      const fugas = fugasDeDescripcion(descripcion, TITULOS_DE_DISCO);
+      if (fugas.length > 0) {
+        throw new BancoInvalido(`${it.id}: la descripcion de ${e.archivo} regala la respuesta: ${fugas.join('; ')}`);
+      }
     }
     if (it.fuentes.length === 0) {
       throw new BancoInvalido(`${it.id}: no cita ninguna ficha`);

@@ -19,6 +19,7 @@
  */
 
 import type { Escalonable } from '../escalonar.ts';
+import { turnos } from '../memoria.ts';
 import type { Guardado } from './sin-fin.ts';
 
 /** La clave de `localStorage`. */
@@ -63,6 +64,10 @@ export function abrirMemoria(guardado: Guardado | null): {
     },
   };
 }
+
+/** Primero lo que nunca sonó, después lo que sonó hace mucho y al final lo que sonó hace poco. */
+export const turnoDe = (pozo: readonly ConSlug[], oidos: readonly string[]): ((t: ConSlug) => number) =>
+  turnos(pozo, oidos, (t) => t.slug, (t) => t.dificultad);
 
 /** Los temas del pozo que sonaron hace poco: la mitad más nueva de cada nivel. */
 export function recientes(pozo: readonly ConSlug[], oidos: readonly string[]): ReadonlySet<string> {

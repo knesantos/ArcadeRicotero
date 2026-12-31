@@ -115,46 +115,33 @@ const DERIVADOS = [
  * entera**, asi que de paso muere entero el defecto que motivo el cambio anterior: si el
  * titulo impreso no entra en el recorte, no hay nada que leer.
  *
- * `zoom` es el lado del recorte como fraccion del lado corto del master, y sale de la
- * dificultad del item en `tapa.json` — es lo que hace que `BR-01` escalone de verdad:
+ * Cada tapa tiene varios recortes (`D-115`) y **la tabla vive en `src/data/tapa.json`**: el
+ * `centro` y el `lado` (fracciones del master) de cada `imagen.encuadres[]`. La leen este script
+ * y la isla, que así sabe a qué lugar de la tapa vuelve el pedazo al revelar. El lado sigue a la
+ * dificultad del ítem —`facil` 0.28 a 0.40, `media` 0.24 a 0.32, `dificil` 0.20 a 0.30— y los
+ * cincuenta están mirados uno por uno: ninguno llega al título.
  *
- *   facil   0.40  ~381 px del master: se ve un motivo entero
- *   media   0.26  ~248 px: se ve una parte de un motivo
- *   dificil 0.22  ~210 px: se ve un rasgo suelto, y hay que saber
+ * El master de un recorte es SIEMPRE el de la ficha de ese disco (`FICHAS`): se juega con la
+ * misma cara que se revela. Para reimprimir solo estos, sin tocar fichas ni fondos:
  *
- * `centro` es donde cae ese cuadrado, en fracciones del master. Elegidos mirando los diez
- * masters de a uno: cada uno cae sobre el motivo que un ricotero reconoce, nunca sobre el
- * titulo. La eleccion es discutible y por eso esta en una tabla y no adentro del codigo.
+ *   node scripts/generar-tapas.mjs --solo-zooms
  *
  * ESTA FORMA SI AGRANDA, y es la unica. El resto del script no agranda nunca (`UX-04`),
  * porque ahi la nitidez es todo. Aca no: negarse a agrandar seria topear en silencio cuan
- * fuerte puede ser el zoom, que es justo lo que se pidio. Un dificil sale de 210 px a 480
+ * fuerte puede ser el zoom, que es justo lo que se pidio. Un 0.20 sale de 190 px a 480
  * y se ve blando — en un juego de zoom eso no es un defecto, es el genero.
  *
  * DEUDA CON `UX-05`: el catalogo de `experiencia` no tiene esta forma. Propuesta en
  * `Docs/SUGERENCIAS/HILO-para-experiencia-tapas-sin-titulo.md`.
  */
-const ZOOM = { facil: 0.4, media: 0.26, dificil: 0.22 };
+const SOLO_ZOOMS = process.argv.includes('--solo-zooms');
 
-const JUEGO = [
-  // slug del item -> de que master sale el zoom y donde cae el centro
-  { slug: 'gulp', master: 'gulp-frontal.jpg', centro: [0.42, 0.33], nivel: 'facil' },
-  // El titulo rojo esta arriba; el centro va a la multitud de caras grises, que es el
-  // motivo de la tapa y no dice ni una letra.
-  { slug: 'oktubre', master: 'oktubre-frontal.jpg', centro: [0.5, 0.83], nivel: 'facil' },
-  { slug: 'luzbelito', master: 'luzbelito-frontal.jpg', centro: [0.5, 0.52], nivel: 'facil' },
-  { slug: 'un-baion-para-el-ojo-idiota', master: 'un-baion-para-el-ojo-idiota-frontal.jpg', centro: [0.72, 0.35], nivel: 'media' },
-  { slug: 'bang-bang-estas-liquidado', master: 'bang-bang-estas-liquidado-frontal.jpg', centro: [0.8, 0.33], nivel: 'media' },
-  { slug: 'ultimo-bondi-a-finisterre', master: 'ultimo-bondi-a-finisterre-frontal.jpg', centro: [0.5, 0.5], nivel: 'media' },
-  { slug: 'lobo-suelto', master: 'lobo-suelto-cordero-atado-cd1-frontal.jpg', centro: [0.53, 0.47], nivel: 'dificil' },
-  { slug: 'cordero-atado', master: 'lobo-suelto-cordero-atado-cd2-frontal.jpg', centro: [0.68, 0.28], nivel: 'dificil' },
-  { slug: 'momo-sampler', master: 'momo-sampler-frontal.jpg', centro: [0.57, 0.48], nivel: 'dificil' },
-  // Hasta el 2026-12-19 salia de la trasera (la olla con el cucharon) mientras la ficha que se
-  // imprime al acertar ya era el frente rojo: se jugaba con una cara y se revelaba otra. El
-  // zoom sale SIEMPRE del mismo master que la ficha, y `encuadre.test.ts` lo vigila. El centro
-  // cae en el haz de luz sobre la gente, lejos del rotulo y de la mosca, que regalan el disco.
-  { slug: 'la-mosca-y-la-sopa', master: 'la-mosca-y-la-sopa-frontal-real.jpg', centro: [0.79, 0.35], nivel: 'dificil' },
-];
+/** El slug de disco de un recorte: `gulp-zoom-3` → `gulp`. */
+const discoDe = (archivo) => archivo.replace(/-zoom(-\d+)?$/, '');
+
+const ZOOMS = JSON.parse(fs.readFileSync('src/data/tapa.json', 'utf8')).items.flatMap((it) =>
+  it.imagen.encuadres.map((e) => ({ ...e, master: FICHAS[discoDe(e.archivo)] })),
+);
 
 const kb = (ruta) => fs.statSync(ruta).size / 1024;
 
@@ -183,7 +170,7 @@ const avisos = [];
 // --- fichas -----------------------------------------------------------------
 fs.mkdirSync(destino, { recursive: true });
 console.log('FICHAS (320 px)');
-for (const [slug, archivo] of Object.entries(FICHAS)) {
+for (const [slug, archivo] of SOLO_ZOOMS ? [] : Object.entries(FICHAS)) {
   const desde = path.join(origen, archivo);
   if (!fs.existsSync(desde)) {
     avisos.push(`falta el master ${archivo} (ficha ${slug})`);
@@ -196,7 +183,7 @@ for (const [slug, archivo] of Object.entries(FICHAS)) {
 }
 
 // --- derivados --------------------------------------------------------------
-for (const forma of ['detalle', 'fondo']) {
+for (const forma of SOLO_ZOOMS ? [] : ['detalle', 'fondo']) {
   const carpeta = path.join(destino, forma);
   fs.mkdirSync(carpeta, { recursive: true });
   console.log(`\n${forma.toUpperCase()}S (${ANCHO[forma]} px${forma === 'fondo' ? `, tope ${TOPE_KB_FONDO} KB` : ''})`);
@@ -255,35 +242,31 @@ for (const forma of ['detalle', 'fondo']) {
   fs.mkdirSync(carpeta, { recursive: true });
   console.log(`\nZOOMS DEL JUEGO (${ANCHO.detalle} px, esta forma si agranda)`);
 
-  for (const z of JUEGO) {
-    const desde = path.join(origen, z.master);
-    if (!fs.existsSync(desde)) {
-      avisos.push(`falta el master ${z.master} (zoom ${z.slug})`);
-      console.log('  FALTA', z.master);
+  for (const z of ZOOMS) {
+    const desde = path.join(origen, z.master ?? '');
+    if (!z.master || !fs.existsSync(desde)) {
+      avisos.push(`falta el master de ${z.archivo}`);
+      console.log('  FALTA', z.archivo);
       continue;
     }
     const meta = await sharp(desde).metadata();
     // El recorte es cuadrado en pixeles, no en fracciones: hay masters de traseras que no
     // son cuadrados y una fraccion pareja les saldria rectangular.
-    const lado = Math.round(ZOOM[z.nivel] * Math.min(meta.width, meta.height));
+    const lado = Math.round(z.lado * Math.min(meta.width, meta.height));
     const [cx, cy] = z.centro;
     const left = Math.min(Math.max(0, Math.round(cx * meta.width - lado / 2)), meta.width - lado);
     const top = Math.min(Math.max(0, Math.round(cy * meta.height - lado / 2)), meta.height - lado);
 
-    const hasta = path.join(carpeta, `${z.slug}-zoom.jpg`);
+    const hasta = path.join(carpeta, `${z.archivo}.jpg`);
+    // El primero de cada tapa es también la carátula de un casete (`sitio/copy.ts`): conserva su
+    // calidad. Los demás solo se ven jugando, y a 480 px agrandados con 74 sobra.
     await sharp(desde)
       .extract({ left, top, width: lado, height: lado })
       .resize({ width: ANCHO.detalle })
-      .jpeg({ quality: 82 })
+      .jpeg({ quality: z.archivo.endsWith('-zoom') ? 82 : 74 })
       .toFile(hasta);
 
-    console.log(
-      '  OK',
-      `${z.slug}-zoom.jpg`.padEnd(30),
-      `${z.nivel}`.padEnd(8),
-      `${lado}px del master`.padEnd(18),
-      `${Math.round(kb(hasta))} KB`.padStart(7),
-    );
+    console.log('  OK', `${z.archivo}.jpg`.padEnd(36), `${lado}px del master`.padEnd(18), `${Math.round(kb(hasta))} KB`.padStart(7));
   }
 }
 

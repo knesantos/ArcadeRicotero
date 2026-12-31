@@ -52,6 +52,7 @@
 
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { versosDelTema, vecinos } from '../src/lib/letra/versos.ts';
+import { cantaElTitulo } from '../src/lib/por-la-letra/filtro.ts';
 import { CONTEXTO_POR_NIVEL } from '../src/lib/letra/banco.ts';
 import { repartirEnTercios } from '../src/lib/en-vivo.ts';
 import { combinarConteos } from '../src/lib/escuchas.ts';
@@ -470,7 +471,7 @@ function huecosDe(versos, descartes) {
 function armarItems(temas, pozo, tercios, vocabulario) {
   const sinConteo = new Set(tercios.sinConteo);
   const items = [];
-  const descartes = { sinVecinos: 0, contextoLargo: 0, respuestaALaVista: 0, sinDistractores: 0, repetidos: 0 };
+  const descartes = { sinVecinos: 0, contextoLargo: 0, respuestaALaVista: 0, sinDistractores: 0, repetidos: 0, enElTitulo: 0 };
   /** Versos que no dieron ítem por falta de vecinos, por renglón: para nombrarlos si un ancla los busca. */
   const sinVecinos = new Map();
   const repetidos = new Set();
@@ -482,6 +483,11 @@ function armarItems(temas, pozo, tercios, vocabulario) {
 
     for (const { i, texto, hueco } of huecos) {
       const { antes, respuesta, despues } = hueco;
+      // El título se lee arriba del verso: una palabra suya se regala (`D-113`).
+      if (cantaElTitulo(respuesta, tema.titulo)) {
+        descartes.enElTitulo++;
+        continue;
+      }
       const ctx = vecinos(versos, i, n);
       if (ctx === null) {
         descartes.sinVecinos++;
@@ -936,7 +942,7 @@ function main() {
       `${descartesHueco.versoPelado} sin verso alrededor, ${descartes.sinVecinos} sin los vecinos de su nivel, ` +
       `${descartes.contextoLargo} con contexto largo, ${descartes.respuestaALaVista} con la respuesta a la vista, ` +
       `${descartes.sinDistractores} sin distractores, ` +
-      `${descartes.repetidos} repetidos`,
+      `${descartes.repetidos} repetidos, ${descartes.enElTitulo} en el título`,
   );
   if (pendientes.length) {
     console.log(`en la hoja:     ${pendientes.length} verso(s) anotados sin escuchar todavía`);

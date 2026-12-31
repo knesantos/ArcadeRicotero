@@ -22,6 +22,7 @@
 import { sirveComoVerso } from '../cancionero/anotacion.ts';
 import { motivoDescarteVerso } from '../por-la-letra/filtro.ts';
 import { sinEtiquetaFinal } from '../cancionero/taller.ts';
+import { limpiarNotas } from '../cancionero/notas.ts';
 
 /** Lo que este módulo lee de un tema de `cancionero.json`. */
 export interface TemaConSecciones {
@@ -44,7 +45,7 @@ export function versosDelTema(tema: TemaConSecciones): string[] {
     for (const linea of seccion.lineas) {
       if (linea.t !== 'letra' || typeof linea.texto !== 'string') continue;
       if (!sirveComoVerso(linea.texto) || motivoDescarteVerso(linea.texto) !== null) continue;
-      salida.push(sinEtiquetaFinal(linea.texto).trim());
+      salida.push(sinEtiquetaFinal(limpiarNotas(linea.texto)).trim());
     }
   }
   return salida;

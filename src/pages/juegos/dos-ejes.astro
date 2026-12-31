@@ -29,7 +29,7 @@ import PieImprenta from '../../components/PieImprenta.astro';
 import Caratula from '../../components/Caratula.astro';
 import Tapa from '../../components/dos-ejes/Tapa.astro';
 import { caratulaDe, tapasConCaratula } from '../../lib/sitio/caratula.ts';
-import { PORTAL } from '../../lib/sitio/copy.ts';
+import { BUSCADORES, PORTAL } from '../../lib/sitio/copy.ts';
 import crudo from '../../data/dos-ejes.json';
 
 const banco = servir(crudo as unknown as Parameters<typeof servir>[0]);
@@ -46,8 +46,8 @@ const SUBTITULO = PANTALLA_0.subtitulo(banco.momentos.length, banco.preguntasPor
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content={SUBTITULO} />
-    <title>{TITULO}</title>
+    <meta name="description" content={BUSCADORES['/juegos/dos-ejes/'].descripcion} />
+    <title>{BUSCADORES['/juegos/dos-ejes/'].titulo}</title>
     <Cabeza titulo={TITULO} descripcion={SUBTITULO} imagen={VISTA_PREVIA_JUEGO} imagenAlt={TARJETA.altJuego} incrustable />
   </head>
   <body class="con-grano">

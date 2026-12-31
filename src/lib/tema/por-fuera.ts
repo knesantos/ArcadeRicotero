@@ -100,6 +100,13 @@ export const BANDA_MADRE = 'Patricio Rey y sus Redonditos de Ricota';
 /** El slug del pozo en la portada (`data-disco`, `?disco=`). */
 export const POZO_POR_FUERA = 'por-fuera';
 
+/**
+ * ¿Ya se suma lo de por fuera de la banda? Todavía no (el usuario, 2026-12-24: *"que no salga nada de por
+ * fuera de la banda y eso, todavia no lo sumamos"*). En `false`, «Adiviná el tema» no muestra el nivel ni
+ * manda su lista, y «Más o menos» no pregunta por los discos solistas. Los datos se siguen validando.
+ */
+export const SALE_POR_FUERA: boolean = false;
+
 const FICHA = /^RES-\d+$/;
 
 /**

@@ -48,6 +48,7 @@ import {
 } from '../lib/quiz/vidas.ts';
 import { escalones, historial, racha, respondidasPorEscalon } from '../lib/quiz/recorrido.ts';
 import { leerDesafio, armarLink } from '../lib/desafio.ts';
+import { abrirMemoria, despuesDe, guardadoDelAparato } from '../lib/memoria.ts';
 import { botonSpotify } from './spotify.ts';
 import type { Item } from '../lib/quiz/banco.ts';
 import { tituloDelDisco } from '../lib/letra/discos.ts';
@@ -119,6 +120,8 @@ const zonaResultado = $('resultado');
 
 const banco: Item[] = JSON.parse($('banco').textContent ?? '[]');
 const desafio = leerDesafio(location.search, JUEGO);
+/** Lo que ya salió en este aparato, para que la partida siguiente traiga otras (`D-111`). */
+const memoria = abrirMemoria(JUEGO, guardadoDelAparato());
 
 let partida: Partida<Item>;
 let ultimoFeedback: string | null = null;
@@ -257,7 +260,7 @@ $('jugar').addEventListener('click', meterLaFicha);
 document.getElementById('ficha-portada')?.addEventListener('click', meterLaFicha);
 
 function comenzar(): void {
-  partida = comenzarPartida(banco);
+  partida = comenzarPartida(banco, Math.random, despuesDe(banco, memoria.vistos()));
   ultimoFeedback = null;
   mostrar(zonaPartida);
   zonaPartida.replaceChildren();
@@ -275,8 +278,8 @@ function textoCorrecto(item: Item): string {
 /**
  * Cuantas van del escalon en curso, y cuantas tiene.
  *
- * No sale de ninguna constante: se cuenta sobre el orden real que armo `vidas.ts`. El
- * escalon **es** el pozo, y el pozo lo define el banco (`BR-19` apartado 2).
+ * Se cuenta sobre el orden real que armo `vidas.ts`, no sobre los tamaños de `tirada.ts`:
+ * con un banco chico el escalon sale mas corto y el contador lo dice igual (`D-112`).
  */
 function posicionEnEscalon(p: Partida<Item>): { nivel: string; van: number; total: number } {
   const nivel = p.orden[p.indice]!.dificultad;
@@ -438,6 +441,7 @@ function anotarRacha(): void {
 /** `T-40` — la pregunta, con la insignia de rotulo **antes** de responder (`UX-01` v2). */
 function pintarPregunta(): void {
   const item = actual(partida)!;
+  memoria.anotar(item.id);
   // Lo de la pregunta anterior se va; el tablero queda.
   for (const hijo of [...zonaPartida.children]) if (hijo !== tableroEl) hijo.remove();
   zonaPartida.classList.remove('partida--revelada');
@@ -1059,7 +1063,7 @@ function pintarResultado(): void {
   }
   cuenta.append(creditos);
   if (sinPerderUna) {
-    // La hazaña: agotar el banco con las tres fichas en pie. Doble filete y un segundo sello.
+    // La hazaña: terminar la tirada con las tres fichas en pie. Doble filete y un segundo sello.
     numero.classList.add('resultado-numero--hazana');
     cuenta.append(el('p', 'hazana-sello', FICHIN.hazana));
     window.setTimeout(() => sonarEfecto('sello'), duracionDe('--duracion-cuenta') + 160);

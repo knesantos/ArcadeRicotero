@@ -138,10 +138,10 @@ function errores(instancia: unknown): readonly string[] {
   return (validarBanco.errors ?? []).map((e) => `${e.instancePath} ${e.message ?? ''}`.trim());
 }
 
-test('p0: el banco regenerado valida contra el schema v2, tal cual', () => {
+test('p0: el banco regenerado valida contra el schema v3, tal cual', () => {
   const e = errores(BANCO);
   assert.deepEqual(e, [], `por-la-letra.json rompe su contrato:\n${e.join('\n')}`);
-  assert.equal(BANCO.contratoVersion, 2);
+  assert.equal(BANCO.contratoVersion, 3);
 });
 
 const CASOS_EN_ROJO: ReadonlyArray<readonly [string, (b: Record<string, any>) => void]> = [

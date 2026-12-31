@@ -1,9 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { retorcer } from './remolino.ts';
+import { TIPOS_DE_EFECTO, deformar, efectosDe, empastar, sortearEfecto, type Efecto } from './efectos.ts';
 import { tintasDe } from './colores.ts';
-import { MODOS, FUERZA_REMOLINO, TINTAS_BARRA } from './modos.ts';
+import { MANERAS, MODOS, TINTAS_BARRA } from './modos.ts';
 import { DISCOS } from '../letra/discos.ts';
 
 /** Una imagen de prueba: mitad izquierda roja, mitad derecha azul. */
@@ -18,24 +18,60 @@ function partida(ancho: number, alto: number, roja = 0.5): Uint8ClampedArray {
   return d;
 }
 
-test('los modos van del más fácil al más bravo, y el detalle es el segundo', () => {
-  assert.deepEqual([...MODOS], ['imprenta', 'detalle', 'remolino', 'colores']);
-  assert.ok(FUERZA_REMOLINO.facil < FUERZA_REMOLINO.media && FUERZA_REMOLINO.media < FUERZA_REMOLINO.dificil);
+/** Azar repetible. */
+function secuencia(semilla: number): () => number {
+  let n = semilla;
+  return () => ((n = (n * 9301 + 49297) % 233280) / 233280);
+}
+
+test('la mezcla va primera y las cuatro maneras siguen de la más fácil a la más brava', () => {
+  assert.deepEqual([...MODOS], ['mezcla', 'imprenta', 'detalle', 'remolino', 'colores']);
+  assert.deepEqual([...MANERAS], ['imprenta', 'detalle', 'remolino', 'colores']);
   assert.ok(TINTAS_BARRA.facil > TINTAS_BARRA.media && TINTAS_BARRA.media > TINTAS_BARRA.dificil);
 });
 
-test('remolino: sin fuerza no toca nada', () => {
-  const img = partida(16, 16);
-  assert.deepEqual(retorcer(img, 16, 16, 0), img);
+test('cada efecto deforma mucho la imagen, y no toca la que recibe', () => {
+  const img = partida(64, 64, 0.3);
+  for (let y = 0; y < 64; y += 8) for (let x = 0; x < 64; x++) img.set([240, 240, 240, 255], (y * 64 + x) * 4);
+  const copia = new Uint8ClampedArray(img);
+  for (const tipo of TIPOS_DE_EFECTO) {
+    const salida = deformar(img, 64, 64, sortearEfecto(tipo, 'media', secuencia(3)));
+    let distintos = 0;
+    for (let i = 0; i < img.length; i += 4) if (Math.abs(img[i]! - salida[i]!) > 20) distintos++;
+    assert.ok(distintos > (64 * 64) / 12, `${tipo}: cambió ${distintos} píxeles`);
+    assert.deepEqual(img, copia, `${tipo} pisó el original`);
+    for (let i = 3; i < salida.length; i += 4) assert.equal(salida[i], 255, `${tipo} dejó un agujero`);
+  }
 });
 
-test('remolino: la esquina queda quieta y el medio se retuerce', () => {
-  const img = partida(41, 41);
-  const torcida = retorcer(img, 41, 41, FUERZA_REMOLINO.facil);
-  assert.deepEqual([...torcida.slice(0, 4)], [...img.slice(0, 4)], 'la esquina no gira');
-  let distintos = 0;
-  for (let i = 0; i < img.length; i += 4) if (img[i] !== torcida[i]) distintos++;
-  assert.ok(distintos > (41 * 41) / 5, `se retorció poco: ${distintos} píxeles cambiaron`);
+test('los parámetros cambian de una partida a otra, y el remolino gira para los dos lados', () => {
+  const azar = secuencia(11);
+  for (const tipo of TIPOS_DE_EFECTO) {
+    const vistos = new Set(Array.from({ length: 30 }, () => JSON.stringify(sortearEfecto(tipo, 'facil', azar))));
+    assert.equal(vistos.size, 30, `${tipo} repite parámetros`);
+  }
+  const fuerzas = Array.from({ length: 40 }, () => sortearEfecto('remolino', 'facil', azar) as Extract<Efecto, { tipo: 'remolino' }>);
+  assert.ok(fuerzas.some((e) => e.fuerza > 0) && fuerzas.some((e) => e.fuerza < 0));
+  assert.ok(fuerzas.every((e) => Math.abs(e.fuerza) >= 8), 'un remolino quedó flojo');
+});
+
+test('cuanto más difícil la tapa, más fuerte el remolino', () => {
+  const fuerza = (d: 'facil' | 'media' | 'dificil') =>
+    Math.abs((sortearEfecto('remolino', d, () => 0.5) as Extract<Efecto, { tipo: 'remolino' }>).fuerza);
+  assert.ok(fuerza('facil') < fuerza('media') && fuerza('media') < fuerza('dificil'));
+});
+
+test('cada tapa tiene al menos cinco efectos', () => {
+  for (const slug of DISCOS) assert.ok(efectosDe(slug).length >= 5, slug);
+});
+
+test('empastar: el rectángulo del título queda en bloques y lo de afuera no se toca', () => {
+  const img = partida(40, 40);
+  for (let x = 0; x < 40; x += 2) for (let y = 0; y < 20; y++) img.set([255, 255, 255, 255], (y * 40 + x) * 4);
+  const antes = new Uint8ClampedArray(img);
+  empastar(img, 40, 40, [[0, 0, 1, 0.5]], 8);
+  assert.equal(img[0], img[4], 'las rayas finas tenían que quedar lisas');
+  assert.deepEqual(img.slice(20 * 40 * 4), antes.slice(20 * 40 * 4));
 });
 
 test('colores: las partes suman uno y salen de la que más ocupa a la que menos', () => {

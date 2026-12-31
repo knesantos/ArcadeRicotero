@@ -31,6 +31,11 @@ const GRADO: Readonly<Record<string, number>> = {
  */
 const TONOS_CON_BEMOL = new Set(['F', 'Bb', 'Eb', 'Ab', 'Db', 'Gb', 'Dm', 'Gm', 'Cm', 'Fm', 'Bbm', 'Ebm']);
 
+/** Semitonos desde Do. `null` si no es el nombre de una nota. */
+export function grado(nota: string): number | null {
+  return GRADO[nota] ?? null;
+}
+
 /** Un acorde partido en sus tres partes. `Am7/G` → raíz `A`, resto `m7`, bajo `G`. */
 export interface Acorde {
   readonly raiz: string;
@@ -120,6 +125,60 @@ export function renglonDeAcordes(marcas: readonly Marca[], semitonos = 0, tonoDe
     cursor += hueco + acorde.length;
   }
   return casillas;
+}
+
+/** Un pedazo de renglón escrito a mano: texto suelto, o un acorde del tema. */
+export interface Trozo {
+  readonly texto: string;
+  readonly esAcorde: boolean;
+}
+
+/**
+ * Encuentra los acordes en un renglón que la fuente escribió como texto (`D    G    RIFF`,
+ * `Intro: [E5 Cm]`). `null` si no hay ninguno.
+ *
+ * El renglón tiene que nombrar al menos un acorde que el tema use de verdad. En un renglón de letra se pide además que
+ * no haya nada en minúscula: «A veces» empieza con un La que nadie toca.
+ */
+export function acordesEnTexto(texto: string, usados: readonly string[], esLetra: boolean): Trozo[] | null {
+  // Una tablatura mal rotulada: su `E` es el nombre de la cuerda.
+  if (/-{3}|\|\|/.test(texto) || usados.length === 0) return null;
+  // `D:   x 5 7 7 x x` explica una forma: si se transportara el nombre, los trastes mentirían.
+  if (/:\s+[x\d](\s+[x\d]){5}/.test(texto)) return null;
+  // Del más largo al más corto, para que `A7(4)/E` no se lea como un `A7` con cola.
+  const cifras = [...usados]
+    .sort((a, b) => b.length - a.length)
+    .map((u) => u.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&'))
+    .join('|');
+  // «PARTE B» y «Riff A» nombran un pedazo del tema, no un acorde. Y «D PITE» y «G  O DE» son
+  // «repite» y «solo de», que la ingesta leyó como `RE` y `SOL`.
+  const acorde = new RegExp(
+    `(?<=^|[\\s[\\](),:-])(?<!(?:parte|riff|motivo|solo|guitarra)\\s{1,2})` +
+      `(?:${cifras}|[A-G][#b]?(?:m7|m|5|7|9)?)(?=$|[\\s[\\](),:*-])(?!\\s+(?:o de|pite|petir)\\b)`,
+    'gi',
+  );
+  const trozos: Trozo[] = [];
+  const sueltos = (t: string): void => {
+    for (const parte of t.match(/\s+|\S+/g) ?? []) trozos.push({ texto: parte, esAcorde: false });
+  };
+  let desde = 0;
+  for (const m of texto.matchAll(acorde)) {
+    // La búsqueda ignora mayúsculas por «parte» y «PARTE»; la cifra no: `am` no es `Am`.
+    if (!usados.includes(m[0]) && !/^[A-G][#b]?(m7|m|5|7|9)?$/.test(m[0])) continue;
+    sueltos(texto.slice(desde, m.index));
+    trozos.push({ texto: m[0], esAcorde: true });
+    desde = m.index + m[0].length;
+  }
+  sueltos(texto.slice(desde));
+  // Al lado de un acorde del tema vale también uno que la lista del tema se olvidó.
+  if (!trozos.some((t) => t.esAcorde && usados.includes(t.texto))) return null;
+  if (esLetra) {
+    const resto = trozos.filter((t) => !t.esAcorde && /\p{L}/u.test(t.texto));
+    if (resto.some((t) => /\p{Ll}/u.test(t.texto))) return null;
+    // «A BRILLAR» en mayúsculas también es letra: con palabras al lado, los delatan las columnas.
+    if (resto.length > 0 && !/\s{3}/.test(texto.trim())) return null;
+  }
+  return trozos;
 }
 
 /** Los acordes distintos de un tema, ya transportados y sin repetir. */

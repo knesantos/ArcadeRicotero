@@ -32,6 +32,7 @@ interface Momento {
   readonly id: string;
   readonly nombre: string;
   readonly canta: string;
+  readonly otrasCantan: readonly string[];
 }
 interface Cuadrante {
   readonly id: string;
@@ -39,6 +40,7 @@ interface Cuadrante {
   readonly ordenCaos: string;
   readonly nombre: string;
   readonly bajada: string;
+  readonly otrasBajadas: readonly string[];
 }
 interface Banco {
   readonly contratoVersion: number;
@@ -50,6 +52,9 @@ interface Banco {
 
 const BANCO = JSON.parse(readFileSync('src/data/dos-ejes.json', 'utf-8')) as Banco;
 const LISTOS = BANCO.items.filter((i) => i.estado === 'listo');
+/** Todas las líneas que cantan de un momento, y todas las bajadas de una manera (`D-117`). */
+const cantan = (m: Momento): readonly string[] => [m.canta, ...m.otrasCantan];
+const bajadas = (c: Cuadrante): readonly string[] => [c.bajada, ...c.otrasBajadas];
 const EJES = ['luz-oscuridad', 'orden-caos'] as const;
 
 /** Las palabras de un texto, sin signos: lo que la gente cuenta cuando dice "cinco palabras". */
@@ -87,13 +92,15 @@ test('el sello del momento es seco y la línea que canta entra en un verso', () 
   for (const m of BANCO.momentos) {
     assert.ok(palabras(m.nombre).length <= 3, `${m.id}: el sello "${m.nombre}" no es un rótulo`);
     // Registro 1 (voz-ricotera §4.1): techo duro de ocho palabras.
-    assert.ok(palabras(m.canta).length <= 8, `${m.id}: "${m.canta}" pasa de ocho palabras`);
-    assert.ok(!m.canta.includes('…') && !m.canta.includes('...'), `${m.id}: la línea que canta no se deja abierta`);
+    for (const canta of cantan(m)) {
+      assert.ok(palabras(canta).length <= 8, `${m.id}: "${canta}" pasa de ocho palabras`);
+      assert.ok(!canta.includes('…') && !canta.includes('...'), `${m.id}: la línea que canta no se deja abierta`);
+    }
   }
 });
 
 /* ------------------------------------------------------------------
-   El piso (`US-06` enmendada por `D-57`): tres por celda, treinta en total.
+   El piso (`US-06` enmendada por `D-57` y `D-117`): ocho por celda, ochenta en total.
    ------------------------------------------------------------------ */
 
 test('cada ítem listo es de un momento de la noche', () => {
@@ -102,17 +109,17 @@ test('cada ítem listo es de un momento de la noche', () => {
   assert.deepEqual(sueltos, [], 'ítems listos sin momento, o con uno que la noche no tiene');
 });
 
-test('cada celda momento × eje tiene al menos tres ítems listos', () => {
-  // Tres por celda es lo que da tres noches seguidas sin repetir una escena (`BR-37`).
+test('cada celda momento × eje tiene al menos ocho ítems listos', () => {
+  // Ocho por celda es lo que da ocho noches seguidas sin repetir una escena (`BR-37`).
   const flacas: string[] = [];
   for (const m of BANCO.momentos) {
     for (const eje of EJES) {
       const n = LISTOS.filter((i) => i.momento === m.id && i.eje === eje).length;
-      if (n < 3) flacas.push(`${m.id} × ${eje}: ${n}`);
+      if (n < 8) flacas.push(`${m.id} × ${eje}: ${n}`);
     }
   }
   assert.deepEqual(flacas, []);
-  assert.ok(LISTOS.length >= 30, `hay ${LISTOS.length} listos y el piso es 30`);
+  assert.ok(LISTOS.length >= 80, `hay ${LISTOS.length} listos y el piso es 80`);
 });
 
 test('los ids no se repiten y los retirados se quedan donde estaban', () => {
@@ -146,7 +153,7 @@ test('enunciados y opciones entran en la hoja', () => {
 test('las cuatro maneras entran en la tarjeta', () => {
   for (const c of BANCO.cuadrantes) {
     assert.ok(c.nombre.length <= 26, `${c.id}: "${c.nombre}" pasa de 26 caracteres`);
-    assert.ok(palabras(c.bajada).length <= 36, `${c.id}: la bajada pasa de 36 palabras`);
+    for (const b of bajadas(c)) assert.ok(palabras(b).length <= 36, `${c.id}: "${b}" pasa de 36 palabras`);
   }
 });
 
@@ -263,8 +270,8 @@ test('ningún enunciado ni opción cae en un veto de la noche (BR-36, D-62)', ()
 
 test('los sellos, las líneas que cantan y las bajadas tampoco (los vetos de la noche valen para todo lo que se lee)', () => {
   const textos = [
-    ...BANCO.momentos.flatMap((m) => [`${m.id}: ${m.nombre}`, `${m.id}: ${m.canta}`]),
-    ...BANCO.cuadrantes.map((c) => `${c.id}: ${c.bajada}`),
+    ...BANCO.momentos.flatMap((m) => [`${m.id}: ${m.nombre}`, ...cantan(m).map((t) => `${m.id}: ${t}`)]),
+    ...BANCO.cuadrantes.flatMap((c) => bajadas(c).map((t) => `${c.id}: ${t}`)),
   ];
   const caidos: string[] = [];
   for (const t of textos) for (const [porque, lista] of VETOS_DE_LA_NOCHE) for (const v of lista) if (aparece(t, v)) caidos.push(`"${t}" (${porque}: ${v})`);
@@ -363,7 +370,7 @@ const consumeComoVerbo = (t: string): boolean => CONSUMO_COMO_VERBO.some((v) => 
 test('ninguna opción ni bajada hace del consumo lo que hace quien juega (BR-38, hueco 3)', () => {
   const textos = [
     ...LISTOS.flatMap((i) => i.opciones.map((o) => `${i.id}: ${o.texto}`)),
-    ...BANCO.cuadrantes.map((c) => `${c.id}: ${c.bajada}`),
+    ...BANCO.cuadrantes.flatMap((c) => bajadas(c).map((t) => `${c.id}: ${t}`)),
   ];
   assert.deepEqual(textos.filter((t) => consumeComoVerbo(t)), []);
 });
@@ -382,8 +389,8 @@ test('la merca no sale de la escena: ni nombres, ni bajadas, ni sellos, ni líne
   // la merca pasaría a ser una manera de ser.
   const merca = VETOS_DE_LAS_OPCIONES.find(([porque]) => porque === 'la merca como elección')![1];
   const textos = [
-    ...BANCO.cuadrantes.flatMap((c) => [`${c.id}: ${c.nombre}`, `${c.id}: ${c.bajada}`]),
-    ...BANCO.momentos.flatMap((m) => [`${m.id}: ${m.nombre}`, `${m.id}: ${m.canta}`]),
+    ...BANCO.cuadrantes.flatMap((c) => [`${c.id}: ${c.nombre}`, ...bajadas(c).map((t) => `${c.id}: ${t}`)]),
+    ...BANCO.momentos.flatMap((m) => [`${m.id}: ${m.nombre}`, ...cantan(m).map((t) => `${m.id}: ${t}`)]),
   ];
   assert.deepEqual(textos.filter((t) => merca.some((v) => aparece(t, v))), []);
 });
@@ -391,8 +398,8 @@ test('la merca no sale de la escena: ni nombres, ni bajadas, ni sellos, ni líne
 test('nada de lo que se lee trae un número (BR-38, hueco 5)', () => {
   const textos = [
     ...LISTOS.flatMap((i) => [i.enunciado, ...i.opciones.map((o) => o.texto)]),
-    ...BANCO.cuadrantes.flatMap((c) => [c.nombre, c.bajada]),
-    ...BANCO.momentos.flatMap((m) => [m.nombre, m.canta]),
+    ...BANCO.cuadrantes.flatMap((c) => [c.nombre, ...bajadas(c)]),
+    ...BANCO.momentos.flatMap((m) => [m.nombre, ...cantan(m)]),
   ];
   assert.deepEqual(textos.filter((t) => /\d/.test(t)), []);
 });
@@ -508,7 +515,7 @@ test('ninguna opción en primera persona le pone género a quien juega', () => {
   ];
   const caidos: string[] = [];
   for (const i of LISTOS) for (const o of i.opciones) for (const v of conGenero) if (aparece(o.texto, v)) caidos.push(`${i.id}: "${o.texto}" (${v})`);
-  for (const c of BANCO.cuadrantes) for (const v of conGenero) if (aparece(c.bajada, v)) caidos.push(`${c.id}: la bajada dice "${v}"`);
+  for (const c of BANCO.cuadrantes) for (const b of bajadas(c)) for (const v of conGenero) if (aparece(b, v)) caidos.push(`${c.id}: la bajada dice "${v}"`);
   assert.deepEqual(caidos, []);
 });
 
@@ -543,9 +550,11 @@ test('ninguna opción apunta al nombre de una manera', () => {
   // Y las palabras de las bajadas, que se leen en la grilla: "saco la cuenta" apuntaba a la
   // bajada que decía "rehacer la cuenta" (vuelta 3). Pasan las que están en las cuatro por la
   // forma común del costo ("Pero cuando alguien…") y las que no nombran nada.
-  const deLaForma = new Set(['pero', 'cuando', 'alguien', 'noche', 'vos', 'toca', 'esta', 'este', 'para', 'como', 'desde', 'donde', 'otro', 'otra', 'cada', 'algo']);
+  const deLaForma = new Set(['pero', 'cuando', 'alguien', 'noche', 'vos', 'toca', 'esta', 'este', 'para', 'como', 'desde', 'donde', 'otro', 'otra', 'cada', 'algo',
+    // De las otras bajadas (`D-117`): las que tampoco nombran nada.
+    'queda', 'quedo', 'rato', 'falta', 'cuanto', 'viene', 'quien', 'mira']);
   for (const c of BANCO.cuadrantes) {
-    for (const p of palabras(plano(c.bajada))) {
+    for (const p of bajadas(c).flatMap((b) => palabras(plano(b)))) {
       const w = p.replace(/[^\p{L}]/gu, '');
       if (w.length > 3 && !deLaForma.has(w)) delNombre.add(w);
     }

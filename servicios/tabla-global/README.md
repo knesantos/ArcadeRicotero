@@ -4,9 +4,9 @@ Un Worker de Cloudflare con una base D1 que guarda los diez mejores de «Adivin�
 toda la gente. El sitio sigue siendo estático en Vercel: si esto se cae, el juego anda igual y
 cada aparato conserva su propia tabla (`records.ts`).
 
-- **Dónde:** `https://fichin-tabla.ondadatasoluciones.workers.dev` (la constante es
+- **Dónde:** `https://fichin-tabla.santiagocanedo123.workers.dev` (la constante es
   `URL_TABLA_GLOBAL`, en `src/lib/tema/global.ts`).
-- **Cuenta:** la de Cloudflare de `ondadatasoluciones`, plan gratis. Worker `fichin-tabla`, base
+- **Cuenta:** la de Cloudflare del usuario, plan gratis (no la de Onda Data). Worker `fichin-tabla`, base
   D1 `fichin-tabla`.
 - **Las reglas** (quién entra, cómo se cuenta, cómo se defiende sin cuentas) están en
   `src/lib/tema/global.ts` y las prueba `src/lib/tema/global.test.ts`, Worker incluido, contra

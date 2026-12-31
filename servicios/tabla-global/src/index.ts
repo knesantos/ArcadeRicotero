@@ -32,11 +32,13 @@ interface Env { DB: { prepare(sql: string): D1Stmt; batch(s: D1Stmt[]): Promise<
 
 const discoDe = DISCO_DE as Record<string, string>;
 
-/** Desde dónde se puede llamar: el sitio, sus vistas previas de Vercel y el que lo corre local. */
+/** Desde dónde se puede llamar: el sitio, sus vistas previas y el que lo corre local. */
 function origenPermitido(origen: string | null): string | null {
   if (!origen) return null;
   if (/^https:\/\/(www\.)?fichinricotero\.com\.ar$/.test(origen)) return origen;
   if (/^https:\/\/arcade-ricotero[a-z0-9-]*\.vercel\.app$/.test(origen)) return origen;
+  // El sitio en Cloudflare, de prueba y antes de tener el dominio (`D-132`).
+  if (/^https:\/\/fichin-ricotero(-prueba)?\.santiagocanedo123\.workers\.dev$/.test(origen)) return origen;
   if (/^http:\/\/(localhost|127\.0\.0\.1|\[::1\]):\d+$/.test(origen)) return origen;
   return null;
 }

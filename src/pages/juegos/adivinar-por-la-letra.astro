@@ -28,16 +28,16 @@ import PieImprenta from '../../components/PieImprenta.astro';
 import Caratula from '../../components/Caratula.astro';
 import { caratulaDe, tapasConCaratula } from '../../lib/sitio/caratula.ts';
 import { PANTALLA_0 } from '../../lib/por-la-letra/copy.ts';
-import { PORTAL } from '../../lib/sitio/copy.ts';
+import { BUSCADORES, PORTAL } from '../../lib/sitio/copy.ts';
 import { leerTemas, slugDeTitulo } from '../../lib/letra/temas.ts';
 import { FICHAS } from '../../lib/cancionero/banco.ts';
 import bancoCrudo from '../../data/por-la-letra.json';
 
-/** Lo que viaja del banco: sin `desde` ni `dificultadSegun`, que son de generación. */
+/** Lo que viaja del banco: sin `dificultadSegun`, que es de generación. */
 const items = (bancoCrudo as { items: Array<Record<string, unknown>> }).items.map((i) => ({
   slug: i.slug,
   titulo: i.titulo,
-  versos: i.versos,
+  tramos: i.tramos,
   dificultad: i.dificultad,
   fuente: { sitio: (i.fuente as Record<string, string>).sitio, url: (i.fuente as Record<string, string>).url },
 }));
@@ -86,8 +86,8 @@ const bajadaCorta = (() => {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content={PANTALLA_0.subtitulo} />
-    <title>{TITULO}</title>
+    <meta name="description" content={BUSCADORES['/juegos/adivinar-por-la-letra/'].descripcion} />
+    <title>{BUSCADORES['/juegos/adivinar-por-la-letra/'].titulo}</title>
     <Cabeza titulo={TITULO} descripcion={PANTALLA_0.subtitulo} />
   </head>
   <body class="con-grano juego-por-la-letra">

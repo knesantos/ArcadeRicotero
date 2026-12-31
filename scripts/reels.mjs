@@ -20,6 +20,10 @@
  *   npm run reels -- bolsillo DIF-33    Llevate el fichín: cómo ponerlo en la pantalla de inicio y jugar sin señal (`D-100`)
  *   npm run reels -- diez DIF-36        Los diez mejores: el reloj frena al milisegundo y se dejan tres letras (`D-103`)
  *
+ *   npm run reels -- regalo DIF-40     El regalo: el drácula con gorro abre la capa y del paquete salen los estrenos
+ *   npm run reels -- cincuenta DIF-41  Los cincuenta: se soplan las velitas y se prende el fichín
+ *   npm run reels -- mesa DIF-42       Pasá el teléfono: cuatro bestias sacan cada una su tema, y el quinto no lo sabe nadie
+ *
  * Deja `public/redes/<DIF-XX>.mp4`, que se publica con el sitio como las piezas de `redes.mjs`.
  * tema, letra y bestiario graban con `astro dev` corriendo; mecha, duelo, molinete, fichin, gracias, reto, sinfin y estreno se arman de cero y no lo necesitan.
  * Lo que hace falta afuera del repo está en `scripts/reels/motor.mjs`.
@@ -28,7 +32,7 @@
  */
 import { mkdirSync } from 'node:fs';
 
-const REELS = ['tema', 'letra', 'bestiario', 'mecha', 'duelo', 'bolsillo', 'diez', 'molinete', 'fichin', 'jugador', 'decima', 'gracias', 'reto', 'sinfin', 'estreno'];
+const REELS = ['tema', 'letra', 'bestiario', 'mecha', 'duelo', 'bolsillo', 'diez', 'molinete', 'fichin', 'jugador', 'decima', 'gracias', 'reto', 'sinfin', 'estreno', 'regalo', 'cincuenta', 'mesa'];
 const [cual, id, ...resto] = process.argv.slice(2);
 if (!REELS.includes(cual) || !/^DIF-\d{2,}$/.test(id ?? '')) {
   console.error(`Uso: npm run reels -- <${REELS.join('|')}> DIF-XX [quién]`);

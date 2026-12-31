@@ -56,3 +56,5 @@ tmp/
 Docs/DIFUSION/lote/
 # Los temas de los Redondos en 8 bits, que suenan en los juegos de pixel y en los videos (`D-101`).
 !public/audio/8bits/*.mp3
+# Los temas separados en batería, bajo, guitarra y voz, para «Pista por pista» (`D-121`).
+!public/audio/pistas/*.mp3

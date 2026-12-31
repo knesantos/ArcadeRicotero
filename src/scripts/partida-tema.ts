@@ -80,6 +80,9 @@ import { abrirVuelta, cambiarLetras, cerrarVuelta } from './tabla-global.ts';
 import { claseDisco } from '../lib/tema/paleta.ts';
 import { armarVuelta } from '../lib/tema/vuelta.ts';
 import { abrirMemoria } from '../lib/tema/memoria.ts';
+import { VARIANTES } from '../lib/tema/variantes/copy.ts';
+import { esVeloz, modosJugados, recomendados } from '../lib/tema/variantes/cuentas.ts';
+import { tarjetaDeModo, URL_MODOS } from './variantes/tarjeta-modo.ts';
 import { anunciador } from '../lib/sitio/anunciar.ts';
 import { anuncioErrado, anuncioRevelacion } from '../lib/tema/anuncio.ts';
 import { nombreArchivo } from '../lib/tarjeta/plan.ts';
@@ -1966,7 +1969,7 @@ function armarLosDiez(aciertos: number): HTMLElement | null {
     id: `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`,
     iniciales: ultimasIniciales(g),
     puntos: puntaje,
-    ms: Math.round(sumarTiempos(tiempos)),
+    ms: sumarTiempos(tiempos),
     aciertos,
     temas: ronda.length,
     cuando: Date.now(),
@@ -2029,7 +2032,7 @@ function armarLosDiez(aciertos: number): HTMLElement | null {
     decir(RECORDS.anuncio(anotada.puesto));
   }
 
-  const ms = tiempos.map((t) => Math.round(t));
+  const ms = [...tiempos];
   void (vueltaGlobal ?? Promise.resolve(null))
     .then((id) => {
       idGlobal = id;
@@ -2299,6 +2302,9 @@ function pintarResultado(): void {
     if (tabla) zonaResultado.append(entra(tabla));
   }
 
+  // `D-121`: al que sacó toda la vuelta volando se le muestran otros modos. A nadie más.
+  if (esVeloz(marcador, sumarTiempos(tiempos))) zonaResultado.append(entra(recomendarModos()));
+
   // La linea que canta del afiche (`CNT-14` §2.6): la vuelta se pega en la pared. La que
   // nombra es el `h3` de abajo, que sigue diciendo que hay en la lista (`UX-22` §10).
   zonaResultado.append(entra(el('p', 'afiche-canta', RESULTADO.afiche)));
@@ -2347,6 +2353,21 @@ function pintarResultado(): void {
   const titular = titularDuelo ?? encabezado;
   titular.tabIndex = -1;
   titular.focus();
+}
+
+/** «Volaste. Probá con estos.»: tres modos, primero los que este aparato no jugó (`D-121`). */
+function recomendarModos(): HTMLElement {
+  const caja = el('div', 'veloz');
+  const lista = el('ul', 'modos-cinta');
+  for (const id of recomendados(modosJugados(guardado()))) {
+    const li = el('li');
+    li.append(tarjetaDeModo(id));
+    lista.append(li);
+  }
+  const todos = el('a', 'volver', `${VARIANTES.verTodos} →`);
+  todos.href = URL_MODOS;
+  caja.append(el('h3', 'veloz-canta', VARIANTES.veloz), lista, todos);
+  return caja;
 }
 
 /**

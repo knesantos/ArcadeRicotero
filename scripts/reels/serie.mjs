@@ -39,6 +39,9 @@ const REPARTO = {
   'DIF-38': 'motor-psico',
   // Es el tema que suena adentro de Toxi Taxi.
   'DIF-39': 'motor-psico',
+  // El fondo de las velitas es el mismo tema que entra de verdad cuando se prende el fichín.
+  'DIF-41': 'la-bestia-pop',
+  'DIF-42': 'el-pibe-de-los-astilleros-robot',
 };
 
 /**
@@ -75,7 +78,7 @@ export async function conSerie({ serie, reel, responde, audio, suena, duracion, 
   const calla = suena.map(([a, b]) => `(1-clip((t-${(a - BAJA - 0.04).toFixed(3)})/${BAJA},0,1)*clip((${(b + SUBE).toFixed(3)}-t)/${SUBE},0,1))`);
   await correr(FFMPEG, ['-y', '-i', audio, '-i', `${REPO}/scripts/reels/8bits/${version}.mp3`, '-filter_complex',
     `[1:a]atrim=0:${duracion},asetpts=PTS-STARTPTS,asetnsamples=n=256,volume=volume='${[vol, ...calla].join('*')}':eval=frame,afade=t=out:st=${(duracion - 0.5).toFixed(2)}:d=0.5[cama];`
-    + '[0:a][cama]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.89:level=disabled[out]',
+    + '[0:a][cama]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.72:level=disabled[out]',
     '-map', '[out]', '-ac', '2', '-ar', '44100', '-c:a', 'aac', '-b:a', '192k', salida]);
   return salida;
 }

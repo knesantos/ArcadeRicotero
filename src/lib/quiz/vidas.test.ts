@@ -4,7 +4,7 @@
  * El foco esta puesto en los bordes que `BR-19` dejo escritos de frente, porque son los
  * que se pierden cuando alguien toca esto dentro de seis meses: que perder la ultima vida
  * en la ultima pregunta sea derrota y no victoria, que retirarse no sea perder, y que el
- * escalon salga del pozo y no de una constante.
+ * escalon tenga el largo de la tirada.
  */
 
 import { test } from 'node:test';
@@ -25,8 +25,8 @@ import {
 import type { Jugable } from './ronda.ts';
 import type { Dificultad } from './banco.ts';
 
-/** Un banco de mentira con la forma del real: pozos de 10 / 15 / 15. */
-function bancoFalso(faciles = 10, medias = 15, dificiles = 15): Jugable[] {
+/** Un banco de mentira con lo justo para una tirada entera: 12 / 16 / 12. */
+function bancoFalso(faciles = 12, medias = 16, dificiles = 12): Jugable[] {
   const hacer = (d: Dificultad, n: number): Jugable[] =>
     Array.from({ length: n }, (_, i) => ({
       id: `${d}-${i}`,
@@ -58,11 +58,11 @@ function mal(p: Partida<Jugable>): Partida<Jugable> {
   return responder(p, item.opciones.find((o) => !o.correcta)!.texto);
 }
 
-test('la partida arranca con tres vidas y el banco entero', () => {
+test('la partida arranca con tres vidas y una tirada de 40', () => {
   const p = comenzar(bancoFalso(), azarFijo);
   assert.equal(p.vidas, VIDAS_INICIALES);
   assert.equal(p.vidas, 3);
-  assert.equal(p.orden.length, 40, 'BR-19 apartado 2: el largo es el banco, no un numero fijo');
+  assert.equal(p.orden.length, 40, 'D-112: el largo es el de la tirada');
   assert.equal(p.desenlace, 'jugando');
 });
 
@@ -84,22 +84,20 @@ test('BR-01 punto 2 sobrevive: la dificultad nunca baja', () => {
   }
 });
 
-test('el escalon dura lo que dura el pozo: 10 / 15 / 15, no 10 / 10 / 10', () => {
-  const p = comenzar(bancoFalso(), azarFijo);
-  const porNivel = p.orden.map((i) => i.dificultad);
-  assert.equal(porNivel.filter((d) => d === 'facil').length, 10);
-  assert.equal(porNivel.filter((d) => d === 'media').length, 15);
-  assert.equal(porNivel.filter((d) => d === 'dificil').length, 15);
-  // Y estan en bloques, no entreverados.
-  assert.deepEqual(porNivel.slice(0, 10), Array(10).fill('facil'));
-  assert.deepEqual(porNivel.slice(10, 25), Array(15).fill('media'));
+test('D-112: el escalon dura 12 / 16 / 12, en bloques, aunque el banco sea mucho mas grande', () => {
+  for (const banco of [bancoFalso(), bancoFalso(52, 50, 50)]) {
+    const porNivel = comenzar(banco, azarFijo).orden.map((i) => i.dificultad);
+    assert.deepEqual(porNivel, [
+      ...Array(12).fill('facil'),
+      ...Array(16).fill('media'),
+      ...Array(12).fill('dificil'),
+    ]);
+  }
 });
 
-test('el escalon sale del banco, no de una constante: con otro banco, otro escalon', () => {
-  const p = comenzar(bancoFalso(15, 15, 15), azarFijo);
-  const faciles = p.orden.filter((i) => i.dificultad === 'facil').length;
-  assert.equal(faciles, 15, 'si contenido carga cinco faciles mas, el escalon dura 15');
-  assert.equal(p.orden.length, 45);
+test('con un banco chico el escalon sale mas corto y la partida anda igual', () => {
+  const p = comenzar(bancoFalso(3, 2, 1), azarFijo);
+  assert.equal(p.orden.length, 6);
 });
 
 test('una respuesta correcta no gasta vida; una incorrecta gasta exactamente una', () => {
@@ -125,7 +123,7 @@ test('tres errores terminan la partida en derrota, aunque sea en la pregunta 3',
   assert.equal(resultado(p)!.pregunta, 3);
 });
 
-test('agotar el banco con vidas en pie es victoria', () => {
+test('terminar la tirada con vidas en pie es victoria', () => {
   let p = comenzar(bancoFalso(), azarFijo);
   for (let i = 0; i < 40; i++) p = bien(p);
   assert.equal(p.desenlace, 'victoria');
@@ -212,11 +210,11 @@ test('una partida terminada no se puede seguir jugando', () => {
 test('abreEscalon avisa el ascenso, y no lo avisa en la primera', () => {
   let p = comenzar(bancoFalso(), azarFijo);
   assert.equal(abreEscalon(p), false, 'BR-01 punto 1: abrir en facil no es un ascenso');
-  for (let i = 0; i < 9; i++) {
+  for (let i = 0; i < 11; i++) {
     p = bien(p);
     assert.equal(abreEscalon(p), false, `la ${i + 2} sigue en el mismo escalon`);
   }
-  p = bien(p); // la 11: primera media
+  p = bien(p); // la 13: primera media
   assert.equal(abreEscalon(p), true);
   assert.equal(nivel(p), 'media');
   p = bien(p);
@@ -225,12 +223,12 @@ test('abreEscalon avisa el ascenso, y no lo avisa en la primera', () => {
 
 test('el nivel del resultado es el del momento del desenlace', () => {
   let p = comenzar(bancoFalso(), azarFijo);
-  for (let i = 0; i < 12; i++) p = bien(p);
+  for (let i = 0; i < 14; i++) p = bien(p);
   p = retirarse(p);
-  assert.equal(resultado(p)!.nivel, 'media', 'se retiro en la 12, que ya es media');
+  assert.equal(resultado(p)!.nivel, 'media', 'se retiro en la 14, que ya es media');
 });
 
-test('aciertos cuenta solo lo respondido, no el banco entero', () => {
+test('aciertos cuenta solo lo respondido, no la tirada entera', () => {
   let p = comenzar(bancoFalso(), azarFijo);
   p = bien(p);
   p = mal(p);

@@ -185,6 +185,8 @@ test('worker: solo el sitio escribe, y no se abre una vuelta con temas de otro p
   assert.equal((await pedir(env, 'POST', '/vuelta', { pozo: POZO_TODOS, temas }, null)).status, 403);
   assert.equal((await pedir(env, 'POST', '/vuelta', { pozo: 'gulp', temas: SLUGS.filter((s) => DISCO_DE[s] !== 'gulp').slice(0, 4) })).status, 400);
   assert.equal((await pedir(env, 'POST', '/vuelta', { pozo: POZO_TODOS, temas }, 'http://[::1]:4338')).status, 201);
+  assert.equal((await pedir(env, 'POST', '/vuelta', { pozo: POZO_TODOS, temas }, 'https://fichin-ricotero-prueba.santiagocanedo123.workers.dev')).status, 201);
+  assert.equal((await pedir(env, 'POST', '/vuelta', { pozo: POZO_TODOS, temas }, 'https://fichin-ricotero-prueba.otro.workers.dev')).status, 403);
   assert.equal((await pedir(env, 'GET', `/tabla?pozo=${POZO_TODOS}`, undefined, null)).status, 200, 'leer, cualquiera');
 });
 

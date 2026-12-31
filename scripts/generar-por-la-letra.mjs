@@ -7,8 +7,8 @@
  *
  * Por cada tema con letra del cancionero: arma la lista de versos utilizables (el filtro
  * de `CNT-11`, que vive en `src/lib/por-la-letra/filtro.ts`), le saca los que delatan el
- * título, elige la ventana de ocho que abre la escalera, y la re-verifica entera con
- * `ventanaValida()`. Lo que no llega a ocho versos limpios queda afuera **con el motivo
+ * título, elige hasta tres tramos de ocho que pueden abrir la escalera (`D-114`), y re-verifica
+ * cada uno con `ventanaValida()`. Lo que no llega a ocho versos limpios queda afuera **con el motivo
  * escrito** — el banco es la lista de lo que existe y validó, no de deseos (`CTR-09`).
  *
  * ## La dificultad
@@ -35,7 +35,7 @@ import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import {
   versosUtilizables,
-  elegirVentana,
+  elegirVentanas,
   ventanaValida,
   VERSION_FILTRO,
 } from '../src/lib/por-la-letra/filtro.ts';
@@ -99,14 +99,16 @@ for (const tema of cancionero.temas) {
   }
 
   const utilizables = versosUtilizables(lineas);
-  const ventana = elegirVentana(utilizables, tema.titulo);
-  if (!ventana) {
+  const ventanas = elegirVentanas(utilizables, tema.titulo);
+  if (ventanas.length === 0) {
     anotarDescarte('menos de 8 versos limpios sin el titulo');
     afuera.push(`${tema.slug} (${utilizables.length} utilizables)`);
     continue;
   }
 
-  const motivo = ventanaValida(ventana.versos, { slug: tema.slug, titulo: tema.titulo });
+  const motivo = ventanas
+    .map((v) => ventanaValida(v.versos, { slug: tema.slug, titulo: tema.titulo }))
+    .find((m) => m !== null);
   if (motivo) {
     // No deberia pasar: elegirVentana ya filtro. Si pasa, es un bug del filtro y es
     // mejor un banco mas chico que un enunciado con ruido.
@@ -119,8 +121,7 @@ for (const tema of cancionero.temas) {
   items.push({
     slug: tema.slug,
     titulo: tema.titulo,
-    desde: ventana.desde,
-    versos: ventana.versos.map((v) => v.texto),
+    tramos: ventanas.map((v) => ({ desde: v.desde, versos: v.versos.map((x) => x.texto) })),
     // Paso 3: el item se arma sin nivel. Lo pone el paso 5, cuando ya se sabe cual es el pozo.
     dificultad: null,
     dificultadSegun: null,
@@ -147,7 +148,7 @@ for (const i of items) {
 // Paso 6.
 const banco = {
   contrato: 'CTR-09',
-  contratoVersion: 2,
+  contratoVersion: 3,
   juego: 'por-la-letra',
   modoRespuesta: 'buscador',
   actualizado: new Date().toISOString().slice(0, 10),
@@ -168,6 +169,7 @@ const titulo = new Map(items.map((i) => [i.slug, i.titulo]));
 
 console.log(`
   Temas en el banco:   ${items.length} de ${cancionero.temas.length} del cancionero
+  Tramos por tema:     ${[1, 2, 3].map((n) => `${items.filter((i) => i.tramos.length === n).length} con ${n}`).join(' · ')}
   Por dificultad:      ${facil} Facil · ${media} Media · ${dificil} Dificil
   Con conteo:          ${tercios.conConteo} de ${items.length} (tercios de D-27 sobre ellos, CTR-19.15)
   Conteo:              ${conteo.ficha}, consultado el ${conteo.consultado}

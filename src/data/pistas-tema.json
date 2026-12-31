@@ -1,0 +1,19 @@
+{
+  "juego": "adivinar-el-tema",
+  "modo": "pistas",
+  "nota": "Los temas que tienen la batería, el bajo, la guitarra y la voz por separado, en public/audio/pistas/<slug>.<bat|bajo|guit|voz>.mp3: los primeros diez segundos desde el arranque del fragmento, separados con una herramienta en línea (D-121).",
+  "temas": [
+    "el-pibe-de-los-astilleros",
+    "esa-estrella-era-mi-lujo",
+    "juguetes-perdidos",
+    "la-bestia-pop",
+    "me-matan-limon",
+    "mi-perro-dinamita",
+    "nuestro-amo-juega-al-esclavo",
+    "preso-en-mi-ciudad",
+    "salando-las-heridas",
+    "tarea-fina",
+    "todo-un-palo",
+    "un-angel-para-tu-soledad"
+  ]
+}

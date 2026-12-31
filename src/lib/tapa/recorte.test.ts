@@ -1,68 +1,56 @@
 /**
- * Que el pedazo vuelva a SU lugar.
- *
- * `recorte.ts` repite la tabla de zooms de `scripts/generar-tapas.mjs` para que el navegador
- * sepa dónde cae cada recorte adentro de la tapa. Dos tablas son dos verdades: este archivo
- * lee el generador y falla si dejan de coincidir, que es lo que pasaría el día que alguien
- * mueva un centro y regenere los zooms.
+ * Que el pedazo vuelva a SU lugar. `centro` y `lado` viven en `tapa.json` y de ahí los leen el
+ * generador que imprime el recorte y la isla que lo devuelve a la tapa (`D-115`).
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { CENTROS, LADO, recorteDe } from './recorte.ts';
+import { recorteDe } from './recorte.ts';
+import type { BancoCrudo } from './banco.ts';
+import type { Dificultad } from '../quiz/banco.ts';
 
-const generador = readFileSync('scripts/generar-tapas.mjs', 'utf-8');
+const banco = JSON.parse(readFileSync('src/data/tapa.json', 'utf-8')) as BancoCrudo;
 
-/** Las entradas de `ZOOMS` del generador, leídas del texto. */
-const delGenerador = [
-  ...generador.matchAll(
-    /\{\s*slug:\s*'([^']+)',\s*master:\s*'([^']+)',\s*centro:\s*\[([\d.]+),\s*([\d.]+)\],\s*nivel:\s*'(\w+)'\s*\}/g,
-  ),
-].map((m) => ({ slug: m[1]!, master: m[2]!, centro: [Number(m[3]), Number(m[4])], nivel: m[5]! }));
+/** El lado que le toca a cada dificultad, en fracciones de la tapa. */
+const LADO: Readonly<Record<Dificultad, readonly [number, number]>> = {
+  facil: [0.28, 0.4],
+  media: [0.24, 0.32],
+  dificil: [0.2, 0.3],
+};
 
-/** De qué master sale la ficha de cada disco: `FICHAS` del generador. */
-const fichas = new Map(
-  [...(generador.match(/const FICHAS = \{([\s\S]*?)\};/)?.[1] ?? '').matchAll(/'?([\w-]+)'?:\s*'([^']+)'/g)].map(
-    (m) => [m[1]!, m[2]!] as const,
-  ),
-);
-
-test('el lector del generador encuentra los diez zooms y las diez fichas', () => {
-  assert.equal(delGenerador.length, 10);
-  assert.equal(fichas.size, 10);
+test('el generador imprime los recortes con la tabla del banco, no con una propia', () => {
+  const generador = readFileSync('scripts/generar-tapas.mjs', 'utf-8');
+  assert.match(generador, /src\/data\/tapa\.json/);
+  assert.match(generador, /z\.lado \* Math\.min/);
 });
 
-test('el lado de cada nivel es el del generador', () => {
-  const zoom = generador.match(/const ZOOM = \{\s*facil:\s*([\d.]+),\s*media:\s*([\d.]+),\s*dificil:\s*([\d.]+)\s*\}/);
-  assert.ok(zoom, 'no encuentro `ZOOM` en el generador');
-  assert.deepEqual({ ...LADO }, { facil: Number(zoom[1]), media: Number(zoom[2]), dificil: Number(zoom[3]) });
+test('el lado de cada recorte sigue la dificultad de su tapa', () => {
+  const afuera = banco.items.flatMap((i) =>
+    i.imagen.encuadres
+      .filter((e) => e.lado < LADO[i.dificultad][0] || e.lado > LADO[i.dificultad][1])
+      .map((e) => `${e.archivo}: ${e.lado} en ${i.dificultad}`),
+  );
+  assert.deepEqual(afuera, []);
 });
 
-test('cada recorte que sale de la tapa de adelante está en la tabla, con el mismo centro', () => {
-  for (const z of delGenerador) {
-    const saleDeLaFicha = fichas.get(z.slug) === z.master;
-    if (!saleDeLaFicha) {
-      assert.equal(recorteDe(z.slug), null, `${z.slug}: el zoom sale de ${z.master}, que no es la tapa que se imprime`);
-      continue;
+test('dos recortes de una tapa no son el mismo pedazo', () => {
+  for (const item of banco.items) {
+    const es = item.imagen.encuadres.map((e) => recorteDe(e.centro, e.lado));
+    for (let a = 0; a < es.length; a++) {
+      for (let b = a + 1; b < es.length; b++) {
+        const lejos = Math.hypot(es[a]!.x + es[a]!.lado / 2 - es[b]!.x - es[b]!.lado / 2,
+          es[a]!.y + es[a]!.lado / 2 - es[b]!.y - es[b]!.lado / 2);
+        assert.ok(lejos >= 0.07, `${item.id}: los recortes ${a + 1} y ${b + 1} caen casi en el mismo lugar`);
+      }
     }
-    const dato = CENTROS[z.slug];
-    assert.ok(dato, `${z.slug}: falta en la tabla`);
-    assert.deepEqual([...dato.centro], z.centro, `${z.slug}: el centro no es el del generador`);
-    assert.equal(dato.nivel, z.nivel, `${z.slug}: el nivel no es el del generador`);
   }
-  const deMas = Object.keys(CENTROS).filter((s) => !delGenerador.some((z) => z.slug === s));
-  assert.deepEqual(deMas, [], 'la tabla nombra recortes que el generador no corta');
 });
 
 test('ningún recorte se sale de la tapa', () => {
-  for (const slug of Object.keys(CENTROS)) {
-    const r = recorteDe(slug)!;
-    assert.ok(
-      r.x >= 0 && r.y >= 0 && r.x + r.lado <= 1 + 1e-9 && r.y + r.lado <= 1 + 1e-9,
-      `${slug}: ${JSON.stringify(r)}`,
-    );
+  for (const e of banco.items.flatMap((i) => i.imagen.encuadres)) {
+    const r = recorteDe(e.centro, e.lado);
+    assert.ok(r.x >= 0 && r.y >= 0 && r.x + r.lado <= 1 + 1e-9 && r.y + r.lado <= 1 + 1e-9, e.archivo);
   }
-  // Oktubre: el centro está tan abajo que el cuadrado se empuja hacia adentro.
-  assert.ok(Math.abs(recorteDe('oktubre')!.y - 0.6) < 1e-9);
-  assert.equal(recorteDe('no-existe'), null);
+  // Con el centro pegado al borde, el cuadrado se empuja hacia adentro.
+  assert.ok(Math.abs(recorteDe([0.5, 0.95], 0.4).y - 0.6) < 1e-9);
 });

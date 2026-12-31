@@ -22,7 +22,7 @@
  */
 
 import { escalonar } from '../escalonar.ts';
-import { recientes, type ConSlug } from './memoria.ts';
+import { turnoDe, type ConSlug } from './memoria.ts';
 
 /** Cuántos temas tiene una vuelta. Cuatro entran en los dos o tres minutos del brief. */
 export const LARGO_VUELTA = 4;
@@ -39,9 +39,9 @@ export function armarVuelta<T extends ConSlug>(
   azar: () => number = Math.random,
   oidos: readonly string[] = [],
 ): T[] {
-  const hace = recientes(pozo, oidos);
+  const turno = turnoDe(pozo, oidos);
   return escalonar(pozo, LARGO_VUELTA, azar, {
     cupoPrimerNivel: FACILES_POR_VUELTA,
-    despues: (t) => (hace.has((t as T).slug) ? 1 : 0),
+    despues: (t) => turno(t as T),
   });
 }

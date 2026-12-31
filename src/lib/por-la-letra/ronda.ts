@@ -29,10 +29,36 @@ export const LARGO_RONDA = 5;
 /** Cuántos Fáciles, como mucho, abren una ronda. Provisorio hasta que decida `producto`. */
 export const FACILES_POR_RONDA = 2;
 
-/** La ronda de `US-07`: escalonada, con cupo en el nivel más bajo. */
+/**
+ * La ronda de `US-07`: escalonada, con cupo en el nivel más bajo. `despues` deja atrás los
+ * temas que salieron hace poco en el teléfono (`D-111`, `D-114`).
+ */
 export function armarRonda<T extends Escalonable>(
   banco: readonly T[],
   azar: () => number = Math.random,
+  despues?: (item: Escalonable) => number,
 ): T[] {
-  return escalonar(banco, LARGO_RONDA, azar, { cupoPrimerNivel: FACILES_POR_RONDA });
+  return escalonar(banco, LARGO_RONDA, azar, { cupoPrimerNivel: FACILES_POR_RONDA, despues });
+}
+
+/** Con qué se anota un tramo en la memoria del teléfono. */
+export const llaveDeTramo = (slug: string, tramo: { readonly desde: number }): string =>
+  `${slug}#${tramo.desde}`;
+
+/**
+ * Qué tramo de letra sale (`D-114`): sorteado entre los que este teléfono hace más que no ve.
+ * Primero los que no vio nunca; cuando vio todos, el más viejo.
+ *
+ * @param vistos los ids de la memoria, del más viejo al más nuevo (`lib/memoria.ts`).
+ */
+export function elegirTramo<T extends { readonly desde: number }>(
+  slug: string,
+  tramos: readonly T[],
+  vistos: readonly string[],
+  azar: () => number = Math.random,
+): T {
+  const hace = tramos.map((t) => vistos.lastIndexOf(llaveDeTramo(slug, t)));
+  const masViejo = Math.min(...hace);
+  const candidatos = tramos.filter((_, i) => hace[i] === masViejo);
+  return candidatos[Math.floor(azar() * candidatos.length)]!;
 }

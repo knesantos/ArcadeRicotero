@@ -129,10 +129,14 @@ export class Cronometro {
     return this.acumulado + (this.desde === null ? 0 : this.ahora() - this.desde);
   }
 
-  /** Para el reloj y devuelve el total. Es lo que se llama al cerrar un tema. */
+  /**
+   * Para el reloj y devuelve el total, en milisegundos enteros. Es lo que se llama al cerrar un
+   * tema. Se redondea acá y no al sumar: la tabla de todos suma enteros (`global.ts`), y si el
+   * aparato redondeara la suma, la misma vuelta diría `8,537 s` en una tabla y `8,538 s` en la otra.
+   */
   cerrar(): Milisegundos {
     this.pausar();
-    return this.acumulado;
+    return Math.round(this.acumulado);
   }
 }
 

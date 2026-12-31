@@ -14,7 +14,9 @@ import type { Disco } from '../letra/discos.ts';
 import type { Mes, RotuloDeTaco } from './almanaque.ts';
 import { CASETE as CASETE_BONDI } from '../bondi/copy.ts';
 import { CASETE as CASETE_INVADERS } from '../invaders/copy.ts';
+import { CASETE as CASETE_SAVOY } from '../savoy/copy.ts';
 import { CASETE as CASETE_TAXI } from '../taxi/copy.ts';
+import { CASETE as CASETE_IMPOSTOR } from '../impostor/copy.ts';
 import { CASETE as CASETE_SKAYBOY } from '../skayboy/copy.ts';
 import { ENTRADA as ENTRADA_BESTIARIO } from '../bestiario/camino.ts';
 
@@ -253,6 +255,18 @@ export const JUEGOS: readonly Casete[] = [
     accion: 'JUGÁ',
   },
   {
+    // `IDEA-07`, `D-119`: el pac-man con la letra de «Un Pacman en el Savoy». La copia vive en
+    // `savoy/copy.ts`: acá se reusa. Va pegado a los otros de fichín.
+    titulo: CASETE_SAVOY.titulo,
+    baja: CASETE_SAVOY.baja,
+    // Viste *¡Bang! ¡Bang!… Estás liquidado*, que es el disco del tema.
+    variante: 'bang',
+    // El de la gorra, de cerca: es la gorra que lleva puesta el pac-man.
+    arte: '/tapas/detalle/bang-bang-estas-liquidado-zoom.jpg',
+    href: '/juegos/un-pacman-en-el-savoy/',
+    accion: 'JUGÁ',
+  },
+  {
     titulo: 'Completá la letra',
     baja: 'Lo tenés en la punta de la lengua. Falta una palabra del verso y hay cuatro para elegir.',
     variante: 'letras',
@@ -281,7 +295,7 @@ export const JUEGOS: readonly Casete[] = [
   {
     titulo: 'Preguntas ricoteras',
     // `T-535`: decía "Ocho preguntas y ninguna piadosa […] en dos minutos". Desde `BR-19` la
-    // partida no son ocho: es el banco entero, hasta que se apagan las tres vidas. La promesa
+    // partida no son ocho: es una tirada de 40 (`D-112`), hasta que se apagan las tres vidas. La promesa
     // dice lo que hay, que es además lo que dice la portada del juego (`quiz/copy.ts`, A2').
     baja: 'Tres vidas y ninguna pregunta piadosa. Historia, discos, letras y mitología: arranca fácil y dura lo que aguantes.',
     variante: 'marca',
@@ -330,6 +344,18 @@ export const JUEGOS: readonly Casete[] = [
     arte: '/tapas/detalle/oktubre-zoom.jpg',
     href: '/juegos/arma-tu-recital/',
     accion: 'ARMÁ',
+  },
+  {
+    // `D-120`: el primero para jugar en ronda con un solo teléfono. La copia vive en
+    // `impostor/copy.ts`. Entra al final, como entran los nuevos.
+    titulo: CASETE_IMPOSTOR.titulo,
+    baja: CASETE_IMPOSTOR.baja,
+    // El muñeco del antifaz, de la tapa de *Un baión para el ojo idiota*: alguien con la cara
+    // tapada. Es la figura entera; el detalle ampliado ya es de "Más o menos" (`D-49`).
+    variante: 'baion',
+    arte: '/arte/muneco-antifaz.png',
+    href: '/juegos/el-impostor/',
+    accion: 'JUGÁ',
   },
 ] as const;
 
@@ -628,3 +654,147 @@ export const PIE_DE_TAPA: Readonly<Record<Disco, string>> = {
   'ultimo-bondi-a-finisterre': 'Tapa: Rocambole (Ricardo Cohen), en baja resolución.',
   'momo-sampler': 'Tapa: Rocambole (Ricardo Cohen), en baja resolución.',
 };
+
+/**
+ * El título y la bajada que lee un buscador, por ruta (`D-125`). No se ven en la pantalla: salen en
+ * la pestaña y en el resultado de Google. Nombran a la banda y dicen qué hay con las palabras con
+ * que la gente lo busca; la tarjeta al compartir sigue con el nombre del juego.
+ */
+export const BUSCADORES = {
+  '/': {
+    titulo: 'Juegos, letras y acordes de los Redondos — Fichín Ricotero',
+    descripcion:
+      'Juegos de Patricio Rey y sus Redonditos de Ricota, las letras de los diez discos con sus acordes y la historia de la banda. Gratis y sin cuenta.',
+  },
+  '/quiz/': {
+    titulo: 'Trivia de los Redondos: preguntas ricoteras — Fichín Ricotero',
+    descripcion:
+      'Preguntas y respuestas sobre Patricio Rey y sus Redonditos de Ricota: historia, discos, letras y mitología. De fácil a difícil, con tres vidas.',
+  },
+  '/juegos/adivinar-el-tema/': {
+    titulo: 'Adiviná el tema: qué canción de los Redondos suena — Fichín Ricotero',
+    descripcion:
+      'Suena una décima de segundo de una canción de los Redonditos de Ricota y decís cuál es. Si no la sacás, te damos más. Se juega gratis en el celular.',
+  },
+  '/juegos/adivinar-el-tema/variantes/': {
+    titulo: 'Adiviná el tema de los Redondos: otros modos — Fichín Ricotero',
+    descripcion:
+      'Cinco maneras de adivinar canciones de los Redondos: al revés, dos a la vez, picado, pista por pista y en ronda.',
+  },
+  '/juegos/adivinar-por-la-letra/': {
+    titulo: 'Adiviná la canción de los Redondos por la letra — Fichín Ricotero',
+    descripcion:
+      'Te mostramos un verso de los Redonditos de Ricota y decís de qué canción es. Si no sale, van dos versos, después cuatro, después ocho.',
+  },
+  '/juegos/completar-la-letra/': {
+    titulo: 'Completá la letra de los Redondos — Fichín Ricotero',
+    descripcion:
+      'Falta una palabra en un verso de los Redonditos de Ricota y hay cuatro para elegir. Un juego con las letras de sus canciones.',
+  },
+  '/juegos/adivinar-la-tapa/': {
+    titulo: 'Adiviná la tapa: los discos de los Redondos — Fichín Ricotero',
+    descripcion:
+      'Las tapas de los discos de los Redonditos de Ricota, dibujadas por Rocambole, y cuatro discos para elegir. ¿De cuál es?',
+  },
+  '/juegos/mas-o-menos/': {
+    titulo: 'Más o menos: los números de los Redondos — Fichín Ricotero',
+    descripcion:
+      'Años, temas, discos y recitales de Patricio Rey y sus Redonditos de Ricota: te damos un número y decís si es más o menos.',
+  },
+  '/juegos/ponelos-en-fila/': {
+    titulo: 'Ordená los temas y discos de los Redondos — Fichín Ricotero',
+    descripcion:
+      'Ponelos en fila: agarrás los temas, los discos o las tapas de los Redonditos de Ricota y armás tu propio orden, del pogo al quietito.',
+  },
+  '/juegos/arma-tu-recital/': {
+    titulo: 'Armá tu recital de los Redondos — Fichín Ricotero',
+    descripcion:
+      'Escribí la lista de temas del recital de los Redonditos de Ricota que te gustaría: dónde, en qué orden y con qué bises.',
+  },
+  '/juegos/dos-ejes/': {
+    titulo: 'Test: ¿qué tipo de ricotero sos? — Fichín Ricotero',
+    descripcion:
+      'Una noche de recital de los Redondos, de la previa a la vuelta, y al final te decimos qué tipo de ricotero sos. Sin puntaje y sin saber nada de la banda.',
+  },
+  '/juegos/el-impostor/': {
+    titulo: 'El impostor de los Redondos, para jugar en ronda — Fichín Ricotero',
+    descripcion:
+      'El impostor con temas, discos y personajes de los Redonditos de Ricota. Un solo celular, de tres a ocho jugadores.',
+  },
+  '/juegos/skayboy-y-poligirl/': {
+    titulo: 'Skayboy y Poligirl: plataformas ricoteras de a dos — Fichín Ricotero',
+    descripcion:
+      'Un juego de plataformas ricotero para jugar de a dos en el mismo celular, o solo: cielo para uno, infierno para el otro.',
+  },
+  '/juegos/ultimo-bondi/': {
+    titulo: 'Último bondi a Finisterre, el juego de los Redondos — Fichín Ricotero',
+    descripcion:
+      'Un juego de plataformas sobre el disco de los Redonditos de Ricota: nueve cuadras de noche, tres vidas y el último bondi.',
+  },
+  '/juegos/toxi-taxi/': {
+    titulo: 'Toxi Taxi, el juego de los Redondos — Fichín Ricotero',
+    descripcion:
+      'De taxi por la ciudad de los Redonditos de Ricota: elegí pasaje, cobrá y no frenes, que tu sombra viene pegada.',
+  },
+  '/juegos/alien-duce-invaders/': {
+    titulo: 'Alien Duce invaders, el juego de los Redondos — Fichín Ricotero',
+    descripcion:
+      'Marcianitos con las canciones de Patricio Rey y sus Redonditos de Ricota. Un fichín de los de antes, gratis en el celular.',
+  },
+  '/juegos/un-pacman-en-el-savoy/': {
+    titulo: 'Un pacman en el Savoy, el juego de los Redondos — Fichín Ricotero',
+    descripcion:
+      'El pacman de los Redonditos de Ricota, en el Savoy. Un fichín de los de antes para jugar gratis en el celular.',
+  },
+  '/letras-y-acordes/': {
+    titulo: 'Letras y acordes de los Redondos, disco por disco — Fichín Ricotero',
+    descripcion:
+      'Las canciones de Patricio Rey y sus Redonditos de Ricota en orden, de Gulp! a Momo Sampler: letras con los acordes arriba de cada verso.',
+  },
+  '/letras-y-acordes/armar-cancionero/': {
+    titulo: 'Armá tu cancionero de los Redondos — Fichín Ricotero',
+    descripcion:
+      'Elegí las canciones de los Redonditos de Ricota y llevate un cancionero propio, con índice, letras y acordes para la guitarra.',
+  },
+  '/letras-y-acordes/faciles-para-guitarra/': {
+    titulo: 'Canciones fáciles de los Redondos para guitarra — Fichín Ricotero',
+    descripcion:
+      'Temas de Patricio Rey y sus Redonditos de Ricota para arrancar con la guitarra: los que no llevan cejilla y los que llevan una sola, con letra y acordes.',
+  },
+  '/redondopedia/': {
+    titulo: 'La Redondopedia: la historia de los Redondos — Fichín Ricotero',
+    descripcion:
+      'La enciclopedia de Patricio Rey y sus Redonditos de Ricota: discos, canciones, personas, recitales y leyendas, cada cosa con su rótulo.',
+  },
+  '/redondopedia/en-vivo/': {
+    titulo: 'Los recitales de los Redondos: fechas y listas de temas — Fichín Ricotero',
+    descripcion:
+      'Los recitales de Patricio Rey y sus Redonditos de Ricota: dónde tocaron, cuándo y qué temas sonaron, según lo que anotó la gente.',
+  },
+  '/redondopedia/bestiario/': {
+    titulo: 'El bestiario de los Redondos: los personajes de sus letras — Fichín Ricotero',
+    descripcion:
+      'Los bichos y la gente de las canciones de los Redonditos de Ricota, cada uno en su recinto y con el verso donde aparece.',
+  },
+} as const satisfies Record<string, { titulo: string; descripcion: string }>;
+
+/** Los temas para arrancar con la guitarra (`D-126`). */
+export const FACILES = {
+  titulo: 'Fáciles para la guitarra',
+  puerta: 'Mirá los más fáciles',
+  bajada: 'Contados por la cifra que tenemos: cuántos acordes te piden acostar el dedo.',
+  sinCejilla: 'Sin cejilla',
+  unaCejilla: 'Con una sola cejilla',
+} as const;
+
+/** Los enlaces de abajo de la letra de un tema. */
+export const VECINOS_DE_TEMA = {
+  rotulo: 'Seguí con el disco',
+  anterior: 'Antes',
+  siguiente: 'Después',
+  disco: (titulo: string) => `La historia de ${titulo}`,
+  tema: 'La historia del tema',
+  masDelDisco: (titulo: string) => `Todas las letras de ${titulo}`,
+  otrosDiscos: 'Seguí con otro disco',
+  letrasDelDisco: 'Leé las letras del disco, con los acordes →',
+} as const;

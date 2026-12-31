@@ -48,9 +48,13 @@ import PieImprenta from '../../components/PieImprenta.astro';
 import Caratula from '../../components/Caratula.astro';
 import { caratulaDe, tapasConCaratula } from '../../lib/sitio/caratula.ts';
 import { PANTALLA_0 } from '../../lib/ponelos/copy.ts';
-import { PORTAL } from '../../lib/sitio/copy.ts';
+import { BUSCADORES, PORTAL } from '../../lib/sitio/copy.ts';
 import { TITULO_DE_DISCO } from '../../lib/sitio/arte.ts';
-import { leerTemas, slugDeTitulo } from '../../lib/letra/temas.ts';
+import { leerDuraciones, slugDeTitulo } from '../../lib/letra/temas.ts';
+import { vecesPorSlug } from '../../lib/ponelos/datos.ts';
+import { fechaDeConsulta } from '../../lib/recital/listas.ts';
+import setlistfm from '../../data/setlistfm.json';
+import bestiario from '../../data/bestiario.json';
 import { FICHAS } from '../../lib/cancionero/banco.ts';
 import { DISCOS } from '../../lib/letra/discos.ts';
 import { indexarFragmentos, type Manifiesto } from '../../lib/tema/catalogo.ts';
@@ -64,12 +68,11 @@ import { rutaFicha } from '../../lib/tapa/pasadas.ts';
  * conjunto. El slug se deriva del título con la misma función que nombra los mp3 de
  * "Adiviná el tema", así que las dos partes del sitio llaman igual al mismo tema.
  */
-const temas = leerTemas().map((t) => ({
-  slug: slugDeTitulo(t.titulo),
-  titulo: t.titulo,
-  disco: t.disco,
-  pista: t.pista,
-}));
+const veces = vecesPorSlug(setlistfm.conteo.temas);
+const temas = leerDuraciones().map((t) => {
+  const slug = slugDeTitulo(t.titulo);
+  return { slug, titulo: t.titulo, disco: t.disco, pista: t.pista, segundos: t.segundos, veces: veces.get(slug) ?? 0 };
+});
 
 /**
  * Qué temas tienen recorte (`D-69`). Sale del mismo manifiesto que "Adiviná el tema", con
@@ -82,6 +85,8 @@ const catalogo = {
   temas,
   discos: FICHAS.map((f) => ({ slug: f.slug, titulo: f.titulo, anio: f.anio })),
   conAudio,
+  consultado: fechaDeConsulta(setlistfm.conteo.consultado),
+  bestias: bestiario.bestias.map((b) => ({ id: b.id, nombre: b.nombre, clase: b.clase, tema: b.tema })),
 };
 
 /** Las diez tapas se pueden ver en esta pantalla, así que las diez se acreditan. */
@@ -98,8 +103,8 @@ const TITULO = `${PANTALLA_0.titulo} — Fichín Ricotero`;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content={PANTALLA_0.subtitulo} />
-    <title>{TITULO}</title>
+    <meta name="description" content={BUSCADORES['/juegos/ponelos-en-fila/'].descripcion} />
+    <title>{BUSCADORES['/juegos/ponelos-en-fila/'].titulo}</title>
     <Cabeza titulo={TITULO} descripcion={PANTALLA_0.subtitulo} />
   </head>
   <body class="con-grano">

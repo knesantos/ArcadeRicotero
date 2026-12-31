@@ -1,0 +1,224 @@
+/*
+ * La hoja de "Un pacman en el Savoy" (`D-119`).
+ *
+ * El mueble es el del plataformas (`bondi.css`): marcador, tubo, tarjeta, sellos y pie. Acá va
+ * solo lo propio: la cruz de mando, las vidas, el sello de marca y el borde en la tinta del disco.
+ * Todo con el prefijo `.juego-savoy`, sin un hex, sin una sombra y sin una duración.
+ */
+
+/* Viste *¡Bang! ¡Bang!… Estás liquidado*: el ocre es de la tapa y va solo en bordes. */
+.juego-savoy .bondi-fichin {
+  border-color: var(--disco-bang-bang-estas-liquidado-apoyo);
+}
+
+.juego-savoy .savoy-marcador {
+  grid-template-columns: 1fr auto auto auto;
+}
+
+.juego-savoy .savoy-vidas {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.juego-savoy .savoy-cabezas {
+  display: flex;
+  gap: 2px;
+}
+
+.juego-savoy .savoy-cabezas canvas {
+  display: block;
+  width: 16px;
+  height: 16px;
+  image-rendering: pixelated;
+}
+
+@media (max-width: 420px) {
+  .juego-savoy .savoy-marcador {
+    column-gap: var(--espacio-1);
+  }
+
+  .juego-savoy .savoy-cabezas {
+    display: none;
+  }
+}
+
+/* En el teléfono el mueble va de borde a borde: esos píxeles son un laberinto más grande. */
+@media (max-width: 30rem) {
+  .juego-savoy .bondi-fichin {
+    margin-inline: calc(50% - 50vw);
+    padding-inline: 0;
+    border-inline: 0;
+    border-radius: 0;
+  }
+
+  .juego-savoy .bondi-marcador,
+  .juego-savoy .bondi-sellos,
+  .juego-savoy .bondi-pie {
+    padding-inline: var(--espacio-1);
+  }
+
+  .juego-savoy .savoy-cruz {
+    border-inline: 0;
+    border-radius: 0;
+  }
+}
+
+/* El dedo que se arrastra por el laberinto no mueve la página. Con la tarjeta arriba, sí. */
+.juego-savoy[data-savoy='jugando'] .bondi-tubo {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* El aviso va sobre la pared de abajo: ahí no pasa nada. */
+.juego-savoy .bondi-tubo .bondi-aviso {
+  top: auto;
+  bottom: 2px;
+  width: max-content;
+}
+
+.juego-savoy .bondi-rotulo-cuadra {
+  top: 22%;
+}
+
+/* En el ascensor, el rótulo se apoya en la alfombra y deja ver a quién se abrió la puerta. */
+.juego-savoy[data-savoy-escena='ascensor'] .bondi-rotulo-cuadra {
+  top: auto;
+  bottom: 1.5%;
+}
+
+/* ---- La cruz de mando: se apoya el dedo y se lo corre; no hace falta mirarla ---- */
+
+.juego-savoy .savoy-cruz {
+  position: relative;
+  min-height: calc(var(--toque-min) * 3);
+  border: var(--linea) solid var(--disco-bang-bang-estas-liquidado-apoyo);
+  border-radius: var(--radio);
+  background: var(--fondo);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Las cuatro flechas, dibujadas con recorte: la apretada se llena y crece su marco. */
+.juego-savoy .savoy-flecha {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 40px;
+  height: 40px;
+  margin: -20px;
+  border: 2px solid var(--texto-tenue);
+  border-radius: 3px;
+  pointer-events: none;
+}
+
+.juego-savoy .savoy-flecha::before {
+  content: '';
+  position: absolute;
+  inset: 9px;
+  background: var(--texto);
+  clip-path: polygon(50% 10%, 100% 90%, 0 90%);
+}
+
+.juego-savoy .savoy-flecha--0 {
+  translate: 0 -44px;
+}
+
+.juego-savoy .savoy-flecha--1 {
+  translate: -56px 0;
+  rotate: -90deg;
+}
+
+.juego-savoy .savoy-flecha--2 {
+  translate: 0 44px;
+  rotate: 180deg;
+}
+
+.juego-savoy .savoy-flecha--3 {
+  translate: 56px 0;
+  rotate: 90deg;
+}
+
+.juego-savoy .savoy-flecha--apretada {
+  background: var(--texto);
+  border-color: var(--texto);
+}
+
+.juego-savoy .savoy-flecha--apretada::before {
+  background: var(--fondo);
+}
+
+/* ---- La tarjeta del final ---- */
+
+/* Con cuatro botones, "Seguí desde el piso" también va de lado a lado. */
+.juego-savoy .bondi-tarjeta-botones > :nth-child(2):nth-last-child(3) {
+  grid-column: 1 / -1;
+}
+
+.juego-savoy .savoy-sello {
+  width: max-content;
+  margin: 0 0 var(--espacio-1);
+  padding: 4px 10px;
+  font-family: var(--fuente-rotulada);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fondo);
+  border: 2px solid var(--fondo);
+  border-radius: 3px;
+  rotate: -4deg;
+}
+
+.juego-savoy .savoy-con-teclas {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .juego-savoy .savoy-cruz,
+  .juego-savoy .savoy-con-dedo {
+    display: none;
+  }
+
+  .juego-savoy .savoy-con-teclas {
+    display: block;
+  }
+}
+
+/* El teléfono de costado: el laberinto a la izquierda y la cruz a la derecha. */
+@media (orientation: landscape) and (max-height: 32rem) and (pointer: coarse) {
+  .juego-savoy .bondi-fichin {
+    grid-template-columns: auto minmax(10rem, 1fr);
+    grid-template-areas:
+      'tubo marcador'
+      'tubo cruz'
+      'tubo sellos'
+      'pie pie';
+    grid-template-rows: auto minmax(0, 1fr) auto auto;
+  }
+
+  .juego-savoy .bondi-tubo {
+    grid-area: tubo;
+  }
+
+  .juego-savoy .bondi-marcador {
+    grid-area: marcador;
+    grid-template-columns: 1fr auto;
+  }
+
+  .juego-savoy .savoy-cruz {
+    grid-area: cruz;
+  }
+
+  .juego-savoy .bondi-sellos {
+    grid-area: sellos;
+  }
+
+  .juego-savoy .bondi-pie {
+    grid-area: pie;
+  }
+}

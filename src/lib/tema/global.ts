@@ -33,7 +33,7 @@ import { LARGO_VUELTA } from './vuelta.ts';
 import { ALFABETO, LETRAS, LUGARES } from './records.ts';
 
 /** Dónde atiende el Worker. Si cambia, se cambia acá y en ningún otro lado. */
-export const URL_TABLA_GLOBAL = 'https://fichin-tabla.ondadatasoluciones.workers.dev';
+export const URL_TABLA_GLOBAL = 'https://fichin-tabla.santiagocanedo123.workers.dev';
 
 /** La tabla de todos los discos se llama así en la base; un disco, por su slug. */
 export const POZO_TODOS = 'todos';

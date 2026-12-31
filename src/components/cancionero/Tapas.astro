@@ -1,0 +1,20 @@
+---
+/** Las diez tapas en fila: tocás un disco y caés en sus temas. */
+import type { DiscoConTemas } from '../../lib/cancionero/banco.ts';
+import { tapa } from '../../lib/sitio/arte.ts';
+
+interface Props {
+  discos: readonly DiscoConTemas[];
+}
+const { discos } = Astro.props;
+---
+
+<nav class="tapas" aria-label="Discos">
+  {
+    discos.map((d) => (
+      <a href={`#disco-${d.slug}`} style={`--apoyo: var(--disco-${d.slug}-apoyo);`} title={d.titulo}>
+        <img src={tapa(d.slug)} alt={d.titulo} width="96" height="96" />
+      </a>
+    ))
+  }
+</nav>
