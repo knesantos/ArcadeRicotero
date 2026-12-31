@@ -15,6 +15,7 @@ jobs:
         include:
           - { mac: macos-15, ios: 18 }
           - { mac: macos-26, ios: 26 }
+          - { mac: macos-15, ios: 26 }
     runs-on: ${{ matrix.mac }}
     timeout-minutes: 25
     steps:
@@ -27,5 +28,5 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: capturas-${{ matrix.mac }}
+          name: capturas-${{ matrix.mac }}-ios${{ matrix.ios }}
           path: capturas

@@ -31,7 +31,13 @@ async function wd(metodo, ruta, cuerpo) {
   if (value?.error) throw new Error(`${value.error}: ${value.message}`);
   return value;
 }
-const ses = await wd('POST', '/session', { capabilities: { alwaysMatch: {
+// Safari se abre antes: en una máquina recién prendida tarda más que el plazo del chofer.
+sh(`xcrun simctl openurl ${aparato.udid} ${B}/redondopedia/ || true`);
+await espera(15000);
+const abrirSesion = async (cuerpo) => { for (let i = 1; ; i++) {
+  try { return await wd('POST', '/session', cuerpo); }
+  catch (e) { console.log('sesión, intento', i, e.message.slice(0, 160)); if (i === 4) throw e; await espera(5000); } } };
+const ses = await abrirSesion({ capabilities: { alwaysMatch: {
   browserName: 'Safari', platformName: 'iOS', 'safari:useSimulator': true, 'safari:deviceUDID': aparato.udid } } });
 const s = `/session/${ses.sessionId}`;
 const js = (script, ...args) => wd('POST', `${s}/execute/sync`, { script, args });
