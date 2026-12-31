@@ -17,8 +17,8 @@ en `/kickoff` por `D-05` — quiz, adivinar el tema con reveal progresivo, compl
 letra, y adivinar la tapa —, cada uno con su piso de ítems cumplido y con el tema completo
 escuchable al revelar. **Los pisos que mandan están en `PRD-alcance-v1.md`**, no acá: un
 número copiado en este archivo ya quedó viejo una vez.
-**Fuera de alcance:** cuentas de usuario, ranking global, backend y multijugador en
-tiempo real.
+**Fuera de alcance:** cuentas de usuario y multijugador en tiempo real. El único servicio
+fuera de Vercel es la tabla de todos de «Adiviná el tema» (`D-104`): un Worker gratis, sin cuentas.
 
 ## 2. Cómo se trabaja acá
 
@@ -108,8 +108,8 @@ leyenda **disfrazada de dato** hace quedar mal al jugador, no al sitio.
 
 - **Móvil primero, sesiones de dos o tres minutos.** Se entra, se juega una partida, se
   comparte el resultado, se cierra. Todo lo que exija más está mal cortado.
-- **Stack: Astro + TypeScript**, islas, JSON versionado, sin backend, hosting estático
-  gratuito. Detalle de código en `.claude/rules/codigo-juegos.md`.
+- **Stack: Astro + TypeScript**, islas, JSON versionado, hosting estático gratuito. Sin
+  backend, salvo la tabla de todos (`D-104`, `servicios/tabla-global/`), que si se cae no traba nada. Detalle de código en `.claude/rules/codigo-juegos.md`.
 - **Motor de audio:** el reveal desde 0,1 seg es fragmento propio con Web Audio API, y
   **el tema completo lo sirve el sitio en mp3** (`D-22`; niveles y peso en `D-23`, límites
   de Vercel en `RES-50`), porque negarle el tema al que no tiene Premium cerraba un

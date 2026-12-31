@@ -5,14 +5,41 @@
 >
 > Regla: un estado **nunca baja por inferencia**. Solo el usuario degrada un estado.
 
-**Última actualización:** 2026-12-30
+**Última actualización:** 2026-12-31
 
 > ## 🚚 LA MUDANZA A CLOUDFLARE (2026-12-30) — `D-132`
 >
-> Rama `cloudflare-prueba`, **sin integrar**. El dominio sigue en Vercel y no se tocó nada ahí. La prueba está en
+> Rama `cloudflare-prueba`, **integrada a `main`** el 2026-12-31 por el PR #154, con el OK del usuario. El dominio sigue en Vercel y no se tocó nada ahí. La prueba está en
 > https://fichin-ricotero-prueba.santiagocanedo123.workers.dev, igual al build archivo por archivo.
-> **Próximo paso:** integrar (el sonido ya pasó en iPhone simulado, sección 4 de `Docs/SUGERENCIAS/mudanza-cloudflare.md`), y dar de alta la
-> zona. **No bajar el plan Pro de Vercel** hasta una semana después del corte: el sitio se pausaría.
+> El sonido ya pasó en iPhone simulado. **Próximo paso, del usuario:** publicar el Worker definitivo y dar de alta la
+> zona (sección 2 de `Docs/SUGERENCIAS/mudanza-cloudflare.md`). **No bajar el plan Pro de Vercel** hasta una semana después del corte: el sitio se pausaría.
+
+> ## ⏱️ ADIVINÁ EL TEMA AL MILISEGUNDO Y LOS DIEZ MEJORES DE TODOS (2026-12-31) — `D-103`, `D-104`, `T-566`
+>
+> **Integrado a `main`** el 2026-12-31 por el PR #130 (rama `worktree-tema-fichin-tiempos`), con el OK del usuario. Pedido del usuario: tiempo hasta el milisegundo, más
+> presencia visual (*"hay jugadores haciendo 9 segundos"*) y una tabla de los diez mejores con tres letras.
+>
+> - **Qué hay:** `duracion()` escribe `9,412 s` (desde el minuto, `1 m 04 s`, sin milésimas); en la revelación el tiempo tiene su display (papel, borde grueso,
+>   milésimas más chicas) y en el resultado el total cuenta con el mismo partido. Mientras se adivina sigue sin
+>   reloj a la vista. Después del total, la tabla de los diez de este aparato (`localStorage`, una por pozo):
+>   manda el puntaje y desempata el reloj; si entrás, tres casillas con flechas y teclado, guardadas al toque.
+>   La pantalla de iniciales y la tabla van en la letra de cuadraditos del fichín (`letra-pixel.ts`), con cursor
+>   que titila, rueda que gira y clic de tecla.
+>   El reel que lo anuncia es `DIF-36` (`public/redes/DIF-36.mp4`, 17 s, `npm run reels -- diez DIF-36`); falta
+>   ponerlo en el calendario de `difusion`.
+>   Código: `src/lib/tema/records.ts` (+ test), `reloj.ts`, `RECORDS` en `copy.ts`, la isla y `juego.css`.
+> - **La tabla de todos (`D-104`):** a pedido del usuario el top es entre toda la gente. Worker `fichin-tabla` + D1
+>   en Cloudflare (plan gratis, **cuenta propia del usuario** desde el 2026-12-31), desplegado y vacío. Código en
+>   `servicios/tabla-global/` (README con cómo redesplegar y borrar una marca) y reglas en `src/lib/tema/global.ts`.
+>   El resultado muestra primero la de todos y después la del aparato; sin red, sigue con la del aparato.
+>   **Si entra un tema con audio**, regenerar `pozo.json` y redesplegar (falla `global.test.ts`).
+> - **Verificado:** `npm test`, `check`, `build`; vueltas en el navegador (1024 × 768 y 375 × 812), y contra el Worker
+>   real: abrir, cerrar, puesto entre todos, cambio de letras y el caso sin red.
+> - **El 2026-12-31**, jugando contra el Worker nuevo a 375 × 812: se arreglaron el sello «PUESTO N ENTRE TODOS» (naranja sobre
+>   naranja, no se leía) y un milisegundo de diferencia entre las dos tablas (ahora cada tema se redondea al cerrarlo).
+>   Las marcas de prueba se borraron. El Worker y la base viejos, vacíos, siguen en la cuenta de Onda Data: falta borrarlos.
+> - **Falta:** el visto de `contenido` a `RECORDS`, un teléfono de verdad, y pasar el display y la tabla al lienzo.
+>   Con tráfico de verdad, mirar si aparece basura en la tabla de todos.
 
 > ## 🎸 LETRAS Y ACORDES (2026-12-28) — `D-127`, `D-128`, `D-129`
 >
