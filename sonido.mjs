@@ -77,14 +77,26 @@ async function calibrar() {
 }
 /** Toca el primer elemento visible que cumpla el selector y el texto. */
 async function tocar(sel, texto = '') {
-  const e = await js(`const re = new RegExp(arguments[1], 'i');
-    const b = [...document.querySelectorAll(arguments[0])].find(b => b.offsetParent && !b.disabled && re.test(b.innerText));
-    b?.scrollIntoView({ block: 'center' }); return b ?? null;`, sel, texto);
-  if (!e) return false;
-  await espera(400);
-  const r = await js('const r = arguments[0].getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }', e);
-  await dedo(r.x - corrido.x, r.y - corrido.y);
-  return true;
+  for (let intento = 0; intento < 4; intento++) {
+    const e = await js(`const re = new RegExp(arguments[1], 'i');
+      const b = [...document.querySelectorAll(arguments[0])].find(b => b.offsetParent && !b.disabled && re.test(b.innerText));
+      b?.scrollIntoView({ block: 'center', behavior: 'instant' });
+      window.__dio = false; b?.addEventListener('click', () => { window.__dio = true; }, { once: true, capture: true }); return b ?? null;`, sel, texto);
+    if (!e) return false;
+    // Se espera a que quede quieto: la página se acomoda y el dedo caería en otro lado.
+    let r = null, antes = '';
+    for (let i = 0; i < 12; i++) {
+      r = await js('const r = arguments[0].getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }', e).catch(() => null);
+      if (!r || JSON.stringify(r) === antes) break;
+      antes = JSON.stringify(r); await espera(300);
+    }
+    if (!r) continue;
+    await dedo(r.x - corrido.x, r.y - corrido.y);
+    await espera(400);
+    if (await js('return window.__dio !== false')) return true;
+    console.log('  toque que no cayó, se repite:', sel);
+  }
+  throw new Error('el toque no cayó nunca en ' + sel);
 }
 const pedir = async (sel, texto) => { if (!(await tocar(sel, texto))) {
   throw new Error(`no está "${sel}" ${texto ?? ''}. Hay: ` + JSON.stringify(await js(`return [...document.querySelectorAll('main button')]
@@ -179,15 +191,25 @@ await prueba('arma tu recital', async () => {
   await pedir('[data-clave="accion-escuchar"]');
   return await suena(enMemoria);
 });
-await prueba('adivina el tema: entero y adelantar', async () => {
+await prueba('adivina el tema: el fragmento', async () => {
   await abrir('/juegos/adivinar-el-tema/');
+  // El fragmento va por Web Audio: se mira lo que sale del contexto.
+  await js(`window.__ctx = 0; const s = AudioBufferSourceNode.prototype, st = s.start; s.start = function (...a) {
+    const n = this.context.createAnalyser(); this.connect(n); const d = new Float32Array(n.fftSize); const f = () => { n.getFloatTimeDomainData(d);
+      __ctx = Math.max(__ctx, ...d.map(Math.abs)); if (this.context.state !== 'closed') setTimeout(f, 30); }; f(); return st.apply(this, a); };`);
   await pedir('#jugar'); await espera(3000);
-  await pedir('.escuchar'); await espera(2500);
-  for (let i = 0; i < 12 && !(await js(`return !!document.querySelector('.entero-tecla')`)); i++) { await pedir('main button', '^(dame|mirá cuál)'); await espera(1800); }
-  await espera(1500);
-  await pedir('.entero-tecla');
+  await js('window.__ctx = 0');
+  await pedir('.escuchar'); await espera(2000);
+  const pico = await js('return window.__ctx');
+  if (!(pico > 0.01)) throw new Error('no salió señal: ' + pico);
+  return { pico };
+});
+await prueba('tema entero: suena y se adelanta', async () => {
+  await abrir('/redondopedia/');
+  await boton(`const a = new Audio('/suena/temas/gualicho.mp3'); a.play().catch(() => {});`);
+  await pedir('#b');
   const antes = await suena((x) => x.dur > 60);
-  await js(`const r = document.querySelector('.entero-avance'); r.value = 600; r.dispatchEvent(new Event('input', { bubbles: true }))`);
+  await js('__a[0].currentTime = __a[0].duration * 0.6');
   await espera(1500);
   const despues = await suena((x) => x.dur > 60);
   if (despues.t < despues.dur * 0.55) throw new Error('no adelantó ' + JSON.stringify({ antes, despues }));
@@ -198,6 +220,30 @@ await prueba('ultimo bondi', async () => {
   await pedir('#jugar'); await espera(2500);
   for (let i = 0; i < 4 && (await tocar('#cine-pasar, #cine-seguir')); i++) await espera(1500);
   return await suena();
+});
+
+await prueba('sin conexion: ponelos en fila', async () => {
+  // El botón de bajar pide el sitio puesto en la pantalla de inicio: acá se hace lo mismo que hace él.
+  await abrir('/llevatelo/');
+  await js(`window.__b = 'bajando'; (async () => {
+    const lista = await (await fetch('/sin-conexion.json')).json(); const copia = await caches.open('fichin-sin-conexion'); const cola = [...lista];
+    await Promise.all(Array.from({ length: 12 }, async () => { for (let a = cola.pop(); a; a = cola.pop()) { const r = await fetch(a[0], { cache: 'no-cache' });
+      if (!r.ok) throw new Error(a[0]); await copia.put(a[0] + '?h=' + a[1], new Response(await r.blob(), { headers: r.headers })); window.__q = cola.length; } }));
+    await navigator.serviceWorker.register('/sw.js'); await navigator.serviceWorker.ready; __b = 'listo'; })().catch(e => { __b = 'error ' + e.message; });`);
+  for (let i = 0; i < 120 && (await js('return __b')) === 'bajando'; i++) await espera(2000);
+  const b = await js(`return __b + ' ' + window.__q`);
+  if (!b.startsWith('listo')) throw new Error(b);
+  // Se corta el camino al sitio en la Mac descartable: el simulador usa su red.
+  const casa = new URL(B).host;
+  sh(`echo '127.0.0.1 ${casa}\n::1 ${casa}' | sudo tee -a /etc/hosts; sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder; sleep 1`);
+  sh(`for ip in $(dig +short ${casa} @1.1.1.1; dig +short AAAA ${casa} @1.1.1.1); do echo "block drop quick from any to $ip"; echo "block return quick from any to $ip"; done | sudo pfctl -f - -e 2>&1 || true; for ip in $(dig +short ${casa} @1.1.1.1); do sudo pfctl -k 0.0.0.0/0 -k $ip 2>&1 || true; done`);
+  await abrir('/juegos/ponelos-en-fila/');
+  await js(`window.__r = ''; fetch('/redondopedia/?nada=' + Math.random(), { cache: 'no-store', signal: AbortSignal.timeout(6000) }).then(r => __r = 'red ' + r.status, e => __r = 'cortada')`);
+  await espera(6500);
+  const red = await js('return __r');
+  for (let i = 0; i < 6 && !(await js(`return !!document.querySelector('.carta-escuchar')`)); i++) { await pedir(i ? 'main button:not(#pila):not(.ruidos)' : '#empezar'); await espera(1500); }
+  if (!(await ver()).e.some((x) => !x.pausa)) await pedir('.carta-escuchar');
+  return { red, suena: await suena(enMemoria) };
 });
 
 console.log('\n==== RESUMEN ====');
