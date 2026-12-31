@@ -12,7 +12,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        mac: [macos-15, macos-26]
+        include:
+          - { mac: macos-15, ios: 18 }
+          - { mac: macos-26, ios: 26 }
     runs-on: ${{ matrix.mac }}
     timeout-minutes: 25
     steps:
@@ -20,6 +22,8 @@ jobs:
         with:
           persist-credentials: false
       - run: node sonido.mjs
+        env:
+          IOS: ${{ matrix.ios }}
       - if: always()
         uses: actions/upload-artifact@v4
         with:

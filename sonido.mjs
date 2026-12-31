@@ -12,17 +12,17 @@ const ios = Object.entries(lista)
   .filter(([k, v]) => version(k) && v.some((d) => /^iPhone/.test(d.name)))
   .sort(([a], [b]) => { const x = version(a), y = version(b); return y[0] - x[0] || y[1] - x[1]; });
 console.log('iOS disponibles:', ios.map(([k]) => version(k).join('.')).join(', '));
-const [clave, aparatos] = ios[0];
+const [clave, aparatos] = ios.find(([k]) => version(k)[0] === Number(process.env.IOS)) ?? ios[0];
 const aparato = aparatos.find((d) => /^iPhone \d+$/.test(d.name)) ?? aparatos.find((d) => /^iPhone/.test(d.name));
 console.log('Se usa', aparato.name, 'iOS', version(clave).join('.'));
 sh(`xcrun simctl boot ${aparato.udid} || true`);
 sh(`xcrun simctl bootstatus ${aparato.udid}`);
 sh('sudo safaridriver --enable');
 const chofer = spawn('safaridriver', ['-p', '4455'], { stdio: 'inherit' });
-await espera(2000);
+for (let i = 0; i < 60; i++) { if (await fetch('http://localhost:4455/status').then(() => true, () => false)) break; await espera(1000); }
 
 async function wd(metodo, ruta, cuerpo) {
-  const r = await fetch('http://127.0.0.1:4455' + ruta, {
+  const r = await fetch('http://localhost:4455' + ruta, {
     method: metodo,
     ...(cuerpo ? { body: JSON.stringify(cuerpo), headers: { 'content-type': 'application/json' } } : {}),
     signal: AbortSignal.timeout(240000),
@@ -52,6 +52,23 @@ async function abrir(ruta) {
 const ver = () => js(`return { e: __a.map(a => ({ src: a.src.startsWith('blob:') ? 'memoria' : new URL(a.src).pathname,
   t: +a.currentTime.toFixed(2), dur: +(a.duration || 0).toFixed(1), pausa: a.paused, mudo: a.muted,
   loop: a.loop, bytes: a.webkitAudioDecodedByteCount })), no: __no, err: __err }`);
+let corrido = { x: 0, y: 0 };
+const dedo = (x, y) => wd('POST', `${s}/actions`, { actions: [{ type: 'pointer', id: 'dedo', parameters: { pointerType: 'touch' }, actions: [
+  { type: 'pointerMove', duration: 0, x: Math.round(x), y: Math.round(y) }, { type: 'pointerDown', button: 0 },
+  { type: 'pause', duration: 80 }, { type: 'pointerUp', button: 0 }] }] });
+/** Mide dónde cae el dedo contra dónde se lo mandó. */
+async function calibrar() {
+  await abrir('/redondopedia/');
+  await js(`document.body.innerHTML = '<button id="todo" style="position:fixed;inset:0;width:100%;height:100%">x</button>'; window.__t = [];
+    for (const n of ['touchstart', 'pointerdown', 'click']) addEventListener(n, e => { const q = e.touches?.[0] ?? e;
+      __t.push({ n, x: q.clientX, y: q.clientY, real: e.isTrusted }); }, true);`);
+  await dedo(200, 300); await espera(1500);
+  const v = await js('return { t: __t, alto: innerHeight, vv: visualViewport.offsetTop }');
+  console.log('calibración, dedo en 200,300:', JSON.stringify(v));
+  const q = v.t.find((x) => x.n === 'click') ?? v.t[0];
+  if (!q) throw new Error('los toques no llegan a la página');
+  corrido = { x: q.x - 200, y: q.y - 300 };
+}
 /** Toca el primer elemento visible que cumpla el selector y el texto. */
 async function tocar(sel, texto = '') {
   const e = await js(`const re = new RegExp(arguments[1], 'i');
@@ -59,7 +76,8 @@ async function tocar(sel, texto = '') {
     b?.scrollIntoView({ block: 'center' }); return b ?? null;`, sel, texto);
   if (!e) return false;
   await espera(400);
-  await wd('POST', `${s}/element/${Object.values(e)[0]}/click`, {});
+  const r = await js('const r = arguments[0].getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }', e);
+  await dedo(r.x - corrido.x, r.y - corrido.y);
   return true;
 }
 const pedir = async (sel, texto) => { if (!(await tocar(sel, texto))) {
@@ -88,6 +106,7 @@ async function prueba(nombre, f) {
   await foto(nombre.replace(/\W+/g, '-')).catch(() => {});
   console.log(...resultados.at(-1));
 }
+await calibrar();
 const MP3 = '/audio/fragmentos/alien-duce.mp3';
 const boton = (cuerpo) => js(`document.body.innerHTML = '<main><button id="b" style="font-size:40px">TOCAR</button></main>';
   document.getElementById('b').onclick = async () => { const u = '${MP3}'; ${cuerpo} };`);
@@ -109,7 +128,7 @@ await prueba('control: bajar 3 s y recien ahi play', async () => {
 });
 await prueba('ponelos en fila', async () => {
   await abrir('/juegos/ponelos-en-fila/');
-  for (let i = 0; i < 6 && !(await js(`return !!document.querySelector('.carta-escuchar')`)); i++) { await pedir('main button'); await espera(1500); }
+  for (let i = 0; i < 6 && !(await js(`return !!document.querySelector('.carta-escuchar')`)); i++) { await pedir(i ? 'main button:not(#pila):not(.ruidos)' : '#empezar'); await espera(1500); }
   await espera(1500);
   if (!(await ver()).e.some((x) => !x.pausa)) await pedir('.carta-escuchar');
   return await suena(enMemoria);
