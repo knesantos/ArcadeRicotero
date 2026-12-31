@@ -17,15 +17,14 @@ const aparato = aparatos.find((d) => /^iPhone \d+$/.test(d.name)) ?? aparatos.fi
 console.log('Se usa', aparato.name, 'iOS', version(clave).join('.'));
 sh(`xcrun simctl boot ${aparato.udid} || true`);
 sh(`xcrun simctl bootstatus ${aparato.udid}`);
-sh('sudo safaridriver --enable');
-const chofer = spawn('safaridriver', ['-p', '4455'], { stdio: 'inherit' });
+const chofer = spawn('appium', ['-p', '4455', '--log', 'capturas/appium.log', '--log-level', 'error:info'], { stdio: 'inherit' });
 for (let i = 0; i < 60; i++) { if (await fetch('http://localhost:4455/status').then(() => true, () => false)) break; await espera(1000); }
 
 async function wd(metodo, ruta, cuerpo) {
   const r = await fetch('http://localhost:4455' + ruta, {
     method: metodo,
     ...(cuerpo ? { body: JSON.stringify(cuerpo), headers: { 'content-type': 'application/json' } } : {}),
-    signal: AbortSignal.timeout(240000),
+    signal: AbortSignal.timeout(280000),
   });
   const { value } = await r.json();
   if (value?.error) throw new Error(`${value.error}: ${value.message}`);
@@ -38,7 +37,8 @@ const abrirSesion = async (cuerpo) => { for (let i = 1; ; i++) {
   try { return await wd('POST', '/session', cuerpo); }
   catch (e) { console.log('sesión, intento', i, e.message.slice(0, 160)); if (i === 4) throw e; await espera(5000); } } };
 const ses = await abrirSesion({ capabilities: { alwaysMatch: {
-  browserName: 'Safari', platformName: 'iOS', 'safari:useSimulator': true, 'safari:deviceUDID': aparato.udid } } });
+  browserName: 'Safari', platformName: 'iOS', 'appium:automationName': 'XCUITest', 'appium:udid': aparato.udid,
+  'appium:wdaLaunchTimeout': 240000, 'appium:wdaConnectionTimeout': 240000, 'appium:newCommandTimeout': 300, 'appium:safariInitialUrl': B + '/redondopedia/', 'appium:webviewConnectTimeout': 60000 } } });
 const s = `/session/${ses.sessionId}`;
 const js = (script, ...args) => wd('POST', `${s}/execute/sync`, { script, args });
 const foto = async (n) => writeFileSync(`capturas/${n}.png`, Buffer.from(await wd('GET', `${s}/screenshot`), 'base64'));
@@ -54,23 +54,13 @@ async function abrir(ruta) {
   await wd('POST', `${s}/url`, { url: B + ruta });
   await espera(2500);
   await js(ANOTAR);
-  if (!nativo) await js(PUENTE);
 }
 const ver = () => js(`return { e: __a.map(a => ({ src: a.src.startsWith('blob:') ? 'memoria' : new URL(a.src).pathname,
   t: +a.currentTime.toFixed(2), dur: +(a.duration || 0).toFixed(1), pausa: a.paused, mudo: a.muted,
   loop: a.loop, bytes: a.webkitAudioDecodedByteCount })), no: __no, err: __err }`);
 let corrido = { x: 0, y: 0 };
-/** El simulador deja el dedo apoyado hasta que se lo sueltan aparte. */
-const dedo = async (x, y) => {
-  await wd('POST', `${s}/actions`, { actions: [{ type: 'pointer', id: 'dedo', parameters: { pointerType: 'touch' }, actions: [
-    { type: 'pointerMove', duration: 0, x: Math.round(x), y: Math.round(y) }, { type: 'pointerDown', button: 0 }] }] });
-  await wd('DELETE', `${s}/actions`);
-};
-let nativo = true;
-/** Si el simulador no arma el clic, se arma al levantar el dedo: adentro del mismo toque real. */
-const PUENTE = `let de = null;
-  addEventListener('touchstart', e => { de = e.target; }, { capture: true, passive: true });
-  addEventListener('touchend', e => { if (!e.isTrusted || !de) return; e.preventDefault(); const b = de.closest('button, a, summary, input') ?? de; de = null; b.click(); }, { passive: false });`;
+/** Toque corto de XCUITest, en puntos de la pantalla: lo mismo que un dedo. */
+const dedo = (x, y) => js('mobile: tap', { x: Math.round(x), y: Math.round(y) });
 /** Mide dónde cae el dedo contra dónde se lo mandó. */
 async function calibrar() {
   await abrir('/redondopedia/');
@@ -82,8 +72,7 @@ async function calibrar() {
   console.log('calibración, dedo en 200,300:', JSON.stringify(v));
   const q = v.t[0];
   if (!q) throw new Error('los toques no llegan a la página');
-  nativo = v.t.some((x) => x.n === 'click');
-  console.log('calibración, clic nativo:', nativo);
+  if (!v.t.some((x) => x.n === 'click')) throw new Error('el toque no da clic');
   corrido = { x: q.x - 200, y: q.y - 300 };
 }
 /** Toca el primer elemento visible que cumpla el selector y el texto. */
