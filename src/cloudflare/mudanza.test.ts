@@ -9,7 +9,7 @@ test('todo `<audio>` pide por la puerta que contesta por pedazos: sin eso Safari
     if (!/\.(ts|astro)$/.test(f) || f.endsWith('.test.ts')) continue;
     const codigo = readFileSync(join('src', f), 'utf-8').replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, '');
     if (!/new Audio\(|\bel\('audio'|createElement\('audio'\)|<audio[\s>]/.test(codigo)) continue;
-    assert.match(codigo, /paraEtiqueta\(/, `${f} crea un <audio> sin paraEtiqueta()`);
+    assert.match(codigo, /paraEtiqueta\(|sonarCorto\(/, `${f} crea un <audio> sin paraEtiqueta() ni sonarCorto()`);
   }
 });
 

@@ -73,7 +73,8 @@ import { abrirMemoria, enEspera, guardadoDelAparato } from '../lib/memoria.ts';
 import { claseDisco } from '../lib/tema/paleta.ts';
 import { rutaFicha } from '../lib/tapa/pasadas.ts';
 import { DISCOS } from '../lib/letra/discos.ts';
-import { cuidarPuerta, paraEtiqueta, urlDeFragmento } from '../lib/audio/rutas-de-audio.ts';
+import { cortarCorto, sonarCorto } from '../lib/audio/corto.ts';
+import { cuidarPuerta, urlDeFragmento } from '../lib/audio/rutas-de-audio.ts';
 import { armarLink, leerReparto, limpiarNombreFila, LARGO_MAX_NOMBRE_FILA } from '../lib/desafio.ts';
 import { dibujarLamina } from './lamina.ts';
 import { nombreArchivoLamina } from '../lib/ponelos/lamina.ts';
@@ -1872,7 +1873,6 @@ function escuchar(i: number): void {
     });
   }
   const vuelta = ++vueltaAudio;
-  audio.src = paraEtiqueta(urlDeFragmento(tema.slug));
   sonando = i;
   temaSonando = tema;
   // Mudo mientras apoya la ficha anterior, si los ruidos están prendidos (si no, no hay golpe
@@ -1886,7 +1886,7 @@ function escuchar(i: number): void {
       if (vuelta === vueltaAudio) esteAudio.muted = false;
     }, falta);
   }
-  void audio.play().catch(() => {
+  void sonarCorto(audio, urlDeFragmento(tema.slug)).catch(() => {
     // El navegador no lo dejó sonar (sin gesto, sin red): el juego sigue mudo, y el botón
     // queda para pedirlo a mano.
     if (vuelta !== vueltaAudio) return;
@@ -1898,7 +1898,7 @@ function escuchar(i: number): void {
 
 function pararEscucha(): void {
   vueltaAudio++;
-  audio?.pause();
+  if (audio) cortarCorto(audio);
   sonando = null;
   marcarEscucha();
 }

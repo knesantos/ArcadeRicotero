@@ -10096,7 +10096,8 @@ a `contenido`, la pantalla a `experiencia` y la historia `US-` a `producto`.
 - **Qué se decidió:** el mismo código anda en los dos hostings; el Worker se pone delante de Vercel con una ruta, así volver
   atrás es sacarla; y el plan Pro no se baja hasta una semana después del corte.
 - **El audio:** Cloudflare no contesta por pedazos y Safari lo necesita, así que todo `<audio>` pide por `/suena/`, un Worker
-  chico. Lo que se baja con `fetch` sigue por `/audio/`.
+  chico. Lo que se baja con `fetch` sigue por `/audio/`. Los recortes se bajan enteros y suenan desde la memoria
+  (`src/lib/audio/corto.ts`), porque un día como el 17/12 se pasaba del tope diario del Worker.
 - **Descartado:** cambiar el dominio de golpe con *Custom Domain*, porque volver atrás dependería del DNS.
 - **Los pasos:** `Docs/SUGERENCIAS/mudanza-cloudflare.md`.
 - **Falta:** la prueba en un iPhone, integrar, y el corte.

@@ -23,6 +23,7 @@ https://fichin-ricotero-prueba.santiagocanedo123.workers.dev (con `noindex`), y 
 | `wrangler.jsonc` | El Worker con los archivos de `dist/`. Los estáticos son gratis y sin tope |
 | `src/cloudflare/audio.ts` | La puerta `/suena/`: Cloudflare contesta el archivo entero aunque le pidan un pedazo, y Safari necesita el pedazo |
 | `rutas-de-audio.ts` | `paraEtiqueta()` manda cada `<audio>` por la puerta. Si falla, `cuidarPuerta()` sigue por `/audio/` |
+| `corto.ts` | Los recortes (rocola y «Ponelos en fila») se bajan enteros de `/audio/` y suenan desde la memoria, sin gastar cupo. Si la bajada falla, van por la puerta |
 | `public/_headers` | La caché. `mudanza.test.ts` falla si difiere de `vercel.json` |
 | `404.astro` | En Cloudflare no hay una página de error por defecto |
 
@@ -81,15 +82,27 @@ En la dirección de prueba, con Safari:
 1. «Adiviná el tema»: jugar una y, al revelar, tocar el tema entero y **adelantarlo** con la regla.
 2. «Último bondi a Finisterre»: que suene la música durante la partida.
 3. `/llevatelo/`: ponerlo en la pantalla de inicio, bajar los juegos, modo avión, y jugar con sonido.
+4. «Ponelos en fila»: que suene cada ficha con el primer toque, también con la llave de silencio puesta.
+5. Redondopedia, «En vivo»: escuchar una lista y ver que pase sola de un tema al otro.
 
 ## 5. Lo que hay que mirar después
 
 - **Los 100.000 pedidos por día** del plan gratis cuentan solo `/suena/`, y se comparten con lo demás de la
-  cuenta. No se pudo medir cuántos va a haber. Si se pasa, ese audio da 429 y el sitio sigue por `/audio/`:
+  cuenta. Vercel no muestra el total de audio, así que es una estimación (2026-12-30, con las vistas de cada juego y
+  los pedidos de «Gualicho»). Los recortes, casi dos tercios del total, ya no pasan por ahí:
+
+  | Pedidos a `/suena/` por día | Tranquilo (11.500 vistas) | 29/12 (35.000) | Pico, 17/12 (114.410) |
+  |---|---|---|---|
+  | Con los recortes por la puerta | 13.000 a 30.000 | 40.000 a 93.000 | 129.000 a 300.000 |
+  | Como quedó | 5.000 a 11.000 | 14.000 a 33.000 | 46.000 a 106.000 |
+
+  El extremo alto del pico se pasa apenas. El respaldo es Workers Paid: 5 dólares por mes, 10 millones de pedidos.
+  Las vistas del panel desde el 19/12 van por diez (`analitica.ts` mide una de cada diez). Si se pasa, ese audio da 429 y el sitio sigue por `/audio/`:
   se pierde un intento, y en iPhone puede no sonar hasta la medianoche UTC. Se mira el panel los primeros días.
 - **Las condiciones de Cloudflare** permiten limitar un sitio gratis que sirva sobre todo audio. Son unos
   320 GB en veinte días, con audio en el medio. Si avisan, el audio pasa a R2.
-- **Los otros proyectos del equipo Pro** (torneofc, costa-gijon, viaje-compartido): si se baja el plan quedan
-  en Hobby, sin uso comercial, o se mudan antes.
+- **Los otros proyectos del equipo Pro** (torneofc, costa-gijon, viaje-compartido): si se baja el plan no
+  entran en Hobby como están: del 10 al 30/12 el equipo procesó unas 12.000 imágenes (tope: 5.000 por mes) y usó 3 de las
+  4 horas de procesador. Se achican o se mudan antes. Falta confirmar si Hobby permite uso comercial.
 - **Al cerrar:** reescribir `BAJAR-EL-SITIO.md`, la línea de hosting de `CLAUDE.md` y `codigo-juegos.md`, y
   sacar `vercel.json`, `@vercel/analytics` y `VERCEL_ENV`.
