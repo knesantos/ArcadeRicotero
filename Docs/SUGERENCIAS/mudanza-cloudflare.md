@@ -16,7 +16,7 @@ https://fichin-ricotero-prueba.santiagocanedo123.workers.dev (con `noindex`), y 
 - el audio de `/suena/` pedido por pedazos: 206, con los bytes exactos al principio, en el medio y al final;
 - adelantar un tema entero en un navegador de escritorio: anda.
 
-**Falta y bloquea el corte:** un iPhone de verdad (sección 4).
+**Probado en Safari de iPhone simulado** (sección 4). Queda para un teléfono de verdad la llave de silencio y el ícono en la pantalla de inicio.
 
 | Pieza | Para qué |
 |---|---|
@@ -75,15 +75,29 @@ a las 21. El ciclo de Vercel cierra el 10.
 Fichín pasa los topes y el sitio se pausa: bajarse antes es la única forma segura de cortarlo. Recién después,
 y con un OK por cada cosa, se pasa la ruta a *Custom Domain*, se baja el plan y se borra el proyecto.
 
-## 4. La prueba en el iPhone (la hace el usuario)
+## 4. La prueba en el iPhone
 
-En la dirección de prueba, con Safari:
+**Hecha el 2026-12-31 en el simulador de Apple** (iOS 18.6 y 26.2), con Safari, toques reales y la dirección de
+prueba. Los controles dan bien: sin toque Safari frena el audio (`NotAllowedError`) y con un toque suena.
 
-1. «Adiviná el tema»: jugar una y, al revelar, tocar el tema entero y **adelantarlo** con la regla.
-2. «Último bondi a Finisterre»: que suene la música durante la partida.
-3. `/llevatelo/`: ponerlo en la pantalla de inicio, bajar los juegos, modo avión, y jugar con sonido.
-4. «Ponelos en fila»: que suene cada ficha con el primer toque, también con la llave de silencio puesta.
-5. Redondopedia, «En vivo»: escuchar una lista y ver que pase sola de un tema al otro.
+| Suena en los dos | Cómo |
+|---|---|
+| «Ponelos en fila», «Armá tu recital», bestiario | desde la memoria, con un toque |
+| «En vivo» | con la bajada demorada 3 segundos, y la lista pasa sola de un tema al otro |
+| «Adiviná el tema» | el fragmento, por Web Audio |
+| Tema entero (`gualicho`) | por `/suena/`, y se adelanta al 60 % |
+| «Último bondi a Finisterre» | la música, por `/suena/` |
+| «Ponelos en fila» sin conexión | con lo bajado y la red cortada |
+
+El tema entero se probó en un botón aparte: solo tres temas lo tienen (`alien-duce`, `gualicho` y
+`un-pacman-en-el-savoy`), así que al revelar casi nunca aparece.
+
+La prueba vive en la rama `prueba-iphone`, que no se integra. Corre en las Mac de GitHub con cada subida a esa rama.
+
+**Lo que un simulador no puede decir**, y queda para el primero que tenga un iPhone a mano:
+
+1. Con la llave de silencio puesta, que «Ponelos en fila» suene igual.
+2. `/llevatelo/`: ponerlo en la pantalla de inicio, bajar los juegos desde ahí y jugar en modo avión.
 
 ## 5. Lo que hay que mirar después
 
