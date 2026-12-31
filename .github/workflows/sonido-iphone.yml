@@ -1,0 +1,27 @@
+name: Sonido en Safari de iPhone simulado
+on:
+  push:
+    branches: [prueba-iphone]
+permissions:
+  contents: read
+concurrency:
+  group: sonido-iphone
+  cancel-in-progress: true
+jobs:
+  sonido:
+    strategy:
+      fail-fast: false
+      matrix:
+        mac: [macos-15, macos-26]
+    runs-on: ${{ matrix.mac }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: node sonido.mjs
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: capturas-${{ matrix.mac }}
+          path: capturas
