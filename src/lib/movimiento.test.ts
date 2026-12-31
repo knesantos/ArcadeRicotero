@@ -194,6 +194,11 @@ const ANIMACIONES = [
   // El grito estampado de "adivina el tema": el sello del acierto y el de lo que sumaste.
   // Corre en el compas de una pasada, asi que el mismo token lo apaga.
   { nombre: 'sello-golpe', apaga: 'token', valor: '--duracion-pasada', hoja: 'src/styles/juego.css' },
+  // La pantalla de iniciales de los diez mejores (`D-103`): el cursor que titila es un bucle
+  // y se apaga por regla; la rueda de la letra se mueve en su token, que el corte pone en cero.
+  { nombre: 'titila', apaga: 'regla', valor: '.letras-pantalla:focus-within .letras-cursor', hoja: 'src/styles/juego.css' },
+  { nombre: 'rueda-sube', apaga: 'token', valor: '--duracion-rueda', hoja: 'src/styles/juego.css' },
+  { nombre: 'rueda-baja', apaga: 'token', valor: '--duracion-rueda', hoja: 'src/styles/juego.css' },
   // El jugo de los juegos (ronda de pulida, 2026-11-17), en `juego.css`. El golpe del error
   // va en saltos duros; la hoja de la revelacion que se apoya; las piezas de una pantalla
   // que entran una atras de la otra, y el papel que se pega.

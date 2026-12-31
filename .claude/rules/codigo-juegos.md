@@ -22,5 +22,8 @@ contratos de `arquitectura` en `Docs/ARQ/` y los flujos de `experiencia` en `Doc
   se dispara ninguna llamada a Spotify durante la partida en sí.
 - **Nada de datos hardcodeados.** El contenido (preguntas, distractores, tapas, letras)
   viene siempre de `src/data/*.json`, nunca escrito directo en el componente.
-- **Sin backend.** Ninguna llamada a un servidor propio: hosting estático, sin sesión de
-  usuario, sin persistencia más allá de `localStorage`.
+- **Sin backend, con una excepción.** Hosting estático, sin sesión de usuario, sin persistencia
+  más allá de `localStorage`. La excepción es la tabla de todos de «Adiviná el tema» (`D-104`):
+  un Worker de Cloudflare (`servicios/tabla-global/`) que solo guarda tres letras, puntos y
+  tiempo. Todo llamado a ese Worker es opcional: sin red o con el Worker caído, el juego sigue
+  igual (`src/scripts/tabla-global.ts`). Un servicio nuevo es una decisión nueva, no una copia.
