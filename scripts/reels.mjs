@@ -23,6 +23,7 @@
  *   npm run reels -- regalo DIF-40     El regalo: el drácula con gorro abre la capa y del paquete salen los estrenos
  *   npm run reels -- cincuenta DIF-41  Los cincuenta: se soplan las velitas y se prende el fichín
  *   npm run reels -- mesa DIF-42       Pasá el teléfono: cuatro bestias sacan cada una su tema, y el quinto no lo sabe nadie
+ *   npm run reels -- brindis DIF-43    El brindis: Barbazul cuenta los diez segundos del año y cada uno prende un puesto del Top
  *
  * Deja `public/redes/<DIF-XX>.mp4`, que se publica con el sitio como las piezas de `redes.mjs`.
  * tema, letra y bestiario graban con `astro dev` corriendo; mecha, duelo, molinete, fichin, gracias, reto, sinfin y estreno se arman de cero y no lo necesitan.
@@ -32,7 +33,7 @@
  */
 import { mkdirSync } from 'node:fs';
 
-const REELS = ['tema', 'letra', 'bestiario', 'mecha', 'duelo', 'bolsillo', 'diez', 'molinete', 'fichin', 'jugador', 'decima', 'gracias', 'reto', 'sinfin', 'estreno', 'regalo', 'cincuenta', 'mesa'];
+const REELS = ['tema', 'letra', 'bestiario', 'mecha', 'duelo', 'bolsillo', 'diez', 'molinete', 'fichin', 'jugador', 'decima', 'gracias', 'reto', 'sinfin', 'estreno', 'regalo', 'cincuenta', 'mesa', 'brindis'];
 const [cual, id, ...resto] = process.argv.slice(2);
 if (!REELS.includes(cual) || !/^DIF-\d{2,}$/.test(id ?? '')) {
   console.error(`Uso: npm run reels -- <${REELS.join('|')}> DIF-XX [quién]`);

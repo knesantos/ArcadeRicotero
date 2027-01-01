@@ -42,6 +42,7 @@ const REPARTO = {
   // El fondo de las velitas es el mismo tema que entra de verdad cuando se prende el fichín.
   'DIF-41': 'la-bestia-pop',
   'DIF-42': 'el-pibe-de-los-astilleros-robot',
+  'DIF-43': 'la-bestia-pop',
 };
 
 /**

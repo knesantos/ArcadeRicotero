@@ -7,6 +7,13 @@
 
 **Última actualización:** 2026-12-31
 
+> ## 🥂 EL REEL DE AÑO NUEVO (2026-12-31) — `DIF-43`
+>
+> Pedido del usuario: feliz año con Barbazul, el Top y sus números en una cuenta regresiva. `scripts/reels/brindis.mjs`,
+> `npm run reels -- brindis DIF-43`, 23,3 s: el display pasa de 2,026 s a 2,027 s, y cada segundo de la cuenta prende un puesto
+> de los diez mejores de todos. En el Drive: `Por salir/Feliz año nuevo · 31-12`, con el texto. En el calendario, borrador para
+> el 31/12 a las 23:30: lo sube el usuario a mano. Las iniciales de la tabla son de ejemplo.
+
 > ## 🚚 LA MUDANZA A CLOUDFLARE (2026-12-30) — `D-132`
 >
 > Rama `cloudflare-prueba`, **integrada a `main`** el 2026-12-31 por el PR #154, con el OK del usuario. El dominio sigue en Vercel y no se tocó nada ahí. La prueba está en
