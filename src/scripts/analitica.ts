@@ -13,7 +13,7 @@
  * - **Por isla lo ve `islas.test.ts`**, que es el que lleva la cuenta de qué paquete de npm
  *   llega al teléfono de la gente.
  *
- * Solo corre en el sitio publicado. En `astro dev` ese archivo no existe, y el paquete en
+ * Solo corre en el sitio publicado en Vercel: en Cloudflare esos scripts no existen. En `astro dev` ese archivo no existe, y el paquete en
  * modo desarrollo se bajaría su versión de depuración de un CDN ajeno. Si un bloqueador lo
  * frena, no se pierde nada: ninguna pantalla depende de esto.
  */
@@ -26,6 +26,6 @@ import { inject } from '@vercel/analytics';
  */
 const PARTE_QUE_SE_MIDE = 0.1;
 
-if (import.meta.env.PROD && Math.random() < PARTE_QUE_SE_MIDE) {
+if (import.meta.env.PROD && !import.meta.env.EN_CLOUDFLARE && Math.random() < PARTE_QUE_SE_MIDE) {
   inject({ mode: 'production', framework: 'astro' });
 }

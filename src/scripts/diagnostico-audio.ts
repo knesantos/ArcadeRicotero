@@ -28,6 +28,7 @@
  * iPhone con la llave puesta diría que Web Audio no suena cuando en la partida sí.
  */
 
+import { paraEtiqueta } from '../lib/audio/rutas-de-audio.ts';
 import { sonarAunqueEsteEnSilencio } from '../lib/audio/sesion.ts';
 
 const $ = (id: string) => document.getElementById(id) as HTMLElement;
@@ -265,7 +266,7 @@ async function probarWebAudio(): Promise<void> {
 /** Suena tres segundos por la etiqueta `<audio>`, que en iOS usa otra vía. */
 async function probarEtiqueta(): Promise<void> {
   try {
-    const el = new Audio(`/audio/fragmentos/${SLUG}.mp3`);
+    const el = new Audio(paraEtiqueta(`/audio/fragmentos/${SLUG}.mp3`));
     el.volume = 1;
     await el.play();
     window.setTimeout(() => el.pause(), 3000);

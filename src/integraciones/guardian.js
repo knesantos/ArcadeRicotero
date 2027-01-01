@@ -96,9 +96,11 @@ self.addEventListener('fetch', (e) => {
     e.respondWith(pantalla(e.request, ruta));
     return;
   }
-  if (!huellas.has(url.pathname)) return;
+  // El `<audio>` pide por `/suena/`, que es `/audio/` por otra puerta (`rutas-de-audio.ts`).
+  const ruta = url.pathname.replace(/^\/suena\//, '/audio/');
+  if (!huellas.has(ruta)) return;
   e.respondWith(
-    guardada(url.pathname).then((copia) => {
+    guardada(ruta).then((copia) => {
       if (!copia) return fetch(e.request);
       const rango = e.request.headers.get('range');
       return rango ? pedazo(copia, rango) : copia;

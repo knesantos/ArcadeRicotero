@@ -32,6 +32,7 @@
 
 import { contextoVivo } from '../audio/contexto.ts';
 import { sostenerMusica } from '../audio/ocho-bits.ts';
+import { cuidarPuerta, paraEtiqueta } from '../audio/rutas-de-audio.ts';
 import type { Evento } from './mundo.ts';
 
 /** El volumen de todo el juego. */
@@ -358,7 +359,8 @@ export function prepararEntero(url: string): boolean {
   try {
     const nuevo = new Audio();
     nuevo.preload = 'metadata';
-    nuevo.src = url;
+    cuidarPuerta(nuevo);
+    nuevo.src = paraEtiqueta(url);
     nuevo.muted = true;
     nuevo.addEventListener('timeupdate', latirTema);
     nuevo.addEventListener('ended', () => {

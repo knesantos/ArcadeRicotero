@@ -68,3 +68,11 @@ export const SIN_SENAL = {
   que: 'Esta pantalla pide conexión. Los juegos que bajaste andan igual.',
   volver: 'Volvé a los juegos',
 } as const;
+
+/** La dirección que no existe (`404.astro`). */
+export const SIN_PAGINA = {
+  titulo: 'Acá no hay nada',
+  descripcion: 'Esta dirección no existe en Fichín Ricotero.',
+  que: 'Esta dirección no existe, o cambió de lugar.',
+  volver: 'Volvé a los juegos',
+} as const;

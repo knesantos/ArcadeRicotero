@@ -1,8 +1,14 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    {
+      "source": "/suena/:archivo*",
+      "destination": "/audio/:archivo*"
+    }
+  ],
   "headers": [
     {
-      "source": "/:carpeta(fuentes|tapas|audio|sprites|tarjetas)/:archivo*",
+      "source": "/:carpeta(fuentes|tapas|audio|suena|sprites|tarjetas)/:archivo*",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=2592000, stale-while-revalidate=604800" }
       ]

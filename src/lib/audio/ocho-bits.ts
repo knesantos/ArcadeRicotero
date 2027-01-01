@@ -13,6 +13,7 @@
  * isla adentro de un toque. Sin contexto, sin red o sin archivo, el juego se juega en silencio.
  */
 import { contextoVivo } from './contexto.ts';
+import { cuidarPuerta, paraEtiqueta } from './rutas-de-audio.ts';
 
 export const OCHO_BITS = '/audio/8bits/jijiji.mp3';
 /**
@@ -46,7 +47,8 @@ export function prepararMusica(tema: string = OCHO_BITS): void {
   nueva.muted = true;
   // Con el tono atado a la velocidad: el apuro la sube, en vez de estirarla.
   nueva.preservesPitch = false;
-  nueva.src = tema;
+  cuidarPuerta(nueva);
+  nueva.src = paraEtiqueta(tema);
   nueva.addEventListener('error', () => {
     fallo = true;
   });
