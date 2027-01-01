@@ -7,6 +7,12 @@
 
 **Última actualización:** 2026-12-31
 
+> ## 📉 MENOS PEDIDOS AL CDN (2026-12-29) — `D-131`
+>
+> Rama `menos-pedidos-cdn`, **integrada a `main`** el 2026-12-31 por el PR #153, con el OK del usuario. Vercel empezó a cobrar los pedidos de más: sale Speed Insights (14 % del
+> total) y se cachean el manifest y los íconos de la app (7 %). **Falta**, si se quiere bajar más, juntar los archivos JS de
+> «Adiviná el tema».
+
 > ## 🥂 EL REEL DE AÑO NUEVO (2026-12-31) — `DIF-43`
 >
 > Pedido del usuario: feliz año con Barbazul, el Top y sus números en una cuenta regresiva. `scripts/reels/brindis.mjs`,
@@ -109,7 +115,7 @@
 >   `src/lib/tema/por-fuera.ts`, está en `false`. Saca el nivel de «Adiviná el tema» y 24 preguntas de discos solistas de
 >   «Más o menos», que queda en 560. Los datos no se borraron.
 
-> ## ⏱️ SPEED INSIGHTS, LA GRATIS (2026-12-24) — `D-122`
+> ## ⏱️ SPEED INSIGHTS, LA GRATIS (2026-12-24) — `D-122`, reemplazada por `D-131`
 >
 > El sitio mide qué tan rápido le anda a la gente, con `@vercel/speed-insights` en la isla de la analítica. Mide todas las
 > visitas; el cupo gratis es de 10.000 eventos cada 30 días y, si se pasa, deja de medir sin cobrar. Rama

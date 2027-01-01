@@ -33,7 +33,6 @@
   },
   "dependencies": {
     "@vercel/analytics": "2.0.1",
-    "@vercel/speed-insights": "2.1.1",
     "astro": "^5.14.1",
     "kaplay": "3001.0.19"
   },
